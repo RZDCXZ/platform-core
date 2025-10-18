@@ -25,13 +25,25 @@ const useHook = ({
   pageIndex,
 }: HookProps) => {
   const toaster = useToast();
+  // 查看详情相关状态
   const [selectedPolicy, setSelectedPolicy] = useState<
     AccessPolicy | undefined
   >(undefined);
+  // 当前策略（编辑、同步共用）
   const [currentPolicy, setCurrentPolicy] = useState<AccessPolicy | null>(null);
+  // 创建模态框状态
   const [showCreateModal, setShowCreateModal] = useState(false);
+  // 编辑模态框状态
   const [showEditModal, setShowEditModal] = useState(false);
+  // 删除模态框状态
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [deletingAccessPolicy, setDeletingAccessPolicy] = useState<{
+    id: string;
+    displayName: string;
+  } | null>(null);
+  // 同步对话框状态
+  const [showSyncDialog, setShowSyncDialog] = useState(false);
+
   // 权限检查
   const { hasPermission: canDelete } = usePermission({
     requiredPermissions: [permissions.apc.accessPolicy.delete],
@@ -39,10 +51,9 @@ const useHook = ({
   const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.apc.accessPolicy.edit],
   });
-  const [deletingAccessPolicy, setDeletingAccessPolicy] = useState<{
-    id: string;
-    displayName: string;
-  } | null>(null);
+  const { hasPermission: canSync } = usePermission({
+    requiredPermissions: [permissions.apc.accessPolicy.sync],
+  });
 
   const searchList = useSearchList({
     defaultValues: {
@@ -84,11 +95,13 @@ const useHook = ({
     setDeletingAccessPolicy,
     handleDeleteAccessPolicy,
     handleEditAccessPolicy,
+    showSyncDialog,
+    setShowSyncDialog,
     canDelete,
     canEdit,
+    canSync,
   };
 };
 
-const [useAccessPolicy, AccessPolicyProvider] =
-  createHookedContext(useHook);
+const [useAccessPolicy, AccessPolicyProvider] = createHookedContext(useHook);
 export { useAccessPolicy, AccessPolicyProvider };

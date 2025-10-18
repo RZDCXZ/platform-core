@@ -26,8 +26,11 @@ export const useAccessPolicyColumns = () => {
     setSelectedPolicy,
     handleDeleteAccessPolicy,
     handleEditAccessPolicy,
+    setShowSyncDialog,
+    setCurrentPolicy,
     canDelete,
     canEdit,
+    canSync,
   } = useAccessPolicy();
 
   return [
@@ -95,6 +98,7 @@ export const useAccessPolicyColumns = () => {
       header: "操作",
       cell: ({ row }) => {
         const actions: TableAction<AccessPolicy>[] = [];
+
         actions.push({
           type: "button",
           label: "查看",
@@ -103,12 +107,7 @@ export const useAccessPolicyColumns = () => {
             setSelectedPolicy(row.original);
           },
         });
-        actions.push({
-          type: "button",
-          label: "同步",
-          icon: RefreshCcw,
-          handler: () => { },
-        });
+
         canEdit &&
           actions.push({
             type: "button",
@@ -116,6 +115,18 @@ export const useAccessPolicyColumns = () => {
             icon: PenLine,
             handler: handleEditAccessPolicy,
           });
+
+        canSync &&
+          actions.push({
+            type: "button",
+            label: "同步",
+            icon: RefreshCcw,
+            handler: () => {
+              setCurrentPolicy(row.original);
+              setShowSyncDialog(true);
+            },
+          });
+
         canDelete &&
           actions.push({
             type: "button",
@@ -129,6 +140,7 @@ export const useAccessPolicyColumns = () => {
             },
             className: "text-error hover:text-error",
           });
+
         return <TableActions actions={actions} data={row.original} />;
       },
     }),

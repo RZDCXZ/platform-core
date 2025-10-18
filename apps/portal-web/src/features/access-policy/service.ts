@@ -260,6 +260,19 @@ export async function deleteAccessPolicy(
   return res.data;
 }
 
+/**
+ * 同步访问策略
+ * @param id - ID
+ */
+export async function syncAccessPolicy(id: string): Promise<void> {
+  const res = await pal.syncAccessPolicy({
+    path: {
+      accessPolicyId: id,
+    },
+  });
+  return res.data;
+}
+
 export async function chatTopicSwitchTunedLlm(id: string): Promise<void> {
   const res = await pal.chatTopicSwitchTunedLlm({
     path: {

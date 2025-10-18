@@ -12,6 +12,7 @@ import {
   deleteAccessPolicy,
   listAccessPolicies,
   updateAccessPolicy,
+  syncAccessPolicy,
 } from "@/features/access-policy/service";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
@@ -141,6 +142,18 @@ export const deleteAccessPolicyAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.apc.accessPolicy.delete],
+    },
+  },
+);
+
+export const syncAccessPolicyAction = makeAction(
+  async (id: string) => {
+    await syncAccessPolicy(id);
+    return { success: true };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.apc.accessPolicy.sync],
     },
   },
 );
