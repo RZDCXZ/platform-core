@@ -170,7 +170,7 @@ export function CharacterMobile() {
             onClick={handleClickPrev}
             disabled={false}
             className={cn(
-              "top-2/5 absolute left-[5%] z-50 size-[60px] -translate-y-1/2",
+              "top-[36%] absolute left-[5%] z-40 size-[60px] -translate-y-1/2",
             )}
             style={{
               scale: ((scale || 1) * 8) / 15,
@@ -182,7 +182,7 @@ export function CharacterMobile() {
             onClick={handleClickNext}
             disabled={false}
             className={cn(
-              "top-2/5 absolute right-[5%] z-50 size-[60px] -translate-y-1/2",
+              "top-[36%] absolute right-[5%] z-40 size-[60px] -translate-y-1/2",
             )}
             style={{
               scale: ((scale || 1) * 8) / 15,
