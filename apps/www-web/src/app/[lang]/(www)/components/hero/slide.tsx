@@ -204,8 +204,8 @@ export function Slide({
         <div
           className="pointer-events-none absolute bottom-9 left-1/2 z-10 flex -translate-x-1/2 gap-2 transform-gpu transition-transform"
           style={{
-            transform: `scale(${scale})`,
-            transformOrigin: "bottom center"
+            transform: `translateX(-50%) scale(${scale})`,
+            transformOrigin: "center bottom"
           }}
         >
           {Array.from({ length: count }).map((_, idx) => (

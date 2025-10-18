@@ -41,7 +41,7 @@ export function HeroMobile({ hero }: HeroMobileProps) {
         hero?.[1]?.bgImgMobileUrl || "/assets/hero-banner-bg-mobile.png",
       logo: "/assets/bubblepal.png",
       mobileTitleLinesEn: ["Hugging every", "fun thoughts"],
-      mobileTitleLinesZh: ["点亮每一颗", "闪耀梦想的心"],
+      mobileTitleLinesZh: ["回应每一个", "奇思妙想"],
       ctaText: t`立即购买`,
       href:
         lang === LANGUAGES.ZH
