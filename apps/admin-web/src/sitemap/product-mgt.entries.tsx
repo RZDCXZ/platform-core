@@ -21,14 +21,6 @@ import DeviceSellerListPage from 'src/containers/product-mgt/device-seller/devic
 import DeviceSeriesEditorPage from 'src/containers/product-mgt/device-series/device-series-editor.page';
 import DeviceSeriesInfoPage from 'src/containers/product-mgt/device-series/device-series-info.page';
 import DeviceSeriesListPage from 'src/containers/product-mgt/device-series/device-series-list.page';
-import MaterialArchivedInfoPage from 'src/containers/product-mgt/material/material-archived-info.page';
-import MaterialArchivedListPage from 'src/containers/product-mgt/material/material-archived-list.page';
-import MaterialBomPage from 'src/containers/product-mgt/material/material-bom.page';
-import MaterialDetailLayout from 'src/containers/product-mgt/material/material-detail.layout';
-import MaterialEditorPage from 'src/containers/product-mgt/material/material-editor.page';
-import MaterialInfoPage from 'src/containers/product-mgt/material/material-info.page';
-import MaterialListPage from 'src/containers/product-mgt/material/material-list.page';
-import MaterialResourcePage from 'src/containers/product-mgt/material/material-resource.page';
 import MIITLicenseDebugPage from 'src/containers/product-mgt/miit-licenses/miit-license.debug.page';
 import MIITLicenseDetailLayout from 'src/containers/product-mgt/miit-licenses/miit-license.detail.layout';
 import MIITLicenseEditorPage from 'src/containers/product-mgt/miit-licenses/miit-license.editor';
@@ -55,13 +47,6 @@ const miitLicenseEntries: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
   { title: '基本信息', path: 'info', no_breadcrumb: true, element: <MIITLicenseInfoPage /> },
   { title: '调试信息', path: 'debug', no_breadcrumb: true, element: <MIITLicenseDebugPage /> },
-];
-
-export const materialsEntires: Entry[] = [
-  { index: true, element: <Navigate to="info" replace /> },
-  { title: '基本信息', path: 'info', no_breadcrumb: true, element: <MaterialInfoPage /> },
-  { title: '子物料', path: 'bom', no_breadcrumb: true, element: <MaterialBomPage /> },
-  { title: '资源管理', path: 'resource', no_breadcrumb: true, element: <MaterialResourcePage /> },
 ];
 
 const resellerEntries: Entry[] = [
@@ -124,89 +109,6 @@ export const productMgtEntries: Entry[] = [
                   },
                 ],
                 element: <ProductEditorPage />,
-              },
-            ],
-          },
-        ],
-      },
-      {
-        title: '物料管理',
-        path: 'materials',
-        children: [
-          { index: true, element: <Navigate to="materials" replace /> },
-          {
-            path: 'materials',
-            title: '物料管理',
-            isLeaf: true,
-            children: [
-              { index: true, element: <MaterialListPage /> },
-              {
-                path: 'info',
-                children: [
-                  {
-                    path: ':id',
-                    crumbRender: (params) => [
-                      {
-                        title: `${params.id.slice(-6)}`,
-                        path: `info/${params.id}`,
-                      },
-                      {
-                        title: `详情`,
-                      },
-                    ],
-                    element: <MaterialDetailLayout entities={materialsEntires} />,
-                    children: materialsEntires,
-                  },
-                ],
-              },
-              {
-                path: 'new',
-                title: '新建',
-                element: <MaterialEditorPage />,
-              },
-              {
-                path: 'edit',
-                children: [
-                  {
-                    path: ':id',
-                    crumbRender: (params) => [
-                      {
-                        title: `${params.id.slice(-6)}`,
-                        path: `${params.id}`,
-                      },
-                      {
-                        title: `编辑`,
-                      },
-                    ],
-                    element: <MaterialEditorPage />,
-                  },
-                ],
-              },
-            ],
-          },
-          {
-            path: 'archived',
-            title: '已存档物料',
-            isLeaf: true,
-            children: [
-              { index: true, element: <MaterialArchivedListPage /> },
-              {
-                path: 'info',
-                children: [
-                  {
-                    path: ':id',
-                    crumbRender: (params) => [
-                      {
-                        title: `${params.id.slice(-6)}`,
-                        path: `info/${params.id}`,
-                      },
-                      {
-                        title: `详情`,
-                      },
-                    ],
-                    element: <MaterialArchivedInfoPage />,
-                  },
-                ],
               },
             ],
           },

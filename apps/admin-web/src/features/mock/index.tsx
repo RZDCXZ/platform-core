@@ -22,7 +22,6 @@ export * from './mock/device-seller';
 export * from './mock/device-series';
 export * from './mock/district.data';
 export * from './mock/leads';
-export * from './mock/material';
 export * from './mock/namespace';
 export * from './mock/order';
 export * from './mock/payment';

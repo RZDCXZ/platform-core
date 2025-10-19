@@ -1,10 +1,9 @@
-import { BadRequestException, Injectable } from "@nestjs/common";
+import { faker } from "@faker-js/faker";
+import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import { last, padStart } from "lodash";
+import { last } from "lodash";
 import { Model } from "mongoose";
 
-import { errCodes } from "src/common";
-import { CounterService } from "src/counter";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import { AddBomDto } from "./dto/add-bom.dto";
@@ -18,10 +17,7 @@ import { UpsertMaterialDto } from "./dto/upsert-material.dto";
 import { BomItem } from "./entities/bom-item.entity";
 import {
   Material,
-  MaterialColor,
   MaterialDocument,
-  MaterialTexture,
-  MaterialType,
 } from "./entities/material.entity";
 import { MaterialResource } from "./entities/resource.entity";
 
@@ -38,19 +34,13 @@ export class MaterialService {
   constructor(
     @InjectModel(Material.name)
     private readonly materialModel: Model<MaterialDocument>,
-    private readonly counterService: CounterService,
+    // private readonly counterService: CounterService,
   ) {}
 
   async create(createDto: CreateMaterialDto) {
-    const { type, texture, color, week } = createDto;
     const createdMaterial = new this.materialModel({
       ...createDto,
-      code: await this.generateCode({
-        type,
-        texture,
-        color,
-        week,
-      }),
+      code: await this.generateCode(),
     });
     return createdMaterial.save();
   }
@@ -90,36 +80,27 @@ export class MaterialService {
     return this.materialModel.findByIdAndDelete(id).exec();
   }
 
-  async generateCode({
-    type,
-    texture,
-    color,
-    week,
-  }: {
-    type: MaterialType;
-    texture: MaterialTexture;
-    color: MaterialColor;
-    week: number;
-  }): Promise<string> {
-    const counter = await this.counterService.incrementCounter({
-      name: `${Material.name}-week-${week}`,
-    });
-    if (counter > 999) {
-      throw new BadRequestException({
-        code: errCodes.MATERIAL_OVER_WEEKLY_LIMIT,
-        message: "The quantity of materials exceeds the weekly limit.",
-        details: [
-          {
-            message: "The quantity of materials exceeds the weekly limit.",
-            field: "week",
-          },
-        ],
-      });
-    }
-    const version = "YW1";
-    const weekStr = padStart(week.toString(), 3, "0");
-    const counterStr = padStart(counter.toString(), 3, "0");
-    return `${version}-${type}${texture}${color}-${weekStr}${counterStr}`;
+  async generateCode(): Promise<string> {
+    return faker.string.uuid();
+    // const counter = await this.counterService.incrementCounter({
+    //   name: `${Material.name}-week-${week}`,
+    // });
+    // if (counter > 999) {
+    //   throw new BadRequestException({
+    //     code: errCodes.MATERIAL_OVER_WEEKLY_LIMIT,
+    //     message: "The quantity of materials exceeds the weekly limit.",
+    //     details: [
+    //       {
+    //         message: "The quantity of materials exceeds the weekly limit.",
+    //         field: "week",
+    //       },
+    //     ],
+    //   });
+    // }
+    // const version = "YW1";
+    // const weekStr = padStart(week.toString(), 3, "0");
+    // const counterStr = padStart(counter.toString(), 3, "0");
+    // return `${version}-${type}-${weekStr}${counterStr}`;
   }
 
   /**
