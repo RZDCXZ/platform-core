@@ -35,6 +35,7 @@ import { ProductModule } from "./product/product.module";
 import { RedisModule } from "./redis";
 import { ResellerModule } from "./reseller";
 import { StockTxnModule } from "./stock-txn";
+import { SupplierModule } from "./supplier/supplier.module";
 import { WebsiteContentModule } from "./website-content";
 
 @Module({
@@ -83,6 +84,7 @@ import { WebsiteContentModule } from "./website-content";
     MarkdownContentModule,
     DataAggregationModule,
     PortalClientModule,
+    SupplierModule,
   ],
   controllers: [HelloController],
   providers: [

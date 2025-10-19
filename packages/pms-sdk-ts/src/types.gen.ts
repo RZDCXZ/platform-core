@@ -475,6 +475,13 @@ export type CreateStockSnapshotDto = {
     unAvailableStock: number;
 };
 
+export type CreateSupplierDto = {
+    /**
+     * 名称
+     */
+    name: string;
+};
+
 export type Device = {
     status: DeviceStatus;
     abnormalStates?: Array<DeviceAbnormalState>;
@@ -1819,6 +1826,33 @@ export type StockTxnStatus = 'CREATED' | 'WORKING_INPROGRESS' | 'COMPLETED';
  */
 export type StockTxnType = 'INBOUND' | 'OUTBOUND';
 
+export type Supplier = {
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 名称
+     */
+    name: string;
+};
+
 export type SyncErpDto = {
     /**
      * ERP同步记录id
@@ -2100,6 +2134,13 @@ export type UpdateStockSnapshotDto = {
     refundOnly?: number;
     usedAfterDestroyed?: number;
     unAvailableStock?: number;
+};
+
+export type UpdateSupplierDto = {
+    /**
+     * 名称
+     */
+    name?: string;
 };
 
 export type UpsertAboutUsPageDto = {
@@ -4938,6 +4979,114 @@ export type DeleteSnapshotResponse = (void);
 
 export type DeleteSnapshotError = unknown;
 
+export type CreateSupplierData = {
+    body: CreateSupplierDto;
+};
+
+export type CreateSupplierResponse = (Supplier);
+
+export type CreateSupplierError = unknown;
+
+export type ListSupplierData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 名称
+         */
+        name?: string;
+        /**
+         * 名称模糊查询
+         */
+        name_like?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListSupplierResponse = (Array<Supplier>);
+
+export type ListSupplierError = unknown;
+
+export type GetSupplierData = {
+    path: {
+        supplierId: string;
+    };
+};
+
+export type GetSupplierResponse = (Supplier);
+
+export type GetSupplierError = unknown;
+
+export type UpdateSupplierData = {
+    body: UpdateSupplierDto;
+    path: {
+        supplierId: string;
+    };
+};
+
+export type UpdateSupplierResponse = (Supplier);
+
+export type UpdateSupplierError = unknown;
+
+export type DeleteSupplierData = {
+    path: {
+        supplierId: string;
+    };
+};
+
+export type DeleteSupplierResponse = (void);
+
+export type DeleteSupplierError = unknown;
+
 export type CreateDeviceGenRecordResponseTransformer = (data: any) => Promise<CreateDeviceGenRecordResponse>;
 
 export type DeviceGenRecordModelResponseTransformer = (data: any) => DeviceGenRecord;
@@ -5917,5 +6066,47 @@ export type UpdateStockSnapshotResponseTransformer = (data: any) => Promise<Upda
 
 export const UpdateStockSnapshotResponseTransformer: UpdateStockSnapshotResponseTransformer = async (data) => {
     StockSnapshotModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateSupplierResponseTransformer = (data: any) => Promise<CreateSupplierResponse>;
+
+export type SupplierModelResponseTransformer = (data: any) => Supplier;
+
+export const SupplierModelResponseTransformer: SupplierModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateSupplierResponseTransformer: CreateSupplierResponseTransformer = async (data) => {
+    SupplierModelResponseTransformer(data);
+    return data;
+};
+
+export type ListSupplierResponseTransformer = (data: any) => Promise<ListSupplierResponse>;
+
+export const ListSupplierResponseTransformer: ListSupplierResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(SupplierModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetSupplierResponseTransformer = (data: any) => Promise<GetSupplierResponse>;
+
+export const GetSupplierResponseTransformer: GetSupplierResponseTransformer = async (data) => {
+    SupplierModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateSupplierResponseTransformer = (data: any) => Promise<UpdateSupplierResponse>;
+
+export const UpdateSupplierResponseTransformer: UpdateSupplierResponseTransformer = async (data) => {
+    SupplierModelResponseTransformer(data);
     return data;
 };
