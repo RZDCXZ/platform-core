@@ -100,14 +100,13 @@ function createCustomTooltip(
     const value = formatNumber(series[seriesIndex][dataPointIndex]);
     const titleBg = isDarkMode ? "#121416" : "#e6e6e6";
     const tooltipBg = isDarkMode ? "#121416" : "";
-    return `<div style="width:160px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); background:${tooltipBg}">
+    return `<div style="min-width:160px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); background:${tooltipBg}">
         <div style="padding:10px 12px; background:${titleBg}" >${title}</div>
         <div style="display:flex; justify-content:space-between;align-items:center; padding:10px 12px;" >
           <div style="display:flex; align-items:center;" >
             <div style="width:12px;height:12px; border-radius:50%; background:${primaryColor};margin-right:8px;margin-top:1px" ></div>
-            <div>${formattedDate}</div>
+            <div style="margin-right:8px">${formattedDate}</div>
           </div>
-
           <div style="font-weight: bold">${value}</div>
         </div>
 
