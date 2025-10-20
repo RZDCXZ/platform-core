@@ -1,0 +1,196 @@
+"use client";
+
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
+import { Archive, Trash2 } from "lucide-react";
+import { useMemo } from "react";
+
+import {
+  createColumnHelper,
+  EditableCellInput,
+  EditableCellTextarea,
+  EditableCellUpload,
+  TableActions,
+  type TableAction,
+} from "@/components/data-table";
+import type { Material } from "@/features/material";
+import { usePermission } from "@/hooks/use-permission";
+import { permissions } from "@/lib/route";
+
+import { editMaterialSchema } from "./schema";
+import { useMaterial } from "./use-material";
+
+const columnHelper = createColumnHelper<Material>();
+
+export const useMaterialColumns = () => {
+  const { currentTab, handleUpdateMaterial } = useMaterial();
+
+  const { hasPermission: canArchive } = usePermission({
+    requiredPermissions: [permissions.bm.material.archive],
+  });
+
+  const { hasPermission: canDelete } = usePermission({
+    requiredPermissions: [permissions.bm.material.delete],
+  });
+
+  const columns = useMemo(
+    () => [
+      columnHelper.accessor("name", {
+        id: "name",
+        header: "物料名称",
+        meta: {
+          fixed: "left",
+          tabs: ["base-info"],
+          inlineEditing: true,
+        },
+        maxSize: 240,
+        cell: ({ cell, row, table }) => (
+          <EditableCellInput
+            columnId="name"
+            rowIndex={row.index}
+            schema={editMaterialSchema.shape.name}
+            table={table}
+            updateField={handleUpdateMaterial}
+            value={cell.getValue()}
+            editorProps={{
+              classNames: {
+                input: "field-sizing-content",
+              },
+            }}
+          />
+        ),
+      }),
+      columnHelper.accessor("code", {
+        id: "code",
+        header: "物料号",
+        meta: { tabs: ["base-info"] },
+        cell: ({ cell }) => <div>{cell.getValue()}</div>,
+      }),
+      columnHelper.accessor("picture", {
+        id: "picture",
+        header: "物料图片",
+        meta: { tabs: ["base-info"] },
+        cell: ({ row, table }) => (
+          <EditableCellUpload
+            columnId="picture"
+            editorProps={{
+              accept: "image/*",
+              defaultFiles: row.original.picture ? [row.original.picture] : [],
+              multiple: false,
+              maxFiles: 1,
+              dir: uploadPaths.material.picture(row.original.id),
+            }}
+            rowIndex={row.index}
+            schema={editMaterialSchema.shape.picture}
+            table={table}
+            updateField={handleUpdateMaterial}
+            uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
+            uploadItemClassName="w-11 h-11 rounded border-0"
+            uploadItemPreviewClassName="rounded"
+            iconClassName="size-3"
+            overlayClassName="rounded"
+          />
+        ),
+      }),
+      columnHelper.display({
+        id: "type",
+        header: "分类",
+        meta: { tabs: ["base-info"] },
+        maxSize: 160,
+        cell: () => <div className="text-muted-foreground">暂未实现</div>,
+      }),
+      columnHelper.display({
+        id: "texture",
+        header: "材质",
+        meta: { tabs: ["base-info"] },
+        cell: () => <div className="text-muted-foreground">暂未实现</div>,
+      }),
+      columnHelper.display({
+        id: "color",
+        header: "颜色",
+        meta: { tabs: ["base-info"] },
+        cell: () => <div className="text-muted-foreground">暂未实现</div>,
+      }),
+      columnHelper.display({
+        id: "week",
+        header: "周次日期",
+        meta: { tabs: ["base-info"] },
+        cell: () => <div className="text-muted-foreground">暂未实现</div>,
+      }),
+      columnHelper.accessor("description", {
+        id: "description",
+        header: "规格描述",
+        meta: { tabs: ["base-info"] },
+        cell: ({ row, getValue, table }) => (
+          <EditableCellTextarea
+            columnId="description"
+            rowIndex={row.index}
+            schema={editMaterialSchema.shape.description}
+            title="规格描述"
+            table={table}
+            updateField={handleUpdateMaterial}
+            value={getValue() || ""}
+          />
+        ),
+      }),
+      columnHelper.display({
+        id: "supplier",
+        header: "供应商",
+        meta: { tabs: ["base-info"] },
+        maxSize: 320,
+        cell: () => <div className="text-muted-foreground">暂未实现</div>,
+      }),
+      columnHelper.display({
+        id: "remark",
+        header: "备注",
+        meta: { tabs: ["base-info"] },
+        cell: () => <div className="text-muted-foreground">暂未实现</div>,
+      }),
+      ...(canArchive || canDelete
+        ? [
+            columnHelper.display({
+              id: "actions",
+              header: "操作",
+              meta: { fixed: "right", tabs: ["base-info"] },
+              cell: ({ row }) => {
+                const actions: TableAction<Material>[] = [
+                  {
+                    type: "button",
+                    label: "存档",
+                    icon: Archive,
+                    permissions: [permissions.bm.material.archive],
+                    handler: () => {},
+                  },
+                  {
+                    type: "button",
+                    label: "删除",
+                    icon: Trash2,
+                    className: "text-error/70! hover:bg-error/5!",
+                    permissions: [permissions.bm.material.delete],
+                    handler: () => {},
+                  },
+                ];
+                return <TableActions actions={actions} data={row.original} />;
+              },
+            }),
+          ]
+        : []),
+    ],
+    [handleUpdateMaterial, canArchive, canDelete],
+  );
+
+  const columnVisibility = useMemo(() => {
+    const visibility: Record<string, boolean> = {};
+
+    columns.forEach((column) => {
+      if (column.id) {
+        const isVisible =
+          column.meta?.tabs?.includes(currentTab || "") ?? false;
+        visibility[column.id] = isVisible;
+      }
+    });
+
+    return visibility;
+  }, [columns, currentTab]);
+
+  return { columns, columnVisibility };
+};

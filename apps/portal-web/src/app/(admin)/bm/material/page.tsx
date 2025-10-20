@@ -1,5 +1,13 @@
+import { isArray } from "lodash";
+
 import { PageTitle } from "@/components/page-title";
+import { listMaterials, type ListMaterialQuery } from "@/features/material";
+import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
+import type { SearchParamsType } from "@/types/search";
+
+import { MaterialTable } from "./material-table";
+import { MaterialProvider } from "./use-material";
 
 import type { Metadata } from "next";
 
@@ -7,7 +15,22 @@ export const metadata: Metadata = {
   title: "BOM 管理 - 物料列表 - Portal",
 };
 
-export default async function Page() {
+const toQuery = (searchParams: SearchParamsType): ListMaterialQuery => {
+  const { limit, offset } = parsePaginationParams(searchParams);
+  return {
+    ...searchParams,
+    offset: offset,
+    limit: limit,
+    sort: "-createAt",
+  };
+};
+
+export default async function Page(props: {
+  searchParams: Promise<SearchParamsType>;
+}) {
+  const searchParams = await props.searchParams;
+
+  const materialRes = await listMaterials(toQuery(searchParams));
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
@@ -24,7 +47,19 @@ export default async function Page() {
         ]}
       />
 
-      <div>物料列表</div>
+      <MaterialProvider
+        materials={materialRes.result ?? []}
+        pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
+        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
+        sorting={
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
+        }
+        total={materialRes.total || 0}
+      >
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+          <MaterialTable />
+        </div>
+      </MaterialProvider>
     </div>
   );
 }

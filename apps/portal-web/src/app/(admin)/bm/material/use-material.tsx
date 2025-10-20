@@ -1,0 +1,76 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import { useState } from "react";
+
+import type { UpdateFieldDto } from "@/components/data-table";
+import type { Material } from "@/features/material";
+import { createHookedContext } from "@/hooks/create-hooked-context";
+import { useSearchList } from "@/hooks/use-search-list";
+import { useToast } from "@/hooks/use-toast";
+
+import { updateMaterialAction } from "./action";
+
+interface HookProp {
+  pageSize: number;
+  pageIndex: number;
+  sorting?: string;
+  total: number;
+  materials: Material[];
+}
+
+const useHook = ({
+  pageIndex,
+  pageSize,
+  sorting,
+  total,
+  materials,
+}: HookProp) => {
+  const searchParams = useSearchParams();
+  const currentTab = searchParams.get("tab") || "base-info";
+  const toaster = useToast();
+  const [isLoading, setIsLoading] = useState(false);
+
+  const searchList = useSearchList({
+    defaultValues: {},
+    pageSize,
+    pageIndex,
+    sorting,
+    currentTab,
+  });
+
+  const handleUpdateMaterial = async ({
+    rowIndex,
+    columnId,
+    value,
+  }: UpdateFieldDto) => {
+    setIsLoading(true);
+    const material = materials[rowIndex];
+    try {
+      const response = await updateMaterialAction(material.id, {
+        [columnId]: value,
+      });
+      if (response.success) {
+        toaster.success("物料更新成功");
+      } else {
+        toaster.error(response.message || "物料更新失败，请重试");
+      }
+    } catch (error) {
+      toaster.error("物料更新失败，请重试");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return {
+    ...searchList,
+    total,
+    materials,
+    currentTab,
+    handleUpdateMaterial,
+    isLoading,
+  };
+};
+
+const [useMaterial, MaterialProvider] = createHookedContext(useHook);
+export { MaterialProvider, useMaterial };

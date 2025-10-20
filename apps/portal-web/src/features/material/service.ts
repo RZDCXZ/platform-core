@@ -1,0 +1,42 @@
+"use server";
+
+import { pms } from "@/lib/sdk";
+import { IResponsePaginated } from "@/types/actions";
+
+import { toMaterial } from "./dto";
+import { Material, ListMaterialQuery, UpdateMaterialDto } from "./type";
+
+/**
+ * 获取物料列表
+ */
+export async function listMaterials(
+  query: ListMaterialQuery = {},
+): Promise<IResponsePaginated<Material>> {
+  const { limit, offset, sort, ...filter } = query;
+  const res = await pms.listMaterials({
+    query: {
+      _limit: limit,
+      _offset: offset,
+      _sort: sort,
+      ...filter,
+    },
+  });
+  const _total = res.response.headers.get("x-total-count");
+  return {
+    result: res.data.map(toMaterial),
+    total: _total !== null ? Number(_total) : 0,
+  };
+}
+
+export async function updateMaterial(
+  id: string,
+  dto: UpdateMaterialDto,
+): Promise<Material> {
+  const res = await pms.updateMaterial({
+    path: {
+      materialId: id,
+    },
+    body: dto,
+  });
+  return toMaterial(res.data);
+}
