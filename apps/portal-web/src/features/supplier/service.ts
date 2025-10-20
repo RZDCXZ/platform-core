@@ -23,3 +23,12 @@ export async function listSuppliers(
     total: _total !== null ? Number(_total) : 0,
   };
 }
+
+export async function deleteSupplier(id: string): Promise<void> {
+  const res = await pms.deleteSupplier({
+    path: {
+      supplierId: id,
+    },
+  });
+  return res.data;
+}

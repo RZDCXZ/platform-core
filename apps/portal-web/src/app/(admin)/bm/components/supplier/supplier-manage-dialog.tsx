@@ -9,6 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
+import { DeleteSupplierModal } from "./delete-supplier";
 import { SupplierTable } from "./supplier-table";
 import { SupplierProvider, useSupplier } from "./use-supplier";
 
@@ -31,6 +32,7 @@ const SupplierContent = ({ open }: { open: boolean }) => {
         </DialogTitle>
       </DialogHeader>
       <SupplierTable />
+      <DeleteSupplierModal />
     </>
   );
 };

@@ -1,8 +1,10 @@
 "use server";
 
-import { ListSupplierQuery, listSuppliers } from "@/features/supplier";
+import { revalidatePath } from "next/cache";
+
+import { ListSupplierQuery, deleteSupplier, listSuppliers } from "@/features/supplier";
 import { makeAction } from "@/lib/action";
-import { permissions } from "@/lib/route";
+import { permissions, routes } from "@/lib/route";
 
 export const listSuppliersAction = makeAction(
   async (query: ListSupplierQuery = {}) => {
@@ -13,4 +15,15 @@ export const listSuppliersAction = makeAction(
     return res.result;
   },
   { permission: { requiredPermissions: [permissions.bm.supplier.view] } },
+);
+
+export const deleteSupplierAction = makeAction(
+  async (id: string) => {
+    await deleteSupplier(id);
+    revalidatePath(routes.apps.bm.index.path, "layout");
+    return { success: true };
+  },
+  {
+    permission: { requiredPermissions: [permissions.bm.supplier.delete] },
+  },
 );
