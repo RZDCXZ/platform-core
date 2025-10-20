@@ -12,7 +12,9 @@ interface ComponentProps {
 }
 
 function renderMarkdown(content: string): string {
-  const md = new MarkdownIt().use(markdownContainer, "center", {
+  const md = new MarkdownIt({
+    breaks: true, // 启用换行符转换，将 \n 转换为 <br>
+  }).use(markdownContainer, "center", {
     validate: (params: string) => params.trim() === "center",
     render: (
       tokens: Record<string, { nesting: number }>,
@@ -42,7 +44,6 @@ function renderMarkdown(content: string): string {
     // 调用原始渲染
     return defaultLinkRender(tokens, idx, options, env, self);
   };
-
   return md.render(content);
 }
 

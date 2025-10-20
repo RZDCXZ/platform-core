@@ -1,5 +1,6 @@
 "use client";
 
+import { preprocessTableLinks } from "@repo/ts-utils/markdown";
 import { MDXRemote } from "next-mdx-remote";
 import { serialize } from "next-mdx-remote/serialize";
 import React, { useEffect, useState, useCallback } from "react";
@@ -40,7 +41,9 @@ export function MarkdownPreviewer({
 
     setIsLoading(true);
     try {
-      const serialized = await serialize(mdxContent, { mdxOptions });
+      // 预处理表格中的 URL 链接
+      const processedContent = preprocessTableLinks(mdxContent);
+      const serialized = await serialize(processedContent, { mdxOptions });
       setMdxSource(serialized);
     } catch (error) {
       console.error("Error serializing markdown:", error);

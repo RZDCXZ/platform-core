@@ -1,3 +1,4 @@
+import { preprocessTableLinks } from "@repo/ts-utils/markdown";
 const regex = /<h[1-6][^>]*>(.*?)<\/h[1-6]>/gi;
 
 export function findMdTitles(content: string | string[]): string[] {
@@ -36,12 +37,33 @@ export function replaceLink(
   openWithNewPage = true,
   isMarkdown = false,
 ) {
-  const _regex = new RegExp(text, "g");
   const linkText = newText ?? text;
-  return content.replace(
-    _regex,
-    isMarkdown
-      ? `[${linkText}](${link})`
-      : `<a href=${link}${openWithNewPage ? ' target="_blank" ' : " "}class='text-[#2CADE4]'>${linkText}</a>`,
-  );
+
+  if (isMarkdown) {
+    content = preprocessTableLinks(content);
+    // 对于 markdown 模式，需要避免重复处理已经存在的链接
+    // 检查是否已经存在 markdown 链接格式
+    const existingLinkRegex = new RegExp(
+      `\\[${text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\]\\([^)]+\\)`,
+      "g",
+    );
+
+    // 如果已经存在链接，则不处理
+    if (existingLinkRegex.test(content)) {
+      return content;
+    }
+
+    // 创建正则表达式，匹配不在链接中的文本
+    const _regex = new RegExp(
+      `(?<!\\[)${text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\])`,
+      "g",
+    );
+    return content.replace(_regex, `[${linkText}](${link})`);
+  } else {
+    const _regex = new RegExp(text, "g");
+    return content.replace(
+      _regex,
+      `<a href=${link}${openWithNewPage ? ' target="_blank" ' : " "}class='text-[#2CADE4]'>${linkText}</a>`,
+    );
+  }
 }
