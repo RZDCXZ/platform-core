@@ -222,6 +222,12 @@ export const permissions = {
       delete: "bm:material:delete",
       archive: "bm:material:archive",
     },
+    supplier: {
+      view: "bm:supplier:view",
+      create: "bm:supplier:create",
+      edit: "bm:supplier:edit",
+      delete: "bm:supplier:delete",
+    },
     materialArchived: {
       view: "bm:materialArchived:view",
       edit: "bm:materialArchived:edit",
@@ -539,6 +545,14 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.bm:admin",
     "pt:hvv.bm:editor",
   ],
+  [permissions.bm.supplier.view]: [
+    "pt:hvv.bm:admin",
+    "pt:hvv.bm:editor",
+    "pt:hvv.bm:viewer",
+  ],
+  [permissions.bm.supplier.create]: ["pt:hvv.bm:admin", "pt:hvv.bm:editor"],
+  [permissions.bm.supplier.edit]: ["pt:hvv.bm:admin", "pt:hvv.bm:editor"],
+  [permissions.bm.supplier.delete]: ["pt:hvv.bm:admin", "pt:hvv.bm:editor"],
 };
 //角色
 export const superAdminRoles = ["pt:hvv:admin"];

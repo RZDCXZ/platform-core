@@ -1,8 +1,10 @@
 "use client";
 
 import { type Table } from "@tanstack/react-table";
-import { Plus, Upload, Building2 } from "lucide-react";
+import { Plus, Upload, Store } from "lucide-react";
+import { useState } from "react";
 
+import { SupplierManageDialog } from "@/app/(admin)/bm/components/supplier";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import { type Material } from "@/features/material";
@@ -18,6 +20,8 @@ interface MaterialTableToolbarProps {
 export function MaterialTableToolbar({
   pagination,
 }: MaterialTableToolbarProps) {
+  const [showSupplierDialog, setShowSupplierDialog] = useState(false);
+
   return (
     <div className="bg-card border-border-table flex flex-none flex-col border-b-[0.5px]">
       <div className="flex justify-start gap-3 p-4">
@@ -44,10 +48,12 @@ export function MaterialTableToolbar({
         <PermissionGuard requiredPermissions={[permissions.bm.material.view]}>
           <Button
             className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
-            onClick={() => {}}
+            onClick={() => {
+              setShowSupplierDialog(true);
+            }}
             variant="outline"
           >
-            <Building2 size={16} />
+            <Store size={16} />
             供应商管理
           </Button>
         </PermissionGuard>
@@ -55,6 +61,11 @@ export function MaterialTableToolbar({
       </div>
 
       <MaterialTab />
+
+      <SupplierManageDialog
+        open={showSupplierDialog}
+        onOpenChange={setShowSupplierDialog}
+      />
     </div>
   );
 }
