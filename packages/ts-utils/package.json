@@ -46,7 +46,8 @@
     "./crypt": "./dist/crypt/index.js",
     "./phone": "./dist/phone/index.js",
     "./jsonlines": "./dist/jsonlines/index.js",
-    "./excel": "./dist/excel/index.js"
+    "./excel": "./dist/excel/index.js",
+    "./markdown": "./dist/markdown/index.js"
   },
   "files": [
     "./dist/**"
@@ -115,7 +116,10 @@
       ],
       "excel": [
         "src/excel/index.ts"
-      ],
+    ],
+    "markdown": [
+      "src/markdown/index.ts"
+    ],
       "*": [
         "src/*"
       ]

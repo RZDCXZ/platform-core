@@ -201,7 +201,7 @@
       --background-end-rgb: 0, 0, 0;
     }
   }
-  
+
   @supports (height: 100dvh) {
     :root {
       --viewport-height: 100dvh;
@@ -290,6 +290,43 @@ select {
 
 .md-custom-center {
   text-align: center;
+}
+
+/* 表格样式 */
+.md-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+  font-size: 14px;
+  border: 1px solid #e5e7eb;
+  table-layout: fixed; /* 使用固定布局，与编辑器保持一致 */
+}
+
+.md-content table th,
+.md-content table td {
+  border: 1px solid #e5e7eb;
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* 通用表格列宽设置 - 所有表格都使用自动布局 */
+.md-content table {
+  table-layout: auto; /* 所有表格都使用自动布局，浏览器根据内容自动分配列宽 */
+}
+
+.md-content table th {
+  background-color: #f9fafb;
+  font-weight: 600;
+  color: #374151;
+}
+
+.md-content table tbody tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+.md-content table tbody tr:hover {
+  background-color: #f3f4f6;
 }
 
 /* 隐藏所有滚动条但保留滚动功能 */
