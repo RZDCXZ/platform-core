@@ -11,9 +11,16 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
+  Matches,
   Max,
   Min,
+  registerDecorator,
+  Validate,
   ValidateNested,
+  ValidationArguments,
+  ValidationOptions,
+  ValidatorConstraint,
+  ValidatorConstraintInterface,
 } from "class-validator";
 import { Document } from "mongoose";
 
@@ -23,43 +30,183 @@ import { MongoEntity } from "src/mongo";
 import { BomItem, BomItemSchema } from "./bom-item.entity";
 import { MaterialResource, MaterialResourceSchema } from "./resource.entity";
 
+const CodeRegex = /^(\d{8}|\d{8}[A-Z])$/;
+
+/**
+ * 物料类别
+ * enum规则: [大类(两位英文字母)]_[小类] = [代号]
+ * 大类规则:
+ * 1.PT:整机及半成品
+ * 2.ST:结构料
+ * 3.EC:电子料
+ * 4.PA:包装料
+ * 5.CO:耗材
+ */
 export enum MaterialType {
   /**
-   * 商品成品
+   * 整机及半成品:整机（含包装）
    */
-  FG = "FG",
+  PT_PRODUCT_WITH_PACKAGING = "1101",
   /**
-   * 电子器件
+   * 整机及半成品:整机（非包装裸机）
    */
-  EC = "EC",
+  PT_PRODUCT_WITHOUT_PACKAGING = "1201",
   /**
-   * 毛绒材料
+   * 整机及半成品:半成品（内部组件）
    */
-  FT = "FT",
+  PT_COMPONENT = "1301",
   /**
-   * 装饰配件
+   * 整机及半成品:Dummy-Set
    */
-  DA = "DA",
+  PT_DUMMY_SET = "1401",
   /**
-   * 电池电源
+   * 结构料:硬胶件
    */
-  BP = "BP",
+  ST_HARD_PLASTIC = "2101",
   /**
-   * 组装部件
+   * 结构料:软胶件
    */
-  AP = "AP",
+  ST_SOFT_RUBBER = "2102",
   /**
-   * 包装材料
+   * 结构料:双射件
    */
-  PM = "PM",
+  ST_TWO_SHOT = "2103",
   /**
-   * 产品文档
+   * 结构料:Insert件
    */
-  PD = "PD",
+  ST_INSERT = "2104",
   /**
-   * 未指定
+   * 结构料:冲压件
    */
-  AA = "AA",
+  ST_STAMPED = "2201",
+  /**
+   * 结构料:机加件
+   */
+  ST_MACHINED = "2202",
+  /**
+   * 结构料:压铸件
+   */
+  ST_DIE_CAST = "2203",
+  /**
+   * 结构料:木质类
+   */
+  ST_WOODEN = "2301",
+  /**
+   * 结构料:玻璃陶瓷类
+   */
+  ST_GLASS_CERAMIC = "2302",
+  /**
+   * 结构料:皮草布艺类
+   */
+  ST_LEATHER_FABRIC = "2303",
+  /**
+   * 结构料:纸质类
+   */
+  ST_PAPER = "2304",
+  /**
+   * 结构料:辅料（泡棉双面胶等）
+   */
+  ST_AUXILIARY_MATERIALS = "2401",
+  /**
+   * 结构料:紧固件类
+   */
+  ST_FASTENERS = "2501",
+  /**
+   * 电子料:PCBA
+   */
+  EC_PCBA = "3101",
+  /**
+   * 电子料:PCB
+   */
+  EC_PCB = "3102",
+  /**
+   * 电子料:芯片
+   */
+  EC_CHIP = "3103",
+  /**
+   * 电子料:模组
+   */
+  EC_MODULE = "3104",
+  /**
+   * 电子料:摄像头类
+   */
+  EC_CAMERA = "3105",
+  /**
+   * 电子料:电阻
+   */
+  EC_RESISTOR = "3201",
+  /**
+   * 电子料:电容
+   */
+  EC_CAPACITOR = "3202",
+  /**
+   * 电子料:电感
+   */
+  EC_INDUCTOR = "3203",
+  /**
+   * 电子料:二极管类
+   */
+  EC_DIODE = "3204",
+  /**
+   * 电子料:三极管类
+   */
+  EC_TRANSISTOR = "3205",
+  /**
+   * 电子料:连接器类
+   */
+  EC_CONNECTOR = "3301",
+  /**
+   * 电子料:传感器类
+   */
+  EC_SENSOR = "3302",
+  /**
+   * 电子料:开关按键类
+   */
+  EC_SWITCH = "3303",
+  /**
+   * 电子料:显示屏类
+   */
+  EC_DISPLAY = "3304",
+  /**
+   * 电子料:电机类
+   */
+  EC_MOTOR = "3305",
+  /**
+   * 电子料:Speaker, Mic
+   */
+  EC_SPEAKER = "3306",
+  /**
+   * 电子料:天线类
+   */
+  EC_ANTENNA = "3307",
+  /**
+   * 电子料:电池
+   */
+  EC_BATTERY = "3401",
+  /**
+   * 电子料:整机内导线
+   */
+  EC_INTERNAL_WIRE = "3501",
+  /**
+   * 包装料:包材
+   */
+  PA_PACKAGE = "4101",
+  /**
+   * 包装料:说明书类
+   */
+  PA_MANUAL = "4102",
+  /**
+   * 包装料:标签类
+   */
+  PA_LABEL = "4103",
+  /**
+   * 包装料:附件类
+   */
+  PA_ACCESSORY = "4104",
+  /**
+   * 耗材:耗材
+   */
+  CO_CONSUMABLE = "5101",
 }
 
 export enum MaterialTexture {
@@ -180,6 +327,47 @@ export enum MaterialColor {
   X = "X",
 }
 
+// 验证物料号是否符合已知物料类型
+@ValidatorConstraint({ name: "materialCodeCheck", async: false })
+class MaterialCodeValidator implements ValidatorConstraintInterface {
+  validate(code: string) {
+    if (code) {
+      const category = code.slice(0, 4);
+      return Object.values(MaterialType).includes(category as MaterialType);
+    }
+  }
+
+  defaultMessage() {
+    return "Field code does not match any known Material Type";
+  }
+}
+// 验证物料号和物料类型是否匹配
+@ValidatorConstraint({ name: "CodeMatchesType", async: false })
+class CodeMatchesTypeConstraint implements ValidatorConstraintInterface {
+  validate(_value: any, args: ValidationArguments) {
+    const dto = args.object as MaterialDoc;
+    const { code, type } = dto;
+    if (!code || !type) return true; // 没有 code 就跳过校验
+    return code.slice(0, 4) === type;
+  }
+
+  defaultMessage() {
+    return "Field code with field type does not match";
+  }
+}
+
+function CodeMatchesType(validationOptions?: ValidationOptions) {
+  return function (object: object, propertyName: string) {
+    registerDecorator({
+      name: "CodeMatchesType",
+      target: object.constructor,
+      propertyName,
+      options: validationOptions,
+      validator: CodeMatchesTypeConstraint,
+    });
+  };
+}
+
 @Schema()
 export class MaterialDoc {
   /**
@@ -219,6 +407,12 @@ export class MaterialDoc {
    */
   @IsNotEmpty()
   @IsString()
+  @Matches(CodeRegex, {
+    message:
+      "Field code must be 8 digits or 8 digits followed by an uppercase letter.",
+  })
+  @Validate(MaterialCodeValidator)
+  @CodeMatchesType()
   @Prop({ unique: true })
   code: string;
 

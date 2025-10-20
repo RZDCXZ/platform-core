@@ -30,6 +30,7 @@ import { AddBomDto } from "./dto/add-bom.dto";
 import { AddMaterialResourceDto } from "./dto/add-resource.dto";
 import { CreateMaterialDto } from "./dto/create-material.dto";
 import { ListMaterialQuery } from "./dto/list-material.dto";
+import { SuggestCodeDto, SuggestCodeResponse } from "./dto/suggest-code.dto";
 import { UpdateBomDto } from "./dto/update-bom.dto";
 import { UpdateMaterialDto } from "./dto/update-material.dto";
 import { UpdateMaterialResourceDto } from "./dto/update-resource.dto";
@@ -94,6 +95,22 @@ export class MaterialController {
     }
 
     return data;
+  }
+
+  /**
+   * Get Suggest Material Code
+   */
+  @ApiOperation({ operationId: "suggestCode" })
+  @ApiOkResponse({
+    description: "The suggest material code for input type.",
+    type: SuggestCodeResponse,
+  })
+  @Get("@suggestCode")
+  async suggestCode(
+    @Query() query: SuggestCodeDto,
+  ): Promise<SuggestCodeResponse> {
+    const code = await this.materialService.generateCode(query);
+    return { code };
   }
 
   /**

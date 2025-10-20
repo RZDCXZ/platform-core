@@ -373,6 +373,10 @@ export type CreateMaterialDto = {
      * 规格描述
      */
     description?: string;
+    /**
+     * 物料号
+     */
+    code?: string;
 };
 
 export type CreateMIITLicenseDto = {
@@ -1271,7 +1275,7 @@ export type MaterialTexture = 'AAA' | 'ABS' | 'PES' | 'PPC' | 'LIB' | 'ALM' | 'S
 /**
  * 物料分类
  */
-export type MaterialType = 'FG' | 'EC' | 'FT' | 'DA' | 'BP' | 'AP' | 'PM' | 'PD' | 'AA';
+export type MaterialType = '1101' | '1201' | '1301' | '1401' | '2101' | '2102' | '2103' | '2104' | '2201' | '2202' | '2203' | '2301' | '2302' | '2303' | '2304' | '2401' | '2501' | '3101' | '3102' | '3103' | '3104' | '3105' | '3201' | '3202' | '3203' | '3204' | '3205' | '3301' | '3302' | '3303' | '3304' | '3305' | '3306' | '3307' | '3401' | '3501' | '4101' | '4102' | '4103' | '4104' | '5101';
 
 export type MediaAssets = {
     /**
@@ -1825,6 +1829,13 @@ export type StockTxnStatus = 'CREATED' | 'WORKING_INPROGRESS' | 'COMPLETED';
  * 类型
  */
 export type StockTxnType = 'INBOUND' | 'OUTBOUND';
+
+export type SuggestCodeResponse = {
+    /**
+     * 物料号
+     */
+    code: string;
+};
 
 export type Supplier = {
     /**
@@ -3745,6 +3756,19 @@ export type ListMaterialsData = {
 export type ListMaterialsResponse = (Array<Material>);
 
 export type ListMaterialsError = unknown;
+
+export type SuggestCodeData = {
+    query: {
+        /**
+         * 物料分类
+         */
+        type: MaterialType;
+    };
+};
+
+export type SuggestCodeResponse2 = (SuggestCodeResponse);
+
+export type SuggestCodeError = unknown;
 
 export type GetMaterialData = {
     path: {

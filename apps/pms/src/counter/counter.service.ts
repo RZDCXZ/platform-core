@@ -25,4 +25,23 @@ export class CounterService {
       .exec();
     return updatedCounter.count;
   }
+
+  async getCounter({ name }: IncrementCounterDto): Promise<number> {
+    const counter = await this.counterModel.findOne({ name });
+    return counter?.count ?? 0;
+  }
+
+  async conditionalIncrement({
+    name,
+    expectedCount,
+  }: {
+    name: string;
+    expectedCount: number;
+  }): Promise<void> {
+    await this.counterModel.findOneAndUpdate(
+      { name, count: expectedCount }, // 只在 count 匹配时更新
+      { $inc: { count: 1 } },
+      { new: true }, // 返回更新后的文档
+    );
+  }
 }

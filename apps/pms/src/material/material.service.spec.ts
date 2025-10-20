@@ -15,10 +15,12 @@ import {
 } from "./entities/material.entity";
 import { MaterialService } from "./material.service";
 
+const MockedMaterialType = MaterialType.PT_PRODUCT_WITH_PACKAGING;
+
 const mockMaterial = (name: string): CreateMaterialDto => ({
   name,
   description: "Test Material Description",
-  type: MaterialType.AA,
+  type: MockedMaterialType,
   picture: "https://picsum.photos/200",
   texture: MaterialTexture.AAA,
   color: MaterialColor.A,
@@ -138,7 +140,7 @@ describe("MaterialService", () => {
 
       const material3 = await materialService.upsert({
         name: "updated name",
-        code: "xxxxxx",
+        code: `${MockedMaterialType}9999`,
       });
       expect(material3).toBeNull();
     });
@@ -164,61 +166,60 @@ describe("MaterialService", () => {
     });
   });
 
-  // describe("generateCode", () => {
-  //   it("should generate a code", async () => {
-  //     for (let i = 0; i < 30; i++) {
-  //       await materialService.generateCode({
-  //         type: MaterialType.AA,
-  //         texture: MaterialTexture.AAA,
-  //         color: MaterialColor.A,
-  //         week: 1,
-  //       });
-  //     }
-  //     const code1 = await materialService.generateCode({
-  //       type: MaterialType.AA,
-  //       texture: MaterialTexture.AAA,
-  //       color: MaterialColor.A,
-  //       week: 1,
-  //     });
-  //     expect(code1).toBeDefined();
-  //     expect(code1).toBe("YW1-AAAAAA-001031");
+  describe("generateCode", () => {
+    it("should generate a code", async () => {
+      const code = await materialService.generateCode({
+        type: MockedMaterialType,
+      });
+      expect(code).toBeDefined();
+      expect(code.slice(0, 4)).toBe(MockedMaterialType);
+      expect(code.slice(4, 8)).toBe("0001");
+    });
 
-  //     const code2 = await materialService.generateCode({
-  //       type: MaterialType.DA,
-  //       texture: MaterialTexture.ALM,
-  //       color: MaterialColor.E,
-  //       week: 2,
-  //     });
-  //     expect(code2).toBeDefined();
-  //     expect(code2).toBe("YW1-DAALME-002001");
-  //   });
+    it("should generate the next incremental material code", async () => {
+      const toBeCreated1 = mockMaterial("111");
+      const material1 = await materialService.create(toBeCreated1);
+      const code1 = material1.code;
+      expect(code1).toBeDefined();
+      const code2 = await materialService.generateCode({
+        type: MockedMaterialType,
+      });
+      expect(code1.slice(0, 4)).toEqual(code2.slice(0, 4));
+      expect(Number(code2.slice(4, 8))).toEqual(Number(code1.slice(4, 8)) + 1);
+      const toBeCreated2 = mockMaterial("222");
+      await materialService.create({
+        ...toBeCreated2,
+        code: code2,
+      });
+      const toBeCreated3 = mockMaterial("333");
+      await materialService.create({
+        ...toBeCreated3,
+        code: "11010003",
+      });
 
-  //   it("should throw exception while over weekly limit", async () => {
-  //     await Promise.all(
-  //       range(999).map(async () =>
-  //         materialService.generateCode({
-  //           type: MaterialType.AA,
-  //           texture: MaterialTexture.AAA,
-  //           color: MaterialColor.A,
-  //           week: 1,
-  //         }),
-  //       ),
-  //     );
-  //     try {
-  //       await materialService.generateCode({
-  //         type: MaterialType.AA,
-  //         texture: MaterialTexture.AAA,
-  //         color: MaterialColor.A,
-  //         week: 1,
-  //       });
-  //     } catch (error) {
-  //       // @ts-expect-error 历史遗留问题，暂时忽略
-  //       expect(error.message).toBe(
-  //         "The quantity of materials exceeds the weekly limit.",
-  //       );
-  //     }
-  //   });
-  // });
+      const code4 = await materialService.generateCode({
+        type: MockedMaterialType,
+      });
+      expect(Number(code4.slice(4, 8))).toBe(4);
+    });
+
+    it("should throw error of over limit", async () => {
+      await counterModel.findOneAndUpdate(
+        {
+          name: `${Material.name}-type-${MockedMaterialType}`,
+        },
+        { count: 9999 },
+        { new: true, upsert: true },
+      );
+      try {
+        await materialService.generateCode({ type: MockedMaterialType });
+      } catch (error: any) {
+        expect(error.message).toBe(
+          "All material codes for this type are occupied.",
+        );
+      }
+    });
+  });
 
   describe("addBomItem", () => {
     it("should add a bom item", async () => {
