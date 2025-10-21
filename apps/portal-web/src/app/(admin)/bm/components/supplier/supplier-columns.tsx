@@ -5,6 +5,7 @@ import { useMemo } from "react";
 
 import {
   createColumnHelper,
+  EditableCellInput,
   TableAction,
   TableActions,
 } from "@/components/data-table";
@@ -12,6 +13,7 @@ import type { Supplier } from "@/features/supplier";
 import { usePermission } from "@/hooks/use-permission";
 import { permissions } from "@/lib/route";
 
+import { editSupplierSchema } from "./schema";
 import { useSupplier } from "./use-supplier";
 
 const columnHelper = createColumnHelper<Supplier>();
@@ -22,11 +24,30 @@ export const useSupplierColumns = () => {
     requiredPermissions: [permissions.bm.supplier.delete],
   });
 
+  const { handleUpdateSupplier } = useSupplier();
   const columns = useMemo(
     () => [
       columnHelper.accessor("name", {
         id: "name",
         header: "供应商名",
+        meta: { inlineEditing: true },
+        cell: ({ cell, row, table }) => (
+          <EditableCellInput
+            columnId="name"
+            rowIndex={row.index}
+            table={table}
+            schema={editSupplierSchema.shape.name}
+            updateField={({ columnId, value }) =>
+              handleUpdateSupplier(row.original.id, columnId, value)
+            }
+            value={cell.getValue()}
+            editorProps={{
+              classNames: {
+                input: "field-sizing-content",
+              },
+            }}
+          />
+        ),
       }),
       ...(canDelete
         ? [
@@ -54,7 +75,7 @@ export const useSupplierColumns = () => {
           ]
         : []),
     ],
-    [showDeleteConfirm, canDelete],
+    [showDeleteConfirm, canDelete, handleUpdateSupplier],
   );
 
   return { columns };

@@ -2,7 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 
-import { ListSupplierQuery, deleteSupplier, listSuppliers } from "@/features/supplier";
+import { supplierErrCodes } from "@/constants";
+import {
+  ListSupplierQuery,
+  UpdateSupplierDto,
+  deleteSupplier,
+  listSuppliers,
+  updateSupplier,
+} from "@/features/supplier";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
@@ -25,5 +32,17 @@ export const deleteSupplierAction = makeAction(
   },
   {
     permission: { requiredPermissions: [permissions.bm.supplier.delete] },
+  },
+);
+
+export const updateSupplierAction = makeAction(
+  async (id: string, supplier: UpdateSupplierDto) => {
+    const res = await updateSupplier(id, supplier);
+    revalidatePath(routes.apps.bm.index.path, "layout");
+    return res;
+  },
+  {
+    permission: { requiredPermissions: [permissions.bm.supplier.edit] },
+    customErrorCodes: supplierErrCodes,
   },
 );

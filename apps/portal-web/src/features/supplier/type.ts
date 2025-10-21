@@ -16,11 +16,15 @@ export interface ListSupplierQuery {
   createAt_gte?: Date;
   createAt_lt?: Date;
   createAt_lte?: Date;
-  id?: Array<(string)>;
+  id?: Array<string>;
   name?: string;
   name_like?: string;
   updateAt_gt?: Date;
   updateAt_gte?: Date;
   updateAt_lt?: Date;
   updateAt_lte?: Date;
+}
+
+export interface UpdateSupplierDto {
+  name?: string;
 }

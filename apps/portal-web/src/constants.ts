@@ -100,3 +100,6 @@ export const messageErrCodes: Record<string, string> = {
   DUPLICATE: "数据重复",
   RECIPIENT_MISSING_CONTACT_INFO: "接收人缺少必要的联系方式（手机号或邮箱）",
 };
+export const supplierErrCodes: Record<string, string> = {
+  DUPLICATE_NAME: "供应商名不可重复",
+};

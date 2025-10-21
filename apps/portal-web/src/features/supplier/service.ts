@@ -3,10 +3,10 @@ import { IResponsePaginated } from "@/types/actions";
 
 import { toSupplier } from "./dto";
 
-import type { ListSupplierQuery, Supplier } from "./type";
+import type { ListSupplierQuery, Supplier, UpdateSupplierDto } from "./type";
 
 export async function listSuppliers(
-  query: ListSupplierQuery = {}
+  query: ListSupplierQuery = {},
 ): Promise<IResponsePaginated<Supplier>> {
   const { limit, offset, sort, ...filter } = query;
   const res = await pms.listSupplier({
@@ -29,6 +29,19 @@ export async function deleteSupplier(id: string): Promise<void> {
     path: {
       supplierId: id,
     },
+  });
+  return res.data;
+}
+
+export async function updateSupplier(
+  id: string,
+  supplier: UpdateSupplierDto,
+): Promise<Supplier> {
+  const res = await pms.updateSupplier({
+    path: {
+      supplierId: id,
+    },
+    body: supplier,
   });
   return res.data;
 }

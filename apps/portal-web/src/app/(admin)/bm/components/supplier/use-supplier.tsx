@@ -6,7 +6,11 @@ import type { Supplier } from "@/features/supplier";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 
-import { deleteSupplierAction, listSuppliersAction } from "./action";
+import {
+  deleteSupplierAction,
+  listSuppliersAction,
+  updateSupplierAction,
+} from "./action";
 
 interface SupplierContextValue {
   suppliers: Supplier[];
@@ -16,6 +20,11 @@ interface SupplierContextValue {
   setToBeDeleteSupplier: (supplier?: Supplier) => void;
   showDeleteConfirm: (supplier?: Supplier) => void;
   handleDelete: () => Promise<void>;
+  handleUpdateSupplier: (
+    id: string,
+    columnId: string,
+    value: unknown,
+  ) => Promise<void>;
 }
 
 const useHook = (): SupplierContextValue => {
@@ -58,6 +67,29 @@ const useHook = (): SupplierContextValue => {
     }
   }, [refresh, toBeDeleteSupplier, toaster]);
 
+  const handleUpdateSupplier = async (
+    id: string,
+    columnId: string,
+    value: unknown,
+  ) => {
+    try {
+      const response = await updateSupplierAction(id, {
+        [columnId]: value,
+      });
+      if (response.success) {
+        toaster.success("供应商列表更新成功");
+      } else if (response.errors) {
+        const errorMessages = Object.values(response.errors);
+        const errorMessage = errorMessages[0] || "供应商列表更新失败";
+        toaster.error(errorMessage);
+      } else {
+        toaster.error(response.message || "供应商列表更新失败");
+      }
+    } catch {
+      toaster.error("更新失败，请重试");
+    }
+  };
+
   return {
     suppliers,
     loading,
@@ -66,6 +98,7 @@ const useHook = (): SupplierContextValue => {
     setToBeDeleteSupplier,
     showDeleteConfirm,
     handleDelete,
+    handleUpdateSupplier,
   };
 };
 
