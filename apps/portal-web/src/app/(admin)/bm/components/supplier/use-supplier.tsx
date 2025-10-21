@@ -25,6 +25,8 @@ interface SupplierContextValue {
     columnId: string,
     value: unknown,
   ) => Promise<void>;
+  showCreateModal: boolean;
+  setShowCreateModal: (show: boolean) => void;
 }
 
 const useHook = (): SupplierContextValue => {
@@ -33,6 +35,7 @@ const useHook = (): SupplierContextValue => {
   const [toBeDeleteSupplier, setToBeDeleteSupplier] = useState<
     Supplier | undefined
   >();
+  const [showCreateModal, setShowCreateModal] = useState(false);
   const toaster = useToast();
 
   const refresh = useCallback(async () => {
@@ -99,6 +102,8 @@ const useHook = (): SupplierContextValue => {
     showDeleteConfirm,
     handleDelete,
     handleUpdateSupplier,
+    showCreateModal,
+    setShowCreateModal,
   };
 };
 

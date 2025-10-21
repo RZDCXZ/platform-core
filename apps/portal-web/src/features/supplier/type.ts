@@ -25,6 +25,10 @@ export interface ListSupplierQuery {
   updateAt_lte?: Date;
 }
 
+export interface CreateSupplierDto {
+  name: string;
+}
+
 export interface UpdateSupplierDto {
   name?: string;
 }

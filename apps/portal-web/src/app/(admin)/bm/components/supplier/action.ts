@@ -5,7 +5,9 @@ import { revalidatePath } from "next/cache";
 import { supplierErrCodes } from "@/constants";
 import {
   ListSupplierQuery,
+  CreateSupplierDto,
   UpdateSupplierDto,
+  createSupplier,
   deleteSupplier,
   listSuppliers,
   updateSupplier,
@@ -22,6 +24,20 @@ export const listSuppliersAction = makeAction(
     return res.result;
   },
   { permission: { requiredPermissions: [permissions.bm.supplier.view] } },
+);
+
+export const createSupplierAction = makeAction(
+  async (supplier: CreateSupplierDto, isRevalidate = true) => {
+    const res = await createSupplier(supplier);
+    if (isRevalidate) {
+      revalidatePath(routes.apps.bm.index.path, "layout");
+    }
+    return res;
+  },
+  {
+    permission: { requiredPermissions: [permissions.bm.supplier.create] },
+    customErrorCodes: supplierErrCodes,
+  },
 );
 
 export const deleteSupplierAction = makeAction(
