@@ -104,6 +104,7 @@ export interface Material {
   code: string;
   week: number;
   description?: string;
+  remark?: string;
   bom: Array<BomItem>;
   resources: Array<MaterialResource>;
 }
@@ -137,4 +138,5 @@ export interface UpdateMaterialDto {
   picture?: string;
   archived?: boolean;
   archiveAt?: Date;
+  remark?: string;
 }

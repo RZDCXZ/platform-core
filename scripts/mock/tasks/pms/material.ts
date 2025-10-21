@@ -115,6 +115,7 @@ export const cookMaterials = async (count = 50) => {
             week: random(0, 999),
             description:
               "规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述",
+            remark: faker.lorem.sentence(),
             archived,
             archiveAt: archived ? faker.date.recent() : undefined,
           },

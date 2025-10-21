@@ -374,6 +374,10 @@ export type CreateMaterialDto = {
      */
     description?: string;
     /**
+     * 备注
+     */
+    remark?: string;
+    /**
      * 物料号
      */
     code?: string;
@@ -1221,6 +1225,10 @@ export type Material = {
      */
     description?: string;
     /**
+     * 备注
+     */
+    remark?: string;
+    /**
      * subschema 和 nested path 区别
      * https://mongoosejs.com/docs/subdocs.html#altsyntax
      */
@@ -2030,6 +2038,10 @@ export type UpdateMaterialDto = {
      * 归档时间
      */
     archiveAt?: Date;
+    /**
+     * 备注
+     */
+    remark?: string;
 };
 
 export type UpdateMaterialResourceDto = {

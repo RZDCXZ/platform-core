@@ -471,6 +471,14 @@ export class MaterialDoc {
   description?: string;
 
   /**
+   * 备注
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  remark?: string;
+
+  /**
    * subschema 和 nested path 区别
    * https://mongoosejs.com/docs/subdocs.html#altsyntax
    */

@@ -144,11 +144,21 @@ export const useMaterialColumns = () => {
         maxSize: 320,
         cell: () => <div className="text-muted-foreground">暂未实现</div>,
       }),
-      columnHelper.display({
+      columnHelper.accessor("remark", {
         id: "remark",
         header: "备注",
         meta: { tabs: ["base-info"] },
-        cell: () => <div className="text-muted-foreground">暂未实现</div>,
+        cell: ({ row, getValue, table }) => (
+          <EditableCellTextarea
+            columnId="remark"
+            rowIndex={row.index}
+            schema={editMaterialSchema.shape.remark}
+            title="备注"
+            table={table}
+            updateField={handleUpdateMaterial}
+            value={getValue() || ""}
+          />
+        ),
       }),
       columnHelper.display({
         id: "resource-count",

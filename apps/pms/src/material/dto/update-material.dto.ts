@@ -9,5 +9,6 @@ export class UpdateMaterialDto extends PartialType(
     "picture",
     "archived",
     "archiveAt",
+    "remark",
   ]),
 ) {}

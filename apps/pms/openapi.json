@@ -1,5 +1,5 @@
 {
-  "hash": "f5c09cccb16e7bacc48bd7a44011f01a74c73665d47a12fc594680c50429777d",
+  "hash": "6659493cf2d701f4f89eec290cc79d91f317ade855f35664fdf86ba91829f760",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -10697,6 +10697,10 @@
             "type": "string",
             "description": "规格描述"
           },
+          "remark": {
+            "type": "string",
+            "description": "备注"
+          },
           "code": {
             "type": "string",
             "description": "物料号"
@@ -10813,6 +10817,10 @@
             "type": "string",
             "description": "规格描述"
           },
+          "remark": {
+            "type": "string",
+            "description": "备注"
+          },
           "bom": {
             "description": "subschema 和 nested path 区别\nhttps://mongoosejs.com/docs/subdocs.html#altsyntax",
             "type": "array",
@@ -10917,6 +10925,10 @@
             "format": "date-time",
             "type": "string",
             "description": "归档时间"
+          },
+          "remark": {
+            "type": "string",
+            "description": "备注"
           }
         }
       },

@@ -44,6 +44,7 @@ export function toMaterial(material: BaseMaterial): Material {
     code: material.code,
     week: material.week,
     description: material.description,
+    remark: material.remark,
     bom: material.bom?.map(toBomItem) ?? [],
     resources: material.resources?.map(toMaterialResource) ?? [],
   };
