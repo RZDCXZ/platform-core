@@ -7,6 +7,7 @@ import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import { MaterialTable } from "./material-table";
+import ResourceDrawer from "./resource/resource-drawer";
 import { MaterialProvider } from "./use-material";
 
 import type { Metadata } from "next";
@@ -58,6 +59,7 @@ export default async function Page(props: {
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <MaterialTable />
+          <ResourceDrawer />
         </div>
       </MaterialProvider>
     </div>

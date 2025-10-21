@@ -6,4 +6,12 @@ export const editMaterialSchema = z.object({
   description: z.string().optional(),
 });
 
+// 资源编辑
+export const editMaterialResourceSchema = z.object({
+  url: z.string().optional(),
+});
+
 export type EditMaterialSchemaType = z.infer<typeof editMaterialSchema>;
+export type EditMaterialResourceSchemaType = z.infer<
+  typeof editMaterialResourceSchema
+>;

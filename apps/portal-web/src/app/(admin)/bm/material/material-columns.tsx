@@ -1,7 +1,7 @@
 "use client";
 
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Archive, Trash2 } from "lucide-react";
+import { Archive, Eye, Trash2 } from "lucide-react";
 import { useMemo } from "react";
 
 import {
@@ -22,7 +22,12 @@ import { useMaterial } from "./use-material";
 const columnHelper = createColumnHelper<Material>();
 
 export const useMaterialColumns = () => {
-  const { currentTab, handleUpdateMaterial } = useMaterial();
+  const {
+    currentTab,
+    handleUpdateMaterial,
+    setOpenDrawer,
+    setCurrentMaterial,
+  } = useMaterial();
 
   const { hasPermission: canArchive } = usePermission({
     requiredPermissions: [permissions.bm.material.archive],
@@ -39,7 +44,7 @@ export const useMaterialColumns = () => {
         header: "物料名称",
         meta: {
           fixed: "left",
-          tabs: ["base-info"],
+          tabs: ["base-info", "resource"],
           inlineEditing: true,
         },
         maxSize: 240,
@@ -68,7 +73,7 @@ export const useMaterialColumns = () => {
       columnHelper.accessor("picture", {
         id: "picture",
         header: "物料图片",
-        meta: { tabs: ["base-info"] },
+        meta: { tabs: ["base-info", "resource"] },
         cell: ({ row, table }) => (
           <EditableCellUpload
             columnId="picture"
@@ -145,6 +150,32 @@ export const useMaterialColumns = () => {
         meta: { tabs: ["base-info"] },
         cell: () => <div className="text-muted-foreground">暂未实现</div>,
       }),
+      columnHelper.display({
+        id: "resource-count",
+        header: "资源数量",
+        meta: { tabs: ["resource"] },
+        cell: ({ row }) => <div>{row.original.resources?.length ?? 0}</div>,
+      }),
+      columnHelper.display({
+        id: "resource-actions",
+        header: "操作",
+        meta: { fixed: "right", tabs: ["resource"] },
+        cell: ({ row }) => {
+          const actions: TableAction<Material>[] = [
+            {
+              type: "button",
+              label: "查看",
+              icon: Eye,
+              permissions: [permissions.bm.material.view],
+              handler: (material: Material) => {
+                setCurrentMaterial(material);
+                setOpenDrawer(true);
+              },
+            },
+          ];
+          return <TableActions actions={actions} data={row.original} />;
+        },
+      }),
       ...(canArchive || canDelete
         ? [
             columnHelper.display({
@@ -175,6 +206,7 @@ export const useMaterialColumns = () => {
           ]
         : []),
     ],
+       // eslint-disable-next-line react-hooks/exhaustive-deps -- 函数不依赖外部状态
     [handleUpdateMaterial, canArchive, canDelete],
   );
 

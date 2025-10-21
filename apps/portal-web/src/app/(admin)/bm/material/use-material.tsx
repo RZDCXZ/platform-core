@@ -30,6 +30,8 @@ const useHook = ({
   const currentTab = searchParams.get("tab") || "base-info";
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState(false);
+  const [openDrawer, setOpenDrawer] = useState<boolean>(false);
+  const [currentMaterial, setCurrentMaterial] = useState<Material | null>(null);
 
   const searchList = useSearchList({
     defaultValues: {},
@@ -69,6 +71,10 @@ const useHook = ({
     currentTab,
     handleUpdateMaterial,
     isLoading,
+    openDrawer,
+    setOpenDrawer,
+    currentMaterial,
+    setCurrentMaterial,
   };
 };
 
