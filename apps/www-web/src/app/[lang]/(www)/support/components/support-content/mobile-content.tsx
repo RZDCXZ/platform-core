@@ -30,7 +30,7 @@ function FaqContainerWithMobile({
       {({ open }) => (
         <>
           <Disclosure.Button className="group flex w-full items-center justify-between">
-            <span className="w-4/5 text-left text-[0.9em] font-bold leading-[1.3em]">
+            <span className="w-4/5 text-left text-[0.9em] font-bold leading-[1.3em] break-words">
               {title}
             </span>
             <ChevronDownIcon className={`size-5 ${open && "rotate-180"}`} />
@@ -49,14 +49,14 @@ function FaqContainerWithMobile({
                   <div className="flex items-center justify-start text-[#2CADE4]">
                     <div className="size-2 rounded-full bg-[#2CADE4]" />
                     <div className="w-2" />
-                    <div className="text-[0.7em] font-semibold leading-[1.5em]">
+                    <div className="text-[0.7em] font-semibold leading-[1.5em] break-words flex-1">
                       {faq.question}
                     </div>
                   </div>
                   <div className="h-2" />
                   <div>
                     <pre
-                      className={`${lang === "en" ? "font-poppins" : "font-sans"} w-full break-words text-[0.7em] font-normal leading-[1.5em]`}
+                      className={`${lang === "en" ? "font-poppins" : "font-sans"} w-full break-words whitespace-pre-wrap text-[0.7em] font-normal leading-[1.5em]`}
                     >
                       {faq.answer}
                     </pre>

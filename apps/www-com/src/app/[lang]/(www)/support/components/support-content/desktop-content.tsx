@@ -36,7 +36,7 @@ function FaqContainer({
           >
             <div className="h-8" />
             <div className="flex w-full items-center justify-between">
-              <div className="cursor-pointer text-[1em] font-medium leading-[1.2em]">
+              <div className="cursor-pointer text-[1em] font-medium leading-[1.2em] break-words flex-1 min-w-0">
                 {title}
               </div>
               {open ? (
@@ -61,12 +61,12 @@ function FaqContainer({
                   <div className="flex items-center justify-start text-[16px] font-medium leading-[24px] text-[#2CADE4]">
                     <div className="size-2 rounded-full bg-[#2CADE4]" />
                     <div className="w-2" />
-                    <div>{faq.question}</div>
+                    <div className="break-words flex-1">{faq.question}</div>
                   </div>
                   <div className="h-2" />
                   <div>
                     <pre
-                      className={`${lang === "en" ? "font-poppins" : "font-sans"} w-full break-words text-base font-normal leading-6`}
+                      className={`${lang === "en" ? "font-poppins" : "font-sans"} w-full break-words whitespace-pre-wrap text-base font-normal leading-6`}
                     >
                       {faq.answer}
                     </pre>
