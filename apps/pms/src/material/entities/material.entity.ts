@@ -7,13 +7,10 @@ import {
   IsDate,
   IsDefined,
   IsEnum,
-  IsInt,
   IsNotEmpty,
   IsOptional,
   IsString,
   Matches,
-  Max,
-  Min,
   registerDecorator,
   Validate,
   ValidateNested,
@@ -453,14 +450,13 @@ export class MaterialDoc {
   color: MaterialColor;
 
   /**
-   * 周次
+   * 周次日期
    */
-  @IsNotEmpty()
-  @IsInt()
-  @Max(999)
-  @Min(0)
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
   @Prop()
-  week: number;
+  week?: Date;
 
   /**
    * 规格描述

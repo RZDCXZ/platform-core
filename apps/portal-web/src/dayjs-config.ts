@@ -6,6 +6,7 @@ import localizedFormat from "dayjs/plugin/localizedFormat";
 import relativeTime from "dayjs/plugin/relativeTime";
 import timezone from "dayjs/plugin/timezone";
 import utc from "dayjs/plugin/utc";
+import weekOfYear from "dayjs/plugin/weekOfYear";
 
 import type { Dayjs } from "dayjs";
 
@@ -18,6 +19,7 @@ extend(isSameOrAfter);
 extend(isSameOrBefore);
 extend(timezone);
 extend(localizedFormat);
+extend(weekOfYear);
 
 dayjs.tz.setDefault("Asia/Shanghai");
 locale("zh-cn");

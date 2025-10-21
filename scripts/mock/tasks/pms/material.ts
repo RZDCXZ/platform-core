@@ -112,7 +112,7 @@ export const cookMaterials = async (count = 50) => {
             type: faker.helpers.arrayElement(Object.values(MaterialType)),
             texture: faker.helpers.arrayElement(Object.values(MaterialTexture)),
             color: faker.helpers.arrayElement(Object.values(MaterialColor)),
-            week: random(0, 999),
+            week: faker.date.recent({ days: 365 }),
             description:
               "规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述",
             remark: faker.lorem.sentence(),

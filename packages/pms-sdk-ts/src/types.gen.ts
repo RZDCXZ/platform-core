@@ -366,9 +366,9 @@ export type CreateMaterialDto = {
      */
     name: string;
     /**
-     * 周次
+     * 周次日期
      */
-    week: number;
+    week?: Date;
     /**
      * 规格描述
      */
@@ -1217,9 +1217,9 @@ export type Material = {
      */
     code: string;
     /**
-     * 周次
+     * 周次日期
      */
-    week: number;
+    week?: Date;
     /**
      * 规格描述
      */
@@ -5467,6 +5467,9 @@ export const MaterialModelResponseTransformer: MaterialModelResponseTransformer 
     }
     if (data?.archiveAt) {
         data.archiveAt = new Date(data.archiveAt);
+    }
+    if (data?.week) {
+        data.week = new Date(data.week);
     }
     if (Array.isArray(data?.resources)) {
         data.resources.forEach(MaterialResourceModelResponseTransformer);

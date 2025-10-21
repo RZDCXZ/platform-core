@@ -13,6 +13,7 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import dayjs from "@/dayjs-config";
 import type { Material } from "@/features/material";
 import { usePermission } from "@/hooks/use-permission";
 import { permissions } from "@/lib/route";
@@ -117,11 +118,17 @@ export const useMaterialColumns = () => {
         meta: { tabs: ["base-info"] },
         cell: () => <div className="text-muted-foreground">暂未实现</div>,
       }),
-      columnHelper.display({
+      columnHelper.accessor("week", {
         id: "week",
         header: "周次日期",
         meta: { tabs: ["base-info"] },
-        cell: () => <div className="text-muted-foreground">暂未实现</div>,
+        cell: ({ cell }) => {
+          const date = cell.getValue();
+          if (!date) return <div className="text-muted-foreground">-</div>;
+          const formatted = dayjs(date).format("YYYY-MM-DD");
+          const weekNum = dayjs(date).week();
+          return <div>{`${formatted} ${weekNum}周`}</div>;
+        },
       }),
       columnHelper.accessor("description", {
         id: "description",

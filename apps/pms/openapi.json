@@ -1,5 +1,5 @@
 {
-  "hash": "6659493cf2d701f4f89eec290cc79d91f317ade855f35664fdf86ba91829f760",
+  "hash": "87aea9273bc99ddc8845983eb2507a27d74d1f13f9a519df8cd3f6b88e7f886d",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -10690,8 +10690,9 @@
             "description": "物料名"
           },
           "week": {
-            "type": "number",
-            "description": "周次"
+            "format": "date-time",
+            "type": "string",
+            "description": "周次日期"
           },
           "description": {
             "type": "string",
@@ -10710,8 +10711,7 @@
           "type",
           "texture",
           "color",
-          "name",
-          "week"
+          "name"
         ]
       },
       "MaterialResource": {
@@ -10810,8 +10810,9 @@
             "description": "物料号"
           },
           "week": {
-            "type": "number",
-            "description": "周次"
+            "format": "date-time",
+            "type": "string",
+            "description": "周次日期"
           },
           "description": {
             "type": "string",
@@ -10843,7 +10844,6 @@
           "id",
           "name",
           "code",
-          "week",
           "bom",
           "resources"
         ]

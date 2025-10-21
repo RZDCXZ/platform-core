@@ -24,7 +24,7 @@ const mockMaterial = (name: string): CreateMaterialDto => ({
   picture: "https://picsum.photos/200",
   texture: MaterialTexture.AAA,
   color: MaterialColor.A,
-  week: 0,
+  week: new Date(),
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-material-test`;
