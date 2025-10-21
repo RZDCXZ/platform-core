@@ -90,7 +90,7 @@ export type MaterialType =
 
 export interface Material {
   type: MaterialType;
-  texture: MaterialTexture;
+  texture?: MaterialTexture | null;
   color: MaterialColor;
   id: string;
   createAt?: Date;
@@ -139,4 +139,5 @@ export interface UpdateMaterialDto {
   archived?: boolean;
   archiveAt?: Date;
   remark?: string;
+  texture?: MaterialTexture | null;
 }

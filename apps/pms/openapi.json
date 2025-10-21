@@ -1,5 +1,5 @@
 {
-  "hash": "87aea9273bc99ddc8845983eb2507a27d74d1f13f9a519df8cd3f6b88e7f886d",
+  "hash": "a0874e70ec453a1ca7a7902b2ef0a78676aad6c3db4097fac7e36f52aac48f77",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -10667,6 +10667,7 @@
             "$ref": "#/components/schemas/MaterialType"
           },
           "texture": {
+            "nullable": true,
             "$ref": "#/components/schemas/MaterialTexture"
           },
           "color": {
@@ -10709,7 +10710,6 @@
         },
         "required": [
           "type",
-          "texture",
           "color",
           "name"
         ]
@@ -10761,6 +10761,7 @@
             "$ref": "#/components/schemas/MaterialType"
           },
           "texture": {
+            "nullable": true,
             "$ref": "#/components/schemas/MaterialTexture"
           },
           "color": {
@@ -10839,7 +10840,6 @@
         },
         "required": [
           "type",
-          "texture",
           "color",
           "id",
           "name",
@@ -10905,6 +10905,10 @@
       "UpdateMaterialDto": {
         "type": "object",
         "properties": {
+          "texture": {
+            "nullable": true,
+            "$ref": "#/components/schemas/MaterialTexture"
+          },
           "description": {
             "type": "string",
             "description": "规格描述"

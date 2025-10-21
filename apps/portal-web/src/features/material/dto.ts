@@ -2,9 +2,27 @@ import {
   Material as BaseMaterial,
   BomItem as BaseBomItem,
   MaterialResource as BaseMaterialResource,
+  MaterialTexture,
 } from "@haivivi/pms-sdk-ts-fetch";
 
 import { Material, BomItem, MaterialResource } from "./type";
+
+const textureName: Record<MaterialTexture, string> = {
+  AAA: "未指定",
+  ABS: "ABS塑料",
+  PES: "聚酯纤维布",
+  PPC: "PP棉",
+  LIB: "锂电池",
+  ALM: "铝合金",
+  SLC: "硅胶",
+  NLP: "无铅涂料",
+  NYL: "尼龙材料",
+  PVC: "PVC包装膜",
+  PPR: "纸",
+  STK: "贴纸",
+};
+
+export const toTextureName = (texture: MaterialTexture) => textureName[texture];
 
 export function toBomItem(bomItem: BaseBomItem): BomItem {
   return {
@@ -49,3 +67,18 @@ export function toMaterial(material: BaseMaterial): Material {
     resources: material.resources?.map(toMaterialResource) ?? [],
   };
 }
+
+export const textureOptions = [
+  { label: toTextureName("AAA"), value: "AAA" },
+  { label: toTextureName("ABS"), value: "ABS" },
+  { label: toTextureName("PES"), value: "PES" },
+  { label: toTextureName("PPC"), value: "PPC" },
+  { label: toTextureName("LIB"), value: "LIB" },
+  { label: toTextureName("ALM"), value: "ALM" },
+  { label: toTextureName("SLC"), value: "SLC" },
+  { label: toTextureName("NLP"), value: "NLP" },
+  { label: toTextureName("NYL"), value: "NYL" },
+  { label: toTextureName("PVC"), value: "PVC" },
+  { label: toTextureName("PPR"), value: "PPR" },
+  { label: toTextureName("STK"), value: "STK" },
+];

@@ -347,7 +347,7 @@ export type CreateMarkdownContentDto = {
 
 export type CreateMaterialDto = {
     type: MaterialType;
-    texture: MaterialTexture;
+    texture?: (MaterialTexture) | null;
     color: MaterialColor;
     /**
      * 是否归档
@@ -1174,7 +1174,7 @@ export type MarkdownContent = {
 
 export type Material = {
     type: MaterialType;
-    texture: MaterialTexture;
+    texture?: (MaterialTexture) | null;
     color: MaterialColor;
     /**
      * Entity id
@@ -2018,6 +2018,7 @@ export type UpdateMarkdownContentDto = {
 };
 
 export type UpdateMaterialDto = {
+    texture?: (MaterialTexture) | null;
     /**
      * 规格描述
      */

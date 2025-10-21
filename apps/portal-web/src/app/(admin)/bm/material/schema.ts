@@ -6,6 +6,7 @@ export const editMaterialSchema = z.object({
   description: z.string().optional(),
   remark: z.string().optional(),
   bom: z.array(z.string()).optional(),
+  texture: z.string().nullable().optional(),
 });
 
 // 资源编辑

@@ -428,14 +428,14 @@ export class MaterialDoc {
   /**
    * 物料材质
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsEnum(MaterialTexture)
   @ApiProperty({
     enum: MaterialTexture,
     enumName: "MaterialTexture",
   })
   @Prop()
-  texture: MaterialTexture;
+  texture?: MaterialTexture | null;
 
   /**
    * 物料颜色

@@ -15,6 +15,7 @@ import {
 } from "@/components/data-table";
 import dayjs from "@/dayjs-config";
 import type { Material } from "@/features/material";
+import { textureOptions } from "@/features/material";
 import { usePermission } from "@/hooks/use-permission";
 import { permissions } from "@/lib/route";
 
@@ -109,8 +110,24 @@ export const useMaterialColumns = () => {
       columnHelper.display({
         id: "texture",
         header: "材质",
-        meta: { tabs: ["base-info"] },
-        cell: () => <div className="text-muted-foreground">暂未实现</div>,
+        size: 160,
+        meta: { tabs: ["base-info"], inlineEditing: true },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="texture"
+            editorProps={{
+              allowClear: true,
+              options: textureOptions,
+              searchAble: false,
+              classNames: "w-full text-sm",
+            }}
+            rowIndex={row.index}
+            schema={editMaterialSchema.shape.texture}
+            table={table}
+            updateField={handleUpdateMaterial}
+            value={row.original.texture}
+          />
+        ),
       }),
       columnHelper.display({
         id: "color",

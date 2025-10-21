@@ -54,9 +54,11 @@ const useHook = ({
     setIsLoading(true);
     const material = materials[rowIndex];
     try {
-      const response = await updateMaterialAction(material.id, {
-        [columnId]: value,
-      });
+      const updatePayload =
+        columnId === "texture" && value === ""
+          ? { [columnId]: null }
+          : { [columnId]: value };
+      const response = await updateMaterialAction(material.id, updatePayload);
       if (response.success) {
         toaster.success("物料更新成功");
       } else {
