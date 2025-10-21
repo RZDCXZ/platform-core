@@ -23,6 +23,7 @@ const toQuery = (searchParams: SearchParamsType): ListMaterialQuery => {
     offset: offset,
     limit: limit,
     sort: "-createAt",
+    archived: false,
   };
 };
 

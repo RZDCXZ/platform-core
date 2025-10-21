@@ -31,7 +31,8 @@ const useHook = ({
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const [openDrawer, setOpenDrawer] = useState<boolean>(false);
-  const [currentMaterial, setCurrentMaterial] = useState<Material | null>(null);
+  const [currentMaterial, setCurrentMaterial] =
+    useState<Material | undefined>(undefined);
 
   const searchList = useSearchList({
     defaultValues: {},
@@ -63,7 +64,6 @@ const useHook = ({
       setIsLoading(false);
     }
   };
-
   return {
     ...searchList,
     total,

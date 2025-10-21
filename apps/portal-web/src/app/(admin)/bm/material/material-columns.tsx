@@ -189,7 +189,9 @@ export const useMaterialColumns = () => {
                     label: "存档",
                     icon: Archive,
                     permissions: [permissions.bm.material.archive],
-                    handler: () => {},
+                    handler: (material: Material) => {
+                      setCurrentMaterial(material);
+                    },
                   },
                   {
                     type: "button",
@@ -206,7 +208,7 @@ export const useMaterialColumns = () => {
           ]
         : []),
     ],
-       // eslint-disable-next-line react-hooks/exhaustive-deps -- 函数不依赖外部状态
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 函数不依赖外部状态
     [handleUpdateMaterial, canArchive, canDelete],
   );
 

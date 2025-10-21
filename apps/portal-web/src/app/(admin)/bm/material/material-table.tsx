@@ -6,6 +6,7 @@ import { stringToSortingState } from "@/helpers/search";
 import { usePermission } from "@/hooks/use-permission";
 import { permissions } from "@/lib/route";
 
+import { ArchiveMaterialModal } from "./archive-material";
 import { useMaterialColumns } from "./material-columns";
 import { MaterialTableToolbar } from "./material-table-toolbar";
 import { useMaterial } from "./use-material";
@@ -51,6 +52,7 @@ export function MaterialTable() {
           </div>
         </CardContent>
       </Card>
+      <ArchiveMaterialModal/>
     </>
   );
 }
