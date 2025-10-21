@@ -737,6 +737,14 @@ export type PalAppCreateVirtualDeviceDto = {
      */
     avatar?: string;
     /**
+     * 首次绑定物理设备的时间
+     */
+    firstBindAt?: Date;
+    /**
+     * 解绑物理设备的时间
+     */
+    unbindAt?: Date;
+    /**
      * 角色ID
      */
     characterId?: string;
@@ -757,10 +765,27 @@ export type PalAppCreateVirtualDeviceDto = {
      */
     voiceId?: string;
     /**
+     * aiot 的 gearId
+     */
+    gearId?: string;
+    /**
+     * 设备sn
+     */
+    deviceSn?: string;
+    /**
+     * 总聊天时长
+     */
+    chatMilliSec?: number;
+    /**
+     * 总聊天次数
+     */
+    chatCount?: number;
+    /**
      * 聊天主题 id
      */
     chatTopicId?: string;
     gender?: Gender;
+    permissions?: Array<PalAppVdPermissionType>;
     /**
      * 预设提示词 ID 数组
      */
