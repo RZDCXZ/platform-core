@@ -19,7 +19,12 @@ import { updateMaterialAction } from "./action";
 import { useMaterial } from "./use-material";
 
 export function ArchiveMaterialModal() {
-  const { currentMaterial, setCurrentMaterial } = useMaterial();
+  const {
+    currentMaterial,
+    setCurrentMaterial,
+    archiveModalOpen,
+    setArchiveModalOpen,
+  } = useMaterial();
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -33,6 +38,7 @@ export function ArchiveMaterialModal() {
       });
       if (response.success) {
         toaster.success("物料存档成功");
+        setArchiveModalOpen(false);
         setCurrentMaterial(undefined);
       } else {
         toaster.error(response.message || "物料存档失败");
@@ -45,7 +51,7 @@ export function ArchiveMaterialModal() {
   };
 
   return (
-    <AlertDialog open={!!currentMaterial}>
+    <AlertDialog open={archiveModalOpen}>
       <AlertDialogContent className="bg-card gap-0 p-0">
         <AlertDialogHeader className="border-b-[0.5px] border-[#2222220D] p-5">
           <AlertDialogTitle className="text-sm font-medium">
@@ -68,7 +74,10 @@ export function ArchiveMaterialModal() {
             确定
           </AlertDialogAction>
           <AlertDialogCancel
-            onClick={() => setCurrentMaterial(undefined)}
+            onClick={() => {
+              setArchiveModalOpen(false);
+              setCurrentMaterial(undefined);
+            }}
             className="h-[32px] w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
           >
             <X className="size-4" />

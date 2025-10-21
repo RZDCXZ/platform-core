@@ -17,3 +17,9 @@ export type EditMaterialSchemaType = z.infer<typeof editMaterialSchema>;
 export type EditMaterialResourceSchemaType = z.infer<
   typeof editMaterialResourceSchema
 >;
+
+export const editBomSchema = z.object({
+  quantity: z.coerce.number().min(0, "数量不能小于0"),
+});
+
+export type EditBomSchemaType = z.infer<typeof editBomSchema>;

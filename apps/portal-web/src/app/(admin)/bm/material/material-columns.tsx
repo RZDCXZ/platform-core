@@ -6,6 +6,7 @@ import { useMemo } from "react";
 
 import {
   createColumnHelper,
+  EditableCellCombobox,
   EditableCellInput,
   EditableCellTextarea,
   EditableCellUpload,
@@ -27,6 +28,7 @@ export const useMaterialColumns = () => {
     handleUpdateMaterial,
     setOpenDrawer,
     setCurrentMaterial,
+    setArchiveModalOpen,
   } = useMaterial();
 
   const { hasPermission: canArchive } = usePermission({
@@ -44,7 +46,7 @@ export const useMaterialColumns = () => {
         header: "物料名称",
         meta: {
           fixed: "left",
-          tabs: ["base-info", "resource"],
+          tabs: ["base-info", "resource", "sub-material"],
           inlineEditing: true,
         },
         maxSize: 240,
@@ -73,7 +75,7 @@ export const useMaterialColumns = () => {
       columnHelper.accessor("picture", {
         id: "picture",
         header: "物料图片",
-        meta: { tabs: ["base-info", "resource"] },
+        meta: { tabs: ["base-info", "resource", "sub-material"] },
         cell: ({ row, table }) => (
           <EditableCellUpload
             columnId="picture"
@@ -160,6 +162,39 @@ export const useMaterialColumns = () => {
           />
         ),
       }),
+      columnHelper.accessor("bom", {
+        id: "sub-material-bom",
+        header: "子物料",
+        meta: { tabs: ["sub-material"] },
+        minSize: 600,
+        maxSize: 600,
+        cell: ({ row, table, cell }) => {
+          const bomItems = cell.getValue() || [];
+          const bomOptions = bomItems.map((item) => ({
+            label: item.material.name,
+            value: item.material.id,
+          }));
+          const selectedValues = bomItems.map((item) => item.material.id);
+
+          return (
+            <EditableCellCombobox
+              columnId="bom"
+              editorProps={{
+                options: bomOptions,
+                classNames: "w-full text-sm",
+                placeholder: "请选择子物料",
+                multiple: true,
+                searchAble: true,
+              }}
+              rowIndex={row.index}
+              schema={editMaterialSchema.shape.bom}
+              table={table}
+              updateField={() => {}}
+              value={selectedValues}
+            />
+          );
+        },
+      }),
       columnHelper.display({
         id: "resource-count",
         header: "资源数量",
@@ -167,10 +202,11 @@ export const useMaterialColumns = () => {
         cell: ({ row }) => <div>{row.original.resources?.length ?? 0}</div>,
       }),
       columnHelper.display({
-        id: "resource-actions",
+        id: "drawer-actions",
         header: "操作",
-        meta: { fixed: "right", tabs: ["resource"] },
+        meta: { fixed: "right", tabs: ["sub-material", "resource"] },
         cell: ({ row }) => {
+          const drawerType = currentTab === "sub-material" ? "bom" : "resource";
           const actions: TableAction<Material>[] = [
             {
               type: "button",
@@ -179,7 +215,7 @@ export const useMaterialColumns = () => {
               permissions: [permissions.bm.material.view],
               handler: (material: Material) => {
                 setCurrentMaterial(material);
-                setOpenDrawer(true);
+                setOpenDrawer(drawerType);
               },
             },
           ];
@@ -201,6 +237,7 @@ export const useMaterialColumns = () => {
                     permissions: [permissions.bm.material.archive],
                     handler: (material: Material) => {
                       setCurrentMaterial(material);
+                      setArchiveModalOpen(true);
                     },
                   },
                   {
@@ -219,7 +256,7 @@ export const useMaterialColumns = () => {
         : []),
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 函数不依赖外部状态
-    [handleUpdateMaterial, canArchive, canDelete],
+    [handleUpdateMaterial, canArchive, canDelete, currentTab],
   );
 
   const columnVisibility = useMemo(() => {

@@ -6,8 +6,10 @@ import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
+import BomDrawer from "./bom/bom-drawer";
 import { MaterialTable } from "./material-table";
 import ResourceDrawer from "./resource/resource-drawer";
+import { BomProvider } from "./use-bom";
 import { MaterialProvider } from "./use-material";
 
 import type { Metadata } from "next";
@@ -60,6 +62,9 @@ export default async function Page(props: {
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <MaterialTable />
+          <BomProvider>
+            <BomDrawer />
+          </BomProvider>
           <ResourceDrawer />
         </div>
       </MaterialProvider>

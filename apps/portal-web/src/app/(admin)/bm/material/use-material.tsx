@@ -30,10 +30,13 @@ const useHook = ({
   const currentTab = searchParams.get("tab") || "base-info";
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState(false);
-  const [openDrawer, setOpenDrawer] = useState<boolean>(false);
+  const [openDrawer, setOpenDrawer] = useState<"bom" | "resource" | false>(
+    false,
+  );
   const [currentMaterial, setCurrentMaterial] = useState<Material | undefined>(
     undefined,
   );
+  const [archiveModalOpen, setArchiveModalOpen] = useState(false);
 
   const searchList = useSearchList({
     defaultValues: {},
@@ -76,6 +79,8 @@ const useHook = ({
     setOpenDrawer,
     currentMaterial,
     setCurrentMaterial,
+    archiveModalOpen,
+    setArchiveModalOpen,
   };
 };
 

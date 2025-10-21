@@ -15,7 +15,7 @@ export default function ResourceDrawer() {
 
   return (
     <Sheet
-      open={openDrawer}
+      open={openDrawer === "resource"}
       onOpenChange={() => setOpenDrawer(false)}
     >
       <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[666px] rounded-none pb-4">
