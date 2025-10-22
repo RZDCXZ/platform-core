@@ -22,7 +22,10 @@ import {
 import { Document, SchemaTypes } from "mongoose";
 
 import { helper } from "src/lib/mongoose-helper";
-import { MongoEntity } from "src/mongo";
+import {
+  MongoBaseDocWithSoftDelete,
+  MongoEntityWithSoftDelete,
+} from "src/mongo";
 import { Supplier } from "src/supplier/entities/supplier.entity";
 
 import { BomItem, BomItemSchema } from "./bom-item.entity";
@@ -367,7 +370,7 @@ function CodeMatchesType(validationOptions?: ValidationOptions) {
 }
 
 @Schema()
-export class MaterialDoc {
+export class MaterialDoc extends MongoBaseDocWithSoftDelete {
   /**
    * 是否归档
    */
@@ -520,7 +523,10 @@ export class MaterialDoc {
 }
 
 export const MaterialSchema = helper(SchemaFactory.createForClass(MaterialDoc));
-export class Material extends IntersectionType(MaterialDoc, MongoEntity) {}
+export class Material extends IntersectionType(
+  MaterialDoc,
+  MongoEntityWithSoftDelete,
+) {}
 export type MaterialDocument = Material & Document;
 
 // text search index

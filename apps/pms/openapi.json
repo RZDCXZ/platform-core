@@ -1,5 +1,5 @@
 {
-  "hash": "f0a712a1442bb35b9345ea0cae91d486d8f468a03aa76dc23d2939543c54c163",
+  "hash": "bec0ac42d92cd528934331b27c24a71079aa895330ae6112cff6d5bc0032c52d",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -10842,6 +10842,15 @@
           "updateBy": {
             "type": "string",
             "description": "Entity updated by who"
+          },
+          "deleteAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity deleted at when"
+          },
+          "deleteBy": {
+            "type": "string",
+            "description": "Entity deleted by who"
           },
           "archived": {
             "type": "boolean",

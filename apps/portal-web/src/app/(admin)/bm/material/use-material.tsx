@@ -40,6 +40,7 @@ const useHook = ({
     undefined,
   );
   const [archiveModalOpen, setArchiveModalOpen] = useState(false);
+  const [deleteodalOpen, setDeleteModalOpen] = useState(false);
 
   const searchList = useSearchList({
     defaultValues: {},
@@ -82,6 +83,7 @@ const useHook = ({
       setIsLoading(false);
     }
   };
+
   return {
     ...searchList,
     total,
@@ -96,6 +98,8 @@ const useHook = ({
     archiveModalOpen,
     setArchiveModalOpen,
     supplierOptions,
+    deleteodalOpen,
+    setDeleteModalOpen,
   };
 };
 

@@ -4,6 +4,10 @@ import { connect, Connection, Model } from "mongoose";
 
 import { settings } from "src/config";
 import { Counter, CounterSchema, CounterService } from "src/counter";
+import {
+  Supplier,
+  SupplierSchema,
+} from "src/supplier/entities/supplier.entity";
 
 import { CreateMaterialDto } from "./dto/create-material.dto";
 import {
@@ -14,7 +18,6 @@ import {
   MaterialType,
 } from "./entities/material.entity";
 import { MaterialService } from "./material.service";
-import { Supplier, SupplierSchema } from "../supplier/entities/supplier.entity";
 
 const MockedMaterialType = MaterialType.PT_PRODUCT_WITH_PACKAGING;
 
@@ -171,7 +174,9 @@ describe("MaterialService", () => {
     it("should delete a material", async () => {
       const toBeCreated = mockMaterial("111");
       const material = await materialService.create(toBeCreated);
-      const deleted = await materialService.delete(material.id);
+      const deleted = await materialService.delete(material.id, {
+        deleteAt: new Date(),
+      });
       expect(deleted).toBeDefined();
       expect(deleted).toMatchObject(toBeCreated);
     });

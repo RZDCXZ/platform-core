@@ -6,6 +6,7 @@ import { Model } from "mongoose";
 import { errCodes } from "src/common";
 import { CounterService } from "src/counter";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { BaseDeleteDto } from "src/mongo";
 
 import { AddBomDto } from "./dto/add-bom.dto";
 import { AddMaterialResourceDto } from "./dto/add-resource.dto";
@@ -131,8 +132,10 @@ export class MaterialService {
       .exec();
   }
 
-  delete(id: string) {
-    return this.materialModel.findByIdAndDelete(id).exec();
+  delete(id: string, deleteDto: BaseDeleteDto) {
+    return this.materialModel
+      .findByIdAndUpdate(id, deleteDto, { new: true })
+      .exec();
   }
 
   async generateCode({ type }: SuggestCodeDto): Promise<string> {

@@ -8,6 +8,7 @@ import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import BomDrawer from "./bom/bom-drawer";
+import { DeleteMaterialModal } from "./delete-material-modal";
 import { MaterialTable } from "./material-table";
 import ResourceDrawer from "./resource/resource-drawer";
 import { BomProvider } from "./use-bom";
@@ -71,6 +72,7 @@ export default async function Page(props: {
           </BomProvider>
           <ResourceDrawer />
         </div>
+        <DeleteMaterialModal />
       </MaterialProvider>
     </div>
   );

@@ -1201,6 +1201,14 @@ export type Material = {
      */
     updateBy?: string;
     /**
+     * Entity deleted at when
+     */
+    deleteAt?: Date;
+    /**
+     * Entity deleted by who
+     */
+    deleteBy?: string;
+    /**
      * 是否归档
      */
     archived?: boolean;
@@ -5493,6 +5501,9 @@ export const MaterialModelResponseTransformer: MaterialModelResponseTransformer 
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.deleteAt) {
+        data.deleteAt = new Date(data.deleteAt);
     }
     if (data?.archiveAt) {
         data.archiveAt = new Date(data.archiveAt);

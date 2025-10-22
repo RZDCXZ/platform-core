@@ -4,7 +4,7 @@ import { pms } from "@/lib/sdk";
 import { IResponsePaginated } from "@/types/actions";
 
 import { toMaterial } from "./dto";
-import { Material, ListMaterialQuery, UpdateMaterialDto } from "./type";
+import { ListMaterialQuery, Material, UpdateMaterialDto } from "./type";
 
 /**
  * 获取物料列表
@@ -39,4 +39,12 @@ export async function updateMaterial(
     body: dto,
   });
   return toMaterial(res.data);
+}
+
+export async function deleteMaterial(id: string) {
+  await pms.deleteMaterial({
+    path: {
+      materialId: id,
+    },
+  });
 }

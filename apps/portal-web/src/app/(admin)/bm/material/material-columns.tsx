@@ -34,6 +34,7 @@ export const useMaterialColumns = () => {
     setCurrentMaterial,
     setArchiveModalOpen,
     supplierOptions,
+    setDeleteModalOpen,
   } = useMaterial();
 
   const { hasPermission: canArchive } = usePermission({
@@ -316,7 +317,10 @@ export const useMaterialColumns = () => {
                     icon: Trash2,
                     className: "text-error/70! hover:bg-error/5!",
                     permissions: [permissions.bm.material.delete],
-                    handler: () => {},
+                    handler: (material: Material) => {
+                      setCurrentMaterial(material);
+                      setDeleteModalOpen(true);
+                    },
                   },
                 ];
                 return <TableActions actions={actions} data={row.original} />;
