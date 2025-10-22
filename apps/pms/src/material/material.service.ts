@@ -28,6 +28,16 @@ const changeBomDto = (obj: AddBomDto) => {
   };
 };
 
+const changeSupplierDto = (
+  obj: CreateMaterialDto | UpdateMaterialDto | ListMaterialQuery,
+) => {
+  const { supplierIds, ...rest } = obj;
+  return {
+    ...rest,
+    ...(supplierIds && { suppliers: supplierIds }),
+  };
+};
+
 const CodeLimit = 9999;
 const RetryLimit = 10;
 
@@ -44,7 +54,8 @@ export class MaterialService {
     const counterName = `${Material.name}-type-${type}`;
 
     const createProcessor = async (dto: CreateMaterialDto) => {
-      const createdMaterial = new this.materialModel(dto);
+      const supplierDto = changeSupplierDto(dto);
+      const createdMaterial = new this.materialModel(supplierDto);
       await createdMaterial.save();
       await this.counterService.conditionalIncrement({
         name: counterName,
@@ -87,12 +98,14 @@ export class MaterialService {
   }
 
   count(query: ListMaterialQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(query);
+    const { filter } = buildMongooseQuery(changeSupplierDto(query));
     return this.materialModel.countDocuments(filter).exec();
   }
 
   list(query: ListMaterialQuery): Promise<MaterialDocument[]> {
-    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
+    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(
+      changeSupplierDto(query)
+    );
     return this.materialModel
       .find(filter)
       .sort(sort)
@@ -106,8 +119,9 @@ export class MaterialService {
   }
 
   update(id: string, updateDto: UpdateMaterialDto): Promise<MaterialDocument> {
+    const supplierDto = changeSupplierDto(updateDto);
     return this.materialModel
-      .findByIdAndUpdate(id, updateDto, { new: true })
+      .findByIdAndUpdate(id, supplierDto, { new: true })
       .exec();
   }
 

@@ -1,5 +1,5 @@
 {
-  "hash": "a0874e70ec453a1ca7a7902b2ef0a78676aad6c3db4097fac7e36f52aac48f77",
+  "hash": "f0a712a1442bb35b9345ea0cae91d486d8f468a03aa76dc23d2939543c54c163",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -4431,6 +4431,18 @@
             "description": "物料名",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "supplierIds",
+            "required": false,
+            "in": "query",
+            "description": "supplier",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           }
         ],
@@ -10673,6 +10685,13 @@
           "color": {
             "$ref": "#/components/schemas/MaterialColor"
           },
+          "supplierIds": {
+            "description": "supplier",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "archived": {
             "type": "boolean",
             "description": "是否归档"
@@ -10751,6 +10770,41 @@
         "required": [
           "id",
           "url",
+          "name"
+        ]
+      },
+      "Supplier": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "name": {
+            "type": "string",
+            "description": "名称"
+          }
+        },
+        "required": [
+          "id",
           "name"
         ]
       },
@@ -10835,6 +10889,13 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/MaterialResource"
+            }
+          },
+          "suppliers": {
+            "description": "supplier",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Supplier"
             }
           }
         },
@@ -10933,6 +10994,13 @@
           "remark": {
             "type": "string",
             "description": "备注"
+          },
+          "supplierIds": {
+            "description": "supplier",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -12706,41 +12774,6 @@
           }
         },
         "required": [
-          "name"
-        ]
-      },
-      "Supplier": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
-          "name": {
-            "type": "string",
-            "description": "名称"
-          }
-        },
-        "required": [
-          "id",
           "name"
         ]
       },

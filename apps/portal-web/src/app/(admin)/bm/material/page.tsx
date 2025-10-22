@@ -2,6 +2,7 @@ import { isArray } from "lodash";
 
 import { PageTitle } from "@/components/page-title";
 import { listMaterials, type ListMaterialQuery } from "@/features/material";
+import { listSuppliers } from "@/features/supplier";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
@@ -36,6 +37,8 @@ export default async function Page(props: {
 
   const materialRes = await listMaterials(toQuery(searchParams));
 
+  const suppliers = (await listSuppliers({sort: "-createAt", limit: 1000, count: false})).result ?? [];
+
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
@@ -59,6 +62,7 @@ export default async function Page(props: {
           isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={materialRes.total || 0}
+        suppliers={suppliers}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <MaterialTable />

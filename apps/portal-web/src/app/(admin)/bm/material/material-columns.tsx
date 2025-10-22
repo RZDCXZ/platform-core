@@ -4,6 +4,8 @@ import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Archive, Eye, Trash2 } from "lucide-react";
 import { useMemo } from "react";
 
+import { createSupplierAction } from "src/app/(admin)/bm/components/supplier/action";
+
 import {
   createColumnHelper,
   EditableCellCombobox,
@@ -31,6 +33,7 @@ export const useMaterialColumns = () => {
     setOpenDrawer,
     setCurrentMaterial,
     setArchiveModalOpen,
+    supplierOptions,
   } = useMaterial();
 
   const { hasPermission: canArchive } = usePermission({
@@ -163,12 +166,55 @@ export const useMaterialColumns = () => {
           />
         ),
       }),
-      columnHelper.display({
-        id: "supplier",
+      columnHelper.accessor("suppliers", {
+        id: "suppliers",
         header: "供应商",
-        meta: { tabs: ["base-info"] },
-        maxSize: 320,
-        cell: () => <div className="text-muted-foreground">暂未实现</div>,
+        meta: { tabs: ["base-info"], inlineEditing: true },
+        size: 320,
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="supplierIds"
+            editorProps={{
+              options: supplierOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择供应商",
+              searchAble: true,
+              createAble: true,
+              onCreateOption: async (inputValue) => {
+                // 创建新supplier的逻辑
+                const newSupplier = await createSupplierAction(
+                  {
+                    name: inputValue.trim(),
+                  },
+                  false, // 为了保证交互，不调用这里的revalidatePath，而是通过updateLabelAction的revalidatePath确保labelOptions的同步
+                );
+                //把新Supplier添加到supplierOptions中
+                supplierOptions.push({
+                  value: newSupplier.data?.id ?? "",
+                  label: newSupplier.data?.name ?? "",
+                });
+                // 返回
+                return {
+                  value: newSupplier.data?.id ?? "",
+                  label: newSupplier.data?.name ?? "",
+                };
+              },
+            }}
+            dataFieldName="suppliers"
+            rowIndex={row.index}
+            schema={editMaterialSchema.shape.supplierIds}
+            table={table}
+            updateField={handleUpdateMaterial}
+            value={row.original.suppliers?.map((supplier) => supplier.id) || []}
+            valueTransformForTable={(value: unknown) => {
+              if (Array.isArray(value)) {
+                return value.map((id: unknown) => ({ id }));
+              }
+              return value;
+            }}
+          />
+        ),
       }),
       columnHelper.accessor("remark", {
         id: "remark",
@@ -280,7 +326,7 @@ export const useMaterialColumns = () => {
         : []),
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 函数不依赖外部状态
-    [handleUpdateMaterial, canArchive, canDelete, currentTab],
+    [handleUpdateMaterial, canArchive, canDelete, currentTab, supplierOptions],
   );
 
   const columnVisibility = useMemo(() => {

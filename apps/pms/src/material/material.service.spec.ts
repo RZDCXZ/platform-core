@@ -14,6 +14,7 @@ import {
   MaterialType,
 } from "./entities/material.entity";
 import { MaterialService } from "./material.service";
+import { Supplier, SupplierSchema } from "../supplier/entities/supplier.entity";
 
 const MockedMaterialType = MaterialType.PT_PRODUCT_WITH_PACKAGING;
 
@@ -34,6 +35,7 @@ describe("MaterialService", () => {
   let mongoConnection: Connection;
   let materialModel: Model<Material>;
   let counterModel: Model<Counter>;
+  let supplierModel: Model<Supplier>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -42,6 +44,10 @@ describe("MaterialService", () => {
       MaterialSchema,
     );
     counterModel = mongoConnection.model<Counter>(Counter.name, CounterSchema);
+    supplierModel = mongoConnection.model<Supplier>(
+      Supplier.name,
+      SupplierSchema,
+    );
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -54,6 +60,10 @@ describe("MaterialService", () => {
         {
           provide: getModelToken(Counter.name),
           useValue: counterModel,
+        },
+        {
+          provide: getModelToken(Supplier.name),
+          useValue: supplierModel,
         },
       ],
     }).compile();
@@ -77,6 +87,7 @@ describe("MaterialService", () => {
 
   it("should be defined", () => {
     expect(materialService).toBeDefined();
+    expect(supplierModel).toBeDefined();
   });
 
   it("should connect to mongo", () => {

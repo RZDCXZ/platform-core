@@ -3,6 +3,7 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { connect, Connection, Model } from "mongoose";
 
 import { settings } from "src/config";
+import { Material, MaterialSchema } from "src/material";
 
 import { CreateSupplierDto } from "./dto/create-supplier.dto";
 import { Supplier, SupplierSchema } from "./entities/supplier.entity";
@@ -18,6 +19,7 @@ describe("SupplierService", () => {
   let supplierService: SupplierService;
   let mongoConnection: Connection;
   let supplierModel: Model<Supplier>;
+  let materialModel: Model<Material>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -26,6 +28,10 @@ describe("SupplierService", () => {
       Supplier.name,
       SupplierSchema,
     );
+    materialModel = mongoConnection.model<Material>(
+      Material.name,
+      MaterialSchema,
+    );
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -33,6 +39,10 @@ describe("SupplierService", () => {
         {
           provide: getModelToken(Supplier.name),
           useValue: supplierModel,
+        },
+        {
+          provide: getModelToken(Material.name),
+          useValue: materialModel,
         },
       ],
     }).compile();
@@ -56,6 +66,7 @@ describe("SupplierService", () => {
 
   it("should be defined", () => {
     expect(supplierService).toBeDefined();
+    expect(materialModel).toBeDefined();
   });
 
   it("should connect to mongo", () => {

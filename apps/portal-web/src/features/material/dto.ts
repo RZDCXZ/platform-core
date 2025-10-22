@@ -5,6 +5,8 @@ import {
   MaterialTexture,
 } from "@haivivi/pms-sdk-ts-fetch";
 
+import { toSupplier } from "@/features/supplier";
+
 import { Material, BomItem, MaterialResource } from "./type";
 
 const textureName: Record<MaterialTexture, string> = {
@@ -65,6 +67,7 @@ export function toMaterial(material: BaseMaterial): Material {
     remark: material.remark,
     bom: material.bom?.map(toBomItem) ?? [],
     resources: material.resources?.map(toMaterialResource) ?? [],
+    suppliers: material.suppliers?.map(toSupplier),
   };
 }
 

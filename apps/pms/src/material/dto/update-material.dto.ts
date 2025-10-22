@@ -11,5 +11,6 @@ export class UpdateMaterialDto extends PartialType(
     "archiveAt",
     "remark",
     "texture",
+    "supplierIds"
   ]),
 ) {}

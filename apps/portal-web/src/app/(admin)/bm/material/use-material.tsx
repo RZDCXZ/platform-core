@@ -1,10 +1,11 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import type { UpdateFieldDto } from "@/components/data-table";
 import type { Material } from "@/features/material";
+import type { Supplier } from "@/features/supplier";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 import { useToast } from "@/hooks/use-toast";
@@ -17,6 +18,7 @@ interface HookProp {
   sorting?: string;
   total: number;
   materials: Material[];
+  suppliers?: Supplier[];
 }
 
 const useHook = ({
@@ -25,6 +27,7 @@ const useHook = ({
   sorting,
   total,
   materials,
+  suppliers = [],
 }: HookProp) => {
   const searchParams = useSearchParams();
   const currentTab = searchParams.get("tab") || "base-info";
@@ -45,6 +48,15 @@ const useHook = ({
     sorting,
     currentTab,
   });
+
+  const supplierOptions = useMemo(
+    () =>
+      suppliers.map((item) => ({
+        label: item.name,
+        value: item.id,
+      })),
+    [suppliers],
+  );
 
   const handleUpdateMaterial = async ({
     rowIndex,
@@ -83,6 +95,7 @@ const useHook = ({
     setCurrentMaterial,
     archiveModalOpen,
     setArchiveModalOpen,
+    supplierOptions,
   };
 };
 

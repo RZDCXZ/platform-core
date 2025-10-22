@@ -1,3 +1,5 @@
+import { Supplier } from "@/features/supplier";
+
 export interface MaterialResource {
   id: string;
   createAt?: Date;
@@ -107,6 +109,7 @@ export interface Material {
   remark?: string;
   bom: Array<BomItem>;
   resources: Array<MaterialResource>;
+  suppliers?: Supplier[];
 }
 
 // 列表查询参数
@@ -140,4 +143,5 @@ export interface UpdateMaterialDto {
   archiveAt?: Date;
   remark?: string;
   texture?: MaterialTexture | null;
+  supplierIds?: string[];
 }

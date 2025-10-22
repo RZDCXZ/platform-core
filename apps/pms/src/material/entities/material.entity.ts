@@ -19,10 +19,11 @@ import {
   ValidatorConstraint,
   ValidatorConstraintInterface,
 } from "class-validator";
-import { Document } from "mongoose";
+import { Document, SchemaTypes } from "mongoose";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
+import { Supplier } from "src/supplier/entities/supplier.entity";
 
 import { BomItem, BomItemSchema } from "./bom-item.entity";
 import { MaterialResource, MaterialResourceSchema } from "./resource.entity";
@@ -500,6 +501,22 @@ export class MaterialDoc {
   @Type(() => MaterialResource)
   @Prop({ type: [MaterialResourceSchema] })
   resources: MaterialResource[];
+
+  /**
+   * supplier
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  @Prop({
+    type: [
+      {
+        type: SchemaTypes.ObjectId,
+        ref: Supplier.name,
+        autopopulate: true,
+      },
+    ],
+  })
+  suppliers?: Supplier[];
 }
 
 export const MaterialSchema = helper(SchemaFactory.createForClass(MaterialDoc));
@@ -523,6 +540,9 @@ MaterialSchema.pre(/^find/, function (next) {
   // @ts-expect-error 历史遗留问题，暂时忽略
   this.populate({
     path: "bom.material",
+    options: { _recursed: true },
+  }).populate({
+    path: "suppliers",
     options: { _recursed: true },
   });
   next();

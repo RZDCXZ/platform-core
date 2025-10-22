@@ -350,6 +350,10 @@ export type CreateMaterialDto = {
     texture?: (MaterialTexture) | null;
     color: MaterialColor;
     /**
+     * supplier
+     */
+    supplierIds?: Array<(string)>;
+    /**
      * 是否归档
      */
     archived?: boolean;
@@ -1237,6 +1241,10 @@ export type Material = {
      * 资源
      */
     resources: Array<MaterialResource>;
+    /**
+     * supplier
+     */
+    suppliers?: Array<Supplier>;
 };
 
 /**
@@ -2043,6 +2051,10 @@ export type UpdateMaterialDto = {
      * 备注
      */
     remark?: string;
+    /**
+     * supplier
+     */
+    supplierIds?: Array<(string)>;
 };
 
 export type UpdateMaterialResourceDto = {
@@ -3743,6 +3755,10 @@ export type ListMaterialsData = {
          * 名称/物料号 模糊查询
          */
         q?: string;
+        /**
+         * supplier
+         */
+        supplierIds?: Array<(string)>;
         /**
          * 物料分类
          */
@@ -5459,6 +5475,18 @@ export const MaterialResourceModelResponseTransformer: MaterialResourceModelResp
     return data;
 };
 
+export type SupplierModelResponseTransformer = (data: any) => Supplier;
+
+export const SupplierModelResponseTransformer: SupplierModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
 export const MaterialModelResponseTransformer: MaterialModelResponseTransformer = data => {
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
@@ -5474,6 +5502,9 @@ export const MaterialModelResponseTransformer: MaterialModelResponseTransformer 
     }
     if (Array.isArray(data?.resources)) {
         data.resources.forEach(MaterialResourceModelResponseTransformer);
+    }
+    if (Array.isArray(data?.suppliers)) {
+        data.suppliers.forEach(SupplierModelResponseTransformer);
     }
     return data;
 };
@@ -6110,18 +6141,6 @@ export const UpdateStockSnapshotResponseTransformer: UpdateStockSnapshotResponse
 };
 
 export type CreateSupplierResponseTransformer = (data: any) => Promise<CreateSupplierResponse>;
-
-export type SupplierModelResponseTransformer = (data: any) => Supplier;
-
-export const SupplierModelResponseTransformer: SupplierModelResponseTransformer = data => {
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
-    return data;
-};
 
 export const CreateSupplierResponseTransformer: CreateSupplierResponseTransformer = async (data) => {
     SupplierModelResponseTransformer(data);
