@@ -39,9 +39,12 @@ export function CreateSupplierModal() {
   const handleCreateSupplier = handleSubmitCreate(async (data) => {
     setIsLoading(true);
     try {
-      const response = await createSupplierAction({
-        name: data.name.trim(),
-      });
+      const response = await createSupplierAction(
+        {
+          name: data.name.trim(),
+        },
+        false, // 不revalidatePath，避免新增后弹窗消失，关闭弹窗的时候才刷新数据
+      );
       if (response.success) {
         toaster.success("供应商创建成功");
         resetCreate();

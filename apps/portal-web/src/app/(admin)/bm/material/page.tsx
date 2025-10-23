@@ -1,18 +1,21 @@
 import { isArray } from "lodash";
 
+import { BomDrawer } from "@/app/(admin)/bm/components/bom/bom-drawer";
+import { MaterialSearch } from "@/app/(admin)/bm/components/material-search";
+import { MaterialTable } from "@/app/(admin)/bm/components/material-table";
+import { ResourceDrawer } from "@/app/(admin)/bm/components/resource/resource-drawer";
+import { BomProvider } from "@/app/(admin)/bm/components/use-bom";
+import { MaterialProvider } from "@/app/(admin)/bm/context";
 import { PageTitle } from "@/components/page-title";
-import { listMaterials, type ListMaterialQuery } from "@/features/material";
+import {
+  listMaterials,
+  type ListMaterialQuery,
+  type MaterialType,
+} from "@/features/material";
 import { listSuppliers } from "@/features/supplier";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
-
-import BomDrawer from "./bom/bom-drawer";
-import { DeleteMaterialModal } from "./delete-material-modal";
-import { MaterialTable } from "./material-table";
-import ResourceDrawer from "./resource/resource-drawer";
-import { BomProvider } from "./use-bom";
-import { MaterialProvider } from "./use-material";
 
 import type { Metadata } from "next";
 
@@ -21,13 +24,27 @@ export const metadata: Metadata = {
 };
 
 const toQuery = (searchParams: SearchParamsType): ListMaterialQuery => {
+  const { type: _type, supplierId, ...rest } = searchParams;
   const { limit, offset } = parsePaginationParams(searchParams);
+
+  // 处理 type 参数（单选）
+  const type = (Array.isArray(_type) ? _type[0] : _type) as
+    | MaterialType
+    | undefined;
+
+  // 处理 supplierIds 参数（单选转数组）
+  const supplierIds = supplierId
+    ? [String(Array.isArray(supplierId) ? supplierId[0] : supplierId)]
+    : undefined;
+
   return {
-    ...searchParams,
-    offset: offset,
-    limit: limit,
+    ...rest,
+    offset,
+    limit,
     sort: "-createAt",
     archived: false,
+    ...(type && { type }),
+    ...(supplierIds && { supplierIds }),
   };
 };
 
@@ -38,7 +55,9 @@ export default async function Page(props: {
 
   const materialRes = await listMaterials(toQuery(searchParams));
 
-  const suppliers = (await listSuppliers({sort: "-createAt", limit: 1000, count: false})).result ?? [];
+  const suppliers =
+    (await listSuppliers({ sort: "-createAt", limit: 1000, count: false }))
+      .result ?? [];
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
@@ -64,15 +83,16 @@ export default async function Page(props: {
         }
         total={materialRes.total || 0}
         suppliers={suppliers}
+        archived={false}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
-          <MaterialTable />
+          <MaterialSearch />
+          <MaterialTable basePath="/bm/material" showActions={true} />
           <BomProvider>
             <BomDrawer />
           </BomProvider>
           <ResourceDrawer />
         </div>
-        <DeleteMaterialModal />
       </MaterialProvider>
     </div>
   );

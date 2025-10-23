@@ -1,11 +1,13 @@
 "use client";
 
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Archive, Eye, Trash2 } from "lucide-react";
+import { Archive, ArchiveX, Eye, Trash2 } from "lucide-react";
 import { useMemo } from "react";
 
 import { createSupplierAction } from "src/app/(admin)/bm/components/supplier/action";
 
+import { useMaterial } from "@/app/(admin)/bm/context";
+import { editMaterialSchema } from "@/app/(admin)/bm/schema";
 import {
   createColumnHelper,
   EditableCellCombobox,
@@ -15,14 +17,13 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import { FilePreview } from "@/components/file-preview";
+import { TextTruncate } from "@/components/text-truncate";
 import dayjs from "@/dayjs-config";
 import type { Material } from "@/features/material";
 import { textureOptions, toMaterialTypeName } from "@/features/material";
 import { usePermission } from "@/hooks/use-permission";
 import { permissions } from "@/lib/route";
-
-import { editMaterialSchema } from "./schema";
-import { useMaterial } from "./use-material";
 
 const columnHelper = createColumnHelper<Material>();
 
@@ -35,6 +36,7 @@ export const useMaterialColumns = () => {
     setArchiveModalOpen,
     supplierOptions,
     setDeleteModalOpen,
+    archived,
   } = useMaterial();
 
   const { hasPermission: canArchive } = usePermission({
@@ -45,6 +47,13 @@ export const useMaterialColumns = () => {
     requiredPermissions: [permissions.bm.material.delete],
   });
 
+  const { hasPermission: canRestore } = usePermission({
+    requiredPermissions: [permissions.bm.materialArchived.restore],
+  });
+
+  // 是否为已存档模式
+  const isArchivedMode = archived;
+
   const columns = useMemo(
     () => [
       columnHelper.accessor("name", {
@@ -53,24 +62,27 @@ export const useMaterialColumns = () => {
         meta: {
           fixed: "left",
           tabs: ["base-info", "resource", "sub-material"],
-          inlineEditing: true,
+          inlineEditing: !isArchivedMode,
         },
         maxSize: 240,
-        cell: ({ cell, row, table }) => (
-          <EditableCellInput
-            columnId="name"
-            rowIndex={row.index}
-            schema={editMaterialSchema.shape.name}
-            table={table}
-            updateField={handleUpdateMaterial}
-            value={cell.getValue()}
-            editorProps={{
-              classNames: {
-                input: "field-sizing-content",
-              },
-            }}
-          />
-        ),
+        cell: ({ cell, row, table }) =>
+          isArchivedMode ? (
+            <TextTruncate lines={1} text={cell.getValue()} />
+          ) : (
+            <EditableCellInput
+              columnId="name"
+              rowIndex={row.index}
+              schema={editMaterialSchema.shape.name}
+              table={table}
+              updateField={handleUpdateMaterial}
+              value={cell.getValue()}
+              editorProps={{
+                classNames: {
+                  input: "field-sizing-content",
+                },
+              }}
+            />
+          ),
       }),
       columnHelper.accessor("code", {
         id: "code",
@@ -82,27 +94,39 @@ export const useMaterialColumns = () => {
         id: "picture",
         header: "物料图片",
         meta: { tabs: ["base-info", "resource", "sub-material"] },
-        cell: ({ row, table }) => (
-          <EditableCellUpload
-            columnId="picture"
-            editorProps={{
-              accept: "image/*",
-              defaultFiles: row.original.picture ? [row.original.picture] : [],
-              multiple: false,
-              maxFiles: 1,
-              dir: uploadPaths.material.picture(row.original.id),
-            }}
-            rowIndex={row.index}
-            schema={editMaterialSchema.shape.picture}
-            table={table}
-            updateField={handleUpdateMaterial}
-            uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
-            uploadItemClassName="w-11 h-11 rounded border-0"
-            uploadItemPreviewClassName="rounded"
-            iconClassName="size-3"
-            overlayClassName="rounded"
-          />
-        ),
+        cell: ({ row, table }) =>
+          isArchivedMode ? (
+            row.original.picture ? (
+              <FilePreview
+                file={row.original.picture}
+                className="size-11 rounded"
+              />
+            ) : (
+              <div className="text-muted-foreground">-</div>
+            )
+          ) : (
+            <EditableCellUpload
+              columnId="picture"
+              editorProps={{
+                accept: "image/*",
+                defaultFiles: row.original.picture
+                  ? [row.original.picture]
+                  : [],
+                multiple: false,
+                maxFiles: 1,
+                dir: uploadPaths.material.picture(row.original.id),
+              }}
+              rowIndex={row.index}
+              schema={editMaterialSchema.shape.picture}
+              table={table}
+              updateField={handleUpdateMaterial}
+              uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
+              uploadItemClassName="w-11 h-11 rounded border-0"
+              uploadItemPreviewClassName="rounded"
+              iconClassName="size-3"
+              overlayClassName="rounded"
+            />
+          ),
       }),
       columnHelper.accessor("type", {
         id: "type",
@@ -117,23 +141,30 @@ export const useMaterialColumns = () => {
         id: "texture",
         header: "材质",
         size: 160,
-        meta: { tabs: ["base-info"], inlineEditing: true },
-        cell: ({ row, table }) => (
-          <EditableCellCombobox
-            columnId="texture"
-            editorProps={{
-              allowClear: true,
-              options: textureOptions,
-              searchAble: false,
-              classNames: "w-full text-sm",
-            }}
-            rowIndex={row.index}
-            schema={editMaterialSchema.shape.texture}
-            table={table}
-            updateField={handleUpdateMaterial}
-            value={row.original.texture}
-          />
-        ),
+        meta: { tabs: ["base-info"], inlineEditing: !isArchivedMode },
+        cell: ({ row, table }) =>
+          isArchivedMode ? (
+            <div>
+              {textureOptions.find(
+                (option) => option.value === row.original.texture,
+              )?.label || "-"}
+            </div>
+          ) : (
+            <EditableCellCombobox
+              columnId="texture"
+              editorProps={{
+                allowClear: true,
+                options: textureOptions,
+                searchAble: false,
+                classNames: "w-full text-sm",
+              }}
+              rowIndex={row.index}
+              schema={editMaterialSchema.shape.texture}
+              table={table}
+              updateField={handleUpdateMaterial}
+              value={row.original.texture}
+            />
+          ),
       }),
       columnHelper.display({
         id: "color",
@@ -164,7 +195,7 @@ export const useMaterialColumns = () => {
             schema={editMaterialSchema.shape.description}
             title="规格描述"
             table={table}
-            updateField={handleUpdateMaterial}
+            updateField={isArchivedMode ? () => {} : handleUpdateMaterial}
             value={getValue() || ""}
           />
         ),
@@ -172,52 +203,84 @@ export const useMaterialColumns = () => {
       columnHelper.accessor("suppliers", {
         id: "suppliers",
         header: "供应商",
-        meta: { tabs: ["base-info"], inlineEditing: true },
+        meta: { tabs: ["base-info"], inlineEditing: !isArchivedMode },
         size: 320,
-        cell: ({ row, table }) => (
-          <EditableCellCombobox
-            columnId="supplierIds"
-            editorProps={{
-              options: supplierOptions,
-              classNames: "w-full",
-              multiple: true,
-              placeholder: "请选择供应商",
-              searchAble: true,
-              createAble: true,
-              onCreateOption: async (inputValue) => {
-                // 创建新supplier的逻辑
-                const newSupplier = await createSupplierAction(
-                  {
-                    name: inputValue.trim(),
-                  },
-                  false, // 为了保证交互，不调用这里的revalidatePath，而是通过updateLabelAction的revalidatePath确保labelOptions的同步
-                );
-                //把新Supplier添加到supplierOptions中
-                supplierOptions.push({
-                  value: newSupplier.data?.id ?? "",
-                  label: newSupplier.data?.name ?? "",
-                });
-                // 返回
-                return {
-                  value: newSupplier.data?.id ?? "",
-                  label: newSupplier.data?.name ?? "",
-                };
-              },
-            }}
-            dataFieldName="suppliers"
-            rowIndex={row.index}
-            schema={editMaterialSchema.shape.supplierIds}
-            table={table}
-            updateField={handleUpdateMaterial}
-            value={row.original.suppliers?.map((supplier) => supplier.id) || []}
-            valueTransformForTable={(value: unknown) => {
-              if (Array.isArray(value)) {
-                return value.map((id: unknown) => ({ id }));
+        cell: ({ row, table }) => {
+          if (isArchivedMode) {
+            const suppliers = row.original.suppliers || [];
+            const supplierOptions = suppliers.map((s) => ({
+              label: s.name,
+              value: s.id,
+            }));
+            const selectedValues = suppliers.map((s) => s.id);
+
+            return (
+              <EditableCellCombobox
+                columnId="supplierIds"
+                editorProps={{
+                  options: supplierOptions,
+                  classNames: "w-full",
+                  multiple: true,
+                  placeholder: "请选择供应商",
+                  searchAble: true,
+                }}
+                dataFieldName="suppliers"
+                rowIndex={row.index}
+                schema={editMaterialSchema.shape.supplierIds}
+                table={table}
+                updateField={() => {}}
+                value={selectedValues}
+              />
+            );
+          }
+
+          return (
+            <EditableCellCombobox
+              columnId="supplierIds"
+              editorProps={{
+                options: supplierOptions,
+                classNames: "w-full",
+                multiple: true,
+                placeholder: "请选择供应商",
+                searchAble: true,
+                createAble: true,
+                onCreateOption: async (inputValue) => {
+                  // 创建新supplier的逻辑
+                  const newSupplier = await createSupplierAction(
+                    {
+                      name: inputValue.trim(),
+                    },
+                    false, // 为了保证交互，不调用这里的revalidatePath，而是通过updateLabelAction的revalidatePath确保labelOptions的同步
+                  );
+                  //把新Supplier添加到supplierOptions中
+                  supplierOptions.push({
+                    value: newSupplier.data?.id ?? "",
+                    label: newSupplier.data?.name ?? "",
+                  });
+                  // 返回
+                  return {
+                    value: newSupplier.data?.id ?? "",
+                    label: newSupplier.data?.name ?? "",
+                  };
+                },
+              }}
+              dataFieldName="suppliers"
+              rowIndex={row.index}
+              schema={editMaterialSchema.shape.supplierIds}
+              table={table}
+              updateField={handleUpdateMaterial}
+              value={
+                row.original.suppliers?.map((supplier) => supplier.id) || []
               }
-              return value;
-            }}
-          />
-        ),
+              valueTransformForTable={(value: unknown) => {
+                if (Array.isArray(value)) {
+                  return value.map((id: unknown) => ({ id }));
+                }
+                return value;
+              }}
+            />
+          );
+        },
       }),
       columnHelper.accessor("remark", {
         id: "remark",
@@ -230,7 +293,7 @@ export const useMaterialColumns = () => {
             schema={editMaterialSchema.shape.remark}
             title="备注"
             table={table}
-            updateField={handleUpdateMaterial}
+            updateField={isArchivedMode ? () => {} : handleUpdateMaterial}
             value={getValue() || ""}
           />
         ),
@@ -295,7 +358,32 @@ export const useMaterialColumns = () => {
           return <TableActions actions={actions} data={row.original} />;
         },
       }),
-      ...(canArchive || canDelete
+      // 已存档页面：恢复操作
+      ...(isArchivedMode && canRestore
+        ? [
+            columnHelper.display({
+              id: "actions",
+              header: "操作",
+              meta: { fixed: "right", tabs: ["base-info"] },
+              cell: ({ row }) => {
+                const actions: TableAction<Material>[] = [
+                  {
+                    type: "button",
+                    label: "恢复",
+                    icon: ArchiveX,
+                    permissions: [permissions.bm.materialArchived.restore],
+                    handler: () => {
+                      // TODO: 实现恢复功能
+                    },
+                  },
+                ];
+                return <TableActions actions={actions} data={row.original} />;
+              },
+            }),
+          ]
+        : []),
+      // 物料列表页面：存档、删除操作
+      ...(!isArchivedMode && (canArchive || canDelete)
         ? [
             columnHelper.display({
               id: "actions",
@@ -332,7 +420,15 @@ export const useMaterialColumns = () => {
         : []),
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 函数不依赖外部状态
-    [handleUpdateMaterial, canArchive, canDelete, currentTab, supplierOptions],
+    [
+      handleUpdateMaterial,
+      canArchive,
+      canDelete,
+      canRestore,
+      currentTab,
+      supplierOptions,
+      isArchivedMode,
+    ],
   );
 
   const columnVisibility = useMemo(() => {

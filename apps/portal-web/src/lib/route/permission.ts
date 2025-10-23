@@ -233,6 +233,7 @@ export const permissions = {
       edit: "bm:materialArchived:edit",
       create: "bm:materialArchived:create",
       delete: "bm:materialArchived:delete",
+      restore: "bm:materialArchived:restore",
     },
   },
 };
@@ -545,6 +546,7 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.bm:admin",
     "pt:hvv.bm:editor",
   ],
+  [permissions.bm.materialArchived.restore]: ["pt:hvv.bm:admin"],
   [permissions.bm.supplier.view]: [
     "pt:hvv.bm:admin",
     "pt:hvv.bm:editor",

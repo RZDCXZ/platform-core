@@ -3,22 +3,22 @@
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
-import type { UpdateFieldDto } from "@/components/data-table";
+import { updateMaterialAction } from "@/app/(admin)/bm/action";
+import { type UpdateFieldDto } from "@/components/data-table";
 import type { Material } from "@/features/material";
 import type { Supplier } from "@/features/supplier";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 import { useToast } from "@/hooks/use-toast";
 
-import { updateMaterialAction } from "./action";
-
-interface HookProp {
+interface HookProps {
   pageSize: number;
   pageIndex: number;
   sorting?: string;
   total: number;
   materials: Material[];
   suppliers?: Supplier[];
+  archived?: boolean;
 }
 
 const useHook = ({
@@ -28,7 +28,8 @@ const useHook = ({
   total,
   materials,
   suppliers = [],
-}: HookProp) => {
+  archived = false,
+}: HookProps) => {
   const searchParams = useSearchParams();
   const currentTab = searchParams.get("tab") || "base-info";
   const toaster = useToast();
@@ -40,10 +41,15 @@ const useHook = ({
     undefined,
   );
   const [archiveModalOpen, setArchiveModalOpen] = useState(false);
-  const [deleteodalOpen, setDeleteModalOpen] = useState(false);
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 
   const searchList = useSearchList({
-    defaultValues: {},
+    defaultValues: {
+      name_like: "",
+      code: "",
+      type: [],
+      supplierId: [],
+    },
     pageSize,
     pageIndex,
     sorting,
@@ -98,8 +104,9 @@ const useHook = ({
     archiveModalOpen,
     setArchiveModalOpen,
     supplierOptions,
-    deleteodalOpen,
+    deleteModalOpen,
     setDeleteModalOpen,
+    archived,
   };
 };
 

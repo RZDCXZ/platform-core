@@ -24,7 +24,11 @@ const tabItems: TabItem[] = [
   },
 ];
 
-export function MaterialTab() {
+interface MaterialTabProps {
+  basePath: string;
+}
+
+export function MaterialTab({ basePath }: MaterialTabProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -33,7 +37,7 @@ export function MaterialTab() {
   const handleTabChange = (tabValue: string) => {
     const params = new URLSearchParams(searchParams);
     params.set("tab", tabValue);
-    router.push(`/bm/material?${params.toString()}`);
+    router.push(`${basePath}?${params.toString()}`);
   };
 
   return (

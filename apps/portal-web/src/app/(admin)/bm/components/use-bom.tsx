@@ -1,6 +1,6 @@
 "use client";
 
-import { useMaterial } from "@/app/(admin)/bm/material/use-material";
+import { useMaterial } from "@/app/(admin)/bm/context";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 
 const useHook = () => {

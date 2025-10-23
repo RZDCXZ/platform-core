@@ -1,5 +1,6 @@
 "use client";
 
+import { useMaterial } from "@/app/(admin)/bm/context";
 import { ControlledDataTable } from "@/components/data-table";
 import { Card, CardContent } from "@/components/ui/card";
 import { stringToSortingState } from "@/helpers/search";
@@ -7,11 +8,19 @@ import { usePermission } from "@/hooks/use-permission";
 import { permissions } from "@/lib/route";
 
 import { ArchiveMaterialModal } from "./archive-material";
-import { useMaterialColumns } from "./material-columns";
+import { DeleteMaterialModal } from "./delete-material-modal";
+import { useMaterialColumns } from "./material-table-columns";
 import { MaterialTableToolbar } from "./material-table-toolbar";
-import { useMaterial } from "./use-material";
 
-export function MaterialTable() {
+interface MaterialTableProps {
+  basePath: string;
+  showActions?: boolean;
+}
+
+export function MaterialTable({
+  basePath,
+  showActions = true,
+}: MaterialTableProps) {
   // 权限检查
   const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.bm.material.edit],
@@ -25,6 +34,7 @@ export function MaterialTable() {
     pageSize,
     sorting,
     total,
+    archived,
   } = useMaterial();
 
   const { columns, columnVisibility } = useMaterialColumns();
@@ -44,15 +54,26 @@ export function MaterialTable() {
               sorting={sorting ? stringToSortingState(sorting) : []}
               tableScroll={false}
               total={total}
-              context={{ disableEdit: !canEdit }}
+              context={{ disableEdit: archived ? true : !canEdit }}
               showPagination={false}
-              toolbarComponent={MaterialTableToolbar}
+              toolbarComponent={(props) => (
+                <MaterialTableToolbar
+                  {...props}
+                  basePath={basePath}
+                  showActions={showActions}
+                />
+              )}
               columnVisibility={columnVisibility}
             />
           </div>
         </CardContent>
       </Card>
-      <ArchiveMaterialModal/>
+      {!archived && (
+        <>
+          <ArchiveMaterialModal />
+          <DeleteMaterialModal />
+        </>
+      )}
     </>
   );
 }

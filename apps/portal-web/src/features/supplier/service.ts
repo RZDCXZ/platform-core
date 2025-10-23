@@ -1,9 +1,16 @@
+"use server";
+
 import { pms } from "@/lib/sdk";
 import { IResponsePaginated } from "@/types/actions";
 
 import { toSupplier } from "./dto";
 
-import type { ListSupplierQuery, Supplier, CreateSupplierDto, UpdateSupplierDto } from "./type";
+import type {
+  ListSupplierQuery,
+  Supplier,
+  CreateSupplierDto,
+  UpdateSupplierDto,
+} from "./type";
 
 export async function listSuppliers(
   query: ListSupplierQuery = {},
@@ -34,7 +41,7 @@ export async function deleteSupplier(id: string): Promise<void> {
 }
 
 export async function createSupplier(
-  supplier: CreateSupplierDto
+  supplier: CreateSupplierDto,
 ): Promise<Supplier> {
   const res = await pms.createSupplier({
     body: supplier,

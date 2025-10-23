@@ -79,7 +79,7 @@ const materialTypeText: Record<MaterialType, string> = {
 
 export const toTextureName = (texture: MaterialTexture) => textureName[texture];
 
-// 小类转显示名：并在有大类时加“大类/小类”;未定义时回退为原始值（
+// 小类转显示名：并在有大类时加"大类/小类";未定义时回退为原始值
 export const toMaterialTypeName = (type: MaterialType | string): string => {
   const key = String(type);
   const small = (materialTypeText as Record<string, string>)[key] ?? key; // 未定义用原值
@@ -146,3 +146,11 @@ export const textureOptions = [
   { label: toTextureName("PPR"), value: "PPR" },
   { label: toTextureName("STK"), value: "STK" },
 ];
+
+// 从 materialTypeText 自动生成选项，使用 toMaterialTypeName 保持一致性
+export const materialTypeOptions = Object.keys(materialTypeText).map(
+  (value) => ({
+    label: toMaterialTypeName(value as MaterialType),
+    value,
+  }),
+);

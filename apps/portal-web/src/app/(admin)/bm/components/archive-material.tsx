@@ -3,6 +3,8 @@
 import { Check, Loader2, X } from "lucide-react";
 import { useState } from "react";
 
+import { updateMaterialAction } from "@/app/(admin)/bm/action";
+import { useMaterial } from "@/app/(admin)/bm/context";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,9 +16,6 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
-
-import { updateMaterialAction } from "./action";
-import { useMaterial } from "./use-material";
 
 export function ArchiveMaterialModal() {
   const {

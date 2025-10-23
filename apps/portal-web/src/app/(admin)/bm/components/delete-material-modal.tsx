@@ -3,6 +3,8 @@
 import { Check, Loader2, X } from "lucide-react";
 import { useState } from "react";
 
+import { deleteMaterialAction } from "@/app/(admin)/bm/action";
+import { useMaterial } from "@/app/(admin)/bm/context";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -15,14 +17,11 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
 
-import { deleteMaterialAction } from "./action";
-import { useMaterial } from "./use-material";
-
 export function DeleteMaterialModal() {
   const {
     currentMaterial,
     setCurrentMaterial,
-    deleteodalOpen,
+    deleteModalOpen,
     setDeleteModalOpen,
   } = useMaterial();
   const [isDeleting, setIsDeleting] = useState(false);
@@ -53,7 +52,7 @@ export function DeleteMaterialModal() {
   };
 
   return (
-    <AlertDialog open={deleteodalOpen}>
+    <AlertDialog open={deleteModalOpen}>
       <AlertDialogContent className="bg-card gap-0 p-0">
         <AlertDialogHeader className="border-b-[0.5px] border-[#2222220D] p-5">
           <AlertDialogTitle className="text-sm font-medium">

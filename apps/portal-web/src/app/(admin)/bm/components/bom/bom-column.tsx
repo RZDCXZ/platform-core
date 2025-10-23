@@ -1,6 +1,6 @@
 import { Trash2 } from "lucide-react";
 
-import { editBomSchema } from "@/app/(admin)/bm/material/schema";
+import { editBomSchema } from "@/app/(admin)/bm/schema";
 import {
   createColumnHelper,
   EditableCellInput,
@@ -14,7 +14,13 @@ import { permissions } from "@/lib/route";
 
 const columnHelper = createColumnHelper<BomItem>();
 
-export const getBomColumns = ({ canDelete }: { canDelete: boolean }) => [
+export const getBomColumns = ({
+  canDelete,
+  archived = false,
+}: {
+  canDelete: boolean;
+  archived?: boolean;
+}) => [
   columnHelper.accessor("material.picture", {
     header: "图片",
     minSize: 84,
@@ -46,25 +52,28 @@ export const getBomColumns = ({ canDelete }: { canDelete: boolean }) => [
     header: "数量",
     minSize: 80,
     maxSize: 80,
-    meta: { inlineEditing: true },
-    cell: ({ cell, row, table }) => (
-      <EditableCellInput
-        columnId="quantity"
-        onlyNumber
-        rowIndex={row.index}
-        schema={editBomSchema.shape.quantity}
-        table={table}
-        updateField={() => {}}
-        editorProps={{
-          classNames: {
-            input: "field-sizing-content",
-          },
-        }}
-        value={String(cell.getValue() || "")}
-      />
-    ),
+    meta: { inlineEditing: !archived },
+    cell: ({ cell, row, table }) =>
+      archived ? (
+        <div>{cell.getValue()}</div>
+      ) : (
+        <EditableCellInput
+          columnId="quantity"
+          onlyNumber
+          rowIndex={row.index}
+          schema={editBomSchema.shape.quantity}
+          table={table}
+          updateField={() => {}}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
+          value={String(cell.getValue() || "")}
+        />
+      ),
   }),
-  ...(canDelete
+  ...(canDelete && !archived
     ? [
         columnHelper.display({
           id: "actions",

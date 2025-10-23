@@ -57,7 +57,7 @@ const useHook = (): SupplierContextValue => {
   const handleDelete = useCallback(async () => {
     if (!toaster || !toBeDeleteSupplier) return;
     try {
-      const res = await deleteSupplierAction(toBeDeleteSupplier.id);
+      const res = await deleteSupplierAction(toBeDeleteSupplier.id, false); // 不revalidatePath，避免删除后弹窗消失，关闭弹窗的时候才刷新数据
       if (res.success) {
         toaster.success("供应商删除成功");
         setToBeDeleteSupplier(undefined);

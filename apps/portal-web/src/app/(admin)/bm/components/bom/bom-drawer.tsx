@@ -2,7 +2,7 @@
 
 import { Plus } from "lucide-react";
 
-import { useMaterial } from "@/app/(admin)/bm/material/use-material";
+import { useMaterial } from "@/app/(admin)/bm/context";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,8 +15,9 @@ import { permissions } from "@/lib/route";
 
 import { BomTable } from "./bom-table";
 
-export default function BomDrawer() {
-  const { openDrawer, setOpenDrawer, currentMaterial } = useMaterial();
+export function BomDrawer() {
+  const { openDrawer, setOpenDrawer, currentMaterial, archived } =
+    useMaterial();
 
   return (
     <Sheet
@@ -30,20 +31,22 @@ export default function BomDrawer() {
           <SheetTitle className="text-sm font-medium">{`${currentMaterial?.name} 的子物料`}</SheetTitle>
         </SheetHeader>
 
-        <div className="flex items-center justify-start gap-3 px-6">
-          <PermissionGuard
-            requiredPermissions={[permissions.bm.material.create]}
-          >
-            <Button
-              className="outline-hidden! flex items-center justify-center gap-[10px] rounded-lg"
-              onClick={() => {}}
-              size="sm"
+        {!archived && (
+          <div className="flex items-center justify-start gap-3 px-6">
+            <PermissionGuard
+              requiredPermissions={[permissions.bm.material.create]}
             >
-              <Plus />
-              添加
-            </Button>
-          </PermissionGuard>
-        </div>
+              <Button
+                className="outline-hidden! flex items-center justify-center gap-[10px] rounded-lg"
+                onClick={() => {}}
+                size="sm"
+              >
+                <Plus />
+                添加
+              </Button>
+            </PermissionGuard>
+          </div>
+        )}
 
         <BomTable />
       </SheetContent>

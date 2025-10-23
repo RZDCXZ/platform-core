@@ -128,6 +128,7 @@ export type ListMaterialQuery = {
   name?: string;
   name_like?: string;
   q?: string;
+  supplierIds?: Array<string>;
   type?: MaterialType;
   updateAt_gt?: Date;
   updateAt_gte?: Date;

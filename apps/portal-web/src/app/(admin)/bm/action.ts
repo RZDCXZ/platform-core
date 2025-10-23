@@ -8,9 +8,13 @@ import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
 export const updateMaterialAction = makeAction(
-  async (id: string, data: UpdateMaterialDto) => {
+  async (id: string, data: UpdateMaterialDto, shouldRevalidate = true) => {
     const updated = await updateMaterial(id, data);
-    revalidatePath(routes.apps.bm.material.path, "layout");
+    if (shouldRevalidate) {
+      // Revalidate both material and archived material paths
+      revalidatePath(routes.apps.bm.material.path, "layout");
+      revalidatePath(routes.apps.bm.materialArchived.path, "layout");
+    }
     return updated;
   },
   {
@@ -21,9 +25,13 @@ export const updateMaterialAction = makeAction(
 );
 
 export const deleteMaterialAction = makeAction(
-  async (id: string) => {
+  async (id: string, shouldRevalidate = true) => {
     await deleteMaterial(id);
-    revalidatePath(routes.apps.bm.material.path, "layout");
+    if (shouldRevalidate) {
+      // Revalidate both material and archived material paths
+      revalidatePath(routes.apps.bm.material.path, "layout");
+      revalidatePath(routes.apps.bm.materialArchived.path, "layout");
+    }
   },
   {
     permission: {
