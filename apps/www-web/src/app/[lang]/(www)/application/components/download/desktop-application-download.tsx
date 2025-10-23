@@ -38,7 +38,7 @@ export function ApplicationDownloadDesktop({
       <div className="h-[120px] shrink-0" />
       <div
         className="flex size-full flex-col items-center justify-start"
-        style={{ scale, transformOrigin: "center" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "center" }}
       >
         <div className="relative h-[900px] w-[1920px]">
           <div className="absolute -right-[280px] bottom-0 h-[900px] w-[1950px]">

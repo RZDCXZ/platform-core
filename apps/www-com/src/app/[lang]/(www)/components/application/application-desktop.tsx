@@ -43,7 +43,7 @@ export function HomeApplicationDesktop({ app }: HomeApplicationDesktopProps) {
     >
       <div
         className="flex size-full items-center justify-center"
-        style={{ scale, transformOrigin: "center" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "center" }}
       >
         <div className="flex h-full w-[1920px] items-center justify-center bg-white bg-[url('/assets/home-application-bg-ellipse.svg')] bg-contain bg-center bg-no-repeat py-[50px]">
           <div className="z-10 ml-[300px] flex w-[600px] shrink-0 flex-col items-start justify-center gap-[16px] px-0">

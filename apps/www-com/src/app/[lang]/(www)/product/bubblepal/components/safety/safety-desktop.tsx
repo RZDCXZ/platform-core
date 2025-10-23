@@ -25,7 +25,7 @@ export function ProductSafetyDesktop() {
     >
       <div
         className="flex size-full flex-col items-center justify-start"
-        style={{ scale, transformOrigin: "start" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "start" }}
       >
         <div className="flex items-center justify-center">
           <div>

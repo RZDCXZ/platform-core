@@ -43,7 +43,7 @@ export function ProductMomentDesktop() {
       </div>
       <div
         className="flex size-full items-center justify-center"
-        style={{ scale, transformOrigin: "bottom center" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "bottom center" }}
       >
         <div
           className={`flex h-full w-[1616px] shrink-0 flex-col items-start justify-end ${lang === LANGUAGES.ZH ? "h-[270px]" : "h-[310px]"}`}

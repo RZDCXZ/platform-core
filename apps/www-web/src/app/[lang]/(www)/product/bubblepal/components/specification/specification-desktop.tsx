@@ -22,7 +22,7 @@ export function ProductSpecification() {
     >
       <div
         className="flex size-full flex-col items-center justify-center"
-        style={{ scale, transformOrigin: "start" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "start" }}
       >
         <Image
           alt="bubblepal"

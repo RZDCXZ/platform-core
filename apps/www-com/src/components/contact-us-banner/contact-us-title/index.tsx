@@ -21,7 +21,7 @@ export function ContactUsTitle() {
       >
         <div
           className="flex size-full flex-col items-center justify-start"
-          style={{ scale, transformOrigin: "center" }}
+          style={{ transform: `scale(${scale})`, transformOrigin: "center" }}
         >
           <div className="h-[66px]" />
           <div className="h-[81px] shrink-0">

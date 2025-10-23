@@ -19,7 +19,7 @@ export function ProductKnowledgeMobile() {
     >
       <div
         className="flex size-full flex-col items-center justify-start text-[13px] font-light leading-[18px] text-white"
-        style={{ scale, transformOrigin: "top" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "top" }}
       >
         <div className="h-12" />
         {lang === LANGUAGES.EN ? (

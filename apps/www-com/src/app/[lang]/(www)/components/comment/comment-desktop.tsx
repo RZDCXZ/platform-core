@@ -120,7 +120,7 @@ export function HomeCommentDesktop({ comments }: HomeCommentDesktopProps) {
     >
       <div
         className="flex h-full flex-col items-center justify-start bg-white"
-        style={{ scale, transformOrigin: "top" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "top" }}
       >
         <div className="mb-[45px] max-w-[675px] text-center text-[60px] font-bold leading-[1.3em] text-black">
           {lang === LANGUAGES.EN ? (

@@ -30,7 +30,7 @@ export function HomeSubscribeDesktop({ doPost }: HomeSubscribeDesktopProps) {
     >
       <div
         className="flex size-full flex-row items-end justify-center bg-white px-[20px] pb-[200px]"
-        style={{ scale, transformOrigin: "bottom" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "bottom" }}
       >
         <div className="relative h-[708px] w-[555px] shrink-0">
           <Image

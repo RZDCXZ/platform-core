@@ -23,7 +23,7 @@ export function AboutUsTitleDesktop({ imageUrl }: ComponentProps) {
     <div className="customMobile:hidden flex w-full flex-col items-center justify-start bg-white text-black">
       <div
         className="flex w-full flex-col items-center justify-center"
-        style={{ scale }}
+        style={{ transform: `scale(${scale})` }}
       >
         <div
           className={`font-bold ${lang === LANGUAGES.EN ? "text-[75px]" : "text-[54px]"}`}

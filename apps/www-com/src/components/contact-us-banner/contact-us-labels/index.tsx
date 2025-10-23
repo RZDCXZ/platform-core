@@ -18,7 +18,7 @@ export function ContactUsLabels() {
     >
       <div
         className="flex size-full flex-col items-center justify-start text-black"
-        style={{ scale, transformOrigin: "top" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "top" }}
       >
         <div className="h-16 shrink-0" />
         <div className="flex h-[204px] w-[1474px] shrink-0 items-center justify-start bg-[url('/assets/contact-us/address-en.svg')] bg-cover bg-center bg-no-repeat">
