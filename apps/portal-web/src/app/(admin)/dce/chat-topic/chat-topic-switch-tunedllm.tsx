@@ -32,8 +32,7 @@ export function ChatTopicSwitchTunedLLM({
       try {
         const chatTopicData = await listAllChatTopics({
           limit: 1000,
-          tunedLLMName_like: keywords || undefined,
-          title_like: keywords || undefined,
+          search: keywords || undefined,
           sort: "-createAt",
         });
         //去除没有模型或者备用模型的聊天主题

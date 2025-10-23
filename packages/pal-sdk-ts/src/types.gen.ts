@@ -7390,6 +7390,10 @@ export type ListCharactersData = {
          */
         name_like?: string;
         /**
+         * 搜索 (在name和tunedLLM.name中OR搜索)
+         */
+        search?: string;
+        /**
          * 系列编码列表
          */
         series?: Array<(number)>;
@@ -7417,10 +7421,6 @@ export type ListCharactersData = {
          * 不等于预训练大模型
          */
         tunedLLMId_ne?: string;
-        /**
-         * 模型名称 模糊查询
-         */
-        tunedLLMName_like?: string;
         /**
          * 类型
          */
@@ -8447,6 +8447,10 @@ export type ListChatTopicsData = {
          */
         labelIds?: Array<(string)>;
         /**
+         * 搜索 (在title和tunedLLM.name中OR搜索)
+         */
+        search?: string;
+        /**
          * 副标题 模糊查询
          */
         subtitle_like?: string;
@@ -8462,10 +8466,6 @@ export type ListChatTopicsData = {
          * 聊天主题的LLM Id
          */
         tunedLLMId?: string;
-        /**
-         * 模型名称 模糊查询
-         */
-        tunedLLMName_like?: string;
         /**
          * 更新时间大于该时间
          */
@@ -10366,6 +10366,10 @@ export type ListVoicesData = {
          */
         parameter_like?: string;
         /**
+         * 搜索 (在name和ttsModel.name中OR搜索)
+         */
+        search?: string;
+        /**
          * 演示文本 模糊查询
          */
         showcase_like?: string;
@@ -10381,10 +10385,6 @@ export type ListVoicesData = {
          * 声音模型Id
          */
         ttsModelId?: string;
-        /**
-         * 模型名称 模糊查询
-         */
-        ttsModelName_like?: string;
         /**
          * 更新时间大于该时间
          */
@@ -10513,6 +10513,10 @@ export type ListPodcastsData = {
         labelIds?: Array<(string)>;
         openTime?: DateTimeRange;
         /**
+         * 搜索 (在title和tunedLLM.name中OR搜索)
+         */
+        search?: string;
+        /**
          * 播客名称
          */
         title?: string;
@@ -10525,10 +10529,6 @@ export type ListPodcastsData = {
          */
         tunedLLMBackupId?: (string) | null;
         tunedLLMId?: string;
-        /**
-         * 模型名称 模糊查询
-         */
-        tunedLLMName_like?: string;
         /**
          * 更新时间大于该时间
          */

@@ -1,5 +1,5 @@
 {
-  "hash": "c808b225ffcb397e6e42c851bac6c310a3f88aa035b37c34e1ad317d7d32a959",
+  "hash": "a0c09c8caafa6b5f9c1821913df7a111fd856a2f64739e1e1e79e14459c783df",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -3978,10 +3978,10 @@
             }
           },
           {
-            "name": "tunedLLMName_like",
+            "name": "search",
             "required": false,
             "in": "query",
-            "description": "模型名称 模糊查询",
+            "description": "搜索 (在name和tunedLLM.name中OR搜索)",
             "schema": {
               "type": "string"
             }
@@ -7232,10 +7232,10 @@
             }
           },
           {
-            "name": "tunedLLMName_like",
+            "name": "search",
             "required": false,
             "in": "query",
-            "description": "模型名称 模糊查询",
+            "description": "搜索 (在title和tunedLLM.name中OR搜索)",
             "schema": {
               "type": "string"
             }
@@ -12987,10 +12987,10 @@
             }
           },
           {
-            "name": "ttsModelName_like",
+            "name": "search",
             "required": false,
             "in": "query",
-            "description": "模型名称 模糊查询",
+            "description": "搜索 (在name和ttsModel.name中OR搜索)",
             "schema": {
               "type": "string"
             }
@@ -13451,10 +13451,10 @@
             }
           },
           {
-            "name": "tunedLLMName_like",
+            "name": "search",
             "required": false,
             "in": "query",
-            "description": "模型名称 模糊查询",
+            "description": "搜索 (在title和tunedLLM.name中OR搜索)",
             "schema": {
               "type": "string"
             }

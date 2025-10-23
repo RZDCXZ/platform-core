@@ -60,7 +60,13 @@ const buildSortStage = (sort?: string): Record<string, 1 | -1> => {
 };
 
 const changeQueryDto = (obj: ListCharacterQuery) => {
-  const { tagIds_nin, tunedLLMId_ne, voiceIdId_ne, ...rest } = obj;
+  const {
+    tagIds_nin,
+    tunedLLMId_ne,
+    voiceIdId_ne,
+    search: _search,
+    ...rest
+  } = obj;
   return {
     ...changeDto(rest),
     ...(tagIds_nin && { tags_nin: tagIds_nin }),
@@ -94,12 +100,99 @@ export class CharacterService {
   }
 
   count(query: ListCharacterQuery): Promise<number> {
+    if (query.search) {
+      return this.aggregateCount(query);
+    }
     const { filter } = buildMongooseQuery(changeQueryDto(query));
     return this.characterModel.countDocuments(filter).exec();
   }
 
+  /**
+   * 构建角色聚合管道的公共部分
+   */
+  private buildCharacterPipeline(query: ListCharacterQuery) {
+    const { filter } = buildMongooseQuery(query);
+    const { search, ...rest } = filter;
+
+    return [
+      {
+        $lookup: {
+          from: "tunedllms",
+          let: { tunedLLMId: { $toObjectId: "$tunedLLM" } },
+          pipeline: [
+            { $match: { $expr: { $eq: ["$_id", "$$tunedLLMId"] } } },
+          ],
+          as: "tune",
+        },
+      },
+      {
+        $unwind: {
+          path: "$tune",
+          preserveNullAndEmptyArrays: true,
+        },
+      },
+      {
+        $set: { tunedLLM: "$tune" },
+      },
+      {
+        $unset: "tune",
+      },
+      {
+        $lookup: {
+          from: "tunedllms",
+          let: { tunedLLMBackupId: { $toObjectId: "$tunedLLMBackup" } },
+          pipeline: [
+            { $match: { $expr: { $eq: ["$_id", "$$tunedLLMBackupId"] } } },
+          ],
+          as: "tuneBackup",
+        },
+      },
+      {
+        $unwind: {
+          path: "$tuneBackup",
+          preserveNullAndEmptyArrays: true,
+        },
+      },
+      { $set: { tunedLLMBackup: "$tuneBackup" } },
+      { $unset: "tuneBackup" },
+      {
+        $match: {
+          ...rest,
+          // search参数: 在name和tunedLLM.name中OR搜索
+          ...(search
+            ? {
+                $or: [
+                  {
+                    name:
+                      search instanceof RegExp
+                        ? { $regex: search }
+                        : { $regex: search, $options: "i" },
+                  },
+                  {
+                    "tunedLLM.name":
+                      search instanceof RegExp
+                        ? { $regex: search }
+                        : { $regex: search, $options: "i" },
+                  },
+                ],
+              }
+            : {}),
+        },
+      },
+    ];
+  }
+
+  async aggregateCount(query: ListCharacterQuery): Promise<number> {
+    const pipeline = this.buildCharacterPipeline(query);
+    const result = await this.characterModel
+      .aggregate([...pipeline, { $count: "total" }])
+      .exec();
+
+    return result[0]?.total || 0;
+  }
+
   list(query: ListCharacterQuery): Promise<CharacterDocument[]> {
-    if (query.tunedLLMName_like || query.name) {
+    if (query.search) {
       return this.aggregate(query);
     }
     const {
@@ -118,92 +211,17 @@ export class CharacterService {
   }
 
   aggregate(query: ListCharacterQuery): Promise<CharacterDocument[]> {
-    const {
-      limit = 1000,
-      sort,
-      offset = 0,
-      filter,
-    } = buildMongooseQuery(query);
-    const { tunedLLMName, name, ...rest } = filter;
+    const { limit = 1000, sort, offset = 0 } = buildMongooseQuery(query);
+    const pipeline = this.buildCharacterPipeline(query);
+
     return this.characterModel
       .aggregate([
-        {
-          $lookup: {
-            from: "tunedllms",
-            let: { tunedLLMId: { $toObjectId: "$tunedLLM" } },
-            pipeline: [
-              { $match: { $expr: { $eq: ["$_id", "$$tunedLLMId"] } } },
-            ],
-            as: "tune",
-          },
-        },
-        {
-          $unwind: {
-            path: "$tune",
-          },
-        },
-        // 用 tune 替换 tunedLLM
-        {
-          $set: { tunedLLM: "$tune" },
-        },
-        // 移除 tune
-        {
-          $unset: "tune",
-        },
-        // 备用模型
-        {
-          $lookup: {
-            from: "tunedllms",
-            let: { tunedLLMBackupId: { $toObjectId: "$tunedLLMBackup" } },
-            pipeline: [
-              { $match: { $expr: { $eq: ["$_id", "$$tunedLLMBackupId"] } } },
-            ],
-            as: "tuneBackup",
-          },
-        },
-        {
-          $unwind: {
-            path: "$tuneBackup",
-            preserveNullAndEmptyArrays: true,
-          },
-        },
-        { $set: { tunedLLMBackup: "$tuneBackup" } },
-        { $unset: "tuneBackup" },
-        {
-          $match: {
-            ...rest,
-            ...(tunedLLMName || name
-              ? {
-                  $or: [
-                    ...(tunedLLMName
-                      ? [
-                          {
-                            "tunedLLM.name":
-                              tunedLLMName instanceof RegExp
-                                ? { $regex: tunedLLMName }
-                                : { $regex: tunedLLMName, $options: "i" },
-                          },
-                        ]
-                      : []),
-                    ...(name
-                      ? [
-                          {
-                            name:
-                              name instanceof RegExp
-                                ? { $regex: name }
-                                : { $regex: name, $options: "i" },
-                          },
-                        ]
-                      : []),
-                  ],
-                }
-              : {}),
-          },
-        },
+        ...pipeline,
         { $sort: buildSortStage(sort) },
         { $skip: offset },
         { $limit: limit },
         { $addFields: { id: "$_id" } },
+        { $unset: ["_id", "__v"] },
       ])
       .exec();
   }

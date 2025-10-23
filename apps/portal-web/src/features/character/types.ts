@@ -128,11 +128,11 @@ interface ListCharactersQuery {
   voiceId?: string;
   series?: number[];
   name?: string;
+  search?: string;
   keywords?: string;
   limit?: number;
   offset?: number;
   labelIds?: string[];
-  tunedLLMName_like?: string;
 }
 
 interface CreateCharacterDto
