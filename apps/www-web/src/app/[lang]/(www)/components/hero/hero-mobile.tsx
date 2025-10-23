@@ -4,7 +4,6 @@ import { t } from "@lingui/macro";
 import Image from "next/image";
 import MagicWords from "src/components/magic-words";
 import { VideoDialog } from "src/components/video-dialog";
-import { settings } from "src/config";
 import { HomeHero } from "src/features/home";
 import { LANGUAGES, useLang } from "src/lib/i18n";
 import { Slide, SlideItem } from "./slide";
@@ -15,7 +14,6 @@ interface HeroMobileProps {
 
 export function HeroMobile({ hero }: HeroMobileProps) {
   const lang = useLang();
-  const domain = settings.static.endpoint;
 
   const mobileItems: SlideItem[] = [
     {
@@ -28,11 +26,7 @@ export function HeroMobile({ hero }: HeroMobileProps) {
       ctaText: t`立即购买`,
       href:
         lang === LANGUAGES.ZH ? "/zh/product/cocomate" : "/en/product/cocomate",
-      dialogVideoUrl:
-        hero?.[0]?.videoUrl ||
-        (lang === LANGUAGES.ZH
-            ? `${domain}/public/assets/videos/cocomate_tvc_2510_zh.mp4`
-            : `${domain}/public/assets/videos/cocomate_tvc_2510_zh.mp4`),
+      dialogVideoUrl: hero?.[0]?.videoUrl,
       isShowImg: true,
     },
     {
@@ -47,11 +41,7 @@ export function HeroMobile({ hero }: HeroMobileProps) {
         lang === LANGUAGES.ZH
           ? "/zh/product/bubblepal"
           : "/en/product/bubblepal",
-      dialogVideoUrl:
-        hero?.[1]?.videoUrl ||
-        (lang === LANGUAGES.ZH
-          ? `${domain}/public/assets/videos/bubblepal_tvc_2405_zh.webm`
-          : `${domain}/public/assets/videos/bubblepal_tvc_2405_en.webm`),
+      dialogVideoUrl: hero?.[1]?.videoUrl,
       isShowImg: false,
     },
   ];

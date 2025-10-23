@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import MagicWords from "src/components/magic-words";
 import { VideoDialog } from "src/components/video-dialog";
-import { MOBILE_MAX_WIDTH, settings } from "src/config";
+import { MOBILE_MAX_WIDTH } from "src/config";
 import { useWindowSizeContext } from "src/contexts";
 import { HomeHero } from "src/features/home";
 import { LANGUAGES, useLang } from "src/lib/i18n";
@@ -19,7 +19,6 @@ interface HeroDesktopProps {
 export function HeroDesktop({ hero }: HeroDesktopProps) {
   const lang = useLang();
   const [scale, setScale] = useState(1);
-  const domain = settings.static.endpoint;
   const [loadVideo, setLoadVideo] = useState(false);
   const { width } = useWindowSizeContext();
 
@@ -45,16 +44,10 @@ export function HeroDesktop({ hero }: HeroDesktopProps) {
       titleZh: ["奇思妙想不设限"],
       logo: "/assets/cocomate.png",
       ctaText: t`立即购买`,
-      videoSrc:
-        hero?.[0]?.bgVideoWebUrl ||
-        `${domain}/public/assets/videos/cocomate_tvc_2510_bg.mp4`,
+      videoSrc: hero?.[0]?.bgVideoWebUrl,
       href:
         lang === LANGUAGES.ZH ? "/zh/product/cocomate" : "/en/product/cocomate",
-      dialogVideoUrl:
-        hero?.[0]?.videoUrl ||
-        (lang === LANGUAGES.ZH
-            ? `${domain}/public/assets/videos/cocomate_tvc_2510_zh.mp4`
-            : `${domain}/public/assets/videos/cocomate_tvc_2510_zh.mp4`),
+      dialogVideoUrl: hero?.[0]?.videoUrl,
     },
     {
       id: 2,
@@ -63,18 +56,12 @@ export function HeroDesktop({ hero }: HeroDesktopProps) {
       titleZh: ["回应每一个奇思妙想"],
       logo: "/assets/bubblepal.png",
       ctaText: t`立即购买`,
-      videoSrc:
-        hero?.[1]?.bgVideoWebUrl ||
-        `${domain}/public/assets/videos/bubblepal_tvc_2405_s4.webm`,
+      videoSrc: hero?.[1]?.bgVideoWebUrl,
       href:
         lang === LANGUAGES.ZH
           ? "/zh/product/bubblepal"
           : "/en/product/bubblepal",
-      dialogVideoUrl:
-        hero?.[1]?.videoUrl ||
-        (lang === LANGUAGES.ZH
-          ? `${domain}/public/assets/videos/bubblepal_tvc_2405_zh.webm`
-          : `${domain}/public/assets/videos/bubblepal_tvc_2405_en.webm`),
+      dialogVideoUrl: hero?.[1]?.videoUrl,
     },
   ];
   const renderSlide = (item: SlideItem) => (
