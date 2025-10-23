@@ -17,7 +17,7 @@ import {
 } from "@/components/data-table";
 import dayjs from "@/dayjs-config";
 import type { Material } from "@/features/material";
-import { textureOptions } from "@/features/material";
+import { textureOptions, toMaterialTypeName } from "@/features/material";
 import { usePermission } from "@/hooks/use-permission";
 import { permissions } from "@/lib/route";
 
@@ -104,12 +104,14 @@ export const useMaterialColumns = () => {
           />
         ),
       }),
-      columnHelper.display({
+      columnHelper.accessor("type", {
         id: "type",
         header: "分类",
         meta: { tabs: ["base-info"] },
-        maxSize: 160,
-        cell: () => <div className="text-muted-foreground">暂未实现</div>,
+        maxSize: 220,
+        cell: ({ getValue }) => (
+          <div className="text-sm">{toMaterialTypeName(getValue())}</div>
+        ),
       }),
       columnHelper.display({
         id: "texture",
