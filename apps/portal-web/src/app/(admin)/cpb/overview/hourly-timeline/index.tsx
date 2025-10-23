@@ -72,12 +72,8 @@ export function HourlyTimeline() {
 }
 
 function HourlyTimelineContent() {
-  const {
-    data,
-    handleExport,
-    exportVisible,
-    setExportVisible,
-  } = useHourlyTimeline();
+  const { data, handleExport, exportVisible, setExportVisible } =
+    useHourlyTimeline();
   const [activeLines, setActiveLines] = useState<
     Array<keyof HourlyTimelineResult>
   >(["onlineDevicesCount", "activatedDevicesCount", "onlineRate"]);
@@ -111,7 +107,7 @@ function HourlyTimelineContent() {
               <LineChart
                 accessibilityLayer
                 data={data}
-                margin={{ left: 24, right: 24 }}
+                margin={{ top: 12, bottom: 0, left: 24, right: 24 }}
               >
                 <CartesianGrid vertical={false} />
                 <XAxis

@@ -103,7 +103,7 @@ function DailyTimelineContent() {
               <LineChart
                 accessibilityLayer
                 data={data}
-                margin={{ left: 24, right: 24 }}
+                margin={{ top: 12, bottom: 0, left: 24, right: 24 }}
               >
                 <CartesianGrid vertical={false} />
                 <CartesianGrid vertical={false} />
