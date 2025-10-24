@@ -44,6 +44,7 @@ const useHook = ({
     undefined,
   );
   const [archiveModalOpen, setArchiveModalOpen] = useState(false);
+  const [restoreModalOpen, setRestoreModalOpen] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 
   const searchList = useSearchList({
@@ -251,6 +252,8 @@ const useHook = ({
     setCurrentMaterial,
     archiveModalOpen,
     setArchiveModalOpen,
+    restoreModalOpen,
+    setRestoreModalOpen,
     supplierOptions,
     deleteModalOpen,
     setDeleteModalOpen,

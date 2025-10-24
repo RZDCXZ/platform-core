@@ -35,6 +35,7 @@ export const useMaterialColumns = () => {
     setOpenDrawer,
     setCurrentMaterial,
     setArchiveModalOpen,
+    setRestoreModalOpen,
     supplierOptions,
     setDeleteModalOpen,
     archived,
@@ -405,8 +406,9 @@ export const useMaterialColumns = () => {
                     label: "恢复",
                     icon: ArchiveX,
                     permissions: [permissions.bm.materialArchived.restore],
-                    handler: () => {
-                      // TODO: 实现恢复功能
+                    handler: (material: Material) => {
+                      setCurrentMaterial(material);
+                      setRestoreModalOpen(true);
                     },
                   },
                 ];
