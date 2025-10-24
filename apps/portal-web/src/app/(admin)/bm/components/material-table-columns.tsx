@@ -183,7 +183,7 @@ export const useMaterialColumns = () => {
           const date = cell.getValue();
           if (!date) return <div className="text-muted-foreground">-</div>;
           const formatted = dayjs(date).format("YYYY-MM-DD");
-          const weekNum = dayjs(date).week();
+          const weekNum = dayjs(date).diff("2023-12-31", "weeks");
           return <div>{`${formatted} ${weekNum}周`}</div>;
         },
       }),

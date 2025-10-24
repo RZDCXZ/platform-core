@@ -348,7 +348,7 @@ export type CreateMarkdownContentDto = {
 export type CreateMaterialDto = {
     type: MaterialType;
     texture?: (MaterialTexture) | null;
-    color: MaterialColor;
+    color?: (MaterialColor) | null;
     /**
      * supplier
      */
@@ -1179,7 +1179,7 @@ export type MarkdownContent = {
 export type Material = {
     type: MaterialType;
     texture?: (MaterialTexture) | null;
-    color: MaterialColor;
+    color?: (MaterialColor) | null;
     /**
      * Entity id
      */

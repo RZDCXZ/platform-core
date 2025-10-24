@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+import { materialTypeOptions } from "@/features/material/dto";
+import { MaterialType } from "@/features/material/type";
+
 export const editMaterialSchema = z.object({
   name: z.string().min(1, "物料名称不能为空"),
   picture: z.string().optional(),
@@ -31,3 +34,17 @@ export const editMaterialBomSchema = z.object({
   bom: z.array(z.string()).optional(),
 });
 export type EditMaterialBomSchemaType = z.infer<typeof editMaterialBomSchema>;
+
+// 创建物料
+const materialTypeEnum = materialTypeOptions.map(
+  option => option.value
+) as [MaterialType, ...MaterialType[]];
+export const createMaterialSchema = z.object({
+  name: z.string().min(1, "物料名称不能为空"),
+   type: z.enum(materialTypeEnum, {
+    errorMap: () => ({ message: "请选择分类" }),
+  }),
+  code: z.string().optional(),
+  week: z.date().optional().nullable(),
+});
+export type CreateMaterialSchemaType = z.infer<typeof createMaterialSchema>;

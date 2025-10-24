@@ -2,10 +2,23 @@
 
 import { revalidatePath } from "next/cache";
 
-import type { UpdateMaterialDto, AddBomDto } from "@/features/material";
-import { deleteMaterial, updateMaterial, addMaterialBomItem, deleteMaterialBomItem } from "@/features/material";
+import type { UpdateMaterialDto, AddBomDto, CreateMaterialDto } from "@/features/material";
+import { deleteMaterial, updateMaterial, addMaterialBomItem, deleteMaterialBomItem, createMaterial } from "@/features/material";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
+
+export const createMaterialAction = makeAction(
+  async (data: CreateMaterialDto) => {
+    const created = await createMaterial(data);
+    revalidatePath(routes.apps.bm.material.path, "layout");
+    return created;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.bm.material.create],
+    },
+  },
+);
 
 export const updateMaterialAction = makeAction(
   async (id: string, data: UpdateMaterialDto, shouldRevalidate = true) => {

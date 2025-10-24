@@ -46,6 +46,7 @@ const useHook = ({
   const [archiveModalOpen, setArchiveModalOpen] = useState(false);
   const [restoreModalOpen, setRestoreModalOpen] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [createDialogOpen, setCreateDialogOpen] = useState(false);
 
   const searchList = useSearchList({
     defaultValues: {
@@ -246,6 +247,7 @@ const useHook = ({
     currentTab,
     handleUpdateMaterial,
     isLoading,
+    setIsLoading,
     openDrawer,
     setOpenDrawer,
     currentMaterial,
@@ -261,6 +263,8 @@ const useHook = ({
     bomOptions,
     getFilteredBomOptions,
     handleUpdateBom,
+    createDialogOpen,
+    setCreateDialogOpen,
   };
 };
 

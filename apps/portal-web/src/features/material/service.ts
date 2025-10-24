@@ -4,7 +4,7 @@ import { pms } from "@/lib/sdk";
 import { IResponsePaginated } from "@/types/actions";
 
 import { toMaterial } from "./dto";
-import { AddBomDto, ListMaterialQuery, Material, UpdateMaterialDto } from "./type";
+import { AddBomDto, CreateMaterialDto, ListMaterialQuery, Material, UpdateMaterialDto } from "./type";
 
 /**
  * 获取物料列表
@@ -71,4 +71,13 @@ export async function deleteMaterialBomItem(
       bomItemMid: bomItemMid,
     },
   });
+}
+
+export async function createMaterial(
+  data: CreateMaterialDto,
+): Promise<Material> {
+  const res = await pms.createMaterial({
+    body: data,
+  });
+  return toMaterial(res.data);
 }

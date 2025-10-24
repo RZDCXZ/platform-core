@@ -93,7 +93,7 @@ export type MaterialType =
 export interface Material {
   type: MaterialType;
   texture?: MaterialTexture | null;
-  color: MaterialColor;
+  color?: MaterialColor | null;
   id: string;
   createAt?: Date;
   updateAt?: Date;
@@ -148,6 +148,13 @@ export interface UpdateMaterialDto {
 }
 
 export interface AddBomDto {
- materialId: string;
- quantity: number;
+  materialId: string;
+  quantity: number;
+}
+
+export interface CreateMaterialDto {
+  name: string;
+  type: MaterialType;
+  code?: string;
+  week?: Date;
 }

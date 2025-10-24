@@ -1,5 +1,5 @@
 {
-  "hash": "bec0ac42d92cd528934331b27c24a71079aa895330ae6112cff6d5bc0032c52d",
+  "hash": "fce2463ca0fff2fae82b53bbefab2a26b8da238a04580dfdd37d4d4208e611e1",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -10683,6 +10683,7 @@
             "$ref": "#/components/schemas/MaterialTexture"
           },
           "color": {
+            "nullable": true,
             "$ref": "#/components/schemas/MaterialColor"
           },
           "supplierIds": {
@@ -10729,7 +10730,6 @@
         },
         "required": [
           "type",
-          "color",
           "name"
         ]
       },
@@ -10819,6 +10819,7 @@
             "$ref": "#/components/schemas/MaterialTexture"
           },
           "color": {
+            "nullable": true,
             "$ref": "#/components/schemas/MaterialColor"
           },
           "id": {
@@ -10910,7 +10911,6 @@
         },
         "required": [
           "type",
-          "color",
           "id",
           "name",
           "code",

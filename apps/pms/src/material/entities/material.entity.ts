@@ -3,7 +3,7 @@ import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import { IsNonPrimitiveArray } from "@repo/shared-module/common/validate";
 import { Type } from "class-transformer";
 import {
-  IsBoolean,
+  IsBooleanString,
   IsDate,
   IsDefined,
   IsEnum,
@@ -374,7 +374,8 @@ export class MaterialDoc extends MongoBaseDocWithSoftDelete {
   /**
    * 是否归档
    */
-  @IsBoolean()
+  @IsOptional()
+  @IsBooleanString()
   @Prop({ default: false })
   archived?: boolean;
 
@@ -444,14 +445,14 @@ export class MaterialDoc extends MongoBaseDocWithSoftDelete {
   /**
    * 物料颜色
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsEnum(MaterialColor)
   @ApiProperty({
     enum: MaterialColor,
     enumName: "MaterialColor",
   })
   @Prop()
-  color: MaterialColor;
+  color?: MaterialColor | null;
 
   /**
    * 周次日期

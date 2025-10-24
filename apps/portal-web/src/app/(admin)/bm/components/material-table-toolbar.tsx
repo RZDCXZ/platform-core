@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { SupplierManageDialog } from "@/app/(admin)/bm/components/supplier";
+import { useMaterial } from "@/app/(admin)/bm/context";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import { type Material } from "@/features/material";
@@ -27,7 +28,7 @@ export function MaterialTableToolbar({
 }: MaterialTableToolbarProps) {
   const router = useRouter();
   const [showSupplierDialog, setShowSupplierDialog] = useState(false);
-
+  const { setCreateDialogOpen } = useMaterial();
   const handleSupplierDialogChange = (open: boolean) => {
     setShowSupplierDialog(open);
     if (!open) {
@@ -45,7 +46,7 @@ export function MaterialTableToolbar({
           >
             <Button
               className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
-              onClick={() => {}}
+              onClick={() => setCreateDialogOpen(true)}
               variant="outline"
             >
               <Plus size={16} />
