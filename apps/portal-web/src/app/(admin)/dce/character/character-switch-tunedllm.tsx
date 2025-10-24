@@ -32,8 +32,7 @@ export function CharacterSwitchTunedLLM({
       try {
         const characterData = await listAllCharacters({
           limit: 1000,
-          tunedLLMName_like: keywords || undefined,
-          name_like: keywords || undefined,
+          search: keywords || undefined,
           sort: "-createAt",
         });
         //去除没有模型或者备用模型的角色

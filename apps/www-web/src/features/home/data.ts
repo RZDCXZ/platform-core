@@ -140,16 +140,16 @@ export const getHomePageDefault = (lang: string): HomePage => {
       {
         bgVideoWebUrl:
           lang === LANGUAGES.ZH
-            ? `${domain}/public/assets/videos/cocomate_tvc_2510_bg.mp4`
-            : `${domain}/public/assets/videos/cocomate_tvc_2510_bg.mp4`,
+            ? `${domain}/public/assets/videos/cocomate_tvc_2510_bg.webm`
+            : `${domain}/public/assets/videos/cocomate_tvc_2510_bg.webm`,
         bgImgMobileUrl:
           lang === LANGUAGES.ZH
             ? "/assets/hero-banner2-bg-mobile.png"
             : "/assets/hero-banner2-bg-mobile.png",
         videoUrl:
           lang === LANGUAGES.ZH
-            ? `${domain}/public/assets/videos/cocomate_tvc_2510_zh.mp4`
-            : `${domain}/public/assets/videos/cocomate_tvc_2510_zh.mp4`,
+            ? `${domain}/public/assets/videos/cocomate_tvc_2510_zh.webm`
+            : `${domain}/public/assets/videos/cocomate_tvc_2510_zh.webm`,
       },
       {
         bgVideoWebUrl:

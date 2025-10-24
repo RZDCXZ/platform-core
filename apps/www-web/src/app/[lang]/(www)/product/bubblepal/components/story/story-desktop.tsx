@@ -104,7 +104,7 @@ export function ProductStoryDesktop() {
     >
       <div
         className="relative flex size-full flex-col items-center justify-start"
-        style={{ scale, transformOrigin: "top" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "top" }}
       >
         <div className="h-[160px] shrink-0" />
         <div className="absolute left-0 -z-10 size-full">

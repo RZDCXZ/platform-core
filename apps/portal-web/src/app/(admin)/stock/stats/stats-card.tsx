@@ -170,6 +170,16 @@ function ChartModal({
       },
       dropShadow: dropShadowConfig,
     },
+    stroke: {
+      width: 2,
+    },
+    markers: {
+      size: 4,
+      strokeWidth: 2,
+      hover: {
+        size: 5,
+      },
+    },
     tooltip: {
       custom: createCustomTooltip(
         trend,
@@ -185,6 +195,8 @@ function ChartModal({
     },
     grid: {
       padding: {
+        top: 12,
+        bottom: 12,
         left: 20,
         right: 20,
       },
@@ -260,9 +272,21 @@ export function StatsCard({
       },
       dropShadow: dropShadowConfig,
     },
+    stroke: {
+      width: 1.5,
+    },
+    markers: {
+      size: 3,
+      strokeWidth: 1.5,
+      hover: {
+        size: 4,
+      },
+    },
     grid: {
       show: false,
       padding: {
+        top: 8,
+        bottom: 8,
         left: 4,
         right: 4,
       },

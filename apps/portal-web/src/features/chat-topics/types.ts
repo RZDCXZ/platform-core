@@ -68,7 +68,7 @@ export interface ListChatTopicQuery {
   count?: boolean;
   labelIds?: string[];
   tunedLLMBackupId?: string;
-  tunedLLMName_like?: string;
+  search?: string;
 }
 export interface CreateChatTopicDto {
   tunedLLMId?: string;

@@ -27,16 +27,15 @@ export function AboutUsContentDesktop() {
     lang === LANGUAGES.EN ? Math.floor(156 * scale) : Math.floor(178 * scale);
   const bottomMargin = Math.floor(240 * scale);
   const padding = lang === LANGUAGES.EN ? 264 : 292;
-  const yGap = lang === LANGUAGES.EN ? "gap-y-[156px]" : "gap-y-[178px]";
-  const xGapClass = lang === LANGUAGES.EN ? "gap-x-[120px]" : "gap-x-[189px]";
-  const xGap = 189;
+  const yGap = "gap-y-[144px]";
+  const xGap = lang === LANGUAGES.EN ? 120 : 169;
   const titleFontSize = lang === LANGUAGES.EN ? 33 : 32;
 
   return (
     <div className="customMobile:hidden flex flex-col items-center justify-center bg-white text-black">
       <div style={{ height: topMargin }} />
       <div
-        className={`max-w-(--breakpoint-desktop) grid w-full grid-cols-2 ${xGapClass} ${yGap} px-[264px]`}
+        className={`max-w-(--breakpoint-desktop) grid w-full grid-cols-2 ${yGap} px-[264px]`}
         style={{ columnGap: xGap * scale, padding: `0 ${padding * scale}px` }}
       >
         <div className="flex items-start justify-center">

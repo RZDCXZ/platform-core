@@ -25,7 +25,7 @@ export function ProductCharacterDesktop() {
     >
       <div
         className="flex flex-col items-center justify-center"
-        style={{ scale, transformOrigin: "top center" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "top center" }}
       >
         <div className="h-4" />
 

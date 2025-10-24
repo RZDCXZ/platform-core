@@ -156,14 +156,14 @@ export function CharacterDesktop() {
             onClick={handleClickPrev}
             disabled={false}
             className={cn("absolute left-[22%] top-1/2 z-50 -translate-y-1/2")}
-            style={{ scale, transformOrigin: "center" }}
+            style={{ transform: `scale(${scale})`, transformOrigin: "center" }}
             svg={prevButtonSvg}
           />
           <NextButton
             onClick={handleClickNext}
             disabled={false}
             className={cn("absolute right-[22%] top-1/2 z-50 -translate-y-1/2")}
-            style={{ scale, transformOrigin: "center" }}
+            style={{ transform: `scale(${scale})`, transformOrigin: "center" }}
             svg={nextButtonSvg}
           />
           <div className="absolute left-1/2 top-[110%] flex -translate-x-1/2 items-center justify-center gap-[calc(var(--banner-scale)_*_6px)]">

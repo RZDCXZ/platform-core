@@ -22,8 +22,9 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
-import { ChangeVirtualDeviceChatTypeDto } from "@repo/shared-module/virtual-device/dto/change-chat-type";
+import { ChangeVirtualDeviceChatTypeDto, VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-type";
 import { Response } from "express";
+import { has } from "lodash";
 
 import { errCodes } from "src/common";
 
@@ -124,6 +125,16 @@ export class VirtualDeviceController {
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canUpdate(req.user.subject, virtualDevice);
+    if (has(updateDto, "chatTopicId")) {
+      // 兼容旧版本 APP，这里是切换聊天类型的逻辑
+      return await this.virtualDeviceService.changeChatType(
+        virtualDeviceId,
+        {
+          chatMode: VirtualDeviceChatMode.CHAT_TOPIC,
+          id: updateDto.chatTopicId,
+        },
+      );
+    }
     return await this.virtualDeviceService.update(virtualDeviceId, updateDto);
   }
 

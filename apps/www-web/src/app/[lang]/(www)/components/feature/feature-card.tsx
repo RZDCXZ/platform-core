@@ -88,7 +88,7 @@ export function FeatureCard({
       {iconSrc && (
         <div
           className={
-            "-translate-y-15 absolute right-[12%] top-0 aspect-square w-[28%]"
+            "-translate-y-15 absolute right-[12%] -top-[25%] aspect-square w-[28%]"
           }
         >
           <Image
@@ -109,7 +109,7 @@ export function FeatureCard({
       {/* Character Image */}
       {imageSrc && (
         <div
-          className={`aspect-5/4 ${imagePositionClass} z-10 h-[95%] overflow-hidden`}
+          className={`aspect-[5/4] ${imagePositionClass} z-10 h-[95%] overflow-hidden`}
         >
           <div
             className={`absolute bottom-0 left-0 h-[105%] w-full ${imageTransformClass || ""}`}

@@ -69,11 +69,12 @@ export function HomeSubscribeMobile({ doPost }: HomeSubscribeMobileProps) {
         </div>
 
         {!isRegister ? (
-          <div className="relative z-10 mt-[1.5em] flex w-[15em] flex-col text-center">
+          <div className={`relative z-10 mt-[1.5em] flex ${lang === LANGUAGES.EN ? "w-[16.6em]" : "w-[18em]"} flex-col text-center`}>
             <SubscribeForm
               className="w-full text-center"
               doPost={doPost}
               emailPlaceholder={t`输入你的 Email`}
+              fontSize={lang === LANGUAGES.EN ? "13px" : "16px"}
               onSuccess={() => {
                 setIsRegister(true);
               }}

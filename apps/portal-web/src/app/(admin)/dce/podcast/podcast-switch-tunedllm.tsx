@@ -37,12 +37,11 @@ export function PodcastSwitchTunedLLMS({
       try {
         const res = await listPodcastsWithAccessPolicies({
           limit: 1000,
-          title_like: keywords || undefined,
-          tunedLLMName_like: keywords || undefined,
+          search: keywords || undefined,
           sort: "-createAt",
         });
-        podcasts = (res.data?.result || []).filter(
-          (podcast) => Boolean(podcast.tunedLLM && podcast.tunedLLMBackup),
+        podcasts = (res.data?.result || []).filter((podcast) =>
+          Boolean(podcast.tunedLLM && podcast.tunedLLMBackup),
         );
       } catch (error) {
         console.error("获取播客列表失败", error);

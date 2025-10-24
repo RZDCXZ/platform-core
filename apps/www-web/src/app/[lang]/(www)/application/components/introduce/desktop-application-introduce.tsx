@@ -29,7 +29,7 @@ export default function ApplicationIntroduceDesktop({
     >
       <div
         className="flex size-full flex-col items-center justify-start bg-white text-black"
-        style={{ scale, transformOrigin: "top" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "top" }}
       >
         <div className="h-6 shrink-0" />
         <div className="flex h-[450px] w-[1416px] items-center justify-start">

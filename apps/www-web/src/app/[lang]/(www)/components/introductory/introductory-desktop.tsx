@@ -38,7 +38,7 @@ export function HomeIntroductoryDesktop({
     >
       <div
         className="relative h-screen w-full"
-        style={{ scale, transformOrigin: "center" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "center" }}
       >
         <div
           className="absolute left-1/2 top-0 h-full w-[2880px] -translate-x-1/2"

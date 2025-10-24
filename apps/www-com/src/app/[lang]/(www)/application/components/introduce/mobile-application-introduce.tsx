@@ -26,7 +26,7 @@ export function ApplicationIntroduceMobile({ images }: IntroduceBannerProps) {
     >
       <div
         className="flex size-full flex-col items-center justify-start"
-        style={{ scale, transformOrigin: "top" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "top" }}
       >
         <div className="h-12 shrink-0" />
         {lang === LANGUAGES.EN ? (

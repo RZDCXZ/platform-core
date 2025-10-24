@@ -51,11 +51,11 @@ export class ListChatTopicQuery extends IntersectionType(
   description_like?: string;
 
   /**
-   * 模型名称 模糊查询
+   * 搜索 (在title和tunedLLM.name中OR搜索)
    */
   @IsOptional()
   @IsString()
-  tunedLLMName_like?: string;
+  search?: string;
 
   /**
    * 创建时间大于该时间

@@ -47,13 +47,10 @@ export function NetworkMobile() {
       />
 
       <NetworkAnimation className="mt-[min(16.28vw,70px)] h-[min(16.05vw,69px)] w-[min(93.02vw,400px)]" />
-      <div className={`mt-6 text-[10px] font-sans font-light text-center leading-normal text-[#999] ${lang === LANGUAGES.EN ? "block" : "hidden"}`}>
+      <div className={`mt-6 px-[min(8vw,30px)] text-[12px] font-sans font-light text-center leading-normal text-[#999] tracking-tighter ${lang === LANGUAGES.EN ? "block" : "hidden"}`}>
         *CocoMate has a built-in 4G SIM card and only supports 4G signals in
-        <br />
         mainland China (excluding Hong Kong, Macao, and Taiwan).
-        <br />
         The availability of mobile data network services depends on the local
-        <br />
         carrier’s network and business deployment.
       </div>
     </div>

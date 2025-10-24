@@ -103,7 +103,7 @@ export function ProductStoryMobile() {
     >
       <div
         className="flex size-full flex-col items-center justify-start text-[13px] font-light leading-[18px] text-black"
-        style={{ scale, transformOrigin: "top" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "top" }}
       >
         <div className="h-16 shrink-0" />
         {lang === LANGUAGES.EN ? (

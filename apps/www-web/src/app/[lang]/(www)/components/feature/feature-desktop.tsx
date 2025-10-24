@@ -34,7 +34,7 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
       <div className="size-full overflow-x-hidden">
         <div
           className="flex size-full flex-col items-center justify-start"
-          style={{ scale, transformOrigin: "top" }}
+          style={{ transform: `scale(${scale})`, transformOrigin: "top" }}
         >
           {lang === LANGUAGES.EN ? (
             <>
@@ -77,7 +77,7 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
                       }
                       imagePositionClass="absolute -left-[26%] bottom-0"
                       iconSrc="/assets/home-feature/comet.svg"
-                      // imageSrc="/assets/home-feature/dagga.riv"
+                    // imageSrc="/assets/home-feature/dagga.riv"
                     />
                   </div>
                   <div className="group relative size-[384px] overflow-hidden rounded-[20px]">
@@ -105,7 +105,7 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
                     </MouseMoveImageContainer>
                   </div>
                 </div>
-                <div className="pointer-events-none absolute -left-[150px] -top-[185px] z-50 h-[900px] w-[960px]">
+                <div className="pointer-events-none absolute -left-[150px] -top-[182px] z-50 h-[900px] w-[960px]">
                   <RiveAnimation src="/assets/home-feature/dagga3.riv" />
                 </div>
               </div>
@@ -190,11 +190,11 @@ export function HomeFeatureDesktop({ imageUrls }: HomeFeatureDesktopProps) {
                       textColorClass="text-[#007FBF]"
                       textPositionClass="absolute left-[9%] top-1/2 w-[56.25%] -translate-y-[48px]"
                       imagePositionClass="absolute -right-[14%] bottom-[-1.5px]"
-                      // imageSrc="/assets/home-feature/bubble.riv"
+                    // imageSrc="/assets/home-feature/bubble.riv"
                     />
                   </div>
                 </div>
-                <div className="pointer-events-none absolute -left-[405px] -top-[175px] z-50 h-[900px] w-[960px]">
+                <div className="pointer-events-none absolute -left-[424px] -top-[180px] z-50 h-[900px] w-[960px]">
                   <RiveAnimation src="/assets/home-feature/bubble3.riv" />
                 </div>
               </div>

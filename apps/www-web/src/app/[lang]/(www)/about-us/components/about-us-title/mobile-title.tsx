@@ -26,7 +26,7 @@ export function AboutUsTitleMobile({ imageUrl }: ComponentProps) {
       <div className="h-[124px]" />
       <div
         className={`font-bold leading-[40px] ${lang === LANGUAGES.EN ? "text-[50px]" : "text-[40px]"} `}
-        style={{ scale, transformOrigin: "center" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "center" }}
       >
         <MagicWords
           className="flex items-center justify-start leading-[40px]"
@@ -41,7 +41,7 @@ export function AboutUsTitleMobile({ imageUrl }: ComponentProps) {
       <div className="h-2" />
       <div
         className={`w-full text-center text-[16px] leading-[20px] ${lang === LANGUAGES.EN ? "font-light" : ""} `}
-        style={{ scale, animationDelay: "500ms" }}
+        style={{ transform: `scale(${scale})`, animationDelay: "500ms"  }}
       >
         {subTitle.map((line) => (
           <div

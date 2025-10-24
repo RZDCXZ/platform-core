@@ -26,7 +26,7 @@ export function HomeSubstriptionDialogDesktop({
   return (
     <Dialog.Panel
       className="relative block h-[400px] w-[720px] overflow-hidden rounded-2xl bg-white text-black shadow-xl transition-all"
-      style={{ scale, transformOrigin: "center" }}
+      style={{ transform: `scale(${scale})`, transformOrigin: "center" }}
     >
       <Image
         alt="subscription"

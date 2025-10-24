@@ -16,14 +16,7 @@ export class PalAppCreateVirtualDeviceDto extends OmitType(
     "epithet",
     "digitalId",
     "podId",
-    "podcastId",
-    "firstBindAt",
-    "unbindAt",
-    "gearId",
-    "deviceSn",
-    "chatMilliSec",
-    "chatCount",
-    "permissions",
+    "podcastId"
   ] as const,
 ) {
   /**

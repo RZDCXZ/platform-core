@@ -22,7 +22,7 @@ export function ProductHeroDesktop({ videoUrl }: ComponentProps) {
         <div className="animate__animated animate__fadeIn relative size-full bg-[url('/assets/home-product-hero-banner-bg.png')] bg-cover bg-center bg-no-repeat">
           <div
             className="flex flex-col items-center justify-start"
-            style={{ scale, transformOrigin: "center" }}
+            style={{ transform: `scale(${scale})`, transformOrigin: "center" }}
           >
             <Image
               alt="home-product-hero-banner-text"
@@ -53,7 +53,7 @@ export function ProductHeroDesktop({ videoUrl }: ComponentProps) {
           </div>
           <div
             className="animate__animated animate__fadeInDown absolute bottom-[12%] flex w-full items-center justify-center space-x-4"
-            style={{ scale, transformOrigin: "center" }}
+            style={{ transform: `scale(${scale})`, transformOrigin: "center" }}
           >
             <div className="text-center">
               <VideoDialog url={videoUrl || ""}>

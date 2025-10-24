@@ -47,7 +47,7 @@ export function ProductConversationDesktop() {
     >
       <div
         className="relative flex h-[1066px] w-full flex-col items-center justify-center"
-        style={{ scale, transformOrigin: "top" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "top" }}
       >
         <Image
           alt="cloud"

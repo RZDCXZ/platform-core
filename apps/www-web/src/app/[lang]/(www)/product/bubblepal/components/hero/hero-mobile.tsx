@@ -19,7 +19,7 @@ export function ProductHeroMobile({ videoUrl }: ComponentProps) {
       <div className="flex size-full items-end bg-white bg-[url('/assets/product-hero-mobile.png')] bg-cover bg-center bg-no-repeat">
         <div
           className="h-1/2 w-full pl-[55px] pt-[87px]"
-          style={{ scale, transformOrigin: "top left" }}
+          style={{ transform: `scale(${scale})`, transformOrigin: "top left" }}
         >
           <div className="flex size-full flex-col items-start justify-start">
             <Image

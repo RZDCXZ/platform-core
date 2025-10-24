@@ -173,7 +173,7 @@ export function CharacterMobile() {
               "top-[36%] absolute left-[5%] z-40 size-[60px] -translate-y-1/2",
             )}
             style={{
-              scale: ((scale || 1) * 8) / 15,
+              transform: `scale(${((scale || 1) * 8) / 15})`,
               transformOrigin: "center",
             }}
             svg={prevButtonSvg}
@@ -185,7 +185,7 @@ export function CharacterMobile() {
               "top-[36%] absolute right-[5%] z-40 size-[60px] -translate-y-1/2",
             )}
             style={{
-              scale: ((scale || 1) * 8) / 15,
+              transform: `scale(${((scale || 1) * 8) / 15})`,
               transformOrigin: "center",
             }}
             svg={nextButtonSvg}

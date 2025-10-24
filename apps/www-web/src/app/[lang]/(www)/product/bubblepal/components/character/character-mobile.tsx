@@ -22,7 +22,7 @@ export function ProductCharacterMobile() {
     >
       <div
         className="flex size-full flex-col items-center justify-start text-[13px] font-light leading-[18px] text-black"
-        style={{ scale, transformOrigin: "center" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "center" }}
       >
         {lang === LANGUAGES.EN ? (
           <>

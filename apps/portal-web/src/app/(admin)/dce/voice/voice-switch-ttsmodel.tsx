@@ -32,8 +32,7 @@ export function VoiceSwitchTtsModel({
       try {
         const voiceData = await listAllVoices({
           limit: 1000,
-          ttsModelName_like: keywords || undefined,
-          name_like: keywords || undefined,
+          search: keywords || undefined,
           sort: "-createAt",
         });
         //去除没有模型或者备用模型的声音

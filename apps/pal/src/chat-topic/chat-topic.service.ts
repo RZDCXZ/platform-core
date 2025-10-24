@@ -38,6 +38,14 @@ const changeDto = (
   };
 };
 
+const changeQueryDto = (obj: ListChatTopicQuery) => {
+  const {
+    search: _search,
+    ...rest
+  } = obj;
+  return changeDto(rest);
+};
+
 const buildSortStage = (sort?: string): Record<string, 1 | -1> => {
   if (!sort) {
     return { createAt: -1, updateAt: -1 };
@@ -75,12 +83,99 @@ export class ChatTopicService {
   }
 
   count(query: ListChatTopicQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(changeDto(query));
+    if (query.search) {
+      return this.aggregateCount(query);
+    }
+    const { filter } = buildMongooseQuery(changeQueryDto(query));
     return this.chatTopicModel.countDocuments(filter).exec();
   }
 
+  /**
+   * 构建聊天主题聚合管道的公共部分
+   */
+  private buildChatTopicPipeline(query: ListChatTopicQuery) {
+    const { filter } = buildMongooseQuery(query);
+    const { search, ...rest } = filter;
+
+    return [
+      {
+        $lookup: {
+          from: "tunedllms",
+          let: { tunedLLMId: { $toObjectId: "$tunedLLM" } },
+          pipeline: [
+            { $match: { $expr: { $eq: ["$_id", "$$tunedLLMId"] } } },
+          ],
+          as: "tune",
+        },
+      },
+      {
+        $unwind: {
+          path: "$tune",
+          preserveNullAndEmptyArrays: true,
+        },
+      },
+      {
+        $set: { tunedLLM: "$tune" },
+      },
+      {
+        $unset: "tune",
+      },
+      {
+        $lookup: {
+          from: "tunedllms",
+          let: { tunedLLMBackupId: { $toObjectId: "$tunedLLMBackup" } },
+          pipeline: [
+            { $match: { $expr: { $eq: ["$_id", "$$tunedLLMBackupId"] } } },
+          ],
+          as: "tuneBackup",
+        },
+      },
+      {
+        $unwind: {
+          path: "$tuneBackup",
+          preserveNullAndEmptyArrays: true,
+        },
+      },
+      { $set: { tunedLLMBackup: "$tuneBackup" } },
+      { $unset: "tuneBackup" },
+      {
+        $match: {
+          ...rest,
+          // search参数: 在title和tunedLLM.name中OR搜索
+          ...(search
+            ? {
+                $or: [
+                  {
+                    title:
+                      search instanceof RegExp
+                        ? { $regex: search }
+                        : { $regex: search, $options: "i" },
+                  },
+                  {
+                    "tunedLLM.name":
+                      search instanceof RegExp
+                        ? { $regex: search }
+                        : { $regex: search, $options: "i" },
+                  },
+                ],
+              }
+            : {}),
+        },
+      },
+    ];
+  }
+
+  async aggregateCount(query: ListChatTopicQuery): Promise<number> {
+    const pipeline = this.buildChatTopicPipeline(query);
+    const result = await this.chatTopicModel
+      .aggregate([...pipeline, { $count: "total" }])
+      .exec();
+
+    return result[0]?.total || 0;
+  }
+
   list(query: ListChatTopicQuery): Promise<ChatTopicDocument[]> {
-    if (query.tunedLLMName_like || query.title_like) {
+    if (query.search) {
       return this.aggregate(query);
     }
     const {
@@ -88,7 +183,7 @@ export class ChatTopicService {
       sort,
       offset = 0,
       filter,
-    } = buildMongooseQuery(changeDto(query));
+    } = buildMongooseQuery(changeQueryDto(query));
     return this.chatTopicModel
       .find(filter)
       .sort(sort)
@@ -98,92 +193,17 @@ export class ChatTopicService {
   }
 
   aggregate(query: ListChatTopicQuery): Promise<ChatTopicDocument[]> {
-    const {
-      limit = 1000,
-      sort,
-      offset = 0,
-      filter,
-    } = buildMongooseQuery(query);
-    const { tunedLLMName, title, ...rest } = filter;
+    const { limit = 1000, sort, offset = 0 } = buildMongooseQuery(query);
+    const pipeline = this.buildChatTopicPipeline(query);
+
     return this.chatTopicModel
       .aggregate([
-        {
-          $lookup: {
-            from: "tunedllms",
-            let: { tunedLLMId: { $toObjectId: "$tunedLLM" } },
-            pipeline: [
-              { $match: { $expr: { $eq: ["$_id", "$$tunedLLMId"] } } },
-            ],
-            as: "tune",
-          },
-        },
-        {
-          $unwind: {
-            path: "$tune",
-          },
-        },
-        // 用 tune 替换 tunedLLM
-        {
-          $set: { tunedLLM: "$tune" },
-        },
-        // 移除 tune
-        {
-          $unset: "tune",
-        },
-        // 备用模型
-        {
-          $lookup: {
-            from: "tunedllms",
-            let: { tunedLLMBackupId: { $toObjectId: "$tunedLLMBackup" } },
-            pipeline: [
-              { $match: { $expr: { $eq: ["$_id", "$$tunedLLMBackupId"] } } },
-            ],
-            as: "tuneBackup",
-          },
-        },
-        {
-          $unwind: {
-            path: "$tuneBackup",
-            preserveNullAndEmptyArrays: true,
-          },
-        },
-        { $set: { tunedLLMBackup: "$tuneBackup" } },
-        { $unset: "tuneBackup" },
-        {
-          $match: {
-            ...rest,
-            ...(tunedLLMName || title
-              ? {
-                  $or: [
-                    ...(tunedLLMName
-                      ? [
-                          {
-                            "tunedLLM.name":
-                              tunedLLMName instanceof RegExp
-                                ? { $regex: tunedLLMName }
-                                : { $regex: tunedLLMName, $options: "i" },
-                          },
-                        ]
-                      : []),
-                    ...(title
-                      ? [
-                          {
-                            title:
-                              title instanceof RegExp
-                                ? { $regex: title }
-                                : { $regex: title, $options: "i" },
-                          },
-                        ]
-                      : []),
-                  ],
-                }
-              : {}),
-          },
-        },
+        ...pipeline,
         { $sort: buildSortStage(sort) },
         { $skip: offset },
         { $limit: limit },
         { $addFields: { id: "$_id" } },
+        { $unset: ["_id", "__v"] },
       ])
       .exec();
   }

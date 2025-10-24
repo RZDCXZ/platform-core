@@ -45,7 +45,7 @@ export function AboutUsContentMobile() {
       <div className={padding1} />
       <div
         className="grid w-full gap-x-[128px] gap-y-[16px]"
-        style={{ scale, transformOrigin: "top" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "top" }}
       >
         <div className="flex flex-col items-center justify-center">
           <div className="" style={{ animationDelay: "1.5s" }}>

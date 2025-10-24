@@ -31,6 +31,14 @@ const changeDto = (obj: CreateVoiceDto | UpdateVoiceDto | ListVoiceQuery) => {
   };
 };
 
+const changeQueryDto = (obj: ListVoiceQuery) => {
+  const {
+    search: _search,
+    ...rest
+  } = obj;
+  return changeDto(rest);
+};
+
 const buildSortStage = (sort?: string): Record<string, 1 | -1> => {
   if (!sort) {
     return { createAt: -1, updateAt: -1 };
@@ -65,35 +73,21 @@ export class VoiceService {
   }
 
   count(query: ListVoiceQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(changeDto(query));
+    if (query.search) {
+      return this.aggregateCount(query);
+    }
+    const { filter } = buildMongooseQuery(changeQueryDto(query));
     return this.VoiceModel.countDocuments(filter).exec();
   }
 
-  list(query: ListVoiceQuery): Promise<VoiceDocument[]> {
-    if (query.ttsModelName_like || query.name_like) {
-      return this.aggregate(query);
-    }
-    const {
-      limit = 10,
-      sort,
-      offset = 0,
-      filter,
-    } = buildMongooseQuery(changeDto(query));
-    return this.VoiceModel.find(filter)
-      .sort(sort)
-      .skip(offset)
-      .limit(limit)
-      .exec();
-  }
-  aggregate(query: ListVoiceQuery): Promise<VoiceDocument[]> {
-    const {
-      limit = 1000,
-      sort,
-      offset = 0,
-      filter,
-    } = buildMongooseQuery(query);
-    const { ttsModelName, name, ...rest } = filter;
-    return this.VoiceModel.aggregate([
+  /**
+   * 构建声音聚合管道的公共部分
+   */
+  private buildVoicePipeline(query: ListVoiceQuery) {
+    const { filter } = buildMongooseQuery(query);
+    const { search, ...rest } = filter;
+
+    return [
       {
         $lookup: {
           from: "ttsmodels",
@@ -105,17 +99,15 @@ export class VoiceService {
       {
         $unwind: {
           path: "$tts",
+          preserveNullAndEmptyArrays: true,
         },
       },
-      // 用 tts 替换 ttsModel
       {
         $set: { ttsModel: "$tts" },
       },
-      // 移除 tts
       {
         $unset: "tts",
       },
-      // 备用模型
       {
         $lookup: {
           from: "ttsmodels",
@@ -132,38 +124,67 @@ export class VoiceService {
       {
         $match: {
           ...rest,
-          ...(ttsModelName || name
+          // search参数: 在name和ttsModel.name中OR搜索
+          ...(search
             ? {
                 $or: [
-                  ...(ttsModelName
-                    ? [
-                        {
-                          "ttsModel.name":
-                            ttsModelName instanceof RegExp
-                              ? { $regex: ttsModelName }
-                              : { $regex: ttsModelName, $options: "i" },
-                        },
-                      ]
-                    : []),
-                  ...(name
-                    ? [
-                        {
-                          name:
-                            name instanceof RegExp
-                              ? { $regex: name }
-                              : { $regex: name, $options: "i" },
-                        },
-                      ]
-                    : []),
+                  {
+                    name:
+                      search instanceof RegExp
+                        ? { $regex: search }
+                        : { $regex: search, $options: "i" },
+                  },
+                  {
+                    "ttsModel.name":
+                      search instanceof RegExp
+                        ? { $regex: search }
+                        : { $regex: search, $options: "i" },
+                  },
                 ],
               }
             : {}),
         },
       },
+    ];
+  }
+
+  async aggregateCount(query: ListVoiceQuery): Promise<number> {
+    const pipeline = this.buildVoicePipeline(query);
+    const result = await this.VoiceModel.aggregate([
+      ...pipeline,
+      { $count: "total" },
+    ]).exec();
+
+    return result[0]?.total || 0;
+  }
+
+  list(query: ListVoiceQuery): Promise<VoiceDocument[]> {
+    if (query.search) {
+      return this.aggregate(query);
+    }
+    const {
+      limit = 10,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(changeQueryDto(query));
+    return this.VoiceModel.find(filter)
+      .sort(sort)
+      .skip(offset)
+      .limit(limit)
+      .exec();
+  }
+  aggregate(query: ListVoiceQuery): Promise<VoiceDocument[]> {
+    const { limit = 1000, sort, offset = 0 } = buildMongooseQuery(query);
+    const pipeline = this.buildVoicePipeline(query);
+
+    return this.VoiceModel.aggregate([
+      ...pipeline,
       { $sort: buildSortStage(sort) },
       { $skip: offset },
       { $limit: limit },
       { $addFields: { id: "$_id" } },
+      { $unset: ["_id", "__v"] },
     ]).exec();
   }
 

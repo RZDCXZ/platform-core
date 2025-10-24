@@ -20,7 +20,7 @@ export function ProductSpecificationMobile() {
     >
       <div
         className="flex w-full flex-col items-center justify-start text-black"
-        style={{ scale, transformOrigin: "top" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "top" }}
       >
         <Image
           alt="bubblepal"

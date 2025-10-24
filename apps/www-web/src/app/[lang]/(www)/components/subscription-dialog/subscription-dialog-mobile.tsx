@@ -26,7 +26,7 @@ export function HomeSubstriptionDialogMobile({
   return (
     <Dialog.Panel
       className={`block w-[360px] overflow-hidden rounded-2xl bg-white text-black shadow-xl transition-all ${isRegister ? "h-[400px]" : lang === LANGUAGES.EN ? "h-[505px]" : "h-[492px]"} relative`}
-      style={{ scale, transformOrigin: "center" }}
+      style={{ transform: `scale(${scale})`, transformOrigin: "center" }}
     >
       <div className="absolute left-1/2 top-1/2 z-10 flex size-full -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-start p-6">
         <div className="flex w-full cursor-pointer justify-end">

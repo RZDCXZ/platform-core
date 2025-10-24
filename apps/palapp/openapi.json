@@ -1,5 +1,5 @@
 {
-  "hash": "af8ce25c0290686e0a92e845e154e553745c8ff0ad02901b2821c0843d04cce6",
+  "hash": "45a9d3dc6c3afe8a10f4154b87442ea39d5edcf07cb041cf591d6e388ba6bd68",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -7672,6 +7672,15 @@
           "prompt"
         ]
       },
+      "PalAppVdPermissionType": {
+        "type": "string",
+        "description": "用户权限",
+        "enum": [
+          "READ",
+          "WRITE",
+          "ADMIN"
+        ]
+      },
       "PalAppChild": {
         "type": "object",
         "properties": {
@@ -7782,6 +7791,16 @@
             "type": "string",
             "description": "角色头像"
           },
+          "firstBindAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "首次绑定物理设备的时间"
+          },
+          "unbindAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "解绑物理设备的时间"
+          },
           "characterId": {
             "type": "string",
             "description": "角色ID"
@@ -7802,12 +7821,36 @@
             "type": "string",
             "description": "角色声音ID"
           },
+          "gearId": {
+            "type": "string",
+            "description": "aiot 的 gearId"
+          },
+          "deviceSn": {
+            "type": "string",
+            "description": "设备sn"
+          },
+          "chatMilliSec": {
+            "type": "number",
+            "description": "总聊天时长",
+            "default": 0
+          },
+          "chatCount": {
+            "type": "number",
+            "description": "总聊天次数",
+            "default": 0
+          },
           "chatTopicId": {
             "type": "string",
             "description": "聊天主题 id"
           },
           "gender": {
             "$ref": "#/components/schemas/Gender"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PalAppVdPermissionType"
+            }
           },
           "presetPromptIds": {
             "description": "预设提示词 ID 数组",
@@ -7841,15 +7884,6 @@
             ]
           }
         }
-      },
-      "PalAppVdPermissionType": {
-        "type": "string",
-        "description": "用户权限",
-        "enum": [
-          "READ",
-          "WRITE",
-          "ADMIN"
-        ]
       },
       "FamilyMemberRelationship": {
         "type": "string",
@@ -8342,6 +8376,10 @@
           "voiceId": {
             "type": "string",
             "description": "角色声音ID"
+          },
+          "chatTopicId": {
+            "type": "string",
+            "description": "聊天主题 id"
           },
           "gender": {
             "$ref": "#/components/schemas/Gender"

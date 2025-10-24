@@ -19,7 +19,7 @@ export function ProductMomentMobile() {
     >
       <div
         className={`flex size-full flex-col items-center justify-start font-normal text-black ${lang === LANGUAGES.EN ? "text-[13px] font-light leading-[18px]" : "text-base leading-6"}`}
-        style={{ scale, transformOrigin: "top" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "top" }}
       >
         {lang === LANGUAGES.EN ? (
           <>

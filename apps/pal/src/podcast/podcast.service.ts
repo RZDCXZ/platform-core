@@ -22,6 +22,14 @@ const changeDto = (
   };
 };
 
+const changeQueryDto = (obj: ListPodcastQuery) => {
+  const {
+    search: _search,
+    ...rest
+  } = obj;
+  return changeDto(rest);
+};
+
 const buildSortStage = (sort?: string): Record<string, 1 | -1> => {
   if (!sort) {
     return { createAt: -1, updateAt: -1 };
@@ -141,6 +149,74 @@ export class PodcastService {
     return filter;
   }
 
+  /**
+   * 构建播客聚合管道的公共部分
+   */
+  private buildPodcastPipeline(query: ListPodcastQuery) {
+    const { openTime, ...rest } = query;
+    const { filter } = buildMongooseQuery(changeDto(rest));
+    const { search, ...otherFilters } = filter as any;
+
+    const mergedFilter = this.mergeOpenTimeFilter(
+      { ...otherFilters },
+      openTime,
+    );
+
+    // 组合 $match 条件
+    const matchStage: any = {
+      ...mergedFilter,
+      // search参数: 在title和tunedLLM.name中OR搜索
+      ...(search
+        ? {
+            $or: [
+              {
+                title:
+                  search instanceof RegExp
+                    ? { $regex: search }
+                    : { $regex: search, $options: "i" },
+              },
+              {
+                "tunedLLM.name":
+                  search instanceof RegExp
+                    ? { $regex: search }
+                    : { $regex: search, $options: "i" },
+              },
+            ],
+          }
+        : {}),
+    };
+
+    return [
+      {
+        $lookup: {
+          from: "tunedllms",
+          let: { tunedLLMId: { $toObjectId: "$tunedLLM" } },
+          pipeline: [{ $match: { $expr: { $eq: ["$_id", "$$tunedLLMId"] } } }],
+          as: "llm",
+        },
+      },
+      {
+        $unwind: { path: "$llm", preserveNullAndEmptyArrays: true },
+      },
+      { $set: { tunedLLM: "$llm" } },
+      { $unset: "llm" },
+      {
+        $lookup: {
+          from: "tunedllms",
+          let: { tunedLLMBackupId: { $toObjectId: "$tunedLLMBackup" } },
+          pipeline: [
+            { $match: { $expr: { $eq: ["$_id", "$$tunedLLMBackupId"] } } },
+          ],
+          as: "llmBackup",
+        },
+      },
+      { $unwind: { path: "$llmBackup", preserveNullAndEmptyArrays: true } },
+      { $set: { tunedLLMBackup: "$llmBackup" } },
+      { $unset: "llmBackup" },
+      { $match: matchStage },
+    ];
+  }
+
   async create(createDto: CreatePodcastDto) {
     const dto = this.processOpenTimeMinutes(createDto);
     const labelDto = changeDto(dto);
@@ -149,17 +225,30 @@ export class PodcastService {
   }
 
   count(query: ListPodcastQuery): Promise<number> {
+    if (query.search) {
+      return this.aggregateCount(query);
+    }
     const { openTime, ...rest } = query;
-    const { filter } = buildMongooseQuery(changeDto(rest));
+    const { filter } = buildMongooseQuery(changeQueryDto(rest));
 
     const mergedFilter = this.mergeOpenTimeFilter(filter, openTime);
 
     return this.PodcastModel.countDocuments(mergedFilter).exec();
   }
 
+  async aggregateCount(query: ListPodcastQuery): Promise<number> {
+    const pipeline = this.buildPodcastPipeline(query);
+    const result = await this.PodcastModel.aggregate([
+      ...pipeline,
+      { $count: "total" },
+    ]).exec();
+
+    return result[0]?.total || 0;
+  }
+
   list(query: ListPodcastQuery): Promise<PodcastDocument[]> {
     const { openTime, ...rest } = query;
-    if (query.title_like || query.tunedLLMName_like) {
+    if (query.search) {
       return this.aggregate(query);
     }
     const {
@@ -167,7 +256,7 @@ export class PodcastService {
       sort,
       offset = 0,
       filter,
-    } = buildMongooseQuery(changeDto(rest));
+    } = buildMongooseQuery(changeQueryDto(rest));
 
     const mergedFilter = this.mergeOpenTimeFilter(filter, openTime);
 
@@ -182,88 +271,16 @@ export class PodcastService {
    * 聚合查询：支持按 tunedLLM 名称与标题模糊查询，同时保留 openTime 过滤、排序与分页
    */
   aggregate(query: ListPodcastQuery): Promise<PodcastDocument[]> {
-    const { openTime, ...rest } = query;
-    const {
-      limit = 1000,
-      sort,
-      offset = 0,
-      filter,
-    } = buildMongooseQuery(changeDto(rest));
-
-    const { tunedLLMName, title, ...otherFilters } = filter as any;
-
-    const mergedFilter = this.mergeOpenTimeFilter(
-      { ...otherFilters },
-      openTime,
-    );
-
-    // 组合 $match 条件
-    const matchStage: any = {
-      ...mergedFilter,
-      ...(tunedLLMName || title
-        ? {
-            $or: [
-              ...(tunedLLMName
-                ? [
-                    {
-                      "tunedLLM.name":
-                        tunedLLMName instanceof RegExp
-                          ? { $regex: tunedLLMName }
-                          : { $regex: tunedLLMName, $options: "i" },
-                    },
-                  ]
-                : []),
-              ...(title
-                ? [
-                    {
-                      title:
-                        title instanceof RegExp
-                          ? { $regex: title }
-                          : { $regex: title, $options: "i" },
-                    },
-                  ]
-                : []),
-            ],
-          }
-        : {}),
-    };
+    const { limit = 1000, sort, offset = 0 } = buildMongooseQuery(query);
+    const pipeline = this.buildPodcastPipeline(query);
 
     return this.PodcastModel.aggregate([
-      // 关联主模型 tunedLLM
-      {
-        $lookup: {
-          from: "tunedllms",
-          let: { tunedLLMId: { $toObjectId: "$tunedLLM" } },
-          pipeline: [{ $match: { $expr: { $eq: ["$_id", "$$tunedLLMId"] } } }],
-          as: "llm",
-        },
-      },
-      {
-        $unwind: { path: "$llm", preserveNullAndEmptyArrays: true },
-      },
-      { $set: { tunedLLM: "$llm" } },
-      { $unset: "llm" },
-
-      // 关联备用模型 tunedLLMBackup
-      {
-        $lookup: {
-          from: "tunedllms",
-          let: { tunedLLMBackupId: { $toObjectId: "$tunedLLMBackup" } },
-          pipeline: [
-            { $match: { $expr: { $eq: ["$_id", "$$tunedLLMBackupId"] } } },
-          ],
-          as: "llmBackup",
-        },
-      },
-      { $unwind: { path: "$llmBackup", preserveNullAndEmptyArrays: true } },
-      { $set: { tunedLLMBackup: "$llmBackup" } },
-      { $unset: "llmBackup" },
-
-      { $match: matchStage },
+      ...pipeline,
       { $sort: buildSortStage(sort) },
       { $skip: offset },
       { $limit: limit },
       { $addFields: { id: "$_id" } },
+      { $unset: ["_id", "__v"] },
     ]).exec();
   }
 

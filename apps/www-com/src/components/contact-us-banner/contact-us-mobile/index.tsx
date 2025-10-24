@@ -21,7 +21,7 @@ export default function ContactUsMobile() {
     >
       <div
         className="flex size-full flex-col items-center justify-start text-black"
-        style={{ scale, transformOrigin: "center" }}
+        style={{ transform: `scale(${scale})`, transformOrigin: "center" }}
       >
         <div className="h-6 shrink-0" />
         {lang === LANGUAGES.EN ? (
