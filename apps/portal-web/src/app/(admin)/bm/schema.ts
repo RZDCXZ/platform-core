@@ -3,6 +3,17 @@ import { z } from "zod";
 import { materialTypeOptions } from "@/features/material/dto";
 import { MaterialType } from "@/features/material/type";
 
+// 物料搜索
+export const materialSearchSchema = z.object({
+  name_like: z.string(),
+  code: z.string(),
+  type: z.string(),
+  supplierId: z.string(),
+});
+
+export type MaterialSearchSchemaType = z.infer<typeof materialSearchSchema>;
+
+// 物料编辑
 export const editMaterialSchema = z.object({
   name: z.string().min(1, "物料名称不能为空"),
   picture: z.string().optional(),
@@ -13,16 +24,18 @@ export const editMaterialSchema = z.object({
   supplierIds: z.array(z.string()).optional(),
 });
 
+export type EditMaterialSchemaType = z.infer<typeof editMaterialSchema>;
+
 // 资源编辑
 export const editMaterialResourceSchema = z.object({
   url: z.string().optional(),
 });
 
-export type EditMaterialSchemaType = z.infer<typeof editMaterialSchema>;
 export type EditMaterialResourceSchemaType = z.infer<
   typeof editMaterialResourceSchema
 >;
 
+// BOM 编辑
 export const editBomSchema = z.object({
   quantity: z.coerce.number().min(0, "数量不能小于0"),
 });
@@ -36,12 +49,13 @@ export const editMaterialBomSchema = z.object({
 export type EditMaterialBomSchemaType = z.infer<typeof editMaterialBomSchema>;
 
 // 创建物料
-const materialTypeEnum = materialTypeOptions.map(
-  option => option.value
-) as [MaterialType, ...MaterialType[]];
+const materialTypeEnum = materialTypeOptions.map((option) => option.value) as [
+  MaterialType,
+  ...MaterialType[],
+];
 export const createMaterialSchema = z.object({
   name: z.string().min(1, "物料名称不能为空"),
-   type: z.enum(materialTypeEnum, {
+  type: z.enum(materialTypeEnum, {
     errorMap: () => ({ message: "请选择分类" }),
   }),
   code: z.string().optional(),

@@ -24,18 +24,11 @@ export const metadata: Metadata = {
 };
 
 const toQuery = (searchParams: SearchParamsType): ListMaterialQuery => {
-  const { type: _type, supplierId, ...rest } = searchParams;
+  const { type, supplierId, ...rest } = searchParams;
   const { limit, offset } = parsePaginationParams(searchParams);
 
-  // 处理 type 参数（单选）
-  const type = (Array.isArray(_type) ? _type[0] : _type) as
-    | MaterialType
-    | undefined;
-
   // 处理 supplierIds 参数（单选转数组）
-  const supplierIds = supplierId
-    ? [String(Array.isArray(supplierId) ? supplierId[0] : supplierId)]
-    : undefined;
+  const supplierIds = supplierId ? [String(supplierId)] : undefined;
 
   return {
     ...rest,
@@ -43,7 +36,7 @@ const toQuery = (searchParams: SearchParamsType): ListMaterialQuery => {
     limit,
     sort: "-createAt",
     archived: false,
-    ...(type && { type }),
+    ...(type && { type: type as MaterialType }),
     ...(supplierIds && { supplierIds }),
   };
 };

@@ -4,7 +4,12 @@ import { map } from "lodash";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
-import { addMaterialBomItemAction, deleteMaterialBomItemAction, updateMaterialAction } from "@/app/(admin)/bm/action";
+import {
+  addMaterialBomItemAction,
+  deleteMaterialBomItemAction,
+  updateMaterialAction,
+} from "@/app/(admin)/bm/action";
+import { materialSearchSchema } from "@/app/(admin)/bm/schema";
 import { type UpdateFieldDto } from "@/components/data-table";
 import type { Material } from "@/features/material";
 import type { Supplier } from "@/features/supplier";
@@ -49,11 +54,12 @@ const useHook = ({
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
 
   const searchList = useSearchList({
+    schema: materialSearchSchema,
     defaultValues: {
       name_like: "",
       code: "",
-      type: [],
-      supplierId: [],
+      type: "",
+      supplierId: "",
     },
     pageSize,
     pageIndex,
@@ -114,11 +120,13 @@ const useHook = ({
       if (id === targetMaterialId) return true;
       if (bomItem.material.bom && bomItem.material.bom.length > 0) {
         // 传递新的visited集合，避免共享状态
-        if (isMaterialInBomTree(
-          targetMaterialId,
-          bomItem.material.bom,
-          new Set(visited)
-        )) {
+        if (
+          isMaterialInBomTree(
+            targetMaterialId,
+            bomItem.material.bom,
+            new Set(visited),
+          )
+        ) {
           return true;
         }
       }
@@ -146,7 +154,10 @@ const useHook = ({
     return ancestors;
   };
 
-  const getFilteredBomOptions = (materialId: string, currentBomList?: Material["bom"]) => {
+  const getFilteredBomOptions = (
+    materialId: string,
+    currentBomList?: Material["bom"],
+  ) => {
     const currentIds = new Set(map(currentBomList || [], "material.id"));
     // 计算当前物料的所有祖先，避免把祖先作为子物料选择（比如 b 是 c 的父，c 是 棉花 的父，那么 棉花 的子不应选择 b）
     const ancestorsOfCurrent = getAllAncestors(materialId);
@@ -202,13 +213,13 @@ const useHook = ({
       const bomIds = Array.isArray(value) ? (value as string[]) : [];
       const currentItems = material.bom || [];
       const currentValues = new Set(
-        currentItems.map((item) => item.material.id)
+        currentItems.map((item) => item.material.id),
       );
       const next = new Set(bomIds);
 
       const added = bomIds.filter((id) => !currentValues.has(id));
       const removed = currentItems.filter(
-        (item) => !next.has(item.material.id)
+        (item) => !next.has(item.material.id),
       );
 
       // 添加新的子物料
