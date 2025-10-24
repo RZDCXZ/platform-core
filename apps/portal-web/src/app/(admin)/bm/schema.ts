@@ -35,13 +35,6 @@ export type EditMaterialResourceSchemaType = z.infer<
   typeof editMaterialResourceSchema
 >;
 
-// BOM 编辑
-export const editBomSchema = z.object({
-  quantity: z.coerce.number().min(0, "数量不能小于0"),
-});
-
-export type EditBomSchemaType = z.infer<typeof editBomSchema>;
-
 // 子物料编辑
 export const editMaterialBomSchema = z.object({
   bom: z.array(z.string()).optional(),
@@ -62,3 +55,25 @@ export const createMaterialSchema = z.object({
   week: z.date().optional().nullable(),
 });
 export type CreateMaterialSchemaType = z.infer<typeof createMaterialSchema>;
+
+export const editBomSchema = z.object({
+  quantity: z.coerce
+    .number({
+      required_error: "请输入有效数字",
+      invalid_type_error: "请输入有效数字",
+    })
+    .min(1, "数量不能小于1"),
+});
+
+export const createBomSchema = z.object({
+  materialId: z.string().min(1, "请选择子物料"),
+  quantity: z.coerce
+    .number({
+      required_error: "请输入有效数字",
+      invalid_type_error: "请输入有效数字",
+    })
+    .min(1, "数量不能小于1"),
+});
+
+export type EditBomSchemaType = z.infer<typeof editBomSchema>;
+export type CreateBomSchemaType = z.infer<typeof createBomSchema>;

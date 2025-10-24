@@ -10,6 +10,8 @@ import {
   MaterialResource,
   UpdateMaterialDto,
   AddBomDto,
+  BomItem,
+  UpdateBomDto,
   CreateMaterialDto,
 } from "./type";
 
@@ -88,12 +90,13 @@ export async function deleteMaterialResource(
 }
 
 export async function addMaterialBomItem(id: string, dto: AddBomDto) {
-  await pms.addMaterialBomItem({
+  const res = await pms.addMaterialBomItem({
     path: {
       materialId: id,
     },
     body: dto,
   });
+  return res.data;
 }
 
 export async function deleteMaterialBomItem(
@@ -115,4 +118,22 @@ export async function createMaterial(
     body: data,
   });
   return toMaterial(res.data);
+}
+
+/**
+ * 更新子物料
+ */
+export async function updateBom(
+  materialId: string,
+  bomItemMid: string,
+  dto: UpdateBomDto,
+): Promise<BomItem> {
+  const res = await pms.updateMaterialBomItem({
+    path: {
+      materialId,
+      bomItemMid,
+    },
+    body: dto,
+  });
+  return res.data;
 }

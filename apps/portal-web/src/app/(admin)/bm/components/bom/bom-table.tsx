@@ -11,7 +11,7 @@ import { permissions } from "@/lib/route";
 import { getBomColumns } from "./bom-column";
 
 export function BomTable() {
-  const { boms } = useBom();
+  const { boms, showDeleteConfirm, handleUpdateBom } = useBom();
   const { archived } = useMaterial();
 
   const { hasPermission: canEdit } = usePermission({
@@ -19,12 +19,17 @@ export function BomTable() {
   });
 
   const { hasPermission: canDelete } = usePermission({
-    requiredPermissions: [permissions.bm.material.delete],
+    requiredPermissions: [permissions.bm.material.edit],
   });
 
   const columns = useMemo(
-    () => getBomColumns({ canDelete, archived }),
-    [canDelete, archived],
+    () =>
+      getBomColumns(
+        { canDelete, archived },
+        showDeleteConfirm,
+        handleUpdateBom,
+      ),
+    [canDelete, archived, showDeleteConfirm, handleUpdateBom],
   );
 
   return (

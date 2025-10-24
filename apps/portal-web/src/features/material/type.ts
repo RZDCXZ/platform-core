@@ -158,3 +158,7 @@ export interface CreateMaterialDto {
   code?: string;
   week?: Date;
 }
+
+export interface UpdateBomDto {
+  quantity?: number;
+}

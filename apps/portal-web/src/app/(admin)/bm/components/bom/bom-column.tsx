@@ -14,13 +14,21 @@ import { permissions } from "@/lib/route";
 
 const columnHelper = createColumnHelper<BomItem>();
 
-export const getBomColumns = ({
-  canDelete,
-  archived = false,
-}: {
-  canDelete: boolean;
-  archived?: boolean;
-}) => [
+export const getBomColumns = (
+  {
+    canDelete,
+    archived = false,
+  }: {
+    canDelete: boolean;
+    archived?: boolean;
+  },
+  showDeleteConfirm: (bomItem: BomItem) => void = () => {},
+  handleUpdateBom: (
+    bomItem: BomItem,
+    columnId: string,
+    value: unknown,
+  ) => Promise<void> = async () => {},
+) => [
   columnHelper.accessor("material.picture", {
     header: "图片",
     minSize: 84,
@@ -50,27 +58,31 @@ export const getBomColumns = ({
   }),
   columnHelper.accessor("quantity", {
     header: "数量",
-    minSize: 80,
-    maxSize: 80,
+    minSize: 120,
+    maxSize: 120,
     meta: { inlineEditing: !archived },
     cell: ({ cell, row, table }) =>
       archived ? (
         <div>{cell.getValue()}</div>
       ) : (
-        <EditableCellInput
-          columnId="quantity"
-          onlyNumber
-          rowIndex={row.index}
-          schema={editBomSchema.shape.quantity}
-          table={table}
-          updateField={() => {}}
-          editorProps={{
-            classNames: {
-              input: "field-sizing-content",
-            },
-          }}
-          value={String(cell.getValue() || "")}
-        />
+        <div className="relative">
+          <EditableCellInput
+            columnId="quantity"
+            onlyNumber
+            rowIndex={row.index}
+            schema={editBomSchema.shape.quantity}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateBom(row.original, columnId, value)
+            }
+            editorProps={{
+              classNames: {
+                input: "field-sizing-content",
+              },
+            }}
+            value={String(cell.getValue() || "")}
+          />
+        </div>
       ),
   }),
   ...(canDelete && !archived
@@ -86,8 +98,10 @@ export const getBomColumns = ({
                 label: "删除",
                 icon: Trash2,
                 className: "text-error/70!",
-                permissions: [permissions.bm.material.delete],
-                handler: () => {},
+                permissions: [permissions.bm.material.edit],
+                handler: (bomItem: BomItem) => {
+                  showDeleteConfirm(bomItem);
+                },
               },
             ];
             return <TableActions actions={actions} data={row.original} />;

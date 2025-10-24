@@ -6,14 +6,16 @@ import type {
   UpdateMaterialDto,
   AddBomDto,
   CreateMaterialDto,
+  UpdateBomDto,
 } from "@/features/material";
 import {
   deleteMaterial,
   updateMaterial,
-  addMaterialResource,
-  deleteMaterialResource,
+  updateBom,
   addMaterialBomItem,
   deleteMaterialBomItem,
+  addMaterialResource,
+  deleteMaterialResource,
   createMaterial,
 } from "@/features/material";
 import { makeAction } from "@/lib/action";
@@ -107,6 +109,27 @@ export const deleteMaterialBomItemAction = makeAction(
     await deleteMaterialBomItem(materialId, bomItemMid);
     revalidatePath(routes.apps.bm.material.path, "layout");
     return { success: true };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.bm.material.edit],
+    },
+  },
+);
+
+export const updateBomAction = makeAction(
+  async (
+    materialId: string,
+    bomItemMid: string,
+    data: UpdateBomDto,
+    shouldRevalidate = true,
+  ) => {
+    const updated = await updateBom(materialId, bomItemMid, data);
+    if (shouldRevalidate) {
+      revalidatePath(routes.apps.bm.material.path, "layout");
+      revalidatePath(routes.apps.bm.materialArchived.path, "layout");
+    }
+    return updated;
   },
   {
     permission: {
