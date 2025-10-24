@@ -1,5 +1,5 @@
 {
-  "hash": "25f25b7058009fd30783949f6cf9d1e22bad5b585ac080c54a25c655d88becbc",
+  "hash": "45a9d3dc6c3afe8a10f4154b87442ea39d5edcf07cb041cf591d6e388ba6bd68",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -8376,6 +8376,10 @@
           "voiceId": {
             "type": "string",
             "description": "角色声音ID"
+          },
+          "chatTopicId": {
+            "type": "string",
+            "description": "聊天主题 id"
           },
           "gender": {
             "$ref": "#/components/schemas/Gender"

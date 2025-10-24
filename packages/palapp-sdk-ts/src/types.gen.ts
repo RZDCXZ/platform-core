@@ -1918,6 +1918,10 @@ export type PalAppUpdateVirtualDeviceDto = {
      * 角色声音ID
      */
     voiceId?: string;
+    /**
+     * 聊天主题 id
+     */
+    chatTopicId?: string;
     gender?: Gender;
     /**
      * 儿童信息
