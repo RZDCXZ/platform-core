@@ -5,6 +5,7 @@ import { MaterialSearch } from "@/app/(admin)/bm/components/material-search";
 import { MaterialTable } from "@/app/(admin)/bm/components/material-table";
 import { ResourceDrawer } from "@/app/(admin)/bm/components/resource/resource-drawer";
 import { BomProvider } from "@/app/(admin)/bm/components/use-bom";
+import { ResourceProvider } from "@/app/(admin)/bm/components/use-resource";
 import { MaterialProvider } from "@/app/(admin)/bm/context";
 import { PageTitle } from "@/components/page-title";
 import {
@@ -89,7 +90,9 @@ export default async function Page(props: {
           <BomProvider>
             <BomDrawer />
           </BomProvider>
-          <ResourceDrawer />
+          <ResourceProvider>
+            <ResourceDrawer />
+          </ResourceProvider>
         </div>
       </MaterialProvider>
     </div>

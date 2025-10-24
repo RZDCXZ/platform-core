@@ -1,10 +1,9 @@
-import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
+import { copyToClipboard } from "@repo/ts-utils/copy";
 import { Link, Trash2 } from "lucide-react";
 
-import { editMaterialResourceSchema } from "@/app/(admin)/bm/schema";
+import { useResource } from "@/app/(admin)/bm/components/use-resource";
 import {
   createColumnHelper,
-  EditableCellUpload,
   TableActions,
   type TableAction,
 } from "@/components/data-table";
@@ -12,6 +11,7 @@ import { FilePreview } from "@/components/file-preview";
 import { MIME_TYPE_MAP } from "@/components/file-upload/constants";
 import dayjs from "@/dayjs-config";
 import type { MaterialResource } from "@/features/material/type";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
 // 从 URL 获取 MIME 类型
@@ -32,43 +32,20 @@ export const useResourceColumns = ({
 }: {
   archived?: boolean;
 }) => {
+  const toaster = useToast();
+  const { showDeleteConfirm } = useResource();
   return [
     columnHelper.accessor("url", {
       id: "url",
       header: "资源",
-      cell: ({ row, table }) =>
-        archived ? (
-          row.original.url ? (
-            <FilePreview
-              file={row.original.url}
-              className="h-11 w-11 rounded"
-            />
-          ) : (
-            <div className="bg-muted flex h-11 w-11 items-center justify-center rounded text-xs">
-              暂无
-            </div>
-          )
-        ) : (
-          <EditableCellUpload
-            columnId="resources"
-            editorProps={{
-              accept: "image/* ,video/*",
-              defaultFiles: row.original.url ? [row.original.url] : [],
-              multiple: false,
-              maxFiles: 1,
-              dir: uploadPaths.material.resource(row.original.id),
-            }}
-            rowIndex={row.index}
-            schema={editMaterialResourceSchema.shape.url}
-            table={table}
-            updateField={() => {}}
-            uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
-            uploadItemClassName="w-11 h-11 rounded border-0"
-            uploadItemPreviewClassName="rounded"
-            iconClassName="size-3"
-            overlayClassName="rounded"
+      cell: ({ row }) =>
+        row.original.url ? (
+          <FilePreview
+            file={row.original.url}
+            className="rounded bg-transparent"
+            controllPreview={true}
           />
-        ),
+        ) : null,
     }),
     columnHelper.accessor("name", {
       id: "name",
@@ -101,22 +78,25 @@ export const useResourceColumns = ({
             permissions: [permissions.bm.material.view],
             handler: () => {
               if (row.original.url) {
-                navigator.clipboard.writeText(row.original.url);
+                copyToClipboard(row.original.url);
+                toaster.success("链接已复制到剪贴板");
               }
             },
           },
           ...(archived
             ? []
             : [
-                {
-                  type: "button" as const,
-                  label: "删除",
-                  icon: Trash2,
-                  className: "text-error/70! hover:bg-error/5!",
-                  permissions: [permissions.bm.material.delete],
-                  handler: () => {},
+              {
+                type: "button" as const,
+                label: "删除",
+                icon: Trash2,
+                className: "text-error/70! hover:bg-error/5!",
+                permissions: [permissions.bm.material.edit],
+                handler: () => {
+                  showDeleteConfirm(row.original);
                 },
-              ]),
+              },
+            ]),
         ];
         return <TableActions actions={actions} data={row.original} />;
       },

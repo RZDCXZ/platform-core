@@ -3,8 +3,15 @@
 import { pms } from "@/lib/sdk";
 import { IResponsePaginated } from "@/types/actions";
 
-import { toMaterial } from "./dto";
-import { AddBomDto, CreateMaterialDto, ListMaterialQuery, Material, UpdateMaterialDto } from "./type";
+import { toMaterial, toMaterialResource } from "./dto";
+import {
+  ListMaterialQuery,
+  Material,
+  MaterialResource,
+  UpdateMaterialDto,
+  AddBomDto,
+  CreateMaterialDto,
+} from "./type";
 
 /**
  * 获取物料列表
@@ -49,10 +56,38 @@ export async function deleteMaterial(id: string) {
   });
 }
 
-export async function addMaterialBomItem(
-  id: string,
-  dto: AddBomDto,
-) {
+/**
+ * 添加物料资源
+ */
+export async function addMaterialResource(
+  materialId: string,
+  dto: { url: string; name: string },
+): Promise<MaterialResource> {
+  const res = await pms.addMaterialResource({
+    path: {
+      materialId,
+    },
+    body: dto,
+  });
+  return toMaterialResource(res.data);
+}
+
+/**
+ * 删除物料资源
+ */
+export async function deleteMaterialResource(
+  materialId: string,
+  resourceId: string,
+): Promise<void> {
+  await pms.deleteMaterialResource({
+    path: {
+      materialId,
+      resourceId,
+    },
+  });
+}
+
+export async function addMaterialBomItem(id: string, dto: AddBomDto) {
   await pms.addMaterialBomItem({
     path: {
       materialId: id,
@@ -63,7 +98,7 @@ export async function addMaterialBomItem(
 
 export async function deleteMaterialBomItem(
   materialId: string,
-  bomItemMid: string
+  bomItemMid: string,
 ) {
   await pms.deleteMaterialBomItem({
     path: {
