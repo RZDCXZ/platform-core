@@ -158,16 +158,16 @@ export function HomeCommentMobile({ comments }: HomeCommentMobileProps) {
             >
               {comments
                 ? comments.map((item, index) =>
-                    CommentCardWithMobile({
-                      type: item.type,
-                      name: item.name,
-                      content: item.content,
-                      imageUrl: item.imageUrl,
-                      imageCircle: item.imageCircle,
-                      index,
-                      selected: index === selectedIndex,
-                    }),
-                  )
+                  CommentCardWithMobile({
+                    type: item.type,
+                    name: item.name,
+                    content: item.content,
+                    imageUrl: item.imageUrl,
+                    imageCircle: item.imageCircle,
+                    index,
+                    selected: index === selectedIndex,
+                  }),
+                )
                 : null}
             </div>
           </div>
@@ -176,9 +176,7 @@ export function HomeCommentMobile({ comments }: HomeCommentMobileProps) {
             <div className="embla__dots">
               {scrollSnaps.map((_, index) => (
                 <div
-                  className={"embla__dot".concat(
-                    index === selectedIndex ? "embla__dot--selected" : "",
-                  )}
+                  className={`embla__dot ${index === selectedIndex ? "embla__dot--selected rounded-lg!" : ""}`}
                   key={`${index + 1}`}
                 />
               ))}

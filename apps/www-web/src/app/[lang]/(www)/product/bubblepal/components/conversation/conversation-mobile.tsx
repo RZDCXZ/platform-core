@@ -25,8 +25,8 @@ export function ProductConversationMobile() {
       >
         <div className="absolute left-1/2 top-1/2 z-0 h-[518px] w-[430px] -translate-x-1/2 -translate-y-1/2 bg-[url('/assets/cloud-3.svg')]" />
         <div
-          className="absolute left-1/2 top-1/2 z-20 mt-6 h-[348px] w-[384px] -translate-x-1/2 -translate-y-1/2 bg-[url('/assets/toy-mobile.png')] bg-cover bg-center bg-no-repeat"
-          style={{ transform: `scale(${scale})`, transformOrigin: "center" }}
+          className="absolute left-1/2 top-1/2 z-20 mt-16 h-[348px] w-[384px] -translate-x-1/2 -translate-y-1/2 bg-[url('/assets/toy-mobile.png')] bg-cover bg-center bg-no-repeat"
+          style={{ transformOrigin: "center" }}
         />
 
         {lang === LANGUAGES.EN ? (

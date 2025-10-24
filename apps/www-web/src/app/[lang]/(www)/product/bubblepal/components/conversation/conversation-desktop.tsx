@@ -67,7 +67,7 @@ export function ProductConversationDesktop() {
             fill
             src="/assets/toy.svg"
           />
-          <div className="absolute left-1/2 top-1/2 z-10 h-[640px] w-[600px] -translate-x-1/2 -translate-y-1/2">
+          <div className="absolute left-1/2 top-1/2 z-10 h-[640px] w-[600px] -translate-x-1/2 -translate-y-[52%]">
             <MouseMoveImageContainer
               onClick={() => {
                 setIsShow(true);
@@ -92,7 +92,7 @@ export function ProductConversationDesktop() {
             className="absolute left-0 top-0 flex h-[2132px] w-full flex-col items-center justify-start"
             ref={childRef}
           >
-            <div className="h-[72px]" />
+            <div className="h-[55px]" />
             {lang === LANGUAGES.EN ? (
               <div className="relative flex h-[768px] w-[600px] flex-col items-center justify-start">
                 <Image
