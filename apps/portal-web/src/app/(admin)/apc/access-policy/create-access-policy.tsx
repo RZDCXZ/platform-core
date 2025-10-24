@@ -20,12 +20,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
-import { FormResourceSelect, FormScopeSelect } from "@/features/access-policy/react";
-
 import {
-  createAccessPolicyAction,
-  updateAccessPolicyAction,
-} from "./action";
+  FormResourceSelect,
+  FormScopeSelect,
+} from "@/features/access-policy/react";
+
+import { createAccessPolicyAction, updateAccessPolicyAction } from "./action";
 import {
   createAccessPolicySchema,
   CreateAccessPolicySchemaType,
@@ -191,6 +191,9 @@ export function CreateAccessPolicyModal() {
                     label="访问策略"
                     setValue={form.setValue}
                     containerClassName="border h-9 rounded-lg px-3 py-2 mb-2"
+                    policy={
+                      isEditMode ? (currentPolicy ?? undefined) : undefined
+                    }
                   />
                   <FormResourceSelect
                     control={form.control}
@@ -198,6 +201,9 @@ export function CreateAccessPolicyModal() {
                     resourceField="resource"
                     setValue={form.setValue}
                     containerClassName="border h-9 rounded-lg px-3 py-2 mb-2"
+                    policy={
+                      isEditMode ? (currentPolicy ?? undefined) : undefined
+                    }
                   />
                 </div>
                 <FormNumberInput
@@ -229,7 +235,7 @@ export function CreateAccessPolicyModal() {
                   dir={uploadPaths.accessPolicy.thumbnail(
                     isEditMode && currentPolicy?.id
                       ? currentPolicy.id
-                      : undefined
+                      : undefined,
                   )}
                   defaultFiles={
                     isEditMode && currentPolicy?.thumbnail

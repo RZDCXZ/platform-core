@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { isMongoId } from "class-validator";
 import {
   type Control,
   type FieldValues,
@@ -10,8 +10,15 @@ import {
   useWatch,
 } from "react-hook-form";
 
+import { AsyncCombobox } from "@/components/forms/combobox/async-combobox";
 import { ControlledCombobox } from "@/components/forms/combobox/controlled-combobox";
-import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import {
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { settings } from "@/config/settings";
 import { Character } from "@/features/character";
 import { listCharacters } from "@/features/character/service";
@@ -22,11 +29,16 @@ import { listProjectGears } from "@/features/gear/service";
 import { listScopes, Namespace } from "@/features/namespace";
 import { User } from "@/features/user";
 import { listUsers } from "@/features/user/service";
-import { listVirtualDevices, VirtualDeviceWithChar } from "@/features/virtual-devices";
-import { useToast } from "@/hooks/use-toast";
+import {
+  listVirtualDevices,
+  VirtualDeviceWithChar,
+} from "@/features/virtual-devices";
+import { useAsyncOptions, type AsyncOption } from "@/hooks/use-async-options";
 import { cn } from "@/lib/utils";
 
-import type { ScopeLevel } from "../types";
+import { getScopeDisplay } from "../dto";
+
+import type { AccessPolicy, ScopeLevel } from "../types";
 
 const scopeLevelOptions: { label: string; value: ScopeLevel }[] = [
   { label: "域名", value: "USER_SCOPE" },
@@ -37,14 +49,10 @@ const scopeLevelOptions: { label: string; value: ScopeLevel }[] = [
   { label: "角色", value: "CHARACTER" },
 ];
 
-type ScopeOption = {
-  value: string;
-  label: string;
-};
-
 type ScopeQuery = {
   limit?: number;
   offset?: number;
+  search?: string;
   [key: string]: unknown;
 };
 
@@ -57,79 +65,153 @@ type ScopeConfigType = {
   [K in ScopeLevel]?: {
     fetchFn: (query: ScopeQuery) => Promise<ScopeResponse>;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里无法确定类型
-    transform: (item: any) => ScopeOption;
+    transform: (item: any) => AsyncOption;
   };
 };
 
 const scopeConfig: ScopeConfigType = {
   USER: {
-    fetchFn: (q) => listUsers({ ...(q || {}), scope: settings.pal.user.scopes.split(",") }),
-    transform: (u: User) => ({ value: u.id, label: `${u.nickname ?? u.username ?? "用户"} (${u.id})` }),
+    fetchFn: async (q) => {
+      const { search, ...rest } = q;
+      const query: Record<string, unknown> = {
+        ...rest,
+        scope: settings.pal.user.scopes.split(","),
+      };
+      // 判断是 ID 还是昵称搜索
+      if (search) {
+        if (isMongoId(search)) {
+          query.id = [search.trim()];
+        } else {
+          query.nickname_like = search;
+        }
+      }
+      return listUsers(query);
+    },
+    transform: (u: User) => ({
+      value: u.id,
+      label: `${u.nickname ?? u.username ?? "用户"} (${u.id})`,
+    }),
   },
   DEVICE: {
     fetchFn: async (q) => {
-      const result = await listProjectGears(`key:${settings.aiot.project.key}`, { ...(q || {}) });
-      return { result };
+      const { search, ...rest } = q;
+      const query: Record<string, unknown> = { ...rest };
+      // 判断是 ID 还是 SN 搜索
+      if (search) {
+        if (isMongoId(search)) {
+          query.id = [search.trim()];
+        } else {
+          // 使用 sn 精确匹配（注意：接口不支持模糊查询）
+          query.sn = search;
+        }
+      }
+      const result = await listProjectGears(
+        `key:${settings.aiot.project.key}`,
+        query,
+      );
+      return { result, total: result.length };
     },
     transform: (g: Gear) => ({ value: g.id, label: `${g.sn} (${g.id})` }),
   },
   VIRTUAL_DEVICE: {
     fetchFn: async (q) => {
-      const result = await listVirtualDevices({ ...(q || {}) });
-      return { result };
+      const { search, ...rest } = q;
+      const query: Record<string, unknown> = { ...rest };
+      // 判断是 ID 还是名称搜索
+      if (search) {
+        if (isMongoId(search)) {
+          query.id = [search.trim()];
+        } else {
+          query.name_like = search;
+        }
+      }
+      const result = await listVirtualDevices(query);
+      return { result, total: result.length };
     },
-    transform: (vd: VirtualDeviceWithChar) => ({ value: vd.id, label: `${vd.name ?? "虚拟设备"} (${vd.id})` }),
+    transform: (vd: VirtualDeviceWithChar) => ({
+      value: vd.id,
+      label: `${vd.name ?? "虚拟设备"} (${vd.id})`,
+    }),
   },
   DEVICE_SERIES_CODE: {
-    fetchFn: (q) => listDeviceSeries({ ...(q || {}) }),
-    transform: (s: DeviceSeries) => ({ value: String(s.seriesNo), label: `${s.seriesName ?? "设备系列"} (${s.id})` }),
+    fetchFn: async (q) => {
+      const { search, ...rest } = q;
+      const query: Record<string, unknown> = { ...rest };
+      // 判断是 ID 还是系列名称搜索
+      if (search) {
+        if (isMongoId(search)) {
+          query.id = [search.trim()];
+        } else {
+          query.seriesName_like = search;
+        }
+      }
+      return listDeviceSeries(query);
+    },
+    transform: (s: DeviceSeries) => ({
+      value: String(s.seriesNo),
+      label: `${s.seriesName ?? "设备系列"} (${s.id})`,
+    }),
   },
   CHARACTER: {
-    fetchFn: (q) => listCharacters({ ...(q || {}) }),
-    transform: (c: Character) => ({ value: c.id, label: `${c.name ?? "角色"} (${c.id})` }),
+    fetchFn: async (q) => {
+      const { search, ...rest } = q;
+      const query: Record<string, unknown> = { ...rest };
+      // 判断是 ID 还是名称搜索
+      if (search) {
+        if (isMongoId(search)) {
+          query.id = [search.trim()];
+        } else {
+          query.name_like = search;
+        }
+      }
+      return listCharacters(query);
+    },
+    transform: (c: Character) => ({
+      value: c.id,
+      label: `${c.name ?? "角色"} (${c.id})`,
+    }),
   },
   USER_SCOPE: {
-    fetchFn: (q) => listScopes({ ...(q || {}) }),
-    transform: (s: Namespace) => ({ value: s.ns, label: `${s.name ?? s.ns ?? "域名"} (${s.id})` }),
+    fetchFn: async (q) => {
+      const { search, ...rest } = q;
+      const query: Record<string, unknown> = { ...rest };
+      // 判断是 ID 还是名称搜索
+      if (search) {
+        if (isMongoId(search)) {
+          query.id = [search.trim()];
+        } else {
+          query.name_like = search;
+        }
+      }
+      return listScopes(query);
+    },
+    transform: (s: Namespace) => ({
+      value: s.ns,
+      label: `${s.name ?? s.ns ?? "域名"} (${s.id})`,
+    }),
   },
 };
 
-function useScopeOptions(scopeLevel?: ScopeLevel) {
-  const [options, setOptions] = useState<ScopeOption[]>([]);
-  const [loading, setLoading] = useState(false);
-  const toast = useToast();
+/**
+ * 使用异步选项 hook 加载 scope 数据
+ */
+function useScopeAsyncOptions(
+  scopeLevel?: ScopeLevel,
+  defaultOptions?: AsyncOption[],
+) {
+  const config = scopeLevel ? scopeConfig[scopeLevel] : undefined;
 
-  useEffect(() => {
-    if (!scopeLevel) {
-      setOptions([]);
-      return;
-    }
-
-    const fetchOptions = async () => {
-      setLoading(true);
-      try {
-        const config = scopeConfig[scopeLevel];
-        if (!config) {
-          setOptions([]);
-          return;
-        }
-        const res = await config.fetchFn({ limit: 1000 });
-        const items = Array.isArray(res) ? res : (res.result ?? []);
-        setOptions(items.map((it) => config.transform(it)));
-      } catch (err) {
-        console.error(err);
-        toast.error("获取范围数据失败");
-        setOptions([]);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchOptions();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- 依赖项中添加 scopeLevel
-  }, [scopeLevel]);
-
-  return { options, loading };
+  return useAsyncOptions({
+    fetchFn: config?.fetchFn ?? (async () => ({ result: [], total: 0 })),
+    transform:
+      config?.transform ??
+      ((item) => ({ value: String(item), label: String(item) })),
+    pageSize: 10,
+    debounceMs: 300,
+    enabled: !!config,
+    resetKey: scopeLevel,
+    defaultOptions,
+  });
 }
 
 interface FormScopesSelectProps<T extends FieldValues> {
@@ -138,6 +220,8 @@ interface FormScopesSelectProps<T extends FieldValues> {
   setValue: UseFormSetValue<T>;
   containerClassName?: string;
   label?: string;
+  /** 编辑时的 AccessPolicy 对象，用于提取已选中值的 label */
+  policy?: AccessPolicy;
 }
 
 export function FormScopesSelect<T extends FieldValues>({
@@ -146,14 +230,37 @@ export function FormScopesSelect<T extends FieldValues>({
   setValue,
   containerClassName,
   label,
+  policy,
 }: FormScopesSelectProps<T>) {
   const scopes = useWatch({
-    control, name: scopesField
+    control,
+    name: scopesField,
   }) as string[] | string | undefined;
 
   const current = Array.isArray(scopes) ? scopes[0] : scopes;
-  const [rawLevel, rawValue] = current?.includes(":") ? current.split(":", 2) : [current, undefined];
+  const [rawLevel, rawValue] = current?.includes(":")
+    ? current.split(":", 2)
+    : [current, undefined];
   const isValidScopeLevel = scopeLevelOptions.some((o) => o.value === rawLevel);
+
+  // 从 policy 中提取初始选项（只有类型匹配时才使用）
+  const defaultOptions: AsyncOption[] =
+    policy && rawValue && policy.scopeLevel === rawLevel
+      ? [
+          {
+            value: rawValue,
+            label: (() => {
+              const display = getScopeDisplay(policy);
+              return `${display.name} ${display.idText}`;
+            })(),
+          },
+        ]
+      : [];
+
+  const asyncOptions = useScopeAsyncOptions(
+    isValidScopeLevel ? (rawLevel as ScopeLevel) : undefined,
+    defaultOptions,
+  );
 
   const handleScopeLevelChange = (value?: ScopeLevel) => {
     setValue(scopesField, (value ? [value] : []) as PathValue<T, Path<T>>);
@@ -161,17 +268,18 @@ export function FormScopesSelect<T extends FieldValues>({
 
   const handleScopeChange = (val?: string) => {
     if (!rawLevel) return;
-    setValue(scopesField, (val ? [`${rawLevel}:${val}`] : [rawLevel]) as PathValue<T, Path<T>>);
+    setValue(
+      scopesField,
+      (val ? [`${rawLevel}:${val}`] : [rawLevel]) as PathValue<T, Path<T>>,
+    );
   };
 
-  const { options, loading } = useScopeOptions(
-    isValidScopeLevel ? (rawLevel as ScopeLevel) : undefined
-  );
-
   return (
-    <FormItem className="w-full gap-0 ">
+    <FormItem className="w-full gap-0">
       {label ? (
-        <FormLabel className="text-foreground/60 text-sm font-normal mb-2">{label}</FormLabel>
+        <FormLabel className="text-foreground/60 mb-2 text-sm font-normal">
+          {label}
+        </FormLabel>
       ) : null}
       <FormControl>
         <div
@@ -192,15 +300,14 @@ export function FormScopesSelect<T extends FieldValues>({
 
           <div className="bg-separator mt-[1px] h-4 w-[0.5px]" />
 
-          <ControlledCombobox
-            options={isValidScopeLevel && rawLevel ? options : []}
+          <AsyncCombobox
+            asyncOptions={asyncOptions}
             value={rawValue}
             onChange={(value) => handleScopeChange(value as string)}
-            placeholder={loading ? "加载中..." : "请选择范围"}
+            placeholder="请选择范围"
             allowClear
-            searchAble
             classNames="flex-1 min-w-0 border-0 p-0"
-            disabled={!isValidScopeLevel || !rawLevel || loading}
+            disabled={!isValidScopeLevel || !rawLevel}
           />
         </div>
       </FormControl>
@@ -215,6 +322,8 @@ interface FormScopeSelectProps<T extends FieldValues> {
   setValue: UseFormSetValue<T>;
   containerClassName?: string;
   label?: string;
+  /** 编辑时的 AccessPolicy 对象，用于提取已选中值的 label */
+  policy?: AccessPolicy;
 }
 
 export function FormScopeSelect<T extends FieldValues>({
@@ -224,16 +333,37 @@ export function FormScopeSelect<T extends FieldValues>({
   setValue,
   containerClassName,
   label,
+  policy,
 }: FormScopeSelectProps<T>) {
-  const scopeLevel = useWatch(
-    { control, name: scopeLevelField }
-  ) as ScopeLevel | undefined;
-  const { options, loading } = useScopeOptions(scopeLevel);
+  const scopeLevel = useWatch({ control, name: scopeLevelField }) as
+    | ScopeLevel
+    | undefined;
+  const scopeValue = useWatch({ control, name: scopeField }) as
+    | string
+    | undefined;
+
+  // 从 policy 中提取初始选项（只有类型匹配时才使用）
+  const defaultOptions: AsyncOption[] =
+    policy && scopeValue && policy.scopeLevel === scopeLevel
+      ? [
+          {
+            value: scopeValue,
+            label: (() => {
+              const display = getScopeDisplay(policy);
+              return `${display.name} ${display.idText}`;
+            })(),
+          },
+        ]
+      : [];
+
+  const asyncOptions = useScopeAsyncOptions(scopeLevel, defaultOptions);
 
   return (
-    <FormItem className="w-full gap-0 ">
+    <FormItem className="w-full gap-0">
       {label ? (
-        <FormLabel className="text-foreground/60 text-sm font-normal mb-2">{label}</FormLabel>
+        <FormLabel className="text-foreground/60 mb-2 text-sm font-normal">
+          {label}
+        </FormLabel>
       ) : null}
       <FormControl>
         <div
@@ -268,17 +398,16 @@ export function FormScopeSelect<T extends FieldValues>({
             name={scopeField}
             control={control}
             render={({ field }) => (
-              <ControlledCombobox
-                options={scopeLevel ? options : []}
+              <AsyncCombobox
+                asyncOptions={asyncOptions}
                 value={field.value}
                 onChange={(value) => {
                   field.onChange(value);
                 }}
-                placeholder={loading ? "加载中..." : "请选择范围"}
+                placeholder="请选择范围"
                 allowClear
-                searchAble
                 classNames="flex-1 min-w-0 border-0 p-0"
-                disabled={!scopeLevel || loading}
+                disabled={!scopeLevel}
               />
             )}
           />

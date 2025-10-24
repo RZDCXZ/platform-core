@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { isMongoId } from "class-validator";
 import {
   type Control,
   type FieldValues,
@@ -9,8 +9,15 @@ import {
   useWatch,
 } from "react-hook-form";
 
+import { AsyncCombobox } from "@/components/forms/combobox/async-combobox";
 import { ControlledCombobox } from "@/components/forms/combobox/controlled-combobox";
-import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import {
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { Character } from "@/features/character";
 import { listCharacters } from "@/features/character/service";
 import { ChatTopic } from "@/features/chat-topics";
@@ -19,19 +26,17 @@ import { Podcast } from "@/features/podcast";
 import { listPodcast } from "@/features/podcast/service";
 import { Voice } from "@/features/voice";
 import { listVoices } from "@/features/voice/service";
-import { useToast } from "@/hooks/use-toast";
+import { useAsyncOptions, type AsyncOption } from "@/hooks/use-async-options";
 import { cn } from "@/lib/utils";
 
-import type { ResourceType } from "../types";
+import { getResourceDisplay } from "../dto";
 
-type ResourceOption = {
-  value: string;
-  label: string;
-};
+import type { AccessPolicy, ResourceType } from "../types";
 
 type ResourceQuery = {
   limit?: number;
   offset?: number;
+  search?: string;
   [key: string]: unknown;
 };
 
@@ -44,30 +49,105 @@ type ResourceConfigType = {
   [K in ResourceType]?: {
     fetchFn: (query: ResourceQuery) => Promise<ResourceResponse>;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里无法确定类型
-    transform: (item: any) => ResourceOption;
+    transform: (item: any) => AsyncOption;
   };
 };
 
 const resourceConfig: ResourceConfigType = {
   CHARACTER: {
-    fetchFn: listCharacters,
-    transform: (item: Character) => ({ value: item.id, label: `${item.name} (${item.id})` }),
+    fetchFn: async (q) => {
+      const { search, ...rest } = q;
+      const query: Record<string, unknown> = { ...rest };
+      // 如果有搜索词，判断是 ID 还是名称搜索
+      if (search) {
+        if (isMongoId(search)) {
+          query.id = [search.trim()];
+        } else {
+          query.name_like = search;
+        }
+      }
+      return listCharacters(query);
+    },
+    transform: (item: Character) => ({
+      value: item.id,
+      label: `${item.name} (${item.id})`,
+    }),
   },
   CHARACTER_FIGURINE: {
-    fetchFn: listCharacters,
-    transform: (item: Character) => ({ value: item.id, label: `${item.name} (${item.id})` }),
+    fetchFn: async (q) => {
+      const { search, ...rest } = q;
+      const query: Record<string, unknown> = { ...rest };
+      // 如果有搜索词，判断是 ID 还是名称搜索
+      if (search) {
+        if (isMongoId(search)) {
+          query.id = [search.trim()];
+        } else {
+          query.name_like = search;
+        }
+      }
+      return listCharacters(query);
+    },
+    transform: (item: Character) => ({
+      value: item.id,
+      label: `${item.name} (${item.id})`,
+    }),
   },
   VOICE: {
-    fetchFn: (q) => listVoices({ ...(q || {}), count: false }),
-    transform: (item: Voice) => ({ value: item.id, label: `${item.name} (${item.id})` }),
+    fetchFn: async (q) => {
+      const { search, ...rest } = q;
+      const query: Record<string, unknown> = { ...rest, count: false };
+      // 如果有搜索词，判断是 ID 还是名称搜索
+      if (search) {
+        if (isMongoId(search)) {
+          query.id = [search.trim()];
+        } else {
+          query.name_like = search;
+        }
+      }
+      return listVoices(query);
+    },
+    transform: (item: Voice) => ({
+      value: item.id,
+      label: `${item.name} (${item.id})`,
+    }),
   },
   CHAT_TOPIC: {
-    fetchFn: (q) => listChatTopics({ ...(q || {}), count: false }),
-    transform: (item: ChatTopic) => ({ value: item.id, label: `${item.title} (${item.id})` }),
+    fetchFn: async (q) => {
+      const { search, ...rest } = q;
+      const query: Record<string, unknown> = { ...rest, count: false };
+      // 如果有搜索词，判断是 ID 还是标题搜索
+      if (search) {
+        if (isMongoId(search)) {
+          query.id = [search.trim()];
+        } else {
+          query.title_like = search;
+        }
+      }
+      return listChatTopics(query);
+    },
+    transform: (item: ChatTopic) => ({
+      value: item.id,
+      label: `${item.title} (${item.id})`,
+    }),
   },
   PODCAST: {
-    fetchFn: listPodcast,
-    transform: (item: Podcast) => ({ value: item.id, label: `${item.title} (${item.id})` }),
+    fetchFn: async (q) => {
+      const { search, ...rest } = q;
+      const query: Record<string, unknown> = { ...rest };
+      // 如果有搜索词，判断是 ID 还是标题搜索
+      if (search) {
+        if (isMongoId(search)) {
+          query.id = [search.trim()];
+        } else {
+          query.title_like = search;
+        }
+      }
+      return listPodcast(query);
+    },
+    transform: (item: Podcast) => ({
+      value: item.id,
+      label: `${item.title} (${item.id})`,
+    }),
   },
 };
 
@@ -79,40 +159,26 @@ const resourceTypeOptions: { label: string; value: ResourceType }[] = [
   { label: "播客", value: "PODCAST" },
 ];
 
-function useResourceOptions(resourceType?: ResourceType) {
-  const [options, setOptions] = useState<ResourceOption[]>([]);
-  const [loading, setLoading] = useState(false);
-  const toast = useToast();
+/**
+ * 使用异步选项 hook 加载 resource 数据
+ */
+function useResourceAsyncOptions(
+  resourceType?: ResourceType,
+  defaultOptions?: AsyncOption[],
+) {
+  const config = resourceType ? resourceConfig[resourceType] : undefined;
 
-  useEffect(() => {
-    if (!resourceType) {
-      setOptions([]);
-      return;
-    }
-
-    const fetchOptions = async () => {
-      setLoading(true);
-      try {
-        const config = resourceConfig[resourceType];
-        if (!config) {
-          setOptions([]);
-          return;
-        }
-        const res = await config.fetchFn({ limit: 1000 });
-        setOptions(res.result.map((it) => config.transform(it)));
-      } catch (err) {
-        console.error(err);
-        toast.error("获取资源数据失败");
-        setOptions([]);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchOptions();
-     // eslint-disable-next-line react-hooks/exhaustive-deps -- 依赖项中添加 resourceType
-  }, [resourceType]);
-
-  return { options, loading };
+  return useAsyncOptions({
+    fetchFn: config?.fetchFn ?? (async () => ({ result: [], total: 0 })),
+    transform:
+      config?.transform ??
+      ((item) => ({ value: String(item), label: String(item) })),
+    pageSize: 10,
+    debounceMs: 300,
+    enabled: !!config,
+    resetKey: resourceType,
+    defaultOptions,
+  });
 }
 
 interface FormResourceSelectProps<T extends FieldValues> {
@@ -122,6 +188,8 @@ interface FormResourceSelectProps<T extends FieldValues> {
   setValue?: UseFormSetValue<T>;
   containerClassName?: string;
   label?: string;
+  /** 编辑时的 AccessPolicy 对象，用于提取已选中值的 label */
+  policy?: AccessPolicy;
 }
 
 export function FormResourceSelect<T extends FieldValues>({
@@ -131,17 +199,37 @@ export function FormResourceSelect<T extends FieldValues>({
   setValue,
   containerClassName,
   label,
+  policy,
 }: FormResourceSelectProps<T>) {
   const resourceType = useWatch({ control, name: resourceTypeField }) as
     | ResourceType
     | undefined;
+  const resourceValue = useWatch({ control, name: resourceField }) as
+    | string
+    | undefined;
 
-  const { options, loading } = useResourceOptions(resourceType);
+  // 从 policy 中提取初始选项（只有类型匹配时才使用）
+  const defaultOptions: AsyncOption[] =
+    policy && resourceValue && policy.resourceType === resourceType
+      ? [
+          {
+            value: resourceValue,
+            label: (() => {
+              const display = getResourceDisplay(policy);
+              return `${display.name} ${display.idText}`;
+            })(),
+          },
+        ]
+      : [];
+
+  const asyncOptions = useResourceAsyncOptions(resourceType, defaultOptions);
 
   return (
-    <FormItem className="w-full gap-0 ">
+    <FormItem className="w-full gap-0">
       {label ? (
-        <FormLabel className="text-foreground/60 text-sm font-normal mb-2">{label}</FormLabel>
+        <FormLabel className="text-foreground/60 mb-2 text-sm font-normal">
+          {label}
+        </FormLabel>
       ) : null}
       <FormControl>
         <div
@@ -176,17 +264,16 @@ export function FormResourceSelect<T extends FieldValues>({
             name={resourceField}
             control={control}
             render={({ field }) => (
-              <ControlledCombobox
-                options={resourceType ? options : []}
+              <AsyncCombobox
+                asyncOptions={asyncOptions}
                 value={field.value}
                 onChange={(value) => {
                   field.onChange(value);
                 }}
-                placeholder={loading ? "加载中..." : "请选择资源"}
+                placeholder="请选择资源"
                 allowClear
-                searchAble
                 classNames="flex-1 min-w-0 border-0 p-0"
-                disabled={!resourceType || loading}
+                disabled={!resourceType}
               />
             )}
           />
@@ -205,4 +292,3 @@ export function FormResourceSelect<T extends FieldValues>({
     </FormItem>
   );
 }
-
