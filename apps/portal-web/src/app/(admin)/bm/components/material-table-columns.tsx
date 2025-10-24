@@ -7,7 +7,7 @@ import { useMemo } from "react";
 import { createSupplierAction } from "src/app/(admin)/bm/components/supplier/action";
 
 import { useMaterial } from "@/app/(admin)/bm/context";
-import { editMaterialSchema } from "@/app/(admin)/bm/schema";
+import { editMaterialBomSchema, editMaterialSchema } from "@/app/(admin)/bm/schema";
 import {
   createColumnHelper,
   EditableCellCombobox,
@@ -31,12 +31,14 @@ export const useMaterialColumns = () => {
   const {
     currentTab,
     handleUpdateMaterial,
+    handleUpdateBom,
     setOpenDrawer,
     setCurrentMaterial,
     setArchiveModalOpen,
     supplierOptions,
     setDeleteModalOpen,
     archived,
+    getFilteredBomOptions,
   } = useMaterial();
 
   const { hasPermission: canArchive } = usePermission({
@@ -301,32 +303,63 @@ export const useMaterialColumns = () => {
       columnHelper.accessor("bom", {
         id: "sub-material-bom",
         header: "子物料",
-        meta: { tabs: ["sub-material"] },
-        minSize: 600,
-        maxSize: 600,
-        cell: ({ row, table, cell }) => {
-          const bomItems = cell.getValue() || [];
-          const bomOptions = bomItems.map((item) => ({
-            label: item.material.name,
-            value: item.material.id,
-          }));
-          const selectedValues = bomItems.map((item) => item.material.id);
+        meta: { tabs: ["sub-material"], inlineEditing: true },
+        size: 600,
+        cell: ({ row, table }) => {
+          // 获取可选择的选项
+          const availableOptions = getFilteredBomOptions(
+            row.original.id,
+            row.original.bom
+          );
+
+          // 获取已选择的选项
+          const selectedOptions = (row.original.bom || [])
+            .filter(item =>
+              item &&
+              item.material &&
+              item.material.id &&
+              item.material.name
+            )
+            .map((item) => ({
+              label: item.material.name,
+              value: item.material.id,
+            }));
+
+          // 合并可用选项和已选择选项，去重处理
+          const allOptions = [...availableOptions];
+          selectedOptions.forEach(selectedOption => {
+            if (!allOptions.some(
+              option => option.value === selectedOption.value
+            )) {
+              allOptions.push(selectedOption);
+            }
+          });
 
           return (
             <EditableCellCombobox
               columnId="bom"
               editorProps={{
-                options: bomOptions,
+                options: allOptions,
                 classNames: "w-full text-sm",
                 placeholder: "请选择子物料",
                 multiple: true,
                 searchAble: true,
               }}
               rowIndex={row.index}
-              schema={editMaterialSchema.shape.bom}
+              schema={editMaterialBomSchema.shape.bom}
               table={table}
-              updateField={() => {}}
-              value={selectedValues}
+              updateField={handleUpdateBom}
+              value={row.original.bom?.filter(
+                item => item && item.material && item.material.id
+              ).map(
+                (item) => item.material.id
+              ) || []}
+              valueTransformForTable={(value: unknown) => {
+                if (Array.isArray(value)) {
+                  return value.map((id: unknown) => ({ id }));
+                }
+                return value;
+              }}
             />
           );
         },

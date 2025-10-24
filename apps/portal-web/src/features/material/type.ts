@@ -146,3 +146,8 @@ export interface UpdateMaterialDto {
   texture?: MaterialTexture | null;
   supplierIds?: string[];
 }
+
+export interface AddBomDto {
+ materialId: string;
+ quantity: number;
+}

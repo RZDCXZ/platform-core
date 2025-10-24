@@ -59,6 +59,10 @@ export default async function Page(props: {
     (await listSuppliers({ sort: "-createAt", limit: 1000, count: false }))
       .result ?? [];
 
+  const boms  =
+    (await listMaterials({sort: "-createAt", limit: 1000, count: false}))
+      .result ?? [];
+
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
@@ -84,6 +88,7 @@ export default async function Page(props: {
         total={materialRes.total || 0}
         suppliers={suppliers}
         archived={false}
+        boms={boms}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <MaterialSearch />

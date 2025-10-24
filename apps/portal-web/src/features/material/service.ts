@@ -4,7 +4,7 @@ import { pms } from "@/lib/sdk";
 import { IResponsePaginated } from "@/types/actions";
 
 import { toMaterial } from "./dto";
-import { ListMaterialQuery, Material, UpdateMaterialDto } from "./type";
+import { AddBomDto, ListMaterialQuery, Material, UpdateMaterialDto } from "./type";
 
 /**
  * 获取物料列表
@@ -45,6 +45,30 @@ export async function deleteMaterial(id: string) {
   await pms.deleteMaterial({
     path: {
       materialId: id,
+    },
+  });
+}
+
+export async function addMaterialBomItem(
+  id: string,
+  dto: AddBomDto,
+) {
+  await pms.addMaterialBomItem({
+    path: {
+      materialId: id,
+    },
+    body: dto,
+  });
+}
+
+export async function deleteMaterialBomItem(
+  materialId: string,
+  bomItemMid: string
+) {
+  await pms.deleteMaterialBomItem({
+    path: {
+      materialId: materialId,
+      bomItemMid: bomItemMid,
     },
   });
 }

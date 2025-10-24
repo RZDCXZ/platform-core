@@ -25,3 +25,9 @@ export const editBomSchema = z.object({
 });
 
 export type EditBomSchemaType = z.infer<typeof editBomSchema>;
+
+// 子物料编辑
+export const editMaterialBomSchema = z.object({
+  bom: z.array(z.string()).optional(),
+});
+export type EditMaterialBomSchemaType = z.infer<typeof editMaterialBomSchema>;
