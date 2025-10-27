@@ -1,3 +1,5 @@
+"use server";
+
 import { pal } from "src/lib/sdk";
 
 export const getTrigger = async (key: string) => {

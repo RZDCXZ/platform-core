@@ -1,3 +1,5 @@
+"use server";
+
 import { WebsiteContentStatus } from "@haivivi/pms-sdk-ts-fetch";
 import { pms } from "src/lib/sdk";
 import { toUserAgreementPage } from "./dto";

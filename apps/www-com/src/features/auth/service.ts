@@ -1,3 +1,5 @@
+"use server";
+
 import { auth } from "src/lib/sdk";
 
 export const getRegionsData = async () => {

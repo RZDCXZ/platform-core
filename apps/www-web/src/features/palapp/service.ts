@@ -1,3 +1,5 @@
+"use server";
+
 import { palapp } from "src/lib/sdk";
 
 export const getInvitation = async (invitationId: string) => {
