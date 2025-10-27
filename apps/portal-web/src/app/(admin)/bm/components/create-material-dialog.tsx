@@ -2,9 +2,10 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Check, Loader2, X } from "lucide-react";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
-import { createMaterialAction } from "@/app/(admin)/bm/action";
+import { createMaterialAction, suggestCodeAction } from "@/app/(admin)/bm/action";
 import { useMaterial } from "@/app/(admin)/bm/context";
 import { createMaterialSchema, CreateMaterialSchemaType } from "@/app/(admin)/bm/schema";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
@@ -40,6 +41,7 @@ export function CreateMaterialDialog() {
       name: "",
       type: undefined,
       week: undefined,
+      code: undefined,
     },
   });
 
@@ -50,15 +52,58 @@ export function CreateMaterialDialog() {
     watch,
   } = createForm;
 
+  const watchedType = watch("type");
   const watchedWeek = watch("week");
+
+  useEffect(() => {
+    const fetchSuggestedCode = async () => {
+      if (watchedType) {
+        try {
+          const response = await suggestCodeAction(watchedType);
+
+          if (response.success && response.data) {
+            // 去掉前四位前缀
+            const codePart = response.data.substring(4);
+            createForm.setValue("code", codePart);
+            createForm.clearErrors("code");
+          } else if (response.errorCode === "MATERIAL_CODE_OVER_LIMIT_CODE") {
+            // 检查是否是物料号超过9999的错误
+            createForm.setValue("code", "0001A");
+            createForm.clearErrors("code");
+          } else {
+            // 其他错误，设置表单错误
+            createForm.setError("code", {
+              message: response.message || "获取物料号失败",
+            });
+          }
+        } catch (error) {
+          console.error("获取物料号失败:", error);
+          createForm.setError("code", {
+            message: "获取物料号失败",
+          });
+        }
+      } else {
+        // 如果没有选择分类，清空编码
+        createForm.setValue("code", "");
+        createForm.clearErrors("code");
+      }
+    };
+
+    fetchSuggestedCode();
+  }, [watchedType, createForm]);
 
   const handleCreateMaterial = handleSubmitCreate(async (data) => {
     setIsLoading(true);
     try {
+      // 获取分类前缀（前四位）并拼接完整的物料号
+      const typePrefix = data.type ?? "";
+      const fullCode = `${typePrefix}${data.code}`;
+
       const response = await createMaterialAction({
         name: data.name,
         type: data.type,
         week: data.week ?? undefined,
+        code: fullCode,
       });
 
       if (response.success) {
@@ -110,6 +155,13 @@ export function CreateMaterialDialog() {
                   control={createForm.control}
                   options={materialTypeOptions}
                   searchAble
+                />
+                <FormInput
+                  label="物料号"
+                  name="code"
+                  placeholder="请输入"
+                  prefix={`${createForm.watch("type") ?? "选择分类"} -`}
+                  control={createForm.control}
                 />
                 <div className="flex flex-col gap-2">
                   <div className="flex items-center gap-4">

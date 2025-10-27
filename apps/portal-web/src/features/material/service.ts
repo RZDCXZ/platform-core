@@ -13,6 +13,7 @@ import {
   BomItem,
   UpdateBomDto,
   CreateMaterialDto,
+  MaterialType,
 } from "./type";
 
 /**
@@ -136,4 +137,13 @@ export async function updateBom(
     body: dto,
   });
   return res.data;
+}
+
+export async function suggestCode(type: MaterialType): Promise<string> {
+  const res = await pms.suggestCode({
+    query: {
+      type: type,
+    },
+  });
+  return res.data.code;
 }

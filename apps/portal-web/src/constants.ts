@@ -103,3 +103,7 @@ export const messageErrCodes: Record<string, string> = {
 export const supplierErrCodes: Record<string, string> = {
   DUPLICATE_NAME: "供应商名不可重复",
 };
+export const materialErrCodes: Record<string, string> = {
+  DUPLICATE_CODE: "物料号不可重复",
+  MATERIAL_CODE_OVER_LIMIT: "物料号已超过9999",
+};

@@ -2,11 +2,13 @@
 
 import { revalidatePath } from "next/cache";
 
+import { materialErrCodes } from "@/constants";
 import type {
   UpdateMaterialDto,
   AddBomDto,
   CreateMaterialDto,
   UpdateBomDto,
+  MaterialType,
 } from "@/features/material";
 import {
   deleteMaterial,
@@ -17,6 +19,7 @@ import {
   addMaterialResource,
   deleteMaterialResource,
   createMaterial,
+  suggestCode,
 } from "@/features/material";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
@@ -31,6 +34,20 @@ export const createMaterialAction = makeAction(
     permission: {
       requiredPermissions: [permissions.bm.material.create],
     },
+    customErrorCodes: materialErrCodes,
+  },
+);
+
+export const suggestCodeAction = makeAction(
+  async (type: MaterialType) => {
+    const code = await suggestCode(type);
+    return code;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.bm.material.create],
+    },
+    customErrorCodes: materialErrCodes,
   },
 );
 

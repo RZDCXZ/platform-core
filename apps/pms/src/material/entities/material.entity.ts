@@ -3,7 +3,7 @@ import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import { IsNonPrimitiveArray } from "@repo/shared-module/common/validate";
 import { Type } from "class-transformer";
 import {
-  IsBooleanString,
+  IsBoolean,
   IsDate,
   IsDefined,
   IsEnum,
@@ -375,7 +375,7 @@ export class MaterialDoc extends MongoBaseDocWithSoftDelete {
    * 是否归档
    */
   @IsOptional()
-  @IsBooleanString()
+  @IsBoolean()
   @Prop({ default: false })
   archived?: boolean;
 
