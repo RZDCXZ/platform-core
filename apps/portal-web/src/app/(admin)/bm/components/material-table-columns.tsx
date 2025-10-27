@@ -7,7 +7,10 @@ import { useMemo } from "react";
 import { createSupplierAction } from "src/app/(admin)/bm/components/supplier/action";
 
 import { useMaterial } from "@/app/(admin)/bm/context";
-import { editMaterialBomSchema, editMaterialSchema } from "@/app/(admin)/bm/schema";
+import {
+  editMaterialBomSchema,
+  editMaterialSchema,
+} from "@/app/(admin)/bm/schema";
 import {
   createColumnHelper,
   EditableCellCombobox,
@@ -21,7 +24,15 @@ import { FilePreview } from "@/components/file-preview";
 import { TextTruncate } from "@/components/text-truncate";
 import dayjs from "@/dayjs-config";
 import type { Material } from "@/features/material";
-import { textureOptions, toMaterialTypeName } from "@/features/material";
+import {
+  colorOptions,
+  textureOptions,
+  toMaterialTypeName,
+} from "@/features/material";
+import {
+  renderColorDisplay,
+  renderColorOption,
+} from "@/features/material/react";
 import { usePermission } from "@/hooks/use-permission";
 import { permissions } from "@/lib/route";
 
@@ -172,8 +183,32 @@ export const useMaterialColumns = () => {
       columnHelper.display({
         id: "color",
         header: "颜色",
-        meta: { tabs: ["base-info"] },
-        cell: () => <div className="text-muted-foreground">暂未实现</div>,
+        meta: { tabs: ["base-info"], inlineEditing: !isArchivedMode },
+        size: 206,
+        cell: ({ row, table }) => {
+          return isArchivedMode ? (
+            renderColorDisplay(row.original.color)
+          ) : (
+            <EditableCellCombobox
+              columnId="color"
+              editorProps={{
+                allowClear: true,
+                options: colorOptions,
+                searchAble: false,
+                placeholder: "请选择颜色",
+                classNames: "w-full text-sm",
+                renderOption: renderColorOption,
+                renderValue: renderColorDisplay,
+              }}
+              renderType="text"
+              rowIndex={row.index}
+              schema={editMaterialSchema.shape.color}
+              table={table}
+              updateField={handleUpdateMaterial}
+              value={row.original.color}
+            />
+          );
+        },
       }),
       columnHelper.accessor("week", {
         id: "week",
@@ -310,16 +345,14 @@ export const useMaterialColumns = () => {
           // 获取可选择的选项
           const availableOptions = getFilteredBomOptions(
             row.original.id,
-            row.original.bom
+            row.original.bom,
           );
 
           // 获取已选择的选项
           const selectedOptions = (row.original.bom || [])
-            .filter(item =>
-              item &&
-              item.material &&
-              item.material.id &&
-              item.material.name
+            .filter(
+              (item) =>
+                item && item.material && item.material.id && item.material.name,
             )
             .map((item) => ({
               label: item.material.name,
@@ -328,10 +361,12 @@ export const useMaterialColumns = () => {
 
           // 合并可用选项和已选择选项，去重处理
           const allOptions = [...availableOptions];
-          selectedOptions.forEach(selectedOption => {
-            if (!allOptions.some(
-              option => option.value === selectedOption.value
-            )) {
+          selectedOptions.forEach((selectedOption) => {
+            if (
+              !allOptions.some(
+                (option) => option.value === selectedOption.value,
+              )
+            ) {
               allOptions.push(selectedOption);
             }
           });
@@ -350,11 +385,11 @@ export const useMaterialColumns = () => {
               schema={editMaterialBomSchema.shape.bom}
               table={table}
               updateField={handleUpdateBom}
-              value={row.original.bom?.filter(
-                item => item && item.material && item.material.id
-              ).map(
-                (item) => item.material.id
-              ) || []}
+              value={
+                row.original.bom
+                  ?.filter((item) => item && item.material && item.material.id)
+                  .map((item) => item.material.id) || []
+              }
               valueTransformForTable={(value: unknown) => {
                 if (Array.isArray(value)) {
                   return value.map((id: unknown) => ({ id }));

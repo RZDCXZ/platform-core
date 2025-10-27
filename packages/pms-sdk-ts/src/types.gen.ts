@@ -2035,6 +2035,7 @@ export type UpdateMarkdownContentDto = {
 
 export type UpdateMaterialDto = {
     texture?: (MaterialTexture) | null;
+    color?: (MaterialColor) | null;
     /**
      * 规格描述
      */

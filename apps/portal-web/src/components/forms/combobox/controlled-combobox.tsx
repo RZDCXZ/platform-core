@@ -54,6 +54,8 @@ export interface ControlledComboboxProps {
   popoverClassName?: string; // 弹出层样式
   disabled?: boolean; // 是否禁用
   "aria-invalid"?: boolean; // 添加错误状态支持
+  renderOption?: (option: ControlledComboboxOption) => React.ReactNode; // 自定义渲染选项
+  renderValue?: (value: string | number) => React.ReactNode; // 自定义渲染选中值
 }
 
 export function ControlledCombobox({
@@ -75,6 +77,8 @@ export function ControlledCombobox({
   popoverClassName,
   disabled = false,
   "aria-invalid": ariaInvalid,
+  renderOption,
+  renderValue,
 }: ControlledComboboxProps) {
   const [open, setOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
@@ -391,7 +395,13 @@ export function ControlledCombobox({
                 )}
               >
                 {!multiple && selectedOptions ? (
-                  (selectedOptions as ControlledComboboxOption).label
+                  renderValue ? (
+                    renderValue(
+                      (selectedOptions as ControlledComboboxOption).value,
+                    )
+                  ) : (
+                    (selectedOptions as ControlledComboboxOption).label
+                  )
                 ) : (
                   <span className="text-foreground/40">{placeholder}</span>
                 )}
@@ -477,20 +487,29 @@ export function ControlledCombobox({
                         option.disabled && "cursor-not-allowed opacity-50",
                       )}
                     >
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <span
-                            className="flex-1 truncate text-left"
-                            style={{ color: option.color || undefined }}
-                          >
-                            {option.label}
-                          </span>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                          <p>{option.label}</p>
-                        </TooltipContent>
-                      </Tooltip>
-                      {isSelected ? <Check className="h-4 w-4" /> : null}
+                      {renderOption ? (
+                        <div className="flex flex-1 items-center justify-between">
+                          {renderOption(option)}
+                          {isSelected ? <Check className="ml-2 h-4 w-4" /> : null}
+                        </div>
+                      ) : (
+                        <>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <span
+                                className="flex-1 truncate text-left"
+                                style={{ color: option.color || undefined }}
+                              >
+                                {option.label}
+                              </span>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <p>{option.label}</p>
+                            </TooltipContent>
+                          </Tooltip>
+                          {isSelected ? <Check className="h-4 w-4" /> : null}
+                        </>
+                      )}
                     </CommandItem>
                   );
                 })}

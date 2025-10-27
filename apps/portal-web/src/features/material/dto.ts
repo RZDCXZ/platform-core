@@ -4,6 +4,7 @@ import {
   MaterialResource as BaseMaterialResource,
   MaterialTexture,
   MaterialType,
+  MaterialColor,
 } from "@haivivi/pms-sdk-ts-fetch";
 
 import { toSupplier } from "@/features/supplier";
@@ -23,6 +24,44 @@ const textureName: Record<MaterialTexture, string> = {
   PVC: "PVC包装膜",
   PPR: "纸",
   STK: "贴纸",
+};
+
+const colorName: Record<MaterialColor, string> = {
+  A: "未指定",
+  B: "黑色",
+  C: "Red(红色)",
+  D: "Volcano(橙红)",
+  E: "Orange(橙色)",
+  F: "Gold(金色)",
+  G: "Yellow(黄色)",
+  H: "Lime(草绿)",
+  I: "Green(绿色)",
+  J: "Cyan(青色)",
+  K: "Blue(蓝色)",
+  L: "Geek Blue(科技蓝)",
+  M: "Purple(紫色)",
+  N: "Magenta(洋红)",
+  W: "白色",
+  X: "混合色",
+};
+
+const colorValue: Record<MaterialColor, string> = {
+  A: "#FFFFFF", // 未指定用白色
+  B: "#000000", // 黑色
+  C: "#f5222d", // 红色
+  D: "#ff7a45", // 橙红
+  E: "#fa8c16", // 橙色
+  F: "#ffc53d", // 金色
+  G: "#ffec3d", // 黄色
+  H: "#a0d911", // 草绿
+  I: "#389e0d", // 绿色
+  J: "#13c2c2", // 青色
+  K: "#0958d9", // 蓝色
+  L: "#1d39c4", // 科技蓝
+  M: "#722ed1", // 紫色
+  N: "#c41d7f", // 洋红
+  W: "#FFFFFF", // 白色
+  X: "linear-gradient(130deg, rgba(255, 127, 227, 1) 19%, rgba(138, 214, 172, 1) 78%)", // 混合色（渐变）
 };
 
 const materialCategoryText: Record<string, string> = {
@@ -78,6 +117,10 @@ const materialTypeText: Record<MaterialType, string> = {
 };
 
 export const toTextureName = (texture: MaterialTexture) => textureName[texture];
+
+export const toColorName = (color: MaterialColor) => colorName[color];
+
+export const toColorValue = (color: MaterialColor) => colorValue[color];
 
 // 小类转显示名：并在有大类时加"大类/小类";未定义时回退为原始值
 export const toMaterialTypeName = (type: MaterialType | string): string => {
@@ -145,6 +188,25 @@ export const textureOptions = [
   { label: toTextureName("PVC"), value: "PVC" },
   { label: toTextureName("PPR"), value: "PPR" },
   { label: toTextureName("STK"), value: "STK" },
+];
+
+export const colorOptions = [
+  { label: toColorName("A"), value: "A", color: toColorValue("A") },
+  { label: toColorName("B"), value: "B", color: toColorValue("B") },
+  { label: toColorName("C"), value: "C", color: toColorValue("C") },
+  { label: toColorName("D"), value: "D", color: toColorValue("D") },
+  { label: toColorName("E"), value: "E", color: toColorValue("E") },
+  { label: toColorName("F"), value: "F", color: toColorValue("F") },
+  { label: toColorName("G"), value: "G", color: toColorValue("G") },
+  { label: toColorName("H"), value: "H", color: toColorValue("H") },
+  { label: toColorName("I"), value: "I", color: toColorValue("I") },
+  { label: toColorName("J"), value: "J", color: toColorValue("J") },
+  { label: toColorName("K"), value: "K", color: toColorValue("K") },
+  { label: toColorName("L"), value: "L", color: toColorValue("L") },
+  { label: toColorName("M"), value: "M", color: toColorValue("M") },
+  { label: toColorName("N"), value: "N", color: toColorValue("N") },
+  { label: toColorName("W"), value: "W", color: toColorValue("W") },
+  { label: toColorName("X"), value: "X", color: toColorValue("X") },
 ];
 
 // 从 materialTypeText 自动生成选项，使用 toMaterialTypeName 保持一致性

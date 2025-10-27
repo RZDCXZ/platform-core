@@ -144,6 +144,7 @@ export interface UpdateMaterialDto {
   archiveAt?: Date;
   remark?: string;
   texture?: MaterialTexture | null;
+  color?: MaterialColor | null;
   supplierIds?: string[];
 }
 

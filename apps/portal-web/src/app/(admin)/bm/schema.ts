@@ -21,6 +21,7 @@ export const editMaterialSchema = z.object({
   remark: z.string().optional(),
   bom: z.array(z.string()).optional(),
   texture: z.string().nullable().optional(),
+  color: z.string().nullable().optional(),
   supplierIds: z.array(z.string()).optional(),
 });
 

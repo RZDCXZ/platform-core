@@ -187,7 +187,7 @@ const useHook = ({
     const material = materials[rowIndex];
     try {
       const updatePayload =
-        columnId === "texture" && value === ""
+        (columnId === "texture" || columnId === "color") && value === ""
           ? { [columnId]: null }
           : { [columnId]: value };
       const response = await updateMaterialAction(material.id, updatePayload);

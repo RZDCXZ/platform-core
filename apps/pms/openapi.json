@@ -1,5 +1,5 @@
 {
-  "hash": "fce2463ca0fff2fae82b53bbefab2a26b8da238a04580dfdd37d4d4208e611e1",
+  "hash": "83d903f3ce1114cf3313085821053915f5a8b6f6640515c141bbffb87d77153f",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -10978,6 +10978,10 @@
           "texture": {
             "nullable": true,
             "$ref": "#/components/schemas/MaterialTexture"
+          },
+          "color": {
+            "nullable": true,
+            "$ref": "#/components/schemas/MaterialColor"
           },
           "description": {
             "type": "string",
