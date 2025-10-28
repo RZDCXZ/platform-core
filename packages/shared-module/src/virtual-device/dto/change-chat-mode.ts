@@ -11,7 +11,7 @@ export enum VirtualDeviceChatMode {
     POD = "POD",
     PODCAST = "PODCAST",
 }
-export class ChangeVirtualDeviceChatTypeDto {
+export class ChangeVirtualDeviceChatModeDto {
   @IsNotEmpty()
   @IsEnum(VirtualDeviceChatMode)
   @ApiProperty({

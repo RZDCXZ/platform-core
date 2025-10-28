@@ -18,7 +18,7 @@ import { APP_GUARD } from "@nestjs/core";
 import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
-import { VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-type";
+import { VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-mode";
 import { Connection } from "mongoose";
 import request from "supertest";
 

@@ -132,6 +132,16 @@ function VirtualDeviceCard({
             </DescriptionItem>
             <DescriptionItem
               className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
+              label="使用豆包端到端加速部分回复："
+            >
+              {virtualDevice.chatSettings?.useDoubaoRealtime === undefined
+                ? "--"
+                : virtualDevice.chatSettings?.useDoubaoRealtime
+                  ? "是"
+                  : "否"}
+            </DescriptionItem>
+            <DescriptionItem
+              className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
               label="咿呀学语模式："
             >
               {virtualDevice.chatSettings?.babblingMode === undefined

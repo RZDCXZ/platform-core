@@ -28,7 +28,7 @@ import {
   updateVdFamilyMember,
   updateVirtualDevice,
   UpdateVirtualDeviceDto,
-  changeVirtualDeviceChatType as palChangeVirtualDeviceChatType,
+  changeVirtualDeviceChatMode as palChangeVirtualDeviceChatMode,
   getChatTopic,
   getPod,
   getPodcast,
@@ -38,7 +38,7 @@ import {
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
-import { ChangeVirtualDeviceChatTypeDto, VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-type";
+import { ChangeVirtualDeviceChatModeDto, VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-mode";
 import { intersection, uniqBy } from "lodash";
 
 import { errCodes } from "src/common";
@@ -924,9 +924,9 @@ export class VirtualDeviceService {
    * @param dto change virtual device chat type dto
    * @returns updated virtual device
    */
-  async changeChatType(
+  async changeChatMode(
     id: string,
-    dto: ChangeVirtualDeviceChatTypeDto,
+    dto: ChangeVirtualDeviceChatModeDto,
   ): Promise<PalAppVirtualDevice> {
     const { chatMode, id: resourceId } = dto;
     if (chatMode === VirtualDeviceChatMode.CHAT_TOPIC && resourceId) {
@@ -950,7 +950,7 @@ export class VirtualDeviceService {
         },
       });
     }
-    const res = await palChangeVirtualDeviceChatType({
+    const res = await palChangeVirtualDeviceChatMode({
       path: {
         virtualDeviceId: id,
       },

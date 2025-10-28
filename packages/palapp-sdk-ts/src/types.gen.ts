@@ -20,7 +20,7 @@ export type Asset = {
     settings?: string;
 };
 
-export type ChangeVirtualDeviceChatTypeDto = {
+export type ChangeVirtualDeviceChatModeDto = {
     chatMode: VirtualDeviceChatMode;
     /**
      * 对应的聊天模式资源 ID
@@ -529,6 +529,10 @@ export type PalAppChatSettings = {
      * 咿呀学语模式
      */
     babblingMode?: boolean;
+    /**
+     * 是否使用豆包端到端加速部分回复
+     */
+    useDoubaoRealtime?: boolean;
 };
 
 export type PalAppChatTopic = {
@@ -823,7 +827,7 @@ export type PalAppDeviceLogSource = 'USER' | 'AIOT' | 'SYSTEM';
 /**
  * 类别
  */
-export type PalAppDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_CHANGE_CHAT_TYPE' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'UFT_OWNERSHIP_CHANED';
+export type PalAppDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_CHANGE_CHAT_MODE' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'UFT_OWNERSHIP_CHANED';
 
 export type PalAppEpithet = {
     /**
@@ -2342,7 +2346,7 @@ export type PalAppVirtualDeviceLogSource = 'USER' | 'AIOT' | 'SYSTEM';
 /**
  * 类别
  */
-export type PalAppVirtualDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_CHANGE_CHAT_TYPE' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'UFT_OWNERSHIP_CHANED';
+export type PalAppVirtualDeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_CHANGE_CHAT_MODE' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'UFT_OWNERSHIP_CHANED';
 
 export type PalAppVoice = {
     /**
@@ -2933,8 +2937,19 @@ export type DeleteVirtualDeviceResponse = (void);
 
 export type DeleteVirtualDeviceError = unknown;
 
+export type ChangeVirtualDeviceChatModeData = {
+    body: ChangeVirtualDeviceChatModeDto;
+    path: {
+        virtualDeviceId: string;
+    };
+};
+
+export type ChangeVirtualDeviceChatModeResponse = (PalAppVirtualDevice);
+
+export type ChangeVirtualDeviceChatModeError = unknown;
+
 export type ChangeVirtualDeviceChatTypeData = {
-    body: ChangeVirtualDeviceChatTypeDto;
+    body: ChangeVirtualDeviceChatModeDto;
     path: {
         virtualDeviceId: string;
     };
@@ -4995,6 +5010,13 @@ export const GetVirtualDeviceResponseTransformer: GetVirtualDeviceResponseTransf
 export type UpdateVirtualDeviceResponseTransformer = (data: any) => Promise<UpdateVirtualDeviceResponse>;
 
 export const UpdateVirtualDeviceResponseTransformer: UpdateVirtualDeviceResponseTransformer = async (data) => {
+    PalAppVirtualDeviceModelResponseTransformer(data);
+    return data;
+};
+
+export type ChangeVirtualDeviceChatModeResponseTransformer = (data: any) => Promise<ChangeVirtualDeviceChatModeResponse>;
+
+export const ChangeVirtualDeviceChatModeResponseTransformer: ChangeVirtualDeviceChatModeResponseTransformer = async (data) => {
     PalAppVirtualDeviceModelResponseTransformer(data);
     return data;
 };

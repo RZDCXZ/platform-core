@@ -8,7 +8,7 @@ import { BadRequestException } from "@nestjs/common";
 import { EventEmitter2, EventEmitterModule } from "@nestjs/event-emitter";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import { VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-type";
+import { VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-mode";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
@@ -571,7 +571,7 @@ describe("VirtualDeviceService", () => {
       const virtualDevice =
         await virtualDeviceService.create(mockVirtualDevice());
       const chatTopicId = new ObjectId().toString();
-      const changed = await virtualDeviceService.changeChatType(
+      const changed = await virtualDeviceService.changeChatMode(
         virtualDevice.id,
         {
           chatMode: VirtualDeviceChatMode.CHAT_TOPIC,
@@ -586,7 +586,7 @@ describe("VirtualDeviceService", () => {
     it("should reset chat type", async () => {
       const virtualDevice =
         await virtualDeviceService.create(mockVirtualDevice());
-      const changed = await virtualDeviceService.changeChatType(
+      const changed = await virtualDeviceService.changeChatMode(
         virtualDevice.id,
         {
           chatMode: VirtualDeviceChatMode.CHAT_TOPIC,
@@ -602,7 +602,7 @@ describe("VirtualDeviceService", () => {
       const virtualDevice =
         await virtualDeviceService.create(mockVirtualDevice());
       const podId = new ObjectId().toString();
-      const changed = await virtualDeviceService.changeChatType(
+      const changed = await virtualDeviceService.changeChatMode(
         virtualDevice.id,
         {
           chatMode: VirtualDeviceChatMode.POD,
@@ -617,14 +617,14 @@ describe("VirtualDeviceService", () => {
       const virtualDevice =
         await virtualDeviceService.create(mockVirtualDevice());
         await expect(
-          virtualDeviceService.changeChatType(virtualDevice.id, {
+          virtualDeviceService.changeChatMode(virtualDevice.id, {
             chatMode: VirtualDeviceChatMode.POD,
             id: null,
           }),
         ).rejects.toThrow(BadRequestException);
 
         await expect(
-          virtualDeviceService.changeChatType(virtualDevice.id, {
+          virtualDeviceService.changeChatMode(virtualDevice.id, {
             chatMode: VirtualDeviceChatMode.PODCAST,
             id: null,
           }),
@@ -635,7 +635,7 @@ describe("VirtualDeviceService", () => {
       const virtualDevice =
         await virtualDeviceService.create(mockVirtualDevice());
       const podcastId = new ObjectId().toString();
-      const changed = await virtualDeviceService.changeChatType(
+      const changed = await virtualDeviceService.changeChatMode(
         virtualDevice.id,
         {
           chatMode: VirtualDeviceChatMode.PODCAST,

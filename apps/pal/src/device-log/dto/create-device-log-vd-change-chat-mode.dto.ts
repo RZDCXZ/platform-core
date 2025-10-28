@@ -4,7 +4,7 @@ import { IsNotEmpty } from "class-validator";
 import { CreateDeviceLogDto } from "./create-device-log.dto";
 import { DeviceLogPayloadVdChangedChatType } from "../entities/payload-vd-change-chat-type.entity";
 
-export class CreateDeviceLogVdChangedChatTypeDto extends OmitType(
+export class CreateDeviceLogVdChangedChatModeDto extends OmitType(
   CreateDeviceLogDto,
   [
     "type",

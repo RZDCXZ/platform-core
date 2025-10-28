@@ -403,7 +403,7 @@ export type Campaign = {
     freePlan: (FreePlanDoc);
 };
 
-export type ChangeVirtualDeviceChatTypeDto = {
+export type ChangeVirtualDeviceChatModeDto = {
     chatMode: VirtualDeviceChatMode;
     /**
      * 对应的聊天模式资源 ID
@@ -668,6 +668,10 @@ export type ChatSettings = {
      * 咿呀学语模式
      */
     babblingMode?: boolean;
+    /**
+     * 是否使用豆包端到端加速部分回复
+     */
+    useDoubaoRealtime?: boolean;
 };
 
 export type ChatTopic = {
@@ -2427,7 +2431,7 @@ export type DeviceLogSource = 'USER' | 'AIOT' | 'SYSTEM';
 /**
  * 类别
  */
-export type DeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_CHANGE_CHAT_TYPE' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'UFT_OWNERSHIP_CHANED';
+export type DeviceLogType = 'VD_BINDING_CHANGED' | 'VD_UPDATED' | 'VD_INVITATION' | 'VD_CREATED' | 'VD_DELETED' | 'VD_CHANGE_CHAT_MODE' | 'VD_REPORT_CREATED' | 'VD_MIT_UPDATED' | 'VD_JT_UPDATED' | 'VD_EPITHET_UPDATED' | 'VD_ACHIEVEMENT_UPDATED' | 'AIOT_INPUT_MESSAGE' | 'AITO_OUTPUT_MESSAGE' | 'AITO_INPUT_COMMAND' | 'AITO_OUTPUT_COMMAND' | 'USER_POINT_ADDED' | 'USER_POINT_SUBTRACTED' | 'UFT_OWNERSHIP_CHANED';
 
 export type DgcGenRecord = {
     status?: DgcGenRecordStatus;
@@ -8117,8 +8121,19 @@ export type GetVirtualDeviceBySnResponse = (VirtualDeviceWithChar);
 
 export type GetVirtualDeviceBySnError = unknown;
 
+export type ChangeVirtualDeviceChatModeData = {
+    body: ChangeVirtualDeviceChatModeDto;
+    path: {
+        virtualDeviceId: string;
+    };
+};
+
+export type ChangeVirtualDeviceChatModeResponse = (VirtualDevice);
+
+export type ChangeVirtualDeviceChatModeError = unknown;
+
 export type ChangeVirtualDeviceChatTypeData = {
-    body: ChangeVirtualDeviceChatTypeDto;
+    body: ChangeVirtualDeviceChatModeDto;
     path: {
         virtualDeviceId: string;
     };
@@ -13332,6 +13347,13 @@ export const VirtualDeviceWithCharModelResponseTransformer: VirtualDeviceWithCha
 
 export const GetVirtualDeviceBySnResponseTransformer: GetVirtualDeviceBySnResponseTransformer = async (data) => {
     VirtualDeviceWithCharModelResponseTransformer(data);
+    return data;
+};
+
+export type ChangeVirtualDeviceChatModeResponseTransformer = (data: any) => Promise<ChangeVirtualDeviceChatModeResponse>;
+
+export const ChangeVirtualDeviceChatModeResponseTransformer: ChangeVirtualDeviceChatModeResponseTransformer = async (data) => {
+    VirtualDeviceModelResponseTransformer(data);
     return data;
 };
 

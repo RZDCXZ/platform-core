@@ -76,9 +76,13 @@ export interface DeviceLogPayloadUftChanged {
 }
 
 // VD Change Chat Type Payload
-export interface DeviceLogPayloadVdChangeChatType {
+export interface DeviceLogPayloadVdChangeChatMode {
   virtualDeviceId: string;
-  changeChatTypeReq: {
+  changeChatTypeReq?: {
+    chatMode: string;
+    id: string;
+  };
+  changeChatModeReq?: {
     chatMode: string;
     id: string;
   };
@@ -92,7 +96,7 @@ export type DeviceLogPayload =
   | DeviceLogPayloadAiotOutputCommand
   | DeviceLogPayloadAiotOutputMessage
   | DeviceLogPayloadUftChanged
-  | DeviceLogPayloadVdChangeChatType;
+  | DeviceLogPayloadVdChangeChatMode;
 
 export interface DeviceLog extends DeviceLogBase {
   contentTranslated?: string;

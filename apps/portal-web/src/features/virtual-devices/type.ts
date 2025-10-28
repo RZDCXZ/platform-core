@@ -82,6 +82,7 @@ export interface ChatSettings {
   voiceControlDevice?: boolean;
   autoChangeReplyParams?: boolean;
   autoUpdateSpeakerInfo?: boolean;
+  useDoubaoRealtime?: boolean;
   babblingMode?: boolean;
 }
 

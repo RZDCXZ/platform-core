@@ -24,7 +24,7 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
-import { ChangeVirtualDeviceChatTypeDto } from "@repo/shared-module/virtual-device/dto/change-chat-type";
+import { ChangeVirtualDeviceChatModeDto } from "@repo/shared-module/virtual-device/dto/change-chat-mode";
 import { map, pick } from "lodash";
 
 import { CharacterService } from "src/character";
@@ -39,7 +39,7 @@ import {
 } from "src/device-log";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
 import { CreateDeviceLogVdBindingChangedDto } from "src/device-log/dto/create-device-log-vd-binding-changed.dto";
-import { CreateDeviceLogVdChangedChatTypeDto } from "src/device-log/dto/create-device-log-vd-change-chat-type.dto";
+import { CreateDeviceLogVdChangedChatModeDto } from "src/device-log/dto/create-device-log-vd-change-chat-mode.dto";
 import { CreateDeviceLogVdCreatedDto } from "src/device-log/dto/create-device-log-vd-created.dto";
 import { CreateDeviceLogVdDeletedDto } from "src/device-log/dto/create-device-log-vd-deleted.dto";
 import { CreateDeviceLogVdEpithetUpdatedDto } from "src/device-log/dto/create-device-log-vd-epithet-updated.dto";
@@ -814,20 +814,51 @@ export class VirtualDeviceController {
   }
 
   /**
-   * Change virtualDevice chat type
+   * Change virtualDevice chat mode
    */
-  @ApiOperation({ operationId: "changeVirtualDeviceChatType" })
+  @ApiOperation({ operationId: "changeVirtualDeviceChatMode" })
+  @ApiOkResponse({
+    description: "The virtualDevice chat mode changed.",
+    type: VirtualDevice,
+  })
+  @Post(":virtualDeviceId/@changeChatMode")
+  @HttpCode(200)
+  @LogRecord({ type: DeviceLogType.VD_CHANGE_CHAT_MODE })
+  async changeChatMode(
+    @Param("virtualDeviceId") virtualDeviceId: string,
+    @Body() changeChatModeDto: ChangeVirtualDeviceChatModeDto,
+    @Res() res: Response,
+  ) {
+    return this.handleChangeChatMode(virtualDeviceId, changeChatModeDto, res);
+  }
+
+  /**
+   * Change virtualDevice chat type (deprecated, use changeChatMode instead)
+   */
+  @ApiOperation({
+    operationId: "changeVirtualDeviceChatType",
+    deprecated: true,
+    description: "This endpoint is deprecated. Use changeChatMode instead."
+  })
   @ApiOkResponse({
     description: "The virtualDevice chat type changed.",
     type: VirtualDevice,
   })
   @Post(":virtualDeviceId/@changeChatType")
   @HttpCode(200)
-  @LogRecord({ type: DeviceLogType.VD_CHANGE_CHAT_TYPE })
+  @LogRecord({ type: DeviceLogType.VD_CHANGE_CHAT_MODE })
   async changeChatType(
     @Param("virtualDeviceId") virtualDeviceId: string,
-    @Body() changeChatTypeDto: ChangeVirtualDeviceChatTypeDto,
+    @Body() changeChatModeDto: ChangeVirtualDeviceChatModeDto,
     @Res() res: Response,
+  ) {
+    return this.handleChangeChatMode(virtualDeviceId, changeChatModeDto, res);
+  }
+
+  private async handleChangeChatMode(
+    virtualDeviceId: string,
+    changeChatModeDto: ChangeVirtualDeviceChatModeDto,
+    res: Response,
   ) {
     const vdOrigin = await this.virtualDeviceService.get(virtualDeviceId);
     if (!vdOrigin) {
@@ -844,13 +875,13 @@ export class VirtualDeviceController {
     }
 
     // 更新虚拟设备的聊天类型
-    const vdUpdated = await this.virtualDeviceService.changeChatType(
+    const vdUpdated = await this.virtualDeviceService.changeChatMode(
       vdOrigin.id,
-      changeChatTypeDto,
+      changeChatModeDto,
     );
 
     const deviceLogContext: Omit<
-      CreateDeviceLogVdChangedChatTypeDto,
+      CreateDeviceLogVdChangedChatModeDto,
       "userId" | "source"
     > = {
       userIds: [vdUpdated.uid],
@@ -860,7 +891,7 @@ export class VirtualDeviceController {
       chatTopicIds: [vdUpdated.chatTopicId, vdOrigin.chatTopicId],
       payload: {
         virtualDeviceId: vdUpdated.id,
-        changeChatTypeReq: changeChatTypeDto,
+        changeChatModeReq: changeChatModeDto,
       },
     };
     setDeviceLogContext(res, deviceLogContext);
