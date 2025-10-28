@@ -151,9 +151,11 @@ function ChartModal({
 
   // 计算 itemsQueryString
   useEffect(() => {
-    setItemsQueryString(
-      generateItemsQueryString(searchParams, sellers, mfrs, series),
-    );
+    if (searchParams) {
+      setItemsQueryString(
+        generateItemsQueryString(searchParams, sellers, mfrs, series),
+      );
+    }
   }, [searchParams, sellers, mfrs, series]);
 
   // 当 open 状态变化时，控制模态框的显示或隐藏

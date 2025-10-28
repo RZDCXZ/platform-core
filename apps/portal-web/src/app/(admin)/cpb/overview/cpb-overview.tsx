@@ -50,10 +50,10 @@ export function CpbOverview() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const currentTab = searchParams.get("tab") || "daily-timeline";
+  const currentTab = searchParams?.get("tab") || "daily-timeline";
 
   const handleTabChange = (tabValue: string) => {
-    const params = new URLSearchParams(searchParams);
+    const params = new URLSearchParams(searchParams || "");
     params.set("tab", tabValue);
     router.push(`/cpb/overview?${params.toString()}`);
   };

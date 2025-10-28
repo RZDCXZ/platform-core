@@ -5,27 +5,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 
 function RedirectIfAuthed({ children }: { children: ReactNode }) {
-  // const { isLoggedIn } = useAuthContext();
-
-  // const searchParams = useSearchParams();
-  // const router = useRouter();
-
   const [isLoading] = useState(true);
-
-  // useEffect(() => {
-  //   isLoggedIn()
-  //     .then((res) => {
-  //       if (res) {
-  //         router.replace(
-  //           searchParams.get("redirectTo") ?? routes.home.index.path,
-  //         );
-  //       }
-  //       setIsLoading(false);
-  //     })
-  //     .catch(() => {
-  //       setIsLoading(false);
-  //     });
-  // }, [isLoggedIn, router, searchParams]);
 
   if (isLoading) {
     return (
@@ -43,9 +23,5 @@ export function RedirectIfAuthedSuspense({
 }: {
   children: ReactNode;
 }) {
-  return (
-    // <Suspense>
-    <RedirectIfAuthed>{children}</RedirectIfAuthed>
-    // </Suspense>
-  );
+  return (<RedirectIfAuthed>{children}</RedirectIfAuthed>);
 }

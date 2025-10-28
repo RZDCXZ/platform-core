@@ -52,7 +52,7 @@ const useHook = ({
   const searchParams = useSearchParams();
 
   // 获取当前标签页
-  const currentTab = searchParams.get("tab") || "base-info";
+  const currentTab = searchParams?.get("tab") || "base-info";
   const [chatTopic, setChatTopic] = useState<ChatTopic | undefined>(undefined);
   const [openDrawer, setOpenDrawer] = useState<boolean>(false);
   const [toBeDeleteChatTopic, setToBeDeleteChatTopic] = useState<

@@ -49,7 +49,7 @@ const useHook = ({
   characters = [],
 }: HookProp) => {
   const searchParams = useSearchParams();
-  const currentTab = searchParams.get("tab") || "base-info";
+  const currentTab = searchParams?.get("tab") || "base-info";
   const [deletingPodcast, setDeletingPodcast] = useState<{
     id: string;
     title: string;

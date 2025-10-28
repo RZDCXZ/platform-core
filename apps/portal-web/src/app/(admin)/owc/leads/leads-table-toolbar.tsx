@@ -45,7 +45,9 @@ export function LeadsTableToolbar({ pagination }: LeadsTableToolbarProps) {
         <ExportModal
           api={handleFetchForExport}
           args={toQuery(
-            Object.fromEntries(searchParams.entries()) as SearchParamsType,
+            Object.fromEntries(
+              searchParams?.entries() || [],
+            ) as SearchParamsType,
           )}
           columns={columns}
           filename={`订阅邮箱${dayjs().format("YYYY-MM-DD")}.xlsx`}

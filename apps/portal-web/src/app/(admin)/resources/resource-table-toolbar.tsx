@@ -31,10 +31,10 @@ export function ResourceTableToolbar({
   const router = useRouter();
   const pathname = usePathname();
   const { setShowCreateModal } = useResource();
-  const activeTab = searchParams.get("view") || "grid";
+  const activeTab = searchParams?.get("view") || "grid";
 
   const onTabChange = (tab: string) => {
-    const params = new URLSearchParams(searchParams);
+    const params = new URLSearchParams(searchParams || "");
     params.set("view", tab);
     router.push(`${pathname}?${params.toString()}`);
   };
