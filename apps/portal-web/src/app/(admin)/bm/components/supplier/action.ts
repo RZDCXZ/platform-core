@@ -54,9 +54,11 @@ export const deleteSupplierAction = makeAction(
 );
 
 export const updateSupplierAction = makeAction(
-  async (id: string, supplier: UpdateSupplierDto) => {
+  async (id: string, supplier: UpdateSupplierDto, isRevalidate = true) => {
     const res = await updateSupplier(id, supplier);
-    revalidatePath(routes.apps.bm.index.path, "layout");
+    if (isRevalidate) {
+      revalidatePath(routes.apps.bm.index.path, "layout");
+    }
     return res;
   },
   {

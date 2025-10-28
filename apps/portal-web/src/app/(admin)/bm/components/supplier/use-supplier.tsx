@@ -78,7 +78,7 @@ const useHook = (): SupplierContextValue => {
     try {
       const response = await updateSupplierAction(id, {
         [columnId]: value,
-      });
+      }, false); // 不revalidatePath，避免删除后弹窗消失，关闭弹窗的时候才刷新数据
       if (response.success) {
         toaster.success("供应商列表更新成功");
       } else if (response.errors) {
