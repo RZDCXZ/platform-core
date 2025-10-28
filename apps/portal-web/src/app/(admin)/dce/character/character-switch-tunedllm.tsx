@@ -19,58 +19,60 @@ export function CharacterSwitchTunedLLM({
   const toaster = useToast();
 
   const [loading, setLoading] = useState(false);
+  const [allCharacters, setAllCharacters] = useState<Character[]>([]);
   const [items, setItems] = useState<BatchCheckboxItem[]>([]);
 
   /**
-   * 获取所有角色列表
-   * @param keywords 搜索关键词
-   * @returns Promise<void>
+   * 将角色数组转换为BatchCheckboxItem数组
    */
-  const fetchAllItems = useCallback(
-    async (keywords?: string): Promise<void> => {
-      setLoading(true);
-      try {
-        const characterData = await listAllCharacters({
-          limit: 1000,
-          search: keywords || undefined,
-          sort: "-createAt",
-        });
-        //去除没有模型或者备用模型的角色
-        const Characters: Character[] = (
-          characterData.data?.result || []
-        ).filter((character) =>
-          Boolean(character.tunedLLM && character.tunedLLMBackup),
-        );
-
-        setItems(
-          Characters.map((character) => ({
-            label: (
-              <>
-                {character.name}
-                {":"}
-                <span className="text-foreground/35">
-                  {character.tunedLLM?.name ? character.tunedLLM.name : "--"}
-                </span>{" "}
-                <Repeat size={16} />
-                <span className="text-foreground/35">
-                  {character.tunedLLMBackup?.name ? (
-                    <> {character.tunedLLMBackup.name}</>
-                  ) : (
-                    <> --</>
-                  )}
-                </span>
-              </>
-            ),
-            value: character.id,
-          })),
-        );
-      } catch (error) {
-        console.error("获取 角色 列表失败", error);
-      }
-      setLoading(false);
+  const mapCharactersToItems = useCallback(
+    (characters: Character[]): BatchCheckboxItem[] => {
+      return characters.map((character) => ({
+        label: (
+          <>
+            {character.name}
+            {":"}
+            <span className="text-foreground/35">
+              {character.tunedLLM?.name ? character.tunedLLM.name : "--"}
+            </span>{" "}
+            <Repeat size={16} />
+            <span className="text-foreground/35">
+              {character.tunedLLMBackup?.name ? (
+                <> {character.tunedLLMBackup.name}</>
+              ) : (
+                <> --</>
+              )}
+            </span>
+          </>
+        ),
+        value: character.id,
+      }));
     },
     [],
   );
+
+  /**
+   * 获取所有角色列表
+   */
+  const fetchAllItems = useCallback(async (): Promise<void> => {
+    setLoading(true);
+    try {
+      const characterData = await listAllCharacters({
+        limit: 1000,
+        sort: "-createAt",
+      });
+      //去除没有模型或者备用模型的角色
+      const characters: Character[] = (characterData.data?.result || []).filter(
+        (character) => Boolean(character.tunedLLM && character.tunedLLMBackup),
+      );
+
+      setAllCharacters(characters);
+      setItems(mapCharactersToItems(characters));
+    } catch (error) {
+      console.error("获取 角色 列表失败", error);
+    }
+    setLoading(false);
+  }, [mapCharactersToItems]);
 
   /**
    * 执行切换模型操作
@@ -92,10 +94,30 @@ export function CharacterSwitchTunedLLM({
    * 处理搜索操作
    * @param keywords 搜索关键词
    */
-  const handleSearch = (keywords: string) => {
-    setLoading(true);
-    fetchAllItems(keywords);
-  };
+  const handleSearch = useCallback(
+    (keywords: string) => {
+      if (!keywords.trim()) {
+        // 如果关键词为空,显示全部数据
+        setItems(mapCharactersToItems(allCharacters));
+        return;
+      }
+
+      // 本地过滤:在角色名称、当前模型名称中搜索
+      const filtered = allCharacters.filter((character) => {
+        const nameMatch = character.name
+          ?.toLowerCase()
+          .includes(keywords.toLowerCase());
+        const tunedLLMMatch = character.tunedLLM?.name
+          ?.toLowerCase()
+          .includes(keywords.toLowerCase());
+
+        return nameMatch || tunedLLMMatch;
+      });
+
+      setItems(mapCharactersToItems(filtered));
+    },
+    [allCharacters, mapCharactersToItems],
+  );
 
   /**
    * 初次加载时，获取数据

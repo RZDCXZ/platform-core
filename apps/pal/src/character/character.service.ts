@@ -45,28 +45,8 @@ const changeDto = (
   };
 };
 
-const buildSortStage = (sort?: string): Record<string, 1 | -1> => {
-  if (!sort) {
-    return { createAt: -1, updateAt: -1 };
-  }
-  const stage: Record<string, 1 | -1> = {};
-  const sortParams = sort.split(" ");
-  for (const param of sortParams) {
-    const key = param.startsWith("-") ? param.slice(1) : param;
-    const num = param.startsWith("-") ? -1 : 1;
-    stage[key] = num;
-  }
-  return stage;
-};
-
 const changeQueryDto = (obj: ListCharacterQuery) => {
-  const {
-    tagIds_nin,
-    tunedLLMId_ne,
-    voiceIdId_ne,
-    search: _search,
-    ...rest
-  } = obj;
+  const { tagIds_nin, tunedLLMId_ne, voiceIdId_ne, ...rest } = obj;
   return {
     ...changeDto(rest),
     ...(tagIds_nin && { tags_nin: tagIds_nin }),
@@ -100,101 +80,11 @@ export class CharacterService {
   }
 
   count(query: ListCharacterQuery): Promise<number> {
-    if (query.search) {
-      return this.aggregateCount(query);
-    }
     const { filter } = buildMongooseQuery(changeQueryDto(query));
     return this.characterModel.countDocuments(filter).exec();
   }
 
-  /**
-   * 构建角色聚合管道的公共部分
-   */
-  private buildCharacterPipeline(query: ListCharacterQuery) {
-    const { filter } = buildMongooseQuery(query);
-    const { search, ...rest } = filter;
-
-    return [
-      {
-        $lookup: {
-          from: "tunedllms",
-          let: { tunedLLMId: { $toObjectId: "$tunedLLM" } },
-          pipeline: [
-            { $match: { $expr: { $eq: ["$_id", "$$tunedLLMId"] } } },
-          ],
-          as: "tune",
-        },
-      },
-      {
-        $unwind: {
-          path: "$tune",
-          preserveNullAndEmptyArrays: true,
-        },
-      },
-      {
-        $set: { tunedLLM: "$tune" },
-      },
-      {
-        $unset: "tune",
-      },
-      {
-        $lookup: {
-          from: "tunedllms",
-          let: { tunedLLMBackupId: { $toObjectId: "$tunedLLMBackup" } },
-          pipeline: [
-            { $match: { $expr: { $eq: ["$_id", "$$tunedLLMBackupId"] } } },
-          ],
-          as: "tuneBackup",
-        },
-      },
-      {
-        $unwind: {
-          path: "$tuneBackup",
-          preserveNullAndEmptyArrays: true,
-        },
-      },
-      { $set: { tunedLLMBackup: "$tuneBackup" } },
-      { $unset: "tuneBackup" },
-      {
-        $match: {
-          ...rest,
-          // search参数: 在name和tunedLLM.name中OR搜索
-          ...(search
-            ? {
-                $or: [
-                  {
-                    name:
-                      search instanceof RegExp
-                        ? { $regex: search }
-                        : { $regex: search, $options: "i" },
-                  },
-                  {
-                    "tunedLLM.name":
-                      search instanceof RegExp
-                        ? { $regex: search }
-                        : { $regex: search, $options: "i" },
-                  },
-                ],
-              }
-            : {}),
-        },
-      },
-    ];
-  }
-
-  async aggregateCount(query: ListCharacterQuery): Promise<number> {
-    const pipeline = this.buildCharacterPipeline(query);
-    const result = await this.characterModel
-      .aggregate([...pipeline, { $count: "total" }])
-      .exec();
-
-    return result[0]?.total || 0;
-  }
-
   list(query: ListCharacterQuery): Promise<CharacterDocument[]> {
-    if (query.search) {
-      return this.aggregate(query);
-    }
     const {
       limit = 10,
       sort,
@@ -207,22 +97,6 @@ export class CharacterService {
       .sort(sort)
       .skip(offset)
       .limit(limit)
-      .exec();
-  }
-
-  aggregate(query: ListCharacterQuery): Promise<CharacterDocument[]> {
-    const { limit = 1000, sort, offset = 0 } = buildMongooseQuery(query);
-    const pipeline = this.buildCharacterPipeline(query);
-
-    return this.characterModel
-      .aggregate([
-        ...pipeline,
-        { $sort: buildSortStage(sort) },
-        { $skip: offset },
-        { $limit: limit },
-        { $addFields: { id: "$_id" } },
-        { $unset: ["_id", "__v"] },
-      ])
       .exec();
   }
 
@@ -336,8 +210,7 @@ export class CharacterService {
       });
 
     // 当tunedLLMBackup 为空时不进行操作
-    if (!character.tunedLLMBackup || character.tunedLLMBackup === null)
-      return;
+    if (!character.tunedLLMBackup || character.tunedLLMBackup === null) return;
 
     // 交换模型和备用模型字段
     return this.characterModel

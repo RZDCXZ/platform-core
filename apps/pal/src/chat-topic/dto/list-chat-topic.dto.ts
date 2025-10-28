@@ -51,13 +51,6 @@ export class ListChatTopicQuery extends IntersectionType(
   description_like?: string;
 
   /**
-   * 搜索 (在title和tunedLLM.name中OR搜索)
-   */
-  @IsOptional()
-  @IsString()
-  search?: string;
-
-  /**
    * 创建时间大于该时间
    */
   @IsOptional()

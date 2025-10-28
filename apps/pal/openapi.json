@@ -1,5 +1,5 @@
 {
-  "hash": "a0c09c8caafa6b5f9c1821913df7a111fd856a2f64739e1e1e79e14459c783df",
+  "hash": "fe0b509dd3a9886c5c68fd8ab71d0fa4b611d739543823f89faef3b0ca6cac14",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -3978,15 +3978,6 @@
             }
           },
           {
-            "name": "search",
-            "required": false,
-            "in": "query",
-            "description": "搜索 (在name和tunedLLM.name中OR搜索)",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "displayOrder_gt",
             "required": false,
             "in": "query",
@@ -7227,15 +7218,6 @@
             "required": false,
             "in": "query",
             "description": "聊天主题简介 模糊查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "search",
-            "required": false,
-            "in": "query",
-            "description": "搜索 (在title和tunedLLM.name中OR搜索)",
             "schema": {
               "type": "string"
             }
@@ -12987,15 +12969,6 @@
             }
           },
           {
-            "name": "search",
-            "required": false,
-            "in": "query",
-            "description": "搜索 (在name和ttsModel.name中OR搜索)",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "displayOrder_gt",
             "required": false,
             "in": "query",
@@ -13446,15 +13419,6 @@
             "required": false,
             "in": "query",
             "description": "描述 模糊查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "search",
-            "required": false,
-            "in": "query",
-            "description": "搜索 (在title和tunedLLM.name中OR搜索)",
             "schema": {
               "type": "string"
             }

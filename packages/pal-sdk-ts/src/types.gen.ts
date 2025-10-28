@@ -7390,10 +7390,6 @@ export type ListCharactersData = {
          */
         name_like?: string;
         /**
-         * 搜索 (在name和tunedLLM.name中OR搜索)
-         */
-        search?: string;
-        /**
          * 系列编码列表
          */
         series?: Array<(number)>;
@@ -8446,10 +8442,6 @@ export type ListChatTopicsData = {
          * labels
          */
         labelIds?: Array<(string)>;
-        /**
-         * 搜索 (在title和tunedLLM.name中OR搜索)
-         */
-        search?: string;
         /**
          * 副标题 模糊查询
          */
@@ -10366,10 +10358,6 @@ export type ListVoicesData = {
          */
         parameter_like?: string;
         /**
-         * 搜索 (在name和ttsModel.name中OR搜索)
-         */
-        search?: string;
-        /**
          * 演示文本 模糊查询
          */
         showcase_like?: string;
@@ -10512,10 +10500,6 @@ export type ListPodcastsData = {
          */
         labelIds?: Array<(string)>;
         openTime?: DateTimeRange;
-        /**
-         * 搜索 (在title和tunedLLM.name中OR搜索)
-         */
-        search?: string;
         /**
          * 播客名称
          */
