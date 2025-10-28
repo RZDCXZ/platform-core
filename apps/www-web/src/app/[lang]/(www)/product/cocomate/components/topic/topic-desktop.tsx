@@ -12,7 +12,7 @@ export function TopicDesktop() {
   const lang = useLang();
   const { setIsShow, isShow } = useShopDialog();
   return (
-    <div className="relative hidden w-full bg-[#D1ECF6] md:block">
+    <div className="relative hidden w-full bg-[#D1ECF6] sm:block">
       <div className={cn("mx-auto flex h-[min(45.31vw,870px)] w-full max-w-[1920px] flex-col items-start justify-start bg-[url('/assets/cocomate/topic-desktop-bg.jpg')] bg-cover bg-center bg-no-repeat pl-[min(23.80vw,455px)] pt-[min(22.97vw,441px)]", { "!pt-[min(23.4vw,453px)] !pl-[min(22.3vw,441px)]": lang === LANGUAGES.EN })}>
         <div className="absolute left-0 top-0 size-full">
           <MouseMoveImageContainer

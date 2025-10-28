@@ -81,7 +81,7 @@ export function CharacterDesktop() {
 
   return (
     <div
-      className="hidden h-[calc(var(--banner-scale)_*_950px)] w-full items-center justify-center overflow-hidden bg-white text-black md:flex"
+      className="hidden h-[calc(var(--banner-scale)_*_950px)] w-full items-center justify-center overflow-hidden bg-white text-black sm:flex"
       style={
         {
           "--banner-scale": scale !== undefined && scale < 1 ? scale : 1,

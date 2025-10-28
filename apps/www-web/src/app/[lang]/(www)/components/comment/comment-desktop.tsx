@@ -110,7 +110,7 @@ export function HomeCommentWithWeb({ comments }: { comments?: HomeComment[] }) {
 
   return (
     <div
-      className="hidden overflow-hidden md:block"
+      className="hidden overflow-hidden sm:block"
       style={{ height: bannerHeight }}
     >
       <div

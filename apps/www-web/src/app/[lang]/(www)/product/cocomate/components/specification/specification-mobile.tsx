@@ -11,7 +11,7 @@ export function SpecificationMobile() {
   const imageUrl = lang === LANGUAGES.EN ? "/assets/cocomate/specification-mobile-en.png" : "/assets/cocomate/specification-mobile-zh.svg";
 
   return (
-    <div className="mt-[min(1.86vw,8px)] flex w-full flex-col items-center justify-center py-[min(18.6vw,70px)] md:hidden">
+    <div className="mt-[min(1.86vw,8px)] flex w-full flex-col items-center justify-center py-[min(18.6vw,70px)] sm:hidden">
       <Image
         alt="cocomate"
         className="h-[min(6.05vw,26px)] w-[min(36.51vw,157px)]"

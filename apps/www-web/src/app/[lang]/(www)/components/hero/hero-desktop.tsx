@@ -66,7 +66,7 @@ export function HeroDesktop({ hero }: HeroDesktopProps) {
   ];
   const renderSlide = (item: SlideItem) => (
     <div
-      className="animate__animated animate__fadeInUp relative hidden h-screen w-full overflow-hidden bg-cover bg-center bg-no-repeat md:block"
+      className="animate__animated animate__fadeInUp relative hidden h-screen w-full overflow-hidden bg-cover bg-center bg-no-repeat sm:block"
       style={{
         animationDelay: "500ms",
         backgroundImage: `url(${item.background})`,

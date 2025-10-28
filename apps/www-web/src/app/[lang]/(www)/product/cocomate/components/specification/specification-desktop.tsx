@@ -15,7 +15,7 @@ export function SpecificationDesktop() {
       : "/assets/cocomate/specification-desktop-en.svg";
 
   return (
-    <div className="mx-auto mt-[min(3.91vw,75px)] hidden w-full max-w-[1920px] flex-col items-center justify-center py-[min(4.17vw,80px)] md:flex">
+    <div className="mx-auto mt-[min(3.91vw,75px)] hidden w-full max-w-[1920px] flex-col items-center justify-center py-[min(4.17vw,80px)] sm:flex">
       <Image
         alt="cocomate"
         className="h-[min(2.60vw,50px)] w-[min(15.63vw,300px)]"

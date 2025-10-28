@@ -16,7 +16,7 @@ export function HeroDesktop({ hero }: HeroBannerProps) {
   const { setIsShow } = useShopDialog();
   const cocomateUrl = "/assets/cocomate/cocomate.png";
   return (
-    <div className="hidden w-full bg-[#F0FAFF] md:block">
+    <div className="hidden w-full bg-[#F0FAFF] sm:block">
       <div className="animate__animated animate__fadeIn mx-auto h-[min(52.08vw,1000px)] w-full max-w-[1920px] bg-[url('/assets/cocomate/hero-desktop-bg.png')] bg-cover bg-center bg-no-repeat">
         <div className="flex w-fit flex-col items-center justify-center pl-[min(14.69vw,282px)] pt-[min(20.63vw,396px)]">
           <Image

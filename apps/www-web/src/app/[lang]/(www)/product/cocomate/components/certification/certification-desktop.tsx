@@ -10,7 +10,7 @@ export function CertificationDesktop() {
   const imageUrl = lang === LANGUAGES.EN ? "/assets/cocomate/certification-desktop-en.png" : "/assets/cocomate/certification-desktop-zh.png";
 
   return (
-    <div className="mx-auto hidden w-full max-w-[1920px] flex-col items-center justify-center md:flex">
+    <div className="mx-auto hidden w-full max-w-[1920px] flex-col items-center justify-center sm:flex">
       <div className="text-bold mb-[min(2.5vw,48px)] text-black">
         <div className="text-[min(2.81vw,54px)] leading-[min(3.44vw,66px)]">
           <MagicWords

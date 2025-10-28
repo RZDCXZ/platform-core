@@ -10,7 +10,7 @@ export function IntelligenceMobile() {
   const imageUrl = lang === LANGUAGES.EN ? "/assets/cocomate/intelligence-mobile-en.png" : "/assets/cocomate/intelligence-mobile-zh.png";
 
   return (
-    <div className="flex w-full flex-col items-center justify-center py-[min(13.06vw,120px)] md:hidden">
+    <div className="flex w-full flex-col items-center justify-center py-[min(13.06vw,120px)] sm:hidden">
       <div className="mb-[min(1.86vw,8px)] text-[min(6.98vw,30px)] font-bold leading-[min(9.3vw,40px)] text-black">
         <MagicWords
           delay={0.05}
