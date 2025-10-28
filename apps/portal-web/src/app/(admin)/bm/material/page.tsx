@@ -1,4 +1,5 @@
 import { isArray } from "lodash";
+import { redirect } from "next/navigation";
 
 import { BomDrawer } from "@/app/(admin)/bm/components/bom/bom-drawer";
 import { MaterialSearch } from "@/app/(admin)/bm/components/material-search";
@@ -48,6 +49,26 @@ export default async function Page(props: {
   const searchParams = await props.searchParams;
 
   const materialRes = await listMaterials(toQuery(searchParams));
+
+  // 检查是否为页码过大导致的无数据，若是则重定向到上一页
+  const currentPageIndex = Number(searchParams.pageIndex) || 0;
+  if (
+    materialRes.result.length === 0 &&
+    currentPageIndex > 0
+  ) {
+    const newSearchParams = new URLSearchParams();
+    Object.entries(searchParams).forEach(([key, value]) => {
+      if (key !== "pageIndex" && value) {
+        newSearchParams.append(key, String(value));
+      }
+    });
+    // 跳转到上一页
+    const previousPageIndex = currentPageIndex - 1;
+    if (previousPageIndex > 0) {
+      newSearchParams.append("pageIndex", String(previousPageIndex));
+    }
+    redirect(`${routes.apps.bm.material.path}?${newSearchParams.toString()}`);
+  }
 
   const suppliers =
     (await listSuppliers({ sort: "-createAt", limit: 1000, count: false }))
