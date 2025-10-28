@@ -4,7 +4,6 @@ import { useState } from "react";
 
 import { createMaterialResourceAction, deleteMaterialResourceAction } from "@/app/(admin)/bm/action";
 import { useMaterial } from "@/app/(admin)/bm/context";
-import type { UploadFile } from "@/components/file-upload";
 import type { MaterialResource } from "@/features/material";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
@@ -17,16 +16,13 @@ const useHook = () => {
   const [currentResource, setCurrentResource] =
     useState<MaterialResource | undefined>(undefined);
 
-  // 从上传的文件直接创建资源
-  const handleCreateResourceFromFile = async (file: UploadFile) => {
+  // 创建资源
+  const handleCreateResource = async (name: string, url: string) => {
     if (!currentMaterial) return;
-    setResourceLoading(true);
     try {
-      // 从文件信息中提取文件名
-      const fileName = file.nameWithoutExtension || file.name?.split(".")[0] || "未命名文件";
       const response = await createMaterialResourceAction(currentMaterial.id, {
-        url: file.url,
-        name: fileName,
+        url,
+        name,
       });
       if (response.success) {
         toaster.success("资源创建成功");
@@ -43,10 +39,9 @@ const useHook = () => {
       }
     } catch (error) {
       toaster.error("创建资源时发生错误");
-    } finally {
-      setResourceLoading(false);
     }
   };
+
   const handleDeleteResource = async () => {
     if (!currentResource?.id || !currentMaterial?.id) return;
     setResourceLoading(true);
@@ -83,7 +78,7 @@ const useHook = () => {
     toBeDelete,
     currentResource,
     setCurrentResource,
-    handleCreateResourceFromFile,
+    handleCreateResource,
     handleDeleteResource,
     showDeleteConfirm,
   };

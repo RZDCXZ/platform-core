@@ -1,0 +1,99 @@
+"use client";
+
+import type {
+  EditableCellProps,
+  UpdateFieldDto,
+} from "@/components/data-table/types";
+import {
+  ResourceUploader,
+  type ResourceUploaderProps,
+} from "@/components/forms/upload/resource-uploader";
+import type {
+  UploadResult,
+} from "@/components/uploader";
+
+import { useFieldValidator } from "./use-field-validator";
+
+export interface EditableCellUploaderProps
+  extends Omit<EditableCellProps, "value"> {
+  editorProps?: Omit<ResourceUploaderProps, "context">;
+  value?: string | string[];
+}
+
+export function EditableCellUploader({
+  columnId,
+  rowIndex,
+  schema,
+  updateField,
+  valueTransForm,
+  editorProps,
+  error: initialError,
+  table,
+  value,
+}: EditableCellUploaderProps) {
+  const disableEdit = table.options.meta?.context.disableEdit;
+
+  const { validateAndUpdate, error } = useFieldValidator({
+    schema,
+    columnId,
+    rowIndex,
+    onValid: (props: UpdateFieldDto) => {
+      table.options.meta?.updateData(rowIndex, columnId, props.value);
+      updateField(
+        valueTransForm
+          ? {
+              ...props,
+              value: valueTransForm(props.value),
+            }
+          : props,
+      );
+    },
+    initialError,
+  });
+
+  return (
+    <div className="relative size-full py-4">
+      <ResourceUploader
+        {...editorProps}
+        layout={{
+          selector: "media",
+          listType: "media-list",
+          listConfigs: {
+            fileListMedia: {
+              showEmptyState: true,
+            },
+            fileItemMedia: {
+              size: "xs",
+              borderStyle: "none",
+            }
+          },
+          ...editorProps?.layout,
+          readonly: disableEdit || editorProps?.layout?.readonly,
+        }}
+        context={{
+          initialFiles: value
+            ? (Array.isArray(value) ? value : [value])
+            : [],
+          callbacks: {
+            onSuccess: (result: UploadResult) => {
+              // 直接更新值
+              if (result.success && result.url) {
+                validateAndUpdate(result.url);
+              }
+            },
+            onRemove: () => {
+              // 单选模式下移除文件就是清空值
+              validateAndUpdate("");
+            },
+          },
+        }}
+      />
+
+      {error ? (
+        <div className="text-error absolute bottom-[-10px] whitespace-nowrap text-sm">
+          {error}
+        </div>
+      ) : null}
+    </div>
+  );
+}

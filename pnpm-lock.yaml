@@ -2159,6 +2159,9 @@ importers:
       '@rive-app/react-canvas':
         specifier: ^4.18.7
         version: 4.18.8(react@19.1.0)
+      '@rpldy/tus-uploady':
+        specifier: ^1.11.0
+        version: 1.11.0(react@19.1.0)
       '@rpldy/upload-button':
         specifier: ^1.9.1
         version: 1.9.1(react@19.1.0)
@@ -7637,28 +7640,65 @@ packages:
     peerDependencies:
       rollup: ^1.20.0||^2.0.0
 
+  '@rpldy/abort@1.11.0':
+    resolution: {integrity: sha512-vEQK3ZyXlLuCGiaXGY5qY3qV1hvmvcG67OZmtvHbZnbwipmQp5CDAUl/R3T2anlGNvxd9kit4J3nI2zxduDAIQ==}
+
   '@rpldy/abort@1.9.1':
     resolution: {integrity: sha512-XKN5LcNPo/ksFqZoEWn/o9ciJyYooVINJv/PuTtzQHDnPG9jHpxEB+h1vkn0Mjan4r35PuC4TxhDv0d9RykDTw==}
+
+  '@rpldy/chunked-sender@1.11.0':
+    resolution: {integrity: sha512-HABCQZY1SXfJafbLafjm9Y/oU4Qs+Y2o/XSVC8YY4EtpjL3tWdPzNDkl2XRau4g8Na0uoJ7xURwRXUJMwJ4HWw==}
+
+  '@rpldy/life-events@1.11.0':
+    resolution: {integrity: sha512-zRAepNing9kUyqUjTtbCj6KUFCvn+VgwrmiL14OIS2N9HoAt0krLeau6rK1aL8rbzbvH6R17MvLt4LdHFkA9NA==}
 
   '@rpldy/life-events@1.9.1':
     resolution: {integrity: sha512-dxzeUFWGM+g/1Bv3ClDIb62bl4zvoEM2Ydksou2qZi9yKOqBP53Ymd0DQcZvBp0W+QALXX+TzSGt7Ew70oJ+Ww==}
 
+  '@rpldy/raw-uploader@1.11.0':
+    resolution: {integrity: sha512-wCtncUB5H6VkooSQbRh6ho161/BXCs+NwSAIOFiJ3ObMNKA1pnv5IeYjIzYa7pPc+0ODLnO51WXytHq893xriA==}
+
   '@rpldy/raw-uploader@1.9.1':
     resolution: {integrity: sha512-4q4kkC5HugYs+b/I8shsBY/rKoLrrKgrw3Y1FKvs0EjkCeWMo6OP9bOf3WSdIPp7d5eOWGRragP2tgSdKNtXjQ==}
 
+  '@rpldy/safe-storage@1.11.0':
+    resolution: {integrity: sha512-2TpewoAWT4/zEOTkkvB9AOKD7Vwga73Gopi8ya+e0AazjhWWAkfWOUHTtnJ2CuwHCw4FrGDZLTyOQUQ59PViKA==}
+
+  '@rpldy/sender@1.11.0':
+    resolution: {integrity: sha512-7mly34B6mNSL5wvj1OchVH1cL6qQ8gR+B7z54En7ZE6cHzG6LJ8+0ix1do2H3uSAl+rkMgjfuXWKjm7IKJsYZQ==}
+
   '@rpldy/sender@1.9.1':
     resolution: {integrity: sha512-kdTukDMveYwXuF0AxQrvpEBlR3PXn5p1q17/CmEvIsHcsaEl4SO7InTKF+uMRF2vFyE+/UFUqpGwNxJ0NEuS1Q==}
+
+  '@rpldy/shared-ui@1.11.0':
+    resolution: {integrity: sha512-lHosrLLVLIu2gMqIhTLEN5xKmVz6I7nDsOl6CDQjBALg4k1suQAD/FZYJ5RZzu/t5VrlXWdg/OhViw6EAd5i9A==}
+    peerDependencies:
+      react: 19.1.0
 
   '@rpldy/shared-ui@1.9.1':
     resolution: {integrity: sha512-rGF+Fcof+/6wwzQxsli90EcAwSD5ppjIHJu6sg2QtVd2yncSUf08eHN+xzL8hn8esKUU71Bx7/rdFY25J7UWQw==}
     peerDependencies:
       react: 19.1.0
 
+  '@rpldy/shared@1.11.0':
+    resolution: {integrity: sha512-g1/Skspp0jhlvuO5ZkUX/WegvHHwhjWiW6ktzFDl4z/HdJZlDiLTBqDOSR0sj0ivRXsPr9kd6wGpj134Jhz5Ag==}
+
   '@rpldy/shared@1.9.1':
     resolution: {integrity: sha512-tMgBNGLV2qdsnjwAK5/RJHCz/+vZN2Z2Cpp0a0bVRrCbZbFwzr5qye9AgzhA1+PqG8n+vvvbS8FdMVUk/FYS7g==}
 
+  '@rpldy/simple-state@1.11.0':
+    resolution: {integrity: sha512-ExyLIeXtrJ7BcEDyZrxN3qs/xyMVfKI+vZnE3fnugbU8tdTH/JAjz23aJX8i4zDBZYJ+yjCqa9GjMuGWUF4EFg==}
+
   '@rpldy/simple-state@1.9.1':
     resolution: {integrity: sha512-Ob5OzBKlySWyvHD/PD0PH+UiZ8KpvaktxgLdohgNbs6svZc/sTK5hdURo5xhDIMBs8znKexr1TdiD5LDL93ZJA==}
+
+  '@rpldy/tus-sender@1.11.0':
+    resolution: {integrity: sha512-ZUPcZfZ4mum4Dr7o03sB01mY4SwImywLY7qMXVNMH/7C8ILzD13CnsDiPUYwp1EEobEEZXkRfbRWaT1Ok2dsFA==}
+
+  '@rpldy/tus-uploady@1.11.0':
+    resolution: {integrity: sha512-mVfV0s4ebGGrEMPb9rPHTmtZ8YJ5MdYMJvGAkCnMXr6syrKpSZYaCPjP+q/NUoYhYkfqFNGM/cqgcR2XK0ldMg==}
+    peerDependencies:
+      react: 19.1.0
 
   '@rpldy/upload-button@1.9.1':
     resolution: {integrity: sha512-VsGceFIqn4ldoTfX/IoSI5WgAMaR/XHBSi2YKc6uGO2+DtuOgFLlGcUCvvufgPuvjnPx2dGaOtMZFA9rJlMb3g==}
@@ -7674,6 +7714,9 @@ packages:
     resolution: {integrity: sha512-qmRN4UW7vaGAqxLtsxaw8iSbGAJ/5sTAx6qOjJDvDCunCLhtD3zS0nzYn7+HDqc6r0UwLP3ih9FMYArkH2CvKQ==}
     peerDependencies:
       react: 19.1.0
+
+  '@rpldy/uploader@1.11.0':
+    resolution: {integrity: sha512-G0xUDXtWmem1a+R6w88c3Ep0TIVMI1iv8YPBVhsTzYxLxyYwWP+2pn2c9QDQZw4+HrZWZeY/1BCXq/SqzY9WWA==}
 
   '@rpldy/uploader@1.9.1':
     resolution: {integrity: sha512-dMhGBL03iWlidml+1wKQUJNcSqnazBbGdAWLW/ySc7VMM0XIUsNHJ9dNHTNjj5YR/U+9nRoYVR+mn2Sc5i0J3w==}
@@ -24139,24 +24182,59 @@ snapshots:
       picomatch: 2.3.1
       rollup: 2.79.2
 
+  '@rpldy/abort@1.11.0':
+    dependencies:
+      '@rpldy/raw-uploader': 1.11.0
+      '@rpldy/shared': 1.11.0
+      '@rpldy/simple-state': 1.11.0
+
   '@rpldy/abort@1.9.1':
     dependencies:
       '@rpldy/raw-uploader': 1.9.1
       '@rpldy/shared': 1.9.1
       '@rpldy/simple-state': 1.9.1
 
+  '@rpldy/chunked-sender@1.11.0':
+    dependencies:
+      '@rpldy/sender': 1.11.0
+      '@rpldy/shared': 1.11.0
+      '@rpldy/simple-state': 1.11.0
+
+  '@rpldy/life-events@1.11.0':
+    dependencies:
+      '@rpldy/shared': 1.11.0
+
   '@rpldy/life-events@1.9.1':
     dependencies:
       '@rpldy/shared': 1.9.1
+
+  '@rpldy/raw-uploader@1.11.0':
+    dependencies:
+      '@rpldy/life-events': 1.11.0
+      '@rpldy/shared': 1.11.0
 
   '@rpldy/raw-uploader@1.9.1':
     dependencies:
       '@rpldy/life-events': 1.9.1
       '@rpldy/shared': 1.9.1
 
+  '@rpldy/safe-storage@1.11.0':
+    dependencies:
+      '@rpldy/shared': 1.11.0
+
+  '@rpldy/sender@1.11.0':
+    dependencies:
+      '@rpldy/shared': 1.11.0
+
   '@rpldy/sender@1.9.1':
     dependencies:
       '@rpldy/shared': 1.9.1
+
+  '@rpldy/shared-ui@1.11.0(react@19.1.0)':
+    dependencies:
+      '@rpldy/shared': 1.11.0
+      '@rpldy/uploader': 1.11.0
+      react: 19.1.0
 
   '@rpldy/shared-ui@1.9.1(react@19.1.0)':
     dependencies:
@@ -24164,14 +24242,38 @@ snapshots:
       '@rpldy/uploader': 1.9.1
       react: 19.1.0
 
+  '@rpldy/shared@1.11.0':
+    dependencies:
+      invariant: 2.2.4
+      just-throttle: 4.2.0
+
   '@rpldy/shared@1.9.1':
     dependencies:
       invariant: 2.2.4
       just-throttle: 4.2.0
 
+  '@rpldy/simple-state@1.11.0':
+    dependencies:
+      '@rpldy/shared': 1.11.0
+
   '@rpldy/simple-state@1.9.1':
     dependencies:
       '@rpldy/shared': 1.9.1
+
+  '@rpldy/tus-sender@1.11.0':
+    dependencies:
+      '@rpldy/chunked-sender': 1.11.0
+      '@rpldy/safe-storage': 1.11.0
+      '@rpldy/sender': 1.11.0
+      '@rpldy/shared': 1.11.0
+      '@rpldy/simple-state': 1.11.0
+
+  '@rpldy/tus-uploady@1.11.0(react@19.1.0)':
+    dependencies:
+      '@rpldy/shared': 1.11.0
+      '@rpldy/shared-ui': 1.11.0(react@19.1.0)
+      '@rpldy/tus-sender': 1.11.0
+      react: 19.1.0
 
   '@rpldy/upload-button@1.9.1(react@19.1.0)':
     dependencies:
@@ -24189,6 +24291,15 @@ snapshots:
       '@rpldy/shared': 1.9.1
       '@rpldy/shared-ui': 1.9.1(react@19.1.0)
       react: 19.1.0
+
+  '@rpldy/uploader@1.11.0':
+    dependencies:
+      '@rpldy/abort': 1.11.0
+      '@rpldy/life-events': 1.11.0
+      '@rpldy/raw-uploader': 1.11.0
+      '@rpldy/sender': 1.11.0
+      '@rpldy/shared': 1.11.0
+      '@rpldy/simple-state': 1.11.0
 
   '@rpldy/uploader@1.9.1':
     dependencies:

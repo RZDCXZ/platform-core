@@ -1,6 +1,9 @@
 "use client";
 
+import { useState } from "react";
+
 import { MediaAssetResourceType } from "@/components/upload-with-resource/media-assets-edit-cell";
+import { CustomFileInputProps } from "@/components/uploader";
 import type { PresetLabelKey } from "@/features/resource-label";
 
 import { ResourcePickerDialog } from "./resource-picker-dialog";
@@ -27,3 +30,46 @@ export function ResourcePicker(props: ResourcePickerProps) {
     </ResourcePickerProvider>
   );
 }
+
+/**
+ * ResourcePicker 适配器组件 - 用于 Uploader 的 customInputs
+ */
+export interface ResourcePickerAdapterProps extends CustomFileInputProps {
+  /** 允许选择的资源类型 */
+  allowedTypes?: ResourceSelectType[];
+  /** 预设标签键 */
+  presetLabelKeys?: PresetLabelKey[];
+  /** 当前媒体类型 */
+  currentType?: MediaAssetResourceType;
+}
+
+export const ResourcePickerAdapter: React.FC<ResourcePickerAdapterProps> = ({
+  onAddFiles,
+  onClose,
+  allowedTypes,
+  presetLabelKeys,
+  currentType,
+}) => {
+  const [open, setOpen] = useState(true);
+
+  const handleClose = () => {
+    setOpen(false);
+    onClose();
+  };
+
+  const handleSelected = (url: string) => {
+    onAddFiles([url]);
+    handleClose();
+  };
+
+  return (
+    <ResourcePicker
+      open={open}
+      onClose={handleClose}
+      onSelcted={handleSelected}
+      allowedTypes={allowedTypes}
+      presetLabelKeys={presetLabelKeys}
+      currentType={currentType}
+    />
+  );
+};

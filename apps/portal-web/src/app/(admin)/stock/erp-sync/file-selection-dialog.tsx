@@ -5,7 +5,6 @@ import { Check } from "lucide-react";
 import { useState } from "react";
 import { read, utils } from "xlsx";
 
-import { FileUpload, type UploadFile } from "@/components/file-upload";
 import { ControlledCombobox } from "@/components/forms/combobox";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,6 +15,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Uploader } from "@/components/uploader";
+import { FileTypeAlias, FileValidationResult } from "@/components/uploader/types";
 import {
   erpSyncTemplateUiList,
   type ErpSyncTemplateOption,
@@ -39,12 +40,12 @@ export function FileSelectionDialog({
   const { partnerId } = useErpSync();
   const [fileUrl, setFileUrl] = useState<string>("");
   const [fileName, setFileName] = useState<string>("");
-  const [errorFile, setErrorFile] = useState<File | null>(null);
-  const [errorMessage, setErrorMessage] = useState<string>("");
   const [syncTemplateOption, setSyncTemplateOption] =
     useState<ErpSyncTemplateOption>(erpSyncTemplateUiList[0]);
 
-  const validateExcelHeaders = async (file: File): Promise<boolean> => {
+  const validateExcelHeaders = async (
+    file: File,
+  ): Promise<FileValidationResult> => {
     try {
       const buffer = await file.arrayBuffer();
       const workbook = read(buffer, { type: "array" });
@@ -69,50 +70,31 @@ export function FileSelectionDialog({
       );
 
       if (missingHeaders.length > 0) {
-        setErrorMessage(
-          `缺少"${missingHeaders.join("、")}"列，请检查表格后重新上传。`,
-        );
-        return false;
+        return {
+          valid: false,
+          error: `缺少"${missingHeaders.join("、")}"列，请检查表格后重新上传。`,
+        };
       }
 
-      return true;
+      return { valid: true };
     } catch (err) {
       console.error("Excel 文件读取失败:", err);
-      setErrorMessage("无法读取 Excel 文件内容");
-      return false;
+      return { valid: false, error: "无法读取 Excel 文件内容" };
     }
   };
 
-  const handleValidateFile = async (file: string | File): Promise<boolean> => {
-    clearError();
-
-    if (typeof file === "string") {
-      return false;
-    }
+  const handleValidateFile = async (
+    file: File,
+  ): Promise<FileValidationResult> => {
 
     if (!file.name.endsWith(".xlsx")) {
-      setErrorFile(file);
-      setErrorMessage("只支持 .xlsx 格式的文件");
-      return false;
+      return {
+        valid: false,
+        error: "只支持 .xlsx 格式的文件",
+      };
     }
 
-    const isValidHeaders = await validateExcelHeaders(file);
-    if (!isValidHeaders) {
-      setErrorFile(file);
-      return false;
-    }
-
-    return true;
-  };
-
-  const handleProcessFile = (files?: UploadFile[]) => {
-    setFileUrl(files?.[0]?.url ?? "");
-    setFileName(files?.[0]?.name ?? "");
-  };
-
-  const clearError = () => {
-    setErrorFile(null);
-    setErrorMessage("");
+    return await validateExcelHeaders(file);
   };
 
   const handleSubmit = async () => {
@@ -134,7 +116,6 @@ export function FileSelectionDialog({
   const resetForm = () => {
     setFileUrl("");
     setFileName("");
-    clearError();
   };
 
   const handleOpenChange = (newOpen: boolean) => {
@@ -185,29 +166,29 @@ export function FileSelectionDialog({
               />
             </div>
           </div>
-          <div className="px-5">
+          <div className="px-5 mt-4">
             {open ? (
-              <FileUpload
-                accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-                uploadInputClassName="h-42"
-                uploadItemClassName="border-border border-dashed border-2 h-42"
-                dir={uploadPaths.erpSync.input()}
-                fileFilter={(file) => handleValidateFile(file)}
-                maxFiles={1}
-                mode="drag"
-                multiple={false}
-                errorInfo={
-                  errorFile || errorMessage
-                    ? {
-                        name: errorFile?.name || "",
-                        message: errorMessage || "",
-                      }
-                    : null
-                }
-                onClearError={clearError}
-                onUploadDone={(files) => {
-                  // console.log("files", files);
-                  handleProcessFile(files);
+              <Uploader
+                accept={FileTypeAlias.EXCEL}
+                upload={{
+                  uploadDir: uploadPaths.erpSync.input(),
+                }}
+                context={{
+                  validator: handleValidateFile,
+                  callbacks: {
+                    onSuccess: (result) => {
+                      setFileUrl(result.url || "");
+                      setFileName(result.name || "");
+                    }
+                  }
+                }}
+                layout={{
+                  selector: "drag-drop",
+                  selectorConfigs: {
+                    dragDrop: {
+                      showFileList: true,
+                    },
+                  },
                 }}
               />
             ) : null}

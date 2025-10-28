@@ -5,35 +5,30 @@ import { Loader2, Save, X } from "lucide-react";
 import React from "react";
 
 import { FormInput } from "@/components/forms/input";
-import { FormUpload } from "@/components/forms/upload";
+import { FormUploader } from "@/components/forms/upload";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
+import { FileTypeAlias } from "@/components/uploader/types";
 
 import { useEditUserProfile } from "./use-edit-user-profile";
 
 export function EditUserProfile() {
   const { form, onSubmit, handleCancel, isLoading, myInfo } =
     useEditUserProfile();
-
   return (
     <Form {...form}>
       <form onSubmit={onSubmit}>
         <Card className="w-[360px] rounded py-5">
           <CardContent className="px-5">
-            <FormUpload
+            <FormUploader
               className="mb-6"
               label="头像（建议尺寸 144*144像素）"
-              accept="image/*"
+              accept={FileTypeAlias.IMAGE}
               control={form.control}
-              defaultFiles={myInfo?.avatar ? [myInfo.avatar] : []}
-              dir={uploadPaths.userProfile.avatar(myInfo?.id)}
-              listType="media"
-              mode="media"
+              upload={{ uploadDir: uploadPaths.userProfile.avatar(myInfo?.id) }}
+              layout={{ avatarStyle: true }}
               name="avatar"
-              uploadInputClassName="w-[144px] h-[144px] rounded-full bg-[#1E23281A] border-0"
-              uploadItemClassName="w-[144px] h-[144px] rounded-full border-0"
-              uploadItemPreviewClassName="rounded-full"
             />
 
             <FormInput

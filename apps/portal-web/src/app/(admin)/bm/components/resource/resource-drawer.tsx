@@ -1,51 +1,37 @@
 "use client";
 
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Loader2, Plus } from "lucide-react";
-import { useState, useRef } from "react";
-import { toast } from "sonner";
+import { Plus } from "lucide-react";
 
 import { useResource } from "@/app/(admin)/bm/components/use-resource";
 import { useMaterial } from "@/app/(admin)/bm/context";
-import { FileUpload, UploadFile } from "@/components/file-upload";
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
+import { Uploader, UploadResult } from "@/components/uploader";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
 import { DeleteResourceModal } from "./delete-resource";
 import { ResourceTable } from "./resource-table";
 
 export function ResourceDrawer() {
-  const {
-    openDrawer,
-    setOpenDrawer,
-    currentMaterial,
-    archived
-  } = useMaterial();
-  const { handleCreateResourceFromFile } = useResource();
-  const [isUploading, setIsUploading] = useState(false);
-  const processingRef = useRef(false);
-  const [uploadKey, setUploadKey] = useState(0);
+  const { openDrawer, setOpenDrawer, currentMaterial, archived } =
+    useMaterial();
+  const { handleCreateResource } = useResource();
+  const toast = useToast();
 
-  const handleUploadDone = async (files: UploadFile[]) => {
-    if (files.length > 0 && currentMaterial && !processingRef.current) {
-      processingRef.current = true;
-      setIsUploading(true);
-      try {
-        const uploadFile = files[0];
-        // 调用创建资源的方法
-        await handleCreateResourceFromFile(uploadFile);
-        setUploadKey(prev => prev + 1);
-      } finally {
-        processingRef.current = false;
-        setIsUploading(false);
+  const handleUploadDone = async (result: UploadResult) => {
+    try {
+      if (result.url) {
+        await handleCreateResource(result.name || "未命名文件", result.url);
       }
+    } catch (error) {
+      toast.error("上传资源时发生错误");
     }
   };
   return (
@@ -63,48 +49,33 @@ export function ResourceDrawer() {
               requiredPermissions={[permissions.bm.material.create]}
             >
               <div className="flex items-center gap-3">
-                <FileUpload
-                  key={uploadKey}
-                  mode="button"
-                  maxFiles={2}
-                  multiple={false}
-                  fileFilter={(_file, _index, files) => {
-                    const maxSize = 40 * 1024 * 1024; // 40MB
-                    // 过滤出有效的文件
-                    const validFiles = files.filter(
-                      (file) => file instanceof File);
-                    // 检查是否有文件超过大小限制
-                    const oversizedFiles = validFiles.filter((file) =>
-                      (file as File).size > maxSize);
-                    if (oversizedFiles.length > 0) {
-                      toast.error("文件大小不能超过40MB");
-                      return false;
-                    }
-                    return true;
+                <Uploader
+                  multiple
+                  maxFileSize={40 * 1024 * 1024}
+                  layout={{
+                    showList: false,
+                    selectorConfigs: {
+                      button: {
+                        text: "添加",
+                        icon: <Plus />,
+                        help: "文件大小不超过40M",
+                      },
+                    },
                   }}
-                  dir={uploadPaths.material.resource(currentMaterial?.id)}
-                  onUploadDone={handleUploadDone}
-                  uploadInputClassName="outline-hidden!"
-                  customButton={
-                    <Button
-                      className="flex items-center gap-[10px]
-                     !rounded-lg hover:bg-transparent !px-0"
-                      size="sm"
-                    >
-                      {isUploading ? (
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                      ) : (
-                        <Plus />
-                      )}
-                      添加
-                    </Button>
-                  }
-                  className="[&>div:last-child]:hidden"
-                  defaultFiles={[]}
+                  upload={{
+                    uploadDir: uploadPaths.material.resource(
+                      currentMaterial?.id
+                    ),
+                  }}
+                  context={{
+                    callbacks: {
+                      onSuccess: handleUploadDone,
+                      onValidationFailed: (_file, reason) => {
+                        toast.error(reason);
+                      },
+                    },
+                  }}
                 />
-                <span className="text-sm text-foreground/40">
-                  文件大小不超过40M
-                </span>
               </div>
             </PermissionGuard>
           </div>

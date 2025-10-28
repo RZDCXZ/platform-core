@@ -14,12 +14,14 @@ import { EditableCellInput } from "./editable-cells/editable-cell-input";
 import { EditableCellTextarea } from "./editable-cells/editable-cell-textarea";
 import { EditableCellTimeRangePicker } from "./editable-cells/editable-cell-time-range-picker";
 import { EditableCellUpload } from "./editable-cells/editable-cell-upload";
+import { EditableCellUploader } from "./editable-cells/editable-cell-uploader";
 import { useFieldValidator } from "./editable-cells/use-field-validator";
 import { TableActions } from "./table-actions";
 
 import type { ControlledDataTableProps } from "./controlled-data-table";
 import type { DataTableProps } from "./data-table";
 import type { EditableCellUploadProps } from "./editable-cells/editable-cell-upload";
+import type { EditableCellUploaderProps } from "./editable-cells/editable-cell-uploader";
 import type {
   TableAction,
   TableActionType,
@@ -36,6 +38,7 @@ export {
   EditableCellCombobox,
   useFieldValidator,
   EditableCellUpload,
+  EditableCellUploader,
   EditableCellTextarea,
   EditableCellTimeRangePicker,
   EditableCellColorPicker,
@@ -52,6 +55,7 @@ export type {
   UpdateFieldDto,
   EditableCellProps,
   EditableCellUploadProps,
+  EditableCellUploaderProps,
   TableType,
   TableAction,
   TableActionType,
