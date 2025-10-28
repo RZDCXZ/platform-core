@@ -53,6 +53,7 @@ export function EditableCellUploader({
     <div className="relative size-full py-4">
       <ResourceUploader
         {...editorProps}
+        className="gap-0"
         layout={{
           selector: "media",
           listType: "media-list",

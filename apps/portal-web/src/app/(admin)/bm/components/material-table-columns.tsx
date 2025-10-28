@@ -14,7 +14,6 @@ import {
 import {
   createColumnHelper,
   EditableCellCombobox,
-  EditableCellInput,
   EditableCellTextarea,
   EditableCellUploader,
   TableActions,
@@ -78,24 +77,8 @@ export const useMaterialColumns = () => {
           inlineEditing: !isArchivedMode,
         },
         maxSize: 240,
-        cell: ({ cell, row, table }) =>
-          isArchivedMode ? (
-            <TextTruncate lines={1} text={cell.getValue()} />
-          ) : (
-            <EditableCellInput
-              columnId="name"
-              rowIndex={row.index}
-              schema={editMaterialSchema.shape.name}
-              table={table}
-              updateField={handleUpdateMaterial}
-              value={cell.getValue()}
-              editorProps={{
-                classNames: {
-                  input: "field-sizing-content",
-                },
-              }}
-            />
-          ),
+        cell: ({ cell }) =>
+          <TextTruncate lines={1} text={cell.getValue()} />
       }),
       columnHelper.accessor("code", {
         id: "code",
