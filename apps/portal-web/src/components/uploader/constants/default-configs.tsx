@@ -50,11 +50,13 @@ export const DEFAULT_DRAG_DROP_CONFIG: Required<
 export const DEFAULT_MEDIA_SELECTOR_CONFIG: Required<
   MediaSelectorConfig
 > = {
-  variant: "outline" as const,
   size: "default" as const,
+  width: "",
+  height: "",
+  borderStyle: "dashed" as const,
+  borderRadius: "lg" as const,
+  background: "",
   className: "",
-  buttonText: "从媒体库选择",
-  showIcon: true,
 };
 
 /**

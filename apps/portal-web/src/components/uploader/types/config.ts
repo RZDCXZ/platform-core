@@ -115,14 +115,18 @@ export interface DragDropSelectorConfig extends BaseSelectorConfig {
  * 媒体选择器配置
  */
 export interface MediaSelectorConfig extends BaseSelectorConfig {
-  /** 按钮变体 */
-  variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
-  /** 按钮大小 */
-  size?: "default" | "sm" | "lg" | "icon";
-  /** 按钮文本 */
-  buttonText?: string;
-  /** 是否显示图标 */
-  showIcon?: boolean;
+  /** 卡片大小 */
+  size?: "xs" | "sm" | "default" | "lg" | "xl";
+  /** 自定义宽度 - 优先级高于 size */
+  width?: string;
+  /** 自定义高度 - 优先级高于 size */
+  height?: string;
+  /** 边框样式 */
+  borderStyle?: "dashed" | "solid" | "none";
+  /** 边框圆角 */
+  borderRadius?: "none" | "sm" | "md" | "lg" | "full";
+  /** 背景样式类名 */
+  background?: string;
 }
 
 /**

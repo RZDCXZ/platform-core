@@ -1,4 +1,5 @@
 import dayjs, { extend, locale } from "dayjs";
+import customParseFormat from "dayjs/plugin/customParseFormat";
 import duration from "dayjs/plugin/duration";
 import isSameOrAfter from "dayjs/plugin/isSameOrAfter";
 import isSameOrBefore from "dayjs/plugin/isSameOrBefore";
@@ -12,6 +13,7 @@ import type { Dayjs } from "dayjs";
 
 import "dayjs/locale/zh-cn";
 
+extend(customParseFormat);
 extend(relativeTime);
 extend(utc);
 extend(duration);

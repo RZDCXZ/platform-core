@@ -115,7 +115,7 @@ export const useMaterialColumns = () => {
               },
               upload: {
                 uploadDir: uploadPaths.material.picture(row.original.id),
-              }
+              },
             }}
             columnId="picture"
             rowIndex={row.index}

@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { type Material } from "@/features/material";
 import { permissions } from "@/lib/route";
 
+import { MaterialImportDialog } from "./material-import-dialog";
 import { MaterialTab } from "./material-tab";
 
 interface MaterialTableToolbarProps {
@@ -28,7 +29,11 @@ export function MaterialTableToolbar({
 }: MaterialTableToolbarProps) {
   const router = useRouter();
   const [showSupplierDialog, setShowSupplierDialog] = useState(false);
-  const { setCreateDialogOpen } = useMaterial();
+  const { setCreateDialogOpen, setImportDialogOpen } = useMaterial();
+
+  const showImportModal = () => {
+    setImportDialogOpen(true);
+  };
   const handleSupplierDialogChange = (open: boolean) => {
     setShowSupplierDialog(open);
     if (!open) {
@@ -58,7 +63,7 @@ export function MaterialTableToolbar({
           >
             <Button
               className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
-              onClick={() => {}}
+              onClick={showImportModal}
               variant="outline"
             >
               <Upload size={16} />
@@ -90,10 +95,13 @@ export function MaterialTableToolbar({
       <MaterialTab basePath={basePath} />
 
       {showActions && (
-        <SupplierManageDialog
-          open={showSupplierDialog}
-          onOpenChange={handleSupplierDialogChange}
-        />
+        <>
+          <SupplierManageDialog
+            open={showSupplierDialog}
+            onOpenChange={handleSupplierDialogChange}
+          />
+          <MaterialImportDialog />
+        </>
       )}
     </div>
   );

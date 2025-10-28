@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useLayout } from "@/components/uploader/hooks/use-layout";
 import { useUpload } from "@/components/uploader/hooks/use-upload";
-import type { AddFileCallback } from "@/components/uploader/types";
+import type { AddFileCallback, MediaSelectorConfig } from "@/components/uploader/types";
 import { cn } from "@/lib/utils";
 
 /**
@@ -39,6 +39,88 @@ export interface MediaFile {
 }
 
 /**
+ * 预定义尺寸映射
+ */
+const SIZE_CLASSES = {
+  xs: "h-12 w-12",
+  sm: "h-16 w-16",
+  default: "h-24 w-24",
+  lg: "h-32 w-32",
+  xl: "h-40 w-40",
+} as const;
+
+/**
+ * 边框样式映射
+ */
+const BORDER_STYLE_CLASSES = {
+  dashed: "border-2 border-dashed",
+  solid: "border-2 border-solid",
+  none: "border-0",
+} as const;
+
+/**
+ * 边框圆角样式映射
+ */
+const BORDER_RADIUS_CLASSES = {
+  none: "rounded-none",
+  sm: "rounded-sm",
+  md: "rounded-md",
+  lg: "rounded-lg",
+  full: "rounded-full",
+} as const;
+
+/**
+ * 获取媒体选择器的样式类名
+ */
+const getMediaSelectorClasses = (
+  config: Required<MediaSelectorConfig>,
+  avatarStyle: boolean
+) => {
+  const {
+    size,
+    width,
+    height,
+    className,
+    borderStyle,
+    borderRadius,
+    background,
+  } = config;
+
+  // 大小样式 - 自定义尺寸优先
+  const sizeClasses = width || height
+    ? ""
+    : SIZE_CLASSES[size];
+
+  // 边框样式
+  const borderClasses = BORDER_STYLE_CLASSES[borderStyle];
+
+  // 圆角样式 - 头像模式时使用圆形
+  const radiusClasses = avatarStyle
+    ? BORDER_RADIUS_CLASSES.full
+    : BORDER_RADIUS_CLASSES[borderRadius];
+
+  return {
+    containerClasses: cn(
+      "relative flex flex-col items-center justify-center",
+      "bg-background",
+      "transition-all duration-200 ease-in-out",
+      "border-muted-foreground/25",
+      sizeClasses,
+      borderClasses,
+      radiusClasses,
+      background,
+      className
+    ),
+    customStyle: width || height
+      ? {
+          ...(width && { width }),
+          ...(height && { height })
+        }
+      : undefined,
+  };
+};
+
+/**
  * 媒体选择器属性
  */
 export interface MediaSelectorProps {
@@ -58,7 +140,6 @@ export const MediaSelector: React.FC<MediaSelectorProps> = ({
     customInputs,
     avatarStyle
   } = useLayout();
-  const { className: configClassName } = mediaSelectorConfig;
   const { showFileUpload } = useUploady();
   const { addFile } = useUpload();
 
@@ -66,6 +147,12 @@ export const MediaSelector: React.FC<MediaSelectorProps> = ({
   const [activeCustomInput, setActiveCustomInput] = React.useState<
     string | null
   >(null);
+
+  // 获取样式类名
+  const { containerClasses, customStyle } = getMediaSelectorClasses(
+    mediaSelectorConfig,
+    avatarStyle ?? false
+  );
 
   const handleSelectFile = () => {
     showFileUpload();
@@ -98,18 +185,8 @@ export const MediaSelector: React.FC<MediaSelectorProps> = ({
     <>
       {showSelector && (
         <div
-          className={cn(
-            // 基础样式
-            "relative flex flex-col items-center justify-center",
-            "h-24 w-24 border-2 border-dashed",
-            "bg-background",
-            "transition-all duration-200 ease-in-out",
-            // 头像样式：圆形边框
-            avatarStyle ? "rounded-full" : "rounded-lg",
-            "border-muted-foreground/25",
-            configClassName,
-            className,
-          )}
+          className={cn(containerClasses, className)}
+          style={customStyle}
         >
           {/* 下拉菜单 */}
           <DropdownMenu>

@@ -244,6 +244,7 @@ export const uploadPaths = {
   material: {
     picture: (id?: string): string => createPathFromTemplate("/mat/${id}/p", { id }),
     resource: (id?: string): string => createPathFromTemplate("/mat/${id}/r", { id }),
+    import: (): string => "/mat/private/i",
   },
   /**
    * 虚拟设备相关文件上传路径

@@ -44,23 +44,19 @@ export const FileListText: React.FC<FileListTextProps> = ({
     className: configClassName,
   } = fileListTextConfig;
 
-  // 如果没有文件且显示空状态
-  if (files.length === 0 && showEmptyState) {
-    return (
-      <div className={cn(configClassName, className)}>
-        {emptyStateContent || <DefaultEmptyState text={emptyStateText} />}
-      </div>
-    );
-  }
-
   return (
     <div className={cn("space-y-2", configClassName, className)}>
+      {/* 文件项列表 */}
       {files.map((file) => (
         <FileItemText
           key={file.id}
           fileId={file.id}
         />
       ))}
+      {/* 空状态 */}
+      {files.length === 0 && showEmptyState && (
+        emptyStateContent || <DefaultEmptyState text={emptyStateText} />
+      )}
     </div>
   );
 };

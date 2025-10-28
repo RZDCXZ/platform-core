@@ -20,11 +20,7 @@ import { LayoutProvider } from "./hooks/use-layout";
 import { UploadProvider } from "./hooks/use-upload";
 import { convertToUploadyProps, normalizeUploaderProps } from "./utils";
 
-import type {
-  SelectorType,
-  ListType,
-  UploaderProps,
-} from "./types";
+import type { SelectorType, ListType, UploaderProps } from "./types";
 
 /**
  * 渲染选择器组件
@@ -61,11 +57,7 @@ const renderList = (listType: ListType) => {
  */
 const Uploader: React.FC<UploaderProps> = (props) => {
   const normalizedConfig = normalizeUploaderProps(props);
-  const {
-    layoutConfig,
-    contextConfig,
-    className,
-  } = normalizedConfig;
+  const { layoutConfig, contextConfig, className } = normalizedConfig;
 
   // 转换为 Uploady 配置
   const uploadyProps = convertToUploadyProps(normalizedConfig);
@@ -88,12 +80,13 @@ const Uploader: React.FC<UploaderProps> = (props) => {
           multiple={normalizedConfig.multiple}
           maxFiles={normalizedConfig.maxFiles}
         >
-          <div className={cn("space-y-4 h-full", className)}>
+          <div className={cn("flex h-full flex-col gap-4", className)}>
             {/* 选择器 */}
             {renderSelectors(layoutConfig.selector!)}
 
             {/* 文件列表区域 */}
-            {(!shouldMergeDisplay && layoutConfig.showList) &&
+            {!shouldMergeDisplay &&
+              layoutConfig.showList &&
               renderList(layoutConfig.listType!)}
           </div>
         </LayoutProvider>

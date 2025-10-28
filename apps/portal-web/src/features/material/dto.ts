@@ -72,7 +72,7 @@ const materialCategoryText: Record<string, string> = {
   "5": "耗材",
 };
 
-const materialTypeText: Record<MaterialType, string> = {
+export const materialTypeText: Record<MaterialType, string> = {
   "1101": "整机（含包装）",
   "1201": "整机（非包装裸机）",
   "1301": "半成品（内部组件）",
@@ -115,6 +115,14 @@ const materialTypeText: Record<MaterialType, string> = {
   "4104": "附件类",
   "5101": "耗材",
 };
+
+/**
+ * 物料类型中文名称 → 代码的映射表
+ * 例如：硬胶件 → 2101
+ */
+export const materialTypeNameToCode = new Map(
+  Object.entries(materialTypeText).map(([code, name]) => [name, code])
+);
 
 export const toTextureName = (texture: MaterialTexture) => textureName[texture];
 

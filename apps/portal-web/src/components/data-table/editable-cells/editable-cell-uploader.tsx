@@ -8,9 +8,7 @@ import {
   ResourceUploader,
   type ResourceUploaderProps,
 } from "@/components/forms/upload/resource-uploader";
-import type {
-  UploadResult,
-} from "@/components/uploader";
+import type { UploadResult } from "@/components/uploader";
 
 import { useFieldValidator } from "./use-field-validator";
 
@@ -59,21 +57,21 @@ export function EditableCellUploader({
           selector: "media",
           listType: "media-list",
           listConfigs: {
-            fileListMedia: {
-              showEmptyState: true,
-            },
             fileItemMedia: {
               size: "xs",
               borderStyle: "none",
+            },
+          },
+          selectorConfigs: {
+            media: {
+              size: "xs",
             }
           },
           ...editorProps?.layout,
           readonly: disableEdit || editorProps?.layout?.readonly,
         }}
         context={{
-          initialFiles: value
-            ? (Array.isArray(value) ? value : [value])
-            : [],
+          initialFiles: value ? (Array.isArray(value) ? value : [value]) : [],
           callbacks: {
             onSuccess: (result: UploadResult) => {
               // 直接更新值

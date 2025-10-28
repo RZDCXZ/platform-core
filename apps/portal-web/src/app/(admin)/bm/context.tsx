@@ -52,6 +52,7 @@ const useHook = ({
   const [restoreModalOpen, setRestoreModalOpen] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
+  const [importDialogOpen, setImportDialogOpen] = useState(false);
 
   const searchList = useSearchList({
     schema: materialSearchSchema,
@@ -276,6 +277,8 @@ const useHook = ({
     handleUpdateBom,
     createDialogOpen,
     setCreateDialogOpen,
+    importDialogOpen,
+    setImportDialogOpen,
   };
 };
 
