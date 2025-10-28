@@ -1,4 +1,4 @@
-import { KeySquare } from "lucide-react";
+import { Archive, LayoutGrid } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
@@ -18,14 +18,14 @@ const menuItems: IMenuItem[] = [
     label: "物料列表",
     url: routes.apps.bm.material.path,
     permissions: routes.apps.bm.material.permissions,
-    icon: <KeySquare size={16} />,
+    icon: <LayoutGrid size={16} />,
   },
   {
     key: "bm-material-archived",
     label: "已存档物料",
     url: routes.apps.bm.materialArchived.path,
     permissions: routes.apps.bm.materialArchived.permissions,
-    icon: <KeySquare size={16} />,
+    icon: <Archive size={16} />,
   },
 ];
 
