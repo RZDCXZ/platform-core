@@ -4,7 +4,7 @@ import { EventEmitterModule } from "@nestjs/event-emitter";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
-import { ChangeVirtualDeviceChatTypeDto, VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-type";
+import { ChangeVirtualDeviceChatModeDto, VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-mode";
 import { delay } from "@repo/ts-utils/time";
 import { ObjectId } from "mongodb";
 import { Connection } from "mongoose";
@@ -133,7 +133,7 @@ describe("virtual device chat type (e2e)", () => {
     });
 
     // 更新聊天类型至 Chat Topic
-    const dto: ChangeVirtualDeviceChatTypeDto = {
+    const dto: ChangeVirtualDeviceChatModeDto = {
       chatMode: VirtualDeviceChatMode.CHAT_TOPIC,
       id: new ObjectId().toString(),
     };
@@ -152,7 +152,7 @@ describe("virtual device chat type (e2e)", () => {
     await delay(1000);
     // 校验Log
     const logs1 = await deviceLogService.list({
-      type: [DeviceLogType.VD_CHANGE_CHAT_TYPE],
+      type: [DeviceLogType.VD_CHANGE_CHAT_MODE],
       userId: user.id,
       chatTopicIds: [dto.id],
       _sort: "-createAt",
@@ -164,17 +164,17 @@ describe("virtual device chat type (e2e)", () => {
     expect(logs1[0].payload).toBe(
       JSON.stringify({
         virtualDeviceId: virtualDevice.id,
-        changeChatTypeReq: dto,
+        changeChatModeReq: dto,
       }),
     );
 
     // 重置聊天类型
-    const dto2: ChangeVirtualDeviceChatTypeDto = {
+    const dto2: ChangeVirtualDeviceChatModeDto = {
       chatMode: VirtualDeviceChatMode.CHAT_TOPIC,
       id: null,
     };
     const updateResp2 = await request(app.getHttpServer())
-      .post(`/virtual-devices/${virtualDevice.id}/@changeChatType`)
+      .post(`/virtual-devices/${virtualDevice.id}/@changeChatMode`)
       .send(dto2)
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -188,7 +188,7 @@ describe("virtual device chat type (e2e)", () => {
     await delay(1000);
     // 校验Log
     const logs2 = await deviceLogService.list({
-      type: [DeviceLogType.VD_CHANGE_CHAT_TYPE],
+      type: [DeviceLogType.VD_CHANGE_CHAT_MODE],
       userId: user.id,
       _sort: "-createAt",
     });
@@ -199,12 +199,12 @@ describe("virtual device chat type (e2e)", () => {
     expect(logs2[0].payload).toBe(
       JSON.stringify({
         virtualDeviceId: virtualDevice.id,
-        changeChatTypeReq: dto2,
+        changeChatModeReq: dto2,
       }),
     );
 
     // 切换聊天类型至 Pod
-    const dto3: ChangeVirtualDeviceChatTypeDto = {
+    const dto3: ChangeVirtualDeviceChatModeDto = {
       chatMode: VirtualDeviceChatMode.POD,
       id: new ObjectId().toString(),
     };
@@ -222,7 +222,7 @@ describe("virtual device chat type (e2e)", () => {
     await delay(1000);
     // 校验Log
     const logs3 = await deviceLogService.list({
-      type: [DeviceLogType.VD_CHANGE_CHAT_TYPE],
+      type: [DeviceLogType.VD_CHANGE_CHAT_MODE],
       userId: user.id,
       _sort: "-createAt",
     });
@@ -233,7 +233,7 @@ describe("virtual device chat type (e2e)", () => {
     expect(logs3[0].payload).toBe(
       JSON.stringify({
         virtualDeviceId: virtualDevice.id,
-        changeChatTypeReq: dto3,
+        changeChatModeReq: dto3,
       }),
     );
 
@@ -248,7 +248,7 @@ describe("virtual device chat type (e2e)", () => {
       .expect(400);
 
     // 切换聊天类型至 Podcast
-    const dto4: ChangeVirtualDeviceChatTypeDto = {
+    const dto4: ChangeVirtualDeviceChatModeDto = {
       chatMode: VirtualDeviceChatMode.PODCAST,
       id: new ObjectId().toString(),
     };
@@ -266,7 +266,7 @@ describe("virtual device chat type (e2e)", () => {
     await delay(1000);
     // 校验Log
     const logs4 = await deviceLogService.list({
-      type: [DeviceLogType.VD_CHANGE_CHAT_TYPE],
+      type: [DeviceLogType.VD_CHANGE_CHAT_MODE],
       userId: user.id,
       _sort: "-createAt",
     });
@@ -277,7 +277,7 @@ describe("virtual device chat type (e2e)", () => {
     expect(logs4[0].payload).toBe(
       JSON.stringify({
         virtualDeviceId: virtualDevice.id,
-        changeChatTypeReq: dto4,
+        changeChatModeReq: dto4,
       }),
     );
 

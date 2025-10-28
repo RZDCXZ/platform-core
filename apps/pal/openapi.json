@@ -1,5 +1,5 @@
 {
-  "hash": "a0c09c8caafa6b5f9c1821913df7a111fd856a2f64739e1e1e79e14459c783df",
+  "hash": "b1bfec99ae2f623b5f48941f96ba0b501f2b1c809f05091a8e7d4aedd4bd8ee7",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -3978,15 +3978,6 @@
             }
           },
           {
-            "name": "search",
-            "required": false,
-            "in": "query",
-            "description": "搜索 (在name和tunedLLM.name中OR搜索)",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "displayOrder_gt",
             "required": false,
             "in": "query",
@@ -6209,11 +6200,11 @@
         ]
       }
     },
-    "/pal/v1/virtual-devices/{virtualDeviceId}/@changeChatType": {
+    "/pal/v1/virtual-devices/{virtualDeviceId}/@changeChatMode": {
       "post": {
-        "operationId": "changeVirtualDeviceChatType",
+        "operationId": "changeVirtualDeviceChatMode",
         "summary": "",
-        "description": "Change virtualDevice chat type",
+        "description": "Change virtualDevice chat mode",
         "parameters": [
           {
             "name": "virtualDeviceId",
@@ -6229,7 +6220,55 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ChangeVirtualDeviceChatTypeDto"
+                "$ref": "#/components/schemas/ChangeVirtualDeviceChatModeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The virtualDevice chat mode changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VirtualDevice"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/virtual-devices/{virtualDeviceId}/@changeChatType": {
+      "post": {
+        "operationId": "changeVirtualDeviceChatType",
+        "summary": "",
+        "description": "This endpoint is deprecated. Use changeChatMode instead.",
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeVirtualDeviceChatModeDto"
               }
             }
           }
@@ -7227,15 +7266,6 @@
             "required": false,
             "in": "query",
             "description": "聊天主题简介 模糊查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "search",
-            "required": false,
-            "in": "query",
-            "description": "搜索 (在title和tunedLLM.name中OR搜索)",
             "schema": {
               "type": "string"
             }
@@ -12987,15 +13017,6 @@
             }
           },
           {
-            "name": "search",
-            "required": false,
-            "in": "query",
-            "description": "搜索 (在name和ttsModel.name中OR搜索)",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "displayOrder_gt",
             "required": false,
             "in": "query",
@@ -13446,15 +13467,6 @@
             "required": false,
             "in": "query",
             "description": "描述 模糊查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "search",
-            "required": false,
-            "in": "query",
-            "description": "搜索 (在title和tunedLLM.name中OR搜索)",
             "schema": {
               "type": "string"
             }
@@ -21268,6 +21280,10 @@
           "babblingMode": {
             "type": "boolean",
             "description": "咿呀学语模式"
+          },
+          "useDoubaoRealtime": {
+            "type": "boolean",
+            "description": "是否使用豆包端到端加速部分回复"
           }
         }
       },
@@ -21597,7 +21613,7 @@
           "VD_INVITATION",
           "VD_CREATED",
           "VD_DELETED",
-          "VD_CHANGE_CHAT_TYPE",
+          "VD_CHANGE_CHAT_MODE",
           "VD_REPORT_CREATED",
           "VD_MIT_UPDATED",
           "VD_JT_UPDATED",
@@ -24250,7 +24266,7 @@
           "PODCAST"
         ]
       },
-      "ChangeVirtualDeviceChatTypeDto": {
+      "ChangeVirtualDeviceChatModeDto": {
         "type": "object",
         "properties": {
           "chatMode": {

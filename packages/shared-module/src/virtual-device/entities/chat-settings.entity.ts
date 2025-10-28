@@ -151,4 +151,17 @@ export class ChatSettingsDoc {
     required: false,
   })
   babblingMode?: boolean;
+
+  /**
+   * 是否使用豆包端到端加速部分回复
+   */
+  @IsOptional()
+  @IsBoolean()
+  @Prop()
+  @ApiProperty({
+    type: Boolean,
+    description: "是否使用豆包端到端加速部分回复",
+    required: false,
+  })
+  useDoubaoRealtime?: boolean;
 }

@@ -5,7 +5,7 @@ import { APP_GUARD } from "@nestjs/core";
 import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
-import { VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-type";
+import { VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-mode";
 import { ObjectId } from "mongodb";
 import { Connection } from "mongoose";
 import request from "supertest";
@@ -2119,7 +2119,7 @@ describe("pod (e2e)", () => {
 
     // 测试2: 切换到泡泡屋聊天模式
     const switchToPodResp = await request(app.getHttpServer())
-      .post(`/virtual-devices/${ownerVirtualDevice.id}/@changeChatType`)
+      .post(`/virtual-devices/${ownerVirtualDevice.id}/@changeChatMode`)
       .send({
         chatMode: VirtualDeviceChatMode.POD,
         id: pod.id,
@@ -2137,7 +2137,7 @@ describe("pod (e2e)", () => {
 
     // 测试3: 成员也可以切换到泡泡屋聊天模式
     const memberSwitchToPodResp = await request(app.getHttpServer())
-      .post(`/virtual-devices/${memberVirtualDevice.id}/@changeChatType`)
+      .post(`/virtual-devices/${memberVirtualDevice.id}/@changeChatMode`)
       .send({
         chatMode: VirtualDeviceChatMode.POD,
         id: pod.id,
@@ -2178,7 +2178,7 @@ describe("pod (e2e)", () => {
     // 错误场景 - 不存在的podId
     const nonExistentPodId = "507f1f77bcf86cd799439011";
     await request(app.getHttpServer())
-      .post(`/virtual-devices/${ownerVirtualDevice.id}/@changeChatType`)
+      .post(`/virtual-devices/${ownerVirtualDevice.id}/@changeChatMode`)
       .send({
         chatMode: VirtualDeviceChatMode.POD,
         id: nonExistentPodId,

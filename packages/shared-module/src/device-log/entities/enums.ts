@@ -35,9 +35,9 @@ export enum DeviceLogType {
    */
   VD_DELETED = "VD_DELETED",
   /**
-   * 更改聊天类型
+   * 更改聊天模式
    */
-  VD_CHANGE_CHAT_TYPE = "VD_CHANGE_CHAT_TYPE",
+  VD_CHANGE_CHAT_MODE = "VD_CHANGE_CHAT_MODE",
   /**
    * 报告生成
    */

@@ -52,13 +52,6 @@ export class ListCharacterQuery extends IntersectionType(
   "keywords_like"?: string;
 
   /**
-   * 搜索 (在name和tunedLLM.name中OR搜索)
-   */
-  @IsOptional()
-  @IsString()
-  "search"?: string;
-
-  /**
    * 排序值
    */
   @IsOptional()

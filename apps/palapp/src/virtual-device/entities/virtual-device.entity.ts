@@ -212,6 +212,8 @@ export class PalAppChatSettings extends ChatSettingsDoc {
     palAppChatSettings.autoUpdateSpeakerInfo =
       chatSettings.autoUpdateSpeakerInfo;
     palAppChatSettings.babblingMode = chatSettings.babblingMode;
+    palAppChatSettings.useDoubaoRealtime =
+      chatSettings.useDoubaoRealtime;
     return removeUndefinedProperties(palAppChatSettings);
   }
 }

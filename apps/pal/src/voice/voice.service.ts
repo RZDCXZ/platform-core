@@ -31,28 +31,6 @@ const changeDto = (obj: CreateVoiceDto | UpdateVoiceDto | ListVoiceQuery) => {
   };
 };
 
-const changeQueryDto = (obj: ListVoiceQuery) => {
-  const {
-    search: _search,
-    ...rest
-  } = obj;
-  return changeDto(rest);
-};
-
-const buildSortStage = (sort?: string): Record<string, 1 | -1> => {
-  if (!sort) {
-    return { createAt: -1, updateAt: -1 };
-  }
-  const stage: Record<string, 1 | -1> = {};
-  const sortParams = sort.split(" ");
-  for (const param of sortParams) {
-    const key = param.startsWith("-") ? param.slice(1) : param;
-    const num = param.startsWith("-") ? -1 : 1;
-    stage[key] = num;
-  }
-  return stage;
-};
-
 @Injectable()
 export class VoiceService {
   constructor(
@@ -73,119 +51,22 @@ export class VoiceService {
   }
 
   count(query: ListVoiceQuery): Promise<number> {
-    if (query.search) {
-      return this.aggregateCount(query);
-    }
-    const { filter } = buildMongooseQuery(changeQueryDto(query));
+    const { filter } = buildMongooseQuery(changeDto(query));
     return this.VoiceModel.countDocuments(filter).exec();
   }
 
-  /**
-   * 构建声音聚合管道的公共部分
-   */
-  private buildVoicePipeline(query: ListVoiceQuery) {
-    const { filter } = buildMongooseQuery(query);
-    const { search, ...rest } = filter;
-
-    return [
-      {
-        $lookup: {
-          from: "ttsmodels",
-          let: { ttsModelId: { $toObjectId: "$ttsModel" } },
-          pipeline: [{ $match: { $expr: { $eq: ["$_id", "$$ttsModelId"] } } }],
-          as: "tts",
-        },
-      },
-      {
-        $unwind: {
-          path: "$tts",
-          preserveNullAndEmptyArrays: true,
-        },
-      },
-      {
-        $set: { ttsModel: "$tts" },
-      },
-      {
-        $unset: "tts",
-      },
-      {
-        $lookup: {
-          from: "ttsmodels",
-          let: { ttsModelBackupId: { $toObjectId: "$ttsModelBackup" } },
-          pipeline: [
-            { $match: { $expr: { $eq: ["$_id", "$$ttsModelBackupId"] } } },
-          ],
-          as: "ttsBackup",
-        },
-      },
-      { $unwind: { path: "$ttsBackup", preserveNullAndEmptyArrays: true } },
-      { $set: { ttsModelBackup: "$ttsBackup" } },
-      { $unset: "ttsBackup" },
-      {
-        $match: {
-          ...rest,
-          // search参数: 在name和ttsModel.name中OR搜索
-          ...(search
-            ? {
-                $or: [
-                  {
-                    name:
-                      search instanceof RegExp
-                        ? { $regex: search }
-                        : { $regex: search, $options: "i" },
-                  },
-                  {
-                    "ttsModel.name":
-                      search instanceof RegExp
-                        ? { $regex: search }
-                        : { $regex: search, $options: "i" },
-                  },
-                ],
-              }
-            : {}),
-        },
-      },
-    ];
-  }
-
-  async aggregateCount(query: ListVoiceQuery): Promise<number> {
-    const pipeline = this.buildVoicePipeline(query);
-    const result = await this.VoiceModel.aggregate([
-      ...pipeline,
-      { $count: "total" },
-    ]).exec();
-
-    return result[0]?.total || 0;
-  }
-
   list(query: ListVoiceQuery): Promise<VoiceDocument[]> {
-    if (query.search) {
-      return this.aggregate(query);
-    }
     const {
       limit = 10,
       sort,
       offset = 0,
       filter,
-    } = buildMongooseQuery(changeQueryDto(query));
+    } = buildMongooseQuery(changeDto(query));
     return this.VoiceModel.find(filter)
       .sort(sort)
       .skip(offset)
       .limit(limit)
       .exec();
-  }
-  aggregate(query: ListVoiceQuery): Promise<VoiceDocument[]> {
-    const { limit = 1000, sort, offset = 0 } = buildMongooseQuery(query);
-    const pipeline = this.buildVoicePipeline(query);
-
-    return this.VoiceModel.aggregate([
-      ...pipeline,
-      { $sort: buildSortStage(sort) },
-      { $skip: offset },
-      { $limit: limit },
-      { $addFields: { id: "$_id" } },
-      { $unset: ["_id", "__v"] },
-    ]).exec();
   }
 
   get(id: string): Promise<VoiceDocument> {

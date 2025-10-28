@@ -12,7 +12,7 @@ import {
 } from "@nestjs/common";
 import { EventEmitter2 } from "@nestjs/event-emitter";
 import { InjectModel } from "@nestjs/mongoose";
-import { ChangeVirtualDeviceChatTypeDto, VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-type";
+import { ChangeVirtualDeviceChatModeDto, VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-mode";
 import { randomDigits } from "@repo/ts-utils/random";
 import { isMongoId } from "class-validator";
 import { last } from "lodash";
@@ -548,9 +548,9 @@ export class VirtualDeviceService {
     };
   }
 
-  async changeChatType(
+  async changeChatMode(
     virtualDeviceId: string,
-    dto: ChangeVirtualDeviceChatTypeDto,
+    dto: ChangeVirtualDeviceChatModeDto,
   ) {
     const { chatMode, id } = dto;
 

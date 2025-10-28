@@ -19,56 +19,60 @@ export function VoiceSwitchTtsModel({
   const toaster = useToast();
 
   const [loading, setLoading] = useState(false);
+  const [allVoices, setAllVoices] = useState<Voice[]>([]);
   const [items, setItems] = useState<BatchCheckboxItem[]>([]);
 
   /**
-   * 获取所有 声音 列表
-   * @param keywords 搜索关键词
-   * @returns Promise<void>
+   * 将声音数组转换为BatchCheckboxItem数组
    */
-  const fetchAllItems = useCallback(
-    async (keywords?: string): Promise<void> => {
-      setLoading(true);
-      try {
-        const voiceData = await listAllVoices({
-          limit: 1000,
-          search: keywords || undefined,
-          sort: "-createAt",
-        });
-        //去除没有模型或者备用模型的声音
-        const voices: Voice[] = (voiceData.data?.result || []).filter((voice) =>
-          Boolean(voice.ttsModel && voice.ttsModelBackup),
-        );
-
-        setItems(
-          voices.map((voice) => ({
-            label: (
-              <>
-                {voice.name}
-                {":"}
-                <span className="text-foreground/35">
-                  {voice.ttsModel?.name ? voice.ttsModel.name : "--"}
-                </span>{" "}
-                <Repeat size={16} />
-                <span className="text-foreground/35">
-                  {voice.ttsModelBackup?.name ? (
-                    <> {voice.ttsModelBackup.name}</>
-                  ) : (
-                    <> --</>
-                  )}
-                </span>
-              </>
-            ),
-            value: voice.id,
-          })),
-        );
-      } catch (error) {
-        console.error("获取 声音 列表失败", error);
-      }
-      setLoading(false);
+  const mapVoicesToItems = useCallback(
+    (voices: Voice[]): BatchCheckboxItem[] => {
+      return voices.map((voice) => ({
+        label: (
+          <>
+            {voice.name}
+            {":"}
+            <span className="text-foreground/35">
+              {voice.ttsModel?.name ? voice.ttsModel.name : "--"}
+            </span>{" "}
+            <Repeat size={16} />
+            <span className="text-foreground/35">
+              {voice.ttsModelBackup?.name ? (
+                <> {voice.ttsModelBackup.name}</>
+              ) : (
+                <> --</>
+              )}
+            </span>
+          </>
+        ),
+        value: voice.id,
+      }));
     },
     [],
   );
+
+  /**
+   * 获取所有声音列表
+   */
+  const fetchAllItems = useCallback(async (): Promise<void> => {
+    setLoading(true);
+    try {
+      const voiceData = await listAllVoices({
+        limit: 1000,
+        sort: "-createAt",
+      });
+      //去除没有模型或者备用模型的声音
+      const voices: Voice[] = (voiceData.data?.result || []).filter((voice) =>
+        Boolean(voice.ttsModel && voice.ttsModelBackup),
+      );
+
+      setAllVoices(voices);
+      setItems(mapVoicesToItems(voices));
+    } catch (error) {
+      console.error("获取 声音 列表失败", error);
+    }
+    setLoading(false);
+  }, [mapVoicesToItems]);
 
   /**
    * 执行切换模型操作
@@ -90,10 +94,30 @@ export function VoiceSwitchTtsModel({
    * 处理搜索操作
    * @param keywords 搜索关键词
    */
-  const handleSearch = (keywords: string) => {
-    setLoading(true);
-    fetchAllItems(keywords);
-  };
+  const handleSearch = useCallback(
+    (keywords: string) => {
+      if (!keywords.trim()) {
+        // 如果关键词为空,显示全部数据
+        setItems(mapVoicesToItems(allVoices));
+        return;
+      }
+
+      // 本地过滤:在声音名称、当前模型名称中搜索
+      const filtered = allVoices.filter((voice) => {
+        const nameMatch = voice.name
+          ?.toLowerCase()
+          .includes(keywords.toLowerCase());
+        const ttsModelMatch = voice.ttsModel?.name
+          ?.toLowerCase()
+          .includes(keywords.toLowerCase());
+
+        return nameMatch || ttsModelMatch;
+      });
+
+      setItems(mapVoicesToItems(filtered));
+    },
+    [allVoices, mapVoicesToItems],
+  );
 
   /**
    * 初次加载时，获取数据

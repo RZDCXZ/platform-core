@@ -1,5 +1,5 @@
 import { IntersectionType, PickType } from "@nestjs/swagger";
-import { ChangeVirtualDeviceChatTypeDto } from "@repo/shared-module/virtual-device/dto/change-chat-type";
+import { ChangeVirtualDeviceChatModeDto } from "@repo/shared-module/virtual-device/dto/change-chat-mode";
 import { IsMongoId, IsNotEmpty, IsObject } from "class-validator";
 
 import { VirtualDeviceDoc } from "src/virtual-device";
@@ -32,5 +32,5 @@ export class DeviceLogPayloadVdChangedChatType {
    */
   @IsNotEmpty()
   @IsObject()
-  changeChatTypeReq: ChangeVirtualDeviceChatTypeDto;
+  changeChatModeReq: ChangeVirtualDeviceChatModeDto;
 }

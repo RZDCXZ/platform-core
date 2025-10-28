@@ -22,32 +22,15 @@ export function PodcastSwitchTunedLLMS({
   const toaster = useToast();
 
   const [loading, setLoading] = useState(false);
+  const [allPodcasts, setAllPodcasts] = useState<PodcastWithAccessPolicy[]>([]);
   const [items, setItems] = useState<BatchCheckboxItem[]>([]);
 
   /**
-   * 获取所有播客列表
-   * @param keywords 搜索关键词
-   * @returns Promise<void>
+   * 将播客数组转换为BatchCheckboxItem数组
    */
-  const fetchAllItems = useCallback(
-    async (keywords?: string): Promise<void> => {
-      setLoading(true);
-      // 调用 action 获取所有播客列表
-      let podcasts: PodcastWithAccessPolicy[] = [];
-      try {
-        const res = await listPodcastsWithAccessPolicies({
-          limit: 1000,
-          search: keywords || undefined,
-          sort: "-createAt",
-        });
-        podcasts = (res.data?.result || []).filter((podcast) =>
-          Boolean(podcast.tunedLLM && podcast.tunedLLMBackup),
-        );
-      } catch (error) {
-        console.error("获取播客列表失败", error);
-      }
-
-      const _items = podcasts.map((podcast) => ({
+  const mapPodcastsToItems = useCallback(
+    (podcasts: PodcastWithAccessPolicy[]): BatchCheckboxItem[] => {
+      return podcasts.map((podcast) => ({
         value: podcast.id,
         label: (
           <>
@@ -67,11 +50,31 @@ export function PodcastSwitchTunedLLMS({
           </>
         ),
       }));
-      setItems(_items);
-      setLoading(false);
     },
     [],
   );
+
+  /**
+   * 获取所有播客列表
+   */
+  const fetchAllItems = useCallback(async (): Promise<void> => {
+    setLoading(true);
+    try {
+      const res = await listPodcastsWithAccessPolicies({
+        limit: 1000,
+        sort: "-createAt",
+      });
+      const podcasts = (res.data?.result || []).filter((podcast) =>
+        Boolean(podcast.tunedLLM && podcast.tunedLLMBackup),
+      );
+
+      setAllPodcasts(podcasts);
+      setItems(mapPodcastsToItems(podcasts));
+    } catch (error) {
+      console.error("获取播客列表失败", error);
+    }
+    setLoading(false);
+  }, [mapPodcastsToItems]);
 
   /**
    * 执行播客的模型切换操作
@@ -95,10 +98,30 @@ export function PodcastSwitchTunedLLMS({
    * 处理搜索操作
    * @param keywords 搜索关键词
    */
-  const handleSearch = (keywords: string) => {
-    setLoading(true);
-    fetchAllItems(keywords);
-  };
+  const handleSearch = useCallback(
+    (keywords: string) => {
+      if (!keywords.trim()) {
+        // 如果关键词为空,显示全部数据
+        setItems(mapPodcastsToItems(allPodcasts));
+        return;
+      }
+
+      // 本地过滤:在播客标题、当前模型名称中搜索
+      const filtered = allPodcasts.filter((podcast) => {
+        const titleMatch = podcast.title
+          ?.toLowerCase()
+          .includes(keywords.toLowerCase());
+        const tunedLLMMatch = podcast.tunedLLM?.name
+          ?.toLowerCase()
+          .includes(keywords.toLowerCase());
+
+        return titleMatch || tunedLLMMatch;
+      });
+
+      setItems(mapPodcastsToItems(filtered));
+    },
+    [allPodcasts, mapPodcastsToItems],
+  );
 
   /**
    * 初次加载时，获取数据

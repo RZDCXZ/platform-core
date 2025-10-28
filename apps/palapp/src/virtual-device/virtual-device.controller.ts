@@ -22,7 +22,7 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
-import { ChangeVirtualDeviceChatTypeDto, VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-type";
+import { ChangeVirtualDeviceChatModeDto, VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-mode";
 import { Response } from "express";
 import { has } from "lodash";
 
@@ -126,8 +126,8 @@ export class VirtualDeviceController {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canUpdate(req.user.subject, virtualDevice);
     if (has(updateDto, "chatTopicId")) {
-      // 兼容旧版本 APP，这里是切换聊天类型的逻辑
-      return await this.virtualDeviceService.changeChatType(
+      // 兼容旧版本 APP，这里是切换聊天模式的逻辑
+      return await this.virtualDeviceService.changeChatMode(
         virtualDeviceId,
         {
           chatMode: VirtualDeviceChatMode.CHAT_TOPIC,
@@ -139,9 +139,31 @@ export class VirtualDeviceController {
   }
 
   /**
-   * Change virtualDevice chat type
+   * Change virtualDevice chat mode
    */
-  @ApiOperation({ operationId: "changeVirtualDeviceChatType" })
+  @ApiOperation({ operationId: "changeVirtualDeviceChatMode" })
+  @ApiOkResponse({
+    description: "The virtualDevice chat mode changed.",
+    type: PalAppVirtualDevice,
+  })
+  @Post(":virtualDeviceId/@changeChatMode")
+  @HttpCode(200)
+  async changeChatMode(
+    @Request() req: RequestWithPassport,
+    @Param("virtualDeviceId") virtualDeviceId: string,
+    @Body() changeChatModeDto: ChangeVirtualDeviceChatModeDto,
+  ) {
+    return this.handleChangeChatMode(req, virtualDeviceId, changeChatModeDto);
+  }
+
+  /**
+   * Change virtualDevice chat type (deprecated, use changeChatMode instead)
+   */
+  @ApiOperation({
+    operationId: "changeVirtualDeviceChatType",
+    deprecated: true,
+    description: "This endpoint is deprecated. Use changeChatMode instead."
+  })
   @ApiOkResponse({
     description: "The virtualDevice chat type changed.",
     type: PalAppVirtualDevice,
@@ -151,16 +173,24 @@ export class VirtualDeviceController {
   async changeChatType(
     @Request() req: RequestWithPassport,
     @Param("virtualDeviceId") virtualDeviceId: string,
-    @Body() changeChatTypeDto: ChangeVirtualDeviceChatTypeDto,
+    @Body() changeChatModeDto: ChangeVirtualDeviceChatModeDto,
+  ) {
+    return this.handleChangeChatMode(req, virtualDeviceId, changeChatModeDto);
+  }
+
+  private async handleChangeChatMode(
+    req: RequestWithPassport,
+    virtualDeviceId: string,
+    changeChatModeDto: ChangeVirtualDeviceChatModeDto,
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canChangeChatType(
       req.user.subject,
       virtualDevice,
     );
-    return await this.virtualDeviceService.changeChatType(
+    return await this.virtualDeviceService.changeChatMode(
       virtualDeviceId,
-      changeChatTypeDto,
+      changeChatModeDto,
     );
   }
 
