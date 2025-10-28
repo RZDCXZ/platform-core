@@ -1,3 +1,5 @@
+"use server";
+
 import { pms } from "src/lib/sdk";
 
 export const getGiztoyApplicationContent = async (lang: string) => {

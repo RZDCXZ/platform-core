@@ -1,3 +1,5 @@
+"use server";
+
 import { pms } from "src/lib/sdk";
 import { getHomePageDefault } from "./data";
 import { toHomePage, toLeads } from "./dto";
