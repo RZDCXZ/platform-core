@@ -12,7 +12,7 @@ export function ApplicationDesktop() {
   const imageUrl = `/assets/application/application-desktop-${lang}.png`;
 
   return (
-    <div className="bg-size-[min(100vw,1920px)_auto] mx-auto hidden w-full max-w-[1920px] flex-col items-center justify-center bg-[url('/assets/application/application-desktop-bg.svg')] bg-top bg-no-repeat pb-[min(10.42vw,200px)] pt-[min(5.83vw,112px)] sm:flex">
+    <div className="bg-size-[min(100vw,1920px)_auto] mx-auto hidden w-full max-w-[1920px] flex-col items-center justify-center bg-[url('/assets/application/application-desktop-bg.svg')] bg-top bg-no-repeat pb-[min(10.42vw,200px)] pt-[min(5.83vw,112px)] md:flex">
       <div className="text-bold text-black">
         <div className="text-[min(2.81vw,54px)] leading-[min(3.44vw,66px)]">
           <MagicWords

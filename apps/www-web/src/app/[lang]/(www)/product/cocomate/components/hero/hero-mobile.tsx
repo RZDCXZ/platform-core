@@ -17,7 +17,7 @@ export function HeroMobile({ hero }: HeroBannerProps) {
   const cocomateUrl = "/assets/cocomate/cocomate.png";
   const lang = useLang();
   return (
-    <div className="flex h-[min(187.21vw,805px)] w-full flex-col items-center justify-center bg-[url('/assets/cocomate/hero-mobile-bg.png')] bg-cover bg-center bg-no-repeat pt-[min(112.79vw,485px)] sm:hidden">
+    <div className="flex h-[min(187.21vw,805px)] w-full flex-col items-center justify-center bg-[url('/assets/cocomate/hero-mobile-bg.png')] bg-cover bg-center bg-no-repeat pt-[min(112.79vw,485px)] md:hidden">
       <Image
         alt="cocomate"
         className="animate__animated animate__fadeInDown h-[min(11.63vw,49px)] w-[min(66.98vw,288px)]"

@@ -8,7 +8,7 @@ import { cn } from "src/lib/utils";
 export function ChatMobile() {
   const lang = useLang();
   return (
-    <div className={`flex h-[min(146.28vw,629px)] w-full flex-col items-center justify-start ${lang === LANGUAGES.EN ? 'bg-[url("/assets/cocomate/chat-mobile-en.jpeg")]' : 'bg-[url("/assets/cocomate/chat-mobile-zh.jpg")]'} bg-cover bg-center bg-no-repeat  ${lang === LANGUAGES.EN ? "pt-[min(11.16vw,28px)]" : "pt-[min(11.16vw,48px)]"} sm:hidden`}>
+    <div className={`flex h-[min(146.28vw,629px)] w-full flex-col items-center justify-start ${lang === LANGUAGES.EN ? 'bg-[url("/assets/cocomate/chat-mobile-en.jpeg")]' : 'bg-[url("/assets/cocomate/chat-mobile-zh.jpg")]'} bg-cover bg-center bg-no-repeat  ${lang === LANGUAGES.EN ? "pt-[min(11.16vw,28px)]" : "pt-[min(11.16vw,48px)]"} md:hidden`}>
       <div className={cn("text-[min(18.14vw,78px)] font-normal leading-[1.28] text-white", { "text-[min(16.14vw,70px)]": lang === LANGUAGES.EN })}>
         <MagicWords
           delay={0.05}

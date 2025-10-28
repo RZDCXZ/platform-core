@@ -73,7 +73,7 @@ export function CharacterMobile() {
   if (typeof window === "undefined" || !mounted) return null;
   return (
     <div
-      className="flex h-[calc(var(--banner-scale)_*_606px)] w-full items-center justify-center overflow-hidden bg-white text-black sm:hidden"
+      className="flex h-[calc(var(--banner-scale)_*_606px)] w-full items-center justify-center overflow-hidden bg-white text-black md:hidden"
       id="cocomate-character"
       style={
         {

@@ -78,7 +78,7 @@ export function HomeCommentWithMobile({
   const { selectedIndex, scrollSnaps } = useDotButton(emblaApi);
 
   return (
-    <div className="block sm:hidden">
+    <div className="block md:hidden">
       <div className="flex h-[50vh] flex-col items-center justify-start overflow-hidden bg-white">
         <div className="mb-[1.5em] text-center font-bold">
           {lang === LANGUAGES.EN ? (

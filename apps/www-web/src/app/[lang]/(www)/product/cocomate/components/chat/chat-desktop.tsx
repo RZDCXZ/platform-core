@@ -11,7 +11,7 @@ export function ChatDesktop() {
   const lang = useLang();
   const { setIsShow, isShow } = useShopDialog();
   return (
-    <div className={cn("relative hidden w-full bg-[#9E8058] sm:block", { "!bg-[#9a7352]": lang === LANGUAGES.EN })}>
+    <div className={cn("relative hidden w-full bg-[#9E8058] md:block", { "!bg-[#9a7352]": lang === LANGUAGES.EN })}>
       <div
         className={`mx-auto flex h-[min(45.31vw,870px)] w-full max-w-[1920px] flex-col items-start justify-start bg-cover bg-center bg-no-repeat pl-[min(23.80vw,457px)] pt-[min(6.09vw,117px)] ${lang === LANGUAGES.EN
           ? "bg-[url('/assets/cocomate/chat-desktop-en.jpeg')] !pl-[min(19.20vw,376px)] !pt-[min(4.09vw,117px)]"

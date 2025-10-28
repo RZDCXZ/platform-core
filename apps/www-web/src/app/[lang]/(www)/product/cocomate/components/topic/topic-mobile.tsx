@@ -8,7 +8,7 @@ import { cn } from "src/lib/utils";
 export function TopicMobile() {
   const lang = useLang();
   return (
-    <div className={cn("flex h-[min(155.58vw,669px)] w-full flex-col items-center justify-start bg-[url('/assets/cocomate/topic-mobile-bg.jpg')] bg-cover bg-center bg-no-repeat pt-[min(10.47vw,45px)] sm:hidden", { "pt-[min(12.47vw,50px)]": lang === LANGUAGES.EN })}>
+    <div className={cn("flex h-[min(155.58vw,669px)] w-full flex-col items-center justify-start bg-[url('/assets/cocomate/topic-mobile-bg.jpg')] bg-cover bg-center bg-no-repeat pt-[min(10.47vw,45px)] md:hidden", { "pt-[min(12.47vw,50px)]": lang === LANGUAGES.EN })}>
       <div className="text-[min(15.81vw,68px)] leading-[1.28]">
         <MagicWords
           delay={0.05}

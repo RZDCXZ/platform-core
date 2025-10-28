@@ -11,7 +11,7 @@ export function NetworkMobile() {
   const imageUrl = lang === LANGUAGES.EN ? "/assets/cocomate/network-mobile-en.png" : "/assets/cocomate/network-mobile-zh.png";
 
   return (
-    <div className="flex w-full flex-col items-center justify-center py-[min(18.60vw,80px)] sm:hidden">
+    <div className="flex w-full flex-col items-center justify-center py-[min(18.60vw,80px)] md:hidden">
       <div className="mb-[min(1.86vw,8px)] text-[min(6.98vw,30px)] font-bold leading-[min(9.3vw,40px)] text-black">
         <MagicWords
           delay={0.05}

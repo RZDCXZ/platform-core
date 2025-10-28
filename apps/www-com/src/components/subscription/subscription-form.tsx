@@ -57,7 +57,7 @@ export function SubscribeForm({
       <div className="customDesktop:mb-[18px] relative mb-[8px] flex w-full items-center">
         <input
           className={`w-full ${!dialog ? "customDesktop:h-[102px] h-[60px]" : "h-[54px]"
-            } sm:rounded-[15px] rounded-[5.62px] border border-[#CBCBCB] text-center text-gray-700 placeholder:text-center placeholder:font-normal placeholder:text-[#999999] focus:ring-2 focus:ring-[#2CADE4] ${lang === LANGUAGES.EN ? "placeholder:italic" : ""}`}
+            } md:rounded-[15px] rounded-[5.62px] border border-[#CBCBCB] text-center text-gray-700 placeholder:text-center placeholder:font-normal placeholder:text-[#999999] focus:ring-2 focus:ring-[#2CADE4] ${lang === LANGUAGES.EN ? "placeholder:italic" : ""}`}
           placeholder={emailPlaceholder}
           style={{
             fontSize,
@@ -88,7 +88,7 @@ export function SubscribeForm({
       </div>
       <button
         className={`w-full ${!dialog ? "customDesktop:h-[102px] h-[60px]" : "h-[54px]"
-          } !bg-[#2CADE4] sm:rounded-[15px] rounded-[5.62px] text-center font-medium text-white`}
+          } !bg-[#2CADE4] md:rounded-[15px] rounded-[5.62px] text-center font-medium text-white`}
         disabled={!formState.isValid}
         style={{
           fontSize,

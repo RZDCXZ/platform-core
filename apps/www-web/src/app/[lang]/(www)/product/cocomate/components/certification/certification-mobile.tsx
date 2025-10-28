@@ -8,7 +8,7 @@ export function CertificationMobile() {
   const imageUrl = "/assets/cocomate/certification-mobile-zh.png";
 
   return (
-    <div className="flex w-full flex-col items-center justify-center sm:hidden">
+    <div className="flex w-full flex-col items-center justify-center md:hidden">
       <div className="mb-[min(5.58vw,24px)] text-[min(6.98vw,30px)] font-bold leading-[min(9.3vw,40px)] text-black">
         <MagicWords
           delay={0.05}

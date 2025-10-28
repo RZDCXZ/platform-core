@@ -12,7 +12,7 @@ export function ApplicationMobile() {
   const imageUrl = `/assets/application/application-mobile-${lang}.png`;
 
   return (
-    <div className="bg-linear-to-b flex w-full flex-col items-center justify-center from-[#F8E892] to-[#FFF] pb-[min(20.93vw,90px)] pt-[min(14.88vw,64px)] sm:hidden">
+    <div className="bg-linear-to-b flex w-full flex-col items-center justify-center from-[#F8E892] to-[#FFF] pb-[min(20.93vw,90px)] pt-[min(14.88vw,64px)] md:hidden">
       <div className="mb-[min(5.58vw,24px)] text-[min(6.98vw,30px)] font-bold leading-[min(9.3vw,40px)] text-black">
         <MagicWords
           delay={0.05}

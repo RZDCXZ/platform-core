@@ -10,7 +10,7 @@ export function SafetyDesktop() {
   const imageUrl = lang === LANGUAGES.EN ? "/assets/cocomate/safety-desktop-en.png" : "/assets/cocomate/safety-desktop-zh.png";
 
   return (
-    <div className="mx-auto hidden w-full max-w-[1920px] flex-col items-center justify-center py-[min(6.25vw,120px)] sm:flex">
+    <div className="mx-auto hidden w-full max-w-[1920px] flex-col items-center justify-center py-[min(6.25vw,120px)] md:flex">
       <div className="text-bold mb-[min(1.25vw,24px)] text-black">
         <div className="text-[min(2.81vw,54px)] leading-[min(3.44vw,66px)]">
           <MagicWords

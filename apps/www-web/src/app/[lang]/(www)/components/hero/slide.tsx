@@ -170,7 +170,7 @@ export function Slide({
           onClick={scrollPrev}
           aria-label="上一张"
           className={
-            "absolute sm:left-[12%] left-6 sm:top-[40%] top-1/2 z-10 flex size-20 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white shadow transition-opacity " +
+            "absolute md:left-[12%] left-6 md:top-[40%] top-1/2 z-10 flex size-20 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white shadow transition-opacity " +
             (showControls ? "opacity-100" : "pointer-events-none opacity-0")
           }
           style={{
@@ -188,7 +188,7 @@ export function Slide({
           onClick={scrollNext}
           aria-label="下一张"
           className={
-            "absolute sm:right-[12%] right-6 sm:top-[40%] top-1/2 z-10 flex size-20 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white shadow transition-opacity " +
+            "absolute md:right-[12%] right-6 md:top-[40%] top-1/2 z-10 flex size-20 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white shadow transition-opacity " +
             (showControls ? "opacity-100" : "pointer-events-none opacity-0")
           }
           style={{
