@@ -495,9 +495,21 @@ export class PodService {
       const existingMember = existingMembers[0];
 
       // 如果状态不是 NOT_JOINED，则报错
-      if (existingMember.status !== MemberStatusEnum.NOT_JOINED) {
+      if (existingMember.status == MemberStatusEnum.JOINED) {
         throw new PreconditionFailedException({
-          code: errCodes.POD_MEMBER_STATUS_ERROR,
+          code: errCodes.POD_MEMBER_ALREADY_JOINED,
+          message: `Cannot join pod. Member status is ${existingMember.status}.`,
+          details: [
+            {
+              field: "status",
+              message: `Cannot join pod. Member status is ${existingMember.status}`,
+            },
+          ],
+        });
+      }
+      if (existingMember.status == MemberStatusEnum.PENDING_JOIN) {
+        throw new PreconditionFailedException({
+          code: errCodes.POD_MEMBER_ALREADY_APPLIED,
           message: `Cannot join pod. Member status is ${existingMember.status}.`,
           details: [
             {
