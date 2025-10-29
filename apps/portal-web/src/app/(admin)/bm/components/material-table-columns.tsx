@@ -93,6 +93,7 @@ export const useMaterialColumns = () => {
         cell: ({ row, table }) => (
           <EditableCellUploader
             editorProps={{
+              className: "!gap-0",
               layout: {
                 readonly: isArchivedMode,
               },

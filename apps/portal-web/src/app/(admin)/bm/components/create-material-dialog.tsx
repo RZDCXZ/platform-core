@@ -23,7 +23,7 @@ import {
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
 import dayjs from "@/dayjs-config";
-import { materialTypeOptions } from "@/features/material/dto";
+import { materialTypeTreeOptions } from "@/features/material/dto";
 import { useToast } from "@/hooks/use-toast";
 
 export function CreateMaterialDialog() {
@@ -153,8 +153,8 @@ export function CreateMaterialDialog() {
                   name="type"
                   placeholder="请选择"
                   control={createForm.control}
-                  options={materialTypeOptions}
-                  searchAble
+                  options={materialTypeTreeOptions}
+                  treeMode
                 />
                 <FormInput
                   label="物料号"

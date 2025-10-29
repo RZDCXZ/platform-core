@@ -224,3 +224,37 @@ export const materialTypeOptions = Object.keys(materialTypeText).map(
     value,
   }),
 );
+
+// 生成树结构的物料类型
+export const getMaterialTypeTreeOptions = () => {
+  const treeOptions: Array<{
+    label: string;
+    value: string;
+    children: Array<{ label: string; value: string }>;
+  }> = [];
+  // 遍历所有大类
+Object.entries(materialCategoryText).forEach(
+    ([categoryKey, categoryLabel]) => {
+      const children: Array<{ label: string; value: string }> = [];
+      // 找到属于当前大类的所有小类
+   Object.entries(materialTypeText).forEach(([typeKey, typeLabel]) => {
+        if (typeKey.startsWith(categoryKey)) {
+          children.push({
+            label: typeLabel,
+            value: typeKey,
+          });
+        }
+      });
+      // 只有当存在子项时才添加到大类中
+      if (children.length > 0) {
+        treeOptions.push({
+          label: categoryLabel,
+          value: categoryKey,
+          children,
+        });
+      }
+    },
+  );
+  return treeOptions;
+};
+export const materialTypeTreeOptions = getMaterialTypeTreeOptions();

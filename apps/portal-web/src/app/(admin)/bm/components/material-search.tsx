@@ -7,7 +7,7 @@ import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { searchFormInputClassName } from "@/components/forms/input/class";
 import { SearchForm } from "@/components/search-form";
-import { FormTypeSelect } from "@/features/material/react";
+import { materialTypeTreeOptions } from "@/features/material";
 import { generateQueryString } from "@/helpers/search";
 
 export function MaterialSearch() {
@@ -47,12 +47,15 @@ export function MaterialSearch() {
       label: "分类",
       name: "type",
       renderComponent: (
-        <FormTypeSelect
+        <FormCombobox
           control={filterForm.control}
           name="type"
           placeholder="请选择"
           allowClear
           classNames="border-0 p-0"
+          options={materialTypeTreeOptions}
+          treeMode
+          popoverClassName="min-w-[310px]"
         />
       ),
     },
