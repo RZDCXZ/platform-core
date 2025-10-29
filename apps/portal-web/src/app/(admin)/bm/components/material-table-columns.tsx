@@ -15,10 +15,11 @@ import {
   createColumnHelper,
   EditableCellCombobox,
   EditableCellTextarea,
-  EditableCellUploader,
+  EditableCellUpload,
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import { FilePreview } from "@/components/file-preview";
 import { TextTruncate } from "@/components/text-truncate";
 import dayjs from "@/dayjs-config";
 import type { Material } from "@/features/material";
@@ -90,25 +91,39 @@ export const useMaterialColumns = () => {
         id: "picture",
         header: "物料图片",
         meta: { tabs: ["base-info", "resource", "sub-material"] },
-        cell: ({ row, table }) => (
-          <EditableCellUploader
-            editorProps={{
-              className: "!gap-0",
-              layout: {
-                readonly: isArchivedMode,
-              },
-              upload: {
-                uploadDir: uploadPaths.material.picture(row.original.id),
-              },
-            }}
-            columnId="picture"
-            rowIndex={row.index}
-            schema={editMaterialSchema.shape.picture}
-            table={table}
-            updateField={handleUpdateMaterial}
-            value={row.original.picture}
-          />
-        ),
+        cell: ({ row, table }) =>
+          isArchivedMode ? (
+            row.original.picture ? (
+              <FilePreview
+                file={row.original.picture}
+                className="size-11 rounded"
+              />
+            ) : (
+              <div className="text-muted-foreground">-</div>
+            )
+          ) : (
+            <EditableCellUpload
+              columnId="picture"
+              editorProps={{
+                accept: "image/*",
+                defaultFiles: row.original.picture
+                  ? [row.original.picture]
+                  : [],
+                multiple: false,
+                maxFiles: 1,
+                dir: uploadPaths.material.picture(row.original.id),
+              }}
+              rowIndex={row.index}
+              schema={editMaterialSchema.shape.picture}
+              table={table}
+              updateField={handleUpdateMaterial}
+              uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
+              uploadItemClassName="w-11 h-11 rounded border-0"
+              uploadItemPreviewClassName="rounded"
+              iconClassName="size-3"
+              overlayClassName="rounded"
+            />
+          ),
       }),
       columnHelper.accessor((row) => row.type, {
         id: "type",
