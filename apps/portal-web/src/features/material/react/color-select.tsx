@@ -20,6 +20,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { cn } from "@/lib/utils";
 
 import { colorOptions, toColorName, toColorValue } from "../dto";
 import { MaterialColor } from "../type";
@@ -35,11 +36,13 @@ export const renderColorDisplay = (
   return (
     <div className="flex items-center gap-2">
       <div
-        className="size-4 flex-shrink-0 rounded-sm"
+        className={cn("size-4 flex-shrink-0 rounded-sm", {
+          "hidden": !toColorValue(colorCode as MaterialColor),
+        })}
         style={{
           background: toColorValue(colorCode as MaterialColor),
           border:
-            colorCode === "A" || colorCode === "W"
+            colorCode === "W"
               ? "1px solid rgba(30,35,40,0.2)"
               : undefined,
         }}
@@ -53,11 +56,13 @@ export const renderColorDisplay = (
 export const renderColorOption = (option: ControlledComboboxOption) => (
   <div className="flex items-center gap-1">
     <div
-      className="size-4 flex-shrink-0 rounded-sm"
+      className={cn("size-4 flex-shrink-0 rounded-sm", {
+        "hidden": !option.color,
+      })}
       style={{
         background: option.color,
         border:
-          option.value === "A" || option.value === "W"
+          option.value === "W"
             ? "1px solid rgba(30,35,40,0.2)"
             : undefined,
       }}

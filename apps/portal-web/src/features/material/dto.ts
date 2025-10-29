@@ -46,7 +46,7 @@ const colorName: Record<MaterialColor, string> = {
 };
 
 const colorValue: Record<MaterialColor, string> = {
-  A: "#FFFFFF", // 未指定用白色
+  A: "", // 未指定
   B: "#000000", // 黑色
   C: "#f5222d", // 红色
   D: "#ff7a45", // 橙红
