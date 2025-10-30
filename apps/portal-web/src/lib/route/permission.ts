@@ -224,15 +224,10 @@ export const permissions = {
     },
     supplier: {
       view: "bm:supplier:view",
-      create: "bm:supplier:create",
-      edit: "bm:supplier:edit",
-      delete: "bm:supplier:delete",
+      manage: "bm:supplier:manage",
     },
     materialArchived: {
       view: "bm:materialArchived:view",
-      edit: "bm:materialArchived:edit",
-      create: "bm:materialArchived:create",
-      delete: "bm:materialArchived:delete",
       restore: "bm:materialArchived:restore",
     },
   },
@@ -526,25 +521,13 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.bm:viewer",
   ],
   [permissions.bm.material.edit]: ["pt:hvv.bm:admin", "pt:hvv.bm:editor"],
-  [permissions.bm.material.create]: ["pt:hvv.bm:admin", "pt:hvv.bm:editor"],
-  [permissions.bm.material.delete]: ["pt:hvv.bm:admin", "pt:hvv.bm:editor"],
+  [permissions.bm.material.create]: ["pt:hvv.bm:admin"],
+  [permissions.bm.material.delete]: ["pt:hvv.bm:admin"],
   [permissions.bm.material.archive]: ["pt:hvv.bm:admin"],
   [permissions.bm.materialArchived.view]: [
     "pt:hvv.bm:admin",
     "pt:hvv.bm:editor",
     "pt:hvv.bm:viewer",
-  ],
-  [permissions.bm.materialArchived.edit]: [
-    "pt:hvv.bm:admin",
-    "pt:hvv.bm:editor",
-  ],
-  [permissions.bm.materialArchived.create]: [
-    "pt:hvv.bm:admin",
-    "pt:hvv.bm:editor",
-  ],
-  [permissions.bm.materialArchived.delete]: [
-    "pt:hvv.bm:admin",
-    "pt:hvv.bm:editor",
   ],
   [permissions.bm.materialArchived.restore]: ["pt:hvv.bm:admin"],
   [permissions.bm.supplier.view]: [
@@ -552,9 +535,7 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.bm:editor",
     "pt:hvv.bm:viewer",
   ],
-  [permissions.bm.supplier.create]: ["pt:hvv.bm:admin", "pt:hvv.bm:editor"],
-  [permissions.bm.supplier.edit]: ["pt:hvv.bm:admin", "pt:hvv.bm:editor"],
-  [permissions.bm.supplier.delete]: ["pt:hvv.bm:admin", "pt:hvv.bm:editor"],
+  [permissions.bm.supplier.manage]: ["pt:hvv.bm:admin", "pt:hvv.bm:editor"],
 };
 //角色
 export const superAdminRoles = ["pt:hvv:admin"];

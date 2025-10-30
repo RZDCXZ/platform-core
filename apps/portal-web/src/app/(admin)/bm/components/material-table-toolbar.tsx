@@ -70,7 +70,9 @@ export function MaterialTableToolbar({
               导入物料
             </Button>
           </PermissionGuard>
-          <PermissionGuard requiredPermissions={[permissions.bm.material.view]}>
+          <PermissionGuard
+            requiredPermissions={[permissions.bm.supplier.manage]}
+          >
             <Button
               className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
               onClick={() => {
