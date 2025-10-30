@@ -63,9 +63,10 @@ import {
   VdFamilyMember,
   VirtualDevice,
 } from "./entities/virtual-device.entity";
+import { VirtualDeviceComplianceService } from "./virtual-device-compliance.service";
 import { VirtualDeviceService } from "./virtual-device.service";
 
-import type { Response } from "express";
+import type { Request , Response } from "express";
 
 @ApiTags("virtual-devices")
 @ApiBearerAuth()
@@ -77,6 +78,7 @@ export class VirtualDeviceController {
     private characterService: CharacterService,
     private chatTopicService: ChatTopicService,
     private deviceLogService: DeviceLogService,
+    private complianceService: VirtualDeviceComplianceService,
   ) {}
 
   /**
@@ -92,9 +94,19 @@ export class VirtualDeviceController {
   @LogRecord({ type: DeviceLogType.VD_CREATED })
   async create(
     @Body() createDto: CreateVirtualDeviceDto,
+    @Req() req: Request,
     @Res() res: Response,
   ) {
     const data = await this.virtualDeviceService.create(createDto);
+
+    // 只有来自 palapp 的请求才需要合规检查
+    const source = req.headers["x-source"] || req.headers["X-Source"];
+    if (source === "palapp") {
+      await this.complianceService.triggerComplianceCheck(
+        data.id,
+        createDto,
+      );
+    }
     const deviceLogContext: Omit<
       CreateDeviceLogVdCreatedDto,
       "userId" | "source"
@@ -229,6 +241,7 @@ export class VirtualDeviceController {
   async update(
     @Param("virtualDeviceId") virtualDeviceId: string,
     @Body() updateDto: UpdateVirtualDeviceDto,
+    @Req() req: Request,
     @Res() res: Response,
   ) {
     const vdOrigin = await this.virtualDeviceService.get(virtualDeviceId);
@@ -248,6 +261,15 @@ export class VirtualDeviceController {
       virtualDeviceId,
       updateDto,
     );
+
+    // 只有来自 palapp 的请求才需要合规检查
+    const source = req.headers["x-source"] || req.headers["X-Source"];
+    if (source === "palapp") {
+      await this.complianceService.triggerComplianceCheck(
+        virtualDeviceId,
+        updateDto,
+      );
+    }
 
     // 检查 virtualDevice 是否已经绑定了角色
     if (

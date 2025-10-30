@@ -3,13 +3,16 @@ import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
 import { AiotClientModule } from "src/aiot-client";
-import { CRON_DEVICE_LOG_BACKUP } from "src/config/constants";
+import { CRON_DEVICE_LOG_BACKUP, JOB_COMPLIANCE_CHECK_DEVICE_LOG } from "src/config/constants";
+import { RedisModule } from "src/redis";
 import { RedisLruModule } from "src/redis-lru";
 import { UserModule } from "src/user";
 
 import { DeviceLogBackupProcessor } from "./device-log-backup.processor";
 import { DeviceLogBackupScheduleService } from "./device-log-backup.schedule.service";
 import { DeviceLogBackupService } from "./device-log-backup.service";
+import { DeviceLogComplianceProcessor } from "./device-log-compliance.processor";
+import { DeviceLogComplianceService } from "./device-log-compliance.service";
 import { DeviceLogController } from "./device-log.controller";
 import { DeviceLogService } from "./device-log.service";
 import {
@@ -33,8 +36,21 @@ import { DeviceLog, DeviceLogSchema } from "./entities/device-log.entity";
     UserModule,
     AiotClientModule,
     RedisLruModule,
+    RedisModule,
     BullModule.registerQueue({
       name: CRON_DEVICE_LOG_BACKUP,
+    }),
+    BullModule.registerQueue({
+      name: JOB_COMPLIANCE_CHECK_DEVICE_LOG,
+      defaultJobOptions: {
+        removeOnComplete: 100,
+        removeOnFail: 50,
+        attempts: 3,
+        backoff: {
+          type: "exponential",
+          delay: 5000,
+        },
+      },
     }),
   ],
   controllers: [DeviceLogController],
@@ -43,7 +59,9 @@ import { DeviceLog, DeviceLogSchema } from "./entities/device-log.entity";
     DeviceLogBackupService,
     DeviceLogBackupScheduleService,
     DeviceLogBackupProcessor,
+    DeviceLogComplianceService,
+    DeviceLogComplianceProcessor,
   ],
-  exports: [DeviceLogService, DeviceLogBackupService],
+  exports: [DeviceLogService, DeviceLogBackupService, DeviceLogComplianceService],
 })
 export class DeviceLogModule {}

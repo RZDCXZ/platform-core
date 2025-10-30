@@ -146,4 +146,21 @@ export const settings = env({
   push: {
     endpoint: "http://localhost:9532",
   },
+  compliance: {
+    enabled: false,
+    debug: false,
+    mock: true,
+    window: {
+      user: {
+        maxResources: 5,
+        maxWindowTime: 30000, // 30秒
+      },
+    },
+    volc: {
+      accessKeyId: "your_access_key",
+      secretKey: "your_secret_key",
+      appId: "your_app_id",
+      accountId: "your_account_id",
+    },
+  },
 });

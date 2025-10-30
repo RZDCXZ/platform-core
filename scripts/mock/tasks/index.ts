@@ -38,6 +38,8 @@ import { cookOrders } from "./pal/order";
 import { cookPayments } from "./pal/payment";
 import { cookPlans } from "./pal/plan";
 import { cookPodcasts } from "./pal/podcast";
+import { cookPods } from "./pal/pod";
+import { cookPodMembers } from "./pal/pod-member";
 import { cookPresetPrompts } from "./pal/preset-prompt";
 import { cookReports } from "./pal/report";
 import { cookSubscriptions } from "./pal/subscription";
@@ -248,6 +250,16 @@ export const taskList: TaskType[] = [
     id: "init-virtual-devices",
     name: "初始化虚拟设备",
     handle: cookVirtualDevices,
+  },
+  {
+    id: "init-pods",
+    name: "初始化泡泡屋",
+    handle: cookPods,
+  },
+  {
+    id: "init-pod-members",
+    name: "初始化泡泡屋成员",
+    handle: cookPodMembers,
   },
   {
     id: "init-achievement-progress",

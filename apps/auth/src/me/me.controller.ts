@@ -76,6 +76,7 @@ import {
 } from "./dto/update-phone-email.dto";
 import { VerifyIdentityDto } from "./dto/verify-identity.dto";
 import { MyInfo } from "./entities/my-info.entity";
+import { UserComplianceService } from "./user-compliance.service";
 
 const LOGIN_SESSION_EXPIRES_IN = "7d";
 const LOGIN_TOKEN_EXPIRES_IN = "1d";
@@ -101,6 +102,7 @@ export class MeController {
     private jwtService: JwtService,
     private readonly verifyIdentityService: VerifyIdentityService,
     private readonly phoneQuickAuthService: PhoneQuickAuthService,
+    private readonly complianceService: UserComplianceService,
   ) {}
 
   private async sessionForLogon(
@@ -184,6 +186,13 @@ export class MeController {
     @Body() updateDto: UpdateMyInfoDto,
   ) {
     await this.userService.update(req.user.subject, updateDto);
+
+    // 触发合规检查
+    await this.complianceService.triggerComplianceCheck(
+      req.user.subject,
+      updateDto,
+    );
+
     const me = await this.userService.findByIdWithPassword(req.user.subject);
     assertUser(me);
     return {

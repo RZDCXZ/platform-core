@@ -20,6 +20,7 @@ import { sortFilterByIndex } from "src/lib/sort";
 import { UserService } from "src/user";
 import { PalUser } from "src/user/entities/user.entity";
 
+import { DeviceLogComplianceService } from "./device-log-compliance.service";
 import { CreateDeviceLogDto } from "./dto/create-device-log.dto";
 import {
   ListDeviceLogByTimelineQuery,
@@ -37,6 +38,7 @@ import {
   DEVICE_LOG_INDEX,
   DeviceLog,
   DeviceLogDocument,
+  DeviceLogType,
 } from "./entities/device-log.entity";
 import { MaximumHeap, MinimumHeap } from "./utilities/heap";
 import { SerialNumber } from "./utilities/sn";
@@ -57,6 +59,7 @@ export class DeviceLogService {
     private readonly deviceLogBackupModel: Model<DeviceLogBackupDocument>,
     @Inject("REDIS_LRU_CLIENT")
     private readonly redisLruClient: RedisClientType,
+    private readonly complianceService: DeviceLogComplianceService,
   ) {}
 
   async getSeriesNoOfGears(gearIds: string[]) {
@@ -99,7 +102,20 @@ export class DeviceLogService {
       userScope: user?.scope,
       deviceSeries,
     });
-    return await createdDeviceLog.save();
+    const savedDeviceLog = await createdDeviceLog.save();
+
+    // 触发合规检查（对特定类型的设备日志进行检查）
+    if(
+      savedDeviceLog.type === DeviceLogType.AIOT_INPUT_MESSAGE ||
+      savedDeviceLog.type === DeviceLogType.AITO_OUTPUT_MESSAGE
+    ){
+      await this.complianceService.triggerComplianceCheck(
+        savedDeviceLog.id,
+        createDto,
+      );
+    }
+
+    return savedDeviceLog;
   }
 
   async count(query: ListDeviceLogQuery): Promise<number> {

@@ -10,6 +10,7 @@ import {
   Patch,
   Post,
   Query,
+  Req,
   Res,
 } from "@nestjs/common";
 import {
@@ -20,7 +21,7 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
-import { Response } from "express";
+import { Request, Response } from "express";
 
 import { errCodes } from "src/common";
 
@@ -29,13 +30,17 @@ import { ListPodMemberQuery } from "./dto/list-pod-member.dto";
 import { RecentInviteListQuery } from "./dto/recent-invite-list.dto";
 import { UpdatePodMemberDto } from "./dto/update-pod-member.dto";
 import { PodMember } from "./entities/pod-member.entity";
+import { PodMemberComplianceService } from "./pod-member-compliance.service";
 import { PodMemberService } from "./pod-member.service";
 
 @ApiTags("pod-members")
 @ApiBearerAuth()
 @Controller("pod-members")
 export class PodMemberController {
-  constructor(private readonly podMemberService: PodMemberService) {}
+  constructor(
+    private readonly podMemberService: PodMemberService,
+    private readonly complianceService: PodMemberComplianceService,
+  ) {}
 
   /**
    * Create PodMember
@@ -46,8 +51,21 @@ export class PodMemberController {
     type: PodMember,
   })
   @Post()
-  async create(@Body() createDto: CreatePodMemberDto) {
+  async create(
+    @Body() createDto: CreatePodMemberDto,
+    @Req() req: Request,
+  ) {
     const podMember = await this.podMemberService.create(createDto);
+
+    // 只有来自 palapp 的请求才需要合规检查
+    const source = req.headers["x-source"] || req.headers["X-Source"];
+    if (source === "palapp") {
+      await this.complianceService.triggerComplianceCheck(
+        podMember.id,
+        createDto,
+      );
+    }
+
     return podMember;
   }
 
@@ -123,8 +141,33 @@ export class PodMemberController {
   async update(
     @Param("memberId") memberId: string,
     @Body() updateDto: UpdatePodMemberDto,
+    @Req() req: Request,
   ) {
-    return await this.podMemberService.update(memberId, updateDto);
+    const podMemberOrigin = await this.podMemberService.get(memberId);
+    if (!podMemberOrigin)
+      throw new NotFoundException({
+        code: errCodes.POD_MEMBER_NOT_FOUND,
+        message: `PodMember ${memberId} not found.`,
+        details: [
+          {
+            field: "memberId",
+            message: `PodMember ${memberId} not found.`,
+          },
+        ],
+      });
+
+    const podMemberUpdated = await this.podMemberService.update(memberId, updateDto);
+
+    // 只有来自 palapp 的请求才需要合规检查
+    const source = req.headers["x-source"] || req.headers["X-Source"];
+    if (source === "palapp") {
+      await this.complianceService.triggerComplianceCheck(
+        podMemberUpdated.id,
+        updateDto,
+      );
+    }
+
+    return podMemberUpdated;
   }
 
   /**
