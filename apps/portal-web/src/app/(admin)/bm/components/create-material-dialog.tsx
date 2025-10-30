@@ -41,7 +41,7 @@ export function CreateMaterialDialog() {
       name: "",
       type: undefined,
       week: undefined,
-      code: undefined,
+      code: "",
     },
   });
 
