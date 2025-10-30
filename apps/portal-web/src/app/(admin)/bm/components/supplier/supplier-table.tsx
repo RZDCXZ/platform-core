@@ -11,7 +11,7 @@ import { useSupplier } from "./use-supplier";
 export function SupplierTable() {
   // 权限检查
   const { hasPermission: canEdit } = usePermission({
-    requiredPermissions: [permissions.bm.supplier.edit],
+    requiredPermissions: [permissions.bm.supplier.manage],
   });
   const { suppliers, loading } = useSupplier();
   const { columns } = useSupplierColumns();

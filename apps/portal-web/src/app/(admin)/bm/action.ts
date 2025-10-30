@@ -25,9 +25,11 @@ import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
 export const createMaterialAction = makeAction(
-  async (data: CreateMaterialDto) => {
+  async (data: CreateMaterialDto, shouldRevalidate = true) => {
     const created = await createMaterial(data);
-    revalidatePath(routes.apps.bm.material.path, "layout");
+    if (shouldRevalidate) {
+      revalidatePath(routes.apps.bm.material.path, "layout");
+    }
     return created;
   },
   {

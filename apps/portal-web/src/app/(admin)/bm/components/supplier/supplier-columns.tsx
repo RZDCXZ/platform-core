@@ -21,7 +21,7 @@ const columnHelper = createColumnHelper<Supplier>();
 export const useSupplierColumns = () => {
   const { showDeleteConfirm } = useSupplier();
   const { hasPermission: canDelete } = usePermission({
-    requiredPermissions: [permissions.bm.supplier.delete],
+    requiredPermissions: [permissions.bm.supplier.manage],
   });
 
   const { handleUpdateSupplier } = useSupplier();
@@ -63,7 +63,7 @@ export const useSupplierColumns = () => {
                     label: "删除",
                     icon: Trash2,
                     className: "text-error/70!",
-                    permissions: [permissions.bm.supplier.delete],
+                    permissions: [permissions.bm.supplier.manage],
                     handler: (supplier: Supplier) => {
                       showDeleteConfirm(supplier);
                     },

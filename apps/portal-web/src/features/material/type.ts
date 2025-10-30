@@ -157,7 +157,7 @@ export interface CreateMaterialDto {
   name: string;
   type: MaterialType;
   code?: string;
-  week?: Date;
+  week: Date;
 }
 
 export interface UpdateBomDto {

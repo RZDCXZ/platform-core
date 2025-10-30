@@ -35,7 +35,7 @@ export const createSupplierAction = makeAction(
     return res;
   },
   {
-    permission: { requiredPermissions: [permissions.bm.supplier.create] },
+    permission: { requiredPermissions: [permissions.bm.supplier.manage] },
     customErrorCodes: supplierErrCodes,
   },
 );
@@ -49,7 +49,7 @@ export const deleteSupplierAction = makeAction(
     return { success: true };
   },
   {
-    permission: { requiredPermissions: [permissions.bm.supplier.delete] },
+    permission: { requiredPermissions: [permissions.bm.supplier.manage] },
   },
 );
 
@@ -62,7 +62,7 @@ export const updateSupplierAction = makeAction(
     return res;
   },
   {
-    permission: { requiredPermissions: [permissions.bm.supplier.edit] },
+    permission: { requiredPermissions: [permissions.bm.supplier.manage] },
     customErrorCodes: supplierErrCodes,
   },
 );

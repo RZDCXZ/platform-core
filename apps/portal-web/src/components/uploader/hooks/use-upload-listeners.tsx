@@ -98,13 +98,54 @@ export const useUploadListeners = (
       }
     }
 
-    // 处理通过数量限制检查的文件
+    // 处理通过数量限制检查的文件，并执行其他校验
     for (const item of validItems) {
       const existingFileInfo = findFileInfoByItem(item);
 
       if (!existingFileInfo) {
         // 创建新的文件信息
         const fileInfo = await createFileInfoFromItem(item);
+        const file = item.file as File;
+        let validationPassed = true;
+        let validationError: string | undefined;
+
+        // 执行内置校验（如果有相关配置）
+        if (maxFileSize !== undefined || minFileSize !== undefined || accept) {
+          const builtinResult = validateBuiltinRules(file, {
+            maxSize: maxFileSize,
+            minSize: minFileSize,
+            accept,
+          });
+
+          if (!builtinResult.valid) {
+            validationPassed = false;
+            validationError = builtinResult.error;
+          }
+        }
+
+        // 执行自定义校验（只有内置校验通过时才执行）
+        if (validationPassed && validator) {
+          const validationResult = await validateFile(file, validator);
+          if (!validationResult.valid) {
+            validationPassed = false;
+            validationError = validationResult.error;
+          }
+        }
+
+        // 如果校验失败，标记文件状态为错误并阻止上传
+        if (!validationPassed) {
+          fileInfo.status = FileUploadStatus.ERROR;
+          fileInfo.error = validationError;
+
+          // 标记为校验失败的文件
+          validationFailedFilesRef.current.add(fileInfo.id);
+
+          // 阻止该文件上传
+          uploady.abort(item.id);
+
+          // 触发校验失败回调
+          callbacks?.onValidationFailed?.(fileInfo, validationError!);
+        }
 
         // 如果有替换目标ID，则为新文件设置该ID，并使用替换模式添加
         if (replaceTargetId && setReplaceTargetId && itemIdToReplaceIdRef) {
@@ -176,7 +217,7 @@ export const useUploadListeners = (
     }, 100);
   });
 
-  // 监听单个文件开始上传，在此处执行校验
+  // 监听单个文件开始上传
   useItemStartListener(async (item) => {
     let fileInfo = findFileInfoByItem(item);
     if (!fileInfo) {
@@ -184,71 +225,12 @@ export const useUploadListeners = (
       fileInfo = await createFileInfoFromItem(item);
     }
 
-    const file = item.file as File;
-
-    // 首先执行内置校验（如果有相关配置）
-    if (maxFileSize !== undefined || minFileSize !== undefined || accept) {
-      const builtinResult = validateBuiltinRules(file, {
-        maxSize: maxFileSize,
-        minSize: minFileSize,
-        accept,
-      });
-
-      if (!builtinResult.valid) {
-        // 立即标记为校验失败的文件
-        validationFailedFilesRef.current.add(fileInfo.id);
-
-        // 内置校验失败，文件信息标记为校验失败
-        updateFileStatus(fileInfo.id, {
-          status: FileUploadStatus.ERROR,
-          error: builtinResult.error,
-        });
-
-        // 触发校验失败回调
-        callbacks?.onValidationFailed?.(
-          {
-            ...fileInfo,
-            status: FileUploadStatus.ERROR,
-            error: builtinResult.error
-          },
-          builtinResult.error!
-        );
-
-        // 返回 false 阻止上传
-        return false;
-      }
+    // 检查是否是校验失败的文件，如果是则阻止上传
+    if (validationFailedFilesRef.current.has(fileInfo.id)) {
+      return false;
     }
 
-    // 然后执行自定义校验
-    if (validator) {
-      const validationResult = await validateFile(file, validator);
-
-      if (!validationResult.valid) {
-        // 立即标记为校验失败的文件
-        validationFailedFilesRef.current.add(fileInfo.id);
-
-        // 自定义校验失败，文件信息标记为校验失败
-        updateFileStatus(fileInfo.id, {
-          status: FileUploadStatus.ERROR,
-          error: validationResult.error,
-        });
-
-        // 触发校验失败回调
-        callbacks?.onValidationFailed?.(
-          {
-            ...fileInfo,
-            status: FileUploadStatus.ERROR,
-            error: validationResult.error
-          },
-          validationResult.error!
-        );
-
-        // 返回 false 阻止上传
-        return false;
-      }
-    }
-
-    // 所有校验通过，更新文件状态为上传中
+    // 更新文件状态为上传中
     updateFileStatus(fileInfo.id, { status: FileUploadStatus.UPLOADING });
 
     callbacks?.onStart?.(fileInfo);
