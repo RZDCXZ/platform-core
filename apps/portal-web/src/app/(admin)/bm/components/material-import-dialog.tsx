@@ -370,7 +370,7 @@ export function MaterialImportDialog() {
 
   return (
     <>
-      <Dialog open={importDialogOpen}>
+      <Dialog open={importDialogOpen} onOpenChange={setImportDialogOpen}>
         <DialogContent className="p-0">
           <DialogHeader>
             <DialogTitle className="border-border text-foreground/80 border-b px-5 py-3 text-sm font-medium">
