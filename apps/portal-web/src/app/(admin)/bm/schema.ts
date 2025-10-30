@@ -56,7 +56,10 @@ export const createMaterialSchema = z.object({
     /^\d{4}[A-Z]?$/,
     "物料号格式错误，为8位数字+1位英文"
   ),
-  week: z.date().optional().nullable(),
+  week: z.date({
+    required_error: "请选择周次",
+    invalid_type_error: "请选择有效的日期",
+  }),
 });
 export type CreateMaterialSchemaType = z.infer<typeof createMaterialSchema>;
 

@@ -104,7 +104,7 @@ export interface Material {
   picture?: string;
   name: string;
   code: string;
-  week?: Date;
+  week: Date;
   description?: string;
   remark?: string;
   bom: Array<BomItem>;

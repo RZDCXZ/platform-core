@@ -372,7 +372,7 @@ export type CreateMaterialDto = {
     /**
      * 周次日期
      */
-    week?: Date;
+    week: Date;
     /**
      * 规格描述
      */
@@ -1231,7 +1231,7 @@ export type Material = {
     /**
      * 周次日期
      */
-    week?: Date;
+    week: Date;
     /**
      * 规格描述
      */

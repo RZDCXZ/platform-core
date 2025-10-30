@@ -51,7 +51,7 @@ function CharactersSearchBarInSeries() {
           placeholder="角色标签"
           allowClear
           searchAble
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },

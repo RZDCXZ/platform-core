@@ -437,7 +437,7 @@ export function ControlledCombobox({
         <div
           aria-expanded={open}
           className={cn(
-            "border-foreground/20 flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-lg border-[1px] px-3 py-[7px] text-xs",
+            "flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-lg border-[0.5px] px-3 py-2 text-sm",
             disabled && "cursor-not-allowed opacity-50",
             classNames,
             ariaInvalid && "border-destructive",
@@ -468,7 +468,7 @@ export function ControlledCombobox({
                       ControlledComboboxOption).value)
                   )
                 ) : (
-                  <span className="text-foreground/40">{placeholder}</span>
+                  <span className="text-placeholder">{placeholder}</span>
                 )}
               </span>
             )}

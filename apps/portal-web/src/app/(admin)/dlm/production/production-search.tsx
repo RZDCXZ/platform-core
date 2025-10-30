@@ -26,7 +26,7 @@ function ProductionSearchBar() {
           options={mfrOptions}
           placeholder="请选择"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },
@@ -40,7 +40,7 @@ function ProductionSearchBar() {
           options={sellerOptions}
           placeholder="请选择"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },
@@ -54,7 +54,7 @@ function ProductionSearchBar() {
           options={seriesOptions}
           placeholder="请选择"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },
@@ -68,7 +68,7 @@ function ProductionSearchBar() {
           options={productSearchOptions}
           placeholder="请选择"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },

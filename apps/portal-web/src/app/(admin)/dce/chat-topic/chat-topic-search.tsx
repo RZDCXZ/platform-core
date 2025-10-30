@@ -45,7 +45,7 @@ export function ChatTopicSearchBar() {
           placeholder="请选择"
           allowClear
           searchAble
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },
@@ -61,7 +61,7 @@ export function ChatTopicSearchBar() {
           searchAble
           placeholder="请选择Label"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },
@@ -76,7 +76,7 @@ export function ChatTopicSearchBar() {
           placeholder="请选择"
           allowClear
           searchAble
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
           multiple
         />
       ),
@@ -92,7 +92,7 @@ export function ChatTopicSearchBar() {
           placeholder="请选择"
           allowClear
           searchAble
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
           multiple
         />
       ),
@@ -108,7 +108,7 @@ export function ChatTopicSearchBar() {
           placeholder="请选择"
           allowClear
           searchAble
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
           multiple
         />
       ),

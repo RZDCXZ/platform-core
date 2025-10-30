@@ -457,11 +457,11 @@ export class MaterialDoc extends MongoBaseDocWithSoftDelete {
   /**
    * 周次日期
    */
-  @IsOptional()
+  @IsNotEmpty()
   @IsDate()
   @Type(() => Date)
   @Prop()
-  week?: Date;
+  week: Date;
 
   /**
    * 规格描述

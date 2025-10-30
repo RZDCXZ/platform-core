@@ -163,29 +163,20 @@ export function CreateMaterialDialog() {
                   prefix={`${createForm.watch("type") ?? "选择分类"} -`}
                   control={createForm.control}
                 />
-                <div className="flex flex-col gap-2">
-                  <div className="flex items-center gap-4">
-                    {/* 日期选择器 */}
-                    <div className="flex-1">
-                      <FormDatePicker
-                        label="周次日期"
-                        placeholder="请选择"
-                        name={"week"}
-                        control={createForm.control}
-                        allowClear={true}
-                        showTime={false}
-                        classNames={{
-                          wrapper: "h-9 border-border border-[0.5px] py-2 text-sm",
-                        }}
-                      />
-                    </div>
-
-                    {/* 周次显示 */}
-                    <div className="text-sm text-muted-foreground min-w-[80px] pt-6">
+                <FormDatePicker
+                  label="周次日期"
+                  placeholder="请选择"
+                  name={"week"}
+                  control={createForm.control}
+                  allowClear={true}
+                  showTime={false}
+                  minDate={dayjs("2024-01-01").toDate()}
+                  rightComponent={
+                    <div className="text-sm text-muted-foreground min-w-[80px]">
                       周次: {watchedWeek ? `${dayjs(watchedWeek).diff("2023-12-31", "weeks")}周` : ""}
                     </div>
-                  </div>
-                </div>
+                  }
+                />
               </div>
             </DialogBody>
             <DialogFooter className="gap-3 px-5 py-3">

@@ -47,7 +47,7 @@ function CharacterSearchBar() {
           options={genderOptions}
           placeholder="请选择"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },
@@ -63,7 +63,7 @@ function CharacterSearchBar() {
           searchAble
           placeholder="请选择"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },
@@ -78,7 +78,7 @@ function CharacterSearchBar() {
           placeholder="请选择"
           allowClear
           searchAble
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },
@@ -93,7 +93,7 @@ function CharacterSearchBar() {
           placeholder="请选择"
           allowClear
           searchAble
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },
@@ -109,7 +109,7 @@ function CharacterSearchBar() {
           searchAble
           placeholder="请选择 Label"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },
@@ -124,7 +124,7 @@ function CharacterSearchBar() {
           placeholder="请选择"
           allowClear
           searchAble
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
           multiple
         />
       ),
@@ -140,7 +140,7 @@ function CharacterSearchBar() {
           placeholder="请选择"
           allowClear
           searchAble
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
           multiple
         />
       ),
@@ -156,7 +156,7 @@ function CharacterSearchBar() {
           placeholder="请选择"
           allowClear
           searchAble
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
           multiple
         />
       ),
@@ -173,7 +173,7 @@ function CharacterSearchBar() {
           placeholder="请选择"
           allowClear
           searchAble
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },

@@ -20,7 +20,7 @@ function ResourceSearchBar() {
       renderComponent: (
         <FormCombobox
           control={filterForm.control}
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
           multiple
           searchAble
           name="labelIds"

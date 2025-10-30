@@ -12,6 +12,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { cn } from "@/lib/utils";
 
 import {
   ControlledDatePicker,
@@ -24,6 +25,10 @@ interface FormDatePickerProps<T extends FieldValues>
   control: ControllerProps<T>["control"];
   label?: string;
   description?: string;
+  /** 在日期选择器右侧显示的组件 */
+  rightComponent?: React.ReactNode;
+  /** 包装容器的样式类名 */
+  wrapperClassName?: string;
 }
 
 export function FormDatePicker<T extends FieldValues>({
@@ -31,6 +36,8 @@ export function FormDatePicker<T extends FieldValues>({
   control,
   label,
   description,
+  rightComponent,
+  wrapperClassName,
   ...datePickerProps
 }: FormDatePickerProps<T>) {
   return (
@@ -45,7 +52,16 @@ export function FormDatePicker<T extends FieldValues>({
             </FormLabel>
           ) : null}
           <FormControl>
-            <ControlledDatePicker {...datePickerProps} {...field} />
+            {rightComponent ? (
+              <div className={cn("flex items-center gap-4", wrapperClassName)}>
+                <div className="flex-1">
+                  <ControlledDatePicker {...datePickerProps} {...field} />
+                </div>
+                {rightComponent}
+              </div>
+            ) : (
+              <ControlledDatePicker {...datePickerProps} {...field} />
+            )}
           </FormControl>
           {description ? (
             <FormDescription>{description}</FormDescription>

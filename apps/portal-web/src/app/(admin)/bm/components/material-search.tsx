@@ -52,7 +52,7 @@ export function MaterialSearch() {
           name="type"
           placeholder="请选择"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
           options={materialTypeTreeOptions}
           treeMode
           popoverClassName="min-w-[310px]"
@@ -68,7 +68,7 @@ export function MaterialSearch() {
           name="supplierId"
           placeholder="请选择"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
           searchAble
           options={supplierOptions}
         />

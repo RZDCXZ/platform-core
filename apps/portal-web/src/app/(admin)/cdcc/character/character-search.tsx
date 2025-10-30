@@ -83,7 +83,7 @@ function CharacterSearchBar() {
           ]}
           placeholder="角色性别"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },
@@ -98,7 +98,7 @@ function CharacterSearchBar() {
           name="tagIds"
           placeholder="标签"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },
@@ -139,7 +139,7 @@ function CharacterSearchBar() {
           name="chatTopicIds"
           placeholder="已配置聊天主题"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },
@@ -154,7 +154,7 @@ function CharacterSearchBar() {
           searchAble
           placeholder="已配置声音"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },

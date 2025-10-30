@@ -161,7 +161,7 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
   return (
     <div
       className={cn(
-        "flex h-8 items-center rounded-lg border-[1px] bg-transparent text-sm",
+        "flex h-9 items-center rounded-lg border-[0.5px] bg-transparent text-sm px-3 py-2",
         disabled && "cursor-not-allowed opacity-50",
         classNames?.wrapper,
         ariaInvalid && "border-destructive", // 添加错误样式
@@ -173,7 +173,7 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
             variant="ghost"
             disabled={disabled}
             className={cn(
-              "flex h-full w-full justify-between px-3 font-normal shadow-none hover:bg-transparent",
+              "flex h-full w-full justify-between !p-0 font-normal shadow-none hover:bg-transparent",
               !value && "text-muted-foreground",
               classNames?.input,
             )}
@@ -181,7 +181,7 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
             {getDisplayValue() ? (
               formatDate(getDisplayValue()!)
             ) : (
-              <span className="text-foreground/40">{placeholder}</span>
+              <span className="text-placeholder">{placeholder}</span>
             )}
             {allowClear && getDisplayValue() && !disabled ? (
               <div
