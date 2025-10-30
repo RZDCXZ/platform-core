@@ -46,7 +46,7 @@ export function ResourceDrawer() {
         {!archived && (
           <div className="flex items-center justify-start gap-3 px-6 pb-3">
             <PermissionGuard
-              requiredPermissions={[permissions.bm.material.create]}
+              requiredPermissions={[permissions.bm.material.edit]}
             >
               <div className="flex items-center gap-3">
                 <Uploader
