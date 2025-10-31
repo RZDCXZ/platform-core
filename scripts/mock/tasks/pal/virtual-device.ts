@@ -50,7 +50,7 @@ export const cookVirtualDevices = async (count: number = 100) => {
         const user = faker.helpers.arrayElement(users);
         const res = await createVirtualDevice({
           body: {
-            avatar: faker.image.avatar(),
+            avatar: faker.image.personPortrait(),
             name: faker.commerce.productName(),
             uid: user.id,
             child: {

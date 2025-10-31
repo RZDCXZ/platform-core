@@ -15,7 +15,7 @@ import {
 import { useImperativeHandle, useState } from "react";
 
 import { ControlledPagination } from "@/components/controlled-pagination";
-import { LoadingOverlay } from "@/components/loading";
+import { Spin } from "@/components/loading";
 import {
   Table,
   TableBody,
@@ -121,11 +121,8 @@ function DataTable({
         <DataTableToolbar table={table} pagination={paginationComponent} />
       ) : null}
       <div className="flex min-h-0 flex-1 flex-col overflow-x-auto">
-        <LoadingOverlay
-          className="min-h-0 flex-1 overflow-y-auto"
-          isLoading={loading}
-          overlayClassName="bg-white/50!"
-          overlayText="加载中..."
+        <Spin
+          spinning={loading}
         >
           <Table className="rounded-box min-w-full">
             <TableHeader
@@ -240,7 +237,7 @@ function DataTable({
               )}
             </TableBody>
           </Table>
-        </LoadingOverlay>
+        </Spin>
       </div>
       {showPagination ? (
         <div className="flex-none border-t px-5 pb-5 pt-3">

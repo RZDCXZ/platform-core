@@ -18,7 +18,7 @@ export const cookChatTopics = async (count: number = 100) => {
         const dto: CreateChatTopicDto = {
           title: faker.word.noun(),
           subtitle: faker.lorem.sentence(),
-          avatarUrl: faker.image.avatar(),
+          avatarUrl: faker.image.personPortrait(),
           coverImageUrl: faker.image.url(),
           description: faker.lorem.paragraph(),
           prompt: faker.word.noun(),

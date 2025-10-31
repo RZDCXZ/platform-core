@@ -32,6 +32,8 @@ const useHook = () => {
 
   const handleSearch = useCallback(async () => {
     const { series, staticAt, ...rest } = getValues();
+    const startTime = Date.now();
+    console.warn("开始请求数据:", dayjs().format("YYYY-MM-DD HH:mm:ss"));
     try {
       setLoading(true);
       const result = await getCharStatsWithCharacterAction({
@@ -50,11 +52,15 @@ const useHook = () => {
       });
       if (result.success && result.data) {
         setData(result.data);
+        const endTime = Date.now();
+        console.warn("数据请求完成:", dayjs().format("YYYY-MM-DD HH:mm:ss"), `耗时: ${endTime - startTime}ms`, result.data);
       } else {
-        console.error("加载数据失败:", result.message);
+        const endTime = Date.now();
+        console.error("加载数据失败:", result.message, `耗时: ${endTime - startTime}ms`);
       }
     } catch (error) {
-      console.error("加载数据失败:", error);
+      const endTime = Date.now();
+      console.error("加载数据失败:", error, `耗时: ${endTime - startTime}ms`);
     } finally {
       setLoading(false);
     }

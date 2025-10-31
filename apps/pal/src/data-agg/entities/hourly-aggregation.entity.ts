@@ -38,7 +38,7 @@ export class HourlyAggregationDoc {
     enum: HourlyAggregationType,
     enumName: "HourlyAggregationType",
   })
-  @Prop()
+  @Prop({ index: true })
   type: HourlyAggregationType;
 
   // 角色 ID
@@ -107,6 +107,51 @@ export class HourlyAggregation extends IntersectionType(
 ) {}
 export type HourlyAggregationDocument = HourlyAggregationDoc & Document;
 
+// 基于查询模式优化的索引设计
+// 索引顺序基于查询频率和选择性：type -> startTime -> endTime -> 其他过滤条件
+
+// 1. 主要查询索引 - 覆盖最常见的时间范围查询
+HourlyAggregationSchema.index({
+  type: 1,
+  startTime: 1,
+  endTime: 1,
+});
+
+// 2. HOURLY_EVENT 专用复合索引 - 针对角色聚合查询优化
+HourlyAggregationSchema.index({
+  type: 1,
+  startTime: 1,
+  characterId: 1,
+  userScope: 1,
+  series: 1,
+});
+
+// 3. HOURLY_EVENT 聊天主题索引 - 支持聊天主题过滤
+HourlyAggregationSchema.index({
+  type: 1,
+  startTime: 1,
+  chatTopicId: 1,
+  userScope: 1,
+});
+
+// 4. GEAR_ACTIVE 专用索引 - 设备激活数据查询
+HourlyAggregationSchema.index({
+  type: 1,
+  startTime: 1,
+  userScope: 1,
+  series: 1,
+});
+
+// 5. 小时级查询优化索引 - 针对 getHourlyTimeline 优化
+HourlyAggregationSchema.index({
+  type: 1,
+  startTime: 1,
+  endTime: 1,
+  characterId: 1,
+  chatTopicId: 1,
+});
+
+// 6. 唯一性约束索引 - 防止重复数据
 HourlyAggregationSchema.index(
   {
     startTime: 1,

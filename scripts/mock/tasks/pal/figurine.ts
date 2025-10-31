@@ -33,7 +33,7 @@ export const cookFigurines = async (count: number = 100) => {
           figure: {
             image: {
               mimeType: "image/png",
-              url: faker.image.avatar(),
+              url: faker.image.personPortrait(),
             },
             mp4: {
               mimeType: "video/mp4",
@@ -51,7 +51,7 @@ export const cookFigurines = async (count: number = 100) => {
           cover: {
             image: {
               mimeType: "image/png",
-              url: faker.image.avatar(),
+              url: faker.image.personPortrait(),
             },
             mp4: {
               mimeType: "video/mp4",
@@ -69,7 +69,7 @@ export const cookFigurines = async (count: number = 100) => {
           avatar: {
             image: {
               mimeType: "image/png",
-              url: faker.image.avatar(),
+              url: faker.image.personPortrait(),
             },
             mp4: {
               mimeType: "video/mp4",

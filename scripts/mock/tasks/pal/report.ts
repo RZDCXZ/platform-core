@@ -67,7 +67,7 @@ export const cookReports = async (count: number = 100) => {
         highlightWord: range(random(1, 3)).map(() => ({
           word: faker.word.sample(),
           unicodeIcon: faker.helpers.arrayElement(["⚽️", "💊", "📖"]),
-          iconUrl: faker.image.avatar(),
+          iconUrl: faker.image.personPortrait(),
           color: faker.color.rgb(),
           percent: random(20, 50),
         })),

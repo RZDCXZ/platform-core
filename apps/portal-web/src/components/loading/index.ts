@@ -1,9 +1,9 @@
 import { Loading } from "./loading";
-import { LoadingOverlay } from "./loading-overlay";
+import { Spin } from "./spin";
 
 import type { LoadingProps } from "./loading";
-import type { LoadingOverlayProps } from "./loading-overlay";
+import type { SpinProps } from "./spin";
 
-export { Loading, LoadingOverlay };
+export { Loading, Spin };
 
-export type { LoadingProps, LoadingOverlayProps };
+export type { LoadingProps, SpinProps };

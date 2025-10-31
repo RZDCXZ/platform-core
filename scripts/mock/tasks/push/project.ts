@@ -12,7 +12,7 @@ export const cookPushProjects = async (count: number = 100) => {
         key: faker.string.uuid(),
         name: faker.company.name(),
         description: faker.lorem.sentence(),
-        icon: faker.image.avatar(),
+        icon: faker.image.personPortrait(),
         bundleId: faker.string.uuid(),
       };
       await createProject({ body: dto });

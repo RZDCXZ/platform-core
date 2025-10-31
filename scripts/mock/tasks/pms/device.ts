@@ -21,7 +21,7 @@ import { settings } from "../../settings";
 import pLimit from "p-limit";
 const limit = pLimit(settings.concurrency);
 
-async function createMultipleDeviceGenRecords(count: number = 100) {
+async function createMultipleDeviceGenRecords(count: number = 20) {
   const deviceMfrsResp = await listDeviceMfrs({ query: { _limit: 1000 } });
   const deviceMfrs = deviceMfrsResp.data;
 
@@ -150,7 +150,7 @@ async function createMultipleDeviceGenRecords(count: number = 100) {
     return recordId; // Return the record ID or any other info you want to track
   }
 
-  for (let i = 0; i < 15; i++) {
+  for (let i = 0; i < 6; i++) {
     await createDeviceGenRecord();
   }
 }

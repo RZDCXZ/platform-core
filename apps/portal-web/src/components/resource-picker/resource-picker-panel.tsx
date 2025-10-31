@@ -5,7 +5,7 @@ import { Search, X } from "lucide-react";
 import { ChangeEvent, KeyboardEvent } from "react";
 
 import { FileThumbnail } from "@/components/file-preview";
-import { LoadingOverlay } from "@/components/loading";
+import { Spin } from "@/components/loading";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -69,11 +69,7 @@ export function ResourcePickerPanel() {
           查询
         </Button>
       </div>
-      <LoadingOverlay
-        className="w-full"
-        isLoading={loading}
-        overlayClassName="bg-white/50!"
-      >
+      <Spin spinning={loading}>
         <ScrollArea className="h-[460px] w-full" scrollHideDelay={100}>
           {resources.length ? (
             <div className="grid w-full auto-rows-[64px] grid-cols-6 gap-4">
@@ -110,7 +106,7 @@ export function ResourcePickerPanel() {
             </div>
           )}
         </ScrollArea>
-      </LoadingOverlay>
+      </Spin>
     </>
   );
 }

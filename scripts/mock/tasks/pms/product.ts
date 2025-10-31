@@ -22,7 +22,7 @@ export const cookProducts = async (count: number = 100) => {
   const randomProducts: CreateProductDto[] = range(count).map(() => {
     return {
       name: faker.commerce.productName(),
-      picture: faker.image.avatar(),
+      picture: faker.image.personPortrait(),
       spu: faker.helpers.arrayElement(
         Array.from({ length: 20 }, () => generateRandomString(20)),
       ),

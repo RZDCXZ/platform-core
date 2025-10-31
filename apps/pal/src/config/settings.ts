@@ -129,4 +129,11 @@ export const settings = env({
   tus: {
     proto: "",
   },
+  cache: {
+    charStats: 600, // 角色统计缓存时间（秒）- 10分钟
+    charRank: 600, // 角色排行缓存时间（秒）- 10分钟
+    dailyTimeline: 300, // 日时序图缓存时间（秒）- 5分钟
+    hourlyTimeline: 180, // 小时时序图缓存时间（秒）- 3分钟
+    weeklyTimeline: 1800, // 周时序图缓存时间（秒）- 30分钟
+  },
 });

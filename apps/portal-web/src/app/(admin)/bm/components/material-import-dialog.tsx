@@ -266,6 +266,13 @@ export function MaterialImportDialog() {
       });
     }
 
+    if (materials.length === 0) {
+      return {
+        success: false,
+        error: "没有有效的数据行，请检查后重新上传。",
+      };
+    }
+
     return {
       success: true,
       data: materials,
@@ -401,6 +408,11 @@ export function MaterialImportDialog() {
                   }}
                   context={{
                     validator: handleValidateFile,
+                    callbacks: {
+                      onRemove: () => {
+                        setParsedData([]);
+                      }
+                    }
                   }}
                   layout={{
                     selector: "drag-drop",
