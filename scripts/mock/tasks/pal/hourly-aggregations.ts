@@ -12,7 +12,7 @@ import { settings } from "../../settings";
 import { listProjectGears } from "@haivivi/aiot-sdk-ts-fetch";
 const limit = pLimit(settings.concurrency);
 
-export const cookHourlyCharAgg = async (
+export const cookHourlyAgg = async (
   count = 100,
   startTime?: Date,
   endTime?: Date,
@@ -21,7 +21,7 @@ export const cookHourlyCharAgg = async (
     endTime = dayjs().subtract(1, "day").endOf("hour").toDate();
   }
   if (!startTime) {
-    startTime = dayjs(endTime).subtract(360, "day").startOf("hour").toDate();
+    startTime = dayjs(endTime).subtract(30, "day").startOf("hour").toDate();
   }
 
   const characters = await listCharacters({});

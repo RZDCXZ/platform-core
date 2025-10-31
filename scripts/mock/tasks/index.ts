@@ -32,7 +32,7 @@ import { cookFeedbacks } from "./pal/feedback";
 import { cookFigurines } from "./pal/figurine";
 import { cookFigurineCards } from "./pal/figurine-card";
 import { cookFigurineCardGenRecords } from "./pal/figurine-card-gen-record";
-import { cookHourlyCharAgg } from "./pal/hourly-character-aggregations";
+import { cookHourlyAgg } from "./pal/hourly-aggregations";
 import { cookLabels } from "./pal/label";
 import { cookOrders } from "./pal/order";
 import { cookPayments } from "./pal/payment";
@@ -362,9 +362,9 @@ export const taskList: TaskType[] = [
     handle: cookDeviceGiftCards,
   },
   {
-    id: "init-hourly-character-aggregations",
+    id: "init-hourly-aggregations",
     name: "初始化日活数据看板",
-    handle: cookHourlyCharAgg,
+    handle: cookHourlyAgg,
   },
   {
     id: "init-access-policy",
