@@ -4,6 +4,10 @@ import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Archive, ArchiveX, Eye, Trash2 } from "lucide-react";
 import { useMemo } from "react";
 
+import {
+  deleteMaterialAction,
+  updateMaterialAction,
+} from "src/app/(admin)/bm/action";
 import { createSupplierAction } from "src/app/(admin)/bm/components/supplier/action";
 
 import { useMaterial } from "@/app/(admin)/bm/context";
@@ -19,6 +23,7 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { FilePreview } from "@/components/file-preview";
 import { TextTruncate } from "@/components/text-truncate";
 import dayjs from "@/dayjs-config";
@@ -33,6 +38,7 @@ import {
   renderColorOption,
 } from "@/features/material/react";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
 const columnHelper = createColumnHelper<Material>();
@@ -44,13 +50,13 @@ export const useMaterialColumns = () => {
     handleUpdateBom,
     setOpenDrawer,
     setCurrentMaterial,
-    setArchiveModalOpen,
-    setRestoreModalOpen,
     supplierOptions,
-    setDeleteModalOpen,
     archived,
     getFilteredBomOptions,
   } = useMaterial();
+
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
 
   const { hasPermission: canArchive } = usePermission({
     requiredPermissions: [permissions.bm.material.archive],
@@ -63,6 +69,74 @@ export const useMaterialColumns = () => {
   const { hasPermission: canRestore } = usePermission({
     requiredPermissions: [permissions.bm.materialArchived.restore],
   });
+
+  const handleDelete = async (material: Material) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除物料: <b>{material.name}</b>
+            。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await deleteMaterialAction(material.id);
+          if (response.success) {
+            toaster.success("物料删除成功");
+          } else {
+            toaster.error(response.message || "物料删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
+
+  const handleArchive = async (material: Material) => {
+    try {
+      await confirm({
+        title: "确认存档",
+        description: "是否将该物料存档？存档后不可编辑物料信息。",
+        onConfirm: async () => {
+          const response = await updateMaterialAction(material.id, {
+            archived: true,
+            archiveAt: new Date(),
+          });
+          if (response.success) {
+            toaster.success("物料存档成功");
+          } else {
+            toaster.error(response.message || "物料存档失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("存档失败，请重试");
+    }
+  };
+
+  const handleRestore = async (material: Material) => {
+    try {
+      await confirm({
+        title: "确认恢复",
+        description: "是否将该物料从存档状态恢复？",
+        onConfirm: async () => {
+          const response = await updateMaterialAction(material.id, {
+            archived: false,
+            archiveAt: undefined,
+          });
+          if (response.success) {
+            toaster.success("物料恢复成功");
+          } else {
+            toaster.error(response.message || "物料恢复失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("恢复失败，请重试");
+    }
+  };
 
   // 是否为已存档模式
   const isArchivedMode = archived;
@@ -78,8 +152,7 @@ export const useMaterialColumns = () => {
           inlineEditing: !isArchivedMode,
         },
         maxSize: 240,
-        cell: ({ cell }) =>
-          <TextTruncate lines={1} text={cell.getValue()} />
+        cell: ({ cell }) => <TextTruncate lines={1} text={cell.getValue()} />,
       }),
       columnHelper.accessor("code", {
         id: "code",
@@ -425,8 +498,7 @@ export const useMaterialColumns = () => {
                     icon: ArchiveX,
                     permissions: [permissions.bm.materialArchived.restore],
                     handler: (material: Material) => {
-                      setCurrentMaterial(material);
-                      setRestoreModalOpen(true);
+                      handleRestore(material);
                     },
                   },
                 ];
@@ -450,8 +522,7 @@ export const useMaterialColumns = () => {
                     icon: Archive,
                     permissions: [permissions.bm.material.archive],
                     handler: (material: Material) => {
-                      setCurrentMaterial(material);
-                      setArchiveModalOpen(true);
+                      handleArchive(material);
                     },
                   },
                   {
@@ -461,8 +532,7 @@ export const useMaterialColumns = () => {
                     className: "text-error/70! hover:bg-error/5!",
                     permissions: [permissions.bm.material.delete],
                     handler: (material: Material) => {
-                      setCurrentMaterial(material);
-                      setDeleteModalOpen(true);
+                      handleDelete(material);
                     },
                   },
                 ];

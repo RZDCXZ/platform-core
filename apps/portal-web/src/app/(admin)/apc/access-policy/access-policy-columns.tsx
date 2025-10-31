@@ -46,7 +46,6 @@ export const useAccessPolicyColumns = () => {
             toaster.success("访问策略删除成功");
           } else {
             toaster.error(response.message || "访问策略删除失败");
-            throw new Error(response.message);
           }
         },
       });
@@ -71,7 +70,7 @@ export const useAccessPolicyColumns = () => {
           if (res?.success) {
             toaster.success("同步成功");
           } else {
-            toaster.error("同步失败");
+            toaster.error(res.message || "同步失败");
           }
         },
       });
