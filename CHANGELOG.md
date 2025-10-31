@@ -1,5 +1,46 @@
 # Changelog
 
+## [1.58.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.57.1...platform-core-v1.58.0) (2025-10-29)
+
+
+### Features
+
+* cpb hourly timeline ([#1288](https://github.com/haivivi/platform-core/issues/1288)) ([5b87478](https://github.com/haivivi/platform-core/commit/5b87478e91ae7c41cf813956e8f480125fcc246e))
+* milestone v27 ([477163f](https://github.com/haivivi/platform-core/commit/477163fcc5dd16d37caa05286ce1d99444c7fbf1))
+* **palapp:** 细化加入pod时的校验状态 ([#1375](https://github.com/haivivi/platform-core/issues/1375)) ([1d21e20](https://github.com/haivivi/platform-core/commit/1d21e205f24268b60ddf334c141ac754353faf32))
+* 产品页、应用下载页问题 ([#1352](https://github.com/haivivi/platform-core/issues/1352)) ([1edcae3](https://github.com/haivivi/platform-core/commit/1edcae3a9d4c00b7ae163e0c1950528514db3885))
+* 关于我们页面问题 ([#1342](https://github.com/haivivi/platform-core/issues/1342)) ([e572ed9](https://github.com/haivivi/platform-core/commit/e572ed9329256492fafcc11622bc4e403ece60a7))
+* 官网css降级轮播页面的bug ([#1323](https://github.com/haivivi/platform-core/issues/1323)) ([b8bc64e](https://github.com/haivivi/platform-core/commit/b8bc64e5fafadd239b2397a378bd6f37782a0d03))
+* 官网移动端 CocoMate/BubblePal 文案要与 WEB 端一致 ([#1322](https://github.com/haivivi/platform-core/issues/1322)) ([bd82a2e](https://github.com/haivivi/platform-core/commit/bd82a2e1e243d54d59d3f654649c613282645d29))
+* 官网配置-文档-md格式的转换 ([#1327](https://github.com/haivivi/platform-core/issues/1327)) ([c9f5ad8](https://github.com/haivivi/platform-core/commit/c9f5ad82c9431b963bfa0ed3901e2029642b17ef))
+* 库存管理-筛选大量SN后导出会报错 ([#1291](https://github.com/haivivi/platform-core/issues/1291)) ([07375e6](https://github.com/haivivi/platform-core/commit/07375e619ff03d29cb6818dba3f6ea4886748d52))
+* 手机端显示问题 ([#1364](https://github.com/haivivi/platform-core/issues/1364)) ([ce7b35b](https://github.com/haivivi/platform-core/commit/ce7b35b4506b3fc866e9978d20e954247b9aacbd))
+* 支持中心页面问题 ([#1339](https://github.com/haivivi/platform-core/issues/1339)) ([c050e18](https://github.com/haivivi/platform-core/commit/c050e189a2a423028c6895f92d89b7db7ab2cc48))
+* 每周报告数据下载 ([#1289](https://github.com/haivivi/platform-core/issues/1289)) ([5cbd1a4](https://github.com/haivivi/platform-core/commit/5cbd1a4efc930cfe7b0789be8dd3f27f8f4af293))
+* 活跃度时序图数据下载 ([#1293](https://github.com/haivivi/platform-core/issues/1293)) ([abb7fcc](https://github.com/haivivi/platform-core/commit/abb7fcc5a162b4c69f96cb9f723dd9d922ccf9dc))
+* 首页问题 ([#1350](https://github.com/haivivi/platform-core/issues/1350)) ([7d833fa](https://github.com/haivivi/platform-core/commit/7d833fac0eec3cbe57b127577d48fd3696d5b0af))
+
+
+### Bug Fixes
+
+* change chat mode ([#1372](https://github.com/haivivi/platform-core/issues/1372)) ([71a092d](https://github.com/haivivi/platform-core/commit/71a092d61a3975333bf6e9e36e330aa4934f257c))
+* char padding ([#1346](https://github.com/haivivi/platform-core/issues/1346)) ([357289a](https://github.com/haivivi/platform-core/commit/357289aaa3854766acea0ac90661dcafabf4a407))
+* digital resource api fix ([#1349](https://github.com/haivivi/platform-core/issues/1349)) ([814bf7c](https://github.com/haivivi/platform-core/commit/814bf7c2d5ade1f0cb98947c32c4f56280b801bc))
+* nfc ([2d7c16a](https://github.com/haivivi/platform-core/commit/2d7c16a37ed979edbca2907fa1654f962c92de31))
+* **palapp:** remove non-updatable field ([0ab695d](https://github.com/haivivi/platform-core/commit/0ab695dcc77e32f69278fde247dae17e2c0fe6e3))
+* **portal-web:** owc view mode ([02ed326](https://github.com/haivivi/platform-core/commit/02ed326fb2d65c995a8fa6d869fd96909d2c545b))
+* **portal-web:** owc view mode ([c8e353d](https://github.com/haivivi/platform-core/commit/c8e353dfdb9431f2af71ec74a8d12a2b0cc9107d))
+* **portal-web:** rpc.permission/cpb.redirect ([b27ae8f](https://github.com/haivivi/platform-core/commit/b27ae8f8e221207e6aa3db71dc2d333656c53286))
+* recover PalAppCreateVirtualDeviceDto ([422a696](https://github.com/haivivi/platform-core/commit/422a6969afe4e5e6e8aae843d7aca26de0b04673))
+* tailwindcss style ([49712b3](https://github.com/haivivi/platform-core/commit/49712b37eda47451769afc58bd3416dbf7042439))
+* update vd chattopic id ([3790e0e](https://github.com/haivivi/platform-core/commit/3790e0e9aba6a6f7054402635bec1b750844e09d))
+* website content ([efa8ee0](https://github.com/haivivi/platform-core/commit/efa8ee0851f7f96d679abfcee0f1dac3f4df45f6))
+* www mobile max width ([520a37c](https://github.com/haivivi/platform-core/commit/520a37cd7a07e80f08accb8668e132fb6ff8e0f1))
+* www style ([9eccd6e](https://github.com/haivivi/platform-core/commit/9eccd6e61afbac02fd283848c351efae2e41b1b2))
+* **www-web:** home page translation ([6571a76](https://github.com/haivivi/platform-core/commit/6571a7604f4dac3d23c1a8c2006992e2455bfd1f))
+* 库存管理-筛选条件过多会报错 ([#1296](https://github.com/haivivi/platform-core/issues/1296)) ([7c67022](https://github.com/haivivi/platform-core/commit/7c67022caed75048a14a35d841ca3c22608a0b3a))
+* 模型切换相关逻辑调整 ([#1371](https://github.com/haivivi/platform-core/issues/1371)) ([e312377](https://github.com/haivivi/platform-core/commit/e31237773ab3643a70c6550023d65b4cad53510f))
+
 ## [1.57.1](https://github.com/haivivi/platform-core/compare/platform-core-v1.57.0...platform-core-v1.57.1) (2025-10-10)
 
 
