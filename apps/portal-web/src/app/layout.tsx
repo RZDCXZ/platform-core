@@ -5,6 +5,7 @@ import { Fira_Code } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
 import { Toaster } from "sonner";
 
+import { ConfirmDialogProvider } from "@/components/dialog";
 import { ThemeProvider } from "@/components/theme";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AccessControl } from "@/contexts/access-control";
@@ -70,7 +71,11 @@ export default async function RootLayout({
         >
           <AuthContextProvider session={session}>
             <AccessControl>
-              <TooltipProvider>{children}</TooltipProvider>
+              <TooltipProvider>
+                <ConfirmDialogProvider>
+                  {children}
+                </ConfirmDialogProvider>
+              </TooltipProvider>
             </AccessControl>
           </AuthContextProvider>
           <Toaster className="toaster-container" richColors />

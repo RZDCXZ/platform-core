@@ -7,7 +7,6 @@ import { stringToSortingState } from "@/helpers/search";
 import { useAccessPolicyColumns } from "./access-policy-columns";
 import { AccessPolicyDetailDrawer } from "./access-policy-detail-drawer";
 import { AccessPolicyTableToolbar } from "./access-policy-table-toolbar";
-import { SyncDialog } from "./sync-dialog";
 import { useAccessPolicy } from "./use-access-policy";
 
 export function AccessPolicyTable() {
@@ -19,8 +18,6 @@ export function AccessPolicyTable() {
     sorting,
     handleSortChange,
     handlePageChange,
-    showSyncDialog,
-    currentPolicy,
   } = useAccessPolicy();
 
   const accessPolicyColumns = useAccessPolicyColumns();
@@ -43,7 +40,6 @@ export function AccessPolicyTable() {
         />
       </NakedCard>
       <AccessPolicyDetailDrawer />
-      <SyncDialog open={showSyncDialog} accessPolicy={currentPolicy} />
     </>
   );
 }
