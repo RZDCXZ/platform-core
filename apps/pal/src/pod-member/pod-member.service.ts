@@ -378,6 +378,12 @@ export class PodMemberService {
       {
         $limit: _limit,
       },
+      {
+        $addFields: {
+          id: "$_id", // 添加 id 字段
+          _id: "$$REMOVE", // 移除 _id 字段
+        },
+      },
     ]);
 
     // 填充关联数据
