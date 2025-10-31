@@ -7,9 +7,7 @@ import { stringToSortingState } from "@/helpers/search";
 import { usePermission } from "@/hooks/use-permission";
 import { permissions } from "@/lib/route";
 
-import { ArchiveMaterialModal } from "./archive-material";
 import { CreateMaterialDialog } from "./create-material-dialog";
-import { DeleteMaterialModal } from "./delete-material-modal";
 import { useMaterialColumns } from "./material-table-columns";
 import { MaterialTableToolbar } from "./material-table-toolbar";
 
@@ -71,8 +69,6 @@ export function MaterialTable({
       </Card>
       {!archived && (
         <>
-          <ArchiveMaterialModal />
-          <DeleteMaterialModal />
           <CreateMaterialDialog />
         </>
       )}

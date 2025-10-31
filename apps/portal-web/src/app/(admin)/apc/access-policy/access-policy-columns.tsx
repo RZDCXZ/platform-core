@@ -7,6 +7,7 @@ import {
   TableAction,
   TableActions,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import TextTruncate from "@/components/text-truncate/text-truncate";
 import dayjs from "@/dayjs-config";
 import {
@@ -16,7 +17,9 @@ import {
   getScopeDisplay,
   getResourceDisplay,
 } from "@/features/access-policy";
+import { useToast } from "@/hooks/use-toast";
 
+import { deleteAccessPolicyAction, syncAccessPolicyAction } from "./action";
 import { useAccessPolicy } from "./use-access-policy";
 
 const columnHelper = createColumnHelper<AccessPolicy>();
@@ -24,14 +27,57 @@ const columnHelper = createColumnHelper<AccessPolicy>();
 export const useAccessPolicyColumns = () => {
   const {
     setSelectedPolicy,
-    handleDeleteAccessPolicy,
     handleEditAccessPolicy,
-    setShowSyncDialog,
-    setCurrentPolicy,
     canDelete,
     canEdit,
     canSync,
   } = useAccessPolicy();
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleDelete = async (id: string, displayName: string) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: `您即将删除 ${displayName}。您确定要继续吗？`,
+        onConfirm: async () => {
+          const response = await deleteAccessPolicyAction(id);
+          if (response.success) {
+            toaster.success("访问策略删除成功");
+          } else {
+            toaster.error(response.message || "访问策略删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
+
+  const handleSync = async (accessPolicy: AccessPolicy) => {
+    try {
+      const displayName =
+        accessPolicy?.resource ||
+        accessPolicy?.virtualDevice?.name ||
+        accessPolicy?.deviceSeries?.seriesName ||
+        accessPolicy?.scopeCharacter?.name ||
+        "--";
+      await confirm({
+        title: "确认同步",
+        description: <div>您即将同步访问策略 <b>{displayName}</b>。您确定要继续吗？</div>,
+        onConfirm: async () => {
+          const res = await syncAccessPolicyAction(accessPolicy.id);
+          if (res?.success) {
+            toaster.success("同步成功");
+          } else {
+            toaster.error(res.message || "同步失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("同步失败，请重试");
+    }
+  };
 
   return [
     columnHelper.accessor("scopeLevel", {
@@ -122,8 +168,7 @@ export const useAccessPolicyColumns = () => {
             label: "同步",
             icon: RefreshCcw,
             handler: () => {
-              setCurrentPolicy(row.original);
-              setShowSyncDialog(true);
+              handleSync(row.original);
             },
           });
 
@@ -133,10 +178,7 @@ export const useAccessPolicyColumns = () => {
             label: "删除",
             icon: Trash2,
             handler: () => {
-              handleDeleteAccessPolicy(
-                row.original.id,
-                row.original.displayName,
-              );
+              handleDelete(row.original.id, row.original.displayName);
             },
             className: "text-error hover:text-error",
           });

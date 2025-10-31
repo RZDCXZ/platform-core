@@ -39,7 +39,7 @@ const useHook = ({
   boms = [],
 }: HookProp) => {
   const searchParams = useSearchParams();
-  const currentTab = searchParams.get("tab") || "base-info";
+  const currentTab = searchParams?.get("tab") || "base-info";
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const [openDrawer, setOpenDrawer] = useState<"bom" | "resource" | false>(
@@ -48,9 +48,6 @@ const useHook = ({
   const [currentMaterial, setCurrentMaterial] = useState<Material | undefined>(
     undefined,
   );
-  const [archiveModalOpen, setArchiveModalOpen] = useState(false);
-  const [restoreModalOpen, setRestoreModalOpen] = useState(false);
-  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const [importDialogOpen, setImportDialogOpen] = useState(false);
 
@@ -264,13 +261,7 @@ const useHook = ({
     setOpenDrawer,
     currentMaterial,
     setCurrentMaterial,
-    archiveModalOpen,
-    setArchiveModalOpen,
-    restoreModalOpen,
-    setRestoreModalOpen,
     supplierOptions,
-    deleteModalOpen,
-    setDeleteModalOpen,
     archived,
     bomOptions,
     getFilteredBomOptions,

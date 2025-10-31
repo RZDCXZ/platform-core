@@ -35,14 +35,6 @@ const useHook = ({
   const [showCreateModal, setShowCreateModal] = useState(false);
   // 编辑模态框状态
   const [showEditModal, setShowEditModal] = useState(false);
-  // 删除模态框状态
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const [deletingAccessPolicy, setDeletingAccessPolicy] = useState<{
-    id: string;
-    displayName: string;
-  } | null>(null);
-  // 同步对话框状态
-  const [showSyncDialog, setShowSyncDialog] = useState(false);
 
   // 权限检查
   const { hasPermission: canDelete } = usePermission({
@@ -66,11 +58,6 @@ const useHook = ({
     sorting,
   });
 
-  const handleDeleteAccessPolicy = (id: string, displayName: string) => {
-    setDeletingAccessPolicy({ id, displayName: displayName });
-    setShowDeleteModal(true);
-  };
-
   const handleEditAccessPolicy = (accessPolicy: AccessPolicy) => {
     setCurrentPolicy(accessPolicy);
     setShowEditModal(true);
@@ -89,14 +76,7 @@ const useHook = ({
     setShowCreateModal,
     showEditModal,
     setShowEditModal,
-    showDeleteModal,
-    setShowDeleteModal,
-    deletingAccessPolicy,
-    setDeletingAccessPolicy,
-    handleDeleteAccessPolicy,
     handleEditAccessPolicy,
-    showSyncDialog,
-    setShowSyncDialog,
     canDelete,
     canEdit,
     canSync,

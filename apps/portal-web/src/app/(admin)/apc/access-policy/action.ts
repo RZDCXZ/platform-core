@@ -149,6 +149,7 @@ export const deleteAccessPolicyAction = makeAction(
 export const syncAccessPolicyAction = makeAction(
   async (id: string) => {
     await syncAccessPolicy(id);
+    revalidatePath(routes.apps.apc.accessPolicy.index.path, "layout");
     return { success: true };
   },
   {

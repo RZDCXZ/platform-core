@@ -4,7 +4,6 @@ import { BomDrawer } from "@/app/(admin)/bm/components/bom/bom-drawer";
 import { MaterialSearch } from "@/app/(admin)/bm/components/material-search";
 import { MaterialTable } from "@/app/(admin)/bm/components/material-table";
 import { ResourceDrawer } from "@/app/(admin)/bm/components/resource/resource-drawer";
-import { RestoreMaterialModal } from "@/app/(admin)/bm/components/restore-material";
 import { BomProvider } from "@/app/(admin)/bm/components/use-bom";
 import { MaterialProvider } from "@/app/(admin)/bm/context";
 import { PageTitle } from "@/components/page-title";
@@ -86,7 +85,6 @@ export default async function Page(props: {
             <BomDrawer />
           </BomProvider>
           <ResourceDrawer />
-          <RestoreMaterialModal />
         </div>
       </MaterialProvider>
     </div>
