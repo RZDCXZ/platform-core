@@ -9,27 +9,55 @@ import {
   TableAction,
   TableActions,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import dayjs from "@/dayjs-config";
 import {
   toLicenseImportRecordStatusText,
   type LicenseImportRecord,
 } from "@/features/license-import-records";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { getDownloadUrl } from "@/lib/file";
 import { permissions } from "@/lib/route";
 
-import { useLicense } from "./use-license";
+import { deleteLicenseImportRecordById } from "./action";
 
 const columnHelper = createColumnHelper<LicenseImportRecord>();
 
 export const useLicenseRecordColumns = () => {
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleDelete = async (record: LicenseImportRecord) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除入网许可导入任务 <b>{record?.filename}</b>
+            。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await deleteLicenseImportRecordById(record.id);
+          if (response.success) {
+            toaster.success("入网许可记录删除成功");
+          } else {
+            toaster.error(response.message || "入网许可记录删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
+
   const { hasPermission: canDelete } = usePermission({
     requiredPermissions: [permissions.dlm.license.delete],
   });
   const { hasPermission: canDownload } = usePermission({
     requiredPermissions: [permissions.dlm.license.download],
   });
-  const { showDeleteLicenseRecordConfirmation } = useLicense();
 
   const getLicenseDownloadUrl = (data: LicenseImportRecord) => {
     const { log, createAt } = data;
@@ -118,7 +146,7 @@ export const useLicenseRecordColumns = () => {
                   type: "button",
                   label: "删除",
                   icon: Trash2,
-                  handler: showDeleteLicenseRecordConfirmation,
+                  handler: handleDelete,
                 });
 
               return <TableActions actions={actions} data={row.original} />;

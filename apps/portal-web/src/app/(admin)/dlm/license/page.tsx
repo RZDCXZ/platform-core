@@ -9,7 +9,6 @@ import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import { listLicenseImportRecordsByPartner } from "./action";
-import { LicenseDeleteDialog } from "./license-delete-dialog";
 import { LicenseImportDialog } from "./license-import-dialog";
 import { LicenseTable } from "./license-table";
 import { LicenseProvider } from "./use-license";
@@ -77,7 +76,6 @@ export default async function LicensePage(props: {
       >
         <LicenseTable />
         <LicenseImportDialog />
-        <LicenseDeleteDialog />
       </LicenseProvider>
     </div>
   );

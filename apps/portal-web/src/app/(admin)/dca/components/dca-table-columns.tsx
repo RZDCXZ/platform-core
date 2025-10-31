@@ -3,6 +3,7 @@
 import { Eye, FilePen, Link, TimerReset } from "lucide-react";
 import { z } from "zod";
 
+import { updateDigitalContentDraftAction } from "@/app/(admin)/dca/action";
 import { useDca } from "@/app/(admin)/dca/context";
 import {
   createColumnHelper,
@@ -11,12 +12,14 @@ import {
   type TableAction,
   EditableCellCombobox,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import dayjs from "@/dayjs-config";
 import {
   type DigitalContentDraft,
   toDigitalContentDraftStatusText,
   toDigitalContentDraftTypeText,
 } from "@/features/digital-content-draft";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
 const editDigitalContentDraftSchema = z.object({
@@ -29,13 +32,38 @@ const columnHelper = createColumnHelper<DigitalContentDraft>();
 export const useDcaColumns = (canReset?: boolean) => {
   const {
     showAssignTo,
-    showResetStatusConfirm,
     setSelectedDraft,
     setEditingDraft,
     handleUpdate,
     tagOptions,
     handleCopyLink,
   } = useDca();
+
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleResetStatus = async (digitalContentDraft: DigitalContentDraft) => {
+    try {
+      await confirm({
+        title: "确认重置",
+        description: "确定将其状态和评审人重置？",
+        onConfirm: async () => {
+          //资源的状态变更为无状态，评审人清空，标签清空。
+          const response = await updateDigitalContentDraftAction(
+            digitalContentDraft.id,
+            { status: null, tags: null, assignTo: null },
+          );
+          if (response.success) {
+            toaster.success("状态重置成功");
+          } else {
+            toaster.error(response.message || "状态重置失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
 
   const baseColumns = [
     columnHelper.accessor("title", {
@@ -190,7 +218,7 @@ export const useDcaColumns = (canReset?: boolean) => {
             icon: TimerReset,
             permissions: [permissions.dca.reset],
             handler: (digitalContentDraft: DigitalContentDraft) =>
-              showResetStatusConfirm(digitalContentDraft),
+              handleResetStatus(digitalContentDraft),
           });
         }
 
