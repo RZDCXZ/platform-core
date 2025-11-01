@@ -14,7 +14,7 @@
 
 import React from "react";
 
-import { isImageType, isVideoType, isPDFType, isRiveType, getFileTypeIcon, getFileNameFromUrl } from "@/components/uploader/utils";
+import { getFileTypeIcon, isImageType, isPDFType, isRiveType, isVideoType } from "@/lib/file";
 import { cn } from "@/lib/utils";
 
 import { ImageThumbnail, PDFThumbnail, RiveThumbnail, VideoThumbnail } from "./thumbnail";
@@ -180,12 +180,8 @@ export const FileThumbnail: React.FC<FileThumbnailProps> = ({
       {/* 文件类型图标 */}
       <div className="mb-1 flex-shrink-0">
         {getFileTypeIcon(
-          type,
+          type || name || (typeof fileSource === "string" ? fileSource : fileSource instanceof File ? fileSource.name : ""),
           cn(ICON_SIZE_MAP[iconSize], "text-muted-foreground"),
-          name ||
-          (fileSource instanceof File
-            ? fileSource.name
-            : getFileNameFromUrl(fileSource))
         )}
       </div>
 

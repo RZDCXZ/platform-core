@@ -3,7 +3,7 @@
 import React from "react";
 
 import { ThumbnailState, type BaseThumbnailContainerProps } from "@/components/file-viewer/types/thumbnail";
-import { getFileTypeIcon } from "@/components/uploader/utils";
+import { getFileTypeIcon } from "@/lib/file";
 import { cn } from "@/lib/utils";
 
 /**
@@ -38,7 +38,7 @@ export const BaseThumbnailContainer: React.FC<BaseThumbnailContainerProps> = ({
 
     return (
       <div className={cn(containerClassName, "flex items-center justify-center bg-gray-100 dark:bg-gray-800 animate-pulse")}>
-        {getFileTypeIcon(type, "w-1/3 h-1/3 text-gray-400", name)}
+        {getFileTypeIcon(type || name || "", "w-1/3 h-1/3 text-gray-400")}
       </div>
     );
   }
@@ -54,7 +54,7 @@ export const BaseThumbnailContainer: React.FC<BaseThumbnailContainerProps> = ({
         className={cn(containerClassName, "flex items-center justify-center bg-red-50 dark:bg-red-900/20")}
         title={error || "加载失败"}
       >
-        {getFileTypeIcon(type, "w-1/3 h-1/3 text-red-400 dark:text-red-500", name)}
+        {getFileTypeIcon(type || name || "", "w-1/3 h-1/3 text-red-400 dark:text-red-500")}
       </div>
     );
   }

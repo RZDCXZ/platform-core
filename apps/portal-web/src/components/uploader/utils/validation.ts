@@ -10,8 +10,8 @@ import type {
   AcceptType,
 } from "@/components/uploader/types";
 import { FileTypeAlias } from "@/components/uploader/types";
+import { formatFileSize } from "@/lib/file";
 
-import { formatFileSize } from "./format";
 import {
   checkFileTypeMatch,
   FILE_TYPE_ALIAS_MAP

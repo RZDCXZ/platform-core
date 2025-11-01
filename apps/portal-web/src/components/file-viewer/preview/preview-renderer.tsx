@@ -9,14 +9,7 @@ import React from "react";
 import { usePreviewState } from "@/components/file-viewer/hooks/use-preview-state";
 import type { FilePreviewProps } from "@/components/file-viewer/types/preview";
 import { PreviewState } from "@/components/file-viewer/types/preview";
-import {
-  isImageType,
-  isVideoType,
-  isPDFType,
-  isAudioType,
-  isRiveType,
-  isTextType,
-} from "@/components/uploader/utils";
+import { isAudioType, isImageType, isPDFType, isRiveType, isTextType, isVideoType } from "@/lib/file";
 
 import {
   ImagePreview,

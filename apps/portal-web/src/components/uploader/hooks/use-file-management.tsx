@@ -6,10 +6,11 @@ import type {
   UploadContextOptions,
 } from "@/components/uploader/types";
 import {
-  generateFilePreview,
-  getMimeTypeFromFilename,
   convertToUploadFileInfo,
 } from "@/components/uploader/utils";
+import { getMimeTypeFromFilename } from "@/lib/file";
+import { getFileNameWithoutExtension } from "@/lib/file/format/filename";
+import { generateFilePreview } from "@/lib/file/url/preview";
 
 import type { BatchItem } from "@rpldy/uploady";
 
@@ -72,7 +73,7 @@ export const useFileManagement = (
         id: item.id,
         file,
         name: file.name || "未命名文件",
-        nameWithoutExtension: file.name.replace(/\.[^/.]+$/, ""),
+        nameWithoutExtension: getFileNameWithoutExtension(file.name),
         extension: file.name.split(".").pop() || "",
         size: file.size,
         type: file.type || getMimeTypeFromFilename(file.name),

@@ -5,64 +5,8 @@
  */
 
 import { FileUploadStatus, type UploadFileInfo, type InitialFileInfo } from "@/components/uploader/types";
-
-import { getFileExtension, getMimeTypeFromFilename } from "./types";
-
-/**
- * 文件大小格式化
- * @param bytes 文件大小 (字节)
- * @returns 格式化后的文件大小字符串
- */
-export function formatFileSize(bytes: number): string {
-  if (bytes === 0) return "0 B";
-
-  const k = 1024;
-  const sizes = ["B", "KB", "MB", "GB", "TB"];
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
-
-  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(2))} ${sizes[i]}`;
-}
-
-/**
- * 生成文件预览 URL
- * @param file 文件对象
- * @returns Promise<string> 预览 URL
- */
-export function generateFilePreview(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    // 只为图片文件生成预览
-    if (!file.type.startsWith("image/")) {
-      resolve("");
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      resolve(e.target?.result as string || "");
-    };
-    reader.onerror = () => {
-      reject(new Error("Failed to generate preview"));
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-/**
- * 从 URL 提取文件名
- * @param url 文件 URL
- * @returns 提取的文件名
- */
-export function getFileNameFromUrl(url: string): string {
-  try {
-    const pathname = new URL(url).pathname;
-    const filename = pathname.split("/").pop() || "";
-    return decodeURIComponent(filename) || `file-${Date.now()}`;
-  } catch {
-    // 如果 URL 解析失败，尝试从路径提取
-    const parts = url.split("/");
-    return parts[parts.length - 1] || `file-${Date.now()}`;
-  }
-}
+import { getFileNameFromUrl } from "@/lib/file/format";
+import { getFileExtension, getMimeTypeFromFilename } from "@/lib/file/types";
 
 /**
  * 将初始文件信息转换为上传文件信息

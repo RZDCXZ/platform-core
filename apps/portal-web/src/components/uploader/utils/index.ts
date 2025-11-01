@@ -14,34 +14,20 @@
 
 // === 文件格式化工具 ===
 export {
-  formatFileSize,
-  generateFilePreview,
-  getFileNameFromUrl,
   convertToUploadFileInfo,
 } from "./format";
 
 // === 文件类型处理工具 ===
 export {
   // 类型映射和常量
-  EXTENSION_TO_MIME_MAP,
   FILE_TYPE_ALIAS_MAP,
   FILE_TYPE_ALIAS_TO_ACCEPT_MAP,
 
   // 文件类型处理函数
-  getFileExtension,
-  getMimeTypeFromFilename,
   checkFileTypeMatch,
   checkFileMatchesAlias,
   convertAliasToAcceptString,
   normalizeAcceptType,
-
-  // 类型判断辅助函数
-  isImageType,
-  isVideoType,
-  isAudioType,
-  isPDFType,
-  isRiveType,
-  isTextType,
 } from "./types";
 
 // === 文件校验工具 ===
@@ -69,5 +55,4 @@ export type { NormalizedUploaderConfig } from "./config";
 // === UI 图标工具 ===
 export {
   getStatusIcon,
-  getFileTypeIcon,
 } from "./icons";

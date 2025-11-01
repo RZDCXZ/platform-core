@@ -13,7 +13,8 @@ import { Progress } from "@/components/ui/progress";
 import { useLayout } from "@/components/uploader/hooks/use-layout";
 import { useUpload } from "@/components/uploader/hooks/use-upload";
 import { FileUploadStatus } from "@/components/uploader/types";
-import { formatFileSize, getStatusIcon, getFileTypeIcon } from "@/components/uploader/utils";
+import { getStatusIcon } from "@/components/uploader/utils";
+import { formatFileSize, getFileTypeIcon } from "@/lib/file";
 import { cn } from "@/lib/utils";
 
 /**
@@ -58,7 +59,7 @@ export const FileItemText: React.FC<FileItemTextProps> = ({
         <div className="flex items-center space-x-2 min-w-0 flex-1">
           {/* 文件类型图标 */}
           <div className="flex-shrink-0">
-            {getFileTypeIcon(type, undefined, name)}
+            {getFileTypeIcon(type || name)}
           </div>
 
           {/* 文件名 */}

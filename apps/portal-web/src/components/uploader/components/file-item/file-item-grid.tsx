@@ -12,8 +12,8 @@ import { useUpload } from "@/components/uploader/hooks/use-upload";
 import { FileUploadStatus } from "@/components/uploader/types";
 import {
   getStatusIcon,
-  getFileTypeIcon,
 } from "@/components/uploader/utils";
+import { getFileTypeIcon } from "@/lib/file";
 import { cn } from "@/lib/utils";
 
 /**
@@ -51,7 +51,7 @@ export const FileItemGrid: React.FC<FileItemGridProps> = ({
       <div className="flex flex-col items-center gap-3">
         {/* 1. 文件类型图标 */}
         <div className="rounded-lg p-2">
-          {getFileTypeIcon(type, "w-6 h-6")}
+          {getFileTypeIcon(type || name, "w-6 h-6")}
         </div>
 
         {/* 2. 文件名、状态图标、操作按钮 */}

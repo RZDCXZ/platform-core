@@ -4,7 +4,7 @@ import { AlertCircle, Loader2 } from "lucide-react";
 import React from "react";
 
 import { BasePreviewContainerProps, PreviewState } from "@/components/file-viewer/types/preview";
-import { getFileTypeIcon } from "@/components/uploader/utils";
+import { getFileTypeIcon } from "@/lib/file";
 import { cn } from "@/lib/utils";
 
 /**
@@ -73,7 +73,7 @@ export const BasePreviewContainer: React.FC<BasePreviewContainerProps> = ({
           <div className="text-sm text-red-600 dark:text-red-400 mb-2">{errorText}</div>
           {type && (
             <div className="mt-4">
-              {getFileTypeIcon(type, "w-16 h-16 text-red-400 dark:text-red-500", name)}
+              {getFileTypeIcon(type || name || "", "w-16 h-16 text-red-400 dark:text-red-500")}
             </div>
           )}
           {name && (

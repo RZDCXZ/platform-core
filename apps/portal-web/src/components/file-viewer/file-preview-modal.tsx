@@ -21,8 +21,8 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { getFileNameFromUrl } from "@/components/uploader/utils";
 import { useToast } from "@/hooks/use-toast";
+import { getFileNameFromUrl } from "@/lib/file";
 
 import { PreviewRenderer } from "./preview/preview-renderer";
 
