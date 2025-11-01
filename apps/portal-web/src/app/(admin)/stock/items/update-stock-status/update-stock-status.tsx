@@ -8,6 +8,7 @@ import { FormProvider } from "react-hook-form";
 import { useStockItem } from "@/app/(admin)/stock/items/use-stock-item";
 import { BatchTable } from "@/components/batch-executor";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
+import { BaseSheet } from "@/components/sheet";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -15,12 +16,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
 import { UploadableTextarea } from "@/components/uploadable-textarea";
 import { deviceStockStatusUiList } from "@/features/device";
 import { stockTxnOutboundTypeUiList } from "@/features/stock";
@@ -82,101 +77,94 @@ export function UpdateStockStatus() {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <Sheet
+      <BaseSheet
         open={open}
-        onOpenChange={() => {
-          setOpen(false);
-        }}
+        onOpenChange={setOpen}
+        title={`设备${statusToUpdate?.actionText}`}
+        contentClassName="pb-0"
       >
-        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[460px] rounded-none">
-          <FormProvider {...formMethods}>
-            <div className="flex h-full flex-col text-sm">
-              <SheetHeader className="border-border border-b !p-0 !py-4">
-                <SheetTitle className="!text-foreground/80 pl-4">
-                  {`设备${statusToUpdate?.actionText}`}
-                </SheetTitle>
-              </SheetHeader>
-              <div className="grow overflow-y-auto px-4 pt-5">
-                {statusToUpdate?.value === "STOCK_OUT" && (
-                  <div className="border-border flex flex-col gap-6 border-b pb-6">
-                    <FormCombobox
-                      control={control}
-                      name="outboundType"
-                      options={stockTxnOutboundTypeUiList.map((item) => ({
-                        label: item.text,
-                        value: item.value,
-                      }))}
-                      placeholder="请选择"
-                      label="出库类型"
-                      allowClear
-                      placeholderClassName="text-sm"
-                    />
-                    <FormCombobox
-                      control={control}
-                      name="resellerId"
-                      options={resellers.map((item) => ({
-                        label: item.name,
-                        value: item.id,
-                      }))}
-                      placeholder="请选择"
-                      label="经销商"
-                      searchAble
-                      allowClear
-                      placeholderClassName="text-sm"
-                    />
-                  </div>
-                )}
+        <FormProvider {...formMethods}>
+          <div className="flex h-full flex-col text-sm">
+            <div className="grow overflow-y-auto px-4 pt-5">
+              {statusToUpdate?.value === "STOCK_OUT" && (
+                <div className="border-border flex flex-col gap-6 border-b pb-6">
+                  <FormCombobox
+                    control={control}
+                    name="outboundType"
+                    options={stockTxnOutboundTypeUiList.map((item) => ({
+                      label: item.text,
+                      value: item.value,
+                    }))}
+                    placeholder="请选择"
+                    label="出库类型"
+                    allowClear
+                    placeholderClassName="text-sm"
+                  />
+                  <FormCombobox
+                    control={control}
+                    name="resellerId"
+                    options={resellers.map((item) => ({
+                      label: item.name,
+                      value: item.id,
+                    }))}
+                    placeholder="请选择"
+                    label="经销商"
+                    searchAble
+                    allowClear
+                    placeholderClassName="text-sm"
+                  />
+                </div>
+              )}
 
-                <UploadableTextarea
-                  className="h-70"
-                  label="sn"
-                  onChange={(val) => {
-                    setValue("snList", val);
-                  }}
-                  onError={(has: boolean) => {
-                    setHasError(has);
-                  }}
-                  validate={(val) =>
-                    /^[0-9A-Z]{16}$/.test(val) && !val.includes("=")
-                  }
-                  value={watch("snList")}
-                />
-              </div>
-
-              <div className="border-border flex flex-none justify-end gap-4 border-t px-5 py-3">
-                <Button
-                  className="rounded-lg"
-                  variant="default"
-                  disabled={hasError || !watch("snList").length}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    void handleSubmitSnList();
-                    setOpen(false);
-                  }}
-                  size="sm"
-                >
-                  <Check size={14} />
-                  确定
-                </Button>
-                <Button
-                  className="rounded-lg"
-                  variant="outline"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setOpen(false);
-                  }}
-                  size="sm"
-                >
-                  <X size={14} />
-                  取消
-                </Button>
-              </div>
+              <UploadableTextarea
+                className="h-70"
+                label="sn"
+                onChange={(val) => {
+                  setValue("snList", val);
+                }}
+                onError={(has: boolean) => {
+                  setHasError(has);
+                }}
+                validate={(val) =>
+                  /^[0-9A-Z]{16}$/.test(val) && !val.includes("=")
+                }
+                value={watch("snList")}
+              />
             </div>
-          </FormProvider>
-        </SheetContent>
-      </Sheet>
+
+            <div className="border-border flex flex-none justify-end gap-4 border-t px-5 py-3">
+              <Button
+                className="rounded-lg"
+                variant="default"
+                disabled={hasError || !watch("snList").length}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  void handleSubmitSnList();
+                  setOpen(false);
+                }}
+                size="sm"
+              >
+                <Check size={14} />
+                确定
+              </Button>
+              <Button
+                className="rounded-lg"
+                variant="outline"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setOpen(false);
+                }}
+                size="sm"
+              >
+                <X size={14} />
+                取消
+              </Button>
+            </div>
+          </div>
+        </FormProvider>
+      </BaseSheet>
       <BatchTable
         columns={updateStockStatusColumns}
         open={showProcess}

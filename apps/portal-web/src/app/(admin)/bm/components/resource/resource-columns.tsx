@@ -49,7 +49,7 @@ export const useResourceColumns = ({
     }),
     columnHelper.accessor("name", {
       id: "name",
-      header: "文件名",
+      header: "文件名"
     }),
     columnHelper.display({
       id: "format",
@@ -69,6 +69,9 @@ export const useResourceColumns = ({
     columnHelper.display({
       id: "actions",
       header: "操作",
+      meta: {
+        fixed: "right",
+      },
       cell: ({ row }) => {
         const actions: TableAction<MaterialResource>[] = [
           {

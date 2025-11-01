@@ -2,16 +2,13 @@
 
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Plus } from "lucide-react";
+import { useState } from "react";
 
 import { useResource } from "@/app/(admin)/bm/components/use-resource";
 import { useMaterial } from "@/app/(admin)/bm/context";
+import { Spin } from "@/components/loading";
 import { PermissionGuard } from "@/components/permission-guard";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
+import { BaseSheet } from "@/components/sheet";
 import { Uploader, UploadResult } from "@/components/uploader";
 import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
@@ -24,6 +21,7 @@ export function ResourceDrawer() {
     useMaterial();
   const { handleCreateResource } = useResource();
   const toast = useToast();
+  const [loading, setLoading] = useState(false);
 
   const handleUploadDone = async (result: UploadResult) => {
     try {
@@ -32,19 +30,22 @@ export function ResourceDrawer() {
       }
     } catch (error) {
       toast.error("上传资源时发生错误");
+    } finally {
+      setLoading(false);
     }
   };
   return (
-    <Sheet
+    <BaseSheet
       open={openDrawer === "resource"}
-      onOpenChange={() => setOpenDrawer(false)}
+      onOpenChange={() => {
+        setOpenDrawer(false);
+      }}
+      title={`${currentMaterial?.name} 的资源`}
+      contentClassName="min-w-[740px]"
     >
-      <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[666px] rounded-none pb-4">
-        <SheetHeader className="px-6">
-          <SheetTitle className="text-sm font-medium">{`${currentMaterial?.name ?? ""} 的资源`}</SheetTitle>
-        </SheetHeader>
+      <Spin spinning={loading} tip="添加中...">
         {!archived && (
-          <div className="flex items-center justify-start gap-3 px-6 pb-3">
+          <div className="flex items-center justify-start px-4 py-4">
             <PermissionGuard
               requiredPermissions={[permissions.bm.material.edit]}
             >
@@ -64,7 +65,7 @@ export function ResourceDrawer() {
                   }}
                   upload={{
                     uploadDir: uploadPaths.material.resource(
-                      currentMaterial?.id
+                      currentMaterial?.id,
                     ),
                   }}
                   context={{
@@ -73,6 +74,9 @@ export function ResourceDrawer() {
                       onValidationFailed: (_file, reason) => {
                         toast.error(reason);
                       },
+                      onBatchAdd: () => {
+                        setLoading(true);
+                      },
                     },
                   }}
                 />
@@ -80,10 +84,9 @@ export function ResourceDrawer() {
             </PermissionGuard>
           </div>
         )}
-
         <ResourceTable />
-      </SheetContent>
+      </Spin>
       <DeleteResourceModal />
-    </Sheet>
+    </BaseSheet>
   );
 }

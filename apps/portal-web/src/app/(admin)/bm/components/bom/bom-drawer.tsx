@@ -5,13 +5,8 @@ import { Plus } from "lucide-react";
 import { useBom } from "@/app/(admin)/bm/components/use-bom";
 import { useMaterial } from "@/app/(admin)/bm/context";
 import { PermissionGuard } from "@/components/permission-guard";
+import { BaseSheet } from "@/components/sheet/base-sheet";
 import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
 import { permissions } from "@/lib/route";
 
 import { BomTable } from "./bom-table";
@@ -24,39 +19,34 @@ export function BomDrawer() {
   const { setShowCreateModal } = useBom();
   return (
     <>
-      <Sheet
+      <BaseSheet
         open={openDrawer === "bom"}
         onOpenChange={() => {
           setOpenDrawer(false);
         }}
+        title={`${currentMaterial?.name} 的子物料`}
+        contentClassName="min-w-[740px]"
       >
-        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[740px] rounded-none pb-4">
-          <SheetHeader className="px-6">
-            <SheetTitle className="text-sm font-medium">{`${currentMaterial?.name} 的子物料`}</SheetTitle>
-          </SheetHeader>
-
-          {!archived && (
-            <div className="flex items-center justify-start gap-3 px-6">
-              <PermissionGuard
-                requiredPermissions={[permissions.bm.material.edit]}
+        {!archived && (
+          <div className="flex items-center justify-start px-4 py-4">
+            <PermissionGuard
+              requiredPermissions={[permissions.bm.material.edit]}
+            >
+              <Button
+                className="outline-hidden! flex items-center justify-center gap-[10px] rounded-lg"
+                onClick={() => {
+                  setShowCreateModal(true);
+                }}
+                size="sm"
               >
-                <Button
-                  className="outline-hidden! flex items-center justify-center gap-[10px] rounded-lg"
-                  onClick={() => {
-                    setShowCreateModal(true);
-                  }}
-                  size="sm"
-                >
-                  <Plus />
-                  添加
-                </Button>
-              </PermissionGuard>
-            </div>
-          )}
-
-          <BomTable />
-        </SheetContent>
-      </Sheet>
+                <Plus />
+                添加
+              </Button>
+            </PermissionGuard>
+          </div>
+        )}
+        <BomTable />
+      </BaseSheet>
       <CreateBomModal />
       <DeleteBomModal />
     </>
