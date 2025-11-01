@@ -4,13 +4,7 @@ import { useCharacterColumns } from "@/app/(admin)/dcpam/partners/[id]/character
 import { useCharacters } from "@/app/(admin)/dcpam/partners/[id]/characters/use-characters";
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
-import {
-  Dialog,
-  DialogBody,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { BaseDialog } from "@/components/dialog";
 import { stringToSortingState } from "@/helpers/search";
 
 import { BatchShelfDialog } from "./batch-shelf-dialog";
@@ -56,19 +50,13 @@ function CharacterTable() {
           />
         </div>
       </NakedCard>
-
-      <Dialog open={showCharacterInfo} onOpenChange={setShowCharacterInfo}>
-        <DialogContent className="bg-card text-foreground/80 flex max-h-[600px] w-[460px] !max-w-none flex-col gap-0 p-0">
-          <DialogHeader className="h-13 border-border/40 flex justify-center border-b px-5 py-4">
-            <DialogTitle className="truncate text-sm">
-              查看角色详细信息
-            </DialogTitle>
-          </DialogHeader>
-          <DialogBody>
-            <CharacterInfo character={characterInfo} isShowTunedLLM={true} />
-          </DialogBody>
-        </DialogContent>
-      </Dialog>
+      <BaseDialog
+        open={showCharacterInfo}
+        onOpenChange={setShowCharacterInfo}
+        title="查看企业详细信息"
+      >
+        <CharacterInfo character={characterInfo} isShowTunedLLM={true} />
+      </BaseDialog>
 
       <ShelfDialog open={showShelfDialog} />
 

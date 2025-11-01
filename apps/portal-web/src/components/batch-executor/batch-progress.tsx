@@ -3,15 +3,8 @@
 import { Check, Loader2, X } from "lucide-react";
 import { useEffect } from "react";
 
+import { BaseDialog } from "@/components/dialog";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogBody,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
 
 import { BatchExecutorStatus, useBatchExecutor, type BatchExecutorOptions } from "./use-batch-executor";
@@ -78,68 +71,60 @@ export function BatchProgress<T, R>({
     }
   };
 
+  const footer = (
+    <div className="flex gap-2">
+      {showCancelButton && processing && (
+        <Button
+          onClick={handleCancel}
+          className="rounded"
+          variant="outline"
+          type="button"
+          disabled={!onCancel}
+        >
+          <X size={16} />
+          {cancelButtonText}
+        </Button>
+      )}
+
+      <Button
+        onClick={handleClose}
+        className="rounded"
+        disabled={processing}
+        type="button"
+      >
+        {processing ? (
+          <Loader2 className="animate-spin" size={16} />
+        ) : (
+          <Check size={16} />
+        )}
+        {closeButtonText}
+      </Button>
+    </div>
+  );
+
   return (
-    <Dialog
+    <BaseDialog
       open={open}
-      onOpenChange={processing ? undefined : handleClose}
+      onOpenChange={processing ? () => {} : handleClose}
+      title={title}
+      footer={footer}
     >
-      <DialogContent className="gap-0 p-0">
-        <DialogHeader>
-          <DialogTitle className="border-border text-foreground font-medium/80 border-b px-5 py-5 text-sm">
-            {title}
-          </DialogTitle>
-        </DialogHeader>
-        <DialogBody className="p-0">
-          <div className="h-25 space-y-3 p-5">
-            <Progress
-              value={progressPercent}
-              className="w-full"
-            />
+        <Progress
+          value={progressPercent}
+          className="w-full"
+        />
 
-            <div className="text-muted-foreground text-sm">
-              {showSuccessCount ? (
-                <span>
-                  操作{processing ? "中" : "完成"}：{success}/{total}
-                </span>
-              ) : (
-                <span>
-                  进度：{completed}/{total}
-                </span>
-              )}
-            </div>
-          </div>
-        </DialogBody>
-        <DialogFooter className="border-border border-t px-5 py-3">
-          <div className="flex gap-2">
-            {showCancelButton && processing && (
-              <Button
-                onClick={handleCancel}
-                className="rounded"
-                variant="outline"
-                type="button"
-                disabled={!onCancel}
-              >
-                <X size={16} />
-                {cancelButtonText}
-              </Button>
-            )}
-
-            <Button
-              onClick={handleClose}
-              className="rounded"
-              disabled={processing}
-              type="button"
-            >
-              {processing ? (
-                <Loader2 className="animate-spin" size={16} />
-              ) : (
-                <Check size={16} />
-              )}
-              {closeButtonText}
-            </Button>
-          </div>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        <div className="text-muted-foreground text-sm">
+          {showSuccessCount ? (
+            <span>
+              操作{processing ? "中" : "完成"}：{success}/{total}
+            </span>
+          ) : (
+            <span>
+              进度：{completed}/{total}
+            </span>
+          )}
+        </div>
+    </BaseDialog>
   );
 }

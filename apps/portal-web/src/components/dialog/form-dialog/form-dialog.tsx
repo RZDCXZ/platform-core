@@ -1,6 +1,7 @@
 import { Loader2, Check, X } from "lucide-react";
 import React from "react";
 
+import { DIALOG_STYLES } from "@/components/dialog/styles";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -9,6 +10,7 @@ import {
   DialogTitle,
   DialogFooter,
   DialogClose,
+  DialogBody,
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
 import { cn } from "@/lib/utils";
@@ -73,27 +75,27 @@ export function FormDialog({
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className={cn(
-        "bg-card gap-0 p-0 flex flex-col max-w-[500px]",
+        DIALOG_STYLES.content,
         classNames?.content
       )}>
         <DialogHeader className={cn(
-          "border-b px-5 py-4",
+          DIALOG_STYLES.header,
           classNames?.header
         )}>
-          <DialogTitle className="text-sm font-medium">{title}</DialogTitle>
+          <DialogTitle className={DIALOG_STYLES.title}>{title}</DialogTitle>
         </DialogHeader>
 
         <Form {...form}>
           <form onSubmit={onSubmit} className="contents">
-            <div className={cn(
-              "p-5 flex flex-col gap-6 border-b",
+            <DialogBody className={cn(
+              DIALOG_STYLES.formBody,
               classNames?.body
             )}>
               {children}
-            </div>
+            </DialogBody>
 
             <DialogFooter className={cn(
-              "gap-3 px-5 py-3",
+              DIALOG_STYLES.footer,
               classNames?.footer
             )}>
               <Button

@@ -3,6 +3,7 @@
 import { Check, Loader2, X } from "lucide-react";
 import React, { ReactNode, useState } from "react";
 
+import { DIALOG_STYLES } from "@/components/dialog/styles";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -76,16 +77,16 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent className="bg-card gap-0 p-0">
-        <AlertDialogHeader className="border-b-[0.5px] border-[#2222220D] p-5">
-          <AlertDialogTitle className="text-sm font-medium">
+      <AlertDialogContent className={DIALOG_STYLES.content}>
+        <AlertDialogHeader className={DIALOG_STYLES.header}>
+          <AlertDialogTitle className={DIALOG_STYLES.title}>
             {title}
           </AlertDialogTitle>
         </AlertDialogHeader>
-        <AlertDialogDescription asChild={typeof description !== "string"} className="text-foreground/100 border-b-[0.5px] border-[#2222220D] p-5">
+        <AlertDialogDescription asChild={typeof description !== "string"} className="text-foreground/100 border-b p-5">
           {description}
         </AlertDialogDescription>
-        <AlertDialogFooter className="gap-3 px-5 py-3">
+        <AlertDialogFooter className={DIALOG_STYLES.footer}>
           <AlertDialogAction
             onClick={handleConfirm}
             disabled={loading}

@@ -1,7 +1,6 @@
 "use client";
 
 import { copyToClipboard } from "@repo/ts-utils/copy";
-import { X } from "lucide-react";
 import { useState } from "react";
 
 import {
@@ -9,16 +8,8 @@ import {
   DescriptionContent,
   DescriptionItem,
 } from "@/components/description";
-import { Loading } from "@/components/loading";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogBody,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { BaseDialog } from "@/components/dialog";
+import { Spin } from "@/components/loading";
 
 export interface IpInfo {
   ip: string;
@@ -46,42 +37,34 @@ export function IpModal({ isOpen, onClose, ipInfo }: IpModalProps) {
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="!p-0">
-        <DialogHeader className="border-border border-b px-5 py-4">
-          <DialogTitle className="text-foreground/80 text-sm">详情</DialogTitle>
-        </DialogHeader>
-        <DialogBody className="p-0">
-          <Description>
-            <DescriptionContent className="flex flex-col gap-6 px-5 pb-5">
-              {ipInfo ? (
-                Object.entries(ipInfo).map(([key, value]) => (
-                  <DescriptionItem key={key} label={key}>
-                    {typeof value === "object"
-                      ? JSON.stringify(value)
-                      : String(value)}
-                  </DescriptionItem>
-                ))
-              ) : (
-                <div className="flex h-full items-center justify-center">
-                  <Loading />
-                </div>
-              )}
-            </DescriptionContent>
-          </Description>
-        </DialogBody>
-        <DialogFooter className="border-border border-t px-5 py-3">
-          <Button
-            variant="outline"
-            className="rounded-lg text-sm font-medium"
-            onClick={copyAndClose}
-          >
-            <X size={14} />
-            复制并关闭
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <BaseDialog
+      open={isOpen}
+      onOpenChange={onClose}
+      title="详情"
+      buttons={{
+        showCancel: true,
+        cancelText: "复制并关闭",
+        onCancel: copyAndClose,
+      }}
+      classNames={{
+        content: "!p-0",
+        body: "p-5",
+      }}
+    >
+      <Spin spinning={!ipInfo}>
+        <Description>
+          <DescriptionContent className="flex flex-col gap-6">
+            {Object.entries(ipInfo || {}).map(([key, value]) => (
+              <DescriptionItem key={key} label={key}>
+                {typeof value === "object"
+                  ? JSON.stringify(value)
+                  : String(value)}
+              </DescriptionItem>
+            ))}
+          </DescriptionContent>
+        </Description>
+      </Spin>
+    </BaseDialog>
   );
 }
 
@@ -97,7 +80,6 @@ export function useIpModal() {
         setIpInfo(data as IpInfo);
       })
       .catch((error) => {
-
         console.error("获取IP信息失败:", error);
       });
   };

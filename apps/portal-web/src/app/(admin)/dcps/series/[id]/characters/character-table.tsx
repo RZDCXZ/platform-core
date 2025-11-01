@@ -8,10 +8,10 @@ import { ShelfDialog } from "@/app/(admin)/dcps/series/[id]/characters/shelf-dia
 import { SortList } from "@/app/(admin)/dcps/series/[id]/characters/sort-list";
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
+import { BaseDialog } from "@/components/dialog";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
-  DialogBody,
   DialogClose,
   DialogContent,
   DialogFooter,
@@ -67,18 +67,13 @@ function CharacterTableInSeries() {
           />
         </div>
       </NakedCard>
-      <Dialog open={showCharacterInfo} onOpenChange={setShowCharacterInfo}>
-        <DialogContent className="bg-card text-foreground/80 flex max-h-[600px] w-[460px] !max-w-none flex-col gap-0 p-0">
-          <DialogHeader className="h-13 border-border/40 flex justify-center border-b px-5 py-4">
-            <DialogTitle className="truncate text-sm">
-              查看角色详细信息
-            </DialogTitle>
-          </DialogHeader>
-          <DialogBody>
-            <CharacterInfo character={characterInfo} isShowTunedLLM={false} />
-          </DialogBody>
-        </DialogContent>
-      </Dialog>
+      <BaseDialog
+        open={showCharacterInfo}
+        onOpenChange={setShowCharacterInfo}
+        title="查看角色详细信息"
+      >
+        <CharacterInfo character={characterInfo} isShowTunedLLM={false} />
+      </BaseDialog>
 
       <Dialog
         open={showSortCharacterModal}
