@@ -1,20 +1,11 @@
 "use client";
 
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Check } from "lucide-react";
 import { useState } from "react";
 import { read, utils } from "xlsx";
 
+import { BaseDialog } from "@/components/dialog";
 import { ControlledCombobox } from "@/components/forms/combobox";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogBody,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { Uploader } from "@/components/uploader";
 import { FileTypeAlias, FileValidationResult } from "@/components/uploader/types";
 import {
@@ -131,82 +122,73 @@ export function FileSelectionDialog({
   }));
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="p-0">
-        <DialogHeader>
-          <DialogTitle className="border-border text-foreground/80 border-b px-5 py-3 text-sm font-medium">
-            选择文件
-          </DialogTitle>
-        </DialogHeader>
-        <DialogBody className="p-0">
-          <div className="border-border mx-auto mt-2 flex h-8 w-full max-w-[342px] items-center gap-2 rounded-lg border pl-3">
-            <label
-              className="text-foreground/60 shrink-0 truncate text-xs leading-[18px]"
-              htmlFor="template"
-            >
-              表格模板
-            </label>
-            <div className="bg-separator mt-[1px] h-4 w-[0.5px]" />
-            <div className="h-full w-full overflow-hidden">
-              <ControlledCombobox
-                classNames="text-foreground/80 border-0 shadow-none hover:bg-transparent pr-3! pl-0.5!"
-                onChange={(value) => {
-                  if (typeof value === "string" || typeof value === "number") {
-                    const selectedValue = value as SyncSource;
-                    const selectedTemplate = erpSyncTemplateUiList.find(
-                      (item) => item.value === selectedValue,
-                    );
-                    if (selectedTemplate) {
-                      setSyncTemplateOption(selectedTemplate);
-                    }
-                  }
-                }}
-                options={templateOptions}
-                value={syncTemplateOption.value}
-              />
-            </div>
-          </div>
-          <div className="px-5 mt-4">
-            {open ? (
-              <Uploader
-                accept={FileTypeAlias.EXCEL}
-                upload={{
-                  uploadDir: uploadPaths.erpSync.input(),
-                }}
-                context={{
-                  validator: handleValidateFile,
-                  callbacks: {
-                    onSuccess: (result) => {
-                      setFileUrl(result.url || "");
-                      setFileName(result.name || "");
-                    }
-                  }
-                }}
-                layout={{
-                  selector: "drag-drop",
-                  selectorConfigs: {
-                    dragDrop: {
-                      showFileList: true,
-                    },
-                  },
-                }}
-              />
-            ) : null}
-          </div>
-        </DialogBody>
-        <DialogFooter className="border-border border-t px-5 py-3">
-          <Button
-            className="rounded-lg"
-            color="primary"
-            disabled={!fileUrl}
-            onClick={handleSubmit}
-            size="sm"
-          >
-            <Check className="size-4" />
-            导入
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <BaseDialog
+      open={open}
+      onOpenChange={handleOpenChange}
+      title="选择文件"
+      disabled={{
+        confirm: !fileUrl,
+      }}
+      buttons={{
+        showConfirm: true,
+        confirmText: "导入",
+        onConfirm: handleSubmit,
+      }}
+    >
+      <div className="border-border mx-auto mt-2 flex h-8 w-full max-w-[342px] items-center gap-2 rounded-lg border pl-3">
+        <label
+          className="text-foreground/60 shrink-0 truncate text-xs leading-[18px]"
+          htmlFor="template"
+        >
+          表格模板
+        </label>
+        <div className="bg-separator mt-[1px] h-4 w-[0.5px]" />
+        <div className="h-full w-full overflow-hidden">
+          <ControlledCombobox
+            classNames="text-foreground/80 border-0 shadow-none hover:bg-transparent pr-3! pl-0.5!"
+            onChange={(value) => {
+              if (typeof value === "string" || typeof value === "number") {
+                const selectedValue = value as SyncSource;
+                const selectedTemplate = erpSyncTemplateUiList.find(
+                  (item) => item.value === selectedValue,
+                );
+                if (selectedTemplate) {
+                  setSyncTemplateOption(selectedTemplate);
+                }
+              }
+            }}
+            options={templateOptions}
+            value={syncTemplateOption.value}
+          />
+        </div>
+      </div>
+      <div className="mt-4">
+        {open ? (
+          <Uploader
+            accept={FileTypeAlias.EXCEL}
+            upload={{
+              uploadDir: uploadPaths.erpSync.input(),
+            }}
+            context={{
+              validator: handleValidateFile,
+              callbacks: {
+                onSuccess: (result) => {
+                  setFileUrl(result.url || "");
+                  setFileName(result.name || "");
+                }
+              }
+            }}
+            layout={{
+              selector: "drag-drop",
+              selectorConfigs: {
+                dragDrop: {
+                  showFileList: true,
+                },
+              },
+            }}
+          />
+        ) : null}
+      </div>
+    </BaseDialog>
   );
 }

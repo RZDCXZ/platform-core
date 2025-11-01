@@ -39,6 +39,17 @@ interface BaseDialogProps {
    */
   footer?: ReactNode;
   /**
+   * 禁用配置
+   */
+  disabled?: {
+    /** 是否禁用确认按钮 */
+    confirm?: boolean;
+    /** 是否禁用取消按钮 */
+    cancel?: boolean;
+    /** 是否禁用对话框关闭（阻止用户通过ESC或点击遮罩关闭） */
+    close?: boolean;
+  };
+  /**
    * 按钮配置（当没有自定义 footer 时生效）
    */
   buttons?: {
@@ -56,8 +67,6 @@ interface BaseDialogProps {
     onCancel?: () => void;
     /** 确认按钮是否加载中 */
     confirmLoading?: boolean;
-    /** 是否禁用取消按钮 */
-    disableCancel?: boolean;
   };
   /**
    * 自定义样式类名
@@ -81,7 +90,7 @@ interface BaseDialogProps {
  *
  * 提供统一的对话框布局和样式，可作为所有弹窗组件的基础容器
  * 包含标题栏、内容区域和可选的底部区域的标准布局，参考 FormDialog 的设计
- * 支持默认按钮配置，也可以完全自定义 footer
+ * 支持默认按钮配置、禁用状态控制，也可以完全自定义 footer
  *
  * @example
  * ```tsx
@@ -98,6 +107,24 @@ interface BaseDialogProps {
  *   }}
  * >
  *   确定要删除这个项目吗？
+ * </BaseDialog>
+ *
+ * // 使用禁用配置
+ * <BaseDialog
+ *   open={open}
+ *   onOpenChange={setOpen}
+ *   title="处理中..."
+ *   disabled={{
+ *     confirm: isProcessing,
+ *     close: isProcessing
+ *   }}
+ *   buttons={{
+ *     showConfirm: true,
+ *     showCancel: true,
+ *     onConfirm: handleConfirm
+ *   }}
+ * >
+ *   正在处理中，请稍候...
  * </BaseDialog>
  *
  * // 使用自定义 footer
@@ -126,9 +153,19 @@ export function BaseDialog({
   title,
   children,
   footer,
+  disabled,
   buttons,
   classNames,
 }: BaseDialogProps) {
+  // 处理对话框关闭
+  const handleOpenChange = (newOpen: boolean) => {
+    // 如果设置了禁用关闭，且试图关闭对话框，则不执行
+    if (disabled?.close && !newOpen) {
+      return;
+    }
+    onOpenChange(newOpen);
+  };
+
   // 渲染默认按钮
   const renderDefaultButtons = () => {
     if (!buttons) return null;
@@ -141,10 +178,13 @@ export function BaseDialog({
       onConfirm,
       onCancel,
       confirmLoading = false,
-      disableCancel = false,
     } = buttons;
 
     if (!showConfirm && !showCancel) return null;
+
+    // 计算按钮禁用状态
+    const confirmDisabled = disabled?.confirm || confirmLoading;
+    const cancelDisabled = disabled?.cancel || confirmLoading;
 
     return (
       <DialogFooter className={cn(
@@ -154,7 +194,7 @@ export function BaseDialog({
         {showConfirm && (
           <Button
             color="primary"
-            disabled={confirmLoading}
+            disabled={confirmDisabled}
             size="sm"
             onClick={onConfirm}
             className="gap-1.5 rounded-lg text-xs"
@@ -168,14 +208,14 @@ export function BaseDialog({
           </Button>
         )}
 
-        {showCancel && !disableCancel && (
-          <DialogClose asChild>
+        {showCancel && (
+          <DialogClose asChild disabled={disabled?.close}>
             <Button
               type="button"
               variant="outline"
               size="sm"
               onClick={onCancel}
-              disabled={confirmLoading}
+              disabled={cancelDisabled}
               className="gap-1.5 rounded-lg text-xs"
             >
               <X size={16} />
@@ -188,7 +228,7 @@ export function BaseDialog({
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className={cn(
         DIALOG_STYLES.content,
         classNames?.content

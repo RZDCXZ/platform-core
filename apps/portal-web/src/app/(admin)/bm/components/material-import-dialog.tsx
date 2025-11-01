@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -8,16 +8,14 @@ import { read, utils } from "xlsx";
 
 import { createMaterialAction } from "@/app/(admin)/bm/action";
 import { useMaterial } from "@/app/(admin)/bm/context";
-import { BatchTable, ProcessableItem, StatusItem, type BatchTableColumn, type SyncStatus } from "@/components/batch-executor";
-import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogBody,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  BatchTable,
+  ProcessableItem,
+  StatusItem,
+  type BatchTableColumn,
+  type SyncStatus,
+} from "@/components/batch-executor";
+import { BaseDialog } from "@/components/dialog";
 import { Uploader } from "@/components/uploader";
 import {
   FileTypeAlias,
@@ -319,44 +317,50 @@ export function MaterialImportDialog() {
   };
 
   // 批量导入物料的执行函数
-  const processItemLogic = useCallback(async (
-    item: MaterialImportData,
-  ): Promise<MaterialImportData> => {
-    try {
-      const response = await createMaterialAction({
-        name: item.name,
-        type: materialTypeNameToCode.get(item.type) as MaterialType,
-        code: item.code,
-        week: item.week,
-      }, false);
-      const importStatus: StatusItem = {
-        status: response.success ? "success" : "danger",
-        errorMsg: response.success ? undefined : Object.values(response.errors || {}).join(", "),
-      };
+  const processItemLogic = useCallback(
+    async (item: MaterialImportData): Promise<MaterialImportData> => {
+      try {
+        const response = await createMaterialAction(
+          {
+            name: item.name,
+            type: materialTypeNameToCode.get(item.type) as MaterialType,
+            code: item.code,
+            week: item.week,
+          },
+          false,
+        );
+        const importStatus: StatusItem = {
+          status: response.success ? "success" : "danger",
+          errorMsg: response.success
+            ? undefined
+            : Object.values(response.errors || {}).join(", "),
+        };
 
-      return {
-        ...item,
-        actionTime: dayjs().format("YYYY-MM-DD HH:mm:ss"),
-        importStatus,
-        multiStatus: {
+        return {
+          ...item,
+          actionTime: dayjs().format("YYYY-MM-DD HH:mm:ss"),
           importStatus,
-        }
-      };
-    } catch (error) {
-      const importStatus: StatusItem = {
-        status: "danger",
-        errorMsg: error instanceof Error ? error.message : "导入失败",
-      };
-      return {
-        ...item,
-        actionTime: dayjs().format("YYYY-MM-DD HH:mm:ss"),
-        importStatus,
-        multiStatus: {
+          multiStatus: {
+            importStatus,
+          },
+        };
+      } catch (error) {
+        const importStatus: StatusItem = {
+          status: "danger",
+          errorMsg: error instanceof Error ? error.message : "导入失败",
+        };
+        return {
+          ...item,
+          actionTime: dayjs().format("YYYY-MM-DD HH:mm:ss"),
           importStatus,
-        },
-      };
-    }
-  }, []);
+          multiStatus: {
+            importStatus,
+          },
+        };
+      }
+    },
+    [],
+  );
 
   const onSubmit = () => {
     if (parsedData.length > 0) {
@@ -377,76 +381,65 @@ export function MaterialImportDialog() {
 
   return (
     <>
-      <Dialog open={importDialogOpen} onOpenChange={setImportDialogOpen}>
-        <DialogContent className="p-0">
-          <DialogHeader>
-            <DialogTitle className="border-border text-foreground/80 border-b px-5 py-3 text-sm font-medium">
-              选择文件
-            </DialogTitle>
-          </DialogHeader>
-          <DialogBody className="p-0">
-            <div className="px-5">
-              {/* 下载模板按钮 */}
-              <div className="mb-4 flex justify-start">
-                <Link
-                  className="border-border hover:bg-accent flex h-8 items-center gap-2 rounded-lg border px-2.5 text-xs"
-                  href="/templates/BOM导入模版.xlsx"
-                  download="BOM导入模版.xlsx"
-                >
-                  <Download className="size-4" />
-                  下载表格模板
-                </Link>
-              </div>
+      <BaseDialog
+        open={importDialogOpen}
+        onOpenChange={setImportDialogOpen}
+        title="选择文件"
+        disabled={{
+          confirm: parsedData.length === 0,
+        }}
+        buttons={{
+          showConfirm: true,
+          confirmText: "导入",
+          onConfirm: onSubmit,
+        }}
+      >
+        {/* 下载模板按钮 */}
+        <div className="mb-4 flex justify-start">
+          <Link
+            className="border-border hover:bg-accent flex h-8 items-center gap-2 rounded-lg border px-2.5 text-xs"
+            href="/templates/BOM导入模版.xlsx"
+            download="BOM导入模版.xlsx"
+          >
+            <Download className="size-4" />
+            下载表格模板
+          </Link>
+        </div>
 
-              {/* 文件上传组件 */}
-              {importDialogOpen ? (
-                <Uploader
-                  className="mt-4"
-                  accept={FileTypeAlias.EXCEL}
-                  upload={{
-                    autoUpload: false,
-                  }}
-                  context={{
-                    validator: handleValidateFile,
-                    callbacks: {
-                      onRemove: () => {
-                        setParsedData([]);
-                      }
-                    }
-                  }}
-                  layout={{
-                    selector: "drag-drop",
-                    selectorConfigs: {
-                      dragDrop: {
-                        showFileList: true,
-                      },
-                    },
-                  }}
-                />
-              ) : null}
+        {/* 文件上传组件 */}
+        {importDialogOpen ? (
+          <Uploader
+            className="mt-4"
+            accept={FileTypeAlias.EXCEL}
+            upload={{
+              autoUpload: false,
+            }}
+            context={{
+              validator: handleValidateFile,
+              callbacks: {
+                onRemove: () => {
+                  setParsedData([]);
+                },
+              },
+            }}
+            layout={{
+              selector: "drag-drop",
+              selectorConfigs: {
+                dragDrop: {
+                  showFileList: true,
+                },
+              },
+            }}
+          />
+        ) : null}
 
-              {/* 显示解析的数据数量 */}
-              {parsedData.length > 0 && (
-                <div className="mt-4 text-sm text-muted-foreground">
-                  已解析 {parsedData.length} 条物料数据
-                </div>
-              )}
-            </div>
-          </DialogBody>
-          <DialogFooter className="border-border border-t px-5 py-3">
-            <Button
-              className="rounded-lg"
-              color="primary"
-              disabled={parsedData.length === 0}
-              onClick={onSubmit}
-              size="sm"
-            >
-              <Check className="size-4" />
-              导入
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+        {/* 显示解析的数据数量 */}
+        {parsedData.length > 0 && (
+          <div className="text-muted-foreground mt-4 text-sm">
+            已解析 {parsedData.length} 条物料数据
+          </div>
+        )}
+      </BaseDialog>
 
       {/* 批量导入表格 */}
       <BatchTable
@@ -458,7 +451,6 @@ export function MaterialImportDialog() {
         onClose={handleBatchTableClose}
         concurrency={3}
       />
-
     </>
   );
 }

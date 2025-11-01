@@ -111,7 +111,7 @@ export function BatchProgress<T, R>({
     >
         <Progress
           value={progressPercent}
-          className="w-full"
+          className="w-full mb-2"
         />
 
         <div className="text-muted-foreground text-sm">

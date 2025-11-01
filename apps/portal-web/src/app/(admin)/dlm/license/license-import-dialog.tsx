@@ -1,22 +1,17 @@
 "use client";
 
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Check, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { read, utils } from "xlsx";
 
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogBody,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { BaseDialog } from "@/components/dialog";
 import { Uploader } from "@/components/uploader";
-import { FileTypeAlias, FileValidationResult } from "@/components/uploader/types";
+import {
+  FileTypeAlias,
+  FileValidationResult,
+} from "@/components/uploader/types";
 import { useToast } from "@/hooks/use-toast";
 
 import { createLicenseImportRecordWithBaseInfo } from "./action";
@@ -99,7 +94,6 @@ export function LicenseImportDialog() {
   const handleValidateFile = async (
     file: File,
   ): Promise<FileValidationResult> => {
-
     if (!file.name.endsWith(".xlsx")) {
       return {
         valid: false,
@@ -111,67 +105,56 @@ export function LicenseImportDialog() {
   };
 
   return (
-    <Dialog open={filePickerVisible} onOpenChange={setFilePickerVisible}>
-      <DialogContent className="p-0">
-        <DialogHeader>
-          <DialogTitle className="border-border text-foreground/80 border-b px-5 py-3 text-sm font-medium">
-            选择文件
-          </DialogTitle>
-        </DialogHeader>
-        <DialogBody className="p-0">
-          <div className="px-5">
-            <div className="mb-4 flex justify-start">
-              <Link
-                className="border-border hover:bg-accent flex h-8 items-center gap-2 rounded-lg border px-2.5 text-xs"
-                href="/templates/入网许可导入表格模版.xlsx"
-                download="入网许可导入表格模版.xlsx"
-              >
-                <Download className="size-4" />
-                下载表格模板
-              </Link>
-            </div>
+    <BaseDialog
+      open={filePickerVisible}
+      onOpenChange={setFilePickerVisible}
+      title="选择文件"
+      disabled={{
+        confirm: !fileUrl,
+      }}
+      buttons={{
+        showConfirm: true,
+        confirmText: "导入",
+        onConfirm: onSubmit,
+      }}
+    >
+      <div className="mb-4 flex justify-start">
+        <Link
+          className="border-border hover:bg-accent flex h-8 items-center gap-2 rounded-lg border px-2.5 text-xs"
+          href="/templates/入网许可导入表格模版.xlsx"
+          download="入网许可导入表格模版.xlsx"
+        >
+          <Download className="size-4" />
+          下载表格模板
+        </Link>
+      </div>
 
-            {filePickerVisible ? (
-              <Uploader
-                className="mt-4"
-                accept={FileTypeAlias.EXCEL}
-                upload={{
-                  uploadDir: uploadPaths.licenseImport.input(),
-                }}
-                context={{
-                  validator: handleValidateFile,
-                  callbacks: {
-                    onSuccess: (result) => {
-                      setFileUrl(result.url || "");
-                      setFileName(result.name || "");
-                    }
-                  }
-                }}
-                layout={{
-                  selector: "drag-drop",
-                  selectorConfigs: {
-                    dragDrop: {
-                      showFileList: true,
-                    },
-                  },
-                }}
-              />
-            ) : null}
-          </div>
-        </DialogBody>
-        <DialogFooter className="border-border border-t px-5 py-3">
-          <Button
-            className="rounded-lg"
-            color="primary"
-            disabled={!fileUrl}
-            onClick={onSubmit}
-            size="sm"
-          >
-            <Check className="size-4" />
-            导入
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+      {filePickerVisible ? (
+        <Uploader
+          className="mt-4"
+          accept={FileTypeAlias.EXCEL}
+          upload={{
+            uploadDir: uploadPaths.licenseImport.input(),
+          }}
+          context={{
+            validator: handleValidateFile,
+            callbacks: {
+              onSuccess: (result) => {
+                setFileUrl(result.url || "");
+                setFileName(result.name || "");
+              },
+            },
+          }}
+          layout={{
+            selector: "drag-drop",
+            selectorConfigs: {
+              dragDrop: {
+                showFileList: true,
+              },
+            },
+          }}
+        />
+      ) : null}
+    </BaseDialog>
   );
 }
