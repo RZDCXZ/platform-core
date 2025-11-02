@@ -107,6 +107,11 @@ const redirectsConfig = [
     destination: "/cf/app-wish-list",
     permanent: true, // 如果这是一个永久重定向，请设置为 true
   },
+  {
+    source: "/rcm",
+    destination: "/rcm/campaign",
+    permanent: true, // 如果这是一个永久重定向，请设置为 true
+  },
 ];
 
 const nextConfig = {

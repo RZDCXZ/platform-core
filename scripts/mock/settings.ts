@@ -76,6 +76,7 @@ export const settings = env({
     "pt:hvv.cpb:admin,pt:hvv.cpb:editor,pt:hvv.cpb:viewer," +
     "pt:hvv.apc:admin,pt:hvv.apc:editor,pt:hvv.apc:viewer," +
     "pt:hvv.bm:admin,pt:hvv.bm:editor,pt:hvv.bm:viewer," + 
-    "pt:hvv.cf:admin,pt:hvv.cf:editor,pt:hvv.cf:viewer",
+    "pt:hvv.cf:admin,pt:hvv.cf:editor,pt:hvv.cf:viewer," +
+    "pt:hvv.rcm:admin,pt:hvv.rcm:editor,pt:hvv.rcm:viewer",
   concurrency: 3,
 });

@@ -655,6 +655,39 @@ export const routes = {
         permissions: [permissions.cf.abuseReport.view],
       }
     },
+    // 兑换卡管理
+    rcm: {
+      index: {
+        path: "/rcm",
+        permissions: [
+          permissions.rcm.campaign.view,
+          permissions.rcm.deviceGiftCard.view,
+          permissions.rcm.dgcGenRecord.view,
+          permissions.rcm.figurineCard.view,
+          permissions.rcm.figurineCardGenRecord.view
+        ],
+      },
+      campaign: {
+        path: "/rcm/campaign",
+        permissions: [permissions.rcm.campaign.view],
+      },
+      deviceGiftCard: {
+        path: "/rcm/device-gift-card",
+        permissions: [permissions.rcm.deviceGiftCard.view],
+      },
+      dgcGenRecord: {
+        path: "/rcm/dgc-gen-record",
+        permissions: [permissions.rcm.dgcGenRecord.view],
+      },
+      figurineCard: {
+        path: "/rcm/figurine-card",
+        permissions: [permissions.rcm.figurineCard.view],
+      },
+      figurineCardGenRecord: {
+        path: "/rcm/figurine-card-gen-record",
+        permissions: [permissions.rcm.figurineCardGenRecord.view],
+      },
+    },
   },
 };
 

@@ -196,6 +196,15 @@ export const cookPortalWebsiteConfig = async () => {
       runParams: "/cf/app-wish-list",
       showInList: true,
     },
+    {
+      icon: faker.image.personPortrait(),
+      name: "兑换卡管理",
+      notes: "Redemption Card Management",
+      appId: "com.haivivi.redemption_card_management",
+      appPermId: "hvv.rcm",
+      runParams: "/rcm",
+      showInList: true,
+    },
   ];
 
   await upsertPortalAppList({
