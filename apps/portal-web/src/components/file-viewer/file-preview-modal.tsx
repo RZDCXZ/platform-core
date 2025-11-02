@@ -24,7 +24,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { getFileNameFromUrl } from "@/lib/file";
 
-import { PreviewRenderer } from "./preview/preview-renderer";
+import { PreviewRenderer } from "./components/preview/preview-renderer";
 
 import type { FilePreviewModalProps } from "./types/preview";
 

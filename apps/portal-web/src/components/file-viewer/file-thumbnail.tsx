@@ -16,9 +16,9 @@ import React from "react";
 
 import { cn } from "@/lib/utils";
 
-import { FileNameOverlay } from "./components/file-thumbnail/file-name-overlay";
-import { HoverButtons } from "./components/file-thumbnail/hover-buttons";
-import { ThumbnailContent } from "./components/file-thumbnail/thumbnail-content";
+import { FileNameOverlay } from "./components/thumbnail/file-name-overlay";
+import { HoverButtons } from "./components/thumbnail/hover-buttons";
+import { ThumbnailContent } from "./components/thumbnail/thumbnail-content";
 import {
   SIZE_MAP,
   BACKGROUND_MAP,
