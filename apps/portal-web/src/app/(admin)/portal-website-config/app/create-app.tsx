@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { upsertAppList } from "@/app/(admin)/portal-website-config/action";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
+import { FormUploader } from "@/components/forms/upload";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -18,7 +19,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
-import { FormUploadWithResource } from "@/components/upload-with-resource";
+import { FileTypeAlias } from "@/components/uploader/types";
 import { useToast } from "@/hooks/use-toast";
 
 import { portalAppEditSchema, PortalAppEditSchemaType } from "./schema";
@@ -87,6 +88,21 @@ export function CreateAppModal() {
           <form onSubmit={handleCreatePortalApp} className="contents">
             <DialogBody className="p-0">
               <div className="border-border flex flex-col gap-6 border-b-[0.5px] p-5">
+                <FormUploader
+                  className="mb-6"
+                  label="APP 图标"
+                  accept={FileTypeAlias.IMAGE}
+                  control={form.control}
+                  upload={{
+                    uploadDir: uploadPaths.portalWebsiteConfig.app.icon,
+                  }}
+                  name="icon"
+                  enableResourcePicker
+                  resourcePickerConfig={{
+                    allowedTypes: ["image"],
+                  }}
+                />
+                {/*
                 <FormUploadWithResource
                   accept="image/*"
                   allowedResourceTypes={["image"]}
@@ -97,7 +113,7 @@ export function CreateAppModal() {
                   name="icon"
                   label="APP 图标"
                   uploadItemClassName="size-24"
-                />
+                /> */}
                 <FormInput
                   name="name"
                   placeholder="请输入"

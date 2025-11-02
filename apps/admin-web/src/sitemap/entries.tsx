@@ -1,10 +1,10 @@
-import { BugOutlined, HomeOutlined, UserOutlined } from '@ant-design/icons';
+import { UserOutlined } from '@ant-design/icons';
 import { Navigate } from 'react-router-dom';
 
-import { DEBUG_ENABLED } from 'src/config';
-import MockPage from 'src/containers/debug/mock/mock.page';
+// import { DEBUG_ENABLED } from 'src/config';
+// import MockPage from 'src/containers/debug/mock/mock.page';
 // import DocumentsManagePage from 'src/containers/official-op/documents-manage/documents-manage.page';
-import LeadsListPage from 'src/containers/official-op/leads/leads.page';
+// import LeadsListPage from 'src/containers/official-op/leads/leads.page';
 // import WebsiteContentPage from 'src/containers/official-op/website-content/website-content.page';
 import OrganizationListPage from 'src/containers/organization/organization-list.page';
 import OrganizationLayoutTitle from 'src/containers/organization/organization.layout.title';
@@ -116,67 +116,67 @@ export const mainEntries: Entry[] = [
       },
     ],
   },
-  {
-    title: '官网运营',
-    path: 'official-op',
-    icon: <HomeOutlined />,
-    children: [
-      { index: true, element: <Navigate to="leads" replace /> },
-      {
-        title: '订阅邮箱',
-        path: 'leads',
-        element: <LeadsListPage />,
-      },
-      // {
-      //   title: '官网内容',
-      //   path: 'website-content',
-      //   children: [
-      //     { index: true, element: <Navigate to="home-page" replace /> },
-      //     {
-      //       path: 'home-page',
-      //       element: <WebsiteContentPage />,
-      //     },
-      //     {
-      //       path: 'product-page',
-      //       element: <WebsiteContentPage />,
-      //     },
-      //     {
-      //       path: 'application-page',
-      //       element: <WebsiteContentPage />,
-      //     },
-      //     {
-      //       path: 'giztoy-application-page',
-      //       element: <WebsiteContentPage />,
-      //     },
-      //     {
-      //       path: 'aboutus-page',
-      //       element: <WebsiteContentPage />,
-      //     },
-      //     {
-      //       path: 'support-page',
-      //       element: <WebsiteContentPage />,
-      //     },
-      //     {
-      //       path: 'shop-page',
-      //       element: <WebsiteContentPage />,
-      //     },
-      //   ],
-      // },
-      // {
-      //   title: '文档设置',
-      //   path: 'documents',
-      //   element: <DocumentsManagePage />,
-      // },
-      // { title: 'cms文章列表', path: 'cms', element: <div>cms文章列表</div> },
-    ],
-  },
-  DEBUG_ENABLED && {
-    title: '调试',
-    path: 'debug',
-    icon: <BugOutlined />,
-    children: [
-      { index: true, element: <Navigate to="mock" replace /> },
-      { title: '模拟数据', path: 'mock', element: <MockPage /> },
-    ],
-  },
+  // {
+  //   title: '官网运营',
+  //   path: 'official-op',
+  //   icon: <HomeOutlined />,
+  //   children: [
+  //     { index: true, element: <Navigate to="leads" replace /> },
+  //     {
+  //       title: '订阅邮箱',
+  //       path: 'leads',
+  //       element: <LeadsListPage />,
+  //     },
+  //     {
+  //       title: '官网内容',
+  //       path: 'website-content',
+  //       children: [
+  //         { index: true, element: <Navigate to="home-page" replace /> },
+  //         {
+  //           path: 'home-page',
+  //           element: <WebsiteContentPage />,
+  //         },
+  //         {
+  //           path: 'product-page',
+  //           element: <WebsiteContentPage />,
+  //         },
+  //         {
+  //           path: 'application-page',
+  //           element: <WebsiteContentPage />,
+  //         },
+  //         {
+  //           path: 'giztoy-application-page',
+  //           element: <WebsiteContentPage />,
+  //         },
+  //         {
+  //           path: 'aboutus-page',
+  //           element: <WebsiteContentPage />,
+  //         },
+  //         {
+  //           path: 'support-page',
+  //           element: <WebsiteContentPage />,
+  //         },
+  //         {
+  //           path: 'shop-page',
+  //           element: <WebsiteContentPage />,
+  //         },
+  //       ],
+  //     },
+  //     {
+  //       title: '文档设置',
+  //       path: 'documents',
+  //       element: <DocumentsManagePage />,
+  //     },
+  //     { title: 'cms文章列表', path: 'cms', element: <div>cms文章列表</div> },
+  //   ],
+  // },
+  // DEBUG_ENABLED && {
+  //   title: '调试',
+  //   path: 'debug',
+  //   icon: <BugOutlined />,
+  //   children: [
+  //     { index: true, element: <Navigate to="mock" replace /> },
+  //     { title: '模拟数据', path: 'mock', element: <MockPage /> },
+  //   ],
+  // },
 ];

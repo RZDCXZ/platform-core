@@ -1,8 +1,1 @@
-import { PickType } from "@nestjs/swagger";
-
-import { MongoBaseDoc } from "src/mongo";
-
-export class BaseDeleteDto extends PickType(MongoBaseDoc, [
-  "deleteAt",
-  "deleteBy",
-]) {}
+export { BaseDeleteDto } from "@repo/shared-module/common/mongo/mongo.dto";

@@ -50,10 +50,6 @@ const useHook = ({
   const [batchAssignDialogOpen, setBatchAssignDialogOpen] =
     useState<boolean>(false);
 
-  const [toBeResetStatusDraft, setToBeResetStatusDraft] = useState<
-    DigitalContentDraft | undefined
-  >();
-
   const searchList = useSearchList<SearchDcaListSchemaType>({
     defaultValues: {
       title_like: "",
@@ -101,7 +97,7 @@ const useHook = ({
   // 如果有默认状态，检查 URL 中的状态参数并过滤无效值
   useEffect(() => {
     if (defaultStatus.length > 0) {
-      const statusFromUrl = searchParams.getAll("status");
+      const statusFromUrl = searchParams?.getAll("status") || [];
       const validStatusList = digitalContentDraftStatusSearchUiList.map(
         (item) => item.value,
       );
@@ -131,11 +127,6 @@ const useHook = ({
     }
   };
 
-  const showResetStatusConfirm = (
-    digitalContentDraft?: DigitalContentDraft,
-  ) => {
-    setToBeResetStatusDraft(digitalContentDraft);
-  };
   return {
     ...searchList,
     total,
@@ -152,9 +143,6 @@ const useHook = ({
     setEditingDraft,
     batchAssignDialogOpen,
     setBatchAssignDialogOpen,
-    showResetStatusConfirm,
-    toBeResetStatusDraft,
-    setToBeResetStatusDraft,
     handleCopyLink,
   };
 };

@@ -1,10 +1,13 @@
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
-import { range } from "lodash";
 import { connect, Connection, Model } from "mongoose";
 
 import { settings } from "src/config";
 import { Counter, CounterSchema, CounterService } from "src/counter";
+import {
+  Supplier,
+  SupplierSchema,
+} from "src/supplier/entities/supplier.entity";
 
 import { CreateMaterialDto } from "./dto/create-material.dto";
 import {
@@ -16,14 +19,16 @@ import {
 } from "./entities/material.entity";
 import { MaterialService } from "./material.service";
 
+const MockedMaterialType = MaterialType.PT_PRODUCT_WITH_PACKAGING;
+
 const mockMaterial = (name: string): CreateMaterialDto => ({
   name,
   description: "Test Material Description",
-  type: MaterialType.AA,
+  type: MockedMaterialType,
   picture: "https://picsum.photos/200",
   texture: MaterialTexture.AAA,
   color: MaterialColor.A,
-  week: 0,
+  week: new Date(),
 });
 
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-pms-material-test`;
@@ -33,6 +38,7 @@ describe("MaterialService", () => {
   let mongoConnection: Connection;
   let materialModel: Model<Material>;
   let counterModel: Model<Counter>;
+  let supplierModel: Model<Supplier>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -41,6 +47,10 @@ describe("MaterialService", () => {
       MaterialSchema,
     );
     counterModel = mongoConnection.model<Counter>(Counter.name, CounterSchema);
+    supplierModel = mongoConnection.model<Supplier>(
+      Supplier.name,
+      SupplierSchema,
+    );
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -53,6 +63,10 @@ describe("MaterialService", () => {
         {
           provide: getModelToken(Counter.name),
           useValue: counterModel,
+        },
+        {
+          provide: getModelToken(Supplier.name),
+          useValue: supplierModel,
         },
       ],
     }).compile();
@@ -76,6 +90,7 @@ describe("MaterialService", () => {
 
   it("should be defined", () => {
     expect(materialService).toBeDefined();
+    expect(supplierModel).toBeDefined();
   });
 
   it("should connect to mongo", () => {
@@ -139,7 +154,7 @@ describe("MaterialService", () => {
 
       const material3 = await materialService.upsert({
         name: "updated name",
-        code: "xxxxxx",
+        code: `${MockedMaterialType}9999`,
       });
       expect(material3).toBeNull();
     });
@@ -159,7 +174,9 @@ describe("MaterialService", () => {
     it("should delete a material", async () => {
       const toBeCreated = mockMaterial("111");
       const material = await materialService.create(toBeCreated);
-      const deleted = await materialService.delete(material.id);
+      const deleted = await materialService.delete(material.id, {
+        deleteAt: new Date(),
+      });
       expect(deleted).toBeDefined();
       expect(deleted).toMatchObject(toBeCreated);
     });
@@ -167,55 +184,54 @@ describe("MaterialService", () => {
 
   describe("generateCode", () => {
     it("should generate a code", async () => {
-      for (let i = 0; i < 30; i++) {
-        await materialService.generateCode({
-          type: MaterialType.AA,
-          texture: MaterialTexture.AAA,
-          color: MaterialColor.A,
-          week: 1,
-        });
-      }
-      const code1 = await materialService.generateCode({
-        type: MaterialType.AA,
-        texture: MaterialTexture.AAA,
-        color: MaterialColor.A,
-        week: 1,
+      const code = await materialService.generateCode({
+        type: MockedMaterialType,
       });
-      expect(code1).toBeDefined();
-      expect(code1).toBe("YW1-AAAAAA-001031");
-
-      const code2 = await materialService.generateCode({
-        type: MaterialType.DA,
-        texture: MaterialTexture.ALM,
-        color: MaterialColor.E,
-        week: 2,
-      });
-      expect(code2).toBeDefined();
-      expect(code2).toBe("YW1-DAALME-002001");
+      expect(code).toBeDefined();
+      expect(code.slice(0, 4)).toBe(MockedMaterialType);
+      expect(code.slice(4, 8)).toBe("0001");
     });
 
-    it("should throw exception while over weekly limit", async () => {
-      await Promise.all(
-        range(999).map(async () =>
-          materialService.generateCode({
-            type: MaterialType.AA,
-            texture: MaterialTexture.AAA,
-            color: MaterialColor.A,
-            week: 1,
-          }),
-        ),
+    it("should generate the next incremental material code", async () => {
+      const toBeCreated1 = mockMaterial("111");
+      const material1 = await materialService.create(toBeCreated1);
+      const code1 = material1.code;
+      expect(code1).toBeDefined();
+      const code2 = await materialService.generateCode({
+        type: MockedMaterialType,
+      });
+      expect(code1.slice(0, 4)).toEqual(code2.slice(0, 4));
+      expect(Number(code2.slice(4, 8))).toEqual(Number(code1.slice(4, 8)) + 1);
+      const toBeCreated2 = mockMaterial("222");
+      await materialService.create({
+        ...toBeCreated2,
+        code: code2,
+      });
+      const toBeCreated3 = mockMaterial("333");
+      await materialService.create({
+        ...toBeCreated3,
+        code: "11010003",
+      });
+
+      const code4 = await materialService.generateCode({
+        type: MockedMaterialType,
+      });
+      expect(Number(code4.slice(4, 8))).toBe(4);
+    });
+
+    it("should throw error of over limit", async () => {
+      await counterModel.findOneAndUpdate(
+        {
+          name: `${Material.name}-type-${MockedMaterialType}`,
+        },
+        { count: 9999 },
+        { new: true, upsert: true },
       );
       try {
-        await materialService.generateCode({
-          type: MaterialType.AA,
-          texture: MaterialTexture.AAA,
-          color: MaterialColor.A,
-          week: 1,
-        });
-      } catch (error) {
-        // @ts-expect-error 历史遗留问题，暂时忽略
+        await materialService.generateCode({ type: MockedMaterialType });
+      } catch (error: any) {
         expect(error.message).toBe(
-          "The quantity of materials exceeds the weekly limit.",
+          "All material codes for this type are occupied.",
         );
       }
     });

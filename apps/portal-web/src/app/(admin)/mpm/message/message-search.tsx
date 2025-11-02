@@ -66,7 +66,7 @@ export function MessageSearchBar() {
           name="messageStatus"
           placeholder="请选择"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },

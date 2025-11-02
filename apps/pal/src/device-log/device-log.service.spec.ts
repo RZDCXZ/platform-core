@@ -1,5 +1,6 @@
 import { listProjectGears } from "@haivivi/aiot-sdk-ts-fetch";
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { getQueueToken } from "@nestjs/bull";
 import { NotFoundException, PreconditionFailedException } from "@nestjs/common";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
@@ -8,10 +9,12 @@ import { createClient, RedisClientType } from "redis";
 
 import { errCodes } from "src/common";
 import { settings } from "src/config";
+import { JOB_COMPLIANCE_CHECK_DEVICE_LOG } from "src/config/constants";
 import { dayjs } from "src/lib/dayjs";
 import { UserService } from "src/user";
 
 import { DeviceLogBackupService } from "./device-log-backup.service";
+import { DeviceLogComplianceService } from "./device-log-compliance.service";
 import { DeviceLogService } from "./device-log.service";
 import { CreateDeviceLogDto } from "./dto/create-device-log.dto";
 import { Sort } from "./dto/list-device-log-by-timeline.dto";
@@ -75,6 +78,13 @@ describe("DeviceLogService", () => {
       providers: [
         DeviceLogService,
         DeviceLogBackupService,
+        DeviceLogComplianceService,
+        {
+          provide: getQueueToken(JOB_COMPLIANCE_CHECK_DEVICE_LOG),
+          useValue: {
+            add: jest.fn(),
+          },
+        },
         {
           provide: getModelToken(DeviceLog.name),
           useValue: deviceLogModel,
@@ -90,6 +100,10 @@ describe("DeviceLogService", () => {
         },
         {
           provide: "REDIS_LRU_CLIENT",
+          useValue: redisLruClient,
+        },
+        {
+          provide: "REDIS_CLIENT",
           useValue: redisLruClient,
         },
       ],

@@ -12,7 +12,6 @@ import { DcaDetailDrawer } from "./dca-detail-drawer";
 import { useDcaColumns } from "./dca-table-columns";
 import { DcaTableToolbar } from "./dca-table-toolbar";
 import { DcaUpdateAnnotation } from "./dca-update-annotation";
-import { ResetStatusDialog } from "./reset-status-dialog";
 
 export function DcaTable({ canReset = false }: { canReset?: boolean }) {
   const { hasPermission } = usePermission({
@@ -23,8 +22,6 @@ export function DcaTable({ canReset = false }: { canReset?: boolean }) {
     digitalContentDrafts,
     handlePageChange,
     handleSortChange,
-    toBeResetStatusDraft,
-    setToBeResetStatusDraft,
     pageIndex,
     pageSize,
     sorting,
@@ -61,10 +58,6 @@ export function DcaTable({ canReset = false }: { canReset?: boolean }) {
       <DcaDetailDrawer />
       <BatchAssignDialog />
       <DcaUpdateAnnotation />
-      <ResetStatusDialog
-        digitalContentDraft={toBeResetStatusDraft}
-        onClose={() => setToBeResetStatusDraft(undefined)}
-      />
     </>
   );
 }

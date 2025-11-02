@@ -5,13 +5,8 @@ import { Download, Plus } from "lucide-react";
 import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
 import { useTrigger } from "@/app/(admin)/dce/chat-topic/use-trigger";
 import { PermissionGuard } from "@/components/permission-guard";
+import { BaseSheet } from "@/components/sheet";
 import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
 import { ExportModal } from "@/components/xlsx-export-modal";
 import dayjs from "@/dayjs-config";
 import { permissions } from "@/lib/route";
@@ -34,48 +29,44 @@ export default function TriggerInfoDrawer() {
 
   return (
     <>
-      <Sheet
+      <BaseSheet
         open={openDrawer}
         onOpenChange={() => {
           setOpenDrawer(false);
         }}
+        title={`${chatTopic?.title} 的触发器`}
+        contentClassName="min-w-[891px]"
       >
-        <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[891px] rounded-none pb-4">
-          <SheetHeader className="px-6">
-            <SheetTitle className="text-sm font-medium">{`${chatTopic?.title} 的触发器`}</SheetTitle>
-          </SheetHeader>
+        <div className="px-4 pt-4">
+          <TriggerSearchBar />
+        </div>
 
-          <div className="px-6">
-            <TriggerSearchBar />
-          </div>
-
-          <div className="flex items-center justify-start gap-3 px-6">
-            <PermissionGuard requiredPermissions={[permissions.dce.create]}>
-              <Button
-                className="outline-hidden! flex items-center justify-center gap-[10px] rounded-lg"
-                onClick={() => {
-                  setShowCreateModal(true);
-                }}
-                size="sm"
-              >
-                <Plus />
-                新建
-              </Button>
-            </PermissionGuard>
+        <div className="flex items-center justify-start gap-3 px-4 py-4">
+          <PermissionGuard requiredPermissions={[permissions.dce.create]}>
             <Button
-              className="flex items-center justify-center gap-[10px] rounded-lg"
+              className="outline-hidden! flex items-center justify-center gap-[10px] rounded-lg"
               onClick={() => {
-                setExportVisible(true);
+                setShowCreateModal(true);
               }}
               size="sm"
             >
-              <Download />
-              导出
+              <Plus />
+              新建
             </Button>
-          </div>
-          <TriggerEditTable />
-        </SheetContent>
-      </Sheet>
+          </PermissionGuard>
+          <Button
+            className="flex items-center justify-center gap-[10px] rounded-lg"
+            onClick={() => {
+              setExportVisible(true);
+            }}
+            size="sm"
+          >
+            <Download />
+            导出
+          </Button>
+        </div>
+        <TriggerEditTable />
+      </BaseSheet>
       <CreateTriggerModal />
       <DeleteTriggerModal />
       {exportVisible ? (

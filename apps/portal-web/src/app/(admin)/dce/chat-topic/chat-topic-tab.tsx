@@ -21,15 +21,19 @@ const tabItems: TabItem[] = [
     label: "触发器信息",
     value: "trigger-info",
   },
+  {
+    label: "配置信息",
+    value: "config-info",
+  },
 ];
 
 export function ChatTopicTab() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const currentTab = searchParams.get("tab") || "base-info";
+  const currentTab = searchParams?.get("tab") || "base-info";
 
   const handleTabChange = (value: string) => {
-    const params = new URLSearchParams(searchParams);
+    const params = new URLSearchParams(searchParams || "");
     params.set("tab", value);
     router.push(`?${params.toString()}`);
   };

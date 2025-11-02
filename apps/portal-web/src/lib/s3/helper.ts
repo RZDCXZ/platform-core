@@ -50,3 +50,52 @@ export const setContentType = (type: string) => {
   }
   return "application/octet-stream";
 };
+
+/**
+ * 生成唯一文件名
+ * @param originalName 原始文件名（可选）
+ * @returns 唯一文件名
+ */
+export const generateUniqueFileName = (originalName?: string): string => {
+  const timestamp = Date.now();
+  const randomString = Math.random().toString(16).substring(2, 10);
+
+  if (originalName) {
+    const extension = originalName.substring(originalName.lastIndexOf("."));
+    return `${timestamp}_${randomString}${extension}`;
+  } else {
+    return `${timestamp}_${randomString}`;
+  }
+};
+
+/**
+ * 构建对象存储路径
+ * @param segments 路径片段数组
+ * @returns 完整的对象 key
+ */
+export const buildObjectPath = (
+  ...segments: (string | null | undefined)[]
+): string => {
+  return segments
+    .filter(Boolean)
+    .map(segment => segment!.replace(/^\/+|\/+$/g, ""))
+    .filter(Boolean)
+    .join("/");
+};
+
+/**
+ * 构建完整的对象 URL
+ * @param key 对象 key
+ * @param options 配置选项
+ * @returns 完整的对象 URL
+ */
+export const buildObjectUrl = (
+  key: string,
+  options: {
+    domain: string;
+    bucket: string;
+  }
+): string => {
+  const { domain, bucket } = options;
+  return `${domain}/${bucket}/${key}`;
+};

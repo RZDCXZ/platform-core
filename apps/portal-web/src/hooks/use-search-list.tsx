@@ -75,12 +75,14 @@ export function useSearchList<T extends FieldValues>({
   const { handleSubmit, reset, setValue, getValues } = filterForm;
 
   useEffect(() => {
-    parseAndSetFormValues<T>(
-      searchParams,
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- value from URL params is dynamic
-      (key: keyof T, value: any) => setValue(key as Path<T>, value),
-      getValues,
-    );
+    if (searchParams) {
+      parseAndSetFormValues<T>(
+        searchParams,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- value from URL params is dynamic
+        (key: keyof T, value: any) => setValue(key as Path<T>, value),
+        getValues,
+      );
+    }
   }, [searchParams, setValue, getValues]);
 
   const handleSearch = handleSubmit((data) => {

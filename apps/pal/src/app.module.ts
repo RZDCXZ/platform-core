@@ -23,6 +23,7 @@ import { AuthClientModule } from "./auth-client";
 import { CampaignModule } from "./campaign";
 import { CharacterModule } from "./character/character.module";
 import { ChatTopicModule } from "./chat-topic";
+import { HistoricalComplianceModule } from "./compliance";
 import { settings } from "./config";
 import { ConversationModule } from "./conversation";
 import { DataAggModule } from "./data-agg";
@@ -137,6 +138,7 @@ import { VoiceModule } from "./voice";
     PodModule,
     PodMemberModule,
     LabelModule,
+    HistoricalComplianceModule,
   ],
   controllers: [HelloController],
   providers: [

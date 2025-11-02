@@ -27,7 +27,7 @@ export function AccessControl({ children }: { children: ReactNode }) {
   // 检查用户是否有权限访问当前页面
   const hasAccess = useMemo(() => {
     // 判断页面权限
-    const requiredPermissions = findPermissionForPath(pathname) || [];
+    const requiredPermissions = findPermissionForPath(pathname || "") || [];
     if (requiredPermissions.length === 0) {
       return true;
     }

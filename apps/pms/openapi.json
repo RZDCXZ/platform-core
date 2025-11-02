@@ -1,5 +1,5 @@
 {
-  "hash": "c9ec8628ddcd41282c0266638b188b4f461bd94e7c1838cd1b7a914fa37f3ce9",
+  "hash": "aa2139ee809fd37c2342b07152d436bb86be31235ff9a249a0d78f10ee58249c",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -4432,6 +4432,18 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "supplierIds",
+            "required": false,
+            "in": "query",
+            "description": "supplier",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         ],
         "responses": {
@@ -4444,6 +4456,44 @@
                   "items": {
                     "$ref": "#/components/schemas/Material"
                   }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "material"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pms/v1/materials/@suggestCode": {
+      "get": {
+        "operationId": "suggestCode",
+        "summary": "",
+        "description": "Get Suggest Material Code",
+        "parameters": [
+          {
+            "name": "type",
+            "required": true,
+            "in": "query",
+            "description": "物料分类",
+            "schema": {
+              "$ref": "#/components/schemas/MaterialType"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The suggest material code for input type.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuggestCodeResponse"
                 }
               }
             }
@@ -8667,6 +8717,337 @@
           }
         ]
       }
+    },
+    "/pms/v1/suppliers": {
+      "post": {
+        "operationId": "createSupplier",
+        "summary": "",
+        "description": "Create supplier",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSupplierDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The supplier has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Supplier"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "suppliers"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listSupplier",
+        "summary": "",
+        "description": "List supplier",
+        "parameters": [
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "名称",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of supplier.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Supplier"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "suppliers"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pms/v1/suppliers/{supplierId}": {
+      "get": {
+        "operationId": "getSupplier",
+        "summary": "",
+        "description": "Find supplier by id",
+        "parameters": [
+          {
+            "name": "supplierId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The supplier with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Supplier"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "suppliers"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateSupplier",
+        "summary": "",
+        "description": "Update supplier",
+        "parameters": [
+          {
+            "name": "supplierId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSupplierDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The supplier updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Supplier"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "suppliers"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteSupplier",
+        "summary": "",
+        "description": "Delete supplier",
+        "parameters": [
+          {
+            "name": "supplierId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "suppliers"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
     }
   },
   "info": {
@@ -10208,15 +10589,47 @@
         "type": "string",
         "description": "物料分类",
         "enum": [
-          "FG",
-          "EC",
-          "FT",
-          "DA",
-          "BP",
-          "AP",
-          "PM",
-          "PD",
-          "AA"
+          "1101",
+          "1201",
+          "1301",
+          "1401",
+          "2101",
+          "2102",
+          "2103",
+          "2104",
+          "2201",
+          "2202",
+          "2203",
+          "2301",
+          "2302",
+          "2303",
+          "2304",
+          "2401",
+          "2501",
+          "3101",
+          "3102",
+          "3103",
+          "3104",
+          "3105",
+          "3201",
+          "3202",
+          "3203",
+          "3204",
+          "3205",
+          "3301",
+          "3302",
+          "3303",
+          "3304",
+          "3305",
+          "3306",
+          "3307",
+          "3401",
+          "3501",
+          "4101",
+          "4102",
+          "4103",
+          "4104",
+          "5101"
         ]
       },
       "MaterialTexture": {
@@ -10266,10 +10679,19 @@
             "$ref": "#/components/schemas/MaterialType"
           },
           "texture": {
+            "nullable": true,
             "$ref": "#/components/schemas/MaterialTexture"
           },
           "color": {
+            "nullable": true,
             "$ref": "#/components/schemas/MaterialColor"
+          },
+          "supplierIds": {
+            "description": "supplier",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
           "archived": {
             "type": "boolean",
@@ -10289,18 +10711,25 @@
             "description": "物料名"
           },
           "week": {
-            "type": "number",
-            "description": "周次"
+            "format": "date-time",
+            "type": "string",
+            "description": "周次日期"
           },
           "description": {
             "type": "string",
             "description": "规格描述"
+          },
+          "remark": {
+            "type": "string",
+            "description": "备注"
+          },
+          "code": {
+            "type": "string",
+            "description": "物料号"
           }
         },
         "required": [
           "type",
-          "texture",
-          "color",
           "name",
           "week"
         ]
@@ -10345,6 +10774,41 @@
           "name"
         ]
       },
+      "Supplier": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "name": {
+            "type": "string",
+            "description": "名称"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
       "Material": {
         "type": "object",
         "properties": {
@@ -10352,9 +10816,11 @@
             "$ref": "#/components/schemas/MaterialType"
           },
           "texture": {
+            "nullable": true,
             "$ref": "#/components/schemas/MaterialTexture"
           },
           "color": {
+            "nullable": true,
             "$ref": "#/components/schemas/MaterialColor"
           },
           "id": {
@@ -10379,6 +10845,15 @@
             "type": "string",
             "description": "Entity updated by who"
           },
+          "deleteAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity deleted at when"
+          },
+          "deleteBy": {
+            "type": "string",
+            "description": "Entity deleted by who"
+          },
           "archived": {
             "type": "boolean",
             "description": "是否归档"
@@ -10401,12 +10876,17 @@
             "description": "物料号"
           },
           "week": {
-            "type": "number",
-            "description": "周次"
+            "format": "date-time",
+            "type": "string",
+            "description": "周次日期"
           },
           "description": {
             "type": "string",
             "description": "规格描述"
+          },
+          "remark": {
+            "type": "string",
+            "description": "备注"
           },
           "bom": {
             "description": "subschema 和 nested path 区别\nhttps://mongoosejs.com/docs/subdocs.html#altsyntax",
@@ -10421,12 +10901,17 @@
             "items": {
               "$ref": "#/components/schemas/MaterialResource"
             }
+          },
+          "suppliers": {
+            "description": "supplier",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Supplier"
+            }
           }
         },
         "required": [
           "type",
-          "texture",
-          "color",
           "id",
           "name",
           "code",
@@ -10477,9 +10962,29 @@
           "name"
         ]
       },
+      "SuggestCodeResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "物料号"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
       "UpdateMaterialDto": {
         "type": "object",
         "properties": {
+          "texture": {
+            "nullable": true,
+            "$ref": "#/components/schemas/MaterialTexture"
+          },
+          "color": {
+            "nullable": true,
+            "$ref": "#/components/schemas/MaterialColor"
+          },
           "description": {
             "type": "string",
             "description": "规格描述"
@@ -10500,6 +11005,17 @@
             "format": "date-time",
             "type": "string",
             "description": "归档时间"
+          },
+          "remark": {
+            "type": "string",
+            "description": "备注"
+          },
+          "supplierIds": {
+            "description": "supplier",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -12261,6 +12777,27 @@
           },
           "unAvailableStock": {
             "type": "number"
+          }
+        }
+      },
+      "CreateSupplierDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "名称"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "UpdateSupplierDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "名称"
           }
         }
       }

@@ -10,6 +10,7 @@ import {
   Patch,
   Post,
   Query,
+  Req,
   Res,
   UseInterceptors,
 } from "@nestjs/common";
@@ -22,7 +23,7 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 import { ByWhoInterceptor } from "@repo/shared-module/auth/by-who.interceptor";
-import { Response } from "express";
+import { Request, Response } from "express";
 
 import { errCodes } from "../common";
 import { CreatePodDto } from "./dto/create-pod.dto";
@@ -30,6 +31,7 @@ import { ListPodQuery } from "./dto/list-pod.dto";
 import { SetOwnerDto } from "./dto/set-owner.dto";
 import { UpdatePodDto } from "./dto/update-pod.dto";
 import { Pod } from "./entities/pod.entity";
+import { PodComplianceService } from "./pod-compliance.service";
 import { PodService } from "./pod.service";
 
 @ApiTags("pods")
@@ -37,7 +39,10 @@ import { PodService } from "./pod.service";
 @Controller("pods")
 @UseInterceptors(ByWhoInterceptor)
 export class PodController {
-  constructor(private readonly podService: PodService) {}
+  constructor(
+    private readonly podService: PodService,
+    private readonly complianceService: PodComplianceService,
+  ) {}
 
   /**
    * Create pod
@@ -48,8 +53,22 @@ export class PodController {
     type: Pod,
   })
   @Post()
-  create(@Body() createDto: CreatePodDto) {
-    return this.podService.create(createDto);
+  async create(
+    @Body() createDto: CreatePodDto,
+    @Req() req: Request,
+  ) {
+    const data = await this.podService.create(createDto);
+
+    // 只有来自 palapp 的请求才需要合规检查
+    const source = req.headers["x-source"] || req.headers["X-Source"];
+    if (source === "palapp") {
+      await this.complianceService.triggerComplianceCheck(
+        data.id,
+        createDto,
+      );
+    }
+
+    return data;
   }
 
   /**
@@ -110,8 +129,33 @@ export class PodController {
   async updatePod(
     @Param("searchCriteria") searchCriteria: string,
     @Body() updateDto: UpdatePodDto,
+    @Req() req: Request,
   ) {
-    return this.podService.updateByIdOrDigitalld(searchCriteria, updateDto);
+    const podOrigin = await this.podService.getByIdOrDigitalld(searchCriteria);
+    if (!podOrigin)
+      throw new NotFoundException({
+        code: errCodes.POD_NOT_FOUND,
+        message: `Pod ${searchCriteria} not found.`,
+        details: [
+          {
+            field: "searchCriteria",
+            message: `Pod ${searchCriteria} not found.`,
+          },
+        ],
+      });
+
+    const podUpdated = await this.podService.updateByIdOrDigitalld(searchCriteria, updateDto);
+
+    // 只有来自 palapp 的请求才需要合规检查
+    const source = req.headers["x-source"] || req.headers["X-Source"];
+    if (source === "palapp") {
+      await this.complianceService.triggerComplianceCheck(
+        podUpdated.id,
+        updateDto,
+      );
+    }
+
+    return podUpdated;
   }
 
   /**

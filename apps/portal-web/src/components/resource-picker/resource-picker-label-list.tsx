@@ -1,6 +1,6 @@
 "use client";
 
-import { LoadingOverlay } from "@/components/loading";
+import { Spin } from "@/components/loading";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 import { useResourcePicker } from "./use-resource-picker";
@@ -11,11 +11,7 @@ export function ResourcePickerLabelList() {
   return (
     <div className="w-full">
       <div className="h-8 px-2 py-1.5 text-sm font-semibold">标签分类</div>
-      <LoadingOverlay
-        className="w-full"
-        isLoading={labelLoading}
-        overlayClassName="bg-white/50!"
-      >
+      <Spin spinning={labelLoading}>
         <ScrollArea
           className="h-[252px] w-full px-[14px]"
           scrollHideDelay={100}
@@ -42,7 +38,7 @@ export function ResourcePickerLabelList() {
             </div>
           )}
         </ScrollArea>
-      </LoadingOverlay>
+      </Spin>
     </div>
   );
 }

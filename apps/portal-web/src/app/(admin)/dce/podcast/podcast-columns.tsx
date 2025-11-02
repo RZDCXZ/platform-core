@@ -1,7 +1,7 @@
 "use client";
 
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { ShoppingCart, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { useMemo } from "react";
 
 import { createLabelAction } from "@/app/(admin)/dce/components/label/action";
@@ -15,7 +15,6 @@ import {
   type TableAction,
 } from "@/components/data-table";
 import { EditableCellTimeRangePicker } from "@/components/data-table/editable-cells/editable-cell-time-range-picker";
-import { SmartTagList } from "@/components/smart-tag-list";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import type { PodcastWithAccessPolicy } from "@/features/podcast";
 import { PresetLabelKey } from "@/features/resource-label";
@@ -23,18 +22,22 @@ import { usePermission } from "@/hooks/use-permission";
 import { permissions } from "@/lib/route";
 
 import { editPodcastSchema, timeRangeSchema } from "./schema";
+import { PodcastWithExpandInfo } from "./types";
 import { usePodcast } from "./use-podcast";
 
-const columnHelper = createColumnHelper<PodcastWithAccessPolicy>();
+const columnHelper = createColumnHelper<PodcastWithExpandInfo>();
 
 export const usePodcastColumns = () => {
   const {
     currentTab,
     handleUpdate,
+    handleUpdatePodcastWithAccessPolicy,
     handleDeletePodcast,
-    handleShowShelfDrawer,
     tunedLlmOptions,
     labelOptions,
+    scopesOptions,
+    deviceSeriesOptions,
+    characterOptions,
   } = usePodcast();
 
   const { hasPermission: canEdit } = usePermission({
@@ -49,7 +52,11 @@ export const usePodcastColumns = () => {
         maxSize: 480,
         meta: {
           fixed: "left",
-          tabs: ["base-info", "tech-info"],
+          tabs: [
+            "base-info",
+            "tech-info",
+            "config-info"
+          ],
           inlineEditing: true,
         },
         cell: ({ cell, row, table }) => (
@@ -228,28 +235,126 @@ export const usePodcastColumns = () => {
           />
         ),
       }),
-      columnHelper.display({
-        id: "characters",
+      columnHelper.accessor("shelfToScopes", {
+        id: "shelfToScopes",
+        header: "已上架于 APP",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["config-info"], inlineEditing: true },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="shelfToScopes"
+            editorProps={{
+              options: scopesOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择 APP",
+              searchAble: true,
+            }}
+            dataFieldName="shelfToScopes"
+            rowIndex={row.index}
+            schema={editPodcastSchema.shape.shelfToScopes}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdatePodcastWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
+            value={row.original.shelfToScopes?.map((item) => item.value) || []}
+            valueTransformForTable={(val: unknown) => {
+              if (Array.isArray(val)) {
+                return val.map((val: unknown) => ({
+                  value: val,
+                }));
+              }
+              return val;
+            }}
+          />
+        ),
+      }),
+      columnHelper.accessor("shelfToDeviceSeries", {
+        id: "shelfToDeviceSeries",
+        header: "已上架于设备系列",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["config-info"], inlineEditing: true },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="shelfToDeviceSeries"
+            editorProps={{
+              options: deviceSeriesOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择设备系列",
+              searchAble: true,
+            }}
+            dataFieldName="shelfToDeviceSeries"
+            rowIndex={row.index}
+            schema={editPodcastSchema.shape.shelfToDeviceSeries}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdatePodcastWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
+            value={
+              row.original.shelfToDeviceSeries?.map((item) => item.value) || []
+            }
+            valueTransformForTable={(val: unknown) => {
+              if (Array.isArray(val)) {
+                return val.map((val: unknown) => ({
+                  value: val,
+                }));
+              }
+              return val;
+            }}
+          />
+        ),
+      }),
+      columnHelper.accessor("shelfToCharacters", {
+        id: "shelfToCharacters",
         header: "已上架于角色",
-        meta: { tabs: ["base-info"] },
-        cell: ({ row }) => {
-          if (Array.isArray(row.original.accessPolicies)) {
-            const policies = row.original.accessPolicies;
-            return policies.length > 0 ? (
-              <div className="w-60">
-                <SmartTagList
-                  tags={policies.map((item, index) => ({
-                    value: item.id || index,
-                    label: item.character?.name || item.scope,
-                  }))}
-                  renderType="tag"
-                  className="w-full"
-                />
-              </div>
-            ) : null;
-          }
-          return null;
-        },
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["config-info"], inlineEditing: true },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="shelfToCharacters"
+            editorProps={{
+              options: characterOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择角色",
+              searchAble: true,
+            }}
+            dataFieldName="shelfToCharacters"
+            rowIndex={row.index}
+            schema={editPodcastSchema.shape.shelfToCharacters}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdatePodcastWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
+            value={
+              row.original.shelfToCharacters?.map((item) => item.value) || []
+            }
+            valueTransformForTable={(val: unknown) => {
+              if (Array.isArray(val)) {
+                return val.map((val: unknown) => ({
+                  value: val,
+                }));
+              }
+              return val;
+            }}
+          />
+        ),
       }),
       columnHelper.display({
         id: "actions-base",
@@ -257,14 +362,6 @@ export const usePodcastColumns = () => {
         meta: { fixed: "right", tabs: ["base-info"] },
         cell: ({ row }) => {
           const actions: TableAction<PodcastWithAccessPolicy>[] = [
-            {
-              type: "button",
-              label: "上架于角色",
-              icon: ShoppingCart,
-              permissions: [permissions.dce.shelf],
-              handler: (podcast: PodcastWithAccessPolicy) =>
-                handleShowShelfDrawer(true, podcast),
-            },
             {
               type: "button",
               label: "删除",
@@ -355,7 +452,14 @@ export const usePodcastColumns = () => {
       }),
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps -- intended
-    [tunedLlmOptions, labelOptions, canEdit],
+    [
+      tunedLlmOptions,
+      labelOptions,
+      scopesOptions,
+      deviceSeriesOptions,
+      characterOptions,
+      canEdit
+    ],
   );
 
   const columnVisibility = useMemo(() => {

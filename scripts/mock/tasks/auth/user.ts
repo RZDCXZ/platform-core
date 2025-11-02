@@ -33,7 +33,7 @@ export const cookUsers = async (count: number = 100) => {
         const user = userResp.data?.user;
 
         const updateDto: UpdateUserDto = {
-          avatar: faker.image.avatar(),
+          avatar: faker.image.personPortrait(),
           registerRegion: faker.helpers.arrayElement(districts),
           email: faker.internet.email(),
           language: faker.helpers.arrayElement(["简体中文", "英文"]),
@@ -50,21 +50,21 @@ export const cookUsers = async (count: number = 100) => {
 export const cookAdminUsers = async () => {
   const adminUsers: CreateUserDto[] = [
     {
-      avatar: faker.image.avatar(),
+      avatar: faker.image.personPortrait(),
       username: "fcp-xwb",
       password: "xwb@Fcp34",
       nickname: "管理员-xwb",
       ns: settings.corp.ns,
     },
     {
-      avatar: faker.image.avatar(),
+      avatar: faker.image.personPortrait(),
       username: "test",
       password: "Test12343",
       nickname: "测试",
       ns: settings.corp.ns,
     },
     {
-      avatar: faker.image.avatar(),
+      avatar: faker.image.personPortrait(),
       password: "-?hRX4^2|6'c",
       username: "z8o7q",
       nickname: "祖创开发",
@@ -96,7 +96,7 @@ export const cookEmployee = async (count = 30) => {
     range(count).map(() =>
       limit(async () => {
         const dto: CreateUserDto = {
-          avatar: faker.image.avatar(),
+          avatar: faker.image.personPortrait(),
           registerRegion: faker.helpers.arrayElement(districts),
           email: faker.internet.email(),
           language: faker.helpers.arrayElement(["简体中文", "英文"]),
@@ -144,10 +144,12 @@ export const cookPartnerUsers = async () => {
     "pt:hvv.owc:admin",
     "pt:hvv.mm:admin",
     "pt:hvv.cpb:admin",
+    "pt:hvv.apc:admin",
+    "pt:hvv.bm:admin",
   ];
   const partnerUsers: CreateUserDto[] = [
     {
-      avatar: faker.image.avatar(),
+      avatar: faker.image.personPortrait(),
       username: "amber",
       password: "Hai12345",
       nickname: "amber",
@@ -156,7 +158,7 @@ export const cookPartnerUsers = async () => {
       roles,
     },
     {
-      avatar: faker.image.avatar(),
+      avatar: faker.image.personPortrait(),
       username: "tylor",
       password: "Hai12345",
       nickname: "tylor",
@@ -165,7 +167,7 @@ export const cookPartnerUsers = async () => {
       roles,
     },
     {
-      avatar: faker.image.avatar(),
+      avatar: faker.image.personPortrait(),
       username: "ashods",
       password: "Hai12345",
       nickname: "ashods",
@@ -174,7 +176,7 @@ export const cookPartnerUsers = async () => {
       roles,
     },
     {
-      avatar: faker.image.avatar(),
+      avatar: faker.image.personPortrait(),
       username: "why",
       password: "Hai12345",
       nickname: "why",
@@ -183,7 +185,7 @@ export const cookPartnerUsers = async () => {
       roles,
     },
     {
-      avatar: faker.image.avatar(),
+      avatar: faker.image.personPortrait(),
       username: "zhaohong",
       password: "Hai12345",
       nickname: "zhaohong",
@@ -192,7 +194,7 @@ export const cookPartnerUsers = async () => {
       roles,
     },
     {
-      avatar: faker.image.avatar(),
+      avatar: faker.image.personPortrait(),
       username: "johnyin415",
       password: "Hai12345",
       nickname: "johnyin415",
@@ -201,7 +203,7 @@ export const cookPartnerUsers = async () => {
       roles,
     },
     {
-      avatar: faker.image.avatar(),
+      avatar: faker.image.personPortrait(),
       username: "orenna",
       password: "Hai12345",
       nickname: "orenna",
@@ -210,7 +212,7 @@ export const cookPartnerUsers = async () => {
       roles,
     },
     {
-      avatar: faker.image.avatar(),
+      avatar: faker.image.personPortrait(),
       username: "yxr",
       password: "Hai12345",
       nickname: "yxr",

@@ -46,16 +46,18 @@ const useHook = () => {
     pathname === routes.apps.snLookup.sn.log.path(sn);
 
   const isOrderHistoryActive = (order: string) =>
-    pathname.startsWith(routes.apps.snLookup.order.snList.path(order));
+    pathname?.startsWith(routes.apps.snLookup.order.snList.path(order)) ||
+    false;
 
   const isDeviceGiftCardHistoryActive = (deviceGiftCardCode: string) =>
     pathname ===
     routes.apps.snLookup.deviceGiftCard.baseInfo.path(deviceGiftCardCode);
 
   const isAccountHistoryActive = (account: { phone: string; id: string }) =>
-    pathname.startsWith(
+    pathname?.startsWith(
       routes.apps.snLookup.account.baseInfo.path(account.id),
-    ) || pathname.startsWith(routes.apps.snLookup.account.log.path(account.id));
+    ) ||
+    pathname?.startsWith(routes.apps.snLookup.account.log.path(account.id));
 
   const isFigurineCardHistoryActive = (figurineCardCode: string) =>
     pathname ===

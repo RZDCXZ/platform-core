@@ -30,7 +30,7 @@ export function FigurineEditTable() {
   );
 
   return (
-    <div className="flex-1 overflow-auto px-6">
+    <div className="flex-1 overflow-auto px-4">
       <ControlledDataTable
         className="bg-card border-border h-full rounded-lg border-[0.5px]"
         columns={columns}

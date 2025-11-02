@@ -12,7 +12,9 @@ import {
   Post,
   Put,
   Query,
+  Req,
   Res,
+  UseInterceptors,
 } from "@nestjs/common";
 import {
   ApiBearerAuth,
@@ -22,14 +24,17 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import { ByWhoInterceptor } from "@repo/shared-module/auth/by-who.interceptor";
 import { Response } from "express";
 
 import { errCodes } from "src/common";
+import { BaseDeleteDto } from "src/mongo";
 
 import { AddBomDto } from "./dto/add-bom.dto";
 import { AddMaterialResourceDto } from "./dto/add-resource.dto";
 import { CreateMaterialDto } from "./dto/create-material.dto";
 import { ListMaterialQuery } from "./dto/list-material.dto";
+import { SuggestCodeDto, SuggestCodeResponse } from "./dto/suggest-code.dto";
 import { UpdateBomDto } from "./dto/update-bom.dto";
 import { UpdateMaterialDto } from "./dto/update-material.dto";
 import { UpdateMaterialResourceDto } from "./dto/update-resource.dto";
@@ -42,6 +47,7 @@ import { MaterialService } from "./material.service";
 @ApiTags("material")
 @ApiBearerAuth()
 @Controller("materials")
+@UseInterceptors(ByWhoInterceptor)
 export class MaterialController {
   constructor(private readonly materialService: MaterialService) {}
 
@@ -94,6 +100,22 @@ export class MaterialController {
     }
 
     return data;
+  }
+
+  /**
+   * Get Suggest Material Code
+   */
+  @ApiOperation({ operationId: "suggestCode" })
+  @ApiOkResponse({
+    description: "The suggest material code for input type.",
+    type: SuggestCodeResponse,
+  })
+  @Get("@suggestCode")
+  async suggestCode(
+    @Query() query: SuggestCodeDto,
+  ): Promise<SuggestCodeResponse> {
+    const code = await this.materialService.generateCode(query);
+    return { code };
   }
 
   /**
@@ -156,8 +178,9 @@ export class MaterialController {
   @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(":materialId")
-  async delete(@Param("materialId") materialId: string) {
-    await this.materialService.delete(materialId);
+  async delete(@Param("materialId") materialId: string, @Req() req: Request) {
+    const dto = req.body as BaseDeleteDto;
+    await this.materialService.delete(materialId, dto);
   }
 
   /**

@@ -347,8 +347,12 @@ export type CreateMarkdownContentDto = {
 
 export type CreateMaterialDto = {
     type: MaterialType;
-    texture: MaterialTexture;
-    color: MaterialColor;
+    texture?: (MaterialTexture) | null;
+    color?: (MaterialColor) | null;
+    /**
+     * supplier
+     */
+    supplierIds?: Array<(string)>;
     /**
      * 是否归档
      */
@@ -366,13 +370,21 @@ export type CreateMaterialDto = {
      */
     name: string;
     /**
-     * 周次
+     * 周次日期
      */
-    week: number;
+    week: Date;
     /**
      * 规格描述
      */
     description?: string;
+    /**
+     * 备注
+     */
+    remark?: string;
+    /**
+     * 物料号
+     */
+    code?: string;
 };
 
 export type CreateMIITLicenseDto = {
@@ -473,6 +485,13 @@ export type CreateStockSnapshotDto = {
     refundOnly: number;
     usedAfterDestroyed: number;
     unAvailableStock: number;
+};
+
+export type CreateSupplierDto = {
+    /**
+     * 名称
+     */
+    name: string;
 };
 
 export type Device = {
@@ -1159,8 +1178,8 @@ export type MarkdownContent = {
 
 export type Material = {
     type: MaterialType;
-    texture: MaterialTexture;
-    color: MaterialColor;
+    texture?: (MaterialTexture) | null;
+    color?: (MaterialColor) | null;
     /**
      * Entity id
      */
@@ -1182,6 +1201,14 @@ export type Material = {
      */
     updateBy?: string;
     /**
+     * Entity deleted at when
+     */
+    deleteAt?: Date;
+    /**
+     * Entity deleted by who
+     */
+    deleteBy?: string;
+    /**
      * 是否归档
      */
     archived?: boolean;
@@ -1202,13 +1229,17 @@ export type Material = {
      */
     code: string;
     /**
-     * 周次
+     * 周次日期
      */
-    week: number;
+    week: Date;
     /**
      * 规格描述
      */
     description?: string;
+    /**
+     * 备注
+     */
+    remark?: string;
     /**
      * subschema 和 nested path 区别
      * https://mongoosejs.com/docs/subdocs.html#altsyntax
@@ -1218,6 +1249,10 @@ export type Material = {
      * 资源
      */
     resources: Array<MaterialResource>;
+    /**
+     * supplier
+     */
+    suppliers?: Array<Supplier>;
 };
 
 /**
@@ -1264,7 +1299,7 @@ export type MaterialTexture = 'AAA' | 'ABS' | 'PES' | 'PPC' | 'LIB' | 'ALM' | 'S
 /**
  * 物料分类
  */
-export type MaterialType = 'FG' | 'EC' | 'FT' | 'DA' | 'BP' | 'AP' | 'PM' | 'PD' | 'AA';
+export type MaterialType = '1101' | '1201' | '1301' | '1401' | '2101' | '2102' | '2103' | '2104' | '2201' | '2202' | '2203' | '2301' | '2302' | '2303' | '2304' | '2401' | '2501' | '3101' | '3102' | '3103' | '3104' | '3105' | '3201' | '3202' | '3203' | '3204' | '3205' | '3301' | '3302' | '3303' | '3304' | '3305' | '3306' | '3307' | '3401' | '3501' | '4101' | '4102' | '4103' | '4104' | '5101';
 
 export type MediaAssets = {
     /**
@@ -1819,6 +1854,40 @@ export type StockTxnStatus = 'CREATED' | 'WORKING_INPROGRESS' | 'COMPLETED';
  */
 export type StockTxnType = 'INBOUND' | 'OUTBOUND';
 
+export type SuggestCodeResponse = {
+    /**
+     * 物料号
+     */
+    code: string;
+};
+
+export type Supplier = {
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 名称
+     */
+    name: string;
+};
+
 export type SyncErpDto = {
     /**
      * ERP同步记录id
@@ -1965,6 +2034,8 @@ export type UpdateMarkdownContentDto = {
 };
 
 export type UpdateMaterialDto = {
+    texture?: (MaterialTexture) | null;
+    color?: (MaterialColor) | null;
     /**
      * 规格描述
      */
@@ -1985,6 +2056,14 @@ export type UpdateMaterialDto = {
      * 归档时间
      */
     archiveAt?: Date;
+    /**
+     * 备注
+     */
+    remark?: string;
+    /**
+     * supplier
+     */
+    supplierIds?: Array<(string)>;
 };
 
 export type UpdateMaterialResourceDto = {
@@ -2100,6 +2179,13 @@ export type UpdateStockSnapshotDto = {
     refundOnly?: number;
     usedAfterDestroyed?: number;
     unAvailableStock?: number;
+};
+
+export type UpdateSupplierDto = {
+    /**
+     * 名称
+     */
+    name?: string;
 };
 
 export type UpsertAboutUsPageDto = {
@@ -3679,6 +3765,10 @@ export type ListMaterialsData = {
          */
         q?: string;
         /**
+         * supplier
+         */
+        supplierIds?: Array<(string)>;
+        /**
          * 物料分类
          */
         type?: MaterialType;
@@ -3704,6 +3794,19 @@ export type ListMaterialsData = {
 export type ListMaterialsResponse = (Array<Material>);
 
 export type ListMaterialsError = unknown;
+
+export type SuggestCodeData = {
+    query: {
+        /**
+         * 物料分类
+         */
+        type: MaterialType;
+    };
+};
+
+export type SuggestCodeResponse2 = (SuggestCodeResponse);
+
+export type SuggestCodeError = unknown;
 
 export type GetMaterialData = {
     path: {
@@ -4938,6 +5041,114 @@ export type DeleteSnapshotResponse = (void);
 
 export type DeleteSnapshotError = unknown;
 
+export type CreateSupplierData = {
+    body: CreateSupplierDto;
+};
+
+export type CreateSupplierResponse = (Supplier);
+
+export type CreateSupplierError = unknown;
+
+export type ListSupplierData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 名称
+         */
+        name?: string;
+        /**
+         * 名称模糊查询
+         */
+        name_like?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListSupplierResponse = (Array<Supplier>);
+
+export type ListSupplierError = unknown;
+
+export type GetSupplierData = {
+    path: {
+        supplierId: string;
+    };
+};
+
+export type GetSupplierResponse = (Supplier);
+
+export type GetSupplierError = unknown;
+
+export type UpdateSupplierData = {
+    body: UpdateSupplierDto;
+    path: {
+        supplierId: string;
+    };
+};
+
+export type UpdateSupplierResponse = (Supplier);
+
+export type UpdateSupplierError = unknown;
+
+export type DeleteSupplierData = {
+    path: {
+        supplierId: string;
+    };
+};
+
+export type DeleteSupplierResponse = (void);
+
+export type DeleteSupplierError = unknown;
+
 export type CreateDeviceGenRecordResponseTransformer = (data: any) => Promise<CreateDeviceGenRecordResponse>;
 
 export type DeviceGenRecordModelResponseTransformer = (data: any) => DeviceGenRecord;
@@ -5273,6 +5484,18 @@ export const MaterialResourceModelResponseTransformer: MaterialResourceModelResp
     return data;
 };
 
+export type SupplierModelResponseTransformer = (data: any) => Supplier;
+
+export const SupplierModelResponseTransformer: SupplierModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
 export const MaterialModelResponseTransformer: MaterialModelResponseTransformer = data => {
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
@@ -5280,11 +5503,20 @@ export const MaterialModelResponseTransformer: MaterialModelResponseTransformer 
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
     }
+    if (data?.deleteAt) {
+        data.deleteAt = new Date(data.deleteAt);
+    }
     if (data?.archiveAt) {
         data.archiveAt = new Date(data.archiveAt);
     }
+    if (data?.week) {
+        data.week = new Date(data.week);
+    }
     if (Array.isArray(data?.resources)) {
         data.resources.forEach(MaterialResourceModelResponseTransformer);
+    }
+    if (Array.isArray(data?.suppliers)) {
+        data.suppliers.forEach(SupplierModelResponseTransformer);
     }
     return data;
 };
@@ -5917,5 +6149,35 @@ export type UpdateStockSnapshotResponseTransformer = (data: any) => Promise<Upda
 
 export const UpdateStockSnapshotResponseTransformer: UpdateStockSnapshotResponseTransformer = async (data) => {
     StockSnapshotModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateSupplierResponseTransformer = (data: any) => Promise<CreateSupplierResponse>;
+
+export const CreateSupplierResponseTransformer: CreateSupplierResponseTransformer = async (data) => {
+    SupplierModelResponseTransformer(data);
+    return data;
+};
+
+export type ListSupplierResponseTransformer = (data: any) => Promise<ListSupplierResponse>;
+
+export const ListSupplierResponseTransformer: ListSupplierResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(SupplierModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetSupplierResponseTransformer = (data: any) => Promise<GetSupplierResponse>;
+
+export const GetSupplierResponseTransformer: GetSupplierResponseTransformer = async (data) => {
+    SupplierModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateSupplierResponseTransformer = (data: any) => Promise<UpdateSupplierResponse>;
+
+export const UpdateSupplierResponseTransformer: UpdateSupplierResponseTransformer = async (data) => {
+    SupplierModelResponseTransformer(data);
     return data;
 };

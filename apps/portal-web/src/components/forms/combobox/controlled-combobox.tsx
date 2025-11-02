@@ -1,7 +1,7 @@
 "use client";
 
-import { Check, ChevronsUpDown, Plus, X } from "lucide-react";
-import { useState, useMemo, useRef, useEffect } from "react";
+import { Check, ChevronsUpDown, Plus, X, ChevronRight } from "lucide-react";
+import { useState, useMemo, useRef, useEffect, useCallback } from "react";
 
 import {
   Command,
@@ -28,6 +28,7 @@ export interface ControlledComboboxOption {
   label: string;
   disabled?: boolean;
   color?: string; // Add color support
+  children?: ControlledComboboxOption[]; // 支持树形结构
 }
 
 export interface ControlledComboboxProps {
@@ -54,6 +55,9 @@ export interface ControlledComboboxProps {
   popoverClassName?: string; // 弹出层样式
   disabled?: boolean; // 是否禁用
   "aria-invalid"?: boolean; // 添加错误状态支持
+  renderOption?: (option: ControlledComboboxOption) => React.ReactNode; // 自定义渲染选项
+  renderValue?: (value: string | number) => React.ReactNode; // 自定义渲染选中值
+  treeMode?: boolean; // 是否启用树形模式
 }
 
 export function ControlledCombobox({
@@ -75,6 +79,9 @@ export function ControlledCombobox({
   popoverClassName,
   disabled = false,
   "aria-invalid": ariaInvalid,
+  renderOption,
+  renderValue,
+  treeMode = false,
 }: ControlledComboboxProps) {
   const [open, setOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
@@ -83,29 +90,66 @@ export function ControlledCombobox({
   const [tagWidths, setTagWidths] = useState<number[]>([]);
   const tagRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const plusNRef = useRef<HTMLSpanElement>(null);
+  const [hoveredParent, setHoveredParent] =
+    useState<string | number | null>(null);
+
+  // 扁平化树形结构为普通选项列表，并为子选项生成完整的标签
+  const flattenTreeOptions = useMemo(() => {
+    const flatten = (items: ControlledComboboxOption[]):
+      ControlledComboboxOption[] => {
+      const result: ControlledComboboxOption[] = [];
+      for (const item of items) {
+        // 添加父级选项
+        result.push(item);
+        if (item.children) {
+          // 为每个子选项生成完整的标签（父级/子级）
+          const childOptions = item.children.map(child => ({
+            ...child,
+            label: `${item.label}/${child.label}`,
+          }));
+          result.push(...childOptions);
+        }
+      }
+      return result;
+    };
+    return flatten(options);
+  }, [options]);
+  // 获取标签的辅助函数，支持树形模式的"父级/子级"格式
+  const getLabelByValueWithTree = useCallback(
+    (val: string | number): string => {
+      if (getLabelByValue) {
+        return getLabelByValue(String(val));
+      }
+      // 使用扁平化的选项列表查找
+      const baseOptions = treeMode ? flattenTreeOptions : options;
+      const option = baseOptions.find((opt) => opt.value === val);
+      return option?.label || String(val);
+    },
+    [getLabelByValue, treeMode, options, flattenTreeOptions],
+  );
 
   // 获取完整的选项列表（包括动态创建的选项）
   const completeOptions = useMemo(() => {
-    if (!value) return options;
-
+    const baseOptions = treeMode ? flattenTreeOptions : options;
+    if (!value) return baseOptions;
     const valueArr = Array.isArray(value) ? value : [value];
     const missingValues = valueArr.filter(
-      (v) => !options.some((opt) => opt.value === v),
+      (v) => !baseOptions.some((opt) => opt.value === v),
     );
 
-    if (missingValues.length === 0) return options;
+    if (missingValues.length === 0) return baseOptions;
 
     const missingOptions: ControlledComboboxOption[] = missingValues.map(
       (v) => ({
         value: v,
-        label: getLabelByValue?.(String(v)) || String(v),
+        label: getLabelByValueWithTree(v),
         color: String(v),
         disabled: false,
       }),
     );
 
-    return [...options, ...missingOptions];
-  }, [options, value, getLabelByValue]);
+    return [...baseOptions, ...missingOptions];
+  }, [options, value, getLabelByValueWithTree, treeMode, flattenTreeOptions]);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -120,6 +164,24 @@ export function ControlledCombobox({
     };
   }, []);
 
+  // 当下拉框打开时，根据当前选中值设置正确的父级高亮状态
+  useEffect(() => {
+    if (open && treeMode && !searchValue && value) {
+      const currentValue = value;
+      const selectedOption = flattenTreeOptions.find(opt =>
+        opt.value === currentValue);
+      if (selectedOption?.label.includes("/")) {
+        const parentLabel = selectedOption.label.split("/")[0];
+        const parentOption = options.find(opt => opt.label === parentLabel);
+        if (parentOption) {
+          setHoveredParent(parentOption.value);
+        }
+      }
+    } else if (!open) {
+      setHoveredParent(null);
+    }
+  }, [open, treeMode, searchValue, value, flattenTreeOptions, options]);
+
   // 获取当前选中项（多选/单选）
   const selectedOptions = useMemo(() => {
     if (multiple) {
@@ -128,14 +190,14 @@ export function ControlledCombobox({
         (v) =>
           completeOptions.find((opt) => opt.value === v) || {
             value: v,
-            label: getLabelByValue?.(String(v)) || String(v),
+            label: getLabelByValueWithTree(v),
             color: String(v),
             disabled: false,
           },
       );
     }
     return completeOptions.find((opt) => opt.value === value) || null;
-  }, [completeOptions, value, multiple, getLabelByValue]);
+  }, [completeOptions, value, multiple, getLabelByValueWithTree]);
 
   useEffect(() => {
     if (!multiple || !Array.isArray(selectedOptions)) return;
@@ -170,6 +232,13 @@ export function ControlledCombobox({
         (opt) => opt.value === optionValue,
       );
       if (!foundOption || foundOption.disabled) return;
+      // 在树形模式下，检查是否是父类（有children的选项）
+      if (treeMode && foundOption.children && foundOption.children.length > 0) {
+        // 父类设置悬停状态用于显示子类
+        setHoveredParent(optionValue);
+        return;
+      }
+
       option = foundOption;
     }
 
@@ -185,7 +254,7 @@ export function ControlledCombobox({
         (v) =>
           completeOptions.find((opt) => opt.value === v) || {
             value: v,
-            label: getLabelByValue?.(String(v)) || String(v),
+            label: getLabelByValueWithTree(v),
             color: String(v),
             disabled: false,
           },
@@ -196,7 +265,6 @@ export function ControlledCombobox({
       onChange?.(option.value, option);
       setOpen(false);
     }
-
     setSearchValue(""); // 清空搜索
   };
 
@@ -217,7 +285,7 @@ export function ControlledCombobox({
       (v) =>
         completeOptions.find((opt) => opt.value === v) || {
           value: v,
-          label: getLabelByValue?.(String(v)) || String(v),
+          label: getLabelByValueWithTree(v),
           color: String(v),
           disabled: false,
         },
@@ -369,7 +437,7 @@ export function ControlledCombobox({
         <div
           aria-expanded={open}
           className={cn(
-            "border-foreground/20 flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-lg border-[1px] px-3 py-[7px] text-xs",
+            "flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-lg border-[0.5px] px-3 py-2 text-sm",
             disabled && "cursor-not-allowed opacity-50",
             classNames,
             ariaInvalid && "border-destructive",
@@ -391,9 +459,16 @@ export function ControlledCombobox({
                 )}
               >
                 {!multiple && selectedOptions ? (
-                  (selectedOptions as ControlledComboboxOption).label
+                  renderValue ? (
+                    renderValue(
+                      (selectedOptions as ControlledComboboxOption).value,
+                    )
+                  ) : (
+                    getLabelByValueWithTree((selectedOptions as
+                      ControlledComboboxOption).value)
+                  )
                 ) : (
-                  <span className="text-foreground/40">{placeholder}</span>
+                  <span className="text-placeholder">{placeholder}</span>
                 )}
               </span>
             )}
@@ -452,49 +527,149 @@ export function ControlledCombobox({
               </CommandGroup>
             )}
 
-            {/* 现有选项 */}
-            <CommandGroup>
-              {completeOptions
-                .filter((option) => {
-                  if (!searchValue) return true;
-                  return option.label
-                    .toLowerCase()
-                    .includes(searchValue.toLowerCase());
-                })
-                .map((option) => {
-                  const isSelected = multiple
-                    ? Array.isArray(value) && value.includes(option.value)
-                    : value === option.value;
-                  return (
-                    <CommandItem
-                      key={option.value}
-                      value={`${option.label}:${option.value}`}
-                      disabled={option.disabled}
-                      onSelect={() => {
-                        void handleSelect(option.value);
-                      }}
-                      className={cn(
-                        option.disabled && "cursor-not-allowed opacity-50",
-                      )}
-                    >
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <span
-                            className="flex-1 truncate text-left"
-                            style={{ color: option.color || undefined }}
+            {/* 树形模式选项 */}
+            {treeMode && !searchValue ? (
+              <div className="flex max-h-[200px]" onMouseLeave={() => {
+                if (!value) {
+                  setHoveredParent(null);
+                }
+              }}>
+                <div className="flex-1">
+                  <CommandGroup>
+                    {options
+                      .map((option) => {
+                        const hasChildren = option.children &&
+                          option.children.length > 0;
+                        const isSelected = multiple
+                          ? Array.isArray(value) && value.includes(option.value)
+                          : value === option.value;
+                        const isHovered = hoveredParent === option.value;
+
+                        return (
+                          <CommandItem
+                            key={option.value}
+                            value={`parent-${option.label}:${option.value}`}
+                            disabled={option.disabled}
+                            onSelect={() => {
+                              if (!hasChildren) {
+                                void handleSelect(option.value);
+                              }
+                            }}
+                            onMouseEnter={() => setHoveredParent(option.value)}
+                            className={cn(
+                              "cursor-pointer",
+                              option.disabled && "cursor-not-allowed opacity-50",
+                              !hasChildren && "hover:bg-accent",
+                              isHovered && "bg-accent"
+                            )}
                           >
-                            {option.label}
-                          </span>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                          <p>{option.label}</p>
-                        </TooltipContent>
-                      </Tooltip>
-                      {isSelected ? <Check className="h-4 w-4" /> : null}
-                    </CommandItem>
-                  );
-                })}
-            </CommandGroup>
+                            <div className="flex flex-1 items-center justify-between">
+                              <span className="flex-1 truncate text-left">
+                                {option.label}
+                              </span>
+                              <div className="flex items-center gap-1">
+                                {hasChildren && <ChevronRight className="h-4 w-4 opacity-50" />}
+                                {!hasChildren && isSelected ? <Check className="h-4 w-4" /> : null}
+                              </div>
+                            </div>
+                          </CommandItem>
+                        );
+                      })}
+                  </CommandGroup>
+                </div>
+                {hoveredParent && (
+                  <div className="border-l border-border flex-1 flex flex-col">
+                    <div className="flex-1 overflow-y-auto">
+                      <CommandGroup>
+                        {options
+                          .find(opt => opt.value === hoveredParent)
+                          ?.children?.map((child) => {
+                            const isSelected = multiple
+                              ? Array.isArray(value) &&
+                              value.includes(child.value)
+                              : value === child.value;
+
+                            return (
+                              <CommandItem
+                                key={child.value}
+                                value={`child-${child.label}:${child.value}`}
+                                disabled={child.disabled}
+                                onSelect={() => {
+                                  void handleSelect(child.value);
+                                }}
+                                className={cn(
+                                  "cursor-pointer hover:bg-accent",
+                                  child.disabled && "cursor-not-allowed opacity-50"
+                                )}
+                              >
+                                <div className="flex flex-1 items-center justify-between">
+                                  <span className="flex-1 truncate text-left">
+                                    {child.label}
+                                  </span>
+                                  {isSelected ? <Check className="ml-2 h-4 w-4" /> : null}
+                                </div>
+                              </CommandItem>
+                            );
+                          })}
+                      </CommandGroup>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              /* 普通模式选项 */
+              <CommandGroup>
+                {completeOptions
+                  .filter((option) => {
+                    if (!searchValue) return true;
+                    return option.label
+                      .toLowerCase()
+                      .includes(searchValue.toLowerCase());
+                  })
+                  .map((option) => {
+                    const isSelected = multiple
+                      ? Array.isArray(value) && value.includes(option.value)
+                      : value === option.value;
+                    return (
+                      <CommandItem
+                        key={option.value}
+                        value={`${option.label}:${option.value}`}
+                        disabled={option.disabled}
+                        onSelect={() => {
+                          void handleSelect(option.value);
+                        }}
+                        className={cn(
+                          option.disabled && "cursor-not-allowed opacity-50",
+                        )}
+                      >
+                        {renderOption ? (
+                          <div className="flex flex-1 items-center justify-between">
+                            {renderOption(option)}
+                            {isSelected ? <Check className="ml-2 h-4 w-4" /> : null}
+                          </div>
+                        ) : (
+                          <>
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <span
+                                  className="flex-1 truncate text-left"
+                                  style={{ color: option.color || undefined }}
+                                >
+                                  {option.label}
+                                </span>
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                <p>{option.label}</p>
+                              </TooltipContent>
+                            </Tooltip>
+                            {isSelected ? <Check className="h-4 w-4" /> : null}
+                          </>
+                        )}
+                      </CommandItem>
+                    );
+                  })}
+              </CommandGroup>
+            )}
           </CommandList>
         </Command>
       </PopoverContent>

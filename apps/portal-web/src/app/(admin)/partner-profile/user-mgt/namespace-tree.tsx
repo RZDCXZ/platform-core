@@ -56,7 +56,7 @@ function NamespaceTree({ className }: NamespaceTreeProps) {
   });
 
   const handleSelectNamespace = (ns: Namespace, showSub: boolean) => {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(searchParams?.toString() || "");
     if (showSub) {
       params.set("nsScope", ns.ns);
       params.delete("ns");
@@ -81,8 +81,8 @@ function NamespaceTree({ className }: NamespaceTreeProps) {
   };
 
   useEffect(() => {
-    const params = new URLSearchParams(searchParams.toString());
-    const ns = searchParams.get("ns") || searchParams.get("nsScope");
+    const params = new URLSearchParams(searchParams?.toString() || "");
+    const ns = searchParams?.get("ns") || searchParams?.get("nsScope");
     if (isCheck) {
       params.set("nsScope", ns ?? myScope);
       params.delete("ns");

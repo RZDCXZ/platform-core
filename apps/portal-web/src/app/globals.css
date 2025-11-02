@@ -216,9 +216,31 @@
   --wavesurfer-region-handle: hsla(198, 90%, 90%, 1);
 }
 
+/* 等宽字体工具类 */
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  font-variant-ligatures: normal; /* 启用连字符功能 */
+  font-feature-settings: "liga" 1, "calt" 1; /* 启用连字符和上下文替换 */
+  line-height: inherit; /* 保持原有行高，避免影响布局 */
+}
+
 /* 设置 placeholder 文字颜色 */
 *::placeholder {
   color: rgba(30, 35, 40, 0.4);
+}
+
+/* 骨架屏 shimmer 动画 */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
 }
 
 /* 解决 input 自动填充时，输入框的背景色 */

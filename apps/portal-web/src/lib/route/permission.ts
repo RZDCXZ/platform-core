@@ -131,6 +131,16 @@ export const permissions = {
       sync: "rpc:resourcePolicy:sync",
     },
   },
+  // 访问策略配置
+  apc: {
+    accessPolicy: {
+      view: "apc:accessPolicy:view",
+      create: "apc:accessPolicy:create",
+      edit: "apc:accessPolicy:edit",
+      delete: "apc:accessPolicy:delete",
+      sync: "apc:accessPolicy:sync",
+    },
+  },
   // 消息与推送管理
   mpm: {
     message: {
@@ -181,6 +191,9 @@ export const permissions = {
       view: "owc:document:view",
       edit: "owc:document:edit",
     },
+    leads: {
+      view: "owc:leads:view",
+    },
   },
   // 曲库
   mm: {
@@ -198,6 +211,24 @@ export const permissions = {
       edit: "cpb:overview:edit",
       create: "cpb:overview:create",
       delete: "cpb:overview:delete",
+    },
+  },
+  // BOM 管理
+  bm: {
+    material: {
+      view: "bm:material:view",
+      edit: "bm:material:edit",
+      create: "bm:material:create",
+      delete: "bm:material:delete",
+      archive: "bm:material:archive",
+    },
+    supplier: {
+      view: "bm:supplier:view",
+      manage: "bm:supplier:manage",
+    },
+    materialArchived: {
+      view: "bm:materialArchived:view",
+      restore: "bm:materialArchived:restore",
     },
   },
 };
@@ -371,6 +402,17 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.rpc.resourcePolicy.delete]: ["pt:hvv.rpc:admin"],
   [permissions.rpc.resourcePolicy.sync]: ["pt:hvv.rpc:admin"],
 
+  // 访问策略配置
+  [permissions.apc.accessPolicy.view]: [
+    "pt:hvv.apc:admin",
+    "pt:hvv.apc:editor",
+    "pt:hvv.apc:viewer",
+  ],
+  [permissions.apc.accessPolicy.create]: ["pt:hvv.apc:admin"],
+  [permissions.apc.accessPolicy.edit]: ["pt:hvv.apc:admin"],
+  [permissions.apc.accessPolicy.delete]: ["pt:hvv.apc:admin"],
+  [permissions.apc.accessPolicy.sync]: ["pt:hvv.apc:admin"],
+
   // 消息与推送管理
   [permissions.mpm.message.view]: [
     "pt:hvv.mpm:admin",
@@ -446,6 +488,11 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.owc:viewer",
   ],
   [permissions.owc.support.edit]: ["pt:hvv.owc:admin", "pt:hvv.owc:editor"],
+  [permissions.owc.leads.view]: [
+    "pt:hvv.owc:admin",
+    "pt:hvv.owc:editor",
+    "pt:hvv.owc:viewer",
+  ],
 
   // 曲库
   [permissions.mm.audioTrack.view]: [
@@ -456,6 +503,8 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.mm.audioTrack.edit]: ["pt:hvv.mm:admin", "pt:hvv.mm:editor"],
   [permissions.mm.audioTrack.create]: ["pt:hvv.mm:admin"],
   [permissions.mm.audioTrack.delete]: ["pt:hvv.mm:admin"],
+
+  // 角色活跃度看板
   [permissions.cpb.overview.view]: [
     "pt:hvv.cpb:admin",
     "pt:hvv.cpb:editor",
@@ -464,6 +513,29 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.cpb.overview.edit]: ["pt:hvv.cpb:admin", "pt:hvv.cpb:editor"],
   [permissions.cpb.overview.create]: ["pt:hvv.cpb:admin"],
   [permissions.cpb.overview.delete]: ["pt:hvv.cpb:admin"],
+
+  // BOM 管理
+  [permissions.bm.material.view]: [
+    "pt:hvv.bm:admin",
+    "pt:hvv.bm:editor",
+    "pt:hvv.bm:viewer",
+  ],
+  [permissions.bm.material.edit]: ["pt:hvv.bm:admin", "pt:hvv.bm:editor"],
+  [permissions.bm.material.create]: ["pt:hvv.bm:admin"],
+  [permissions.bm.material.delete]: ["pt:hvv.bm:admin"],
+  [permissions.bm.material.archive]: ["pt:hvv.bm:admin"],
+  [permissions.bm.materialArchived.view]: [
+    "pt:hvv.bm:admin",
+    "pt:hvv.bm:editor",
+    "pt:hvv.bm:viewer",
+  ],
+  [permissions.bm.materialArchived.restore]: ["pt:hvv.bm:admin"],
+  [permissions.bm.supplier.view]: [
+    "pt:hvv.bm:admin",
+    "pt:hvv.bm:editor",
+    "pt:hvv.bm:viewer",
+  ],
+  [permissions.bm.supplier.manage]: ["pt:hvv.bm:admin", "pt:hvv.bm:editor"],
 };
 //角色
 export const superAdminRoles = ["pt:hvv:admin"];

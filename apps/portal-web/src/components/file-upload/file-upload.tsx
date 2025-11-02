@@ -54,6 +54,7 @@ export type FileUploadProps = HTMLAttributes<HTMLDivElement> &
     uploadItemPreviewClassName?: string;
     fileThumbnailClassName?: string;
     filePreviewClassName?: string;
+    customButton?: React.ReactNode;
     dir?: string;
     directory?: true; // make the type either true or undefined. uploady enable directory even if the value is false
     hashFile?: boolean;
@@ -88,6 +89,7 @@ function FileUpload({
   uploadItemPreviewClassName = "",
   fileThumbnailClassName,
   filePreviewClassName,
+  customButton,
   hashFile,
   downloadFile,
   errorInfo,
@@ -329,6 +331,7 @@ function FileUpload({
               mode={mode}
               uploadMediaCustomActions={pluginActions}
               errorInfo={errorInfo}
+              customButton={customButton}
               onClearError={onClearError}
               iconClassName={iconClassName}
             />

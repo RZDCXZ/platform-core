@@ -27,12 +27,14 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
+import { AutoLinkText } from "./auto-link-text.tsx";
 import { useFieldValidator } from "./use-field-validator";
 
 interface EditableCellTextareaProps extends EditableCellProps {
   editorProps?: Pick<TextareaProps, "className">;
   editTrigger?: "text" | "button";
   title: string;
+  showLinks?: boolean;
 }
 
 export function EditableCellTextarea({
@@ -46,6 +48,7 @@ export function EditableCellTextarea({
   error: initialError,
   editTrigger = "button",
   title,
+  showLinks = true,
   table,
 }: EditableCellTextareaProps) {
   const [value, setValue] = useState<string>(initialValue as string);
@@ -68,9 +71,9 @@ export function EditableCellTextarea({
       updateField(
         valueTransForm
           ? {
-              ...props,
-              value: valueTransForm(props.value),
-            }
+            ...props,
+            value: valueTransForm(props.value),
+          }
           : props,
       );
       setIsLoading(false);
@@ -106,7 +109,13 @@ export function EditableCellTextarea({
                   <DialogTitle>{title}</DialogTitle>
                 </DialogHeader>
                 <DialogBody className="p-0">
-                  <div className="whitespace-pre-line break-words">{value}</div>
+                  <div className="whitespace-pre-line break-words">
+                    {showLinks ? (
+                      <AutoLinkText text={value} />
+                    ) : (
+                      <span>{value}</span>
+                    )}
+                  </div>
                 </DialogBody>
               </DialogContent>
             </Dialog>
@@ -134,13 +143,17 @@ export function EditableCellTextarea({
             onClick={
               !disableEdit
                 ? () => {
-                    reset();
-                    setOpen(true);
-                  }
+                  reset();
+                  setOpen(true);
+                }
                 : undefined
             }
           >
-            <span>{String(value)}</span>
+            {showLinks ? (
+              <AutoLinkText text={String(value)} />
+            ) : (
+              <span>{String(value)}</span>
+            )}
           </div>
         )}
       </div>

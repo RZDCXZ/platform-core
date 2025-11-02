@@ -37,7 +37,7 @@ export function VoiceSearchBar() {
           searchAble
           placeholder="请选择Label"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },

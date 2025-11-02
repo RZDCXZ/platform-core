@@ -17,10 +17,12 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import { Cache } from "@repo/shared-module/common/cache.decorator";
 import { Response } from "express";
 
 import { DataAggAggregationService } from "./data-agg.aggregation.service";
 import { DataAggService } from "./data-agg.service";
+import { settings } from "../config/settings";
 import { CharRankQuery } from "./dto/char-rank.dto";
 import { CharStatsQuery } from "./dto/char-stats.dto";
 import { CreateHourlyAggregationDto } from "./dto/create-hourly-aggregation.dto";
@@ -101,11 +103,12 @@ export class DataAggController {
     description: "get character stats",
     type: [CharStatsResult],
   })
+  @Cache(false, settings.cache.charStats) // 角色统计缓存，不使用用户ID
   @Get("@charStats")
-  async getCharStats(@Query() query: CharStatsQuery, @Res() res: Response) {
+  async getCharStats(@Query() query: CharStatsQuery, @Res({ passthrough: true }) res: Response) {
     const list = await this.dataAggAggregationService.getCharStats(query);
     const count = list.length;
-    res.set({ "X-Total-Count": count.toString() }).json(list);
+    res.set({ "X-Total-Count": count.toString() });
     return list;
   }
 
@@ -117,11 +120,12 @@ export class DataAggController {
     description: "get characters rank",
     type: [CharRankResult],
   })
+  @Cache(false, settings.cache.charRank) // 角色排行缓存，不使用用户ID
   @Get("@charRank")
-  async charRank(@Query() query: CharRankQuery, @Res() res: Response) {
+  async charRank(@Query() query: CharRankQuery, @Res({ passthrough: true }) res: Response) {
     const list = await this.dataAggAggregationService.getCharRank(query);
     const count = list.length;
-    res.set({ "X-Total-Count": count.toString() }).json(list);
+    res.set({ "X-Total-Count": count.toString() });
     return list;
   }
 
@@ -133,14 +137,15 @@ export class DataAggController {
     description: "Get Daily Timeline",
     type: [DailyTimelineResult],
   })
+  @Cache(false, settings.cache.dailyTimeline) // 日时序图缓存，不使用用户ID
   @Get("@dailyTimeline")
   async getDailyTimeline(
     @Query() query: DailyTimelineQuery,
-    @Res() res: Response,
+    @Res({ passthrough: true }) res: Response,
   ) {
     const list = await this.dataAggAggregationService.getDailyTimeline(query);
     const count = list.length;
-    res.set({ "X-Total-Count": count.toString() }).json(list);
+    res.set({ "X-Total-Count": count.toString() });
     return list;
   }
 
@@ -152,14 +157,15 @@ export class DataAggController {
     description: "get hourly timeline",
     type: [HourlyTimelineResult],
   })
+  @Cache(false, settings.cache.hourlyTimeline) // 小时时序图缓存，不使用用户ID
   @Get("@hourlyTimeline")
   async getHourlyTimeline(
     @Query() query: HourlyTimelineQuery,
-    @Res() res: Response,
+    @Res({ passthrough: true }) res: Response,
   ) {
     const list = await this.dataAggAggregationService.getHourlyTimeline(query);
     const count = list.length;
-    res.set({ "X-Total-Count": count.toString() }).json(list);
+    res.set({ "X-Total-Count": count.toString() });
     return list;
   }
 
@@ -171,14 +177,15 @@ export class DataAggController {
     description: "get weekly timeline",
     type: [WeeklyTimelineAggResult],
   })
+  @Cache(false, settings.cache.weeklyTimeline) // 周时序图缓存，不使用用户ID
   @Get("@weeklyTimeline")
   async getWeeklyTimeline(
     @Query() query: WeeklyTimelineQuery,
-    @Res() res: Response,
+    @Res({ passthrough: true }) res: Response,
   ) {
     const list = await this.dataAggAggregationService.getWeeklyTimeline(query);
     const count = list.length;
-    res.set({ "X-Total-Count": count.toString() }).json(list);
+    res.set({ "X-Total-Count": count.toString() });
     return list;
   }
 }

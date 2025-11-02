@@ -35,7 +35,7 @@ function VoiceSearchBar() {
           placeholder="声音模型"
           searchAble
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },
@@ -47,7 +47,7 @@ function VoiceSearchBar() {
           control={filterForm.control}
           name="status"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },

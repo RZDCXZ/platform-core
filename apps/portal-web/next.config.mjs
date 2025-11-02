@@ -114,6 +114,16 @@ const nextConfig = {
         destination: "/cpb/overview",
         permanent: true, // 如果这是一个永久重定向，请设置为 true
       },
+      {
+        source: "/apc",
+        destination: "/apc/access-policy",
+        permanent: true, // 如果这是一个永久重定向，请设置为 true
+      },
+      {
+        source: "/bm",
+        destination: "/bm/material",
+        permanent: true, // 如果这是一个永久重定向，请设置为 true
+      },
     ];
   },
 };

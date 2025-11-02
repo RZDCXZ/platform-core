@@ -130,17 +130,13 @@ export function useBatchLog<T extends ProcessableItem>({
       XLSX.utils.sheet_add_json(
         ws,
         processedData.map((item) => {
-          const rowData: Record<string, string | number | undefined> = {};
+          const rowData: Record<string, unknown> = {};
 
-          // 普通列 - 确保正确获取数据
+          // 普通列 - 直接获取数据，不考虑类型
           normalColumns.forEach((col) => {
             const accessor = col.accessorKey || col.id;
             if (typeof accessor === "string" && col.header) {
-              const value = item[accessor as keyof T];
-              rowData[accessor] =
-                typeof value === "string" || typeof value === "number"
-                  ? value
-                  : undefined;
+              rowData[accessor] = item[accessor as keyof T];
             }
           });
 

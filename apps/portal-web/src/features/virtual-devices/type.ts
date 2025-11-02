@@ -149,3 +149,21 @@ export interface CountVirtualDevicesData {
     userScope?: string;
   };
 }
+
+export interface ListVirtualDevicesData {
+  count?: boolean;
+  limit?: number;
+  offset?: number;
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
+  characterId?: string;
+  chatTopicId?: string;
+  deviceSn?: string;
+  digitalId?: string;
+  "familyMembers.uid"?: string;
+  gearId?: string;
+  id?: Array<string>;
+  name_like?: string;
+  presetPromptIds?: Array<string>;
+  uid?: string;
+  userScope?: string;
+}

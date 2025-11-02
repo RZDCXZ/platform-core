@@ -82,6 +82,7 @@ const useHook = ({
   return {
     resourcePolicies,
     total,
+    sorting,
     ...searchList,
     showSyncDialog,
     setShowSyncDialog,

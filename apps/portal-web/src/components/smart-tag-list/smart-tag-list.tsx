@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import {
@@ -39,8 +39,8 @@ export function SmartTagList({
   const [idealWidth, setIdealWidth] = useState<number | undefined>(undefined);
   const tagRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
-  // 监听容器宽度变化
-  useEffect(() => {
+  // 监听容器宽度变化（首帧前拿到初始宽度，减少闪动）
+  useLayoutEffect(() => {
     if (!containerRef.current) return;
 
     // 立即获取初始宽度
@@ -68,28 +68,39 @@ export function SmartTagList({
   }, [isInitialized]);
 
   // 测量每个标签的宽度
-  useEffect(() => {
-    if (tags.length === 0) return;
+  useLayoutEffect(() => {
+    if (tags.length === 0 || !isInitialized) return;
+
     // 保证 tagRefs.current 长度和 tags 一致
     tagRefs.current = tagRefs.current.slice(0, tags.length);
-    // 获取每个 tag 的实际宽度
-    const widths = tagRefs.current.map((el) => el?.offsetWidth || 0);
-    setTagWidths(widths);
 
-    // 计算理想宽度
-    if (
-      preferredWidth &&
-      widths.length === tags.length &&
-      widths.every((w) => w > 0)
-    ) {
-      const gapWidth = 8; // gap-2 = 8px
-      const totalTagsWidth = widths.reduce(
-        (sum, width, index) => sum + width + (index > 0 ? gapWidth : 0),
-        0,
-      );
-      setIdealWidth(Math.min(totalTagsWidth, preferredWidth));
+    const measure = () => tagRefs.current.map((el) => el?.offsetWidth || 0);
+    let widths = measure();
+
+    const apply = (w: number[]) => {
+      if (w.every((x) => x > 0)) {
+        setTagWidths(w);
+        if (preferredWidth && w.length === tags.length) {
+          const gapWidth = 8; // gap-2 = 8px
+          const totalTagsWidth = w.reduce(
+            (sum, width, index) => sum + width + (index > 0 ? gapWidth : 0),
+            0,
+          );
+          setIdealWidth(Math.min(totalTagsWidth, preferredWidth));
+        }
+        return true;
+      }
+      return false;
+    };
+
+    if (!apply(widths)) {
+      const rafId = requestAnimationFrame(() => {
+        widths = measure();
+        apply(widths);
+      });
+      return () => cancelAnimationFrame(rafId);
     }
-  }, [tags, containerWidth, preferredWidth]);
+  }, [tags, containerWidth, preferredWidth, isInitialized]);
 
   // 计算可见标签
   const { visibleTags, hiddenCount } = (() => {
@@ -98,8 +109,8 @@ export function SmartTagList({
       containerWidth === 0 ||
       tagWidths.length !== tags.length
     ) {
-      // 未初始化时显示前3个标签，避免闪动
-      const fallbackVisibleCount = Math.min(3, tags.length);
+      // 未完成测量前不展示标签，避免进入页面的可见数量抖动
+      const fallbackVisibleCount = 0;
       return {
         visibleTags: tags.slice(0, fallbackVisibleCount),
         hiddenCount: Math.max(0, tags.length - fallbackVisibleCount),
@@ -152,12 +163,8 @@ export function SmartTagList({
     };
   })();
 
-  if (tags.length === 0) {
-    return null;
-  }
-
   // 根据是否有隐藏标签决定是否使用 HoverCard
-  if (hiddenCount > 0) {
+  if (hiddenCount > 0 && tags.length > 0) {
     // 有隐藏标签时，使用 HoverCard
     return (
       <HoverCard openDelay={openDelay} closeDelay={closeDelay}>
@@ -174,10 +181,10 @@ export function SmartTagList({
             }
           >
             {/* 用于测量宽度的隐藏元素 */}
-            <span className="pointer-events-none invisible absolute h-0 overflow-hidden">
+            <span className="pointer-events-none invisible absolute left-0 top-0 flex gap-2 whitespace-nowrap">
               {tags.map((tag, idx) => (
                 <span
-                  key={tag.value}
+                  key={`measure-${tag.value}-${idx}`}
                   ref={(el) => {
                     tagRefs.current[idx] = el;
                   }}
@@ -270,7 +277,7 @@ export function SmartTagList({
     );
   }
 
-  // 没有隐藏标签时，直接返回普通容器
+  // 没有隐藏标签时，直接返回普通容器（即使没有标签也挂载容器，确保观察到宽度变化）
   return (
     <div
       ref={containerRef}
@@ -284,10 +291,10 @@ export function SmartTagList({
       }
     >
       {/* 用于测量宽度的隐藏元素 */}
-      <span className="pointer-events-none invisible absolute h-0 overflow-hidden">
+      <span className="pointer-events-none invisible absolute left-0 top-0 flex gap-2 whitespace-nowrap">
         {tags.map((tag, idx) => (
           <span
-            key={tag.value}
+            key={`measure-${tag.value}-${idx}`}
             ref={(el) => {
               tagRefs.current[idx] = el;
             }}
@@ -303,29 +310,30 @@ export function SmartTagList({
       </span>
 
       {/* 可见标签 */}
-      {visibleTags.map((tag, index) =>
-        renderType === "tag" ? (
-          <Badge
-            key={`visible-${tag.value}-${index}`}
-            variant="secondary"
-            style={{
-              color: tag.color,
-              backgroundColor: tag.color ? `${tag.color}1A` : undefined,
-            }}
-            className="shrink-0"
-          >
-            {tag.label}
-          </Badge>
-        ) : (
-          <span
-            key={`visible-text-${tag.value}-${index}`}
-            className="inline-flex w-fit"
-            style={{ color: tag.color }}
-          >
-            {tag.label};
-          </span>
-        ),
-      )}
+      {tags.length > 0 &&
+        visibleTags.map((tag, index) =>
+          renderType === "tag" ? (
+            <Badge
+              key={`visible-${tag.value}-${index}`}
+              variant="secondary"
+              style={{
+                color: tag.color,
+                backgroundColor: tag.color ? `${tag.color}1A` : undefined,
+              }}
+              className="shrink-0"
+            >
+              {tag.label}
+            </Badge>
+          ) : (
+            <span
+              key={`visible-text-${tag.value}-${index}`}
+              className="inline-flex w-fit"
+              style={{ color: tag.color }}
+            >
+              {tag.label};
+            </span>
+          ),
+        )}
     </div>
   );
 }

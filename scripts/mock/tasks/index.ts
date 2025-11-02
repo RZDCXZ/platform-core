@@ -2,11 +2,21 @@ import { listUsers, login, User } from "@haivivi/auth-sdk-ts-fetch";
 import { PalUser } from "@haivivi/pal-sdk-ts-fetch";
 
 import { settings } from "../settings";
+import { cookProjects } from "./aiot/project";
+import { cookNamespaces } from "./auth/namespace";
+import {
+  cookAdminUsers,
+  cookEmployee,
+  cookPartnerUsers,
+  cookUsers,
+} from "./auth/user";
 import { cookAccessPolicy } from "./pal/access-policy";
 import { cookAchievements } from "./pal/achievement";
 import { cookAchievementProgress } from "./pal/achievement-progress";
 import { cookAchievementTypes } from "./pal/achievement-type";
+import { cookAudioTracks } from "./pal/audio-track";
 import { cookCampaigns } from "./pal/campaigns";
+import { cookCharacters } from "./pal/character/character";
 import { cookDingGuaGua } from "./pal/character/dingguagua";
 import { cookEinstein } from "./pal/character/einstein";
 import { cookElsa } from "./pal/character/elsa";
@@ -14,33 +24,41 @@ import { cookJudyHopps } from "./pal/character/judy";
 import { cookPeppaPig } from "./pal/character/peppa-pig";
 import { cookStockExpert } from "./pal/character/stock-expert";
 import { cookChatTopics } from "./pal/chat-topics";
-import { cookPodcasts } from "./pal/podcast";
-import { cookDevices } from "./pms/device";
 import { cookDeviceAuth } from "./pal/device-auth";
 import { cookDeviceGiftCards } from "./pal/device-gift-card";
 import { cookDeviceLogs } from "./pal/device-log";
 import { cookDeviceLogBackups } from "./pal/device-log-backup";
-import { cookDeviceMfrs } from "./pms/device-mfr";
-import { cookDeviceSellers } from "./pms/device-seller";
-import { cookDeviceSeries } from "./pms/device-series";
-import { cookDigitalContentDraft } from "./portal/digital-content-draft";
 import { cookFeedbacks } from "./pal/feedback";
 import { cookFigurines } from "./pal/figurine";
 import { cookFigurineCards } from "./pal/figurine-card";
 import { cookFigurineCardGenRecords } from "./pal/figurine-card-gen-record";
-import { cookHourlyCharAgg } from "./pal/hourly-character-aggregations";
+import { cookHourlyAgg } from "./pal/hourly-aggregations";
+import { cookLabels } from "./pal/label";
+import { cookOrders } from "./pal/order";
+import { cookPayments } from "./pal/payment";
+import { cookPlans } from "./pal/plan";
+import { cookPodcasts } from "./pal/podcast";
+import { cookPods } from "./pal/pod";
+import { cookPodMembers } from "./pal/pod-member";
+import { cookPresetPrompts } from "./pal/preset-prompt";
+import { cookReports } from "./pal/report";
+import { cookSubscriptions } from "./pal/subscription";
+import { cookUserFigurineTokens } from "./pal/user-figurine-token";
+import { cookVirtualDevices } from "./pal/virtual-device";
+import { cookDevices } from "./pms/device";
+import { cookDeviceMfrs } from "./pms/device-mfr";
+import { cookDeviceSellers } from "./pms/device-seller";
+import { cookDeviceSeries } from "./pms/device-series";
 import { cookLeads } from "./pms/leads";
 import { cookMaterials } from "./pms/material";
 import { cookMIITLicenses } from "./pms/miit-license";
-import { cookNamespaces } from "./auth/namespace";
-import { cookOrders } from "./pal/order";
-import { cookPartner } from "./portal/partner";
-import { cookPayments } from "./pal/payment";
-import { cookPlans } from "./pal/plan";
-import { cookPortalWebsiteConfig } from "./portal/website-config";
-import { cookPresetPrompts } from "./pal/preset-prompt";
 import { cookProducts } from "./pms/product";
-import { cookProjects } from "./aiot/project";
+import { cookResellers } from "./pms/reseller";
+import { cookSuppliers } from "./pms/supplier";
+import { cookDigitalContentDraft } from "./portal/digital-content-draft";
+import { cookPartner } from "./portal/partner";
+import { cookResourcePolicy } from "./portal/resource-policy";
+import { cookPortalWebsiteConfig } from "./portal/website-config";
 import { cookDeliveryRecords } from "./push/delivery-record";
 import { cookPushDevices } from "./push/device";
 import { cookPushMessages } from "./push/message";
@@ -49,21 +67,6 @@ import { cookPushProviders } from "./push/provider";
 import { cookRecipients } from "./push/recipient";
 import { cookSMSSignatures } from "./push/sms-signature";
 import { cookSMSTemplates } from "./push/sms-template";
-import { cookReports } from "./pal/report";
-import { cookResellers } from "./pms/reseller";
-import { cookResourcePolicy } from "./portal/resource-policy";
-import { cookSubscriptions } from "./pal/subscription";
-import {
-  cookAdminUsers,
-  cookEmployee,
-  cookPartnerUsers,
-  cookUsers,
-} from "./auth/user";
-import { cookUserFigurineTokens } from "./pal/user-figurine-token";
-import { cookVirtualDevices } from "./pal/virtual-device";
-import { cookCharacters } from "./pal/character/character";
-import { cookLabels } from "./pal/label";
-import { cookAudioTracks } from "./pal/audio-track";
 
 type PalUserWithToken = PalUser & {
   token?: string;
@@ -249,6 +252,16 @@ export const taskList: TaskType[] = [
     handle: cookVirtualDevices,
   },
   {
+    id: "init-pods",
+    name: "初始化泡泡屋",
+    handle: cookPods,
+  },
+  {
+    id: "init-pod-members",
+    name: "初始化泡泡屋成员",
+    handle: cookPodMembers,
+  },
+  {
     id: "init-achievement-progress",
     name: "初始化成就进度",
     handle: cookAchievementProgress,
@@ -319,6 +332,11 @@ export const taskList: TaskType[] = [
     handle: cookResellers,
   },
   {
+    id: "init-suppliers",
+    name: "初始化供应商",
+    handle: cookSuppliers,
+  },
+  {
     id: "init-leads",
     name: "初始化订阅邮箱",
     handle: cookLeads,
@@ -344,9 +362,9 @@ export const taskList: TaskType[] = [
     handle: cookDeviceGiftCards,
   },
   {
-    id: "init-hourly-character-aggregations",
+    id: "init-hourly-aggregations",
     name: "初始化日活数据看板",
-    handle: cookHourlyCharAgg,
+    handle: cookHourlyAgg,
   },
   {
     id: "init-access-policy",

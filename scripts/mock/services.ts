@@ -20,14 +20,18 @@ const errorHanding = (error: unknown) => {
 
 type Client = typeof aiotClient;
 
-const injectFetchToken = (token?: string) => async (request: Request) => {
+const injectFetchToken = (token?: string, isPalClient?: boolean) => async (request: Request) => {
   if (!request.headers.has("Authorization")) {
     request.headers.set("Authorization", `Bearer ${token}`);
+  }
+  // 为 pal client 添加 X-Source header
+  if (isPalClient && !request.headers.has("X-Source")) {
+    request.headers.set("X-Source", "palapp");
   }
   return request;
 };
 
-export function initService(client: Client, baseUrl: string, token: string) {
+export function initService(client: Client, baseUrl: string, token: string, isPalClient = false) {
   const config = client.getConfig();
   if (!config.baseUrl) {
     client.setConfig({
@@ -35,7 +39,7 @@ export function initService(client: Client, baseUrl: string, token: string) {
       throwOnError: true,
     });
 
-    client.interceptors.request.use(injectFetchToken(token));
+    client.interceptors.request.use(injectFetchToken(token, isPalClient));
     client.interceptors.error.use(errorHanding);
   }
 }
@@ -66,7 +70,7 @@ export async function initAllServices(endpoint?: string) {
   // 初始化 sdk
   initService(authClient, endpoint || settings.auth.endpoint, token);
   initService(aiotClient, endpoint || settings.aiot.endpoint, token);
-  initService(palClient, endpoint || settings.pal.endpoint, token);
+  initService(palClient, endpoint || settings.pal.endpoint, token, true); // 为 pal client 添加 X-Source header
   initService(pmsClient, endpoint || settings.pms.endpoint, token);
   initService(palappClient, endpoint || settings.palapp.endpoint, token);
   initService(portalClient, endpoint || settings.portal.endpoint, token);

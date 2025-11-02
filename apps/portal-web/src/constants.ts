@@ -48,6 +48,11 @@ export const resourcePolicyErrCodes: Record<string, string> = {
   DUPLICATE_DISPLAY_ORDER: "重复的展示顺序",
 };
 
+export const accessPolicyErrCodes: Record<string, string> = {
+  DUPLICATE_SCOPE_RESOURCE: "该访问策略已存在",
+  DUPLICATE_DISPLAY_ORDER: "重复的展示顺序",
+};
+
 export const messageErrCodes: Record<string, string> = {
   // Validation errors
   VALIDATE_FAILED_SCHEDULED_AT: "计划发送时间校验失败，请重新选择时间",
@@ -94,4 +99,11 @@ export const messageErrCodes: Record<string, string> = {
   // Other errors
   DUPLICATE: "数据重复",
   RECIPIENT_MISSING_CONTACT_INFO: "接收人缺少必要的联系方式（手机号或邮箱）",
+};
+export const supplierErrCodes: Record<string, string> = {
+  DUPLICATE_NAME: "供应商名不可重复",
+};
+export const materialErrCodes: Record<string, string> = {
+  DUPLICATE_CODE: "物料号不可重复",
+  MATERIAL_CODE_OVER_LIMIT: "物料号已超过9999",
 };

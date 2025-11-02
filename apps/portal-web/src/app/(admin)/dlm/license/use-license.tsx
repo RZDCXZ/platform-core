@@ -32,9 +32,6 @@ const useHook = ({
   const [errorFile, setErrorFile] = useState<File | null>(null);
   const [errorMessage, setErrorMessage] = useState<string>("");
 
-  const [licenseRecordToBeDelete, setLicenseRecordToBeDelete] =
-    useState<LicenseImportRecord>();
-
   const clearError = () => {
     setErrorFile(null);
     setErrorMessage("");
@@ -48,16 +45,6 @@ const useHook = ({
       sorting,
     });
 
-  const showDeleteLicenseRecordConfirmation = (data?: LicenseImportRecord) => {
-    if (data?.id) {
-      setLicenseRecordToBeDelete(
-        licenseRecords.find(({ id: cId }) => cId === data.id),
-      );
-    } else {
-      setLicenseRecordToBeDelete(undefined);
-    }
-  };
-
   return {
     errorFile,
     errorMessage,
@@ -65,8 +52,6 @@ const useHook = ({
     filePickerVisible,
     setFilePickerVisible,
     clearError,
-    showDeleteLicenseRecordConfirmation,
-    licenseRecordToBeDelete,
     licenseRecords,
     handlePageChange,
     handleSortChange,

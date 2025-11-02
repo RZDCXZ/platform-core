@@ -4,6 +4,9 @@ export const searchDceChatTopicSchema = z.object({
   title_like: z.string().optional(),
   tunedLLMId: z.string().optional(),
   labelIds: z.array(z.string()).optional(),
+  searchShelfToScopes: z.array(z.string()).optional(),
+  searchShelfToDeviceSeries: z.array(z.string()).optional(),
+  searchShelfToCharacters: z.array(z.string()).optional(),
 });
 
 export const createChatTopicSchema = z.object({
@@ -22,6 +25,10 @@ export const editChatTopicSchema = z.object({
   triggerCount: z.number().optional(),
   labelIds: z.array(z.string()).optional(),
   tunedLLMBackupId: z.string().optional(),
+  // 配置信息相关字段
+  shelfToScopes: z.array(z.string()).optional(),
+  shelfToDeviceSeries: z.array(z.string()).optional(),
+  shelfToCharacters: z.array(z.string()).optional(),
 });
 
 export const editTriggerInfoSchema = z.object({

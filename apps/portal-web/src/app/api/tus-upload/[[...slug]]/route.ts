@@ -176,13 +176,6 @@ const tusServer = new Server({
         ? await handleHashFile(url, originalname)
         : undefined;
 
-      // console.warn("Upload finished successfully:", {
-      //   uploadId: upload.id,
-      //   filename: originalname,
-      //   url,
-      //   hasHash: !!md5,
-      // });
-
       return {
         status_code: 200,
         headers: {

@@ -6,16 +6,13 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { ControlledInput } from "@/components/forms/input";
 import { Loading } from "@/components/loading";
+import { BaseSheet } from "@/components/sheet";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
-  Sheet,
-  SheetContent,
   SheetFooter,
-  SheetHeader,
-  SheetTitle,
 } from "@/components/ui/sheet";
 
 import {
@@ -166,184 +163,182 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
   }, [handleClose, onCompleted, status]);
 
   return (
-    <Sheet open={open} onOpenChange={processing ? undefined : handleClose}>
-      <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[460px] rounded-none">
-        <div className="flex h-full flex-col text-sm">
-          <SheetHeader className="border-border border-b !p-0 !py-4">
-            <SheetTitle className="!text-foreground/80 pl-4">
-              {title}
-            </SheetTitle>
-          </SheetHeader>
-          <div className="mt-5 px-4">
-            <ControlledInput
-              onChange={handleChange}
-              placeholder={placeholder}
-              value={keywords}
-              allowClear
-              suffix={<Search size={16} className="text-foreground" />}
+    <BaseSheet
+      open={open}
+      onOpenChange={() => (processing ? undefined : handleClose())}
+      title={title}
+      contentClassName="pb-0"
+    >
+      <div className="flex h-full flex-col text-sm">
+        <div className="mt-5 px-4">
+          <ControlledInput
+            onChange={handleChange}
+            placeholder={placeholder}
+            value={keywords}
+            allowClear
+            suffix={<Search size={16} className="text-foreground" />}
+          />
+        </div>
+
+        {!readOnly && canCheckAll && multiple && (
+          <div className="flex flex-nowrap items-center gap-2 px-4 pt-5">
+            <Checkbox
+              className="!ring-0"
+              checked={(() => {
+                // 计算当前可见项中有多少被选中
+                const currentItemValues = items.map((item) => item.value);
+                const selectedCurrentItems = checkedOptions.filter((value) =>
+                  currentItemValues.includes(value),
+                );
+
+                if (selectedCurrentItems.length === 0) {
+                  return false;
+                } else if (
+                  selectedCurrentItems.length === currentItemValues.length
+                ) {
+                  return true;
+                } else {
+                  return "indeterminate";
+                }
+              })()}
+              color="primary"
+              onCheckedChange={handleCheckAll}
+              id="select-all"
+              disabled={readOnly || processing || loading}
             />
+            <Label htmlFor="select-all">全选</Label>
           </div>
+        )}
 
-          {!readOnly && canCheckAll && multiple && (
-            <div className="flex flex-nowrap items-center gap-2 px-4 pt-5">
-              <Checkbox
-                className="!ring-0"
-                checked={(() => {
-                  // 计算当前可见项中有多少被选中
-                  const currentItemValues = items.map((item) => item.value);
-                  const selectedCurrentItems = checkedOptions.filter((value) =>
-                    currentItemValues.includes(value),
-                  );
-
-                  if (selectedCurrentItems.length === 0) {
-                    return false;
-                  } else if (
-                    selectedCurrentItems.length === currentItemValues.length
-                  ) {
-                    return true;
-                  } else {
-                    return "indeterminate";
-                  }
-                })()}
-                color="primary"
-                onCheckedChange={handleCheckAll}
-                id="select-all"
-                disabled={readOnly || processing || loading}
-              />
-              <Label htmlFor="select-all">全选</Label>
-            </div>
+        <div className="relative mb-5 h-full grow overflow-y-auto px-4 pt-6">
+          {(loading || processing) && (
+            <Loading className="bg-background/60 absolute inset-0 z-50 flex items-center justify-center" />
           )}
+          {multiple ? (
+            <div className="flex flex-col gap-6">
+              {items.map((item) => (
+                <div
+                  className="flex flex-nowrap items-center gap-2"
+                  key={item.value}
+                >
+                  <Checkbox
+                    checked={
+                      checkedOptions.findIndex(
+                        (val) => String(val) === String(item.value),
+                      ) >= 0
+                    }
+                    color="primary"
+                    onCheckedChange={(checked) => {
+                      if (readOnly || processing) {
+                        return;
+                      }
+                      if (checked) {
+                        setCheckedOptions([
+                          ...checkedOptions,
+                          String(item.value),
+                        ]);
+                      } else {
+                        setCheckedOptions(
+                          checkedOptions.filter(
+                            (val) => String(val) !== String(item.value),
+                          ),
+                        );
+                      }
+                    }}
+                    id={`batch-checkbox-${item.value}`}
+                  />
+                  <Label htmlFor={`batch-checkbox-${item.value}`}>
+                    {item.label}
+                  </Label>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <RadioGroup
+              value={checkedOptions[0] || ""}
+              onValueChange={(value) => {
+                if (readOnly || processing) {
+                  return;
+                }
+                setCheckedOptions(value ? [value] : []);
+              }}
+              className="gap-6"
+            >
+              {items.map((item) => {
+                const isSelected = checkedOptions[0] === String(item.value);
 
-          <div className="relative mb-5 h-full grow overflow-y-auto px-4 pt-6">
-            {(loading || processing) && (
-              <Loading className="bg-background/60 absolute inset-0 z-50 flex items-center justify-center" />
-            )}
-            {multiple ? (
-              <div className="flex flex-col gap-6">
-                {items.map((item) => (
+                return (
                   <div
                     className="flex flex-nowrap items-center gap-2"
                     key={item.value}
                   >
-                    <Checkbox
-                      checked={
-                        checkedOptions.findIndex(
-                          (val) => String(val) === String(item.value),
-                        ) >= 0
-                      }
-                      color="primary"
-                      onCheckedChange={(checked) => {
-                        if (readOnly || processing) {
-                          return;
-                        }
-                        if (checked) {
-                          setCheckedOptions([
-                            ...checkedOptions,
-                            String(item.value),
-                          ]);
-                        } else {
-                          setCheckedOptions(
-                            checkedOptions.filter(
-                              (val) => String(val) !== String(item.value),
-                            ),
-                          );
-                        }
-                      }}
-                      id={`batch-checkbox-${item.value}`}
+                    <RadioGroupItem
+                      value={String(item.value)}
+                      id={`batch-radio-${item.value}`}
                     />
-                    <Label htmlFor={`batch-checkbox-${item.value}`}>
+                    <Label
+                      htmlFor={`batch-radio-${item.value}`}
+                      className="flex-1"
+                    >
                       {item.label}
                     </Label>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <RadioGroup
-                value={checkedOptions[0] || ""}
-                onValueChange={(value) => {
-                  if (readOnly || processing) {
-                    return;
-                  }
-                  setCheckedOptions(value ? [value] : []);
-                }}
-                className="gap-6"
-              >
-                {items.map((item) => {
-                  const isSelected = checkedOptions[0] === String(item.value);
-
-                  return (
-                    <div
-                      className="flex flex-nowrap items-center gap-2"
-                      key={item.value}
-                    >
-                      <RadioGroupItem
-                        value={String(item.value)}
-                        id={`batch-radio-${item.value}`}
-                      />
-                      <Label
-                        htmlFor={`batch-radio-${item.value}`}
-                        className="flex-1"
+                    {isSelected && (
+                      <button
+                        type="button"
+                        className="cursor-pointer rounded p-0.5"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          if (!readOnly && !processing) {
+                            setCheckedOptions([]);
+                          }
+                        }}
+                        aria-label="取消选择"
                       >
-                        {item.label}
-                      </Label>
-                      {isSelected && (
-                        <button
-                          type="button"
-                          className="cursor-pointer rounded p-0.5"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            if (!readOnly && !processing) {
-                              setCheckedOptions([]);
-                            }
-                          }}
-                          aria-label="取消选择"
-                        >
-                          <X size={14} className="text-gray-500" />
-                        </button>
-                      )}
-                    </div>
-                  );
-                })}
-              </RadioGroup>
-            )}
-          </div>
-          <SheetFooter className="border-border border-t px-5 py-3">
-            <div className="flex justify-end gap-2">
-              {!readOnly && (
-                <Button
-                  onClick={() => {
-                    if (!processing) {
-                      executor.start(checkedOptions);
-                    }
-                  }}
-                  className="rounded"
-                  disabled={processing}
-                  type="button"
-                >
-                  {processing ? (
-                    <Loader2 className="animate-spin" size={16} />
-                  ) : (
-                    <Check size={16} />
-                  )}
-                  {submitButtonText}
-                </Button>
-              )}
-
-              <Button
-                onClick={handleCancel}
-                className="rounded"
-                variant="outline"
-                type="button"
-                disabled={!onCancel}
-              >
-                <X size={16} />
-                {cancelButtonText}
-              </Button>
-            </div>
-          </SheetFooter>
+                        <X size={14} className="text-gray-500" />
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </RadioGroup>
+          )}
         </div>
-      </SheetContent>
-    </Sheet>
+        <SheetFooter className="border-border border-t px-5 py-3">
+          <div className="flex justify-end gap-2">
+            {!readOnly && (
+              <Button
+                onClick={() => {
+                  if (!processing) {
+                    executor.start(checkedOptions);
+                  }
+                }}
+                className="rounded"
+                disabled={processing}
+                type="button"
+              >
+                {processing ? (
+                  <Loader2 className="animate-spin" size={16} />
+                ) : (
+                  <Check size={16} />
+                )}
+                {submitButtonText}
+              </Button>
+            )}
+
+            <Button
+              onClick={handleCancel}
+              className="rounded"
+              variant="outline"
+              type="button"
+              disabled={!onCancel}
+            >
+              <X size={16} />
+              {cancelButtonText}
+            </Button>
+          </div>
+        </SheetFooter>
+      </div>
+    </BaseSheet>
   );
 }

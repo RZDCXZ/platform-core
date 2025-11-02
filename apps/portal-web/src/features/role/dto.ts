@@ -78,6 +78,14 @@ export const ptAppTextList = [
     value: "hvv.cpb",
     text: "角色活跃度看板",
   },
+  {
+    value: "hvv.apc",
+    text: "访问策略配置",
+  },
+  {
+    value: "hvv.bm",
+    text: "BOM 管理",
+  },
 ];
 
 /**

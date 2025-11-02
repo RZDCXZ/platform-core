@@ -44,7 +44,7 @@ export const useResourcePolicyColumns = () => {
             <TextTruncate
               text={partnerId}
               lines={1}
-              className="text-foreground/40 text-xs"
+              className="text-foreground/40 font-mono text-xs"
             />
           </div>
         );
@@ -84,7 +84,7 @@ export const useResourcePolicyColumns = () => {
             <TextTruncate
               text={resourceId}
               lines={1}
-              className="text-foreground/40 text-xs"
+              className="text-foreground/40 font-mono text-xs"
             />
           </div>
         );
@@ -92,6 +92,7 @@ export const useResourcePolicyColumns = () => {
     }),
     columnHelper.accessor("updateAt", {
       header: "更新时间",
+      enableSorting: true,
       cell: ({ getValue }) => {
         const date = getValue();
         return date ? dayjs(date).format("YYYY-MM-DD HH:mm:ss") : "--";
@@ -99,6 +100,7 @@ export const useResourcePolicyColumns = () => {
     }),
     columnHelper.accessor("displayOrder", {
       header: "展示顺序",
+      enableSorting: true,
     }),
     ...(canDelete || canEdit || canSync
       ? [

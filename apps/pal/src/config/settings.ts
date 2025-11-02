@@ -97,7 +97,43 @@ export const settings = env({
     limit: "200kb",
   },
   checkInPoint: 5,
+  compliance: {
+    enabled: false,
+    debug: false,
+    mock: true,
+    window: {
+      virtualDevice: {
+        maxResources: 5,
+        maxWindowTime: 30000, // 30秒
+      },
+      pod: {
+        maxResources: 5,
+        maxWindowTime: 30000, // 30秒
+      },
+      podMember: {
+        maxResources: 5,
+        maxWindowTime: 30000, // 30秒
+      },
+      deviceLog: {
+        maxResources: 5,
+        maxWindowTime: 30000, // 30秒
+      },
+    },
+    volc: {
+      accessKeyId: "your_access_key",
+      secretKey: "your_secret_key",
+      appId: "your_app_id",
+      accountId: "your_account_id",
+    },
+  },
   tus: {
     proto: "",
+  },
+  cache: {
+    charStats: 600, // 角色统计缓存时间（秒）- 10分钟
+    charRank: 600, // 角色排行缓存时间（秒）- 10分钟
+    dailyTimeline: 300, // 日时序图缓存时间（秒）- 5分钟
+    hourlyTimeline: 180, // 小时时序图缓存时间（秒）- 3分钟
+    weeklyTimeline: 1800, // 周时序图缓存时间（秒）- 30分钟
   },
 });

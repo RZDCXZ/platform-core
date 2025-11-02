@@ -18,7 +18,7 @@ import { trim } from "lodash";
 
 import { settings } from "@/config";
 
-import { setContentType } from "./helper";
+import { buildObjectUrl, setContentType } from "./helper";
 
 /** minio配置
  *  [accessKeyId] {String}：通过minio控制台创建的AccessKey。
@@ -230,6 +230,162 @@ export const setObjectMetadata = async (
       error: err instanceof Error ? err.message : String(err),
     });
     return undefined;
+  }
+};
+
+/**
+ * 迁移对象到新的位置（复制并删除原对象）
+ * @param sourceKey 源对象的 key
+ * @param targetKey 目标对象的 key
+ * @returns 迁移结果
+ */
+export const migrateObject = async (
+  sourceKey: string,
+  targetKey: string,
+): Promise<{ success: boolean; error?: string; targetUrl?: string }> => {
+  const bucket = settings.oss.bucket;
+
+  try {
+    // 1. 复制对象到目标位置
+    await client.send(
+      new CopyObjectCommand({
+        Bucket: bucket,
+        Key: targetKey,
+        CopySource: `/${bucket}/${sourceKey}`,
+      }),
+    );
+
+    // 2. 删除原始对象
+    await client.send(
+      new DeleteObjectCommand({
+        Bucket: bucket,
+        Key: sourceKey,
+      }),
+    );
+
+    // 3. 构建目标 URL
+    const targetUrl = `${settings.oss.domain}/${bucket}/${targetKey}`;
+
+    return {
+      success: true,
+      targetUrl
+    };
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    console.error("Object migration failed:", {
+      sourceKey,
+      targetKey,
+      error: errorMessage,
+    });
+    return {
+      success: false,
+      error: errorMessage
+    };
+  }
+};
+
+/**
+ * 复制对象到新位置（保留原对象）
+ * @param sourceKey 源对象的 key
+ * @param targetKey 目标对象的 key
+ * @returns 复制结果
+ */
+export const copyObject = async (
+  sourceKey: string,
+  targetKey: string,
+): Promise<{ success: boolean; error?: string; targetUrl?: string }> => {
+  const bucket = settings.oss.bucket;
+
+  try {
+    await client.send(
+      new CopyObjectCommand({
+        Bucket: bucket,
+        Key: targetKey,
+        CopySource: `/${bucket}/${sourceKey}`,
+      }),
+    );
+
+    const targetUrl = `${settings.oss.domain}/${bucket}/${targetKey}`;
+
+    return {
+      success: true,
+      targetUrl
+    };
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    console.error("Object copy failed:", {
+      sourceKey,
+      targetKey,
+      error: errorMessage,
+    });
+    return {
+      success: false,
+      error: errorMessage
+    };
+  }
+};
+
+/**
+ * 智能迁移对象（带回退机制）
+ * @param sourceKey 源对象 key
+ * @param targetKey 目标对象 key
+ * @param options 配置选项
+ * @returns 迁移结果，包含最终使用的 URL 和 key
+ */
+export const migrateObjectWithFallback = async (
+  sourceKey: string,
+  targetKey: string,
+  options?: {
+    domain?: string;
+    bucket?: string;
+  }
+): Promise<{
+  success: boolean;
+  finalUrl: string;
+  finalKey: string;
+  migrated: boolean;
+  error?: string;
+}> => {
+  const { domain, bucket } = {
+    domain: settings.oss.domain,
+    bucket: settings.oss.bucket,
+    ...options,
+  };
+
+  try {
+    // 尝试迁移对象
+    const migrationResult = await migrateObject(sourceKey, targetKey);
+
+    if (migrationResult.success && migrationResult.targetUrl) {
+      return {
+        success: true,
+        finalUrl: migrationResult.targetUrl,
+        finalKey: targetKey,
+        migrated: true,
+      };
+    } else {
+      // 迁移失败，使用原始位置
+      const fallbackUrl = buildObjectUrl(sourceKey, { domain, bucket });
+      return {
+        success: true,
+        finalUrl: fallbackUrl,
+        finalKey: sourceKey,
+        migrated: false,
+        error: migrationResult.error,
+      };
+    }
+  } catch (error) {
+    // 迁移过程出错，使用原始位置
+    const fallbackUrl = buildObjectUrl(sourceKey, { domain, bucket });
+    const errorMessage = error instanceof Error ? error.message : String(error);
+
+    return {
+      success: true,
+      finalUrl: fallbackUrl,
+      finalKey: sourceKey,
+      migrated: false,
+      error: errorMessage,
+    };
   }
 };
 

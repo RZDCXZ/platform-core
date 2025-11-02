@@ -33,6 +33,8 @@ const useHook = () => {
 
   const handleSearch = useCallback(async () => {
     const { series, staticAt, ...rest } = getValues();
+    const startTime = Date.now();
+    console.warn("开始请求数据:", dayjs().format("YYYY-MM-DD HH:mm:ss"));
     try {
       setLoading(true);
       const result = await getHourlyTimeline({
@@ -50,8 +52,11 @@ const useHook = () => {
             : undefined,
       });
       setData(result);
+      const endTime = Date.now();
+      console.warn("数据请求完成:", dayjs().format("YYYY-MM-DD HH:mm:ss"), `耗时: ${endTime - startTime}ms`, result);
     } catch (error) {
-      console.error("加载数据失败:", error);
+      const endTime = Date.now();
+      console.error("加载数据失败:", error, `耗时: ${endTime - startTime}ms`);
     } finally {
       setLoading(false);
     }

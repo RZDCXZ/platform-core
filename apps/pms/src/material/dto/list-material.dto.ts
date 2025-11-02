@@ -21,7 +21,7 @@ import { MaterialDoc, MaterialType } from "../entities/material.entity";
 const sortParams = getSortParams(MaterialDoc);
 
 export class ListMaterialQuery extends IntersectionType(
-  PickType(UpdateMaterialDto, ["name"] as const),
+  PickType(UpdateMaterialDto, ["name", "supplierIds"] as const),
   OmitType(QueryDto, ["_sort"]),
 ) {
   /**

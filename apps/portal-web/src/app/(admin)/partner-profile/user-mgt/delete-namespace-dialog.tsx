@@ -33,7 +33,7 @@ export function DeleteNamespaceDialog() {
       const response = await deleteNamespaceById(namespaceToBeDelete.id);
       if (response.success) {
         if (selectedNamespace?.id === namespaceToBeDelete.id) {
-          const params = new URLSearchParams(searchParams.toString());
+          const params = new URLSearchParams(searchParams?.toString() || "");
           params.delete("ns");
           router.push(`${pathname}?${params.toString()}`);
         }

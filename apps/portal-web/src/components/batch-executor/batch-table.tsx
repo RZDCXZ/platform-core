@@ -4,14 +4,8 @@ import { BadgeCheck, Loader2, MinusCircle, XCircle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { type ColumnDef, DataTable } from "@/components/data-table";
+import { BaseDialog } from "@/components/dialog";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogBody,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import dayjs from "@/dayjs-config";
 
 import {
@@ -329,43 +323,32 @@ export function BatchTable<
   };
 
   return (
-    <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="flex !max-h-[500px] !w-auto !min-w-[660px] !max-w-full flex-col gap-0 !px-0 py-4">
-        <DialogHeader className="border-border shrink-0 border-b pb-4 pl-5">
-          <DialogTitle className="text-foreground/80 text-sm font-medium">
-            {title}
-          </DialogTitle>
-        </DialogHeader>
-        <DialogBody className="p-0">
-          <div className="border-border flex shrink-0 items-center justify-between border-b px-5 py-2">
-            <div className="text-foreground/80 text-sm font-semibold">
-              <span className="font-medium">已完成</span> {finishCount}/
-              {processedData.length} <span className="font-medium">失败</span>{" "}
-              {errorCount}
-            </div>
-            <Button
-              className="underline"
-              disabled={
-                finishCount !== processedData.length ||
-                processedData.length === 0
-              }
-              onClick={handleDownloadLog}
-              size="sm"
-              variant="link"
-            >
-              点击下载日志
-            </Button>
-          </div>
-          <div className="flex-1 overflow-auto">
-            <DataTable
-              columns={processedColumns}
-              data={tableData}
-              showPagination={false}
-            />
-          </div>
-        </DialogBody>
-
-      </DialogContent>
-    </Dialog>
+    <BaseDialog open={open} onOpenChange={handleClose} title={title} classNames={{ content: "!w-auto !max-w-none p-0", body: "p-0" }}>
+      <div className="border-border flex shrink-0 items-center justify-between border-b py-2 px-4">
+        <div className="text-foreground/80 text-sm font-semibold">
+          <span className="font-medium">已完成</span> {finishCount}/
+          {processedData.length} <span className="font-medium">失败</span>{" "}
+          {errorCount}
+        </div>
+        <Button
+          className="underline"
+          disabled={
+            finishCount !== processedData.length || processedData.length === 0
+          }
+          onClick={handleDownloadLog}
+          size="sm"
+          variant="link"
+        >
+          点击下载日志
+        </Button>
+      </div>
+      <div className="flex-1 overflow-auto">
+        <DataTable
+          columns={processedColumns}
+          data={tableData}
+          showPagination={false}
+        />
+      </div>
+    </BaseDialog>
   );
 }

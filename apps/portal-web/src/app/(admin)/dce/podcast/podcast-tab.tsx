@@ -17,15 +17,19 @@ const tabItems: TabItem[] = [
     label: "技术信息",
     value: "tech-info",
   },
+  {
+    label: "配置信息",
+    value: "config-info",
+  },
 ];
 
 export function PodcastTab() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const currentTab = searchParams.get("tab") || "base-info";
+  const currentTab = searchParams?.get("tab") || "base-info";
 
   const handleTabChange = (value: string) => {
-    const params = new URLSearchParams(searchParams);
+    const params = new URLSearchParams(searchParams || "");
     params.set("tab", value);
     router.push(`?${params.toString()}`);
   };

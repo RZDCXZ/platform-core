@@ -8,7 +8,7 @@ import {
 export const cookPortalWebsiteConfig = async () => {
   const appList: PortalApp[] = [
     {
-      icon: faker.image.avatar(),
+      icon: faker.image.personPortrait(),
       name: "Portal 配置",
       notes: "Portal Website Configture",
       appId: "com.haivivi.portal_website_config",
@@ -17,7 +17,7 @@ export const cookPortalWebsiteConfig = async () => {
       showInList: true,
     },
     {
-      icon: faker.image.avatar(),
+      icon: faker.image.personPortrait(),
       name: "企业档案",
       notes: "Partner Profile",
       appId: "com.haivivi.partner_profile",
@@ -26,7 +26,7 @@ export const cookPortalWebsiteConfig = async () => {
       showInList: true,
     },
     {
-      icon: faker.image.avatar(),
+      icon: faker.image.personPortrait(),
       name: "合作伙伴管理",
       notes: "Partner Manager",
       appId: "com.haivivi.partner_manager",
@@ -35,7 +35,7 @@ export const cookPortalWebsiteConfig = async () => {
       showInList: true,
     },
     {
-      icon: faker.image.avatar(),
+      icon: faker.image.personPortrait(),
       name: "库存管理",
       notes: "Stock Manager",
       appId: "com.haivivi.stock_manager",
@@ -44,7 +44,7 @@ export const cookPortalWebsiteConfig = async () => {
       showInList: true,
     },
     {
-      icon: faker.image.avatar(),
+      icon: faker.image.personPortrait(),
       name: "SN 查询",
       notes: "SN Lookup",
       appId: "com.haivivi.sn_lookup",
@@ -53,7 +53,7 @@ export const cookPortalWebsiteConfig = async () => {
       showInList: true,
     },
     {
-      icon: faker.image.avatar(),
+      icon: faker.image.personPortrait(),
       name: "资源库管理",
       notes: "Resource Manager",
       appId: "com.haivivi.resource_manager",
@@ -62,7 +62,7 @@ export const cookPortalWebsiteConfig = async () => {
       showInList: true,
     },
     {
-      icon: faker.image.avatar(),
+      icon: faker.image.personPortrait(),
       name: "企业访问权限管理",
       notes: "Digital Contents Partner Access Management",
       appId: "com.haivivi.digital_contents_partner_access_management",
@@ -71,7 +71,7 @@ export const cookPortalWebsiteConfig = async () => {
       showInList: true,
     },
     {
-      icon: faker.image.avatar(),
+      icon: faker.image.personPortrait(),
       name: "数字内容企业自管理",
       notes: "Digital Contents  Partner Self-management",
       appId: "com.haivivi.digital_contents_partner_selfmanagement",
@@ -80,7 +80,7 @@ export const cookPortalWebsiteConfig = async () => {
       showInList: true,
     },
     {
-      icon: faker.image.avatar(),
+      icon: faker.image.personPortrait(),
       name: "数字内容编辑",
       notes: "Digital Contents Editing",
       appId: "com.haivivi.digital_contents_editing",
@@ -89,7 +89,7 @@ export const cookPortalWebsiteConfig = async () => {
       showInList: true,
     },
     {
-      icon: faker.image.avatar(),
+      icon: faker.image.personPortrait(),
       name: "角色数字内容配置",
       notes: "Character Digital Contents Configture",
       appId: "com.haivivi.character_digital_contents_configture",
@@ -98,7 +98,7 @@ export const cookPortalWebsiteConfig = async () => {
       showInList: true,
     },
     {
-      icon: faker.image.avatar(),
+      icon: faker.image.personPortrait(),
       name: "产品管理",
       notes: "Product",
       appId: "com.haivivi.dsppm",
@@ -107,7 +107,7 @@ export const cookPortalWebsiteConfig = async () => {
       showInList: true,
     },
     {
-      icon: faker.image.avatar(),
+      icon: faker.image.personPortrait(),
       name: "数字内容评审",
       notes: "Digital Content Draft",
       appId: "com.haivivi.digital_contents_assessment",
@@ -116,7 +116,7 @@ export const cookPortalWebsiteConfig = async () => {
       showInList: true,
     },
     {
-      icon: faker.image.avatar(),
+      icon: faker.image.personPortrait(),
       name: "设备入网管理",
       notes: "Device License Management",
       appId: "com.haivivi.device_license_management",
@@ -125,7 +125,7 @@ export const cookPortalWebsiteConfig = async () => {
       showInList: true,
     },
     {
-      icon: faker.image.avatar(),
+      icon: faker.image.personPortrait(),
       name: "资源访问策略配置",
       notes: "Resource Policy Config",
       appId: "com.haivivi.resource_policy_config",
@@ -134,7 +134,7 @@ export const cookPortalWebsiteConfig = async () => {
       showInList: true,
     },
     {
-      icon: faker.image.avatar(),
+      icon: faker.image.personPortrait(),
       name: "消息与推送管理",
       notes: "Message Push Management",
       appId: "com.haivivi.message_push_management",
@@ -143,7 +143,7 @@ export const cookPortalWebsiteConfig = async () => {
       showInList: true,
     },
     {
-      icon: faker.image.avatar(),
+      icon: faker.image.personPortrait(),
       name: "官网配置",
       notes: "Official-Website Config",
       appId: "com.haivivi.official_website_config",
@@ -152,7 +152,7 @@ export const cookPortalWebsiteConfig = async () => {
       showInList: true,
     },
     {
-      icon: faker.image.avatar(),
+      icon: faker.image.personPortrait(),
       name: "曲库",
       notes: "Music Manager Config",
       appId: "com.haivivi.music_manager",
@@ -161,12 +161,30 @@ export const cookPortalWebsiteConfig = async () => {
       showInList: true,
     },
     {
-      icon: faker.image.avatar(),
+      icon: faker.image.personPortrait(),
       name: "角色活跃度看板",
       notes: "Character Popularity Board",
       appId: "com.haivivi.character_popularity_board",
       appPermId: "hvv.cpb",
       runParams: "/cpb/overview",
+      showInList: true,
+    },
+    {
+      icon: faker.image.personPortrait(),
+      name: "访问策略配置",
+      notes: "Access Policy Config",
+      appId: "com.haivivi.access_policy_config",
+      appPermId: "hvv.apc",
+      runParams: "/apc/access-policy",
+      showInList: true,
+    },
+    {
+      icon: faker.image.personPortrait(),
+      name: "BOM 管理",
+      notes: "BOM Management",
+      appId: "com.haivivi.bom_management",
+      appPermId: "hvv.bm",
+      runParams: "/bm/material",
       showInList: true,
     },
   ];

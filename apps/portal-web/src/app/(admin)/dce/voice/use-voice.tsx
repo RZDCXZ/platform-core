@@ -36,7 +36,7 @@ const useHook = ({
   const searchParams = useSearchParams();
 
   // 获取当前标签页
-  const currentTab = searchParams.get("tab") || "base-info";
+  const currentTab = searchParams?.get("tab") || "base-info";
   const [voice, setVoice] = useState<Voice | undefined>(undefined);
   const [toBeDeleteVoice, setToBeDeleteVoice] = useState<Voice | undefined>();
   const [showShelfDrawer, setShowShelfDrawer] = useState(false);

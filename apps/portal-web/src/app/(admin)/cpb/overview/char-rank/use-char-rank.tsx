@@ -23,6 +23,8 @@ const useHook = () => {
 
   const handleSearch = useCallback(async () => {
     const { series } = getValues();
+    const startTime = Date.now();
+    console.warn("开始请求数据:", new Date().toLocaleString());
     try {
       setLoading(true);
       const result = await listCharRankAction({
@@ -33,11 +35,15 @@ const useHook = () => {
       });
       if (result.success && result.data) {
         setData(result.data.result);
+        const endTime = Date.now();
+        console.warn("数据请求完成:", new Date().toLocaleString(), `耗时: ${endTime - startTime}ms`, result.data.result);
       } else {
-        console.error("加载数据失败:", result.message);
+        const endTime = Date.now();
+        console.error("加载数据失败:", result.message, `耗时: ${endTime - startTime}ms`);
       }
     } catch (error) {
-      console.error("加载数据失败:", error);
+      const endTime = Date.now();
+      console.error("加载数据失败:", error, `耗时: ${endTime - startTime}ms`);
     } finally {
       setLoading(false);
     }

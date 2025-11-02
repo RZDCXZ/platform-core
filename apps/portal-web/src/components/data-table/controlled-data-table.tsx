@@ -22,7 +22,7 @@ import {
 } from "react";
 
 import { ControlledPagination } from "@/components/controlled-pagination";
-import { LoadingOverlay } from "@/components/loading";
+import { Spin } from "@/components/loading";
 import { TextTruncate } from "@/components/text-truncate";
 import { Button } from "@/components/ui/button";
 import {
@@ -531,12 +531,7 @@ function ControlledDataTable({
         className="flex min-h-0 flex-1 flex-col"
         ref={loadingOverlayContainerRef}
       >
-        <LoadingOverlay
-          className="min-h-0 flex-1"
-          isLoading={loading}
-          overlayClassName="bg-white/50!"
-          overlayText="加载中..."
-        >
+        <Spin spinning={loading}>
           <div
             className="relative h-full w-full overflow-auto"
             ref={tableContainerRef}
@@ -795,7 +790,7 @@ function ControlledDataTable({
               </TableBody>
             </Table>
           </div>
-        </LoadingOverlay>
+        </Spin>
       </div>
       {showPagination ? (
         <div className="flex-none border-t px-5 pb-5 pt-3">

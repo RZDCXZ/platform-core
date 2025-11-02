@@ -3,24 +3,28 @@ import { type Metadata } from "next";
 
 import { listLabelsAction } from "@/app/(admin)/dce/components/label/action.ts";
 import { PageTitle } from "@/components/page-title";
-import type { listPodcastQuery } from "@/features/podcast";
+import { listCharacters } from "@/features/character";
+import { listDeviceSeries } from "@/features/device-series";
+import { listScopes } from "@/features/namespace";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { type SearchParamsType } from "@/types/search";
 
 import {
   listAllTunedLlm,
-  listPodcastsWithAccessPolicies,
+  listAllPodcasts,
 } from "./action";
 import { PodcastSearchBar } from "./podcast-search";
 import { PodcastTable } from "./podcast-table";
 import { PodcastProvider } from "./use-podcast";
 
+import type { ListPodcastsExpandQuery } from "./types";
+
 export const metadata: Metadata = {
   title: "播客编辑 - 数字内容编辑 - Portal",
 };
 
-const toQuery = (searchParams: SearchParamsType): listPodcastQuery => {
+const toQuery = (searchParams: SearchParamsType): ListPodcastsExpandQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
 
   // 处理 openTime 参数
@@ -54,11 +58,16 @@ export default async function PodcastPage(props: {
   searchParams: Promise<SearchParamsType>;
 }) {
   const searchParams = await props.searchParams;
-  const podcastRes = await listPodcastsWithAccessPolicies(
+  const podcastRes = await listAllPodcasts(
     toQuery(searchParams),
   );
   const tunedLlms = (await listAllTunedLlm({})).data ?? [];
   const labels = (await listLabelsAction({sort: "-createAt"})).data ?? [];
+  const scopes = (await listScopes({ limit: 1000, count: false })).result ?? [];
+  const deviceSeries = (
+    await listDeviceSeries({ limit: 1000, count: false })
+  ).result ?? [];
+  const characters = (await listCharacters({ limit: 1000 })).result ?? [];
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
@@ -89,6 +98,9 @@ export default async function PodcastPage(props: {
         total={podcastRes.data?.total || 0}
         tunedLlms={tunedLlms}
         labels={labels}
+        scopes={scopes}
+        deviceSeries={deviceSeries}
+        characters={characters}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <PodcastSearchBar />

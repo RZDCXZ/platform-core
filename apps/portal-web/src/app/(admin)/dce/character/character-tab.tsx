@@ -36,10 +36,10 @@ export function CharacterTab() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const currentTab = searchParams.get("tab") || "base-info";
+  const currentTab = searchParams?.get("tab") || "base-info";
 
   const handleTabChange = (tabValue: string) => {
-    const params = new URLSearchParams(searchParams);
+    const params = new URLSearchParams(searchParams || "");
     params.set("tab", tabValue);
     router.push(`/dce/character?${params.toString()}`);
   };

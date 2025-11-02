@@ -3,6 +3,7 @@
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Trash2 } from "lucide-react";
 
+import { MediaAssetPreview } from "@/app/(admin)/dce/components/media-asset-preview";
 import {
   createColumnHelper,
   EditableCellColorPicker,
@@ -12,7 +13,6 @@ import {
   TableActions,
   UpdateFieldDto,
 } from "@/components/data-table";
-import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import { capabilitiesOptions, type Product } from "@/features/product";
 import { PresetLabelKey } from "@/features/resource-label";
@@ -70,146 +70,63 @@ export const useProductColumns = () => {
     }),
     columnHelper.accessor("id", {
       header: "产品 ID",
-      cell: ({ cell }) => <span>{cell.getValue()}</span>,
+      cell: ({ cell }) => <span className="font-mono">{cell.getValue()}</span>,
     }),
-    columnHelper.accessor("model", {
-      header: "产品代号",
-      meta: { inlineEditing: true },
-      cell: ({ row, table }) => (
-        <EditableCellInput
-          columnId="model"
-          rowIndex={row.index}
-          schema={editProductSchema.shape.model}
-          table={table}
-          updateField={handleUpdateProduct}
-          value={row.original.model || ""}
-          editorProps={{
-            classNames: {
-              input: "field-sizing-content",
-            },
-          }}
-        />
+
+    columnHelper.accessor("media", {
+      id: "focusIcon-preview",
+      header: "聚焦头像",
+      meta: { tabs: ["base-info"] },
+      cell: ({ row }) => (
+        <MediaAssetPreview assets={row.original.media?.focusIcon} />
       ),
     }),
-    columnHelper.accessor("sku", {
-      header: "SKU",
-      meta: { inlineEditing: true },
-      cell: ({ row, table }) => (
-        <EditableCellInput
-          columnId="sku"
-          rowIndex={row.index}
-          schema={editProductSchema.shape.sku}
-          table={table}
-          updateField={handleUpdateProduct}
-          value={row.original.sku}
-          editorProps={{
-            classNames: {
-              input: "field-sizing-content",
-            },
-          }}
-        />
+
+    columnHelper.accessor("media", {
+      id: "icon-preview",
+      header: "图标",
+      meta: { tabs: ["base-info"] },
+      cell: ({ row }) => (
+        <MediaAssetPreview assets={row.original.media?.icon} />
       ),
     }),
-    columnHelper.accessor("barcode", {
-      header: "条码",
-      meta: { inlineEditing: true },
-      cell: ({ row, table }) => (
-        <EditableCellInput
-          columnId="barcode"
-          rowIndex={row.index}
-          schema={editProductSchema.shape.barcode}
-          table={table}
-          updateField={handleUpdateProduct}
-          value={row.original.barcode || ""}
-          editorProps={{
-            classNames: {
-              input: "field-sizing-content",
-            },
-          }}
-        />
+
+    columnHelper.accessor("media", {
+      id: "greyIcon-preview",
+      header: "灰色图标",
+      meta: { tabs: ["base-info"] },
+      cell: ({ row }) => (
+        <MediaAssetPreview assets={row.original.media?.greyIcon} />
       ),
     }),
-    columnHelper.accessor("picture", {
-      header: "缩略图",
-      cell: ({ row, table }) => (
-        <EditableCellUploadWithResource
-          allowedResourceTypes={["image", "gif"]}
-          columnId="picture"
-          editorProps={{
-            accept: "image/*",
-            defaultFiles: row.original.picture ? [row.original.picture] : [],
-            multiple: false,
-            maxFiles: 1,
-            dir: uploadPaths.product.picture(row.original.id),
-          }}
-          rowIndex={row.index}
-          schema={editProductSchema.shape.picture}
-          table={table}
-          updateField={handleUpdateProduct}
-          uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
-          uploadItemClassName="w-11 h-11 rounded border-0"
-          uploadItemPreviewClassName="rounded"
-          iconClassName="size-3"
-          overlayClassName="rounded"
-        />
+
+    columnHelper.accessor("media", {
+      id: "portrait-preview",
+      header: "正面",
+      meta: { tabs: ["base-info"] },
+      cell: ({ row }) => (
+        <MediaAssetPreview assets={row.original.media?.portrait} />
       ),
     }),
-    columnHelper.accessor("themeCssColor", {
-      header: "主题颜色",
-      cell: ({ row, table }) => (
-        <EditableCellColorPicker
-          columnId="themeCssColor"
-          rowIndex={row.index}
-          schema={editProductSchema.shape.themeCssColor}
-          table={table}
-          updateField={handleUpdateProduct}
-          value={row.original.themeCssColor || ""}
-        />
+
+    columnHelper.accessor("media", {
+      id: "portraitAlt-preview",
+      header: "45°角",
+      meta: { tabs: ["base-info"] },
+      cell: ({ row }) => (
+        <MediaAssetPreview assets={row.original.media?.portraitAlt} />
       ),
     }),
-    columnHelper.accessor("capatibilities", {
-      header: "功能列表",
-      size: 320,
-      meta: { inlineEditing: true },
-      cell: ({ row, table }) => (
-        <EditableCellCombobox
-          columnId="capatibilities"
-          editorProps={{
-            options: capabilitiesOptions,
-            classNames: "w-full min-w-24!",
-            placeholder: "请选择功能列表",
-            multiple: true,
-            createAble: true,
-            searchAble: true,
-          }}
-          rowIndex={row.index}
-          schema={editProductSchema.shape.capabilities}
-          table={table}
-          updateField={handleUpdateProduct}
-          value={row.original.capatibilities}
-        />
+
+    columnHelper.accessor("media", {
+      id: "pairing-preview",
+      header: "配对",
+      meta: { tabs: ["base-info"] },
+      cell: ({ row }) => (
+        <MediaAssetPreview assets={row.original.media?.pairing} />
       ),
     }),
-    columnHelper.accessor("guaranteeDays", {
-      header: "保修天数",
-      meta: { inlineEditing: true },
-      cell: ({ row, table }) => (
-        <EditableCellInput
-          columnId="guaranteeDays"
-          onlyNumber
-          rowIndex={row.index}
-          schema={editProductSchema.shape.guaranteeDays}
-          table={table}
-          updateField={handleUpdateProduct}
-          value={row.original.guaranteeDays || ""}
-          editorProps={{
-            classNames: {
-              input: "field-sizing-content",
-            },
-          }}
-        />
-      ),
-    }),
+
     columnHelper.accessor("media", {
       header: "多媒体资源",
       cell: ({ row, table }) => {
@@ -277,6 +194,120 @@ export const useProductColumns = () => {
         );
       },
     }),
+    columnHelper.accessor("model", {
+      header: "产品代号",
+      meta: { inlineEditing: true },
+      cell: ({ row, table }) => (
+        <EditableCellInput
+          columnId="model"
+          rowIndex={row.index}
+          schema={editProductSchema.shape.model}
+          table={table}
+          updateField={handleUpdateProduct}
+          value={row.original.model || ""}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
+        />
+      ),
+    }),
+    columnHelper.accessor("sku", {
+      header: "SKU",
+      meta: { inlineEditing: true },
+      cell: ({ row, table }) => (
+        <EditableCellInput
+          columnId="sku"
+          rowIndex={row.index}
+          schema={editProductSchema.shape.sku}
+          table={table}
+          updateField={handleUpdateProduct}
+          value={row.original.sku}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
+        />
+      ),
+    }),
+    columnHelper.accessor("barcode", {
+      header: "条码",
+      meta: { inlineEditing: true },
+      cell: ({ row, table }) => (
+        <EditableCellInput
+          columnId="barcode"
+          rowIndex={row.index}
+          schema={editProductSchema.shape.barcode}
+          table={table}
+          updateField={handleUpdateProduct}
+          value={row.original.barcode || ""}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
+        />
+      ),
+    }),
+    columnHelper.accessor("themeCssColor", {
+      header: "主题颜色",
+      cell: ({ row, table }) => (
+        <EditableCellColorPicker
+          columnId="themeCssColor"
+          rowIndex={row.index}
+          schema={editProductSchema.shape.themeCssColor}
+          table={table}
+          updateField={handleUpdateProduct}
+          value={row.original.themeCssColor || ""}
+        />
+      ),
+    }),
+    columnHelper.accessor("capatibilities", {
+      header: "功能列表",
+      size: 320,
+      meta: { inlineEditing: true },
+      cell: ({ row, table }) => (
+        <EditableCellCombobox
+          columnId="capatibilities"
+          editorProps={{
+            options: capabilitiesOptions,
+            classNames: "w-full min-w-24!",
+            placeholder: "请选择功能列表",
+            multiple: true,
+            createAble: true,
+            searchAble: true,
+          }}
+          rowIndex={row.index}
+          schema={editProductSchema.shape.capabilities}
+          table={table}
+          updateField={handleUpdateProduct}
+          value={row.original.capatibilities}
+        />
+      ),
+    }),
+    columnHelper.accessor("guaranteeDays", {
+      header: "保修天数",
+      meta: { inlineEditing: true },
+      cell: ({ row, table }) => (
+        <EditableCellInput
+          columnId="guaranteeDays"
+          onlyNumber
+          rowIndex={row.index}
+          schema={editProductSchema.shape.guaranteeDays}
+          table={table}
+          updateField={handleUpdateProduct}
+          value={row.original.guaranteeDays || ""}
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content",
+            },
+          }}
+        />
+      ),
+    }),
+
     ...(canDelete
       ? [
           columnHelper.display({

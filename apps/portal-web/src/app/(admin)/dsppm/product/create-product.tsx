@@ -22,10 +22,7 @@ import { createProductSchema, CreateProductSchemaType } from "./schema";
 import { useProduct } from "./use-product";
 
 export function CreateProductModal() {
-  const {
-    showCreateModal,
-    setShowCreateModal,
-  } = useProduct();
+  const { showCreateModal, setShowCreateModal } = useProduct();
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const toaster = useToast();
   const createForm = useForm<CreateProductSchemaType>({
@@ -33,6 +30,7 @@ export function CreateProductModal() {
     defaultValues: {
       name: "",
       sku: "",
+      guaranteeDays: 365,
     },
   });
   const {

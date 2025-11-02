@@ -50,7 +50,9 @@ const columnHelper = createColumnHelper<DeviceLog>();
 export const getLogColumns = () => [
   columnHelper.accessor("id", {
     header: "日志 ID",
-    cell: ({ row }) => row.original.id.slice(-6),
+    cell: ({ row }) => (
+      <span className="font-mono">{row.original.id.slice(-6)}</span>
+    ),
   }),
   columnHelper.accessor("createAt", {
     header: "发生时间",

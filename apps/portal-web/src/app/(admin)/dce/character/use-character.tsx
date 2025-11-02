@@ -56,7 +56,7 @@ const useHook = ({
 }: HookProp) => {
   const searchParams = useSearchParams();
   // 获取当前标签页
-  const currentTab = searchParams.get("tab") || "base-info";
+  const currentTab = searchParams?.get("tab") || "base-info";
   const [character, setCharacter] = useState<Character | undefined>(undefined);
   const [openDrawer, setOpenDrawer] = useState<string | false>(false);
   const [toBeDeleteCharacter, setToBeDeleteCharacter] = useState<

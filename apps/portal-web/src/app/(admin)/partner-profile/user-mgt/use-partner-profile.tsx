@@ -42,9 +42,9 @@ const useHook = ({
   // 使用 useSearchList hook 处理分页和排序
   const searchList = useSearchList({
     defaultValues: {
-      ns: searchParams.get("ns") || undefined,
-      nsScope: searchParams.get("nsScope") || undefined,
-      showSub: searchParams.get("showSub") || undefined,
+      ns: searchParams?.get("ns") || undefined,
+      nsScope: searchParams?.get("nsScope") || undefined,
+      showSub: searchParams?.get("showSub") || undefined,
     },
     pageSize,
     pageIndex,

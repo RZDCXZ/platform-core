@@ -45,7 +45,7 @@ function ChatTopicSearchBar() {
           control={filterForm.control}
           name="status"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },

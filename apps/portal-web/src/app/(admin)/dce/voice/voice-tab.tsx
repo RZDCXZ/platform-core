@@ -22,10 +22,10 @@ const tabItems: TabItem[] = [
 export function VoiceTab() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const currentTab = searchParams.get("tab") || "base-info";
+  const currentTab = searchParams?.get("tab") || "base-info";
 
   const handleTabChange = (value: string) => {
-    const params = new URLSearchParams(searchParams);
+    const params = new URLSearchParams(searchParams || "");
     params.set("tab", value);
     router.push(`?${params.toString()}`);
   };

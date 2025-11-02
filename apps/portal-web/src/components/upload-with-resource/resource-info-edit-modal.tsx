@@ -83,6 +83,9 @@ export function ResourceInfoEditModal({
                   name="settings"
                   placeholder="请输入"
                   label="settings"
+                  classNames={{
+                    input: "font-mono",
+                  }}
                 />
               </div>
             </DialogBody>

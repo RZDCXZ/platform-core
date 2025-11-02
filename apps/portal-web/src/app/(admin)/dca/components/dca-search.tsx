@@ -86,7 +86,7 @@ export function DcaSearch({ pageType }: { pageType?: string }) {
           placeholder="请选择"
           allowClear
           multiple
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },
@@ -101,7 +101,7 @@ export function DcaSearch({ pageType }: { pageType?: string }) {
           placeholder="请选择，可多选"
           allowClear
           multiple
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },
@@ -117,7 +117,7 @@ export function DcaSearch({ pageType }: { pageType?: string }) {
                 options={userOptions}
                 placeholder="请选择评审人"
                 allowClear
-                classNames="border-0 p-0"
+                classNames="border-0 p-0 text-xs"
                 searchAble
               />
             ),

@@ -74,7 +74,7 @@ const useHook = ({ gearId, userId, deviceLogs, localDateTime }: HookProp) => {
       sort,
       type,
       pageSize: size,
-    } = parse(searchParams.toString(), {
+    } = parse(searchParams?.toString() || "", {
       ignoreQueryPrefix: true,
     });
 

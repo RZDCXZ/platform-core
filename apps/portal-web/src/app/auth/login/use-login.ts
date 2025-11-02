@@ -77,7 +77,7 @@ const useLogin = () => {
       // 所有验证都通过
       toaster.success("登录成功，正在跳转页面");
       // Handle redirection in redirect-if-authed wrapper
-      router.replace(searchParams.get("redirectTo") ?? routes.home.index.path);
+      router.replace(searchParams?.get("redirectTo") ?? routes.home.index.path);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The error type from the catch block is unknown, so we use 'any' to handle it.
     } catch (e: any) {
       // toaster.error("服务器错误，请联系管理员");

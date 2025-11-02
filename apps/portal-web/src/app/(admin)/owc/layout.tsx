@@ -1,4 +1,4 @@
-import { Image } from "lucide-react";
+import { Image, SquareMenu } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
@@ -75,6 +75,13 @@ const menuItems: IMenuItem[] = [
     url: routes.apps.owc.document.path,
     permissions: routes.apps.owc.document.permissions,
     icon: <Image size={16} />,
+  },
+  {
+    key: "owc-leads",
+    label: "订阅邮箱",
+    url: routes.apps.owc.leads.path,
+    permissions: routes.apps.owc.leads.permissions,
+    icon: <SquareMenu size={16} />,
   },
 ];
 

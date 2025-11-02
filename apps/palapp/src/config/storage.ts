@@ -21,6 +21,7 @@ export const injectToken = () => (config: InternalAxiosRequestConfig) => {
 };
 
 export const injectFetchToken = () => (request: Request) => {
+  request.headers.set("X-Source", "palapp");
   const token = storage.authentication?.token;
   if (token && !request.headers.has("Authorization")) {
     request.headers.set("Authorization", `Bearer ${token}`);

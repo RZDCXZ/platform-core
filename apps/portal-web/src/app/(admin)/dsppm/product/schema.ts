@@ -17,6 +17,7 @@ export const searchProductSchema = z.object({
 export const createProductSchema = z.object({
   name: z.string().min(1, "产品名称不能为空"),
   sku: z.string().min(1, "SKU不能为空"),
+  guaranteeDays: z.number().int().min(1, "请输入正整数").optional(),
 });
 
 export const editProductSchema = z.object({

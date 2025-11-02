@@ -49,6 +49,8 @@ interface EditableCellComboboxProps
     | "onCreateOption"
     | "maxTagCount"
     | "validateCreateValue"
+    | "renderOption"
+    | "renderValue"
   >;
   renderType?: "tag" | "text";
   // 数据表中对应的字段名（用于 columnId 和字段名不一致的情况）
@@ -158,6 +160,8 @@ export function EditableCellCombobox({
     searchAble: false,
     placeholder: "",
     maxTagCount: undefined,
+    renderOption: undefined,
+    renderValue: undefined,
     ...editorProps,
   };
 
@@ -192,7 +196,9 @@ export function EditableCellCombobox({
   } else {
     const selectedOption = comboboxProps.options.find((v) => v.value === value);
     const label = selectedOption?.label ?? (value as string);
-    displayContent = (
+    displayContent = comboboxProps.renderValue && selectedOption ? (
+      comboboxProps.renderValue(selectedOption.value)
+    ) : (
       <span style={{ color: selectedOption?.color || undefined }}>{label}</span>
     );
   }

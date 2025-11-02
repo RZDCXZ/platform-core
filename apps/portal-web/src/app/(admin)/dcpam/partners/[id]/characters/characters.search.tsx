@@ -50,7 +50,7 @@ function CharactersSearchBar() {
           name="tagIds"
           placeholder="标签"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },
@@ -64,7 +64,7 @@ function CharactersSearchBar() {
           placeholder="大模型"
           allowClear
           searchAble
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },
@@ -76,7 +76,7 @@ function CharactersSearchBar() {
           control={filterForm.control}
           name="status"
           allowClear
-          classNames="border-0 p-0"
+          classNames="border-0 p-0 text-xs"
         />
       ),
     },

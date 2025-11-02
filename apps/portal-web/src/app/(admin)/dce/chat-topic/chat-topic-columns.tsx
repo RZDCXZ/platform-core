@@ -1,7 +1,7 @@
 "use client";
 
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Eye, ShoppingCart, Trash2 } from "lucide-react";
+import { Eye, Trash2 } from "lucide-react";
 import { useMemo } from "react";
 
 import { createLabelAction } from "@/app/(admin)/dce/components/label/action";
@@ -24,16 +24,21 @@ import { permissions } from "@/lib/route";
 import { editChatTopicSchema } from "./schema";
 import { useChatTopic } from "./use-chat-topic";
 
-const columnHelper = createColumnHelper<ChatTopic>();
+import type { ChatTopicWithExpandInfo } from "./types";
+
+const columnHelper = createColumnHelper<ChatTopicWithExpandInfo>();
 
 export const useChatTopicColumns = () => {
   const {
     currentTab,
     handleUpdateChatTopic,
+    handleUpdateChatTopicWithAccessPolicy,
     showDeleteConfirm,
-    handleShowShelfDrawer,
     tunedLlmOptions,
     labelOptions,
+    scopesOptions,
+    deviceSeriesOptions,
+    characterOptions,
     setChatTopic,
     setOpenDrawer,
   } = useChatTopic();
@@ -49,7 +54,7 @@ export const useChatTopicColumns = () => {
         header: "聊天主题标题",
         meta: {
           fixed: "left",
-          tabs: ["base-info", "tech-info", "trigger-info"],
+          tabs: ["base-info", "tech-info", "trigger-info", "config-info"],
           inlineEditing: true,
         },
         maxSize: 480,
@@ -390,20 +395,137 @@ export const useChatTopicColumns = () => {
         meta: { tabs: ["trigger-info"] },
         cell: ({ cell }) => <>{cell.getValue()}</>,
       }),
+      // 配置信息相关列
+      columnHelper.accessor("shelfToScopes", {
+        id: "shelfToScopes",
+        header: "已上架于 APP",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["config-info"], inlineEditing: true },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="shelfToScopes"
+            editorProps={{
+              options: scopesOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择 APP",
+              searchAble: true,
+            }}
+            dataFieldName="shelfToScopes"
+            rowIndex={row.index}
+            schema={editChatTopicSchema.shape.shelfToScopes}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateChatTopicWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
+            value={row.original.shelfToScopes?.map((item) => item.value) || []}
+            valueTransformForTable={(val: unknown) => {
+              if (Array.isArray(val)) {
+                return val.map((val: unknown) => ({
+                  value: val,
+                }));
+              }
+              return val;
+            }}
+            canEdit={row.original.canShelf}
+          />
+        ),
+      }),
+      columnHelper.accessor("shelfToDeviceSeries", {
+        id: "shelfToDeviceSeries",
+        header: "已上架于设备系列",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["config-info"], inlineEditing: true },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="shelfToDeviceSeries"
+            editorProps={{
+              options: deviceSeriesOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择设备系列",
+              searchAble: true,
+            }}
+            dataFieldName="shelfToDeviceSeries"
+            rowIndex={row.index}
+            schema={editChatTopicSchema.shape.shelfToDeviceSeries}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateChatTopicWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
+            value={
+              row.original.shelfToDeviceSeries?.map((item) => item.value) || []
+            }
+            valueTransformForTable={(val: unknown) => {
+              if (Array.isArray(val)) {
+                return val.map((val: unknown) => ({
+                  value: val,
+                }));
+              }
+              return val;
+            }}
+            canEdit={row.original.canShelf}
+          />
+        ),
+      }),
+      columnHelper.accessor("shelfToCharacters", {
+        id: "shelfToCharacters",
+        header: "已上架于角色",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["config-info"], inlineEditing: true },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="shelfToCharacters"
+            editorProps={{
+              options: characterOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择角色",
+              searchAble: true,
+            }}
+            dataFieldName="shelfToCharacters"
+            rowIndex={row.index}
+            schema={editChatTopicSchema.shape.shelfToCharacters}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateChatTopicWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
+            value={
+              row.original.shelfToCharacters?.map((item) => item.value) || []
+            }
+            valueTransformForTable={(val: unknown) => {
+              if (Array.isArray(val)) {
+                return val.map((val: unknown) => ({
+                  value: val,
+                }));
+              }
+              return val;
+            }}
+            canEdit={row.original.canShelf}
+          />
+        ),
+      }),
       columnHelper.display({
         id: "actions",
         header: "操作",
         meta: { fixed: "right", tabs: ["base-info"] },
         cell: ({ row }) => {
           const actions: TableAction<ChatTopic>[] = [
-            {
-              type: "button",
-              label: "上架于角色",
-              icon: ShoppingCart,
-              permissions: [permissions.dce.shelf],
-              handler: (chatTopic: ChatTopic) =>
-                handleShowShelfDrawer(true, chatTopic),
-            },
             {
               type: "button",
               label: "删除",
@@ -438,7 +560,13 @@ export const useChatTopicColumns = () => {
       }),
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 函数不依赖外部状态，虽然每次重新创建但逻辑相同
-    [tunedLlmOptions, tunedLlmOptions, canEdit],
+    [
+      tunedLlmOptions,
+      scopesOptions,
+      deviceSeriesOptions,
+      characterOptions,
+      canEdit,
+    ],
   );
 
   const columnVisibility = useMemo(() => {

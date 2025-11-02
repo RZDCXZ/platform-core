@@ -30,7 +30,7 @@ const useHook = ({
   partner,
 }: Omit<IApplicationContextProps, "children">) => {
   const pathname = usePathname();
-  const appKey = pathname.split("/")[1];
+  const appKey = pathname?.split("/")[1] || "";
   const { logout } = useAuthContext();
   const router = useRouter();
   const toaster = useToast();
