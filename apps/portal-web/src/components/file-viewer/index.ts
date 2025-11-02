@@ -2,8 +2,10 @@
 export { FileThumbnail } from "./file-thumbnail";
 export type { FileThumbnailProps, CustomButtonConfig } from "./types/thumbnail";
 
-export type { FilePreviewModalProps } from "./types/preview";
+// 文件预览组件
+export { FilePreviewContainer } from "./file-preview-container";
 export { FilePreviewModal } from "./file-preview-modal";
+export type { FilePreviewProps, FilePreviewModalProps } from "./types/preview";
 
 // 通用文件信息类型
 export type { FileInfo, ExtendedFileInfo } from "./types/file-info";

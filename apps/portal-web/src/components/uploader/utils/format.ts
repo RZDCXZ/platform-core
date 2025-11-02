@@ -41,7 +41,6 @@ export function convertToUploadFileInfo(
     status: FileUploadStatus.SUCCESS,
     progress: 100,
     file: null, // 通过URL添加的文件没有原始 File 对象
-    previewUrl: fileInfo.previewUrl || fileInfo.url,
     url: fileInfo.url,
   };
 }

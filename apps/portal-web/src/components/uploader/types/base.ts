@@ -87,8 +87,6 @@ export interface UploadFileInfo {
   error?: string;
   /** 上传结果 URL */
   url?: string;
-  /** 预览 URL */
-  previewUrl?: string;
 }
 
 /**
@@ -124,8 +122,6 @@ export interface InitialFileInfo {
   type?: string;
   /** 文件 URL */
   url: string;
-  /** 预览 URL (可选，如果与 url 不同) */
-  previewUrl?: string;
 }
 
 /**

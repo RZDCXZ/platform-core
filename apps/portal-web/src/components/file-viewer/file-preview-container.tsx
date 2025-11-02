@@ -1,8 +1,13 @@
 /**
- * 文件预览内容渲染器
+ * 文件预览容器组件
  *
- * 负责根据文件类型渲染对应的预览组件，使用 BasePreviewContainer 统一处理状态
+ * 统一的文件预览容器，负责：
+ * 1. 根据文件类型选择合适的预览组件
+ * 2. 管理预览状态（加载、成功、错误）
+ * 3. 提供统一的状态展示（加载动画、错误信息等）
  */
+
+"use client";
 
 import React from "react";
 
@@ -11,27 +16,22 @@ import type { FilePreviewProps } from "@/components/file-viewer/types/preview";
 import { PreviewState } from "@/components/file-viewer/types/preview";
 import { isAudioType, isImageType, isPDFType, isRiveType, isTextType, isVideoType } from "@/lib/file";
 
-import {
-  ImagePreview,
-  VideoPreview,
-  PDFPreview,
-  AudioPreview,
-  RivePreview,
-  TextPreview,
-} from ".";
-import { BasePreviewContainer } from "./base-preview-container";
-
-type PreviewRendererProps = Pick<FilePreviewProps, "name" | "type" | "previewUrl" | "fileUrl" | "className" | "background">;
+import { AudioPreviewComponent } from "./components/preview/audio-preview-component";
+import { BasePreviewContainer } from "./components/preview/base-preview-container";
+import { ImagePreviewComponent } from "./components/preview/image-preview-component";
+import { PDFPreviewComponent } from "./components/preview/pdf-preview-component";
+import { RivePreviewComponent } from "./components/preview/rive-preview-component";
+import { TextPreviewComponent } from "./components/preview/text-preview-component";
+import { VideoPreviewComponent } from "./components/preview/video-preview-component";
 
 /**
- * 预览内容渲染器
+ * 文件预览容器组件
  *
- * 重构后专注于组件选择逻辑，UI状态管理交给 BasePreviewContainer
+ * 可以独立使用，也可以作为 Modal 的内容部分
  */
-export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
+export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
   name,
   type = "",
-  previewUrl,
   fileUrl,
   className,
   background = "transparent"
@@ -39,7 +39,7 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
   const { state, setSuccess, setError } = usePreviewState(PreviewState.LOADING);
 
   // 确定要使用的文件源
-  const sourceToUse = previewUrl || fileUrl;
+  const sourceToUse = fileUrl;
 
   React.useEffect(() => {
     // 检查是否有可用的文件源
@@ -65,7 +65,7 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
     setSuccess();
   }, [sourceToUse, type, fileUrl, setSuccess, setError]);
 
-  // 渲染预览内容的函数
+  // 渲染预览内容
   const renderPreviewContent = () => {
     if (!sourceToUse) return null;
 
@@ -77,16 +77,19 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
     const isRive = isRiveType(fileSource);
     const isText = isTextType(fileSource);
 
-    // 图片预览 - 优先使用 previewUrl，其次是图片类型的 fileUrl
-    if (previewUrl || (isImage && fileUrl)) {
+    const handleError = (error: string) => {
+      setError(error);
+    };
+
+    // 图片预览 - 其次是图片类型的 fileUrl
+    if ((isImage && fileUrl)) {
       return (
-        <ImagePreview
+        <ImagePreviewComponent
           src={sourceToUse}
           alt={name || "Image Preview"}
           name={name}
-          type={type}
           className={className}
-          background={background}
+          onError={handleError}
         />
       );
     }
@@ -94,12 +97,11 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
     // 视频预览
     if (isVideo && fileUrl) {
       return (
-        <VideoPreview
+        <VideoPreviewComponent
           src={fileUrl}
           name={name}
-          type={type}
           className={className}
-          background={background}
+          onError={handleError}
         />
       );
     }
@@ -107,12 +109,11 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
     // 音频预览
     if (isAudio && fileUrl) {
       return (
-        <AudioPreview
+        <AudioPreviewComponent
           src={fileUrl}
           name={name}
-          type={type}
           className={className}
-          background={background}
+          onError={handleError}
         />
       );
     }
@@ -120,12 +121,11 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
     // PDF预览
     if (isPDF && fileUrl) {
       return (
-        <PDFPreview
+        <PDFPreviewComponent
           src={fileUrl}
           name={name}
-          type={type}
           className={className}
-          background={background}
+          onError={handleError}
         />
       );
     }
@@ -133,12 +133,11 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
     // Rive 预览
     if (isRive && fileUrl) {
       return (
-        <RivePreview
+        <RivePreviewComponent
           src={fileUrl}
           name={name}
-          type={type}
           className={className}
-          background={background}
+          onError={handleError}
         />
       );
     }
@@ -146,12 +145,11 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
     // 文本预览
     if (isText && fileUrl) {
       return (
-        <TextPreview
+        <TextPreviewComponent
           src={fileUrl}
           name={name}
-          type={type}
           className={className}
-          background={background}
+          onError={handleError}
         />
       );
     }
@@ -159,23 +157,17 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
     return null;
   };
 
-  // 如果有错误或正在加载，使用 BasePreviewContainer 处理
-  if (state !== PreviewState.SUCCESS) {
-    return (
-      <BasePreviewContainer
-        state={state}
-        className={className}
-        type={type}
-        name={name}
-        background={background}
-        loadingText="准备预览..."
-        errorText="预览失败"
-      >
-        {null}
-      </BasePreviewContainer>
-    );
-  }
-
-  // 成功状态直接返回预览组件（它们内部已有 BasePreviewContainer）
-  return renderPreviewContent();
+  return (
+    <BasePreviewContainer
+      state={state}
+      className={className}
+      type={type}
+      name={name}
+      background={background}
+      loadingText="准备预览..."
+      errorText="预览失败"
+    >
+      {state === PreviewState.SUCCESS ? renderPreviewContent() : null}
+    </BasePreviewContainer>
+  );
 };

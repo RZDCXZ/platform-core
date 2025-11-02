@@ -9,7 +9,7 @@ import { Edit3, Upload, Trash2 } from "lucide-react";
 import React from "react";
 
 import { FileThumbnail } from "@/components/file-viewer";
-import type { CustomButtonConfig } from "@/components/file-viewer/file-thumbnail";
+import type { CustomButtonConfig } from "@/components/file-viewer";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -252,8 +252,7 @@ export const FileItemMedia: React.FC<FileItemMediaProps> = ({
   // 如果文件信息不存在，返回 null
   if (!fileInfo) return null;
 
-  const { name, progress, status, previewUrl, url, file, type = "" } = fileInfo;
-  const imageUrl = previewUrl || url;
+  const { name, progress, status, url, file, type = "" } = fileInfo;
 
   // 获取样式类名
   const { containerClasses, cardClasses, customStyle } =
@@ -318,8 +317,7 @@ export const FileItemMedia: React.FC<FileItemMediaProps> = ({
           <FileThumbnail
             name={name}
             type={type}
-            fileUrl={file || imageUrl || ""}
-            previewUrl={imageUrl}
+            fileUrl={file || url || ""}
             size={undefined} // 使用容器的完整尺寸
             rounded={layoutAvatarStyle ? "full" : fileItemMediaConfig.borderRadius}
             objectFit="cover"

@@ -10,10 +10,8 @@ export interface FileInfo {
   name?: string;
   /** 文件类型（MIME类型） */
   type?: string;
-  /** 预览URL */
-  previewUrl?: string;
   /** 文件URL或File对象 */
-  fileUrl?: string | File;
+  fileUrl: string | File;
 }
 
 /**

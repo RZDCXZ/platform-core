@@ -24,21 +24,24 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { getFileNameFromUrl } from "@/lib/file";
 
-import { PreviewRenderer } from "./components/preview/preview-renderer";
+import { FilePreviewContainer } from "./file-preview-container";
 
 import type { FilePreviewModalProps } from "./types/preview";
 
 /**
  * 模态框文件预览组件
+ *
+ * 接收与 FilePreviewContainer 相同的参数，在 Modal 中渲染预览内容
  */
 export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
   open,
+  onClose,
   title,
   name,
-  type = "",
+  type,
   fileUrl,
-  onClose,
-  ...previewProps
+  className,
+  background
 }) => {
   const toaster = useToast();
 
@@ -76,11 +79,12 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
           <DialogDescription className="hidden" />
         </DialogHeader>
         <div className="flex-1 w-full flex items-center justify-center bg-transparent">
-          <PreviewRenderer
+          <FilePreviewContainer
             name={name}
             type={type}
-            previewUrl={previewProps.previewUrl}
             fileUrl={fileUrl}
+            className={className}
+            background={background}
           />
         </div>
       </DialogContent>

@@ -41,7 +41,6 @@ import type { FileThumbnailProps } from "./types/thumbnail";
 export const FileThumbnail: React.FC<FileThumbnailProps> = ({
   name,
   type = "",
-  previewUrl,
   fileUrl,
   size = "sm",
   rounded = "default",
@@ -79,7 +78,6 @@ export const FileThumbnail: React.FC<FileThumbnailProps> = ({
   } = usePreview({
     enablePreview,
     fileUrl,
-    previewUrl,
     previewTitle,
     onPreviewOpen,
     onPreviewClose,
@@ -88,9 +86,6 @@ export const FileThumbnail: React.FC<FileThumbnailProps> = ({
   const allButtons = useButtons({ previewButton, buttons });
 
   const displayContent = useDisplayContent({
-    previewUrl,
-    type,
-    fileUrl,
     name,
     thumbnailState,
     showErrorState,
@@ -145,7 +140,6 @@ export const FileThumbnail: React.FC<FileThumbnailProps> = ({
           title={previewTitle || name}
           name={name}
           type={type}
-          previewUrl={previewUrl}
           fileUrl={fileUrl}
           onClose={handlePreviewClose}
         />

@@ -10,7 +10,6 @@ import {
 } from "@/components/uploader/utils";
 import { getMimeTypeFromFilename } from "@/lib/file";
 import { getFileNameWithoutExtension } from "@/lib/file/format/filename";
-import { generateFilePreview } from "@/lib/file/url/preview";
 
 import type { BatchItem } from "@rpldy/uploady";
 
@@ -68,7 +67,6 @@ export const useFileManagement = (
   const createFileInfoFromItem = useCallback(
     async (item: BatchItem): Promise<UploadFileInfo> => {
       const file = item.file as File;
-      const preview = await generateFilePreview(file).catch(() => "");
       return {
         id: item.id,
         file,
@@ -79,7 +77,6 @@ export const useFileManagement = (
         type: file.type || getMimeTypeFromFilename(file.name),
         status: FileUploadStatus.PENDING,
         progress: 0,
-        previewUrl: preview,
       };
     },
     []

@@ -12,7 +12,6 @@ import type {
   CustomButtonConfig,
   FileThumbnailProps,
 } from "@/components/file-viewer/types/thumbnail";
-import { isImageType } from "@/lib/file";
 import { generateThumbnail } from "@/lib/file/thumbnail";
 
 /**
@@ -106,7 +105,6 @@ export const useThumbnailGeneration = ({
 export const usePreview = ({
   enablePreview,
   fileUrl,
-  previewUrl,
   previewTitle,
   onPreviewOpen,
   onPreviewClose,
@@ -114,7 +112,6 @@ export const usePreview = ({
   FileThumbnailProps,
   | "enablePreview"
   | "fileUrl"
-  | "previewUrl"
   | "previewTitle"
   | "onPreviewOpen"
   | "onPreviewClose"
@@ -122,8 +119,8 @@ export const usePreview = ({
   const [previewModalOpen, setPreviewModalOpen] = useState(false);
 
   const canPreview = useCallback(() => {
-    return enablePreview && (fileUrl || previewUrl);
-  }, [enablePreview, fileUrl, previewUrl]);
+    return enablePreview && fileUrl;
+  }, [enablePreview, fileUrl]);
 
   const handlePreviewOpen = useCallback(() => {
     setPreviewModalOpen(true);
@@ -187,41 +184,16 @@ export const useButtons = ({
  * 显示内容计算 hook
  */
 export const useDisplayContent = ({
-  previewUrl,
-  type,
-  fileUrl,
   name,
   thumbnailState,
   showErrorState,
 }: {
-  previewUrl?: string;
-  type?: string;
-  fileUrl?: string | File;
   name?: string;
   thumbnailState: ThumbnailState;
   showErrorState?: boolean;
 }): DisplayContent => {
   return useMemo(() => {
-    // 优先级判断：previewUrl > 图片文件 > 生成的缩略图 > 加载状态 > 错误状态(如果启用) > 默认图标
-    if (previewUrl) {
-      return {
-        type: "image",
-        src: previewUrl,
-        alt: name || "文件预览",
-      };
-    }
-
-    if (
-      isImageType(type || fileUrl || "") &&
-      fileUrl &&
-      typeof fileUrl === "string"
-    ) {
-      return {
-        type: "image",
-        src: fileUrl,
-        alt: name || "图片预览",
-      };
-    }
+    // 优先级判断：生成的缩略图 > 加载状态 > 错误状态(如果启用) > 默认图标
 
     if (thumbnailState.url) {
       return {
@@ -240,5 +212,5 @@ export const useDisplayContent = ({
     }
 
     return { type: "icon" };
-  }, [previewUrl, type, fileUrl, name, thumbnailState, showErrorState]);
+  }, [name, thumbnailState, showErrorState]);
 };
