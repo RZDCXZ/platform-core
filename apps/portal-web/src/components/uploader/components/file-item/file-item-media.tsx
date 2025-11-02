@@ -5,10 +5,11 @@
  * 媒体卡片形式的文件展示组件
  */
 
-import { Eye, Edit3, Upload, Trash2 } from "lucide-react";
+import { Edit3, Upload, Trash2 } from "lucide-react";
 import React from "react";
 
-import { FilePreviewModal, FileThumbnail } from "@/components/file-viewer";
+import { FileThumbnailV2 } from "@/components/file-viewer";
+import type { CustomButtonConfig } from "@/components/file-viewer/file-thumbnail-v2";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -129,13 +130,14 @@ const UploadProgressOverlay: React.FC<{ progress: number }> = ({
 );
 
 /**
- * 操作菜单组件
+ * 编辑操作下拉菜单组件
  */
-const ActionMenu: React.FC<{
+const EditDropdownMenu: React.FC<{
   fileId: string;
   onSelectFile: () => void;
   onRemoveFile: () => void;
-}> = ({ fileId, onSelectFile, onRemoveFile }) => {
+  children: React.ReactNode;
+}> = ({ fileId, onSelectFile, onRemoveFile, children }) => {
   const { customInputs } = useLayout();
   const { addFile } = useUpload();
 
@@ -177,7 +179,7 @@ const ActionMenu: React.FC<{
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Edit3 className="h-4 w-4 text-white cursor-pointer hover:scale-110 transition-transform duration-200" />
+          {children}
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-40">
           <DropdownMenuItem
@@ -222,62 +224,6 @@ const ActionMenu: React.FC<{
 };
 
 /**
- * 悬停操作遮罩组件
- */
-const HoverActionOverlay: React.FC<{
-  fileId: string;
-  fileName: string;
-  fileType?: string;
-  previewUrl?: string;
-  onSelectFile: () => void;
-  onRemoveFile: () => void;
-  readonly?: boolean;
-}> = ({
-  fileId,
-  fileName,
-  fileType,
-  previewUrl,
-  onSelectFile,
-  onRemoveFile,
-  readonly = false,
-}) => {
-  const [showPreview, setShowPreview] = React.useState(false);
-
-  const handlePreview = () => {
-    if (previewUrl) {
-      setShowPreview(true);
-    }
-  };
-
-  return (
-    <>
-      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center gap-2">
-        <Eye
-          className="h-4 w-4 text-white cursor-pointer hover:scale-110 transition-transform duration-200"
-          onClick={handlePreview}
-        />
-        {!readonly && (
-          <ActionMenu
-            fileId={fileId}
-            onSelectFile={onSelectFile}
-            onRemoveFile={onRemoveFile}
-          />
-        )}
-      </div>
-
-      {/* 文件预览模态框 */}
-      <FilePreviewModal
-        open={showPreview}
-        name={fileName}
-        type={fileType}
-        fileUrl={previewUrl}
-        onClose={() => setShowPreview(false)}
-      />
-    </>
-  );
-};
-
-/**
  * 文件项媒体组件 - 媒体卡片形式的文件展示
  */
 export const FileItemMedia: React.FC<FileItemMediaProps> = ({
@@ -292,16 +238,6 @@ export const FileItemMedia: React.FC<FileItemMediaProps> = ({
 
   // 获取文件信息
   const fileInfo = getFileInfo(fileId);
-  if (!fileInfo) return null;
-  const { name, progress, status, previewUrl, url, file, type = "" } = fileInfo;
-  const imageUrl = previewUrl || url;
-
-  // 获取样式类名
-  const { containerClasses, cardClasses, customStyle } =
-    getFileItemMediaClasses(
-      fileItemMediaConfig,
-      layoutAvatarStyle ?? false
-    );
 
   // 处理文件选择
   const handleSelectFile = () => {
@@ -312,6 +248,51 @@ export const FileItemMedia: React.FC<FileItemMediaProps> = ({
   const handleRemoveFile = (): void => {
     removeFile(fileId);
   };
+
+  // 如果文件信息不存在，返回 null
+  if (!fileInfo) return null;
+
+  const { name, progress, status, previewUrl, url, file, type = "" } = fileInfo;
+  const imageUrl = previewUrl || url;
+
+  // 获取样式类名
+  const { containerClasses, cardClasses, customStyle } =
+    getFileItemMediaClasses(
+      fileItemMediaConfig,
+      layoutAvatarStyle ?? false
+    );
+
+  // 检查是否应该显示编辑按钮
+  const shouldShowEditButton = !readonly &&
+    status !== FileUploadStatus.UPLOADING &&
+    status !== FileUploadStatus.PENDING;
+
+  // 创建编辑按钮组件 - 内部包含下拉菜单逻辑
+  const EditButton: React.ComponentType<React.SVGProps<SVGSVGElement>> = () => (
+    <EditDropdownMenu
+      fileId={fileId}
+      onSelectFile={handleSelectFile}
+      onRemoveFile={handleRemoveFile}
+    >
+      <Edit3 className="h-5 w-5 text-white hover:scale-110 transition-transform duration-200" />
+    </EditDropdownMenu>
+  );
+
+  // 创建编辑按钮配置，使用 FileThumbnailV2 的 buttons 属性
+  const customButtons: CustomButtonConfig[] = [];
+
+  // 如果应该显示编辑按钮，将其添加到按钮数组
+  if (shouldShowEditButton) {
+    customButtons.push({
+      key: "edit",
+      icon: EditButton,
+      title: "编辑",
+      onClick: (e: React.MouseEvent) => {
+        e.stopPropagation();
+        // 点击事件由 EditDropdownMenu 内部处理
+      }
+    });
+  }
 
   return (
     <div className={containerClasses} style={customStyle}>
@@ -326,33 +307,26 @@ export const FileItemMedia: React.FC<FileItemMediaProps> = ({
           "border-blue-300 bg-blue-50 dark:border-blue-700 dark:bg-blue-950/20"
       )}>
         <div className="relative w-full h-full">
-          {/* 文件缩略图 */}
-          <FileThumbnail
-            fileUrl={file || imageUrl || ""}
+          {/* 上传进度遮罩 - 在缩略图之上显示 */}
+          {status === FileUploadStatus.UPLOADING && (
+            <div className="absolute inset-0 z-30">
+              <UploadProgressOverlay progress={progress} />
+            </div>
+          )}
+
+          {/* 使用 FileThumbnailV2，使用其内置的按钮系统 */}
+          <FileThumbnailV2
             name={name}
             type={type}
-            // previewUrl={imageUrl}
-            avatarStyle={layoutAvatarStyle ?? false}
+            fileUrl={file || imageUrl || ""}
+            previewUrl={imageUrl}
+            size={undefined} // 使用容器的完整尺寸
+            rounded={layoutAvatarStyle ? "full" : fileItemMediaConfig.borderRadius}
+            objectFit="cover"
+            enablePreview={!readonly}
+            buttons={customButtons}
+            className="w-full h-full"
           />
-
-          {/* 上传进度遮罩 */}
-          {status === FileUploadStatus.UPLOADING && (
-            <UploadProgressOverlay progress={progress} />
-          )}
-
-          {/* 悬停操作遮罩 - 只要不在上传中和待上传状态就显示，只读模式只显示预览 */}
-          {status !== FileUploadStatus.UPLOADING &&
-           status !== FileUploadStatus.PENDING && (
-            <HoverActionOverlay
-              fileId={fileId}
-              fileName={name}
-              fileType={type}
-              previewUrl={imageUrl || url}
-              onSelectFile={handleSelectFile}
-              onRemoveFile={handleRemoveFile}
-              readonly={readonly}
-            />
-          )}
         </div>
       </div>
     </div>

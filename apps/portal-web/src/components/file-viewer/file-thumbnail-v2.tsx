@@ -59,30 +59,6 @@ export interface CustomButtonConfig {
 }
 
 /**
- * 创建预览按钮配置（简化版，用于预设组件）
- */
-export const createPreviewButton = (
-  fileInfo: Pick<FileInfo, "name" | "fileUrl" | "type" | "previewUrl">,
-  options: {
-    title?: string;
-    onOpen?: () => void;
-    onClose?: () => void;
-  } = {}
-): CustomButtonConfig => {
-  return {
-    key: "preview",
-    icon: Eye,
-    title: options.title || "预览文件",
-    onClick: (e: React.MouseEvent) => {
-      e.stopPropagation();
-      options.onOpen?.();
-      // 注意：这个简化版不包含模态框实现
-      // 已废弃：请使用组件的内置预览功能 (enablePreview)
-    }
-  };
-};
-
-/**
  * 文件缩略图V2组件属性
  */
 export interface FileThumbnailV2Props extends FileInfo {
