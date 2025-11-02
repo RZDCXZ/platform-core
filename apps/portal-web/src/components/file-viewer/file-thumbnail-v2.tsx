@@ -89,7 +89,7 @@ export interface FileThumbnailV2Props extends FileInfo {
   /** 容器尺寸 */
   size?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
   /** 圆角样式 */
-  rounded?: "none" | "sm" | "md" | "lg" | "xl" | "full";
+  rounded?: "default" | "sm" | "md" | "lg" | "xl" | "full" | "none";
   /** 自定义样式类名 */
   className?: string;
   /** 图片填充模式 */
@@ -140,7 +140,7 @@ const ICON_SIZE_MAP = {
  * 背景样式映射
  */
 const BACKGROUND_MAP = {
-  muted: "bg-muted/30",
+  muted: "bg-muted",
   transparent: "bg-transparent",
   white: "bg-white",
   gray: "bg-gray-100 dark:bg-gray-800"
@@ -150,7 +150,8 @@ const BACKGROUND_MAP = {
  * 圆角样式映射
  */
 const ROUNDED_MAP = {
-  none: "",
+  none: "rounded",
+  default: "rounded",
   sm: "rounded-sm",
   md: "rounded-md",
   lg: "rounded-lg",
@@ -187,8 +188,8 @@ export const FileThumbnailV2: React.FC<FileThumbnailV2Props> = ({
   type = "",
   previewUrl,
   fileUrl,
-  size,
-  rounded = "none",
+  size = "sm",
+  rounded = "default",
   className,
   objectFit = "cover",
   showFileName = false,
@@ -198,7 +199,7 @@ export const FileThumbnailV2: React.FC<FileThumbnailV2Props> = ({
   thumbnailOptions = DEFAULT_THUMBNAIL_OPTIONS,
   enableThumbnail = true,
   showErrorState = false,
-  enablePreview = false,
+  enablePreview = true,
   previewTitle,
   buttons = [],
   buttonsLayout = "horizontal",
@@ -464,7 +465,7 @@ export const FileThumbnailV2: React.FC<FileThumbnailV2Props> = ({
                     key={button.key}
                     type="button"
                     className={cn(
-                      "flex items-center justify-center p-2 rounded-full bg-white/20 hover:bg-white/30 transition-colors duration-200 cursor-pointer",
+                      "flex items-center justify-center p-0 transition-colors duration-200 cursor-pointer",
                       button.className
                     )}
                     onClick={button.onClick}
