@@ -8,8 +8,8 @@
 import { Edit3, Upload, Trash2 } from "lucide-react";
 import React from "react";
 
-import { FileThumbnailV2 } from "@/components/file-viewer";
-import type { CustomButtonConfig } from "@/components/file-viewer/file-thumbnail-v2";
+import { FileThumbnail } from "@/components/file-viewer";
+import type { CustomButtonConfig } from "@/components/file-viewer/file-thumbnail";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -314,8 +314,8 @@ export const FileItemMedia: React.FC<FileItemMediaProps> = ({
             </div>
           )}
 
-          {/* 使用 FileThumbnailV2，使用其内置的按钮系统 */}
-          <FileThumbnailV2
+          {/* 使用 FileThumbnail，使用其内置的按钮系统 */}
+          <FileThumbnail
             name={name}
             type={type}
             fileUrl={file || imageUrl || ""}

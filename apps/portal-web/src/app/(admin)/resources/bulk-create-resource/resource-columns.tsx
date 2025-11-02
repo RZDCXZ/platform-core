@@ -4,7 +4,7 @@ import { RotateCw, Trash2 } from "lucide-react";
 import { useState } from "react";
 
 import { createColumnHelper, EditableCellInput, TableAction, TableActions, UpdateFieldDto } from "@/components/data-table";
-import { FileThumbnailV2 } from "@/components/file-viewer";
+import { FileThumbnail } from "@/components/file-viewer";
 import {
   Tooltip,
   TooltipContent,
@@ -75,7 +75,7 @@ export const useResourceCreationColumns = () => {
       meta: { inlineEditing: true },
       cell: ({ row }) => (
         <div className="flex items-center gap-3 pl-4">
-          <FileThumbnailV2 fileUrl={row.original.file} type={row.original.contentType} objectFit="cover" />
+          <FileThumbnail fileUrl={row.original.file} type={row.original.contentType} objectFit="cover" />
           {row.original.errors?.file ? (
             <div className="flex h-[56px] w-[56px] items-center justify-center text-sm font-normal leading-5 text-[#1E2328]">
               {row.original.errors.file}
