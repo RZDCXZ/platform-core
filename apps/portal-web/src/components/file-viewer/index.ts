@@ -9,6 +9,32 @@ export {
 } from "./file-thumbnail";
 export type { FileThumbnailProps } from "./file-thumbnail";
 
+// 第二版文件缩略图组件（基于 generateThumbnail）
+export {
+  FileThumbnailV2,
+  FileThumbnailV2Card,
+  FileThumbnailV2Avatar,
+  FileThumbnailV2Compact,
+  FileThumbnailV2List,
+  FileThumbnailV2Rounded,
+  FileThumbnailV2WithError,
+  FileThumbnailV2Small,
+  FileThumbnailV2Medium,
+  FileThumbnailV2Large,
+  FileThumbnailV2ExtraLarge,
+  FileThumbnailV2WithPreview,
+  FileThumbnailV2LargeWithPreview,
+  FileThumbnailV2HQ,
+  FileThumbnailV2Fast,
+  FileThumbnailV2Video,
+  FileThumbnailV2PDF,
+  FileThumbnailV2Image,
+  FileThumbnailV2WithActions,
+  FileThumbnailV2WithEdit,
+  // createPreviewButton, // 已废弃，请使用组件的内置预览功能
+} from "./file-thumbnail-v2";
+export type { FileThumbnailV2Props } from "./file-thumbnail-v2";
+
 export type { FilePreviewModalProps } from "./types/preview";
 export { FilePreviewModal } from "./file-preview-modal";
 
