@@ -9,15 +9,16 @@
 
 "use client";
 
+import { AlertCircle, Loader2 } from "lucide-react";
 import React from "react";
 
 import { usePreviewState } from "@/components/file-viewer/hooks/use-preview-state";
 import type { FilePreviewProps } from "@/components/file-viewer/types/preview";
 import { PreviewState } from "@/components/file-viewer/types/preview";
-import { isAudioType, isImageType, isPDFType, isRiveType, isTextType, isVideoType } from "@/lib/file";
+import { getFileTypeIcon, isAudioType, isImageType, isPDFType, isRiveType, isTextType, isVideoType } from "@/lib/file";
+import { cn } from "@/lib/utils";
 
 import { AudioPreviewComponent } from "./components/preview/audio-preview-component";
-import { BasePreviewContainer } from "./components/preview/base-preview-container";
 import { ImagePreviewComponent } from "./components/preview/image-preview-component";
 import { PDFPreviewComponent } from "./components/preview/pdf-preview-component";
 import { RivePreviewComponent } from "./components/preview/rive-preview-component";
@@ -36,7 +37,7 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
   className,
   background = "transparent"
 }) => {
-  const { state, setSuccess, setError } = usePreviewState(PreviewState.LOADING);
+  const { state, error, setSuccess, setError } = usePreviewState(PreviewState.LOADING);
 
   // 确定要使用的文件源
   const sourceToUse = fileUrl;
@@ -65,6 +66,63 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
     setSuccess();
   }, [sourceToUse, type, fileUrl, setSuccess, setError]);
 
+  // 背景样式映射
+  const backgroundClassName = {
+    white: "bg-white",
+    black: "bg-black",
+    transparent: "bg-transparent",
+    muted: "bg-gray-50 dark:bg-gray-800"
+  }[background];
+
+  // 统一的容器样式类名
+  const containerClassName = cn(
+    "relative w-full h-full flex items-center justify-center",
+    backgroundClassName,
+    className
+  );
+
+  // 加载状态
+  if (state === PreviewState.LOADING) {
+    return (
+      <div className={containerClassName}>
+        <div className="flex flex-col items-center justify-center text-center p-8">
+          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground mb-3" />
+          <div className="text-sm text-muted-foreground">准备预览...</div>
+        </div>
+      </div>
+    );
+  }
+
+  // 错误状态
+  if (state === PreviewState.ERROR) {
+    return (
+      <div
+        className={cn(containerClassName, "bg-red-50 dark:bg-red-900/20")}
+        title={error || "预览失败"}
+      >
+        <div className="flex flex-col items-center justify-center text-center p-8">
+          <AlertCircle className="h-8 w-8 text-red-500 dark:text-red-400 mb-3" />
+          <div className="text-sm text-red-600 dark:text-red-400 mb-2">预览失败</div>
+          {type && (
+            <div className="mt-4">
+              {getFileTypeIcon(type || name || "", "w-16 h-16 text-red-400 dark:text-red-500")}
+            </div>
+          )}
+          {name && (
+            <div className="text-xs text-gray-600 dark:text-gray-400 mt-2">
+              {name}
+            </div>
+          )}
+          {error && (
+            <div className="text-xs text-red-500 dark:text-red-400 mt-2 max-w-sm break-words">
+              {error}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   // 渲染预览内容
   const renderPreviewContent = () => {
     if (!sourceToUse) return null;
@@ -81,14 +139,13 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
       setError(error);
     };
 
-    // 图片预览 - 其次是图片类型的 fileUrl
-    if ((isImage && fileUrl)) {
+    // 图片预览
+    if (isImage && fileUrl) {
       return (
         <ImagePreviewComponent
           src={sourceToUse}
           alt={name || "Image Preview"}
           name={name}
-          className={className}
           onError={handleError}
         />
       );
@@ -100,7 +157,6 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
         <VideoPreviewComponent
           src={fileUrl}
           name={name}
-          className={className}
           onError={handleError}
         />
       );
@@ -112,7 +168,6 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
         <AudioPreviewComponent
           src={fileUrl}
           name={name}
-          className={className}
           onError={handleError}
         />
       );
@@ -124,7 +179,6 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
         <PDFPreviewComponent
           src={fileUrl}
           name={name}
-          className={className}
           onError={handleError}
         />
       );
@@ -136,7 +190,6 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
         <RivePreviewComponent
           src={fileUrl}
           name={name}
-          className={className}
           onError={handleError}
         />
       );
@@ -148,7 +201,6 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
         <TextPreviewComponent
           src={fileUrl}
           name={name}
-          className={className}
           onError={handleError}
         />
       );
@@ -157,17 +209,6 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
     return null;
   };
 
-  return (
-    <BasePreviewContainer
-      state={state}
-      className={className}
-      type={type}
-      name={name}
-      background={background}
-      loadingText="准备预览..."
-      errorText="预览失败"
-    >
-      {state === PreviewState.SUCCESS ? renderPreviewContent() : null}
-    </BasePreviewContainer>
-  );
+  // 成功状态 - 显示实际内容
+  return <div className={containerClassName}>{renderPreviewContent()}</div>;
 };

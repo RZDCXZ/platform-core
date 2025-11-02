@@ -62,31 +62,3 @@ export interface ImagePreviewComponentProps extends BasePreviewComponentProps {
   /** 图片大小配置 */
   sizes?: string;
 }
-
-/**
- * 基础预览容器组件属性
- */
-export interface BasePreviewContainerProps {
-  /** 当前预览状态 */
-  state: PreviewState;
-  /** 错误信息 */
-  error?: string | null;
-  /** 成功时渲染的内容 */
-  children: React.ReactNode;
-  /** 自定义样式类名 */
-  className?: string;
-  /** 文件类型 */
-  type?: string;
-  /** 文件名称 */
-  name?: string;
-  /** 背景样式 */
-  background?: "white" | "black" | "transparent" | "muted";
-  /** 自定义加载组件 */
-  loadingComponent?: React.ReactNode;
-  /** 自定义错误组件 */
-  errorComponent?: React.ReactNode;
-  /** 自定义加载文本 */
-  loadingText?: string;
-  /** 自定义错误文本 */
-  errorText?: string;
-}
