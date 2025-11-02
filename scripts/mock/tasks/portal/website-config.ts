@@ -187,6 +187,15 @@ export const cookPortalWebsiteConfig = async () => {
       runParams: "/bm/material",
       showInList: true,
     },
+    {
+      icon: faker.image.personPortrait(),
+      name: "用户反馈",
+      notes: "Customer Feedback",
+      appId: "com.haivivi.customer_feedback",
+      appPermId: "hvv.cf",
+      runParams: "/cf/app-wish-list",
+      showInList: true,
+    },
   ];
 
   await upsertPortalAppList({

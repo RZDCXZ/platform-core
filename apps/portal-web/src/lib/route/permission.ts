@@ -231,6 +231,15 @@ export const permissions = {
       restore: "bm:materialArchived:restore",
     },
   },
+  // 用户反馈
+  cf: {
+    appWishList: {
+      view: "cf:appWishList:view"
+    },
+    abuseReport: {
+      view: "cf:abuseReport:view"
+    }
+  }
 };
 
 // 定义权限所需的角色
@@ -536,6 +545,18 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.bm:viewer",
   ],
   [permissions.bm.supplier.manage]: ["pt:hvv.bm:admin", "pt:hvv.bm:editor"],
+
+  // 用户反馈
+  [permissions.cf.appWishList.view]: [
+    "pt:hvv.cf:admin",
+    "pt:hvv.cf:editor",
+    "pt:hvv.cf:viewer",
+  ],
+  [permissions.cf.abuseReport.view]: [
+    "pt:hvv.cf:admin",
+    "pt:hvv.cf:editor",
+    "pt:hvv.cf:viewer",
+  ],
 };
 //角色
 export const superAdminRoles = ["pt:hvv:admin"];

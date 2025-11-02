@@ -86,6 +86,10 @@ export const ptAppTextList = [
     value: "hvv.bm",
     text: "BOM 管理",
   },
+  {
+    value: "hvv.cf",
+    text: "用户反馈",
+  },
 ];
 
 /**

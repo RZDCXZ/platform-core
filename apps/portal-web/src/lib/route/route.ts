@@ -640,6 +640,21 @@ export const routes = {
         permissions: [permissions.bm.materialArchived.view],
       },
     },
+    // 用户反馈
+    cf: {
+      index: {
+        path: "/cf",
+        permissions: [permissions.cf.appWishList.view, permissions.cf.abuseReport.view],
+      },
+      appWishList: {
+        path: "/cf/app-wish-list",
+        permissions: [permissions.cf.appWishList.view],
+      },
+      abuseReport: {
+        path: "/cf/abuse-report",
+        permissions: [permissions.cf.abuseReport.view],
+      }
+    },
   },
 };
 
