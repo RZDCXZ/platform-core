@@ -1,3 +1,5 @@
+import { getPriorityAsset } from "@/features/common/media-asset";
+
 import { type FigurineCard } from "./types";
 
 import type { FigurineCard as BaseFigurineCard } from "@haivivi/pal-sdk-ts-fetch";
@@ -16,4 +18,8 @@ export const toFigurineCard = (
   createBy: figurineCard.createBy,
   updateBy: figurineCard.updateBy,
   updateAt: figurineCard.updateAt,
+  figurineAsset: getPriorityAsset(figurineCard.figurine?.figure),
+  characterAvatarAsset: getPriorityAsset(
+    figurineCard.figurine?.character?.mediaAssets?.avatar,
+  ),
 });

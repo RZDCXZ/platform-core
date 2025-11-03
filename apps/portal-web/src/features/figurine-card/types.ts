@@ -1,3 +1,4 @@
+import { type Asset } from "../character";
 import { Figurine } from "../figurine/types";
 
 export type FigurineCard = {
@@ -12,6 +13,8 @@ export type FigurineCard = {
   updateAt?: Date;
   createBy?: string;
   updateBy?: string;
+  figurineAsset?: Asset | null;
+  characterAvatarAsset?: Asset | null;
 };
 
 export type ListFigurinesCardQuery = {
