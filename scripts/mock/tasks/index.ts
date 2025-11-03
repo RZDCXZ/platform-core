@@ -26,6 +26,7 @@ import { cookStockExpert } from "./pal/character/stock-expert";
 import { cookChatTopics } from "./pal/chat-topics";
 import { cookDeviceAuth } from "./pal/device-auth";
 import { cookDeviceGiftCards } from "./pal/device-gift-card";
+import { cookDeviceGiftCardGenRecords } from "./pal/device-gift-card-gen-record";
 import { cookDeviceLogs } from "./pal/device-log";
 import { cookDeviceLogBackups } from "./pal/device-log-backup";
 import { cookFeedbacks } from "./pal/feedback";
@@ -360,6 +361,11 @@ export const taskList: TaskType[] = [
     id: "init-dgcs",
     name: "初始化设备礼品卡",
     handle: cookDeviceGiftCards,
+  },
+  {
+    id: "init-dgcgenrecords",
+    name: "初始化设备礼品卡生成记录",
+    handle: cookDeviceGiftCardGenRecords,
   },
   {
     id: "init-hourly-aggregations",

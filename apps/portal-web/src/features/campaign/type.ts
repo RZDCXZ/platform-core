@@ -1,0 +1,27 @@
+export interface ListCampaignQuery {
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
+  createAt_gte?: Date;
+  createAt_gt?: Date;
+  createAt_lt?: Date;
+  createAt_lte?: Date;
+  limit?: number;
+  offset?: number;
+  count?: boolean;
+}
+
+export interface FreePlanDoc {
+  id: string;
+  quantity: number;
+}
+
+export interface Campaign {
+  gtmLabels?: string[];
+  name: string;
+  expireAt: Date;
+  freePlan: FreePlanDoc;
+  id: string;
+  createAt?: Date;
+  updateAt?: Date;
+  createBy?: string;
+  updateBy?: string;
+}
