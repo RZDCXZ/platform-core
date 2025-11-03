@@ -11,6 +11,8 @@ import { getNameLimitClass, getObjectFitClass } from "@/components/file-viewer/u
 import { getFileTypeIcon } from "@/lib/file";
 import { cn } from "@/lib/utils";
 
+import { RiveThumbnail } from "./rive-thumbnail";
+
 interface ThumbnailContentProps {
   displayContent: DisplayContent;
   objectFit?: string;
@@ -65,6 +67,9 @@ export const ThumbnailContent: React.FC<ThumbnailContentProps> = ({
           />
         </>
       );
+
+    case "rive":
+      return <RiveThumbnail fileUrl={fileUrl} />;
 
     case "loading":
       return (

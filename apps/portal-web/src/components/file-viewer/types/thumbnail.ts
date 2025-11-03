@@ -21,7 +21,7 @@ export type ThumbnailState = {
  * 显示内容类型
  */
 export type DisplayContent = {
-  type: "image" | "icon" | "loading" | "error";
+  type: "image" | "icon" | "loading" | "error" | "rive";
   src?: string;
   alt?: string;
 };

@@ -89,6 +89,7 @@ export const FileThumbnail: React.FC<FileThumbnailProps> = ({
     name,
     thumbnailState,
     showErrorState,
+    fileUrl,
   });
 
   // 计算容器样式

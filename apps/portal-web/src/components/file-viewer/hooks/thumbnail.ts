@@ -12,6 +12,7 @@ import type {
   CustomButtonConfig,
   FileThumbnailProps,
 } from "@/components/file-viewer/types/thumbnail";
+import { isRiveType } from "@/lib/file";
 import { generateThumbnail } from "@/lib/file/thumbnail";
 
 /**
@@ -187,13 +188,15 @@ export const useDisplayContent = ({
   name,
   thumbnailState,
   showErrorState,
+  fileUrl,
 }: {
   name?: string;
   thumbnailState: ThumbnailState;
   showErrorState?: boolean;
+  fileUrl?: string | File;
 }): DisplayContent => {
   return useMemo(() => {
-    // 优先级判断：生成的缩略图 > 加载状态 > 错误状态(如果启用) > 默认图标
+    // 优先级判断：生成的缩略图 > 加载状态 > 错误状态(如果启用) > Rive 类型 > 默认图标
 
     if (thumbnailState.url) {
       return {
@@ -211,6 +214,10 @@ export const useDisplayContent = ({
       return { type: "error" };
     }
 
+    if (fileUrl && isRiveType(fileUrl)) {
+      return { type: "rive" };
+    }
+
     return { type: "icon" };
-  }, [name, thumbnailState, showErrorState]);
+  }, [name, thumbnailState, showErrorState, fileUrl]);
 };

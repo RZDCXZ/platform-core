@@ -5,7 +5,7 @@
 
 "use client";
 
-import { useRive } from "@rive-app/react-canvas";
+import { useRive, Layout, Fit, Alignment } from "@rive-app/react-canvas";
 import React, { useEffect, useState } from "react";
 
 import type { BasePreviewComponentProps } from "@/components/file-viewer/types/preview";
@@ -22,6 +22,8 @@ export interface RivePreviewComponentProps extends BasePreviewComponentProps {
   loop?: boolean;
   /** 是否显示控制栏 */
   showControls?: boolean;
+  /** 适配模式 */
+  fit?: "contain" | "cover";
 }
 
 /**
@@ -35,7 +37,8 @@ export const RivePreviewComponent: React.FC<RivePreviewComponentProps> = ({
   onError,
   autoPlay = true,
   loop: _loop = true,
-  showControls: _showControls = true
+  showControls: _showControls = true,
+  fit = "contain",
 }) => {
   const [riveUrl, setRiveUrl] = useState<string>("");
 
@@ -64,14 +67,18 @@ export const RivePreviewComponent: React.FC<RivePreviewComponentProps> = ({
     };
   }, [src, onError]);
 
-  // 使用 Rive hook
+  // 使用 Rive hook，添加 Layout 配置
   const { RiveComponent } = useRive({
     src: riveUrl,
     autoplay: autoPlay,
     animations: animationName ? [animationName] : undefined,
+    layout: new Layout({
+      fit: fit === "cover" ? Fit.Cover : Fit.Contain,
+      alignment: Alignment.Center,
+    }),
     onLoadError: () => {
       onError?.("Rive动画加载失败");
-    }
+    },
   });
 
   if (!riveUrl) {
@@ -79,14 +86,8 @@ export const RivePreviewComponent: React.FC<RivePreviewComponentProps> = ({
   }
 
   return (
-    <div
-      className={`w-auto h-auto max-w-full max-h-[80vh] flex items-center justify-center ${className || ""}`}
-      style={{
-        maxWidth: "100%",
-        maxHeight: "80vh"
-      }}
-    >
-      <RiveComponent />
+    <div className={`relative w-full min-h-[400px] max-h-[80vh] ${className || ""}`}>
+      <RiveComponent className="absolute inset-0" />
     </div>
   );
 };
