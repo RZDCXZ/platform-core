@@ -10,12 +10,18 @@ import {
 
 import { DataAggScheduleService } from "./data-agg.schedule.service";
 
+interface HourlyAggregationJobData {
+  startTime?: string | Date;
+  endTime?: string | Date;
+}
+
 @Processor(CRON_AGGREGATE_HOURLY)
 @Injectable()
 export class HourlyAggregationProcessor implements OnModuleInit {
   constructor(
     private readonly dataAggScheduleService: DataAggScheduleService,
-    @InjectQueue(CRON_AGGREGATE_HOURLY) private readonly queue: Queue,
+    @InjectQueue(CRON_AGGREGATE_HOURLY)
+    private readonly queue: Queue<HourlyAggregationJobData>,
   ) {}
 
   async onModuleInit() {
@@ -30,7 +36,7 @@ export class HourlyAggregationProcessor implements OnModuleInit {
   }
 
   @Process(ACTION_AGGREGATE_HOURLY)
-  async handleHourlyAggregation(job: Job) {
+  async handleHourlyAggregation(job: Job<HourlyAggregationJobData>) {
     const result: JobResult = {
       success: true,
       message: "ok",
@@ -38,8 +44,36 @@ export class HourlyAggregationProcessor implements OnModuleInit {
 
     try {
       job.log("job started");
-      await this.dataAggScheduleService.hourlyAggregation();
-      job.log("hourlyAggregation executed");
+
+      // 从job数据中获取可选的时间参数
+      const { startTime, endTime } = job.data || {};
+      const parsedStartTime = startTime ? new Date(startTime) : undefined;
+      const parsedEndTime = endTime ? new Date(endTime) : undefined;
+
+      if (parsedStartTime) {
+        job.log(`Using custom start time: ${parsedStartTime.toISOString()}`);
+      }
+      if (parsedEndTime) {
+        job.log(`Using custom end time: ${parsedEndTime.toISOString()}`);
+      }
+
+      const aggregationResult =
+        await this.dataAggScheduleService.hourlyAggregation(
+          parsedStartTime,
+          parsedEndTime,
+        );
+
+      // 记录聚合结果
+      job.log(`Aggregation completed: ${aggregationResult.successfulHours}/${aggregationResult.processedHours} hours processed successfully`);
+
+      if (aggregationResult.totalErrors > 0) {
+        job.log(`Warning: ${aggregationResult.totalErrors} errors occurred during aggregation`);
+        result.message = `Completed with ${aggregationResult.totalErrors} errors`;
+        result.data = aggregationResult;
+      } else {
+        job.log("All hours processed successfully");
+      }
+
       job.log("job finished");
     } catch (e) {
       result.success = false;
