@@ -58,6 +58,7 @@ export interface ControlledDatePickerProps {
   "aria-invalid"?: boolean;
   extraTool?: React.ReactNode;
   onPopoverOpenChange?: (open: boolean) => void;
+  onConfirm?: (date: Date | null) => void;
 }
 
 export function ControlledDatePicker(props: ControlledDatePickerProps) {
@@ -77,6 +78,7 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
     "aria-invalid": ariaInvalid,
     extraTool,
     onPopoverOpenChange: externalOnPopoverOpenChange,
+    onConfirm,
   } = props;
 
   const [isOpen, setIsOpen] = React.useState(false);
@@ -125,6 +127,7 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
 
   const handleConfirm = () => {
     onChange?.(tempDate);
+    onConfirm?.(tempDate);
     setIsOpen(false);
   };
 

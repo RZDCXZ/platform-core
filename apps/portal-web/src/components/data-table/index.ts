@@ -10,6 +10,7 @@ import DataTable from "./data-table";
 import { EditableCellColorPicker } from "./editable-cells/editable-cell-color-picker";
 import { EditableCellCombobox } from "./editable-cells/editable-cell-combobox";
 import { EditableCellCustomForm } from "./editable-cells/editable-cell-custom-form";
+import { EditableCellDatePicker } from "./editable-cells/editable-cell-date-picker";
 import { EditableCellInput } from "./editable-cells/editable-cell-input";
 import { EditableCellTextarea } from "./editable-cells/editable-cell-textarea";
 import { EditableCellTimeRangePicker } from "./editable-cells/editable-cell-time-range-picker";
@@ -36,6 +37,7 @@ export {
   ControlledDataTable,
   EditableCellInput,
   EditableCellCombobox,
+  EditableCellDatePicker,
   useFieldValidator,
   EditableCellUpload,
   EditableCellUploader,

@@ -1,16 +1,17 @@
-import type { Campaign } from "./type";
-import type { Campaign as BaseCampaign } from "@haivivi/pal-sdk-ts-fetch";
+import { Campaign as BaseCampaign } from "@haivivi/pal-sdk-ts-fetch";
 
-export function toCampaign(Campaign: BaseCampaign): Campaign {
+import { Campaign } from "./type";
+
+export const toCampaign = (campaign: BaseCampaign): Campaign => {
   return {
-    id: Campaign.id,
-    name: Campaign.name,
-    expireAt: Campaign.expireAt,
-    freePlan: Campaign.freePlan,
-    gtmLabels: Campaign.gtmLabels,
-    createAt: Campaign.createAt,
-    updateAt: Campaign.updateAt,
-    createBy: Campaign.createBy,
-    updateBy: Campaign.updateBy,
+    id: campaign.id,
+    createAt: campaign.createAt,
+    updateAt: campaign.updateAt,
+    createBy: campaign.createBy,
+    updateBy: campaign.updateBy,
+    gtmLabels: campaign.gtmLabels,
+    name: campaign.name,
+    expireAt: campaign.expireAt,
+    freePlan: campaign.freePlan,
   };
-}
+};

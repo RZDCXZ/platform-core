@@ -234,11 +234,11 @@ export const permissions = {
   // 用户反馈
   cf: {
     appWishList: {
-      view: "cf:appWishList:view"
+      view: "cf:appWishList:view",
     },
     abuseReport: {
-      view: "cf:abuseReport:view"
-    }
+      view: "cf:abuseReport:view",
+    },
   },
   // 兑换卡管理
   rcm: {
@@ -274,8 +274,8 @@ export const permissions = {
       view: "rcm:figurineCardGenRecord:view",
       create: "rcm:figurineCardGenRecord:create",
       export: "rcm:figurineCardGenRecord:export",
-    }
-  }
+    },
+  },
 };
 
 // 定义权限所需的角色
@@ -600,32 +600,45 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.rcm:editor",
     "pt:hvv.rcm:viewer",
   ],
-  [permissions.rcm.campaign.create]: ["pt:hvv.rcm:admin", "pt:hvv.rcm:editor"],
+  [permissions.rcm.campaign.create]: ["pt:hvv.rcm:admin"],
   [permissions.rcm.campaign.edit]: ["pt:hvv.rcm:admin", "pt:hvv.rcm:editor"],
   [permissions.rcm.campaign.delete]: ["pt:hvv.rcm:admin"],
   [permissions.rcm.campaign.export]: [
     "pt:hvv.rcm:admin",
     "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
   ],
   [permissions.rcm.deviceGiftCard.view]: [
     "pt:hvv.rcm:admin",
     "pt:hvv.rcm:editor",
     "pt:hvv.rcm:viewer",
   ],
-  [permissions.rcm.deviceGiftCard.create]: ["pt:hvv.rcm:admin", "pt:hvv.rcm:editor"],
-  [permissions.rcm.deviceGiftCard.edit]: ["pt:hvv.rcm:admin", "pt:hvv.rcm:editor"],
+  [permissions.rcm.deviceGiftCard.create]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+  ],
+  [permissions.rcm.deviceGiftCard.edit]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+  ],
   [permissions.rcm.deviceGiftCard.delete]: ["pt:hvv.rcm:admin"],
   [permissions.rcm.deviceGiftCard.export]: [
     "pt:hvv.rcm:admin",
     "pt:hvv.rcm:editor",
   ],
-  [permissions.rcm.deviceGiftCard.redeem]: ["pt:hvv.rcm:admin", "pt:hvv.rcm:editor"],
+  [permissions.rcm.deviceGiftCard.redeem]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+  ],
   [permissions.rcm.dgcGenRecord.view]: [
     "pt:hvv.rcm:admin",
     "pt:hvv.rcm:editor",
     "pt:hvv.rcm:viewer",
   ],
-  [permissions.rcm.dgcGenRecord.create]: ["pt:hvv.rcm:admin", "pt:hvv.rcm:editor"],
+  [permissions.rcm.dgcGenRecord.create]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+  ],
   [permissions.rcm.dgcGenRecord.export]: [
     "pt:hvv.rcm:admin",
     "pt:hvv.rcm:editor",
@@ -635,20 +648,32 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.rcm:editor",
     "pt:hvv.rcm:viewer",
   ],
-  [permissions.rcm.figurineCard.create]: ["pt:hvv.rcm:admin", "pt:hvv.rcm:editor"],
-  [permissions.rcm.figurineCard.edit]: ["pt:hvv.rcm:admin", "pt:hvv.rcm:editor"],
+  [permissions.rcm.figurineCard.create]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+  ],
+  [permissions.rcm.figurineCard.edit]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+  ],
   [permissions.rcm.figurineCard.delete]: ["pt:hvv.rcm:admin"],
   [permissions.rcm.figurineCard.export]: [
     "pt:hvv.rcm:admin",
     "pt:hvv.rcm:editor",
   ],
-  [permissions.rcm.figurineCard.redeem]: ["pt:hvv.rcm:admin", "pt:hvv.rcm:editor"],
+  [permissions.rcm.figurineCard.redeem]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+  ],
   [permissions.rcm.figurineCardGenRecord.view]: [
     "pt:hvv.rcm:admin",
     "pt:hvv.rcm:editor",
     "pt:hvv.rcm:viewer",
   ],
-  [permissions.rcm.figurineCardGenRecord.create]: ["pt:hvv.rcm:admin", "pt:hvv.rcm:editor"],
+  [permissions.rcm.figurineCardGenRecord.create]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+  ],
   [permissions.rcm.figurineCardGenRecord.export]: [
     "pt:hvv.rcm:admin",
     "pt:hvv.rcm:editor",
