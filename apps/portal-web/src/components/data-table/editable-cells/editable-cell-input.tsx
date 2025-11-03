@@ -23,6 +23,7 @@ interface EditableCellInputProps extends EditableCellProps {
   editorProps?: Pick<ControlledInputProps, "classNames">;
   onlyNumber?: boolean;
   fieldError?: string | null;
+  className?: string;
 }
 
 export function EditableCellInput({
@@ -37,6 +38,7 @@ export function EditableCellInput({
   onlyNumber = false,
   table,
   fieldError,
+  className,
 }: EditableCellInputProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
@@ -146,7 +148,11 @@ export function EditableCellInput({
         inputComponent
       ) : (
         <div
-          className={`flex h-9 w-full items-center rounded-lg border-[0.5px] border-transparent px-3 py-1 ${!disableEdit && "hover:border-border hover:cursor-pointer"} truncate`}
+          className={cn(
+            "flex h-9 w-full items-center rounded-lg border-[0.5px] border-transparent px-3 py-1 truncate",
+            !disableEdit && "hover:border-border hover:cursor-pointer",
+            className
+          )}
           onClick={() => {
             reset();
             setIsEditing(true);

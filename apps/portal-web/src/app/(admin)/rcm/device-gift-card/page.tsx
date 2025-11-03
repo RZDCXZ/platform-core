@@ -1,5 +1,13 @@
+import { isArray } from "lodash";
+
 import { PageTitle } from "@/components/page-title";
+import { listDeviceGiftCards, ListDeviceGiftCardsQuery } from "@/features/device-gift-card";
+import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
+import { SearchParamsType } from "@/types/search";
+
+import { DeviceGiftCardTable } from "./device-gift-card-table";
+import { DeviceGiftCardProvider } from "./use-device-gift-card";
 
 import type { Metadata } from "next";
 
@@ -7,7 +15,22 @@ export const metadata: Metadata = {
   title: "兑换卡管理 - 设备礼品卡管理 - Portal",
 };
 
-export default async function Page() {
+const toQuery = (searchParams: SearchParamsType): ListDeviceGiftCardsQuery => {
+  const { limit, offset } = parsePaginationParams(searchParams);
+  return {
+    ...searchParams,
+    _offset: offset,
+    _limit: limit,
+    _sort: "-createAt",
+  };
+};
+
+export default async function Page(props: {
+  searchParams: Promise<SearchParamsType>;
+}) {
+  const searchParams = await props.searchParams;
+
+  const deviceGiftCardsResp = await listDeviceGiftCards(toQuery(searchParams));
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
@@ -23,7 +46,19 @@ export default async function Page() {
           },
         ]}
       />
-      <div>设备礼品卡管理</div>
+      <DeviceGiftCardProvider
+        deviceGiftCards={deviceGiftCardsResp.result ?? []}
+        pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
+        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
+        sorting={
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
+        }
+        total={deviceGiftCardsResp.total || 0}
+      >
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+          <DeviceGiftCardTable />
+        </div>
+      </DeviceGiftCardProvider>
     </div>
   );
 }
