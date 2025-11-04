@@ -98,6 +98,7 @@ export function FigurineSelect({
       options={options}
       renderOption={renderOption}
       renderValue={renderValue}
+      searchAble
     />
   );
 }

@@ -7,6 +7,7 @@ import { stringToSortingState } from "@/helpers/search";
 import { useFigurineCardColumns } from "./figurine-card-columns";
 import { FigurineCardDetailDialog } from "./figurine-card-detail-dialog";
 import { FigurineCardTableToolbar } from "./figurine-card-table-toolbar";
+import { RedeemFigurineCardDialog } from "./redeem-figurine-card-dialog";
 import { useFigurineCard } from "./use-figurine-card";
 
 export function FigurineCardTable() {
@@ -55,6 +56,7 @@ export function FigurineCardTable() {
           }
         }}
       />
+      <RedeemFigurineCardDialog />
     </>
   );
 }

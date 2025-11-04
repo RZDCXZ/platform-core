@@ -17,7 +17,7 @@ import { useFigurineCard } from "./use-figurine-card";
 const columnHelper = createColumnHelper<FigurineCard>();
 
 export const useFigurineCardColumns = () => {
-  const { showFigurineCardDetail } = useFigurineCard();
+  const { showFigurineCardDetail, showFigurineCardRedeem } = useFigurineCard();
   return [
     columnHelper.accessor("code", {
       header: "code",
@@ -82,7 +82,8 @@ export const useFigurineCardColumns = () => {
             label: "兑换",
             icon: Ticket,
             permissions: [permissions.rcm.figurineCard.redeem],
-            handler: () => { },
+            hidden: (data) => !!data.useBy,
+            handler: (data) => showFigurineCardRedeem(data),
           },
           {
             type: "button",

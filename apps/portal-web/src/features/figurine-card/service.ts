@@ -9,6 +9,7 @@ import {
   CreateFigurineCardDto,
   GetFigurineCardData,
   ListFigurinesCardQuery,
+  RedeemFigurineCardData,
   type FigurineCard,
 } from "./types";
 
@@ -37,6 +38,13 @@ export async function getFigurineCard(
   data: GetFigurineCardData,
 ): Promise<FigurineCard> {
   const res = await pal.getFigurineCard(data);
+  return toFigurineCard(res.data);
+}
+
+export async function redeemFigurineCard(
+  data: RedeemFigurineCardData,
+): Promise<FigurineCard> {
+  const res = await pal.redeemFigurineCard(data);
   return toFigurineCard(res.data);
 }
 

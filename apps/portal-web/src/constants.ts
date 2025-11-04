@@ -111,6 +111,8 @@ export const materialErrCodes: Record<string, string> = {
 export const figurineCardErrCodes: Record<string, string> = {
   DUPLICATE_CODE: "F卡code已存在,请使用其他code",
   FIGURINE_CARD_CODE_INVALID_CODE: "F卡code格式错误",
+  FIGURINE_CARD_NOT_FOUND_SEARCH_CRITERIA: "F卡code不存在",
+  USER_NOT_FOUND_U_ID: "用户不存在，请检查后重新输入",
 };
 
 export const campaignErrCodes: Record<string, string> = {

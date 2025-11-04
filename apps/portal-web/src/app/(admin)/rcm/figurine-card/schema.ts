@@ -50,3 +50,16 @@ export const searchFigurineCardSchema = z.object({
 export type SearchFigurineCardSchemaType = z.infer<
   typeof searchFigurineCardSchema
 >;
+
+export const redeemFigurineCardSchema = z.object({
+  uId: z
+    .string()
+    .min(1, "请输入兑换用户ID")
+    .refine((val) => isMongoId(val), {
+      message: "请输入有效的用户ID",
+    }),
+});
+
+export type RedeemFigurineCardSchemaType = z.infer<
+  typeof redeemFigurineCardSchema
+>;

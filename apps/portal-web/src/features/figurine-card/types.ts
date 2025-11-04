@@ -48,6 +48,17 @@ export interface GetFigurineCardData {
   };
 }
 
+export type RedeemFigurineCardDto = {
+  uId: string;
+};
+
+export type RedeemFigurineCardData = {
+  body: RedeemFigurineCardDto;
+  path: {
+    searchCriteria: string;
+  };
+};
+
 export interface CreateFigurineCardDto {
   figurineId: string;
   code: string;

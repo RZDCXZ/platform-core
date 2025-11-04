@@ -31,6 +31,7 @@ const useHook = ({
 }: HookProp) => {
   const [figurineCard, setFigurineCard] = useState<FigurineCard | null>(null);
   const [showDetailDialog, setShowDetailDialog] = useState(false);
+  const [showRedeemDialog, setShowRedeemDialog] = useState(false);
   const [showCreateDialog, setShowCreateDialog] = useState(false);
 
   const searchList = useSearchList<SearchFigurineCardSchemaType>({
@@ -76,6 +77,16 @@ const useHook = ({
     setShowDetailDialog(false);
   };
 
+  const showFigurineCardRedeem = (figurineCard: FigurineCard) => {
+    setFigurineCard(figurineCard);
+    setShowRedeemDialog(true);
+  };
+
+  const hideFigurineCardRedeem = () => {
+    setFigurineCard(null);
+    setShowRedeemDialog(false);
+  };
+
   return {
     ...searchList,
     figurineCards,
@@ -85,6 +96,9 @@ const useHook = ({
     showDetailDialog,
     showFigurineCardDetail,
     hideFigurineCardDetail,
+    showRedeemDialog,
+    showFigurineCardRedeem,
+    hideFigurineCardRedeem,
     showCreateDialog,
     setShowCreateDialog,
   };
