@@ -47,3 +47,8 @@ export interface GetFigurineCardData {
     searchCriteria: string;
   };
 }
+
+export interface CreateFigurineCardDto {
+  figurineId: string;
+  code: string;
+}

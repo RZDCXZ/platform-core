@@ -649,10 +649,7 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.rcm:editor",
     "pt:hvv.rcm:viewer",
   ],
-  [permissions.rcm.figurineCard.create]: [
-    "pt:hvv.rcm:admin",
-    "pt:hvv.rcm:editor",
-  ],
+  [permissions.rcm.figurineCard.create]: ["pt:hvv.rcm:admin"],
   [permissions.rcm.figurineCard.edit]: [
     "pt:hvv.rcm:admin",
     "pt:hvv.rcm:editor",

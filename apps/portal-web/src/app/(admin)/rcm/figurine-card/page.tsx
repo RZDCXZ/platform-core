@@ -8,6 +8,7 @@ import { parsePaginationParams, parseTimeRange } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
 
+import { CreateFigurineCardDialog } from "./create-figurine-card-dialog";
 import { FigurineCardSearchBar } from "./figurine-card-search";
 import { FigurineCardTable } from "./figurine-card-table";
 import { FigurineCardProvider } from "./use-figurine-card";
@@ -26,7 +27,9 @@ const toQuery = (searchParams: SearchParamsType): ListFigurinesCardQuery => {
 
   const timeParams = parseTimeRange(searchParams);
   const restParams = Object.fromEntries(
-    Object.entries(searchParams).filter(([key]) => !/(\.start|\.end)$/.test(key)),
+    Object.entries(searchParams).filter(
+      ([key]) => !/(\.start|\.end)$/.test(key),
+    ),
   );
   return {
     offset,
@@ -72,6 +75,7 @@ export default async function Page(props: {
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <FigurineCardSearchBar />
           <FigurineCardTable />
+          <CreateFigurineCardDialog />
         </div>
       </FigurineCardProvider>
     </div>

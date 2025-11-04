@@ -1,6 +1,23 @@
 import { isMongoId } from "class-validator";
 import { z } from "zod";
 
+export const createFigurineCardSchema = z.object({
+  code: z
+    .string()
+    .trim()
+    .min(1, "请输入code")
+    .regex(
+      /^[3456789ABCDEFGHJKMNPQRSTUVWXY]{12}$/,
+      '格式有误，请输入"3456789ABCDEFGHJKMNPQRSTUVWXY"范围内的12位字符',
+    )
+    .transform((val) => `FIG${val}`),
+  figurineId: z.string().min(1, "请选择小塑像"),
+});
+
+export type CreateFigurineCardSchemaType = z.infer<
+  typeof createFigurineCardSchema
+>;
+
 export const searchFigurineCardSchema = z.object({
   code: z.string().optional(),
   characterId: z.string().optional(),

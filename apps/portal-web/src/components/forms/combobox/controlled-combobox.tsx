@@ -643,7 +643,7 @@ export function ControlledCombobox({
                         )}
                       >
                         {renderOption ? (
-                          <div className="flex flex-1 items-center justify-between">
+                          <div className="flex flex-1 min-w-0 items-center justify-between">
                             {renderOption(option)}
                             {isSelected ? <Check className="ml-2 h-4 w-4" /> : null}
                           </div>

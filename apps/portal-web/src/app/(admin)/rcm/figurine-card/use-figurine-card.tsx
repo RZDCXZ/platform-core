@@ -31,6 +31,7 @@ const useHook = ({
 }: HookProp) => {
   const [figurineCard, setFigurineCard] = useState<FigurineCard | null>(null);
   const [showDetailDialog, setShowDetailDialog] = useState(false);
+  const [showCreateDialog, setShowCreateDialog] = useState(false);
 
   const searchList = useSearchList<SearchFigurineCardSchemaType>({
     defaultValues: {
@@ -84,10 +85,10 @@ const useHook = ({
     showDetailDialog,
     showFigurineCardDetail,
     hideFigurineCardDetail,
+    showCreateDialog,
+    setShowCreateDialog,
   };
 };
 
-const [useFigurineCard, FigurineCardProvider] =
-  createHookedContext(useHook);
+const [useFigurineCard, FigurineCardProvider] = createHookedContext(useHook);
 export { FigurineCardProvider, useFigurineCard };
-

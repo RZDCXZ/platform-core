@@ -108,6 +108,11 @@ export const materialErrCodes: Record<string, string> = {
   MATERIAL_CODE_OVER_LIMIT: "物料号已超过9999",
 };
 
+export const figurineCardErrCodes: Record<string, string> = {
+  DUPLICATE_CODE: "F卡code已存在,请使用其他code",
+  FIGURINE_CARD_CODE_INVALID_CODE: "F卡code格式错误",
+};
+
 export const campaignErrCodes: Record<string, string> = {
   DUPLICATE_NAME: "促销名不可重复",
 };

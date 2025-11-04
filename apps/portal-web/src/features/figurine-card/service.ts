@@ -6,6 +6,7 @@ import { type IResponsePaginated } from "@/types/actions";
 
 import { toFigurineCard } from "./dto";
 import {
+  CreateFigurineCardDto,
   GetFigurineCardData,
   ListFigurinesCardQuery,
   type FigurineCard,
@@ -36,5 +37,14 @@ export async function getFigurineCard(
   data: GetFigurineCardData,
 ): Promise<FigurineCard> {
   const res = await pal.getFigurineCard(data);
+  return toFigurineCard(res.data);
+}
+
+export async function createFigurineCard(
+  data: CreateFigurineCardDto,
+): Promise<FigurineCard> {
+  const res = await pal.createFigurineCard({
+    body: data,
+  });
   return toFigurineCard(res.data);
 }
