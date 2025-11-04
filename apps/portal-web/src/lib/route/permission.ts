@@ -642,6 +642,7 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.rcm.dgcGenRecord.export]: [
     "pt:hvv.rcm:admin",
     "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
   ],
   [permissions.rcm.figurineCard.view]: [
     "pt:hvv.rcm:admin",

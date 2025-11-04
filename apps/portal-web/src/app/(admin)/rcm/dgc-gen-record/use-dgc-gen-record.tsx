@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import { type DgcGenRecord } from "@/features/dgc-gen-record";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
@@ -24,6 +26,11 @@ const useHook = ({
   total,
   dgcGenRecords,
 }: HookProp) => {
+  const [exportVisible, setExportVisible] = useState(false);
+  const [exportData, setExportData] = useState<{
+    id: string;
+    createAt: string;
+  } | null>(null);
   // 使用 useSearchList 管理查询逻辑
   const searchList = useSearchList<SearchDgcGenRecordSchemaType>({
     defaultValues: {
@@ -43,6 +50,10 @@ const useHook = ({
     ...searchList,
     total,
     dgcGenRecords,
+    exportVisible,
+    setExportVisible,
+    setExportData,
+    exportData,
   };
 };
 
