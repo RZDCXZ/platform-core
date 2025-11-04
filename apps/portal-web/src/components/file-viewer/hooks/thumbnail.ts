@@ -221,3 +221,36 @@ export const useDisplayContent = ({
     return { type: "icon" };
   }, [name, thumbnailState, showErrorState, fileUrl]);
 };
+
+/**
+ * Rive 配置管理 hook
+ */
+export const useRiveOptions = ({
+  riveOptions,
+  onThumbnailError,
+}: {
+  riveOptions?: FileThumbnailProps["riveOptions"];
+  onThumbnailError?: (error: string) => void;
+}) => {
+  const handleRiveError = useCallback(
+    (error: string) => {
+      // 将 Rive 错误也通过主要的错误回调传递
+      onThumbnailError?.(error);
+      riveOptions?.onRiveError?.(error);
+    },
+    [onThumbnailError, riveOptions]
+  );
+
+  const handleRiveLoaded = useCallback(() => {
+    riveOptions?.onRiveLoaded?.();
+  }, [riveOptions]);
+
+  return useMemo(
+    () => ({
+      ...riveOptions,
+      onRiveError: handleRiveError,
+      onRiveLoaded: handleRiveLoaded,
+    }),
+    [riveOptions, handleRiveError, handleRiveLoaded]
+  );
+};
