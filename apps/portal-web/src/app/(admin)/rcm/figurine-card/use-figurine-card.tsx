@@ -1,13 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
+import { Character } from "@/features/character";
 import { FigurineCard } from "@/features/figurine-card/types";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 
+import {
+  searchFigurineCardSchema,
+  SearchFigurineCardSchemaType,
+} from "./schema";
+
 interface HookProp {
   figurineCards: FigurineCard[];
+  characters: Character[];
   total: number;
   pageSize: number;
   pageIndex: number;
@@ -16,6 +23,7 @@ interface HookProp {
 
 const useHook = ({
   figurineCards,
+  characters,
   pageSize,
   pageIndex,
   sorting,
@@ -24,12 +32,38 @@ const useHook = ({
   const [figurineCard, setFigurineCard] = useState<FigurineCard | null>(null);
   const [showDetailDialog, setShowDetailDialog] = useState(false);
 
-  const searchList = useSearchList({
-    defaultValues: {},
+  const searchList = useSearchList<SearchFigurineCardSchemaType>({
+    defaultValues: {
+      code: "",
+      characterId: "",
+      useBy: "",
+      useAt: {
+        start: null,
+        end: null,
+      },
+      createAt: {
+        start: null,
+        end: null,
+      },
+      updateAt: {
+        start: null,
+        end: null,
+      },
+    },
+    schema: searchFigurineCardSchema,
     pageSize,
     pageIndex,
     sorting,
   });
+
+  const characterOptions = useMemo(
+    () =>
+      characters.map((item) => ({
+        label: item.name,
+        value: item.id,
+      })),
+    [characters],
+  );
 
   const showFigurineCardDetail = (figurineCard: FigurineCard) => {
     setFigurineCard(figurineCard);
@@ -45,6 +79,7 @@ const useHook = ({
     ...searchList,
     figurineCards,
     total,
+    characterOptions,
     figurineCard,
     showDetailDialog,
     showFigurineCardDetail,

@@ -35,6 +35,10 @@ export type ListFigurinesCardQuery = {
   updateAt_gte?: Date;
   updateAt_lt?: Date;
   updateAt_lte?: Date;
+  useAt_gt?: Date;
+  useAt_gte?: Date;
+  useAt_lt?: Date;
+  useAt_lte?: Date;
   useBy?: string;
   useBy_exists?: boolean;
 };
