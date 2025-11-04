@@ -5,6 +5,7 @@ import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 
 import { CampaignTable } from "./campaign-table";
+import { CreateCampaignModal } from "./create-campaign";
 import { CampaignProvider } from "./use-campaign";
 
 import type { Metadata } from "next";
@@ -64,6 +65,7 @@ async function CampaignListPage(props: {
         }
       >
         <CampaignTable />
+        <CreateCampaignModal />
       </CampaignProvider>
     </div>
   );

@@ -107,3 +107,7 @@ export const materialErrCodes: Record<string, string> = {
   DUPLICATE_CODE: "物料号不可重复",
   MATERIAL_CODE_OVER_LIMIT: "物料号已超过9999",
 };
+
+export const campaignErrCodes: Record<string, string> = {
+  DUPLICATE_NAME: "促销名不可重复",
+};

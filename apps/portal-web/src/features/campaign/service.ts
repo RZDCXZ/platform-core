@@ -4,7 +4,7 @@ import { pal } from "@/lib/sdk";
 import type { IResponsePaginated } from "@/types/actions";
 
 import { toCampaign } from "./dto";
-import { Campaign, ListCampaignQuery } from "./type";
+import { Campaign, CreateCampaignDto, ListCampaignQuery } from "./type";
 
 export async function listCampaigns(
   query: ListCampaignQuery = {},
@@ -23,4 +23,11 @@ export async function listCampaigns(
     result: res.data.map(toCampaign),
     total: _total !== null ? Number(_total) : 0,
   };
+}
+
+export async function createCampaign(
+  dto: CreateCampaignDto,
+): Promise<Campaign> {
+  const res = await pal.createCampaign({ body: dto });
+  return toCampaign(res.data);
 }

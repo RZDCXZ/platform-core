@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { type Campaign } from "@/features/campaign";
 import { permissions } from "@/lib/route";
 
+import { useCampaign } from "./use-campaign";
+
 import type { Table } from "@tanstack/react-table";
 
 interface CampaignTableToolbarProps {
@@ -15,6 +17,7 @@ interface CampaignTableToolbarProps {
 export function CampaignTableToolbar({
   pagination,
 }: CampaignTableToolbarProps) {
+  const { setShowCreateModal } = useCampaign();
   return (
     <div className="bg-card border-border-table flex items-center justify-between border-b-[0.5px] p-4">
       <div className="inline-flex items-center gap-3">
@@ -26,7 +29,7 @@ export function CampaignTableToolbar({
             variant="outline"
             size="sm"
             onClick={() => {
-              // TODO: 实现新建促销功能
+              setShowCreateModal(true);
             }}
           >
             <Plus size={16} />

@@ -52,7 +52,7 @@ export class CampaignDoc {
    */
   @IsString()
   @IsNotEmpty()
-  @Prop()
+  @Prop({ unique: true })
   name: string;
 
   /**

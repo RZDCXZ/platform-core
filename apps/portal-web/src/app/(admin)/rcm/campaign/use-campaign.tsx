@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 import { type Campaign } from "@/features/campaign";
 import { type Plan } from "@/features/plan";
@@ -24,6 +24,9 @@ const useHook = ({
   sorting,
   total,
 }: HookProp) => {
+  // 创建模态框状态
+  const [showCreateModal, setShowCreateModal] = useState(false);
+
   const searchList = useSearchList({
     defaultValues: {},
     pageSize,
@@ -57,6 +60,15 @@ const useHook = ({
     void value;
   };
 
+  const planOptions = useMemo(
+    () =>
+      plans.map((item) => ({
+        label: item.name,
+        value: item.id,
+      })),
+    [plans],
+  );
+
   return {
     ...searchList,
     campaigns,
@@ -64,6 +76,9 @@ const useHook = ({
     total,
     gtmLabelOptions,
     handleUpdateCampaign,
+    showCreateModal,
+    setShowCreateModal,
+    planOptions,
   };
 };
 

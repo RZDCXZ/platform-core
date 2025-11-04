@@ -9,11 +9,11 @@ import { CampaignService } from "./campaign.service";
 import { CreateCampaignDto } from "./dto/create-campaign.dto";
 import { Campaign, CampaignSchema } from "./entities/campaign.entity";
 
-const mockCampaign = (): CreateCampaignDto => ({
+const mockCampaign = (name: string): CreateCampaignDto => ({
   gtmLabels: ["label1", "label2"],
   expireAt: new Date(),
   quantity: 100,
-  name: "test",
+  name,
   planId: new ObjectId().toString(),
 });
 
@@ -69,7 +69,7 @@ describe("CampaignService", () => {
 
   describe("createCampaign", () => {
     it("should create a campaign", async () => {
-      const toBeCreated = mockCampaign();
+      const toBeCreated = mockCampaign("促销-1");
       const campaign = await campaignService.create(toBeCreated);
 
       expect(campaign).toBeDefined();
@@ -84,7 +84,7 @@ describe("CampaignService", () => {
 
   describe("updateCampaign", () => {
     it("should update a campaign", async () => {
-      const toBeCreated = mockCampaign();
+      const toBeCreated = mockCampaign("促销-1");
       const campaign = await campaignService.create(toBeCreated);
       const updateDoc = {
         gtmLabels: ["label3", "label4"],
@@ -110,9 +110,9 @@ describe("CampaignService", () => {
 
   describe("listCampaign", () => {
     it("should list campaign", async () => {
-      await campaignService.create(mockCampaign());
-      await campaignService.create(mockCampaign());
-      await campaignService.create(mockCampaign());
+      await campaignService.create(mockCampaign("促销-1"));
+      await campaignService.create(mockCampaign("促销-2"));
+      await campaignService.create(mockCampaign("促销-3"));
       const campaign = await campaignService.list({});
       expect(campaign).toBeDefined();
       expect(campaign).toHaveLength(3);
@@ -121,9 +121,9 @@ describe("CampaignService", () => {
 
   describe("countCampaign", () => {
     it("should count campaign", async () => {
-      await campaignService.create(mockCampaign());
-      await campaignService.create(mockCampaign());
-      await campaignService.create(mockCampaign());
+      await campaignService.create(mockCampaign("促销-1"));
+      await campaignService.create(mockCampaign("促销-2"));
+      await campaignService.create(mockCampaign("促销-3"));
       const count = await campaignService.count({});
       expect(count).toBeDefined();
       expect(count).toBe(3);
@@ -132,7 +132,7 @@ describe("CampaignService", () => {
 
   describe("getCampaign", () => {
     it("should get a campaign", async () => {
-      const toBeCreated = mockCampaign();
+      const toBeCreated = mockCampaign("促销-1");
       const campaign = await campaignService.create(toBeCreated);
       const found = await campaignService.get(campaign.id);
       expect(found).toBeDefined();
@@ -148,7 +148,7 @@ describe("CampaignService", () => {
 
   describe("deleteCampaign", () => {
     it("should delete a campaign", async () => {
-      const toBeCreated = mockCampaign();
+      const toBeCreated = mockCampaign("促销-1");
       const campaign = await campaignService.create(toBeCreated);
       const deleted = await campaignService.delete(campaign.id);
       expect(deleted).toBeDefined();

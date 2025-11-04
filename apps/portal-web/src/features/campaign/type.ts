@@ -7,6 +7,7 @@ export interface ListCampaignQuery {
   limit?: number;
   offset?: number;
   count?: boolean;
+  name?: string;
 }
 
 export interface FreePlanDoc {
@@ -24,4 +25,11 @@ export interface Campaign {
   updateAt?: Date;
   createBy?: string;
   updateBy?: string;
+}
+
+export interface CreateCampaignDto {
+  name: string;
+  expireAt: Date;
+  planId: string;
+  quantity: number;
 }
