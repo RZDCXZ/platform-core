@@ -1,5 +1,5 @@
 {
-  "hash": "933878b5234e6c321f2575d09ef5bfe1bb1d96aec9b7a4f3d1ecb08a98609c94",
+  "hash": "60a7fbdd803b989b903033c105b7346fdf57c37ce036cb11a52ac6e6ef81d768",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -9185,6 +9185,66 @@
                   "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/DeviceGiftCard"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "device-gift-cards"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/device-gift-cards/@suggestTags": {
+      "get": {
+        "operationId": "suggestDeviceGiftCardTags",
+        "summary": "",
+        "description": "Get suggested tags",
+        "parameters": [
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get suggested tags list.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
                   }
                 }
               }

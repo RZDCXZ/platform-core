@@ -127,4 +127,5 @@ export const deviceGiftCardErrCodes: Record<string, string> = {
     "该用户的所有设备已兑换过礼品卡，不可重复兑换",
   PLAN_NOT_FOUND: "套餐不存在",
   USER_NOT_FOUND_U_ID: "用户不存在，请检查后重新输入",
+  DUPLICATE_CODE: "code已存在，请重新输入",
 };

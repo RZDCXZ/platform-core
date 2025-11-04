@@ -28,6 +28,7 @@ import { errCodes } from "src/common";
 import { DeviceGiftCardService } from "./device-gift-card.service";
 import { CreateDeviceGiftCardDto } from "./dto/create-device-gift-card.dto";
 import { ListDeviceGiftCardQuery } from "./dto/list-device-gift-card.dto";
+import { SuggestTagsDto } from "./dto/suggest-tags.dto";
 import { UpdateDeviceGiftCardDto } from "./dto/update-device-gift-card.dto";
 import { DeviceGiftCard } from "./entities/device-gift-card.entity";
 
@@ -87,6 +88,27 @@ export class DeviceGiftCardController {
     }
 
     return data;
+  }
+
+  /**
+   * Get suggested tags
+   */
+  @ApiOperation({ operationId: "suggestDeviceGiftCardTags" })
+  @ApiOkResponse({
+    description: "Get suggested tags list.",
+    type: [String],
+  })
+  @Get("@suggestTags")
+  async suggestTags(@Query() queryDto: SuggestTagsDto, @Res() res: Response) {
+    const tags = await this.deviceGiftCardService.suggestTags(queryDto);
+
+    if (queryDto._count) {
+      const totalCount =
+        await this.deviceGiftCardService.countSuggestTags(queryDto);
+      res.set({ "X-Total-Count": totalCount.toString() }).json(tags);
+    } else {
+      res.json(tags);
+    }
   }
 
   /**

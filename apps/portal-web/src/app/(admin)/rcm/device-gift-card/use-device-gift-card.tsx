@@ -21,10 +21,12 @@ const useHook = ({
   total,
   deviceGiftCards,
 }: HookProp) => {
-  const [deviceGiftCard, setDeviceGiftCard] =
-    useState<DeviceGiftCard | null>(null);
+  const [deviceGiftCard, setDeviceGiftCard] = useState<DeviceGiftCard | null>(
+    null,
+  );
   const [showDetailDialog, setShowDetailDialog] = useState(false);
   const [showRedeemDialog, setShowRedeemDialog] = useState(false);
+  const [showCreateDialog, setShowCreateDialog] = useState(false);
   const searchList = useSearchList({
     defaultValues: {},
     pageSize,
@@ -61,6 +63,8 @@ const useHook = ({
     showDeviceGiftCardRedeem,
     hideDeviceGiftCardRedeem,
     deviceGiftCard,
+    showCreateDialog,
+    setShowCreateDialog,
   };
 };
 

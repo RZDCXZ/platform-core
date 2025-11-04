@@ -3,9 +3,32 @@
 import { revalidatePath } from "next/cache";
 
 import { deviceGiftCardErrCodes } from "@/constants";
+import {
+  createDeviceGiftCard,
+  type CreateDeviceGiftCardDto,
+} from "@/features/device-gift-card";
 import { redeemMembershipByCode } from "@/features/memberships";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
+
+export const createDeviceGiftCardAction = makeAction(
+  async (data: CreateDeviceGiftCardDto) => {
+    // 拼接 DGC 前缀
+    const dataWithPrefix = {
+      ...data,
+      code: `DGC${data.code}`,
+    };
+    const res = await createDeviceGiftCard(dataWithPrefix);
+    revalidatePath(routes.apps.rcm.deviceGiftCard.path);
+    return res;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.rcm.deviceGiftCard.create],
+    },
+    customErrorCodes: deviceGiftCardErrCodes,
+  },
+);
 
 export const redeemDeviceGiftCardAction = makeAction(
   async (data: { uid: string; code: string }) => {

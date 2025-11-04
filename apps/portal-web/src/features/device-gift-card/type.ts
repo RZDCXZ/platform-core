@@ -229,3 +229,9 @@ export interface GetDeviceGiftCardData {
     searchCriteria: string;
   };
 }
+
+export interface CreateDeviceGiftCardDto {
+  code: string;
+  campaignId: string;
+  tags?: string[];
+}

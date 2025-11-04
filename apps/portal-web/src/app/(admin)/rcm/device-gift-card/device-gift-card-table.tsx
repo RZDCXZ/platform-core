@@ -6,6 +6,7 @@ import { stringToSortingState } from "@/helpers/search";
 import { usePermission } from "@/hooks/use-permission";
 import { permissions } from "@/lib/route";
 
+import { CreateDeviceGiftCardDialog } from "./create-device-gift-card-dialog";
 import { useDeviceGiftCardColumns } from "./device-gift-card-columns";
 import { DeviceGiftCardDetailDialog } from "./device-gift-card-detail-dialog";
 import { DeviceGiftCardTableToolbar } from "./device-gift-card-table-toolbar";
@@ -64,6 +65,7 @@ export function DeviceGiftCardTable() {
           }
         }}
       />
+      <CreateDeviceGiftCardDialog />
       <RedeemDeviceGiftCardDialog />
     </>
   );

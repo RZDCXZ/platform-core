@@ -9106,6 +9106,27 @@ export type ListDeviceGiftCardsResponse = (Array<DeviceGiftCard>);
 
 export type ListDeviceGiftCardsError = unknown;
 
+export type SuggestDeviceGiftCardTagsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+    };
+};
+
+export type SuggestDeviceGiftCardTagsResponse = (Array<(string)>);
+
+export type SuggestDeviceGiftCardTagsError = unknown;
+
 export type GetDeviceGiftCardData = {
     path: {
         searchCriteria: string;
