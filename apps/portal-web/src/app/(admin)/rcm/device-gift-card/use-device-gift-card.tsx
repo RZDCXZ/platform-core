@@ -24,6 +24,7 @@ const useHook = ({
   const [deviceGiftCard, setDeviceGiftCard] =
     useState<DeviceGiftCard | null>(null);
   const [showDetailDialog, setShowDetailDialog] = useState(false);
+  const [showRedeemDialog, setShowRedeemDialog] = useState(false);
   const searchList = useSearchList({
     defaultValues: {},
     pageSize,
@@ -40,6 +41,14 @@ const useHook = ({
     setShowDetailDialog(false);
   };
 
+  const showDeviceGiftCardRedeem = (deviceGiftCard: DeviceGiftCard) => {
+    setDeviceGiftCard(deviceGiftCard);
+    setShowRedeemDialog(true);
+  };
+  const hideDeviceGiftCardRedeem = () => {
+    setShowRedeemDialog(false);
+  };
+
   return {
     ...searchList,
     deviceGiftCards,
@@ -48,9 +57,13 @@ const useHook = ({
     showDetailDialog,
     showDeviceGiftCardDetail,
     hideDeviceGiftCardDetail,
+    showRedeemDialog,
+    showDeviceGiftCardRedeem,
+    hideDeviceGiftCardRedeem,
     deviceGiftCard,
   };
 };
 
-const [useDeviceGiftCard, DeviceGiftCardProvider] = createHookedContext(useHook);
+const [useDeviceGiftCard, DeviceGiftCardProvider] =
+  createHookedContext(useHook);
 export { DeviceGiftCardProvider, useDeviceGiftCard };

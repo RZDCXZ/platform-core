@@ -19,7 +19,8 @@ import { useDeviceGiftCard } from "./use-device-gift-card";
 const columnHelper = createColumnHelper<DeviceGiftCard>();
 
 export const useDeviceGiftCardColumns = () => {
-  const { showDeviceGiftCardDetail } = useDeviceGiftCard();
+  const { showDeviceGiftCardDetail, showDeviceGiftCardRedeem } =
+    useDeviceGiftCard();
 
   return [
     columnHelper.accessor("code", {
@@ -129,7 +130,8 @@ export const useDeviceGiftCardColumns = () => {
             label: "兑换",
             icon: Ticket,
             permissions: [permissions.rcm.deviceGiftCard.redeem],
-            handler: () => { },
+            hidden: (data) => !!data.sn,
+            handler: (data) => showDeviceGiftCardRedeem(data),
           },
           {
             type: "button",

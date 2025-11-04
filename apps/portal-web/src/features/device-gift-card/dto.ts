@@ -1,3 +1,5 @@
+import { Subscription } from "../payments";
+
 import type { DeviceGiftCard } from "./type";
 import type { DeviceGiftCard as BaseDeviceGiftCard } from "@haivivi/pal-sdk-ts-fetch";
 
@@ -16,7 +18,8 @@ export function toDeviceGiftCard(
     virtualDevice: deviceGiftCard.virtualDevice,
     orders: deviceGiftCard.orders,
     genRecordId: deviceGiftCard.genRecordId,
-    subscription: deviceGiftCard.subscription,
+    // SDK 类型定义为 string，但后端 autopopulate: true 实际返回对象
+    subscription: deviceGiftCard.subscription as unknown as Subscription,
     id: deviceGiftCard.id,
     createAt: deviceGiftCard.createAt,
     updateAt: deviceGiftCard.updateAt,

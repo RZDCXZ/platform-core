@@ -1,3 +1,5 @@
+import type { Subscription } from "../payments";
+
 export interface ListDeviceGiftCardsQuery {
   _limit?: number;
   _offset?: number;
@@ -214,7 +216,7 @@ export interface DeviceGiftCard {
   virtualDevice: VirtualDevice;
   orders?: Order[];
   genRecordId?: string;
-  subscription?: string;
+  subscription?: Subscription; // 后端配置了 autopopulate，返回对象
   id: string;
   createAt?: Date;
   updateAt?: Date;

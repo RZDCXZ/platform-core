@@ -626,10 +626,7 @@ const permissionRoles: Record<string, string[]> = {
     "pt:hvv.rcm:admin",
     "pt:hvv.rcm:editor",
   ],
-  [permissions.rcm.deviceGiftCard.redeem]: [
-    "pt:hvv.rcm:admin",
-    "pt:hvv.rcm:editor",
-  ],
+  [permissions.rcm.deviceGiftCard.redeem]: ["pt:hvv.rcm:admin"],
   [permissions.rcm.dgcGenRecord.view]: [
     "pt:hvv.rcm:admin",
     "pt:hvv.rcm:editor",

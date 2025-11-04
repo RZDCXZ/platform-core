@@ -9,6 +9,7 @@ import { permissions } from "@/lib/route";
 import { useDeviceGiftCardColumns } from "./device-gift-card-columns";
 import { DeviceGiftCardDetailDialog } from "./device-gift-card-detail-dialog";
 import { DeviceGiftCardTableToolbar } from "./device-gift-card-table-toolbar";
+import { RedeemDeviceGiftCardDialog } from "./redeem-device-gift-card-dialog";
 import { useDeviceGiftCard } from "./use-device-gift-card";
 
 export function DeviceGiftCardTable() {
@@ -63,6 +64,7 @@ export function DeviceGiftCardTable() {
           }
         }}
       />
+      <RedeemDeviceGiftCardDialog />
     </>
   );
 }

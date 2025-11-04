@@ -18,3 +18,8 @@ export interface GetMembershipByUserDto {
 export interface GetMembershipByUserData {
   body: GetMembershipByUserDto;
 }
+
+export type RedeemByCodeDto = {
+  uid: string;
+  code: string;
+};

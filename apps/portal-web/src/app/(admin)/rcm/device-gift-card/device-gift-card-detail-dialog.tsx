@@ -116,7 +116,7 @@ function DeviceGiftCardDetailDialog({
           </DescriptionItem>
 
           <DescriptionItem label="订阅ID">
-            {deviceGiftCard.subscription || "--"}
+            {deviceGiftCard.subscription?.id || "--"}
           </DescriptionItem>
 
         </DescriptionContent>
