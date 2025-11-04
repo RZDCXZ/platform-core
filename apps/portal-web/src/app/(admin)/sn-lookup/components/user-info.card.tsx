@@ -36,7 +36,7 @@ function UserInfoCard({ info }: { info?: AccountSearchUserInfoType }) {
             <DescriptionItem label="注册时间">
               {info?.user?.createAt
                 ? toFriendlyTimeFormat(info.user.createAt)
-                : "-"}
+                : "--"}
             </DescriptionItem>
             <DescriptionItem label="手机号">
               {getFormattedPhoneNumber({
@@ -68,7 +68,7 @@ function UserInfoCard({ info }: { info?: AccountSearchUserInfoType }) {
                   ))}
                 </div>
               ) : (
-                "-"
+                "--"
               )}
             </DescriptionItem>
             <DescriptionItem label="GTM标签">
@@ -82,19 +82,22 @@ function UserInfoCard({ info }: { info?: AccountSearchUserInfoType }) {
                   ))}
                 </div>
               ) : (
-                "-"
+                "--"
               )}
             </DescriptionItem>
             <DescriptionItem label="会员有效期">
               {info?.membership?.expireAt
                 ? ymdhms(info?.membership?.expireAt)
-                : "-"}
+                : "--"}
             </DescriptionItem>
             <DescriptionItem label="会员注册 IP">
-              {info?.user?.registerIp || "-"}
+              {info?.user?.registerIp || "--"}
             </DescriptionItem>
             <DescriptionItem label="实名制">
               {info?.user?.identity?.verified ? "是" : "否"}
+            </DescriptionItem>
+            <DescriptionItem label="用户ID">
+              {info?.user?.id ?? "--"}
             </DescriptionItem>
           </DescriptionContent>
         ) : (
