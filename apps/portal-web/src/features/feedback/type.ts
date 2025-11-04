@@ -6,6 +6,8 @@ export type Feedback = {
   uid: string;
   userScope?: string;
   content: string;
+  name?: string;
+  animation?: string;
   createAt?: Date;
   updateAt?: Date;
   createBy?: string;
