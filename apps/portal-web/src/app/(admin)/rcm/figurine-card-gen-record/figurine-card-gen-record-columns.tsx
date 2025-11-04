@@ -4,12 +4,21 @@ import { FileText } from "lucide-react";
 
 import { createColumnHelper, TableAction, TableActions } from "@/components/data-table";
 import { FileThumbnail } from "@/components/file-viewer";
+import { FigurineCard } from "@/features/figurine-card";
 import { FigurineCardGenRecord } from "@/features/figurine-card-gen-record";
 import { permissions } from "@/lib/route";
 
+import { useFigurineCardGenRecord } from "./use-figurine-card-gen-record";
+
 const columnHelper = createColumnHelper<FigurineCardGenRecord>();
+const exportColumnHelper = createColumnHelper<FigurineCard>();
 
 export const useFigurineCardGenRecordColumns = () => {
+  const { setExportData, setExportVisible } = useFigurineCardGenRecord();
+  const handleDownload = (record: FigurineCardGenRecord) => {
+    setExportData({ id: record.id, createAt: record.createAt?.toISOString() || "" });
+    setExportVisible(true);
+  };
   return [
     columnHelper.accessor("figurineAsset", {
       header: "小塑像形象",
@@ -56,14 +65,23 @@ export const useFigurineCardGenRecordColumns = () => {
             label: "查看结果",
             icon: FileText,
             permissions: [permissions.rcm.figurineCardGenRecord.export],
-            handler: () => {
-              // TODO: 实现查看结果功能
-            },
+            handler: handleDownload,
           },
         ];
 
         return <TableActions actions={actions} data={row.original} />;
       },
+    }),
+  ];
+};
+
+export const useFigurineCardGenRecordExportColumns = () => {
+  return [
+    exportColumnHelper.accessor("code", {
+      header: "F卡 code",
+    }),
+    exportColumnHelper.accessor("id", {
+      header: "F卡 ID",
     }),
   ];
 };

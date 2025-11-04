@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 import { Character } from "@/features/character";
 import { FigurineCardGenRecord } from "@/features/figurine-card-gen-record";
@@ -28,6 +28,12 @@ const useHook = ({
   sorting,
   total,
 }: HookProp) => {
+
+  const [exportVisible, setExportVisible] = useState(false);
+  const [exportData, setExportData] = useState<{
+    id: string;
+    createAt: string;
+  } | null>(null);
   const searchList = useSearchList<SearchFigurineCardGenRecordSchemaType>({
     defaultValues: {
       characterId: "",
@@ -60,6 +66,10 @@ const useHook = ({
     figurineCardGenRecords,
     total,
     characterOptions,
+    exportVisible,
+    setExportVisible,
+    setExportData,
+    exportData,
   };
 };
 
