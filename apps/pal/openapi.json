@@ -1,5 +1,5 @@
 {
-  "hash": "b1bfec99ae2f623b5f48941f96ba0b501f2b1c809f05091a8e7d4aedd4bd8ee7",
+  "hash": "933878b5234e6c321f2575d09ef5bfe1bb1d96aec9b7a4f3d1ecb08a98609c94",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -18176,6 +18176,46 @@
             "description": "按是否兑换筛选",
             "schema": {
               "type": "boolean"
+            }
+          },
+          {
+            "name": "useAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "使用时间 大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "useAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "使用时间 大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "useAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "使用时间 小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "useAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "使用时间 小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
             }
           }
         ],

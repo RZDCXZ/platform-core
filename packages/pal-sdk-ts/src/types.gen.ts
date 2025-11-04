@@ -11944,6 +11944,22 @@ export type ListFigurineCardData = {
          */
         updateAt_lte?: Date;
         /**
+         * 使用时间 大于该时间
+         */
+        useAt_gt?: Date;
+        /**
+         * 使用时间 大于等于该时间
+         */
+        useAt_gte?: Date;
+        /**
+         * 使用时间 小于该时间
+         */
+        useAt_lt?: Date;
+        /**
+         * 使用时间 小于等于该时间
+         */
+        useAt_lte?: Date;
+        /**
          * 按使用者Id筛选
          */
         useBy?: string;
