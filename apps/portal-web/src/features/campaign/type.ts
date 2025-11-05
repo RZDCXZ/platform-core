@@ -8,6 +8,9 @@ export interface ListCampaignQuery {
   offset?: number;
   count?: boolean;
   name?: string;
+  name_like?: string;
+  gtmLabels?: string[];
+  "freePlan.id"?: string;
 }
 
 export interface FreePlanDoc {

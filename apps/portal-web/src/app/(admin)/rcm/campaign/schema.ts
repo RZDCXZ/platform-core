@@ -23,3 +23,11 @@ export const createCampaignSchema = z.object({
 });
 
 export type CreateCampaignSchemaType = z.infer<typeof createCampaignSchema>;
+
+export const searchCampaignSchema = z.object({
+  name: z.string().optional(),
+  planId: z.string().optional(),
+  gtmLabels: z.array(z.string()).optional(),
+});
+
+export type SearchCampaignSchemaType = z.infer<typeof searchCampaignSchema>;

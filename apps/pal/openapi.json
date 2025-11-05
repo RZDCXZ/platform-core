@@ -1,5 +1,5 @@
 {
-  "hash": "60a7fbdd803b989b903033c105b7346fdf57c37ce036cb11a52ac6e6ef81d768",
+  "hash": "600e9d1c1ecb233bacd0b345d6e7e68bad69068208343d81063d46e27a17ee35",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -9363,6 +9363,66 @@
         },
         "tags": [
           "device-gift-cards"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/campaigns/@suggestGtmLabels": {
+      "get": {
+        "operationId": "suggestGtmLabels",
+        "summary": "",
+        "description": "Suggest GTM labels",
+        "parameters": [
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Suggest GTM labels based on campaign history.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "campaigns"
         ],
         "security": [
           {

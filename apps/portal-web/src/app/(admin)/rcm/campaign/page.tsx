@@ -1,9 +1,10 @@
 import { PageTitle } from "@/components/page-title";
 import { listCampaigns, type ListCampaignQuery } from "@/features/campaign";
 import { listPlans } from "@/features/plan";
-import { parsePaginationParams } from "@/helpers/search";
+import { parsePaginationParams, parseToArray } from "@/helpers/search";
 import { routes } from "@/lib/route";
 
+import { CampaignSearchForm } from "./campaign-search-form";
 import { CampaignTable } from "./campaign-table";
 import { CreateCampaignModal } from "./create-campaign";
 import { CampaignProvider } from "./use-campaign";
@@ -21,10 +22,14 @@ const toQuery = (searchParams: SearchParamsType): ListCampaignQuery => {
   const sort = Array.isArray(searchParams.sort)
     ? searchParams.sort[0]
     : searchParams.sort;
+
   return {
     offset,
     limit,
     sort: (sort || "-createAt") as ListCampaignQuery["sort"],
+    name_like: searchParams.name as string | undefined,
+    "freePlan.id": searchParams.planId as string | undefined,
+    gtmLabels: parseToArray(searchParams.gtmLabels),
   };
 };
 
@@ -64,7 +69,10 @@ async function CampaignListPage(props: {
             : searchParams.sort
         }
       >
-        <CampaignTable />
+        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+          <CampaignSearchForm />
+          <CampaignTable />
+        </div>
         <CreateCampaignModal />
       </CampaignProvider>
     </div>

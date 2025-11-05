@@ -31,3 +31,12 @@ export async function createCampaign(
   const res = await pal.createCampaign({ body: dto });
   return toCampaign(res.data);
 }
+
+export async function suggestGtmLabels(): Promise<string[]> {
+  const res = await pal.suggestGtmLabels({
+    query: {
+      _limit: 1000,
+    },
+  });
+  return res.data;
+}

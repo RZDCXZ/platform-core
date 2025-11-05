@@ -9158,6 +9158,27 @@ export type DeleteDeviceGiftCardResponse = (void);
 
 export type DeleteDeviceGiftCardError = unknown;
 
+export type SuggestGtmLabelsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+    };
+};
+
+export type SuggestGtmLabelsResponse = (Array<(string)>);
+
+export type SuggestGtmLabelsError = unknown;
+
 export type CreateCampaignData = {
     body: CreateCampaignDto;
 };

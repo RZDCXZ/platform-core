@@ -7,6 +7,8 @@ import { type Plan } from "@/features/plan";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 
+import { searchCampaignSchema, type SearchCampaignSchemaType } from "./schema";
+
 interface HookProp {
   campaigns: Campaign[];
   plans: Plan[];
@@ -27,8 +29,13 @@ const useHook = ({
   // 创建模态框状态
   const [showCreateModal, setShowCreateModal] = useState(false);
 
-  const searchList = useSearchList({
-    defaultValues: {},
+  const searchList = useSearchList<SearchCampaignSchemaType>({
+    defaultValues: {
+      name: "",
+      planId: "",
+      gtmLabels: [],
+    },
+    schema: searchCampaignSchema,
     pageSize,
     pageIndex,
     sorting,
