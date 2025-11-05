@@ -10,12 +10,18 @@ import {
 
 import { DeviceLogBackupScheduleService } from "./device-log-backup.schedule.service";
 
+interface DeviceLogBackupJobData {
+  startTime?: string | Date;
+  endTime?: string | Date;
+}
+
 @Processor(CRON_DEVICE_LOG_BACKUP)
 @Injectable()
 export class DeviceLogBackupProcessor implements OnModuleInit {
   constructor(
     private readonly deviceLogBackupScheduleService: DeviceLogBackupScheduleService,
-    @InjectQueue(CRON_DEVICE_LOG_BACKUP) private readonly queue: Queue,
+    @InjectQueue(CRON_DEVICE_LOG_BACKUP)
+    private readonly queue: Queue<DeviceLogBackupJobData>,
   ) {}
 
   async onModuleInit() {
@@ -30,15 +36,31 @@ export class DeviceLogBackupProcessor implements OnModuleInit {
   }
 
   @Process(ACTION_DEVICE_LOG_BACKUP)
-  async handleDeviceLogBackup(job: Job) {
+  async handleDeviceLogBackup(job: Job<DeviceLogBackupJobData>) {
     const result: JobResult = {
       success: true,
       message: "ok",
     };
     try {
       job.log("job started");
+
+      // 从job数据中获取可选的时间参数
+      const { startTime, endTime } = job.data || {};
+      const parsedStartTime = startTime ? new Date(startTime) : undefined;
+      const parsedEndTime = endTime ? new Date(endTime) : undefined;
+
+      if (parsedStartTime) {
+        job.log(`Using custom start time: ${parsedStartTime.toISOString()}`);
+      }
+      if (parsedEndTime) {
+        job.log(`Using custom end time: ${parsedEndTime.toISOString()}`);
+      }
+
       const failedBackups =
-        await this.deviceLogBackupScheduleService.generateAndSaveToDisk();
+        await this.deviceLogBackupScheduleService.generateAndSaveToDisk(
+          parsedStartTime,
+          parsedEndTime,
+        );
       job.log("generateAndSaveToDisk executed");
       if (failedBackups.length > 0) {
         result.success = false;

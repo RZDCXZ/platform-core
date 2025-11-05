@@ -103,7 +103,9 @@ export class DataAggAggregationService implements OnModuleInit {
     }
 
     if (userScopes) {
-      const userScopeQuery = isArray(userScopes) ? { $in: userScopes } : userScopes;
+      const userScopeQuery = isArray(userScopes)
+        ? { $in: userScopes }
+        : userScopes;
       hourlyEventMatch.userScope = userScopeQuery;
       gearActiveMatch.userScope = userScopeQuery;
     }

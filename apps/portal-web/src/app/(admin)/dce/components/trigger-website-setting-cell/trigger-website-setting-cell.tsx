@@ -1,9 +1,10 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
+import { getTriggerAction } from "@/app/(admin)/dce/action";
 import {
   EditableCellCustomForm,
   type TableType,
@@ -16,6 +17,7 @@ import {
 import { FilePreview } from "@/components/file-preview";
 import { FormInput } from "@/components/forms/input";
 import { FormRadioGroup } from "@/components/forms/radio-group";
+import { Spin } from "@/components/loading";
 import { Form } from "@/components/ui/form";
 import { FormUploadWithResource } from "@/components/upload-with-resource";
 import {
@@ -87,20 +89,29 @@ export function TriggerWebsiteSettingView({
   );
 }
 
-export function TriggerWebsiteSettingEditCell({
+export function TriggerWebsiteSettingEditCellOld({
   id,
-  setting,
   table,
   handleUpdateWebsiteSettingInfo,
 }: {
   id: string;
-  setting?: TriggerWebsiteSettings;
   table?: TableType;
   handleUpdateWebsiteSettingInfo: (params: {
     id: Trigger["id"];
     setting: TriggerWebsiteSettings;
   }) => Promise<void>;
 }) {
+  const [setting, setSetting] = useState<TriggerWebsiteSettings | undefined>(
+    undefined,
+  );
+  const [loading, setLoading] = useState(false);
+  useEffect(() => {
+    setLoading(true);
+    getTriggerAction(id).then((res) => {
+      setSetting(res.data?.websiteSettings);
+      setLoading(false);
+    });
+  }, [id]);
   const mediaAssets = [
     {
       label: "头像",
@@ -174,70 +185,72 @@ export function TriggerWebsiteSettingEditCell({
     setFormKey((k) => k + 1);
   };
   return (
-    <EditableCellCustomForm
-      table={table}
-      onEdit={handleEdit}
-      title="触发弹出页内容"
-      renderView={() => <TriggerWebsiteSettingView setting={setting} />}
-      onSubmit={async () => {
-        await handleUpdate();
-        return formState.isValid && assetsFormState.isValid;
-      }}
-      classNames={{
-        viewContent: "min-w-[460px]! min-h-[200px]! w-auto!",
-        editContent: "",
-      }}
-      renderEdit={() => (
-        <div className="flex flex-col gap-6 p-5">
-          <Form {...form}>
-            <FormRadioGroup
-              items={triggerWebsiteTypeUiList}
-              label="打开网页"
-              name="type"
-              control={form.control}
-            />
-            {watch("type") === "H200" ? (
-              <>
-                <MediaAssetsEdit
-                  mediaAssets={mediaAssets}
-                  control={assetsControl}
-                  setValue={setAssetsValue}
-                  dir={uploadPaths.common.resource}
-                />
-                <FormUploadWithResource
-                  accept="audio/*"
-                  key={`${formKey}-audio`} // 强制重置
-                  allowedResourceTypes={["audio"]} // 允许的资源类型
-                  control={control}
-                  defaultFiles={
-                    setting?.h200?.audioUrl ? [setting.h200.audioUrl] : []
-                  }
-                  dir={uploadPaths.trigger.h200.audioUrl(id)}
-                  listType="media"
-                  mode="media"
-                  name="h200.audioUrl"
-                  presetLabelKeys={[PresetLabelKey.TRIGGER_H200_AUDIO]}
-                  syncResource
-                  label="展示音频"
-                />
+    <Spin spinning={loading}>
+      <EditableCellCustomForm
+        table={table}
+        onEdit={handleEdit}
+        title="触发弹出页内容"
+        renderView={() => <TriggerWebsiteSettingView setting={setting} />}
+        onSubmit={async () => {
+          await handleUpdate();
+          return formState.isValid && assetsFormState.isValid;
+        }}
+        classNames={{
+          viewContent: "min-w-[460px]! min-h-[200px]! w-auto!",
+          editContent: "",
+        }}
+        renderEdit={() => (
+          <div className="flex flex-col gap-6 p-5">
+            <Form {...form}>
+              <FormRadioGroup
+                items={triggerWebsiteTypeUiList}
+                label="打开网页"
+                name="type"
+                control={form.control}
+              />
+              {watch("type") === "H200" ? (
+                <>
+                  <MediaAssetsEdit
+                    mediaAssets={mediaAssets}
+                    control={assetsControl}
+                    setValue={setAssetsValue}
+                    dir={uploadPaths.common.resource}
+                  />
+                  <FormUploadWithResource
+                    accept="audio/*"
+                    key={`${formKey}-audio`} // 强制重置
+                    allowedResourceTypes={["audio"]} // 允许的资源类型
+                    control={control}
+                    defaultFiles={
+                      setting?.h200?.audioUrl ? [setting.h200.audioUrl] : []
+                    }
+                    dir={uploadPaths.trigger.h200.audioUrl(id)}
+                    listType="media"
+                    mode="media"
+                    name="h200.audioUrl"
+                    presetLabelKeys={[PresetLabelKey.TRIGGER_H200_AUDIO]}
+                    syncResource
+                    label="展示音频"
+                  />
+                  <FormInput
+                    label="购买链接"
+                    name="h200.buyLink"
+                    control={form.control}
+                    placeholder="请输入"
+                  />
+                </>
+              ) : (
                 <FormInput
-                  label="购买链接"
-                  name="h200.buyLink"
+                  label="跳转链接"
+                  name="redirectTo"
                   control={form.control}
                   placeholder="请输入"
                 />
-              </>
-            ) : (
-              <FormInput
-                label="跳转链接"
-                name="redirectTo"
-                control={form.control}
-                placeholder="请输入"
-              />
-            )}
-          </Form>
-        </div>
-      )}
-    />
+              )}
+            </Form>
+          </div>
+        )}
+      />
+    </Spin>
   );
 }

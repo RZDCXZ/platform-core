@@ -24,13 +24,57 @@ export class DataAggScheduleService {
     private readonly deviceLogModel: Model<DeviceLogDocument>,
   ) {}
 
-  async hourlyAggregation() {
-    // 处理最近两个整点
-    let startTime = dayjs().subtract(1, "hour").startOf("hour").toDate();
-    await this.aggregateData(startTime);
+  async hourlyAggregation(startTime?: Date, endTime?: Date) {
+    const results: Array<{
+      success: boolean;
+      errors: string[];
+      timestamp: string;
+    }> = [];
 
-    startTime = dayjs().subtract(2, "hour").startOf("hour").toDate();
-    await this.aggregateData(startTime);
+    if (startTime && endTime) {
+      // 如果指定了开始和结束时间，处理该时间范围内的所有整点小时
+      let current = dayjs(startTime).startOf("hour");
+      const end = dayjs(endTime).startOf("hour");
+
+      while (current.isBefore(end) || current.isSame(end)) {
+        const result = await this.aggregateData(current.toDate());
+        results.push(result);
+        current = current.add(1, "hour");
+      }
+    } else if (startTime) {
+      // 如果只指定了开始时间，只处理该小时
+      const hourStart = dayjs(startTime).startOf("hour");
+      const result = await this.aggregateData(hourStart.toDate());
+      results.push(result);
+    } else {
+      // 默认行为：处理最近两个整点
+      let defaultStartTime = dayjs().subtract(1, "hour").startOf("hour").toDate();
+      const result1 = await this.aggregateData(defaultStartTime);
+      results.push(result1);
+
+      defaultStartTime = dayjs().subtract(2, "hour").startOf("hour").toDate();
+      const result2 = await this.aggregateData(defaultStartTime);
+      results.push(result2);
+    }
+
+    // 汇总所有结果
+    const totalErrors = results.reduce(
+      (acc, result) => acc.concat(result.errors),
+      [] as string[]
+    );
+    const successCount = results.filter(result => result.success).length;
+
+    if (totalErrors.length > 0) {
+      console.warn(`Hourly aggregation completed: ${successCount}/${results.length} hours processed successfully, ${totalErrors.length} total errors`);
+    }
+
+    return {
+      success: totalErrors.length === 0,
+      processedHours: results.length,
+      successfulHours: successCount,
+      totalErrors: totalErrors.length,
+      results,
+    };
   }
 
   // 生成统计数据
@@ -38,9 +82,40 @@ export class DataAggScheduleService {
     const start = dayjs(startTime).startOf("hour");
     const end = dayjs(startTime).endOf("hour");
 
-    await this.aggregateDataFromDeviceLog(start.toDate(), end.toDate());
+    // Aggregating data for hour starting at ${start.toISOString()}
 
-    await this.aggregateDataFromAIot(start.toDate(), end.toDate());
+    const errors: string[] = [];
+
+    // 聚合设备日志数据，捕获错误但不中断整个流程
+    try {
+      await this.aggregateDataFromDeviceLog(start.toDate(), end.toDate());
+      // Device log aggregation completed successfully
+    } catch (error) {
+      const errorMsg = `Failed to aggregate device log data for ${start.toISOString()}: ${(error as Error).message}`;
+      console.error(errorMsg);
+      errors.push(errorMsg);
+    }
+
+    // 聚合AIoT数据，捕获错误但不中断整个流程
+    try {
+      await this.aggregateDataFromAIot(start.toDate(), end.toDate());
+      // AIoT data aggregation completed successfully
+    } catch (error) {
+      const errorMsg = `Failed to aggregate AIoT data for ${start.toISOString()}: ${(error as Error).message}`;
+      console.error(errorMsg);
+      errors.push(errorMsg);
+    }
+
+    // 如果有错误发生，记录但不抛出异常
+    if (errors.length > 0) {
+      console.warn(`Aggregation completed with ${errors.length} error(s) for ${start.toISOString()}`);
+    }
+
+    return {
+      success: errors.length === 0,
+      errors,
+      timestamp: start.toISOString(),
+    };
   }
 
   // 按 userScope、series、character 统计使用情况
@@ -218,7 +293,32 @@ export class DataAggScheduleService {
       });
     }
     if (hourlyAggregationBulkOps.length) {
-      await this.hourlyAggregationModel.bulkWrite(hourlyAggregationBulkOps);
+      try {
+        await this.hourlyAggregationModel.bulkWrite(hourlyAggregationBulkOps, {
+          ordered: false, // 设置为无序，即使某些操作失败也会继续执行其他操作
+        });
+        console.warn(`Successfully processed ${hourlyAggregationBulkOps.length} device log aggregation operations`);
+      } catch (error: any) {
+        // 处理 MongoDB 的 BulkWriteError
+        if (error.name === "BulkWriteError" || error.code === 11000) {
+          const successCount =
+            (error.result?.nInserted || 0) +
+            (error.result?.nModified || 0) +
+            (error.result?.nUpserted || 0);
+          const errorCount = error.writeErrors?.length || 0;
+          console.warn(`Device log bulk write completed with ${successCount} successful operations and ${errorCount} errors`);
+
+          // 记录具体的错误信息
+          if (error.writeErrors) {
+            for (const writeError of error.writeErrors.slice(0, 5)) { // 只记录前5个错误
+              console.error(`Device log write error at index ${writeError.index}: ${writeError.errmsg}`);
+            }
+          }
+        } else {
+          // 对于其他类型的错误，重新抛出
+          throw error;
+        }
+      }
     }
   }
 
@@ -273,7 +373,32 @@ export class DataAggScheduleService {
     }
 
     if (gearActiveBulkOps.length) {
-      await this.hourlyAggregationModel.bulkWrite(gearActiveBulkOps);
+      try {
+        await this.hourlyAggregationModel.bulkWrite(gearActiveBulkOps, {
+          ordered: false, // 设置为无序，即使某些操作失败也会继续执行其他操作
+        });
+        console.warn(`Successfully processed ${gearActiveBulkOps.length} AIoT aggregation operations`);
+      } catch (error: any) {
+        // 处理 MongoDB 的 BulkWriteError
+        if (error.name === "BulkWriteError" || error.code === 11000) {
+          const successCount =
+            (error.result?.nInserted || 0) +
+            (error.result?.nModified || 0) +
+            (error.result?.nUpserted || 0);
+          const errorCount = error.writeErrors?.length || 0;
+          console.warn(`AIoT bulk write completed with ${successCount} successful operations and ${errorCount} errors`);
+
+          // 记录具体的错误信息
+          if (error.writeErrors) {
+            for (const writeError of error.writeErrors.slice(0, 5)) { // 只记录前5个错误
+              console.error(`AIoT write error at index ${writeError.index}: ${writeError.errmsg}`);
+            }
+          }
+        } else {
+          // 对于其他类型的错误，重新抛出
+          throw error;
+        }
+      }
     }
   }
 }
