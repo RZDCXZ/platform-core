@@ -18,7 +18,6 @@ import {
 import {
   type Trigger,
   type TriggerType,
-  type TriggerWebsiteSettings,
 } from "@/features/trigger";
 
 const columnHelper = createColumnHelper<Trigger>();
@@ -28,7 +27,8 @@ export const getTriggerEditColumns = ({
   onDelete,
   canDelete,
   triggerOptions,
-  handleUpdateWebsiteSettingInfo,
+  onWebsiteSettingEdit,
+  onWebsiteSettingView,
 }: {
   handleUpdate: (props: UpdateFieldDto) => void;
   onDelete: (id: string) => void;
@@ -37,10 +37,8 @@ export const getTriggerEditColumns = ({
     label: string;
     value: Partial<TriggerType>;
   }[];
-  handleUpdateWebsiteSettingInfo: (params: {
-    id: Trigger["id"];
-    setting: TriggerWebsiteSettings;
-  }) => Promise<void>;
+  onWebsiteSettingEdit: (trigger: Trigger) => void;
+  onWebsiteSettingView: (trigger: Trigger) => void;
 }) => [
   columnHelper.accessor("name", {
     header: "触发器名称",
@@ -66,10 +64,10 @@ export const getTriggerEditColumns = ({
     header: "触发弹出页内容",
     cell: ({ row, table }) => (
       <TriggerWebsiteSettingEditCell
-        setting={row.original.websiteSettings}
-        id={row.original.id}
+        trigger={row.original}
+        onEdit={onWebsiteSettingEdit}
+        onView={onWebsiteSettingView}
         table={table}
-        handleUpdateWebsiteSettingInfo={handleUpdateWebsiteSettingInfo}
       />
     ),
   }),
