@@ -146,6 +146,13 @@ export class PalAppCharacterDoc extends OmitType(CharacterBaseDoc, [
   @IsOptional()
   @IsMongoId()
   voice?: PalAppVoice;
+
+  /**
+   * 备用声音资源
+   */
+  @IsOptional()
+  @IsMongoId()
+  voiceBackup?: PalAppVoice;
 }
 
 export class PalAppCharacter extends IntersectionType(
@@ -191,6 +198,9 @@ export class PalAppCharacter extends IntersectionType(
     palappCharacter.updateBy = character.updateBy;
     palappCharacter.voice = character.voice
       ? PalAppVoice.transToInstance(character.voice)
+      : undefined;
+    palappCharacter.voiceBackup = character.voiceBackup
+      ? PalAppVoice.transToInstance(character.voiceBackup)
       : undefined;
     palappCharacter.layout = character.layout;
     palappCharacter.mediaAssets = character.mediaAssets;

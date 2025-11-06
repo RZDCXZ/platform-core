@@ -633,6 +633,7 @@ export class ContentChecker {
 
   /**
    * 文本内容检查请求
+   * https://bytedance.larkoffice.com/docx/RyQEdVAQTou1GJxG1Qhc48EznBg
    * @param params 请求参数
    * @returns 请求结果
    */
@@ -663,6 +664,7 @@ export class ContentChecker {
 
   /**
    * 图片内容检查请求
+   * https://bytedance.larkoffice.com/docx/doxcnwWFcjkpK97WLpgkCbO5Vle
    * @param params 请求参数
    * @returns 请求结果
    */

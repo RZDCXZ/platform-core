@@ -1,5 +1,5 @@
 {
-  "hash": "3bd805683ea25334adffb3d3771d63e1314f067005815a3ead629463e2699926",
+  "hash": "e2eb3c0b0315619268c33005497e5cac146996a09cdba03dc3351287cd588955",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -7704,6 +7704,14 @@
                 "$ref": "#/components/schemas/PalAppVoice"
               }
             ]
+          },
+          "voiceBackup": {
+            "description": "备用声音资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppVoice"
+              }
+            ]
           }
         },
         "required": [
@@ -9100,6 +9108,15 @@
           }
         }
       },
+      "ChatTopicPrompts": {
+        "type": "object",
+        "properties": {
+          "hello": {
+            "type": "string",
+            "description": "欢迎语提示词"
+          }
+        }
+      },
       "PalAppChatTopic": {
         "type": "object",
         "properties": {
@@ -9135,6 +9152,14 @@
             "type": "number",
             "description": "触发器总数",
             "default": 0
+          },
+          "chatTopicPrompts": {
+            "description": "聊天主题提示词",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChatTopicPrompts"
+              }
+            ]
           },
           "id": {
             "type": "string",

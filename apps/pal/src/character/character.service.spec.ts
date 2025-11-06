@@ -53,6 +53,7 @@ const mockCharacter = (name: string, series = []): CreateCharacterDto => ({
   gender: Gender.FEMALE,
   intro: "Test character intro",
   voiceId: new ObjectId().toString(),
+  voiceBackupId: new ObjectId().toString(),
   tunedLLMId: new ObjectId().toString(),
   tunedLLMBackupId: new ObjectId().toString(),
   prompt: "Test preset prompts",
@@ -261,11 +262,12 @@ describe("CharacterService", () => {
       const character = await characterService.create(toBeCreated);
       expect(character).toBeDefined();
 
-      const { voiceId, tunedLLMId, tunedLLMBackupId, ...rest } = toBeCreated;
+      const { voiceId, tunedLLMId, tunedLLMBackupId, voiceBackupId, ...rest } = toBeCreated;
       delete rest.tagIds;
       expect(character).toMatchObject({
         ...rest,
         voice: await voiceService.get(voiceId),
+        voiceBackup: await voiceService.get(voiceBackupId),
         tunedLLM: await tunedLLMService.get(tunedLLMId),
         tunedLLMBackup: await tunedLLMService.get(tunedLLMBackupId),
         tags: [tag.toJSON()],
@@ -294,12 +296,13 @@ describe("CharacterService", () => {
 
       const updated = await characterService.update(character.id, updateDoc);
       expect(updated).toBeDefined();
-      const { voiceId, tunedLLMId, tunedLLMBackupId, ...rest } = toBeCreated;
+      const { voiceId, tunedLLMId, tunedLLMBackupId, voiceBackupId, ...rest } = toBeCreated;
       delete rest.tagIds;
 
       expect(character).toMatchObject({
         ...rest,
         voice: await voiceService.get(voiceId),
+        voiceBackup: await voiceService.get(voiceBackupId),
         tunedLLM: await tunedLLMService.get(tunedLLMId),
         tunedLLMBackup: await tunedLLMService.get(tunedLLMBackupId),
       });
@@ -427,11 +430,12 @@ describe("CharacterService", () => {
       const character = await characterService.create(toBeCreated);
       const found = await characterService.get(character.id);
       expect(found).toBeDefined();
-      const { voiceId, tunedLLMId, tunedLLMBackupId, ...rest } = toBeCreated;
+      const { voiceId, tunedLLMId, tunedLLMBackupId, voiceBackupId, ...rest } = toBeCreated;
       delete rest.tagIds;
       expect(found).toMatchObject({
         ...rest,
         voice: await voiceService.get(voiceId),
+        voiceBackup: await voiceService.get(voiceBackupId),
         tunedLLM: await tunedLLMService.get(tunedLLMId),
         tunedLLMBackup: await tunedLLMService.get(tunedLLMBackupId),
       });
@@ -459,11 +463,12 @@ describe("CharacterService", () => {
         expect.any(CharacterDeletedEvent),
       );
 
-      const { voiceId, tunedLLMId, tunedLLMBackupId, ...rest } = toBeCreated;
+      const { voiceId, tunedLLMId, tunedLLMBackupId, voiceBackupId, ...rest } = toBeCreated;
       delete rest.tagIds;
       expect(deleted).toMatchObject({
         ...rest,
         voice: await voiceService.get(voiceId),
+        voiceBackup: await voiceService.get(voiceBackupId),
         tunedLLM: await tunedLLMService.get(tunedLLMId),
         tunedLLMBackup: await tunedLLMService.get(tunedLLMBackupId),
       });
@@ -484,10 +489,21 @@ describe("CharacterService", () => {
     it("should switch tuned LLM", async () => {
       const toBeCreated = mockCharacter("switchTunedLLM");
       const character = await characterService.create(toBeCreated);
-      const updated = await characterService.switchTunedLLM(character.id);
+      await characterService.switchTunedLLM(character.id);
       const found = await characterService.get(character.id);
       expect(character.tunedLLM).toBe(found.tunedLLMBackup);
       expect(character.tunedLLMBackup).toBe(found.tunedLLM);
+    });
+  });
+
+  describe("switchVoice", () => {
+    it("should switch voice", async () => {
+      const toBeCreated = mockCharacter("switchVoice");
+      const character = await characterService.create(toBeCreated);
+      await characterService.switchVoice(character.id);
+      const found = await characterService.get(character.id);
+      expect(character.voice).toBe(found.voiceBackup);
+      expect(character.voiceBackup).toBe(found.voice);
     });
   });
 });

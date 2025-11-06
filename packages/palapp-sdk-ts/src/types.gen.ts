@@ -86,6 +86,13 @@ export type ChatTopicMediaAssets = {
     cover?: (MediaAssets);
 };
 
+export type ChatTopicPrompts = {
+    /**
+     * 欢迎语提示词
+     */
+    hello?: string;
+};
+
 export type ContentDoc = {
     /**
      * 标题
@@ -482,6 +489,10 @@ export type PalAppCharacter = {
      * 声音资源
      */
     voice?: (PalAppVoice);
+    /**
+     * 备用声音资源
+     */
+    voiceBackup?: (PalAppVoice);
 };
 
 export type PalAppChatSettings = {
@@ -564,6 +575,10 @@ export type PalAppChatTopic = {
      * 触发器总数
      */
     triggerCount?: number;
+    /**
+     * 聊天主题提示词
+     */
+    chatTopicPrompts?: (ChatTopicPrompts);
     /**
      * Entity id
      */

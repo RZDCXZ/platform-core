@@ -33,13 +33,14 @@ import { Character, CharacterDocument } from "./entities/character.entity";
 const changeDto = (
   obj: CreateCharacterDto | UpdateCharacterDto | ListCharacterQuery,
 ) => {
-  const { tunedLLMId, tunedLLMBackupId, voiceId, tagIds, labelIds, ...rest } =
+  const { tunedLLMId, tunedLLMBackupId, voiceId, tagIds, labelIds, voiceBackupId, ...rest } =
     obj;
   return {
     ...rest,
     ...(tunedLLMId && { tunedLLM: tunedLLMId }),
     ...(tunedLLMBackupId && { tunedLLMBackup: tunedLLMBackupId }),
     ...(voiceId && { voice: voiceId }),
+    ...(voiceBackupId && { voiceBackup: voiceBackupId }),
     ...(tagIds && { tags: tagIds }),
     ...(labelIds && { labels: labelIds }),
   };
@@ -220,6 +221,37 @@ export class CharacterService {
           $set: {
             tunedLLM: character.tunedLLMBackup,
             tunedLLMBackup: character.tunedLLM,
+          },
+        },
+        { new: true },
+      )
+      .exec();
+  }
+
+  async switchVoice(characterId: string) {
+    const character = await this.get(characterId);
+    if (!character)
+      throw new NotFoundException({
+        code: errCodes.CHARACTER_NOT_FOUND,
+        message: `Character ${characterId} not found.`,
+        details: [
+          {
+            field: "characterId",
+            message: `Character ${characterId} not found.`,
+          },
+        ],
+      });
+
+    // 当voiceBackup 为空时不进行操作
+    if (!character.voiceBackup || character.voiceBackup === null) return;
+    // 交换模型和备用模型字段
+    return this.characterModel
+      .findByIdAndUpdate(
+        characterId,
+        {
+          $set: {
+            voice: character.voiceBackup,
+            voiceBackup: character.voice,
           },
         },
         { new: true },
