@@ -84,4 +84,17 @@ export interface FileThumbnailProps extends FileInfo {
   onPreviewOpen?: () => void;
   /** 预览关闭时的回调 */
   onPreviewClose?: () => void;
+
+  // Rive 特定配置
+  /** Rive 动画配置 */
+  riveOptions?: {
+    /** 是否自动播放 Rive 动画 */
+    autoplay?: boolean;
+    /** Rive 状态机配置 */
+    stateMachines?: string[];
+    /** Rive 加载失败时的回调 */
+    onRiveError?: (error: string) => void;
+    /** Rive 加载成功时的回调 */
+    onRiveLoaded?: () => void;
+  };
 }

@@ -30,7 +30,8 @@ import {
   useThumbnailGeneration,
   usePreview,
   useButtons,
-  useDisplayContent
+  useDisplayContent,
+  useRiveOptions
 } from "./hooks/thumbnail";
 
 import type { FileThumbnailProps } from "./types/thumbnail";
@@ -48,7 +49,7 @@ export const FileThumbnail: React.FC<FileThumbnailProps> = ({
   objectFit = "cover",
   showFileName = false,
   nameLines = 2,
-  iconSize = "lg",
+  iconSize = "md",
   background = "muted",
   thumbnailOptions = DEFAULT_THUMBNAIL_OPTIONS,
   enableThumbnail = true,
@@ -57,6 +58,7 @@ export const FileThumbnail: React.FC<FileThumbnailProps> = ({
   previewTitle,
   buttons = [],
   buttonsLayout = "horizontal",
+  riveOptions,
   onThumbnailError,
   onThumbnailGenerated,
   onPreviewOpen,
@@ -69,6 +71,11 @@ export const FileThumbnail: React.FC<FileThumbnailProps> = ({
     thumbnailOptions,
     onThumbnailError,
     onThumbnailGenerated,
+  });
+
+  const enhancedRiveOptions = useRiveOptions({
+    riveOptions,
+    onThumbnailError,
   });
 
   const {
@@ -118,6 +125,7 @@ export const FileThumbnail: React.FC<FileThumbnailProps> = ({
           type={type}
           fileUrl={fileUrl}
           thumbnailError={thumbnailState.error}
+          riveOptions={enhancedRiveOptions}
         />
 
         {/* 文件名叠加层 - 仅在图片模式且启用文件名显示时显示 */}
