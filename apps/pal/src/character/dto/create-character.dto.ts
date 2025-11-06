@@ -12,6 +12,7 @@ export class CreateCharacterDto extends OmitType(CharacterDoc, [
   "figurineCount",
   "labels",
   "tunedLLMBackup",
+  "voiceBackup",
 ] as const) {
   /**
    * 标签
@@ -41,6 +42,12 @@ export class CreateCharacterDto extends OmitType(CharacterDoc, [
   @IsMongoId()
   voiceId?: string;
 
+  /**
+   * 备用声音资源Id
+   */
+  @IsOptional()
+  @IsMongoId()
+  voiceBackupId?: string;
   /**
    * labels
    */

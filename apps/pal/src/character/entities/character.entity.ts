@@ -71,6 +71,18 @@ export class CharacterDoc extends CharacterBaseDoc {
   voice?: Voice;
 
   /**
+   * 声音资源
+   */
+  @IsOptional()
+  @IsMongoId()
+  @Prop({
+    type: String,
+    ref: Voice.name,
+    autopopulate: true,
+  })
+  voiceBackup?: Voice;
+
+  /**
    * label
    */
   @IsOptional()

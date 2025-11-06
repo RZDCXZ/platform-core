@@ -1,5 +1,5 @@
 {
-  "hash": "600e9d1c1ecb233bacd0b345d6e7e68bad69068208343d81063d46e27a17ee35",
+  "hash": "bc8d1efb31ed356be21755914fcc227fe96842a82b3e52afdf018cb54c5ed7b7",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -4095,6 +4095,15 @@
             }
           },
           {
+            "name": "voiceBackupId",
+            "required": false,
+            "in": "query",
+            "description": "备用声音资源Id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "labelIds",
             "required": false,
             "in": "query",
@@ -4247,6 +4256,36 @@
         "operationId": "switchTunedLLM",
         "summary": "",
         "description": "switchTunedLLM",
+        "parameters": [
+          {
+            "name": "characterId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "characters"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/characters/{characterId}/@switchVoice": {
+      "post": {
+        "operationId": "switchVoice",
+        "summary": "",
+        "description": "switchVoice",
         "parameters": [
           {
             "name": "characterId",
@@ -23049,6 +23088,10 @@
             "type": "string",
             "description": "声音资源Id"
           },
+          "voiceBackupId": {
+            "type": "string",
+            "description": "备用声音资源Id"
+          },
           "labelIds": {
             "description": "labels",
             "type": "array",
@@ -23557,6 +23600,14 @@
               }
             ]
           },
+          "voiceBackup": {
+            "description": "声音资源",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Voice"
+              }
+            ]
+          },
           "labels": {
             "description": "label",
             "type": "array",
@@ -23712,6 +23763,10 @@
           "voiceId": {
             "type": "string",
             "description": "声音资源Id"
+          },
+          "voiceBackupId": {
+            "type": "string",
+            "description": "备用声音资源Id"
           },
           "labelIds": {
             "description": "labels",
@@ -24831,6 +24886,15 @@
           }
         }
       },
+      "ChatTopicPrompts": {
+        "type": "object",
+        "properties": {
+          "hello": {
+            "type": "string",
+            "description": "欢迎语提示词"
+          }
+        }
+      },
       "CreateChatTopicDto": {
         "type": "object",
         "properties": {
@@ -24873,6 +24937,14 @@
           "themeColor": {
             "type": "string",
             "description": "主题颜色"
+          },
+          "chatTopicPrompts": {
+            "description": "聊天主题提示词",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChatTopicPrompts"
+              }
+            ]
           },
           "tunedLLMId": {
             "type": "string",
@@ -24942,6 +25014,14 @@
             "type": "number",
             "description": "触发器总数",
             "default": 0
+          },
+          "chatTopicPrompts": {
+            "description": "聊天主题提示词",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChatTopicPrompts"
+              }
+            ]
           },
           "id": {
             "type": "string",
@@ -25036,6 +25116,14 @@
           "themeColor": {
             "type": "string",
             "description": "主题颜色"
+          },
+          "chatTopicPrompts": {
+            "description": "聊天主题提示词",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChatTopicPrompts"
+              }
+            ]
           },
           "tunedLLMId": {
             "type": "string",

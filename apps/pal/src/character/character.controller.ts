@@ -148,4 +148,15 @@ export class CharacterController {
   async switchTunedLLM(@Param("characterId") characterId: string) {
     await this.characterService.switchTunedLLM(characterId);
   }
+
+  /**
+   * switchVoice
+   */
+  @ApiOperation({ operationId: "switchVoice" })
+  @ApiNoContentResponse({ description: "No content." })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Post(":characterId/@switchVoice")
+  async switchVoice(@Param("characterId") characterId: string) {
+    await this.characterService.switchVoice(characterId);
+  }
 }

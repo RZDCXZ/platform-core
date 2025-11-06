@@ -539,6 +539,10 @@ export type Character = {
      */
     voice?: (Voice);
     /**
+     * 声音资源
+     */
+    voiceBackup?: (Voice);
+    /**
      * label
      */
     labels?: Array<Label>;
@@ -716,6 +720,10 @@ export type ChatTopic = {
      */
     triggerCount?: number;
     /**
+     * 聊天主题提示词
+     */
+    chatTopicPrompts?: (ChatTopicPrompts);
+    /**
      * Entity id
      */
     id: string;
@@ -762,6 +770,13 @@ export type ChatTopicMediaAssets = {
      * 封面
      */
     cover?: (MediaAssets);
+};
+
+export type ChatTopicPrompts = {
+    /**
+     * 欢迎语提示词
+     */
+    hello?: string;
 };
 
 export type Child = {
@@ -1057,6 +1072,10 @@ export type CreateCharacterDto = {
      */
     voiceId?: string;
     /**
+     * 备用声音资源Id
+     */
+    voiceBackupId?: string;
+    /**
      * labels
      */
     labelIds?: Array<(string)>;
@@ -1099,6 +1118,10 @@ export type CreateChatTopicDto = {
      * 主题颜色
      */
     themeColor?: string;
+    /**
+     * 聊天主题提示词
+     */
+    chatTopicPrompts?: (ChatTopicPrompts);
     /**
      * 聊天主题的LLM Id
      */
@@ -4650,6 +4673,10 @@ export type UpdateCharacterDto = {
      */
     voiceId?: string;
     /**
+     * 备用声音资源Id
+     */
+    voiceBackupId?: string;
+    /**
      * labels
      */
     labelIds?: Array<(string)>;
@@ -4692,6 +4719,10 @@ export type UpdateChatTopicDto = {
      * 主题颜色
      */
     themeColor?: string;
+    /**
+     * 聊天主题提示词
+     */
+    chatTopicPrompts?: (ChatTopicPrompts);
     /**
      * 聊天主题的LLM Id
      */
@@ -7442,6 +7473,10 @@ export type ListCharactersData = {
          */
         updateAt_lte?: Date;
         /**
+         * 备用声音资源Id
+         */
+        voiceBackupId?: string;
+        /**
          * 声音资源Id
          */
         voiceId?: string;
@@ -7496,6 +7531,16 @@ export type SwitchTunedLlmData = {
 export type SwitchTunedLlmResponse = (void);
 
 export type SwitchTunedLlmError = unknown;
+
+export type SwitchVoiceData = {
+    path: {
+        characterId: string;
+    };
+};
+
+export type SwitchVoiceResponse = (void);
+
+export type SwitchVoiceError = unknown;
 
 export type CreatePresetPromptData = {
     body: CreatePresetPromptDto;

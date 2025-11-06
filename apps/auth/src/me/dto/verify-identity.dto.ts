@@ -14,7 +14,7 @@ export class VerifyIdentityDto {
 
   @IsNotEmpty()
   @IsString()
-  @IsIdentity(settings.identityVerify.fake)
+  @IsIdentity(settings.identityVerify.provider === "fake")
   identity: string;
 
   @IsNotEmpty()

@@ -71,6 +71,7 @@ export class PalAppChatTopic extends IntersectionType(
     palappChatTopic.mediaAssets = chatTopic.mediaAssets;
     palappChatTopic.themeColor = chatTopic.themeColor;
     palappChatTopic.triggerCount = chatTopic.triggerCount;
+    palappChatTopic.chatTopicPrompts = chatTopic.chatTopicPrompts;
     return removeUndefinedProperties(palappChatTopic);
   }
 }

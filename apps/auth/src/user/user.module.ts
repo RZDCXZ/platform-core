@@ -13,6 +13,7 @@ import { NamespaceModule } from "src/namespace";
 
 import { User, UserSchema } from "./entities/user.entity";
 import { PhoneQuickAuthService } from "./phone-quick-auth.service";
+import { IdentityProviderFactory } from "./providers";
 import { LoadUserMiddleware } from "./user-load.middleware";
 import { UserController } from "./user.controller";
 import { UserService } from "./user.service";
@@ -32,7 +33,7 @@ import { VerifyIdentityService } from "./verify-identity.service";
     }),
   ],
   controllers: [UserController],
-  providers: [UserService, VerifyIdentityService, PhoneQuickAuthService],
+  providers: [UserService, VerifyIdentityService, PhoneQuickAuthService, IdentityProviderFactory],
   exports: [UserService, VerifyIdentityService, PhoneQuickAuthService],
 })
 export class UserModule implements NestModule {

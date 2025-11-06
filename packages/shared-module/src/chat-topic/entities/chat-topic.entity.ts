@@ -10,6 +10,7 @@ import {
 } from "class-validator";
 
 import { ChatTopicMediaAssets } from "./chat-topic-media-assets.entity";
+import { ChatTopicPrompts } from "./chat-topic-prompts.entity";
 
 export class ChatTopicBaseDoc {
   /**
@@ -142,4 +143,16 @@ export class ChatTopicBaseDoc {
   })
   @Prop({ default: 0 })
   triggerCount?: number;
+
+    /**
+     * 声音提示词
+     */
+    @IsOptional()
+    @ApiProperty({
+      type: ChatTopicPrompts,
+      description: "聊天主题提示词",
+      required: false,
+    })
+    @Prop({ type: ChatTopicPrompts })
+    chatTopicPrompts?: ChatTopicPrompts;
 }
