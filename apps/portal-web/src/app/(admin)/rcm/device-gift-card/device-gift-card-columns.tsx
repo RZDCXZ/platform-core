@@ -26,8 +26,12 @@ import { useDeviceGiftCard } from "./use-device-gift-card";
 const columnHelper = createColumnHelper<DeviceGiftCard>();
 
 export const useDeviceGiftCardColumns = () => {
-  const { showDeviceGiftCardDetail, showDeviceGiftCardRedeem, campaignOptions, tagOptions } =
-    useDeviceGiftCard();
+  const {
+    showDeviceGiftCardDetail,
+    showDeviceGiftCardRedeem,
+    campaignOptions,
+    tagOptions,
+  } = useDeviceGiftCard();
   const { confirm } = useConfirmDialog();
   const toaster = useToast();
 
@@ -94,7 +98,7 @@ export const useDeviceGiftCardColumns = () => {
         />
       ),
     }),
-    columnHelper.accessor("campaign.id", {
+    columnHelper.accessor((row) => row.campaign.name || "--", {
       id: "campaignId",
       header: "促销名",
       meta: { inlineEditing: true },
@@ -117,36 +121,39 @@ export const useDeviceGiftCardColumns = () => {
         />
       ),
     }),
-    columnHelper.accessor("expireAt", {
-      id: "expireAt",
-      header: "兑换截止时间",
-      meta: { inlineEditing: true },
-      size: 210,
-      cell: ({ cell, row, table }) => (
-        <EditableCellDatePicker
-          columnId="expireAt"
-          rowIndex={row.index}
-          schema={editDeviceGiftCardSchema.shape.expireAt}
-          table={table}
-          updateField={({ columnId, value }) =>
-            handleUpdate(row.original.id, columnId, value)
-          }
-          value={cell.getValue()}
-          editorProps={{
-            allowClear: false,
-            placeholder: "请选择时间",
-            showTime: true,
-          }}
-        />
-      ),
-    }),
-    columnHelper.accessor("tags", {
+    columnHelper.accessor(
+      (row) => (row.expireAt ? ymdhms(row.expireAt) : ""),
+      {
+        id: "expireAt",
+        header: "兑换截止时间",
+        meta: { inlineEditing: true },
+        size: 210,
+        cell: ({ cell, row, table }) => (
+          <EditableCellDatePicker
+            columnId="expireAt"
+            rowIndex={row.index}
+            schema={editDeviceGiftCardSchema.shape.expireAt}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdate(row.original.id, columnId, value)
+            }
+            value={cell.getValue()}
+            editorProps={{
+              allowClear: false,
+              placeholder: "请选择时间",
+              showTime: true,
+            }}
+          />
+        ),
+      },
+    ),
+    columnHelper.accessor((row) => row.tags?.join(", ") || "", {
+      id: "tags",
       header: "标签",
       size: 480,
       meta: { inlineEditing: true },
-      cell: ({ row, table, cell }) => {
-        const tags = cell.getValue() || [];
-        const selectedValues = tags.map((item) => item);
+      cell: ({ row, table }) => {
+        const selectedValues = row.original.tags || [];
         return (
           <EditableCellCombobox
             columnId="tags"
@@ -157,7 +164,7 @@ export const useDeviceGiftCardColumns = () => {
               allowClear: true,
               placeholder: "请选择或创建标签",
               searchAble: true,
-              createAble: true
+              createAble: true,
             }}
             dataFieldName="tags"
             rowIndex={row.index}
@@ -175,7 +182,8 @@ export const useDeviceGiftCardColumns = () => {
       header: "使用设备 SN",
       cell: ({ cell }) => cell.getValue() || "--",
     }),
-    columnHelper.accessor("useAt", {
+    columnHelper.accessor((row) => (row.useAt ? ymdhms(row.useAt) : ""), {
+      id: "useAt",
       header: "使用时间",
       enableSorting: true,
       cell: ({ cell }) => {

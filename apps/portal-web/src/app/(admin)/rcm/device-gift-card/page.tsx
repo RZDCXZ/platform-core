@@ -2,37 +2,19 @@ import { isArray } from "lodash";
 
 import { PageTitle } from "@/components/page-title";
 import { listCampaigns } from "@/features/campaign";
-import { listDeviceGiftCards, ListDeviceGiftCardsQuery, suggestDeviceGiftCardTags } from "@/features/device-gift-card";
-import { parsePaginationParams, parseTimeRange } from "@/helpers/search";
+import { listDeviceGiftCards, suggestDeviceGiftCardTags } from "@/features/device-gift-card";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
 
 import { DeviceGiftCardSearchForm } from "./device-gift-card-search-form";
 import { DeviceGiftCardTable } from "./device-gift-card-table";
+import { toQuery } from "./helper";
 import { DeviceGiftCardProvider } from "./use-device-gift-card";
 
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "兑换卡管理 - 设备礼品卡管理 - Portal",
-};
-
-const toQuery = (searchParams: SearchParamsType): ListDeviceGiftCardsQuery => {
-  const { limit, offset } = parsePaginationParams(searchParams);
-  const timeParams = parseTimeRange(searchParams);
-  const restParams = Object.fromEntries(
-    Object.entries(searchParams).filter(
-      ([key]) => !/(\.start|\.end)$/.test(key),
-    ),
-  );
-  return {
-    ...searchParams,
-    _offset: offset,
-    _limit: limit,
-    _sort: "-createAt",
-    ...timeParams,
-    ...restParams,
-  };
 };
 
 export default async function Page(props: {

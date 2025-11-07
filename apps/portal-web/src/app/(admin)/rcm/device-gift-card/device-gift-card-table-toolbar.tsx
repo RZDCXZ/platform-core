@@ -13,7 +13,7 @@ export function DeviceGiftCardTableToolbar({
 }: {
   pagination?: React.ReactNode;
 }) {
-  const { setShowCreateDialog } = useDeviceGiftCard();
+  const { setShowCreateDialog, setShowExportDialog } = useDeviceGiftCard();
 
   return (
     <div className="bg-card border-border-table flex flex-none justify-start border-b-[0.5px] p-4">
@@ -32,12 +32,12 @@ export function DeviceGiftCardTableToolbar({
         </PermissionGuard>
 
         <PermissionGuard
-          requiredPermissions={[permissions.rcm.deviceGiftCard.create]}
+          requiredPermissions={[permissions.rcm.deviceGiftCard.export]}
         >
           <Button
             className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
             variant="outline"
-            onClick={() => {}}
+            onClick={() => setShowExportDialog(true)}
           >
             <Download size={16} />
             导出

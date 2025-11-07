@@ -34,6 +34,7 @@ const useHook = ({
   const [showDetailDialog, setShowDetailDialog] = useState(false);
   const [showRedeemDialog, setShowRedeemDialog] = useState(false);
   const [showCreateDialog, setShowCreateDialog] = useState(false);
+  const [showExportDialog, setShowExportDialog] = useState(false);
   const searchList = useSearchList<SearchDeviceGiftCardSchemaType>({
     defaultValues: {
       code: "",
@@ -106,6 +107,8 @@ const useHook = ({
     setShowCreateDialog,
     campaignOptions,
     tagOptions,
+    showExportDialog,
+    setShowExportDialog,
   };
 };
 
