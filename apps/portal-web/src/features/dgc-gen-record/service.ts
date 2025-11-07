@@ -5,7 +5,7 @@ import type { IResponsePaginated } from "@/types/actions";
 
 import { toDgcGenRecord } from "./dto";
 
-import type { DgcGenRecord, ListDgcGenRecordsQuery } from "./type";
+import type { CreateDgcGenRecordDto, DgcGenRecord, ListDgcGenRecordsQuery } from "./type";
 
 export async function listDgcGenRecords(
   query: ListDgcGenRecordsQuery = {},
@@ -24,4 +24,11 @@ export async function listDgcGenRecords(
     result: res.data.map(toDgcGenRecord),
     total: _total !== null ? Number(_total) : 0,
   };
+}
+
+export async function createDgcGenRecord(data: CreateDgcGenRecordDto): Promise<DgcGenRecord> {
+  const res = await pal.createDgcGenRecord({
+    body: data
+  });
+  return toDgcGenRecord(res.data);
 }

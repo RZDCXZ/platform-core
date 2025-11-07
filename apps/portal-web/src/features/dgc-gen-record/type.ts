@@ -17,3 +17,9 @@ export interface DgcGenRecord {
   id: string;
   createAt?: Date;
 }
+
+export interface CreateDgcGenRecordDto {
+  campaignId: string;
+  tags?: string[];
+  quantity: number;
+};
