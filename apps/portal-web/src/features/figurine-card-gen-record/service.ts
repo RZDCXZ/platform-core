@@ -7,6 +7,7 @@ import type { IResponsePaginated } from "@/types/actions";
 import { toFigurineCardGenRecord } from "./dto";
 
 import type {
+  CreateFigurineCardGenRecordDto,
   FigurineCardGenRecord,
   ListFigurineCardGenRecordQuery,
 } from "./types";
@@ -29,4 +30,13 @@ export async function listFigurineCardGenRecords(
     result: res.data.map(toFigurineCardGenRecord),
     total: _total !== null ? Number(_total) : 0,
   };
+}
+
+export async function createFigurineCardGenRecord(
+  data: CreateFigurineCardGenRecordDto,
+): Promise<FigurineCardGenRecord> {
+  const res = await pal.createFigurineCardGenRecord({
+    body: data
+  });
+  return toFigurineCardGenRecord(res.data);
 }

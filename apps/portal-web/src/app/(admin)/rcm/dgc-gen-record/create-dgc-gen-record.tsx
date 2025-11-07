@@ -31,7 +31,7 @@ export function CreateDgcGenRecord({ onClose, open }: CreateDgcGenRecordProps) {
       try {
         const response = await createDgcGenRecordAction(data);
         if (response.success) {
-          toast.success("设备礼品卡生成记录创建成功");
+          toast.success("设备礼品卡批量创建成功");
           close();
           onClose();
         } else if (response.errors) {
