@@ -58,7 +58,6 @@ export function DeviceGiftCardTagSelect({
 
   return (
     <ControlledCombobox
-      {...comboboxProps}
       value={value}
       options={options}
       multiple={true}
@@ -66,6 +65,7 @@ export function DeviceGiftCardTagSelect({
       searchAble={true}
       allowClear={true}
       placeholder="请输入，用回车来创建标签"
+      {...comboboxProps}
     />
   );
 }

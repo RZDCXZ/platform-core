@@ -3,10 +3,11 @@ import { isArray } from "lodash";
 import { PageTitle } from "@/components/page-title";
 import { listCampaigns } from "@/features/campaign";
 import { listDeviceGiftCards, ListDeviceGiftCardsQuery, suggestDeviceGiftCardTags } from "@/features/device-gift-card";
-import { parsePaginationParams } from "@/helpers/search";
+import { parsePaginationParams, parseTimeRange } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
 
+import { DeviceGiftCardSearchForm } from "./device-gift-card-search-form";
 import { DeviceGiftCardTable } from "./device-gift-card-table";
 import { DeviceGiftCardProvider } from "./use-device-gift-card";
 
@@ -18,11 +19,19 @@ export const metadata: Metadata = {
 
 const toQuery = (searchParams: SearchParamsType): ListDeviceGiftCardsQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
+  const timeParams = parseTimeRange(searchParams);
+  const restParams = Object.fromEntries(
+    Object.entries(searchParams).filter(
+      ([key]) => !/(\.start|\.end)$/.test(key),
+    ),
+  );
   return {
     ...searchParams,
     _offset: offset,
     _limit: limit,
     _sort: "-createAt",
+    ...timeParams,
+    ...restParams,
   };
 };
 
@@ -61,6 +70,7 @@ export default async function Page(props: {
         total={deviceGiftCardsResp.total || 0}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
+          <DeviceGiftCardSearchForm />
           <DeviceGiftCardTable />
         </div>
       </DeviceGiftCardProvider>

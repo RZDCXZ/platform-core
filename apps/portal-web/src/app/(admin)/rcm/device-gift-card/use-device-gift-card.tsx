@@ -7,6 +7,8 @@ import { DeviceGiftCard } from "@/features/device-gift-card/type";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 
+import { searchDeviceGiftCardSchema, SearchDeviceGiftCardSchemaType } from "./schema";
+
 interface HookProp {
   pageSize: number;
   pageIndex: number;
@@ -32,8 +34,22 @@ const useHook = ({
   const [showDetailDialog, setShowDetailDialog] = useState(false);
   const [showRedeemDialog, setShowRedeemDialog] = useState(false);
   const [showCreateDialog, setShowCreateDialog] = useState(false);
-  const searchList = useSearchList({
-    defaultValues: {},
+  const searchList = useSearchList<SearchDeviceGiftCardSchemaType>({
+    defaultValues: {
+      code: "",
+      campaignId: "",
+      useAt: {
+        start: null,
+        end: null,
+      },
+      expireAt: {
+        start: null,
+        end: null,
+      },
+      tags: [],
+      sn: "",
+    },
+    schema: searchDeviceGiftCardSchema,
     pageSize,
     pageIndex,
     sorting,

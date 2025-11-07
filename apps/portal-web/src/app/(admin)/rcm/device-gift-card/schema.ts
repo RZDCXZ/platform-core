@@ -46,3 +46,32 @@ export const redeemDeviceGiftCardSchema = z.object({
 export type RedeemDeviceGiftCardSchemaType = z.infer<
   typeof redeemDeviceGiftCardSchema
 >;
+
+export const searchDeviceGiftCardSchema = z.object({
+  code: z.string().optional().refine((val) => !val || /^DGC[3-9A-Y]{12}$/.test(val), {
+      message: "请输入有效的 Code",
+    }),
+  campaignId: z.string().optional(),
+  useAt: z
+    .object({
+      start: z.date().optional().nullable(),
+      end: z.date().optional().nullable(),
+    })
+    .optional(),
+  expireAt: z
+    .object({
+      start: z.date().optional().nullable(),
+      end: z.date().optional().nullable(),
+    })
+    .optional(),
+  tags: z.array(z.string()).optional(),
+  sn: z
+    .string()
+    .optional()
+    .refine((val) => !val || (/^[0-9A-Z]{16}$/.test(val) && !val.includes("=")), {
+      message: "请输入有效的 SN",
+    }),
+});
+export type SearchDeviceGiftCardSchemaType = z.infer<
+  typeof searchDeviceGiftCardSchema
+>;
