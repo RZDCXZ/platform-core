@@ -6,6 +6,7 @@ import { Eye, Ticket, Trash2 } from "lucide-react";
 import {
   createColumnHelper,
   EditableCellCombobox,
+  EditableCellDatePicker,
   EditableCellInput,
   TableActions,
   type TableAction,
@@ -15,36 +16,58 @@ import { DeviceGiftCard } from "@/features/device-gift-card/type";
 import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
-import { deleteDeviceGiftCardAction } from "./action";
+import {
+  deleteDeviceGiftCardAction,
+  updateDeviceGiftCardAction,
+} from "./action";
 import { editDeviceGiftCardSchema } from "./schema";
 import { useDeviceGiftCard } from "./use-device-gift-card";
 
 const columnHelper = createColumnHelper<DeviceGiftCard>();
 
 export const useDeviceGiftCardColumns = () => {
-  const { showDeviceGiftCardDetail, showDeviceGiftCardRedeem } =
+  const { showDeviceGiftCardDetail, showDeviceGiftCardRedeem, campaignOptions, tagOptions } =
     useDeviceGiftCard();
-    const { confirm } = useConfirmDialog();
-    const toaster = useToast();
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
 
-    const handleDelete = async (deviceGiftCard: DeviceGiftCard) => {
-      try {
-        await confirm({
-          title: "确认删除",
-          description: `您即将删除设备礼品卡 ${deviceGiftCard.code}。您确定要继续吗？`,
-          onConfirm: async () => {
-            const response = await deleteDeviceGiftCardAction(deviceGiftCard.id);
-            if (response.success) {
-              toaster.success("设备礼品卡删除成功");
-            } else {
-              toaster.error(response.message || "设备礼品卡删除失败");
-            }
-          },
-        });
-      } catch {
-        toaster.error("删除失败，请重试");
+  const handleDelete = async (deviceGiftCard: DeviceGiftCard) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: `您即将删除设备礼品卡 ${deviceGiftCard.code}。您确定要继续吗？`,
+        onConfirm: async () => {
+          const response = await deleteDeviceGiftCardAction(deviceGiftCard.id);
+          if (response.success) {
+            toaster.success("设备礼品卡删除成功");
+          } else {
+            toaster.error(response.message || "设备礼品卡删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
+
+  const handleUpdate = async (
+    dgcId: string,
+    columnId: string,
+    value: unknown,
+  ) => {
+    try {
+      const response = await updateDeviceGiftCardAction(dgcId, {
+        [columnId]: value,
+      });
+      if (response.success) {
+        toaster.success("设备礼品卡列表更新成功");
+      } else {
+        toaster.error(response.message || "设备礼品卡列表更新失败");
       }
-    };
+    } catch {
+      toaster.error("更新失败，请重试");
+    }
+  };
 
   return [
     columnHelper.accessor("code", {
@@ -58,7 +81,9 @@ export const useDeviceGiftCardColumns = () => {
           rowIndex={row.index}
           schema={editDeviceGiftCardSchema.shape.code}
           table={table}
-          updateField={() => { }}
+          updateField={({ columnId, value }) =>
+            handleUpdate(row.original.id, columnId, value)
+          }
           value={cell.getValue()}
           className="font-mono"
           editorProps={{
@@ -69,23 +94,25 @@ export const useDeviceGiftCardColumns = () => {
         />
       ),
     }),
-    columnHelper.accessor("campaign.name", {
-      id: "name",
+    columnHelper.accessor("campaign.id", {
+      id: "campaignId",
       header: "促销名",
       meta: { inlineEditing: true },
-      maxSize: 240,
-      cell: ({ cell, row, table }) => (
-        <EditableCellInput
-          columnId="code"
+      size: 144,
+      cell: ({ row, table }) => (
+        <EditableCellCombobox
+          columnId="campaignId"
           rowIndex={row.index}
-          schema={editDeviceGiftCardSchema.shape.name}
+          schema={editDeviceGiftCardSchema.shape.campaignId}
           table={table}
-          updateField={() => { }}
-          value={cell.getValue()}
+          updateField={({ columnId, value }) =>
+            handleUpdate(row.original.id, columnId, value)
+          }
+          value={row.original.campaign.id}
           editorProps={{
-            classNames: {
-              input: "field-sizing-content",
-            },
+            options: campaignOptions,
+            searchAble: true,
+            placeholder: "请选择促销",
           }}
         />
       ),
@@ -94,11 +121,24 @@ export const useDeviceGiftCardColumns = () => {
       id: "expireAt",
       header: "兑换截止时间",
       meta: { inlineEditing: true },
-      maxSize: 240,
-      cell: ({ cell }) => {
-        const time = cell.getValue();
-        return time ? ymdhms(time) : "--";
-      },
+      size: 210,
+      cell: ({ cell, row, table }) => (
+        <EditableCellDatePicker
+          columnId="expireAt"
+          rowIndex={row.index}
+          schema={editDeviceGiftCardSchema.shape.expireAt}
+          table={table}
+          updateField={({ columnId, value }) =>
+            handleUpdate(row.original.id, columnId, value)
+          }
+          value={cell.getValue()}
+          editorProps={{
+            allowClear: false,
+            placeholder: "请选择时间",
+            showTime: true,
+          }}
+        />
+      ),
     }),
     columnHelper.accessor("tags", {
       header: "标签",
@@ -106,10 +146,6 @@ export const useDeviceGiftCardColumns = () => {
       meta: { inlineEditing: true },
       cell: ({ row, table, cell }) => {
         const tags = cell.getValue() || [];
-        const tagOptions = tags.map((item) => ({
-          label: item,
-          value: item,
-        }));
         const selectedValues = tags.map((item) => item);
         return (
           <EditableCellCombobox
@@ -118,14 +154,18 @@ export const useDeviceGiftCardColumns = () => {
               options: tagOptions,
               classNames: "w-full text-sm",
               multiple: true,
+              allowClear: true,
               placeholder: "请选择或创建标签",
               searchAble: true,
+              createAble: true
             }}
             dataFieldName="tags"
             rowIndex={row.index}
             schema={editDeviceGiftCardSchema.shape.tags}
             table={table}
-            updateField={() => { }}
+            updateField={({ columnId, value }) =>
+              handleUpdate(row.original.id, columnId, value)
+            }
             value={selectedValues}
           />
         );

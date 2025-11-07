@@ -10,6 +10,7 @@ import type {
   DeviceGiftCard,
   GetDeviceGiftCardData,
   CreateDeviceGiftCardDto,
+  UpdateDeviceGiftCardDto,
 } from "./type";
 
 export async function listDeviceGiftCards(
@@ -49,14 +50,28 @@ export async function deleteDeviceGiftCard(id: string): Promise<void> {
   await pal.deleteDeviceGiftCard({
     path: {
       searchCriteria: id,
-    }
+    },
   });
+}
+
+export async function updateDeviceGiftCard(
+  id: string,
+  data: UpdateDeviceGiftCardDto,
+): Promise<DeviceGiftCard> {
+  const res = await pal.updateDeviceGiftCard({
+    path: {
+      searchCriteria: id,
+    },
+    body: data,
+  });
+  return toDeviceGiftCard(res.data);
 }
 
 export async function suggestDeviceGiftCardTags(): Promise<string[]> {
   const res = await pal.suggestDeviceGiftCardTags({
     query: {
       _limit: 1000,
+      _count: false,
     },
   });
   return res.data;

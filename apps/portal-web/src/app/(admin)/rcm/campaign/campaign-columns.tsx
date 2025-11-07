@@ -21,7 +21,7 @@ import { useCampaign } from "./use-campaign";
 const columnHelper = createColumnHelper<Campaign>();
 
 export const useCampaignColumns = () => {
-  const { plans, gtmLabelOptions, handleUpdateCampaign } = useCampaign();
+  const { planOptions, gtmLabelOptions, handleUpdateCampaign } = useCampaign();
 
   // 检查删除权限
   const { hasPermission: canDelete } = usePermission({
@@ -90,12 +90,6 @@ export const useCampaignColumns = () => {
         meta: { inlineEditing: true },
         size: 144,
         cell: ({ cell, row, table }) => {
-          const planId = cell.getValue();
-          const planOptions = plans.map((plan) => ({
-            label: plan.name,
-            value: plan.id,
-          }));
-
           return (
             <EditableCellCombobox
               columnId="planId"
@@ -105,7 +99,7 @@ export const useCampaignColumns = () => {
               updateField={({ columnId, value }) =>
                 handleUpdateCampaign(row.original.id, columnId, value)
               }
-              value={planId}
+              value={cell.getValue()}
               editorProps={{
                 options: planOptions,
                 searchAble: true,
@@ -190,7 +184,7 @@ export const useCampaignColumns = () => {
           ]
         : []),
     ],
-    [plans, gtmLabelOptions, handleUpdateCampaign, canDelete],
+    [planOptions, gtmLabelOptions, handleUpdateCampaign, canDelete],
   );
 
   return columns;

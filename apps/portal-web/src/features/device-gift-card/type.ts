@@ -235,3 +235,10 @@ export interface CreateDeviceGiftCardDto {
   campaignId: string;
   tags?: string[];
 }
+
+export interface UpdateDeviceGiftCardDto {
+    expireAt?: Date;
+    code?: string;
+    tags?: Array<(string)>;
+    campaignId?: string;
+};

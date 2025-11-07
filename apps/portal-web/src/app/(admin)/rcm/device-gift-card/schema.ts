@@ -18,8 +18,14 @@ export type CreateDeviceGiftCardSchemaType = z.infer<
 >;
 
 export const editDeviceGiftCardSchema = z.object({
-  code: z.string().optional(),
-  name: z.string().optional(),
+  code: z
+    .string()
+    .min(1, "请输入code")
+    .regex(
+      /^DGC[3-9A-Y]{12}$/,
+      '请输入"DGC"开头，"3456789ABCDEFGHJKMNPQRSTUVWXY"范围内的12位组合',
+    ),
+  campaignId: z.string().min(1, "请选择促销"),
   expireAt: z.date().nullable().optional(),
   tags: z.array(z.string()).optional(),
 });

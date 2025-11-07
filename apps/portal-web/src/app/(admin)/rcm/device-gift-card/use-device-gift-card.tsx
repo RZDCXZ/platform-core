@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
+import { Campaign } from "@/features/campaign";
 import { DeviceGiftCard } from "@/features/device-gift-card/type";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
@@ -12,6 +13,8 @@ interface HookProp {
   sorting?: string;
   total: number;
   deviceGiftCards: DeviceGiftCard[];
+  campaigns: Campaign[];
+  tags: string[];
 }
 
 const useHook = ({
@@ -20,6 +23,8 @@ const useHook = ({
   sorting,
   total,
   deviceGiftCards,
+  campaigns,
+  tags,
 }: HookProp) => {
   const [deviceGiftCard, setDeviceGiftCard] = useState<DeviceGiftCard | null>(
     null,
@@ -51,6 +56,24 @@ const useHook = ({
     setShowRedeemDialog(false);
   };
 
+  const campaignOptions = useMemo(
+    () =>
+      campaigns.map((item) => ({
+        label: item.name,
+        value: item.id,
+      })),
+    [campaigns],
+  );
+
+  const tagOptions = useMemo(
+    () =>
+      tags.map((item) => ({
+        label: item,
+        value: item,
+      })),
+    [tags],
+  );
+
   return {
     ...searchList,
     deviceGiftCards,
@@ -65,6 +88,8 @@ const useHook = ({
     deviceGiftCard,
     showCreateDialog,
     setShowCreateDialog,
+    campaignOptions,
+    tagOptions,
   };
 };
 

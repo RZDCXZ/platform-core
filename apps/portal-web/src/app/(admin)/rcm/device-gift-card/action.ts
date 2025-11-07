@@ -6,6 +6,8 @@ import { deviceGiftCardErrCodes } from "@/constants";
 import {
   createDeviceGiftCard,
   deleteDeviceGiftCard,
+  updateDeviceGiftCard,
+  UpdateDeviceGiftCardDto,
   type CreateDeviceGiftCardDto,
 } from "@/features/device-gift-card";
 import { redeemMembershipByCode } from "@/features/memberships";
@@ -56,6 +58,20 @@ export const deleteDeviceGiftCardAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.rcm.deviceGiftCard.delete],
+    },
+    customErrorCodes: deviceGiftCardErrCodes,
+  },
+);
+
+export const updateDeviceGiftCardAction = makeAction(
+  async (id: string, data: UpdateDeviceGiftCardDto) => {
+    const res = await updateDeviceGiftCard(id, data);
+    revalidatePath(routes.apps.rcm.deviceGiftCard.path);
+    return res;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.rcm.deviceGiftCard.edit],
     },
     customErrorCodes: deviceGiftCardErrCodes,
   },

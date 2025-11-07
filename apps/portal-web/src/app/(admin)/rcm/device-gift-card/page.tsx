@@ -1,7 +1,8 @@
 import { isArray } from "lodash";
 
 import { PageTitle } from "@/components/page-title";
-import { listDeviceGiftCards, ListDeviceGiftCardsQuery } from "@/features/device-gift-card";
+import { listCampaigns } from "@/features/campaign";
+import { listDeviceGiftCards, ListDeviceGiftCardsQuery, suggestDeviceGiftCardTags } from "@/features/device-gift-card";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
@@ -31,6 +32,8 @@ export default async function Page(props: {
   const searchParams = await props.searchParams;
 
   const deviceGiftCardsResp = await listDeviceGiftCards(toQuery(searchParams));
+  const campaignResp = await listCampaigns({ limit: 1000, count: false });
+  const tagResp = await suggestDeviceGiftCardTags();
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
@@ -47,6 +50,8 @@ export default async function Page(props: {
         ]}
       />
       <DeviceGiftCardProvider
+        campaigns={campaignResp.result ?? []}
+        tags={tagResp || []}
         deviceGiftCards={deviceGiftCardsResp.result ?? []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}

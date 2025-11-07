@@ -79,7 +79,6 @@ const useHook = ({
   return {
     ...searchList,
     campaigns,
-    plans,
     total,
     gtmLabelOptions,
     handleUpdateCampaign,
