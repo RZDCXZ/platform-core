@@ -10,9 +10,12 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { DeviceGiftCard } from "@/features/device-gift-card/type";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
+import { deleteDeviceGiftCardAction } from "./action";
 import { editDeviceGiftCardSchema } from "./schema";
 import { useDeviceGiftCard } from "./use-device-gift-card";
 
@@ -21,6 +24,27 @@ const columnHelper = createColumnHelper<DeviceGiftCard>();
 export const useDeviceGiftCardColumns = () => {
   const { showDeviceGiftCardDetail, showDeviceGiftCardRedeem } =
     useDeviceGiftCard();
+    const { confirm } = useConfirmDialog();
+    const toaster = useToast();
+
+    const handleDelete = async (deviceGiftCard: DeviceGiftCard) => {
+      try {
+        await confirm({
+          title: "确认删除",
+          description: `您即将删除设备礼品卡 ${deviceGiftCard.code}。您确定要继续吗？`,
+          onConfirm: async () => {
+            const response = await deleteDeviceGiftCardAction(deviceGiftCard.id);
+            if (response.success) {
+              toaster.success("设备礼品卡删除成功");
+            } else {
+              toaster.error(response.message || "设备礼品卡删除失败");
+            }
+          },
+        });
+      } catch {
+        toaster.error("删除失败，请重试");
+      }
+    };
 
   return [
     columnHelper.accessor("code", {
@@ -146,7 +170,8 @@ export const useDeviceGiftCardColumns = () => {
             icon: Trash2,
             className: "text-error/70! hover:bg-error/5!",
             permissions: [permissions.rcm.deviceGiftCard.delete],
-            handler: () => { },
+            hidden: (data) => !!data.sn,
+            handler: handleDelete,
           },
         ];
         return <TableActions actions={actions} data={row.original} />;

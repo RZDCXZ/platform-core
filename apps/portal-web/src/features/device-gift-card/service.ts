@@ -45,6 +45,14 @@ export async function createDeviceGiftCard(
   return toDeviceGiftCard(res.data);
 }
 
+export async function deleteDeviceGiftCard(id: string): Promise<void> {
+  await pal.deleteDeviceGiftCard({
+    path: {
+      searchCriteria: id,
+    }
+  });
+}
+
 export async function suggestDeviceGiftCardTags(): Promise<string[]> {
   const res = await pal.suggestDeviceGiftCardTags({
     query: {
