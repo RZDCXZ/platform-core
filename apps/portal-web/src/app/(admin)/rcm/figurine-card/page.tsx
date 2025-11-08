@@ -3,41 +3,19 @@ import { isArray } from "lodash";
 import { PageTitle } from "@/components/page-title";
 import { listCharacters } from "@/features/character";
 import { listFigurinesCard } from "@/features/figurine-card";
-import { ListFigurinesCardQuery } from "@/features/figurine-card/types";
-import { parsePaginationParams, parseTimeRange } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
 
 import { CreateFigurineCardDialog } from "./create-figurine-card-dialog";
 import { FigurineCardSearchBar } from "./figurine-card-search";
 import { FigurineCardTable } from "./figurine-card-table";
+import { toQuery } from "./helper";
 import { FigurineCardProvider } from "./use-figurine-card";
 
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "兑换卡管理 - F 卡管理 - Portal",
-};
-
-const toQuery = (searchParams: SearchParamsType): ListFigurinesCardQuery => {
-  const { limit, offset } = parsePaginationParams({
-    ...searchParams,
-    pageSize: searchParams.pageSize || "10",
-  });
-
-  const timeParams = parseTimeRange(searchParams);
-  const restParams = Object.fromEntries(
-    Object.entries(searchParams).filter(
-      ([key]) => !/(\.start|\.end)$/.test(key),
-    ),
-  );
-  return {
-    offset,
-    limit,
-    sort: "-createAt",
-    ...restParams,
-    ...timeParams,
-  };
 };
 
 export default async function Page(props: {

@@ -51,7 +51,8 @@ export const useFigurineCardColumns = () => {
         );
       },
     }),
-    columnHelper.accessor("figurineAsset", {
+    columnHelper.accessor((row) => row.figurine.name || "", {
+      id: "figurineAsset",
       header: "小塑像形象",
       cell: ({ row }) => {
         if (row.original.figurineAsset?.url) {
@@ -77,19 +78,22 @@ export const useFigurineCardColumns = () => {
         <span className="font-mono">{row.original.useBy || "--"}</span>
       ),
     }),
-    columnHelper.accessor("useAt", {
+    columnHelper.accessor((row) => row.useAt ? ymdhms(row.useAt) : "", {
+      id: "useAt",
       header: "兑换时间",
       enableSorting: true,
       cell: ({ row }) =>
         row.original?.useAt ? ymdhms(row.original.useAt) : "--",
     }),
-    columnHelper.accessor("createAt", {
+    columnHelper.accessor((row) => row.createAt ? ymdhms(row.createAt) : "", {
+      id: "createAt",
       header: "创建时间",
       enableSorting: true,
       cell: ({ row }) =>
         row.original?.createAt ? ymdhms(row.original.createAt) : "--",
     }),
-    columnHelper.accessor("updateAt", {
+    columnHelper.accessor((row) => row.updateAt ? ymdhms(row.updateAt) : "", {
+      id: "updateAt",
       header: "更新时间",
       enableSorting: true,
       cell: ({ row }) =>
