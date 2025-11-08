@@ -1,5 +1,5 @@
 import { PageTitle } from "@/components/page-title";
-import { listCampaigns } from "@/features/campaign";
+import { listCampaigns, suggestGtmLabels } from "@/features/campaign";
 import { listPlans } from "@/features/plan";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
@@ -22,13 +22,14 @@ async function CampaignListPage(props: {
   const searchParams = await props.searchParams;
 
   // 获取数据
-  const [campaignsResp, plansResp] = await Promise.all([
+  const [campaignsResp, plansResp, labelsResp] = await Promise.all([
     listCampaigns(toQuery(searchParams)),
     listPlans({
       limit: 1000,
       channels: ["DEVICE_GIFT_CARD"],
       sort: "-createAt",
     }),
+    suggestGtmLabels(),
   ]);
 
   return (
@@ -43,6 +44,7 @@ async function CampaignListPage(props: {
       <CampaignProvider
         campaigns={campaignsResp.result || []}
         plans={plansResp.result || []}
+        labels={labelsResp || []}
         total={campaignsResp.total || 0}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}

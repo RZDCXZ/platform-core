@@ -142,6 +142,7 @@ export const useDeviceGiftCardColumns = () => {
               allowClear: false,
               placeholder: "请选择时间",
               showTime: true,
+              showIcon: false
             }}
           />
         ),

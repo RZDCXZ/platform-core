@@ -3,8 +3,8 @@
 import { revalidatePath } from "next/cache";
 
 import { campaignErrCodes } from "@/constants";
-import type { CreateCampaignDto } from "@/features/campaign";
-import { createCampaign, deleteCampaign } from "@/features/campaign/service";
+import type { CreateCampaignDto, UpdateCampaignDto } from "@/features/campaign";
+import { createCampaign, deleteCampaign, updateCampaign } from "@/features/campaign/service";
 import { listDeviceGiftCards } from "@/features/device-gift-card";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
@@ -46,6 +46,19 @@ export const deleteCampaignAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.rcm.campaign.delete],
+    },
+  },
+);
+
+export const updateCampaignAction = makeAction(
+  async (id: string, dto: UpdateCampaignDto) => {
+    const updated = await updateCampaign(id, dto);
+    revalidatePath(routes.apps.rcm.campaign.path, "layout");
+    return updated;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.rcm.campaign.edit],
     },
   },
 );

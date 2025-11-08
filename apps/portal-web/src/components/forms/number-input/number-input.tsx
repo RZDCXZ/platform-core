@@ -114,16 +114,18 @@ export function NumberInput({
 
   return (
     <div
-      className={cn("flex items-stretch rounded", classNames?.wrapper, {
-        "bg-muted": disabled,
-      })}
+      className={cn(
+        "flex h-9 items-center rounded-lg border-[0.5px] bg-transparent px-3 py-2 text-sm",
+        disabled && "cursor-not-allowed opacity-50",
+        classNames?.wrapper,
+      )}
       ref={containerRef}
     >
       {startIcon}
       <Input
         {...props}
         className={cn(
-          "outline-hidden ring-0! placeholder:text-placeholder! w-full transition-all focus:outline-0",
+          "outline-hidden placeholder:text-placeholder! flex-1 border-0 p-0 shadow-none focus-visible:ring-0",
           classNames?.input,
         )}
         disabled={disabled}

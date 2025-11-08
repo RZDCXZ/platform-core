@@ -18,14 +18,14 @@ import { usePermission } from "@/hooks/use-permission";
 import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
-import { deleteCampaignAction, listDeviceGiftCardByCampaignId } from "./action";
+import { deleteCampaignAction, listDeviceGiftCardByCampaignId, updateCampaignAction } from "./action";
 import { editCampaignSchema } from "./schema";
 import { useCampaign } from "./use-campaign";
 
 const columnHelper = createColumnHelper<Campaign>();
 
 export const useCampaignColumns = () => {
-  const { planOptions, gtmLabelOptions, handleUpdateCampaign } = useCampaign();
+  const { planOptions, gtmLabelOptions } = useCampaign();
   const { confirm } = useConfirmDialog();
   const toaster = useToast();
 
@@ -66,6 +66,25 @@ export const useCampaignColumns = () => {
     [confirm, toaster],
   );
 
+    const handleUpdate = useCallback(async (
+      campaignId: string,
+      columnId: string,
+      value: unknown,
+    ) => {
+      try {
+        const response = await updateCampaignAction(campaignId, {
+          [columnId]: value,
+        });
+        if (response.success) {
+          toaster.success("促销列表更新成功");
+        } else {
+          toaster.error(response.message || "促销列表更新失败");
+        }
+      } catch {
+        toaster.error("更新失败，请重试");
+      }
+    }, [toaster]);
+
   const columns = useMemo(
     () => [
       // 促销名
@@ -81,7 +100,7 @@ export const useCampaignColumns = () => {
             schema={editCampaignSchema.shape.name}
             table={table}
             updateField={({ columnId, value }) =>
-              handleUpdateCampaign(row.original.id, columnId, value)
+              handleUpdate(row.original.id, columnId, value)
             }
             value={cell.getValue()}
           />
@@ -94,9 +113,7 @@ export const useCampaignColumns = () => {
         header: "GTM标记",
         meta: { inlineEditing: true },
         size: 304,
-        cell: ({ cell, row, table }) => {
-          const labels = cell.getValue() || [];
-
+        cell: ({ row, table }) => {
           return (
             <EditableCellCombobox
               columnId="gtmLabels"
@@ -104,9 +121,9 @@ export const useCampaignColumns = () => {
               schema={editCampaignSchema.shape.gtmLabels}
               table={table}
               updateField={({ columnId, value }) =>
-                handleUpdateCampaign(row.original.id, columnId, value)
+                handleUpdate(row.original.id, columnId, value)
               }
-              value={labels}
+              value={row.original.gtmLabels || []}
               editorProps={{
                 options: gtmLabelOptions,
                 multiple: true,
@@ -139,13 +156,12 @@ export const useCampaignColumns = () => {
                 schema={editCampaignSchema.shape.planId}
                 table={table}
                 updateField={({ columnId, value }) =>
-                  handleUpdateCampaign(row.original.id, columnId, value)
+                  handleUpdate(row.original.id, columnId, value)
                 }
                 value={row.original.freePlan.id}
                 editorProps={{
                   options: planOptions,
                   searchAble: true,
-                  allowClear: true,
                   placeholder: "请选择套餐",
                 }}
               />
@@ -167,7 +183,7 @@ export const useCampaignColumns = () => {
             schema={editCampaignSchema.shape.quantity}
             table={table}
             updateField={({ columnId, value }) =>
-              handleUpdateCampaign(row.original.id, columnId, Number(value))
+              handleUpdate(row.original.id, columnId, Number(value))
             }
             value={row.original.freePlan.quantity}
             onlyNumber
@@ -182,7 +198,7 @@ export const useCampaignColumns = () => {
           id: "expireAt",
           header: "兑换截止时间",
           meta: { inlineEditing: true },
-          size: 184,
+          size: 100,
           enableSorting: true,
           cell: ({ cell, row, table }) => (
             <EditableCellDatePicker
@@ -191,13 +207,14 @@ export const useCampaignColumns = () => {
               schema={editCampaignSchema.shape.expireAt}
               table={table}
               updateField={({ columnId, value }) =>
-                handleUpdateCampaign(row.original.id, columnId, value)
+                handleUpdate(row.original.id, columnId, value)
               }
               value={cell.getValue()}
               editorProps={{
                 allowClear: false,
                 placeholder: "请选择时间",
                 showTime: true,
+                showIcon: false
               }}
             />
           ),
@@ -228,13 +245,7 @@ export const useCampaignColumns = () => {
           ]
         : []),
     ],
-    [
-      canDelete,
-      handleUpdateCampaign,
-      gtmLabelOptions,
-      planOptions,
-      handleDelete,
-    ],
+    [canDelete, gtmLabelOptions, planOptions, handleDelete, handleUpdate],
   );
 
   return columns;

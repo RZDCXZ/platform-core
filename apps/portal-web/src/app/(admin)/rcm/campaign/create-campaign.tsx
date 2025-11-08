@@ -4,6 +4,7 @@ import { useFormDialog, FormDialog } from "@/components/dialog/form-dialog";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormDatePicker } from "@/components/forms/date-picker";
 import { FormInput } from "@/components/forms/input";
+import { FormNumberInput } from "@/components/forms/number-input";
 import dayjs from "@/dayjs-config";
 
 import { createCampaignAction } from "./action";
@@ -80,15 +81,11 @@ export function CreateCampaignModal() {
         searchAble
       />
 
-      <FormInput
+      <FormNumberInput
         control={form.control}
-        classNames={{
-          wrapper: "border-[1px]",
-        }}
         name="quantity"
-        type="number"
-        min="1"
-        step="1"
+        min={1}
+        step={1}
         placeholder="请输入"
         label="数量"
         labelTooltip="若套餐类型为订阅，那么连续到期后续订 n 个周期；若套餐类型为单次，则直接创建 n 个订单"

@@ -4,7 +4,12 @@ import { pal } from "@/lib/sdk";
 import type { IResponsePaginated } from "@/types/actions";
 
 import { toCampaign } from "./dto";
-import { Campaign, CreateCampaignDto, ListCampaignQuery } from "./type";
+import {
+  Campaign,
+  CreateCampaignDto,
+  ListCampaignQuery,
+  UpdateCampaignDto,
+} from "./type";
 
 export async function listCampaigns(
   query: ListCampaignQuery = {},
@@ -32,10 +37,19 @@ export async function createCampaign(
   return toCampaign(res.data);
 }
 
+export async function updateCampaign(
+  id: string,
+  dto: UpdateCampaignDto,
+): Promise<Campaign> {
+  const res = await pal.updateCampaign({ path: { campaignId: id }, body: dto });
+  return toCampaign(res.data);
+}
+
 export async function suggestGtmLabels(): Promise<string[]> {
   const res = await pal.suggestGtmLabels({
     query: {
       _limit: 1000,
+      _count: false
     },
   });
   return res.data;

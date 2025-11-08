@@ -11,6 +11,7 @@ import { searchCampaignSchema, type SearchCampaignSchemaType } from "./schema";
 
 interface HookProp {
   campaigns: Campaign[];
+  labels: string[];
   plans: Plan[];
   total: number;
   pageSize: number;
@@ -21,6 +22,7 @@ interface HookProp {
 const useHook = ({
   campaigns,
   plans,
+  labels,
   pageSize,
   pageIndex,
   sorting,
@@ -43,29 +45,11 @@ const useHook = ({
 
   // GTM 标签选项
   const gtmLabelOptions = useMemo(() => {
-    const labelSet = new Set<string>();
-    campaigns.forEach((campaign) => {
-      campaign.gtmLabels?.forEach((label) => {
-        labelSet.add(label);
-      });
-    });
-    return Array.from(labelSet).map((label) => ({
+    return labels.map((label) => ({
       label,
       value: label,
     }));
-  }, [campaigns]);
-
-  // 更新函数
-  const handleUpdateCampaign = async (
-    id: string,
-    field: string,
-    value: unknown,
-  ) => {
-    // TODO: 实现更新促销功能
-    void id;
-    void field;
-    void value;
-  };
+  }, [labels]);
 
   const planOptions = useMemo(
     () =>
@@ -81,7 +65,6 @@ const useHook = ({
     campaigns,
     total,
     gtmLabelOptions,
-    handleUpdateCampaign,
     showCreateModal,
     setShowCreateModal,
     planOptions,
