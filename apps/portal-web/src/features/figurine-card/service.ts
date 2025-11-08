@@ -56,3 +56,11 @@ export async function createFigurineCard(
   });
   return toFigurineCard(res.data);
 }
+
+export async function deleteFigurineCard(id: string): Promise<void> {
+  await pal.deleteFigurineCard({
+    path: {
+      searchCriteria: id,
+    },
+  });
+}
