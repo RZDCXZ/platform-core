@@ -1,7 +1,7 @@
 "use client";
 
 import { Trash2 } from "lucide-react";
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 
 import {
   createColumnHelper,
@@ -11,10 +11,13 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { type Campaign } from "@/features/campaign";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
+import { deleteCampaignAction, listDeviceGiftCardByCampaignId } from "./action";
 import { editCampaignSchema } from "./schema";
 import { useCampaign } from "./use-campaign";
 
@@ -22,11 +25,45 @@ const columnHelper = createColumnHelper<Campaign>();
 
 export const useCampaignColumns = () => {
   const { planOptions, gtmLabelOptions, handleUpdateCampaign } = useCampaign();
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
 
   // 检查删除权限
   const { hasPermission: canDelete } = usePermission({
     requiredPermissions: [permissions.rcm.campaign.delete],
   });
+
+  const handleDelete = useCallback(
+    async (campaign: Campaign) => {
+      await confirm({
+        title: "确认删除",
+        description: `您即将删除促销 ${campaign.name}。`,
+        onConfirm: async () => {
+          try {
+            // 检查是否可以删除
+            const dgc = await listDeviceGiftCardByCampaignId(campaign.id);
+            const canDelete = dgc.data?.result.length === 0;
+
+            if (!canDelete) {
+              toaster.error("促销下已有设备礼品卡，不可删除");
+              return;
+            }
+
+            // 执行删除
+            const response = await deleteCampaignAction(campaign.id);
+            if (response.success) {
+              toaster.success("促销删除成功");
+            } else {
+              toaster.error(response.message || "促销删除失败");
+            }
+          } catch {
+            toaster.error("删除失败，请重试");
+          }
+        },
+      });
+    },
+    [confirm, toaster],
+  );
 
   const columns = useMemo(
     () => [
@@ -172,9 +209,7 @@ export const useCampaignColumns = () => {
                     label: "删除",
                     icon: Trash2,
                     permissions: [permissions.rcm.campaign.delete],
-                    handler: () => {
-                      // TODO: 实现删除功能
-                    },
+                    handler: handleDelete,
                     className: "text-error hover:text-error",
                   },
                 ];
@@ -184,7 +219,13 @@ export const useCampaignColumns = () => {
           ]
         : []),
     ],
-    [planOptions, gtmLabelOptions, handleUpdateCampaign, canDelete],
+    [
+      canDelete,
+      handleUpdateCampaign,
+      gtmLabelOptions,
+      planOptions,
+      handleDelete,
+    ],
   );
 
   return columns;

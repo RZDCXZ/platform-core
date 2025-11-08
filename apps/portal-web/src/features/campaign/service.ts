@@ -40,3 +40,7 @@ export async function suggestGtmLabels(): Promise<string[]> {
   });
   return res.data;
 }
+
+export async function deleteCampaign(campaignId: string): Promise<void> {
+  await pal.deleteCampaign({ path: { campaignId } });
+}

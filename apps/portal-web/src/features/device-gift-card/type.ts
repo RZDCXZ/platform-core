@@ -4,6 +4,7 @@ export interface ListDeviceGiftCardsQuery {
   _limit?: number;
   _offset?: number;
   _sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
+  _count?: boolean;
   campaignId?: string;
   code?: string;
   expireAt_gt?: Date;

@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 
 import { campaignErrCodes } from "@/constants";
 import type { CreateCampaignDto } from "@/features/campaign";
-import { createCampaign } from "@/features/campaign/service";
+import { createCampaign, deleteCampaign } from "@/features/campaign/service";
+import { listDeviceGiftCards } from "@/features/device-gift-card";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
@@ -19,5 +20,32 @@ export const createCampaignAction = makeAction(
       requiredPermissions: [permissions.rcm.campaign.create],
     },
     customErrorCodes: campaignErrCodes,
+  },
+);
+
+export const listDeviceGiftCardByCampaignId = makeAction(
+  async (campaignId: string) => {
+    const res = await listDeviceGiftCards({
+      campaignId,
+      _limit: 1,
+      _count: false,
+    });
+    return res;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.rcm.campaign.delete],
+    },
+  },
+);
+
+export const deleteCampaignAction = makeAction(
+  async (campaignId: string) => {
+    await deleteCampaign(campaignId);
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.rcm.campaign.delete],
+    },
   },
 );
