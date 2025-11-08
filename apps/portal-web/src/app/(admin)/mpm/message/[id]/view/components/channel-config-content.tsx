@@ -4,7 +4,7 @@ import { ContentModal } from "@/app/(admin)/mpm/components/content-modal";
 import { ContentRenderer } from "@/app/(admin)/mpm/components/content-renderer";
 import { DescriptionItem } from "@/components/description";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { type Message } from "@/features/message";
+import { type Message } from "@/features/push/message";
 
 interface ChannelConfigContentProps {
   channelConfig: Message["channelConfig"];

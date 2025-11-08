@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import type { Message } from "@/features/message";
+import type { Message } from "@/features/push/message";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 

@@ -1,4 +1,4 @@
-import { Asset } from "../character";
+import { Asset } from "../common/media-asset";
 import { Figurine } from "../figurine/types";
 
 export type FigurineCardGenRecordStatus = "DOING" | "DONE" | "ERROR";

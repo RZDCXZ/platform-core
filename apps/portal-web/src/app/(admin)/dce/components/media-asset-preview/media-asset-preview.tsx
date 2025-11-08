@@ -1,5 +1,5 @@
 import { FilePreview } from "@/components/file-preview";
-import { MediaAssets } from "@/features/character/types";
+import { MediaAssets } from "@/features/common/media-asset";
 
 interface MediaAssetPreviewProps {
   assets?: MediaAssets;

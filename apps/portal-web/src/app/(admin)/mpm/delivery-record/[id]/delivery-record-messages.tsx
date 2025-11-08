@@ -7,7 +7,7 @@ import { ContentModal } from "@/app/(admin)/mpm/components/content-modal";
 import { ContentRenderer } from "@/app/(admin)/mpm/components/content-renderer";
 import { DescriptionItem } from "@/components/description";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { DeliveryRecord } from "@/features/delivery-record";
+import { DeliveryRecord } from "@/features/push/delivery-record";
 
 interface DeliveryRecordMessagesProps {
   deliveryRecord: DeliveryRecord;

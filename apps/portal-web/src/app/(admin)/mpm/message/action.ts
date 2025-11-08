@@ -3,19 +3,19 @@
 import { revalidatePath } from "next/cache";
 
 import { messageErrCodes } from "@/constants";
+import { getPortalPushConfig } from "@/features/portal-website-config";
 import type {
   CreateMessageDto,
   UpdateMessageDto,
   ListMessagesQuery,
-} from "@/features/message";
+} from "@/features/push/message";
 import {
   listMessages,
   getMessage,
   createMessage,
   updateMessage,
   deleteMessage,
-} from "@/features/message";
-import { getPortalPushConfig } from "@/features/portal-website-config";
+} from "@/features/push/message";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 

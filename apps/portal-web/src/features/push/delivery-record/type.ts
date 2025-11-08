@@ -1,10 +1,5 @@
-export type ChannelType =
-  | "SMS"
-  | "MKTSMS"
-  | "EMAIL"
-  | "MKTEMAIL"
-  | "APPPUSH"
-  | "INSITE";
+import { ChannelType, Message } from "../message";
+import { PushProject } from "../project";
 
 export interface ListDeliveryRecordQuery {
   count?: boolean;
@@ -25,7 +20,7 @@ export interface ListDeliveryRecordQuery {
     | "-retryAt"
     | "status"
     | "-status";
-  channelType?: Array<ChannelType>;
+  channelType?: ChannelType[];
   createAt_gt?: Date;
   createAt_gte?: Date;
   createAt_lt?: Date;
@@ -78,133 +73,6 @@ export type DeliveryRecordStatus =
   | "REVOKED"
   | "EXPIRED";
 
-export type ProjectStatus = "ENABLED" | "DISABLED";
-
-export interface Project {
-  status: ProjectStatus;
-  id: string;
-  createAt?: Date;
-  updateAt?: Date;
-  createBy?: string;
-  updateBy?: string;
-  deleteAt?: Date;
-  deleteBy?: string;
-  key: string;
-  name: string;
-  description?: string;
-  icon?: string;
-  bundleId?: string;
-}
-
-export interface SmsMsgChannelConfig {
-  channelType: ChannelType;
-  language: string;
-  smsTemplateId: string;
-  signatureId: string;
-}
-
-export interface MktSmsMsgChannelConfig {
-  channelType: ChannelType;
-  language: string;
-  smsTemplateId: string;
-  signatureId: string;
-}
-
-export interface EmailAttachment {
-  filename: string;
-  href: string;
-  contentType?: string;
-  size?: number;
-}
-
-export interface EmailMsgChannelConfig {
-  channelType: ChannelType;
-  language: string;
-  title: string;
-  content: string;
-  attachments?: Array<EmailAttachment>;
-  fromName?: string;
-  replyTo?: string;
-}
-
-export interface MktEmailMsgChannelConfig {
-  channelType: ChannelType;
-  language: string;
-  title: string;
-  content: string;
-  attachments?: Array<EmailAttachment>;
-  fromName?: string;
-  replyTo?: string;
-}
-
-export type AppActionType = "url" | "internal";
-
-export interface AppMsgChannelConfig {
-  channelType: ChannelType;
-  language: string;
-  action?: AppActionType;
-  title: string;
-  content: string;
-  badge?: number;
-  actionContent?: string;
-}
-
-export interface InSiteMsgChannelConfig {
-  channelType: ChannelType;
-  language: string;
-  action?: AppActionType;
-  title: string;
-  content?: string;
-  html?: string;
-  markdown?: string;
-  actionContent?: string;
-}
-
-export type MessageStatus =
-  | "DRAFT"
-  | "PENDING"
-  | "SENDING"
-  | "SENT"
-  | "FAILED"
-  | "REVOKED"
-  | "EXPIRED"
-  | "DELETED";
-
-export interface StatusSummary {
-  recipientCount: number;
-  sentCount: number;
-  deliveredCount: number;
-  readCount: number;
-  failedCount: number;
-}
-
-export interface Message {
-  channelConfig: Array<
-    | SmsMsgChannelConfig
-    | MktSmsMsgChannelConfig
-    | EmailMsgChannelConfig
-    | MktEmailMsgChannelConfig
-    | AppMsgChannelConfig
-    | InSiteMsgChannelConfig
-  >;
-  messageStatus: MessageStatus;
-  id: string;
-  createAt?: Date;
-  updateAt?: Date;
-  createBy?: string;
-  updateBy?: string;
-  deleteAt?: Date;
-  deleteBy?: string;
-  project: Project;
-  title: string;
-  tags?: Array<string>;
-  recipient?: Array<string>;
-  statusSummary?: StatusSummary;
-  expiresAt?: Date;
-  scheduledAt?: Date;
-  jobId?: string;
-}
-
 export interface Recipient {
   phone?: string;
   id: string;
@@ -215,7 +83,7 @@ export interface Recipient {
   deleteAt?: Date;
   deleteBy?: string;
   userId: string;
-  project: Project;
+  project: PushProject;
   email?: string;
   lang?: Array<string>;
 }
@@ -230,7 +98,7 @@ export interface DeliveryRecord {
   updateBy?: string;
   deleteAt?: Date;
   deleteBy?: string;
-  project: Project;
+  project: PushProject;
   message: Message;
   recipient: Recipient;
   provider?: Provider;
@@ -319,7 +187,7 @@ export interface Provider {
   updateBy?: string;
   deleteAt?: Date;
   deleteBy?: string;
-  project: Project;
+  project: PushProject;
   name: string;
   key: string;
   channelConfig?: ChannelConfig;

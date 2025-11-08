@@ -10,11 +10,11 @@ import {
   type TableAction,
 } from "@/components/data-table";
 import { SmartTagList } from "@/components/smart-tag-list";
-import type { DeliveryRecord } from "@/features/delivery-record";
+import type { DeliveryRecord } from "@/features/push/delivery-record";
 import {
-  toChannelTypeText,
   toDeliveryRecordStatusText,
-} from "@/features/delivery-record/dto";
+} from "@/features/push/delivery-record";
+import { toChannelTypeText } from "@/features/push/message";
 import { permissions, routes } from "@/lib/route";
 
 const columnHelper = createColumnHelper<DeliveryRecord>();

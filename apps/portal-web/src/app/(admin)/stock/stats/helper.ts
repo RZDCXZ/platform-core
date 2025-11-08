@@ -2,7 +2,9 @@ import { isArray } from "lodash";
 import { parse } from "qs";
 
 import dayjs from "@/dayjs-config";
-import type { DeviceMfr, DeviceSeller, DeviceSeries } from "@/features/device";
+import { DeviceMfr } from "@/features/device-mfr";
+import { DeviceSeller } from "@/features/device-seller";
+import { DeviceSeries } from "@/features/device-series";
 import type { StockTimelineQuery } from "@/features/stock";
 import { generateQueryString } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";

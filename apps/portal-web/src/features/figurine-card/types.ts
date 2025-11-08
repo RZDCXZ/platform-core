@@ -1,4 +1,4 @@
-import { type Asset } from "../character";
+import { Asset } from "../common/media-asset";
 import { Figurine } from "../figurine/types";
 
 export type FigurineCard = {

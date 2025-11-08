@@ -1,8 +1,7 @@
 import { isArray } from "lodash";
 
 import { PageTitle } from "@/components/page-title";
-import type { Character } from "@/features/character";
-import type { ListCharacterWithAccessPolicyQuery } from "@/features/chat-topics";
+import type { Character, ListCharacterWithAccessPolicyQuery } from "@/features/character";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";

@@ -7,12 +7,10 @@ import type {
   CharacterWithResourcePolicy,
   ListCharacterWithResourcePolicyQuery,
   ListTagsQuery,
-  ListTunedLlmQuery,
 } from "@/features/character";
 import {
   listCharactersWithResourcePolicy,
   listTags,
-  listTunedLlm,
 } from "@/features/character";
 import { ShelfStatus } from "@/features/common/shelf";
 import { getPartner } from "@/features/partner";
@@ -20,6 +18,7 @@ import {
   createResourcePolicy,
   deleteResourcePolicy,
 } from "@/features/resource-policy";
+import { listTunedLlm, ListTunedLlmQuery } from "@/features/tuned-llm";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 

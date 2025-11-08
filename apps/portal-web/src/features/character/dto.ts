@@ -1,10 +1,10 @@
+import { Gender } from "../common/gender";
 import { toLabel } from "../label";
 
-import type { Character, Gender, Tag, TunedLLM } from "./types";
+import type { Character, Tag } from "./types";
 import type {
   Character as BaseCharacter,
   Tag as BaseTag,
-  TunedLLM as BaseTunedLLM,
   CharacterType,
 } from "@haivivi/pal-sdk-ts-fetch";
 
@@ -32,22 +32,6 @@ export function toTag(tag: BaseTag): Tag {
     updateAt: tag.updateAt,
     createBy: tag.createBy,
     updateBy: tag.updateBy,
-  };
-}
-
-export function toTunedLLM(tunedLLM: BaseTunedLLM): TunedLLM {
-  return {
-    secrets: tunedLLM.secrets,
-    name: tunedLLM.name,
-    key: tunedLLM.key,
-    llm: tunedLLM.llm,
-    driver: tunedLLM.driver,
-    parameter: tunedLLM.parameter,
-    id: tunedLLM.id,
-    createAt: tunedLLM.createAt,
-    updateAt: tunedLLM.updateAt,
-    createBy: tunedLLM.createBy,
-    updateBy: tunedLLM.updateBy,
   };
 }
 

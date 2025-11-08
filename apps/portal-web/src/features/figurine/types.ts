@@ -1,4 +1,6 @@
-import { type MediaAssets, type Character } from "@/features/character";
+import { type Character } from "@/features/character";
+
+import { MediaAssets } from "../common/media-asset";
 
 export interface Figurine {
   id: string;

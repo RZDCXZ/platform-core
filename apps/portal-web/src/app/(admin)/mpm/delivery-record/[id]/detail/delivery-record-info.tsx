@@ -8,8 +8,8 @@ import { Badge } from "@/components/ui/badge";
 import {
   DeliveryRecord,
   toDeliveryRecordStatusText,
-} from "@/features/delivery-record";
-import { toChannelTypeText } from "@/features/message";
+} from "@/features/push/delivery-record";
+import { toChannelTypeText } from "@/features/push/message";
 
 interface DeliveryRecordInfoProps {
   deliveryRecord: DeliveryRecord;

@@ -1,7 +1,7 @@
 import { isArray } from "lodash";
 
 import { PageTitle } from "@/components/page-title";
-import type { ListMessagesQuery } from "@/features/message";
+import type { ListMessagesQuery } from "@/features/push/message";
 import {
   parsePaginationParams,
   parseTimeRange,

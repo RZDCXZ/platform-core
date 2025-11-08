@@ -2,8 +2,10 @@
 
 import { useMemo, useState } from "react";
 
-import { DeviceMfr, DeviceSeller, DeviceSeries } from "@/features/device";
 import { DeviceGenRecord } from "@/features/device-gen-record";
+import { DeviceMfr } from "@/features/device-mfr";
+import { DeviceSeller } from "@/features/device-seller";
+import { DeviceSeries } from "@/features/device-series";
 import { Product } from "@/features/product";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";

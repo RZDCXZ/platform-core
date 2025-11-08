@@ -2,7 +2,7 @@
 
 import { type Table } from "@tanstack/react-table";
 
-import { type DeliveryRecord } from "@/features/delivery-record";
+import { type DeliveryRecord } from "@/features/push/delivery-record";
 
 interface DeliveryRecordTableToolbarProps {
   table?: Table<DeliveryRecord>;

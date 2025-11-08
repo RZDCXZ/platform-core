@@ -38,9 +38,9 @@ import { cn } from "@/lib/utils";
 
 import { getScopeDisplay } from "../dto";
 
-import type { AccessPolicy, ScopeLevel } from "../types";
+import type { AccessPolicy, ApScopeLevel } from "../types";
 
-const scopeLevelOptions: { label: string; value: ScopeLevel }[] = [
+const scopeLevelOptions: { label: string; value: ApScopeLevel }[] = [
   { label: "域名", value: "USER_SCOPE" },
   { label: "用户", value: "USER" },
   { label: "虚拟设备", value: "VIRTUAL_DEVICE" },
@@ -62,7 +62,7 @@ type ScopeResponse<T = unknown> = {
 };
 
 type ScopeConfigType = {
-  [K in ScopeLevel]?: {
+  [K in ApScopeLevel]?: {
     fetchFn: (query: ScopeQuery) => Promise<ScopeResponse>;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里无法确定类型
     transform: (item: any) => AsyncOption;
@@ -196,7 +196,7 @@ const scopeConfig: ScopeConfigType = {
  * 使用异步选项 hook 加载 scope 数据
  */
 function useScopeAsyncOptions(
-  scopeLevel?: ScopeLevel,
+  scopeLevel?: ApScopeLevel,
   defaultOptions?: AsyncOption[],
 ) {
   const config = scopeLevel ? scopeConfig[scopeLevel] : undefined;
@@ -258,11 +258,11 @@ export function FormScopesSelect<T extends FieldValues>({
       : [];
 
   const asyncOptions = useScopeAsyncOptions(
-    isValidScopeLevel ? (rawLevel as ScopeLevel) : undefined,
+    isValidScopeLevel ? (rawLevel as ApScopeLevel) : undefined,
     defaultOptions,
   );
 
-  const handleScopeLevelChange = (value?: ScopeLevel) => {
+  const handleScopeLevelChange = (value?: ApScopeLevel) => {
     setValue(scopesField, (value ? [value] : []) as PathValue<T, Path<T>>);
   };
 
@@ -291,7 +291,7 @@ export function FormScopesSelect<T extends FieldValues>({
           <ControlledCombobox
             options={scopeLevelOptions}
             value={isValidScopeLevel ? rawLevel : undefined}
-            onChange={(value) => handleScopeLevelChange(value as ScopeLevel)}
+            onChange={(value) => handleScopeLevelChange(value as ApScopeLevel)}
             placeholder="范围类型"
             allowClear
             classNames="w-20 border-0 p-0 text-xs"
@@ -336,7 +336,7 @@ export function FormScopeSelect<T extends FieldValues>({
   policy,
 }: FormScopeSelectProps<T>) {
   const scopeLevel = useWatch({ control, name: scopeLevelField }) as
-    | ScopeLevel
+    | ApScopeLevel
     | undefined;
   const scopeValue = useWatch({ control, name: scopeField }) as
     | string

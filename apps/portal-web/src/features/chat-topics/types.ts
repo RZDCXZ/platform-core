@@ -1,34 +1,9 @@
 import type { AccessPolicy } from "@/features/access-policy";
-import { type ListCharactersQuery } from "@/features/character";
 import { ShelfStatus } from "@/features/common/shelf";
 import { Label } from "@/features/label";
 
-export interface TunedLLM {
-  secrets: string;
-  name: string;
-  key: string;
-  llm: string;
-  driver: string;
-  parameter: string;
-  id: string;
-  createAt?: Date;
-  updateAt?: Date;
-  createBy?: string;
-  updateBy?: string;
-}
-
-export interface Asset {
-  mimeType?: string;
-  url?: string;
-  settings?: string;
-}
-
-export interface MediaAssets {
-  image?: Asset;
-  mp4?: Asset;
-  riv?: Asset;
-  gif?: Asset;
-}
+import { MediaAssets } from "../common/media-asset";
+import { TunedLLM } from "../tuned-llm";
 
 export interface ChatTopicMediaAssets {
   avatar?: MediaAssets;
@@ -101,9 +76,4 @@ export interface ListChatTopicWithAccessPolicyQuery extends ListChatTopicQuery {
 export interface ChatTopicWithAccessPolicy extends ChatTopic {
   accessPolicy?: AccessPolicy;
 }
-export interface ListCharacterWithAccessPolicyQuery
-  extends ListCharactersQuery {
-  scope?: string[];
-  chatTopicIds?: string[]; // 已配置聊天主题
-  voiceIds?: string[]; // 已配置声音
-}
+

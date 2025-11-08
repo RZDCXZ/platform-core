@@ -1,6 +1,4 @@
-import { channelTypeOptions } from "../message";
-
-import type { ChannelType, DeliveryRecord, DeliveryRecordStatus } from "./type";
+import type { DeliveryRecord, DeliveryRecordStatus } from "./type";
 import type { DeliveryRecord as BaseDeliveryRecord } from "@haivivi/push-sdk-ts-fetch";
 
 export function toDeliveryRecord(
@@ -32,14 +30,6 @@ export function toDeliveryRecord(
     jobId: deliveryRecord.jobId,
   };
 }
-
-// 渠道类型文本转换
-export const toChannelTypeText = (channelType: ChannelType) => {
-  return (
-    channelTypeOptions.find((option) => option.value === channelType)?.text ||
-    "--"
-  );
-};
 
 export const deliveryRecordStatusOptions = [
   { value: "PENDING", text: "待发送" },

@@ -11,8 +11,6 @@ import {
 } from "@/features/access-policy";
 import {
   listCharacters,
-  listTunedLlm,
-  type ListTunedLlmQuery,
 } from "@/features/character";
 import type {
   CreatePodcastDto,
@@ -27,6 +25,7 @@ import {
   podcastSwitchTtsModel,
   updatePodcast,
 } from "@/features/podcast";
+import { listTunedLlm, ListTunedLlmQuery } from "@/features/tuned-llm";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 

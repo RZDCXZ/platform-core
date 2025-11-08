@@ -5,11 +5,12 @@ import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { type CreateAccessPolicyDto } from "@/features/access-policy";
-import { type Character, type Tag, type TunedLLM } from "@/features/character";
+import { type Character, type Tag } from "@/features/character";
 import { ChatTopic } from "@/features/chat-topics";
 import { DeviceSeries } from "@/features/device-series";
 import type { Label } from "@/features/label";
 import { Namespace } from "@/features/namespace";
+import { TunedLLM } from "@/features/tuned-llm";
 import type { Voice } from "@/features/voice";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";

@@ -4,8 +4,9 @@ import { useCharacters } from "@/app/(admin)/dcpam/partners/[id]/characters/use-
 import { FormInput } from "@/components/forms/input";
 import { searchFormInputClassName } from "@/components/forms/input/class";
 import { SearchForm } from "@/components/search-form";
-import { FormTagSelect, FormTunedLlmSelect } from "@/features/character";
+import { FormTagSelect } from "@/features/character";
 import { FormShelfStatusSelect } from "@/features/common/shelf";
+import { FormTunedLlmSelect } from "@/features/tuned-llm";
 
 function CharactersSearchBar() {
   const { reset, handleSearch, filterForm } = useCharacters();

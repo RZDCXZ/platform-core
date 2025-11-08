@@ -12,7 +12,8 @@ import {
 import { BaseDialog } from "@/components/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { DeviceGiftCard, Order } from "@/features/device-gift-card/type";
+import { DeviceGiftCard } from "@/features/device-gift-card/type";
+import { Order } from "@/features/order";
 import { useToast } from "@/hooks/use-toast";
 
 interface ResellerDetailDialogProps {

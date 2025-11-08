@@ -1,10 +1,10 @@
 import { isArray } from "lodash";
 
 import type {
-  DeviceSeries,
   DeviceStockStatus,
   ListDeviceQuery,
 } from "@/features/device";
+import { DeviceSeries } from "@/features/device-series";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
 

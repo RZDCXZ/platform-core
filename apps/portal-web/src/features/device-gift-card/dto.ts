@@ -1,4 +1,4 @@
-import { Subscription } from "../payments";
+import { Subscription } from "../subscription";
 
 import type { DeviceGiftCard } from "./type";
 import type { DeviceGiftCard as BaseDeviceGiftCard } from "@haivivi/pal-sdk-ts-fetch";

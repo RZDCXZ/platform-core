@@ -1,11 +1,11 @@
 "use server";
 
-import type { ListDeliveryRecordQuery } from "@/features/delivery-record";
+import { getPortalPushConfig } from "@/features/portal-website-config";
+import type { ListDeliveryRecordQuery } from "@/features/push/delivery-record";
 import {
   getDeliveryRecord,
   listDeliveryRecord,
-} from "@/features/delivery-record";
-import { getPortalPushConfig } from "@/features/portal-website-config";
+} from "@/features/push/delivery-record";
 import { makeAction } from "@/lib/action";
 import { permissions } from "@/lib/route";
 

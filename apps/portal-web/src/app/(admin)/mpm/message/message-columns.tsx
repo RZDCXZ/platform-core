@@ -15,7 +15,7 @@ import {
   getRecipientText,
   getChannelConfigTexts,
   type Message,
-} from "@/features/message";
+} from "@/features/push/message";
 import { permissions, routes } from "@/lib/route";
 
 import { useMessages } from "./use-message";

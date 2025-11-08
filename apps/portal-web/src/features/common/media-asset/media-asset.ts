@@ -1,4 +1,4 @@
-import { MediaAssets } from "@/features/character";
+import { MediaAssets } from "./type";
 
 // 获取多媒体资源的优先级显示
 export const getPriorityAsset = (mediaAssets?: MediaAssets) => {

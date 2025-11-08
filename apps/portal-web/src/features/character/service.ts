@@ -9,7 +9,7 @@ import { listResourcePolicy } from "@/features/resource-policy";
 import { pal } from "@/lib/sdk";
 import type { IResponsePaginated } from "@/types/actions";
 
-import { toCharacter, toTag, toTunedLLM } from "./dto";
+import { toCharacter, toTag } from "./dto";
 
 import type {
   Character,
@@ -17,11 +17,9 @@ import type {
   ListCharacterByPolicyQuery,
   ListCharactersQuery,
   ListTagsQuery,
-  ListTunedLlmQuery,
   ListCharacterWithResourcePolicyQuery,
   CharacterWithResourcePolicy,
   Tag,
-  TunedLLM,
   UpdateCharacterDto,
   ListCharacterWithAccessPolicyQuery,
 } from "./types";
@@ -88,25 +86,6 @@ export async function listTags(
   const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toTag),
-    total: _total !== null ? Number(_total) : 0,
-  };
-}
-
-export async function listTunedLlm(
-  query: ListTunedLlmQuery = {},
-): Promise<IResponsePaginated<TunedLLM>> {
-  const { limit, offset, sort, ...filter } = query;
-  const res = await pal.listTunedLlm({
-    query: {
-      _limit: limit,
-      _offset: offset,
-      _sort: sort,
-      ...filter,
-    },
-  });
-  const _total = res.response.headers.get("x-total-count");
-  return {
-    result: res.data.map(toTunedLLM),
     total: _total !== null ? Number(_total) : 0,
   };
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import type { DeviceMfr, DeviceSeller } from "@/features/device";
+import { DeviceMfr } from "@/features/device-mfr";
+import { DeviceSeller } from "@/features/device-seller";
 import type { DeviceSeries } from "@/features/device-series";
 import type { Reseller } from "@/features/reseller";
 import type { StockTimeline } from "@/features/stock";

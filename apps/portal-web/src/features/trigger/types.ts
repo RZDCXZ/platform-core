@@ -1,4 +1,4 @@
-import { type MediaAssets } from "@/features/character";
+import { MediaAssets } from "../common/media-asset";
 
 export interface H200TriggerWebsite {
   character?: MediaAssets;

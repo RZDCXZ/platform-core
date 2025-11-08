@@ -4,7 +4,7 @@ import { PageTitle } from "@/components/page-title";
 import type {
   DeliveryRecord,
   ListDeliveryRecordQuery,
-} from "@/features/delivery-record";
+} from "@/features/push/delivery-record";
 import {
   parsePaginationParams,
   parseTimeRange,

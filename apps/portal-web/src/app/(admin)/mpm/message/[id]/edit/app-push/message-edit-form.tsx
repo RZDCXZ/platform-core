@@ -14,7 +14,7 @@ import { MessageActions } from "@/app/(admin)/mpm/message/components/message-act
 import { MessageBasicSection } from "@/app/(admin)/mpm/message/components/message-basic-section";
 import { MessageFormLayout } from "@/app/(admin)/mpm/message/components/message-form-layout";
 import { Form } from "@/components/ui/form";
-import { toRecipient, Message, toRecipientValue } from "@/features/message";
+import { toRecipient, Message, toRecipientValue } from "@/features/push/message";
 import { useToast } from "@/hooks/use-toast";
 import { routes } from "@/lib/route";
 

@@ -39,14 +39,14 @@ type ListAccessPolicyQuery = Partial<
   count?: boolean;
 };
 
-type ResourceType =
+type ApResourceType =
   | "CHARACTER"
   | "VOICE"
   | "CHAT_TOPIC"
   | "CHARACTER_FIGURINE"
   | "PODCAST";
 
-type ScopeLevel =
+type ApScopeLevel =
   | "USER_SCOPE"
   | "USER"
   | "VIRTUAL_DEVICE"
@@ -68,8 +68,8 @@ export interface AccessPolicyPopulateFields {
   character?: Character;
 }
 interface AccessPolicy extends AccessPolicyPopulateFields {
-  scopeLevel: ScopeLevel;
-  resourceType: ResourceType;
+  scopeLevel: ApScopeLevel;
+  resourceType: ApResourceType;
   displayName: string;
   title: string;
   scope: string;
@@ -93,4 +93,4 @@ export type {
   UpdateAccessPolicyDto,
 };
 
-export type { ResourceType, ScopeLevel };
+export type { ApResourceType, ApScopeLevel };
