@@ -1,36 +1,19 @@
 import { PageTitle } from "@/components/page-title";
-import { listCampaigns, type ListCampaignQuery } from "@/features/campaign";
+import { listCampaigns } from "@/features/campaign";
 import { listPlans } from "@/features/plan";
-import { parsePaginationParams, parseToArray } from "@/helpers/search";
 import { routes } from "@/lib/route";
+import { SearchParamsType } from "@/types/search";
 
 import { CampaignSearchForm } from "./campaign-search-form";
 import { CampaignTable } from "./campaign-table";
 import { CreateCampaignModal } from "./create-campaign";
+import { toQuery } from "./helper";
 import { CampaignProvider } from "./use-campaign";
 
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "兑换卡管理 - 设备礼品卡促销 - Portal",
-};
-
-type SearchParamsType = Record<string, string | string[] | undefined>;
-
-const toQuery = (searchParams: SearchParamsType): ListCampaignQuery => {
-  const { limit, offset } = parsePaginationParams(searchParams);
-  const sort = Array.isArray(searchParams.sort)
-    ? searchParams.sort[0]
-    : searchParams.sort;
-
-  return {
-    offset,
-    limit,
-    sort: (sort || "-createAt") as ListCampaignQuery["sort"],
-    name_like: searchParams.name as string | undefined,
-    "freePlan.id": searchParams.planId as string | undefined,
-    gtmLabels: parseToArray(searchParams.gtmLabels),
-  };
 };
 
 async function CampaignListPage(props: {

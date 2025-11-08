@@ -1,5 +1,6 @@
 "use client";
 
+import { ymdhms } from "@repo/ts-utils/time";
 import { Trash2 } from "lucide-react";
 import { useCallback, useMemo } from "react";
 
@@ -88,7 +89,7 @@ export const useCampaignColumns = () => {
       }),
 
       // GTM标记
-      columnHelper.accessor("gtmLabels", {
+      columnHelper.accessor((row) => (row.gtmLabels || []).join(","), {
         id: "gtmLabels",
         header: "GTM标记",
         meta: { inlineEditing: true },
@@ -121,40 +122,45 @@ export const useCampaignColumns = () => {
       }),
 
       // 套餐
-      columnHelper.accessor("freePlan.id", {
-        id: "planId",
-        header: "套餐",
-        meta: { inlineEditing: true },
-        size: 144,
-        cell: ({ cell, row, table }) => {
-          return (
-            <EditableCellCombobox
-              columnId="planId"
-              rowIndex={row.index}
-              schema={editCampaignSchema.shape.planId}
-              table={table}
-              updateField={({ columnId, value }) =>
-                handleUpdateCampaign(row.original.id, columnId, value)
-              }
-              value={cell.getValue()}
-              editorProps={{
-                options: planOptions,
-                searchAble: true,
-                allowClear: true,
-                placeholder: "请选择套餐",
-              }}
-            />
-          );
+      columnHelper.accessor(
+        (row) =>
+          planOptions.find((item) => item.value === row.freePlan.id)?.label ||
+          "",
+        {
+          id: "planId",
+          header: "套餐",
+          meta: { inlineEditing: true },
+          size: 144,
+          cell: ({ row, table }) => {
+            return (
+              <EditableCellCombobox
+                columnId="planId"
+                rowIndex={row.index}
+                schema={editCampaignSchema.shape.planId}
+                table={table}
+                updateField={({ columnId, value }) =>
+                  handleUpdateCampaign(row.original.id, columnId, value)
+                }
+                value={row.original.freePlan.id}
+                editorProps={{
+                  options: planOptions,
+                  searchAble: true,
+                  allowClear: true,
+                  placeholder: "请选择套餐",
+                }}
+              />
+            );
+          },
         },
-      }),
+      ),
 
       // 数量
-      columnHelper.accessor("freePlan.quantity", {
+      columnHelper.accessor((row) => row.freePlan.quantity, {
         id: "quantity",
         header: "数量",
         meta: { inlineEditing: true },
         size: 80,
-        cell: ({ cell, row, table }) => (
+        cell: ({ row, table }) => (
           <EditableCellInput
             columnId="quantity"
             rowIndex={row.index}
@@ -163,37 +169,40 @@ export const useCampaignColumns = () => {
             updateField={({ columnId, value }) =>
               handleUpdateCampaign(row.original.id, columnId, Number(value))
             }
-            value={cell.getValue()}
+            value={row.original.freePlan.quantity}
             onlyNumber
           />
         ),
       }),
 
       // 兑换截止时间
-      columnHelper.accessor("expireAt", {
-        id: "expireAt",
-        header: "兑换截止时间",
-        meta: { inlineEditing: true },
-        size: 184,
-        enableSorting: true,
-        cell: ({ cell, row, table }) => (
-          <EditableCellDatePicker
-            columnId="expireAt"
-            rowIndex={row.index}
-            schema={editCampaignSchema.shape.expireAt}
-            table={table}
-            updateField={({ columnId, value }) =>
-              handleUpdateCampaign(row.original.id, columnId, value)
-            }
-            value={cell.getValue()}
-            editorProps={{
-              allowClear: false,
-              placeholder: "请选择时间",
-              showTime: true,
-            }}
-          />
-        ),
-      }),
+      columnHelper.accessor(
+        (row) => (row.expireAt ? ymdhms(row.expireAt) : ""),
+        {
+          id: "expireAt",
+          header: "兑换截止时间",
+          meta: { inlineEditing: true },
+          size: 184,
+          enableSorting: true,
+          cell: ({ cell, row, table }) => (
+            <EditableCellDatePicker
+              columnId="expireAt"
+              rowIndex={row.index}
+              schema={editCampaignSchema.shape.expireAt}
+              table={table}
+              updateField={({ columnId, value }) =>
+                handleUpdateCampaign(row.original.id, columnId, value)
+              }
+              value={cell.getValue()}
+              editorProps={{
+                allowClear: false,
+                placeholder: "请选择时间",
+                showTime: true,
+              }}
+            />
+          ),
+        },
+      ),
 
       // 操作列
       ...(canDelete
