@@ -102,18 +102,6 @@ export function CreateAppModal() {
                     allowedTypes: ["image"],
                   }}
                 />
-                {/*
-                <FormUploadWithResource
-                  accept="image/*"
-                  allowedResourceTypes={["image"]}
-                  control={form.control}
-                  dir={uploadPaths.portalWebsiteConfig.app.icon}
-                  listType="media"
-                  mode="media"
-                  name="icon"
-                  label="APP 图标"
-                  uploadItemClassName="size-24"
-                /> */}
                 <FormInput
                   name="name"
                   placeholder="请输入"
