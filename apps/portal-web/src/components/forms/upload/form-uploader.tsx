@@ -75,8 +75,37 @@ export function FormUploader<T extends FieldValues>({
   // 维护文件 ID 到 URL 的映射关系
   const fileIdToUrlRef = useRef<Map<string, string>>(new Map());
 
+  // 记录初始化是否已完成
+  const initializedRef = useRef(false);
+
+  // 缓存初始文件列表，只在第一次渲染时计算
+  const initialFilesRef = useRef<InitialFileInfo[]>([]);
+
   // 判断是否为多文件模式
   const isMultiple = rest.multiple || (rest.maxFiles ?? 1) > 1;
+
+  // 初始化文件映射（只执行一次）
+  const initializeFileMap = useCallback((fieldValue: unknown) => {
+    if (initializedRef.current) {
+      return initialFilesRef.current;
+    }
+
+    const initialFiles = convertFieldValueToInitialFiles(fieldValue, isMultiple);
+
+    // 清空并重建映射关系
+    fileIdToUrlRef.current.clear();
+    initialFiles.forEach(file => {
+      if (file.id && file.url) {
+        fileIdToUrlRef.current.set(file.id, file.url);
+      }
+    });
+
+    // 缓存结果并标记为已初始化
+    initialFilesRef.current = initialFiles;
+    initializedRef.current = true;
+
+    return initialFiles;
+  }, [isMultiple]);
 
   // 基于 ID 的简单文件管理
   const calculateFormValueWithIdBasedManagement = useCallback((
@@ -110,6 +139,7 @@ export function FormUploader<T extends FieldValues>({
     },
     [isMultiple, fileIdToUrlRef]
   );
+
   return (
     <FormField
       name={name}
@@ -135,20 +165,7 @@ export function FormUploader<T extends FieldValues>({
                 ...rest.layout
               }}
               context={{
-                initialFiles: (() => {
-                  const initialFiles = convertFieldValueToInitialFiles(
-                    field.value,
-                    isMultiple,
-                  );
-                  // 更新 ID 到 URL 的映射关系
-                  fileIdToUrlRef.current.clear();
-                  initialFiles.forEach(file => {
-                    if (file.id && file.url) {
-                      fileIdToUrlRef.current.set(file.id, file.url);
-                    }
-                  });
-                  return initialFiles;
-                })(),
+                initialFiles: initializeFileMap(field.value),
                 callbacks: {
                   onUrlAdd: (result: UploadResult) => {
                     // 处理 URL 输入文件添加
