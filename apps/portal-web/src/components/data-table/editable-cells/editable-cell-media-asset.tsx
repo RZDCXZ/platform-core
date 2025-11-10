@@ -275,27 +275,43 @@ export function EditableCellMediaAsset({
   title = "媒体资源",
 }: EditableCellMediaAssetProps) {
   const [mode, setMode] = useState<MediaAssetMode | null>(null);
+  const [pendingUpdates, setPendingUpdates] = useState<Record<string, MediaAssets> | null>(null);
   const disableEdit = table?.options.meta?.context.disableEdit;
+  const [loading, setLoading] = useState<boolean>(false);
 
   const handleFieldUpdate = useCallback(
     (mediaAssets: Record<string, MediaAssets>) => {
-      // 使用标准的 updateField 回调
-      updateField({
-        rowIndex,
-        columnId,
-        value: mediaAssets,
-      });
+      // 只在编辑模式下暂存更新
+      if (mode === "edit") {
+        setPendingUpdates(mediaAssets);
+      }
     },
-    [updateField, rowIndex, columnId]
+    [mode]
   );
 
   const openModal = useCallback((modalMode: MediaAssetMode) => {
     setMode(modalMode);
+    setPendingUpdates(null); // 重置暂存的更新
   }, []);
 
   const closeModal = useCallback(() => {
     setMode(null);
+    setPendingUpdates(null);
   }, []);
+
+  const handleConfirm = useCallback(async () => {
+    if (pendingUpdates) {
+      // 确认时应用暂存的更新
+      setLoading(true);
+      await updateField({
+        rowIndex,
+        columnId,
+        value: pendingUpdates,
+      });
+      setLoading(false);
+    }
+    closeModal();
+  }, [pendingUpdates, updateField, rowIndex, columnId, closeModal]);
 
   return (
     <>
@@ -333,11 +349,18 @@ export function EditableCellMediaAsset({
               closeModal();
             }
           }}
+          classNames={{ content: "w-[800px]! max-w-[800px]! max-h-[90vh] overflow-y-auto px-0 pb-3" }}
+          buttons={{
+            showCancel: mode === "edit",
+            showConfirm: mode === "edit",
+            onConfirm: handleConfirm,
+            confirmLoading: loading,
+          }}
         >
           <MediaAssetContent
             mode={mode}
             fields={value}
-            onUpdate={handleFieldUpdate}
+            onUpdate={mode === "edit" ? handleFieldUpdate : undefined}
           />
         </BaseDialog>
       )}
