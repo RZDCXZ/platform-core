@@ -15,12 +15,15 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import type { ChatTopic } from "@/features/chat-topics";
 import { PresetLabelKey } from "@/features/resource-label";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
+import { deleteChatTopicsAction } from "./action";
 import { editChatTopicSchema } from "./schema";
 import { useChatTopic } from "./use-chat-topic";
 
@@ -33,7 +36,6 @@ export const useChatTopicColumns = () => {
     currentTab,
     handleUpdateChatTopic,
     handleUpdateChatTopicWithAccessPolicy,
-    showDeleteConfirm,
     tunedLlmOptions,
     labelOptions,
     scopesOptions,
@@ -46,6 +48,33 @@ export const useChatTopicColumns = () => {
   const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.dce.edit],
   });
+
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleDelete = async (chatTopicToDelete: ChatTopic) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除聊天主题 <b>{chatTopicToDelete.title}</b>
+            。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await deleteChatTopicsAction(chatTopicToDelete.id);
+          if (response.success) {
+            toaster.success("聊天主题删除成功");
+          } else {
+            toaster.error(response.message || "聊天主题删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
 
   const columns = useMemo(
     () => [
@@ -532,7 +561,7 @@ export const useChatTopicColumns = () => {
               icon: Trash2,
               className: "text-error/70! hover:bg-error/5!",
               permissions: [permissions.dce.delete],
-              handler: (chatTopic: ChatTopic) => showDeleteConfirm(chatTopic),
+              handler: () => handleDelete(row.original),
             },
           ];
           return <TableActions actions={actions} data={row.original} />;

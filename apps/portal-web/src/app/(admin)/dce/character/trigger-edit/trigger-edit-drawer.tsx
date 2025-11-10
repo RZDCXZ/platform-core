@@ -12,7 +12,6 @@ import dayjs from "@/dayjs-config";
 import { permissions } from "@/lib/route";
 
 import { CreateTriggerModal } from "./create-trigger";
-import { DeleteTriggerModal } from "./delete-trigger";
 import { getTriggerExportColumns } from "./trigger-column";
 import { TriggerEditTable } from "./trigger-edit-table";
 import TriggerSearchBar from "./trigger-search";
@@ -69,7 +68,6 @@ export default function TriggerInfoDrawer() {
         <TriggerEditTable />
       </BaseSheet>
       <CreateTriggerModal />
-      <DeleteTriggerModal />
       {exportVisible ? (
         <ExportModal
           api={handleExport}

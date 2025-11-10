@@ -5,7 +5,6 @@ import { useForm } from "react-hook-form";
 
 import {
   createTriggerAction,
-  deleteTriggerAction,
   listTriggersAction,
   updateTriggerAction,
 } from "@/app/(admin)/dce/chat-topic/action";
@@ -27,7 +26,6 @@ const useHook = ({ wwwEndpoint }: { wwwEndpoint: string }) => {
   const [isLoading, setIsLoading] = useState(false);
   const toaster = useToast();
   const [showCreateModal, setShowCreateModal] = useState(false);
-  const [toBeDelete, setToBeDelete] = useState<Trigger>();
   const [exportVisible, setExportVisible] = useState(false);
 
   // 搜索表单
@@ -139,33 +137,6 @@ const useHook = ({ wwwEndpoint }: { wwwEndpoint: string }) => {
     setIsLoading(false);
   });
 
-  const showDeleteConfirm = (id?: Trigger["id"]) => {
-    if (id) {
-      setToBeDelete(triggers.find(({ id: tid }) => tid === id));
-    } else {
-      setToBeDelete(undefined);
-    }
-  };
-
-  const handleDelete = async () => {
-    if (toBeDelete) {
-      try {
-        const response = await deleteTriggerAction(toBeDelete.id);
-        if (response.success) {
-          toaster.success("触发器删除成功");
-          setTriggers((pre) => pre.filter((t) => t.id !== toBeDelete.id));
-          setToBeDelete(undefined);
-        } else {
-          toaster.error(response.message || "触发器删除失败");
-        }
-      } catch {
-        toaster.error("删除失败，请重试");
-      } finally {
-        setIsLoading(false);
-      }
-    }
-  };
-
   const handleUpdateWebsiteSettingInfo = async ({
     id,
     setting,
@@ -208,20 +179,18 @@ const useHook = ({ wwwEndpoint }: { wwwEndpoint: string }) => {
     triggers,
     handleUpdateTrigger,
     handleCreateTrigger,
-    handleDelete,
     isLoading,
-    showDeleteConfirm,
     createForm,
     handleUpdateWebsiteSettingInfo,
     setShowCreateModal,
     showCreateModal,
-    toBeDelete,
     handleExport,
     exportVisible,
     setExportVisible,
     filterForm,
     handleSearch,
     resetSearch,
+    setTriggers,
     wwwEndpoint,
   };
 };

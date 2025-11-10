@@ -16,13 +16,16 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import type { Character } from "@/features/character";
 import { genderOptions, typeOptions } from "@/features/character/dto";
 import { PresetLabelKey } from "@/features/resource-label";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
+import { deleteCharacterAction } from "./action";
 import { AuthorInfoEditCell } from "./author-edit-cell";
 import { editCharacterSchema } from "./schema";
 import { CharacterWithExpandInfo } from "./types";
@@ -35,7 +38,6 @@ export const useCharacterColumns = () => {
     currentTab,
     handleUpdateCharacter,
     handleUpdateCharacterWithAccessPolicy,
-    showDeleteConfirm,
     // handleShowShelfDrawer,
     tagOptions,
     labelOptions,
@@ -51,6 +53,32 @@ export const useCharacterColumns = () => {
   const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.dce.edit],
   });
+
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleDelete = async (characterToDelete: Character) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除角色 <b>{characterToDelete.name}</b>。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await deleteCharacterAction(characterToDelete.id);
+          if (response.success) {
+            toaster.success("角色删除成功");
+          } else {
+            toaster.error(response.message || "角色删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
 
   const columns = useMemo(
     () => [
@@ -831,7 +859,9 @@ export const useCharacterColumns = () => {
               icon: Trash2,
               className: "text-error/70! hover:bg-error/5!",
               permissions: [permissions.dce.delete],
-              handler: (character: Character) => showDeleteConfirm(character),
+              handler: () => {
+                handleDelete(row.original);
+              },
             },
           ];
           return <TableActions actions={actions} data={row.original} />;

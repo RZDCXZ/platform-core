@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import { permissions } from "@/lib/route";
 
 import { CreateFigurineModal } from "./create-figurine";
-import { DeleteFigurineModal } from "./delete-figurine";
 import { FigurineEditTable } from "./figurine-edit-table";
 import FigurineSearchBar from "./figurine-search";
 
@@ -49,7 +48,6 @@ export default function FigurineInfoDrawer() {
         <FigurineEditTable />
       </BaseSheet>
       <CreateFigurineModal />
-      <DeleteFigurineModal />
     </>
   );
 }

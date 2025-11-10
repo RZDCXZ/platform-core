@@ -56,9 +56,6 @@ const useHook = ({
   const currentTab = searchParams?.get("tab") || "base-info";
   const [chatTopic, setChatTopic] = useState<ChatTopic | undefined>(undefined);
   const [openDrawer, setOpenDrawer] = useState<boolean>(false);
-  const [toBeDeleteChatTopic, setToBeDeleteChatTopic] = useState<
-    ChatTopic | undefined
-  >();
 
   const toaster = useToast();
 
@@ -152,10 +149,6 @@ const useHook = ({
     } catch {
       toaster.error("更新失败，请重试");
     }
-  };
-
-  const showDeleteConfirm = (chatTopic?: ChatTopic) => {
-    setToBeDeleteChatTopic(chatTopic);
   };
 
   /**
@@ -296,9 +289,6 @@ const useHook = ({
     setOpenDrawer,
     currentTab,
     handleUpdateChatTopic,
-    showDeleteConfirm,
-    toBeDeleteChatTopic,
-    setToBeDeleteChatTopic,
     // 配置信息相关
     scopesOptions,
     deviceSeriesOptions,

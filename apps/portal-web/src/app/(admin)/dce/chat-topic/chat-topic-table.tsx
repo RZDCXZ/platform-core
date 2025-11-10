@@ -8,7 +8,6 @@ import { permissions } from "@/lib/route";
 
 import { useChatTopicColumns } from "./chat-topic-columns";
 import { ChatTopicTableToolbar } from "./chat-topic-table-toolbar";
-import { DeleteChatTopicModal } from "./delete-chat-topic";
 import { useChatTopic } from "./use-chat-topic";
 
 export function ChatTopicTable() {
@@ -24,8 +23,6 @@ export function ChatTopicTable() {
     pageSize,
     sorting,
     total,
-    toBeDeleteChatTopic,
-    setToBeDeleteChatTopic,
   } = useChatTopic();
 
   const { columns, columnVisibility } = useChatTopicColumns();
@@ -51,10 +48,6 @@ export function ChatTopicTable() {
           />
         </div>
       </NakedCard>
-      <DeleteChatTopicModal
-        chatTopic={toBeDeleteChatTopic}
-        onClose={() => setToBeDeleteChatTopic(undefined)}
-      />
     </>
   );
 }

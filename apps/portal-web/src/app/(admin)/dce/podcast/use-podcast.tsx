@@ -3,14 +3,13 @@
 import dayjs from "dayjs";
 import { set } from "lodash";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import { type CreateAccessPolicyDto } from "@/features/access-policy";
 import { type Character } from "@/features/character";
 import { DeviceSeries } from "@/features/device-series";
 import type { Label } from "@/features/label";
 import { Namespace } from "@/features/namespace";
-import type { PodcastWithAccessPolicy } from "@/features/podcast";
 import { TunedLLM } from "@/features/tuned-llm";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
@@ -51,10 +50,6 @@ const useHook = ({
 }: HookProp) => {
   const searchParams = useSearchParams();
   const currentTab = searchParams?.get("tab") || "base-info";
-  const [deletingPodcast, setDeletingPodcast] = useState<{
-    id: string;
-    title: string;
-  } | null>(null);
 
   const toaster = useToast();
 
@@ -288,10 +283,6 @@ const useHook = ({
     }
   };
 
-  const handleDeletePodcast = (podcast: PodcastWithAccessPolicy) => {
-    setDeletingPodcast({ id: podcast.id, title: podcast.title });
-  };
-
   return {
     ...searchList,
     total,
@@ -304,9 +295,6 @@ const useHook = ({
     currentTab,
     handleUpdate,
     handleUpdatePodcastWithAccessPolicy,
-    handleDeletePodcast,
-    deletingPodcast,
-    setDeletingPodcast,
   };
 };
 

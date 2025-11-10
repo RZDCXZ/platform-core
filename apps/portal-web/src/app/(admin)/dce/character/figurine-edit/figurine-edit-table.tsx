@@ -1,10 +1,14 @@
 "use client";
 
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 
+import { deleteFigurineAction } from "@/app/(admin)/dce/character/action";
 import { useFigurine } from "@/app/(admin)/dce/character/use-figurine";
 import { ControlledDataTable } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
+import { type Figurine } from "@/features/figurine";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
 import { getFigurineEditColumns } from "./figurine-column";
@@ -18,15 +22,49 @@ export function FigurineEditTable() {
     requiredPermissions: [permissions.dce.edit],
   });
 
-  const { handleUpdateFigurine, showDeleteConfirm, figurines } = useFigurine();
+  const { handleUpdateFigurine, figurines, setFigurines } = useFigurine();
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleDelete = useCallback(
+    async (figurineToDelete: Figurine) => {
+      try {
+        await confirm({
+          title: "确认删除",
+          description: (
+            <div>
+              您即将删除小塑像 <b>{figurineToDelete.name}</b>。您确定要继续吗？
+            </div>
+          ),
+          onConfirm: async () => {
+            const response = await deleteFigurineAction(figurineToDelete.id);
+            if (response.success) {
+              toaster.success("小塑像删除成功");
+              setFigurines((pre) =>
+                pre.filter((t) => t.id !== figurineToDelete.id),
+              );
+            } else {
+              toaster.error(response.message || "小塑像删除失败");
+            }
+          },
+        });
+      } catch {
+        toaster.error("删除失败，请重试");
+      }
+    },
+    [confirm, setFigurines, toaster],
+  );
+
   const columns = useMemo(
     () =>
       getFigurineEditColumns({
         handleUpdate: handleUpdateFigurine,
-        onDelete: showDeleteConfirm,
+        onDelete: (figurine: Figurine) => {
+          handleDelete(figurine);
+        },
         canDelete,
       }),
-    [canDelete, handleUpdateFigurine, showDeleteConfirm],
+    [handleUpdateFigurine, canDelete, handleDelete],
   );
 
   return (

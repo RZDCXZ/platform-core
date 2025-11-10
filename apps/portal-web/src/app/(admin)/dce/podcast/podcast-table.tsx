@@ -6,7 +6,6 @@ import { stringToSortingState } from "@/helpers/search";
 import { usePermission } from "@/hooks/use-permission";
 import { permissions } from "@/lib/route";
 
-import { DeletePodcastModal } from "./delete-podcast";
 import { usePodcastColumns } from "./podcast-columns";
 import { PodcastTableToolbar } from "./podcast-table-toolbar";
 import { usePodcast } from "./use-podcast";
@@ -24,8 +23,6 @@ export function PodcastTable() {
     pageSize,
     sorting,
     total,
-    deletingPodcast,
-    setDeletingPodcast,
   } = usePodcast();
 
   const { columns, columnVisibility } = usePodcastColumns();
@@ -51,10 +48,6 @@ export function PodcastTable() {
           />
         </div>
       </NakedCard>
-      <DeletePodcastModal
-        podcast={deletingPodcast}
-        onClose={() => setDeletingPodcast(null)}
-      />
     </>
   );
 }
