@@ -5,22 +5,55 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { FilePreview } from "@/components/file-preview";
 import { TextTruncate } from "@/components/text-truncate";
 import { Switch } from "@/components/ui/switch";
 import type { ChatTopicWithAccessPolicy } from "@/features/chat-topics";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions, routes } from "@/lib/route";
 
+import {
+  createAccessPolicyInChatTopics,
+  deleteAccessPolicyInChatTopics,
+} from "./action";
 import { useChatTopic } from "./use-chat-topics";
 
 const columnHelper = createColumnHelper<ChatTopicWithAccessPolicy>();
 
 export const useChatTopicColumns = () => {
-  const { showChatTopicDetail, showAccessPolicyOperation } = useChatTopic();
+  const { showChatTopicDetail, characterId, characterName } = useChatTopic();
   const { hasPermission: canPublish } = usePermission({
     requiredPermissions: [permissions.cdcc.publish],
   });
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleShelf = async (chatTopic: ChatTopicWithAccessPolicy) => {
+    const isListed = !!chatTopic.accessPolicy;
+    const operationName = isListed ? "下架" : "上架";
+    const description = isListed
+      ? `确认将 ${chatTopic.title} 这个聊天主题从角色 ${characterName} 下架吗?`
+      : `确认将 ${chatTopic.title} 这个聊天主题上架至角色 ${characterName} 吗?`;
+
+    await confirm({
+      title: `聊天主题${operationName}确认`,
+      description,
+      onConfirm: async () => {
+        try {
+          if (isListed) {
+            await deleteAccessPolicyInChatTopics(chatTopic, characterId);
+          } else {
+            await createAccessPolicyInChatTopics(chatTopic, characterId);
+          }
+          toaster.success(`${operationName}成功`);
+        } catch (error) {
+          toaster.error(`${operationName}失败，请重试`);
+        }
+      },
+    });
+  };
 
   return [
     columnHelper.accessor("title", {
@@ -86,7 +119,7 @@ export const useChatTopicColumns = () => {
           checked={!!row.original.accessPolicy}
           onCheckedChange={() => {
             if (canPublish) {
-              showAccessPolicyOperation(row.original);
+              handleShelf(row.original);
             }
           }}
           disabled={!canPublish}

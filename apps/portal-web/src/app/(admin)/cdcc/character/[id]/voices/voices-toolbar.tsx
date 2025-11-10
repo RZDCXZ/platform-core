@@ -1,7 +1,9 @@
 import { type Table } from "@tanstack/react-table";
 import { ArrowUpDown, Download, Upload } from "lucide-react";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
+import { BatchProgress } from "@/components/batch-executor";
+import { useConfirmDialog } from "@/components/dialog";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,10 +11,12 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import dayjs from "@/dayjs-config";
 import { ShelfStatus } from "@/features/common/shelf";
 import { type Voice } from "@/features/voice";
 import { permissions } from "@/lib/route";
 
+import { createAccessPolicyInVoice, deleteAccessPolicyInVoice } from "./action";
 import { useVoice } from "./use-voices";
 
 interface VoiceToolbarProps {
@@ -20,8 +24,11 @@ interface VoiceToolbarProps {
   pagination?: React.ReactNode;
 }
 export function VoiceToolbar({ pagination }: VoiceToolbarProps) {
-  const { voices, showAllAccessPolicyOperation, setShowSortVoiceModal } =
+  const { voices, characterId, characterName, setShowSortVoiceModal } =
     useVoice();
+  const { confirm } = useConfirmDialog();
+  const [showBatchProgress, setShowBatchProgress] = useState(false);
+  const [batchOperationType, setBatchOperationType] = useState<ShelfStatus>();
 
   const listedCount = useMemo(
     () => voices.filter((char) => char.accessPolicy).length,
@@ -38,6 +45,27 @@ export function VoiceToolbar({ pagination }: VoiceToolbarProps) {
     return voices.every((char) => !char.accessPolicy);
   }, [voices]);
 
+  // 筛选需要处理的声音
+  const voicesToProcess = useMemo(() => {
+    return batchOperationType === ShelfStatus.LIST
+      ? voices.filter((voice) => !voice.accessPolicy)
+      : voices.filter((voice) => voice.accessPolicy);
+  }, [voices, batchOperationType]);
+
+  const handleBatchShelf = async (operation: ShelfStatus) => {
+    const operationName = operation === ShelfStatus.LIST ? "上架" : "下架";
+    const description = `确认将该页声音全部从角色 ${characterName} ${operationName}吗?`;
+
+    await confirm({
+      title: `角色${operationName}确认`,
+      description,
+      onConfirm: async () => {
+        setBatchOperationType(operation);
+        setShowBatchProgress(true);
+      },
+    });
+  };
+
   return (
     <div className="bg-card border-border-table flex items-center justify-between gap-3 border-b-[0.5px] p-4">
       <div className="flex items-center justify-center gap-3">
@@ -47,7 +75,7 @@ export function VoiceToolbar({ pagination }: VoiceToolbarProps) {
             variant="outline"
             disabled={isAllListed}
             onClick={() => {
-              showAllAccessPolicyOperation(ShelfStatus.LIST);
+              handleBatchShelf(ShelfStatus.LIST);
             }}
             size="sm"
           >
@@ -59,7 +87,7 @@ export function VoiceToolbar({ pagination }: VoiceToolbarProps) {
             variant="outline"
             disabled={isAllUnlisted}
             onClick={() => {
-              showAllAccessPolicyOperation(ShelfStatus.UNLIST);
+              handleBatchShelf(ShelfStatus.UNLIST);
             }}
             size="sm"
           >
@@ -93,6 +121,27 @@ export function VoiceToolbar({ pagination }: VoiceToolbarProps) {
         </PermissionGuard>
       </div>
       {pagination}
+      <BatchProgress
+        open={showBatchProgress}
+        title={`${
+          batchOperationType === ShelfStatus.UNLIST ? "声音下架" : "声音上架"
+        }进度`}
+        onClose={() => {
+          setShowBatchProgress(false);
+          setBatchOperationType(undefined);
+        }}
+        items={voicesToProcess}
+        execute={async (item: Voice, index: number) => {
+          const order = dayjs().unix() - index / 1000;
+          if (batchOperationType === ShelfStatus.LIST) {
+            await createAccessPolicyInVoice(item, characterId, order);
+          } else {
+            await deleteAccessPolicyInVoice(item, characterId);
+          }
+        }}
+        concurrency={5}
+        showCancelButton={false}
+      />
     </div>
   );
 }

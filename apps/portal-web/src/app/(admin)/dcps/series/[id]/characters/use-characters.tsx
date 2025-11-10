@@ -5,7 +5,6 @@ import { useEffect, useMemo, useState } from "react";
 import { setDisplayOrder } from "@/app/(admin)/dcps/series/[id]/characters/action";
 import type { AccessPolicyListResult } from "@/features/access-policy";
 import type { CharacterWithAccessPolicy, Tag } from "@/features/character";
-import { ShelfStatus } from "@/features/common/shelf";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list.tsx";
 
@@ -39,14 +38,9 @@ const useHook = ({
   total,
   accessPolicies,
 }: HookProp) => {
-  const [showShelfDialog, setShowShelfDialog] = useState(false);
-
   const [characterInfo, setCharacterInfo] =
     useState<CharacterWithAccessPolicy>();
   const [showCharacterInfo, setShowCharacterInfo] = useState(false);
-
-  const [operationType, setOperationType] = useState<ShelfStatus>();
-  const [showBatchShelfDialog, setShowBatchShelfDialog] = useState(false);
 
   const [showSortCharacterModal, setShowSortCharacterModal] = useState(false);
   const [sortList, setSortList] =
@@ -64,33 +58,8 @@ const useHook = ({
     [tags],
   );
 
-  const showAccessPolicyOperation = (character?: CharacterWithAccessPolicy) => {
-    if (character) {
-      setCharacterInfo(character);
-      const type = character.accessPolicy
-        ? ShelfStatus.UNLIST
-        : ShelfStatus.LIST;
-      setOperationType(type);
-      setShowShelfDialog(true);
-    } else {
-      setShowShelfDialog(false);
-      setCharacterInfo(undefined);
-      setOperationType(undefined);
-    }
-  };
-
   const resetSortList = () => {
     setSortList(accessPolicies);
-  };
-
-  const showAllAccessPolicyOperation = (operation?: ShelfStatus) => {
-    setOperationType(operation);
-    setShowBatchShelfDialog(true);
-  };
-
-  const closeBatchOperation = () => {
-    setShowBatchShelfDialog(false);
-    setOperationType(undefined);
   };
 
   const searchList = useSearchList<SearchCharacterSchemaType>({
@@ -129,19 +98,10 @@ const useHook = ({
     setCharacterInfo,
     showCharacterInfo,
     characterInfo,
-    showAccessPolicyOperation,
-    showAllAccessPolicyOperation,
     resetSortList,
     showSortCharacterModal,
     setShowSortCharacterModal,
     handleSetDisplayOrder,
-    closeBatchOperation,
-    operationType,
-    setOperationType,
-    showShelfDialog,
-    setShowShelfDialog,
-    showBatchShelfDialog,
-    setShowBatchShelfDialog,
   };
 };
 

@@ -7,27 +7,57 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { FilePreview } from "@/components/file-preview";
 import { SmartTagList } from "@/components/smart-tag-list";
 import { TextTruncate } from "@/components/text-truncate";
 import { Switch } from "@/components/ui/switch";
 import type { CharacterWithResourcePolicy } from "@/features/character";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions, routes } from "@/lib/route";
 
+import {
+  createResourcePolicyAction,
+  deleteResourcePolicyAction,
+} from "./action";
 import { useCharacters } from "./use-characters";
 
 const columnHelper = createColumnHelper<CharacterWithResourcePolicy>();
 
 export const useCharacterColumns = () => {
-  const {
-    setShowCharacterInfo,
-    setCharacterInfo,
-    showResourcePolicyOperation,
-  } = useCharacters();
+  const { setShowCharacterInfo, setCharacterInfo, partnerId, scope } =
+    useCharacters();
   const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.dcpam.edit],
   });
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleShelf = async (character: CharacterWithResourcePolicy) => {
+    const isListed = !!character.resourcePolicy;
+    const operationName = isListed ? "下架" : "上架";
+    const description = isListed
+      ? `确认将 ${character.name} 这个角色从企业 ${scope} 下架吗?`
+      : `确认将 ${character.name} 这个角色上架至企业 ${scope} 吗?`;
+
+    await confirm({
+      title: `角色${operationName}确认`,
+      description,
+      onConfirm: async () => {
+        try {
+          if (isListed) {
+            await deleteResourcePolicyAction(character, partnerId);
+          } else {
+            await createResourcePolicyAction(character, partnerId);
+          }
+          toaster.success(`${operationName}成功`);
+        } catch (error) {
+          toaster.error(`${operationName}失败，请重试`);
+        }
+      },
+    });
+  };
 
   return [
     columnHelper.accessor("name", {
@@ -110,7 +140,7 @@ export const useCharacterColumns = () => {
         <Switch
           checked={!!row.original.resourcePolicy}
           onCheckedChange={() => {
-            showResourcePolicyOperation(row.original);
+            handleShelf(row.original);
           }}
           disabled={!canEdit}
           className="data-[state=checked]:bg-primary/10 data-[state=checked]:border-primary data-[state=unchecked]:border-foreground/40 [&>span]:data-[state=checked]:bg-primary! [&>span]:data-[state=unchecked]:bg-foreground/40! data-[state=unchecked]:bg-foreground/10 cursor-pointer p-1 [&>span]:size-3"
