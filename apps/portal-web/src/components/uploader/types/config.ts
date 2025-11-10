@@ -167,8 +167,6 @@ export type FileListTextConfig = BaseFileListConfig;
  * 文件列表媒体配置
  */
 export interface FileListMediaConfig extends BaseFileListConfig {
-  /** 每行显示的列数 */
-  columns?: number;
   /** 卡片间距 */
   gap?: "sm" | "md" | "lg";
 }

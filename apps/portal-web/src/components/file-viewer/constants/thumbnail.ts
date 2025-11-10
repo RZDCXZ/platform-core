@@ -42,7 +42,7 @@ export const ROUNDED_MAP = {
  */
 export const SIZE_MAP = {
   xs: "w-8 h-8", // 32px
-  sm: "w-12 h-12", // 48px
+  sm: "w-11 h-11", // 48px
   md: "w-16 h-16", // 64px
   lg: "w-24 h-24", // 96px
   xl: "w-32 h-32", // 128px

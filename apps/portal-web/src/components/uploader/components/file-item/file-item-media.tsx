@@ -27,7 +27,7 @@ import { cn } from "@/lib/utils";
  * 预定义尺寸映射
  */
 const SIZE_CLASSES = {
-  xs: "h-12 w-12",
+  xs: "h-11 w-11",
   sm: "h-16 w-16",
   default: "h-24 w-24",
   lg: "h-32 w-32",
@@ -306,7 +306,7 @@ export const FileItemMedia: React.FC<FileItemMediaProps> = ({
       onSelectFile={handleSelectFile}
       onRemoveFile={handleRemoveFile}
     >
-      <Edit3 className="h-5 w-5 text-white hover:scale-110 transition-transform duration-200" />
+      <Edit3 className="h-4 w-4 text-white hover:scale-110 transition-transform duration-200" />
     </EditDropdownMenu>
   );
 
@@ -364,7 +364,7 @@ export const FileItemMedia: React.FC<FileItemMediaProps> = ({
             size={undefined} // 使用容器的完整尺寸
             rounded={layoutAvatarStyle ? "full" : fileItemMediaConfig.borderRadius}
             objectFit="cover"
-            enablePreview={!readonly}
+            // enablePreview={!readonly}
             buttons={customButtons}
             className="w-full h-full"
           />

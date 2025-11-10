@@ -202,9 +202,6 @@ export function AdInputItem({
                   className: "w-[480px] h-[150px]",
                   borderStyle: "none",
                 },
-                fileListMedia: {
-                  columns: 1,
-                }
               },
               selectorConfigs: {
                 media: {
