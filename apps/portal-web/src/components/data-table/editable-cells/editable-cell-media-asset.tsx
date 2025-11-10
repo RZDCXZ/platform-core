@@ -2,7 +2,7 @@
 
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Check, Eye, PenLine } from "lucide-react";
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useCallback, useEffect } from "react";
 
 import { EditableCellProps } from "@/components/data-table/types";
 import { BaseDialog } from "@/components/dialog";
@@ -17,6 +17,9 @@ import {
 import { Asset, MediaAssets, PresetLabelKey } from "@/features";
 import { MediaAssetResourceType } from "@/features/common/media-asset/type";
 
+/**
+ * 媒体资源字段定义
+ */
 interface MediaAssetField {
   label: string;
   id: string;
@@ -27,13 +30,18 @@ interface MediaAssetField {
 
 type MediaAssetMode = "view" | "edit";
 
+/**
+ * 媒体资源内容组件属性
+ */
 interface MediaAssetContentProps {
   fields: MediaAssetField[];
   mode: MediaAssetMode;
-  onUpdate?: (fieldId: string, value: MediaAssets) => void;
+  onUpdate?: (mediaAssets: Record<string, MediaAssets>) => void;
 }
 
-// 检查字段是否有任意资源
+/**
+ * 检查媒体资源是否包含任意类型的资源
+ */
 export const hasAnyAsset = (mediaAssets?: MediaAssets): boolean => {
   if (!mediaAssets) return false;
 
@@ -45,7 +53,9 @@ export const hasAnyAsset = (mediaAssets?: MediaAssets): boolean => {
   );
 };
 
-// 资源预览
+/**
+ * 资源预览组件 - 用于查看模式下显示媒体资源缩略图
+ */
 function AssetViewer({ asset }: { asset?: Asset }) {
   if (!asset?.url) {
     return (
@@ -57,11 +67,13 @@ function AssetViewer({ asset }: { asset?: Asset }) {
   return <FileThumbnail fileUrl={asset.url} type={asset.mimeType} />;
 }
 
-// 资源编辑
+/**
+ * 资源编辑组件 - 用于编辑模式下的媒体资源上传和管理
+ */
 function AssetEditor({
   asset,
   assetType,
-  presetLabelKeys,
+  presetLabelKeys = [],
   onUpdate,
   uploadDir,
 }: {
@@ -72,20 +84,36 @@ function AssetEditor({
   onUpdate?: (data?: Asset) => void;
 }) {
   const accept = useMemo(() => {
-    if (assetType === "image") {
-      return "image/jpeg,image/jpg,image/png,image/webp,image/bmp,image/tiff";
+    switch (assetType) {
+      case "image":
+        return "image/jpeg,image/jpg,image/png,image/webp,image/bmp,image/tiff";
+      case "gif":
+        return "image/gif";
+      case "mp4":
+        return "video/*";
+      case "riv":
+        return ".riv";
+      default:
+        return "";
     }
-    if (assetType === "gif") {
-      return "image/gif";
-    }
-    if (assetType === "mp4") {
-      return "video/*";
-    }
-    if (assetType === "riv") {
-      return ".riv";
-    }
-    return "";
   }, [assetType]);
+
+  const handleUploadSuccess = useCallback(
+    (result: { url?: string; type?: string }) => {
+      if (result.url) {
+        onUpdate?.({
+          url: result.url,
+          mimeType: result.type || "",
+          settings: asset?.settings || "",
+        });
+      }
+    },
+    [asset?.settings, onUpdate]
+  );
+
+  const handleRemove = useCallback(() => {
+    onUpdate?.(undefined);
+  }, [onUpdate]);
 
   return (
     <ResourceUploader
@@ -107,25 +135,9 @@ function AssetEditor({
       context={{
         initialFiles: asset?.url ? [asset.url] : [],
         callbacks: {
-          onSuccess: (result) => {
-            if (result.url) {
-              onUpdate?.({
-                url: result.url,
-                mimeType: result.type,
-                settings: asset?.settings,
-              });
-            }
-          },
-          onUrlAdd: (result) => {
-            if (result.url) {
-              onUpdate?.({
-                url: result.url,
-                mimeType: result.type,
-                settings: asset?.settings,
-              });
-            }
-          },
-          onRemove: () => onUpdate?.(),
+          onSuccess: handleUploadSuccess,
+          onUrlAdd: handleUploadSuccess,
+          onRemove: handleRemove,
         },
       }}
       className="size-24"
@@ -134,21 +146,75 @@ function AssetEditor({
   );
 }
 
+/**
+ * 媒体资源内容主组件 - 渲染媒体资源的表格视图
+ * 支持查看和编辑两种模式
+ */
 export function MediaAssetContent({
   fields,
   mode,
   onUpdate,
 }: MediaAssetContentProps) {
-  const handleUpdate = (
-    fieldId: string,
-    type: MediaAssetResourceType,
-    asset: Asset,
-  ) => {
-    console.log("Updated field:", fieldId, "type:", type, "asset:", asset);
-  };
-  const handleDelete = (fieldId: string, type: MediaAssetResourceType) => {
-    console.log("Deleted asset for field:", fieldId, "type:", type);
-  };
+  const [localFields, setLocalFields] = useState<MediaAssetField[]>(fields);
+
+  // 同步外部字段变化
+  useEffect(() => {
+    setLocalFields(fields);
+  }, [fields]);
+
+  const handleAssetUpdate = useCallback(
+    (fieldId: string, type: MediaAssetResourceType, asset?: Asset) => {
+      const updatedFields = localFields.map((field) => {
+        if (field.id === fieldId) {
+          const updatedMediaAssets: MediaAssets = {
+            ...field.value,
+            [type]: asset,
+          };
+
+          // 如果 asset 为 undefined，则删除该字段
+          if (!asset) {
+            delete updatedMediaAssets[type];
+          }
+
+          return { ...field, value: updatedMediaAssets };
+        }
+        return field;
+      });
+
+      setLocalFields(updatedFields);
+
+      // 构建完整的 mediaAssets 对象
+      const mediaAssets: Record<string, MediaAssets> = {};
+      updatedFields.forEach(field => {
+        if (field.value) {
+          mediaAssets[field.id] = field.value;
+        }
+      });
+
+      onUpdate?.(mediaAssets);
+    },
+    [localFields, onUpdate]
+  );
+
+  const renderAssetCell = useCallback(
+    (field: MediaAssetField, assetType: MediaAssetResourceType) => {
+      const asset = field.value?.[assetType];
+
+      return mode === "edit" ? (
+        <AssetEditor
+          asset={asset}
+          assetType={assetType}
+          presetLabelKeys={field.presetLabelKeys as PresetLabelKey[]}
+          uploadDir={field.dir}
+          onUpdate={(updatedAsset) => handleAssetUpdate(field.id, assetType, updatedAsset)}
+        />
+      ) : (
+        <AssetViewer asset={asset} />
+      );
+    },
+    [mode, handleAssetUpdate]
+  );
+
   return (
     <div className="w-full">
       <div className="border-border text-foreground/60 grid grid-cols-6 gap-4 border-b-[0.5px] border-t-[0.5px] bg-transparent py-4 text-sm font-medium leading-5">
@@ -159,78 +225,22 @@ export function MediaAssetContent({
         <div className="col-span-1 text-center">视频</div>
         <div className="col-span-1 text-center">已填</div>
       </div>
-      {fields.map((field) => (
+      {localFields.map((field) => (
         <div key={field.id} className="grid grid-cols-6 gap-4 border-b py-3">
           <div className="col-span-1 flex items-center justify-center text-sm font-normal leading-5">
             {field.label}
           </div>
           <div className="col-span-1 flex items-center justify-center">
-            {mode === "edit" ? (
-              <AssetEditor
-                asset={field.value?.image}
-                assetType="image"
-                onUpdate={(asset) => {
-                  if (asset) {
-                    handleUpdate(field.id, "image", asset);
-                  } else {
-                    handleDelete(field.id, "image");
-                  }
-                }}
-              />
-            ) : (
-              <AssetViewer asset={field.value?.image} />
-            )}
+            {renderAssetCell(field, "image")}
           </div>
           <div className="col-span-1 flex items-center justify-center">
-            {mode === "edit" ? (
-              <AssetEditor
-                asset={field.value?.gif}
-                assetType="gif"
-                onUpdate={(asset) => {
-                  if (asset) {
-                    handleUpdate(field.id, "gif", asset);
-                  } else {
-                    handleDelete(field.id, "gif");
-                  }
-                }}
-              />
-            ) : (
-              <AssetViewer asset={field.value?.gif} />
-            )}
+            {renderAssetCell(field, "gif")}
           </div>
           <div className="col-span-1 flex items-center justify-center">
-            {mode === "edit" ? (
-              <AssetEditor
-                asset={field.value?.riv}
-                assetType="riv"
-                onUpdate={(asset) => {
-                  if (asset) {
-                    handleUpdate(field.id, "riv", asset);
-                  } else {
-                    handleDelete(field.id, "riv");
-                  }
-                }}
-              />
-            ) : (
-              <AssetViewer asset={field.value?.riv} />
-            )}
+            {renderAssetCell(field, "riv")}
           </div>
           <div className="col-span-1 flex items-center justify-center">
-            {mode === "edit" ? (
-              <AssetEditor
-                asset={field.value?.mp4}
-                assetType="mp4"
-                onUpdate={(asset) => {
-                  if (asset) {
-                    handleUpdate(field.id, "mp4", asset);
-                  } else {
-                    handleDelete(field.id, "mp4");
-                  }
-                }}
-              />
-            ) : (
-              <AssetViewer asset={field.value?.mp4} />
-            )}
+            {renderAssetCell(field, "mp4")}
           </div>
           <div className="col-span-1 flex items-center justify-center">
             {hasAnyAsset(field.value) ? <Check size={20} /> : null}
@@ -241,32 +251,51 @@ export function MediaAssetContent({
   );
 }
 
+/**
+ * 可编辑单元格媒体资源属性
+ */
 interface EditableCellMediaAssetProps
-  extends Omit<EditableCellProps, "schema"> {
+  extends Omit<EditableCellProps, "schema" | "value"> {
   value: MediaAssetField[];
   canView?: boolean;
   title?: string;
-  onUpdate?: (fields: MediaAssetField[]) => void;
 }
 
+/**
+ * 可编辑媒体资源单元格组件
+ * 提供查看和编辑媒体资源的弹窗界面
+ */
 export function EditableCellMediaAsset({
+  columnId,
+  rowIndex,
   value,
   table,
+  updateField,
   canView,
   title = "媒体资源",
-  onUpdate,
 }: EditableCellMediaAssetProps) {
   const [mode, setMode] = useState<MediaAssetMode | null>(null);
-  const [localFields, setLocalFields] = useState<MediaAssetField[]>(value);
   const disableEdit = table?.options.meta?.context.disableEdit;
 
-  const handleFieldUpdate = (fieldId: string, data: MediaAssets) => {
-    const updatedFields = localFields.map((field) =>
-      field.id === fieldId ? { ...field, value: data } : field,
-    );
-    setLocalFields(updatedFields);
-    onUpdate?.(updatedFields);
-  };
+  const handleFieldUpdate = useCallback(
+    (mediaAssets: Record<string, MediaAssets>) => {
+      // 使用标准的 updateField 回调
+      updateField({
+        rowIndex,
+        columnId,
+        value: mediaAssets,
+      });
+    },
+    [updateField, rowIndex, columnId]
+  );
+
+  const openModal = useCallback((modalMode: MediaAssetMode) => {
+    setMode(modalMode);
+  }, []);
+
+  const closeModal = useCallback(() => {
+    setMode(null);
+  }, []);
 
   return (
     <>
@@ -275,7 +304,7 @@ export function EditableCellMediaAsset({
           {canView && (
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button variant="ghost" onClick={() => setMode("view")}>
+                <Button variant="ghost" onClick={() => openModal("view")}>
                   <Eye size={16} />
                 </Button>
               </TooltipTrigger>
@@ -286,7 +315,7 @@ export function EditableCellMediaAsset({
           {!disableEdit && (
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button variant="ghost" onClick={() => setMode("edit")}>
+                <Button variant="ghost" onClick={() => openModal("edit")}>
                   <PenLine size={16} />
                 </Button>
               </TooltipTrigger>
@@ -301,13 +330,13 @@ export function EditableCellMediaAsset({
           open={mode !== null}
           onOpenChange={(open) => {
             if (!open) {
-              setMode(null);
+              closeModal();
             }
           }}
         >
           <MediaAssetContent
             mode={mode}
-            fields={localFields}
+            fields={value}
             onUpdate={handleFieldUpdate}
           />
         </BaseDialog>
