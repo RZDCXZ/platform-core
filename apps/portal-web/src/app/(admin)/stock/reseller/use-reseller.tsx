@@ -30,7 +30,6 @@ const useHook = ({
   bu,
 }: HookProp) => {
   const toaster = useToast();
-  const [resellerToBeDelete, setResellerToBeDelete] = useState<Reseller>();
   const [resellerDetail, setResellerDetail] = useState<Reseller | null>(null);
   const [showDetailDialog, setShowDetailDialog] = useState(false);
 
@@ -41,14 +40,6 @@ const useHook = ({
     pageIndex,
     sorting,
   });
-
-  const showDeleteResellerConfirmation = (id?: Reseller["id"]) => {
-    if (id) {
-      setResellerToBeDelete(resellers.find(({ id: cId }) => cId === id));
-    } else {
-      setResellerToBeDelete(undefined);
-    }
-  };
 
   const showResellerDetail = (reseller: Reseller) => {
     setResellerDetail(reseller);
@@ -82,8 +73,6 @@ const useHook = ({
     resellers,
     total,
     bu,
-    resellerToBeDelete,
-    showDeleteResellerConfirmation,
     showResellerDetail,
     resellerDetail,
     showDetailDialog,

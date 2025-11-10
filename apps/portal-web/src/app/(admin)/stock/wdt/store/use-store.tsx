@@ -27,7 +27,6 @@ interface HookProp {
 
 const useHook = ({ storeList, resellers, id }: HookProp) => {
   const [isLoading, setIsLoading] = useState(false);
-  const [toBeDelete, setToBeDelete] = useState<ListStore>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
   const [canEdit, setCanEdit] = useState<boolean>(false);
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -59,20 +58,10 @@ const useHook = ({ storeList, resellers, id }: HookProp) => {
 
   const setErrors = makeErrorSequence(setError);
 
-  const showDeleteConfirmation = (storeId?: ListStore["id"]) => {
-    if (storeId) {
-      setToBeDelete(storeList.find(({ id: cid }) => cid === storeId));
-    } else {
-      setToBeDelete(undefined);
-    }
-  };
-
   return {
     id,
-    showDeleteConfirmation,
     showCreateModal,
     setShowCreateModal,
-    toBeDelete,
     isLoading,
     storeList,
     form,
@@ -82,11 +71,9 @@ const useHook = ({ storeList, resellers, id }: HookProp) => {
     setErrors,
     reset,
     canEdit,
-    canDelete
+    canDelete,
   };
 };
-const [useStore, StoreProvider] =
-  createHookedContext(useHook);
+const [useStore, StoreProvider] = createHookedContext(useHook);
 
 export { StoreProvider, useStore };
-

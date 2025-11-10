@@ -11,25 +11,18 @@ import {
   TableActions,
   UpdateFieldDto,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
 import { wdtWarehouseSchema } from "./schema";
-import {
-  useWdtWarehouse,
-  type ListWarehouse,
-} from "./use-warehouse";
+import { useWdtWarehouse, type ListWarehouse } from "./use-warehouse";
 
 const columnHelper = createColumnHelper<ListWarehouse>();
 
 export const useWdtWarehouseColumns = () => {
-  const {
-    showDeleteConfirmation,
-    warehouseList,
-    id,
-    canDelete,
-  } =
-    useWdtWarehouse();
+  const { warehouseList, id, canDelete } = useWdtWarehouse();
+  const { confirm } = useConfirmDialog();
   const toaster = useToast();
   const handleUpdateWarehouse = async ({
     rowIndex,
@@ -61,6 +54,37 @@ export const useWdtWarehouseColumns = () => {
       }
     } catch {
       toaster.error("更新失败，请重试");
+    }
+  };
+
+  const handleDelete = async (warehouse: ListWarehouse) => {
+    const transformedData = {
+      syncConfigWdtWeiWaiXuLie: {
+        warehouse: warehouseList.filter(
+          ({ id: warehouseId }) => warehouseId !== warehouse.id,
+        ),
+      },
+    };
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除仓库 <b>{warehouse.name}</b>
+            。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await updateWarehouseById(id, transformedData);
+          if (response.success) {
+            toaster.success("仓库删除成功");
+          } else {
+            toaster.error(response.message || "仓库删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
     }
   };
 
@@ -110,24 +134,24 @@ export const useWdtWarehouseColumns = () => {
     }),
     ...(canDelete
       ? [
-        columnHelper.display({
-          id: "actions",
-          header: "操作",
-          cell: ({ row }) => {
-            const actions: TableAction<ListWarehouse>[] = [
-              {
-                type: "button",
-                label: "删除",
-                icon: Trash2,
-                className: "text-error/70! hover:bg-error/20!",
-                permissions: [permissions.wdt.delete],
-                handler: (warehouse) => showDeleteConfirmation(warehouse.id),
-              },
-            ];
-            return <TableActions actions={actions} data={row.original} />;
-          },
-        }),
-      ]
+          columnHelper.display({
+            id: "actions",
+            header: "操作",
+            cell: ({ row }) => {
+              const actions: TableAction<ListWarehouse>[] = [
+                {
+                  type: "button",
+                  label: "删除",
+                  icon: Trash2,
+                  className: "text-error/70! hover:bg-error/20!",
+                  permissions: [permissions.wdt.delete],
+                  handler: (warehouse) => handleDelete(warehouse),
+                },
+              ];
+              return <TableActions actions={actions} data={row.original} />;
+            },
+          }),
+        ]
       : []),
   ];
 };

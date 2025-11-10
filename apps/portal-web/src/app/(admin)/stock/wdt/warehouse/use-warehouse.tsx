@@ -15,7 +15,6 @@ interface HookProp {
   id: string;
 }
 const useHook = ({ warehouseList, id }: HookProp) => {
-  const [toBeDelete, setToBeDelete] = useState<ListWarehouse>();
   const [canEdit, setCanEdit] = useState<boolean>(false);
   const [canDelete, setCanDelete] = useState<boolean>(false);
 
@@ -37,18 +36,8 @@ const useHook = ({ warehouseList, id }: HookProp) => {
     setCanEdit(editPermission);
   }, [user?.permissions]);
 
-  const showDeleteConfirmation = (warehouseId?: ListWarehouse["id"]) => {
-    if (warehouseId) {
-      setToBeDelete(warehouseList.find(({ id: cid }) => cid === warehouseId));
-    } else {
-      setToBeDelete(undefined);
-    }
-  };
-
   return {
     id,
-    showDeleteConfirmation,
-    toBeDelete,
     warehouseList,
     showCreateModal,
     setShowCreateModal,

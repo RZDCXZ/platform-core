@@ -9,20 +9,46 @@ import {
   TableAction,
   TableActions,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import {
   toERPSyncRecordSourceText,
   toERPSyncRecordStatusText,
   type ERPSyncRecord,
 } from "@/features/erp-sync";
+import { useToast } from "@/hooks/use-toast";
 import { getDownloadUrl } from "@/lib/file";
 import { permissions } from "@/lib/route";
 
-import { useErpSync } from "./use-erp-sync";
-
+import { deleteErpSyncRecordById } from "./action";
 const columnHelper = createColumnHelper<ERPSyncRecord>();
 
 export const useErpSyncColumns = () => {
-  const { showDeleteErpSyncRecordConfirmation } = useErpSync();
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleDelete = async (id: string, filename: string) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除 ERP 数据同步任务 <b>{filename}</b>
+            。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await deleteErpSyncRecordById(id);
+          if (response.success) {
+            toaster.success("ERP 数据同步任务删除成功");
+          } else {
+            toaster.error(response.message || "ERP 数据同步任务删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
 
   return [
     columnHelper.display({
@@ -112,7 +138,9 @@ export const useErpSyncColumns = () => {
             type: "button",
             label: "删除",
             icon: Trash2,
-            handler: () => showDeleteErpSyncRecordConfirmation(row.original.id),
+            handler: () => {
+              handleDelete(row.original.id, row.original.filename);
+            },
             permissions: [permissions.erpSync.delete],
             className: "text-error/70! hover:bg-error/5!",
           },
