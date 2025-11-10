@@ -5,7 +5,7 @@
  * 媒体卡片形式的文件展示组件
  */
 
-import { Edit3, Upload, Trash2 } from "lucide-react";
+import { Edit3, Upload, Trash2, Loader2 } from "lucide-react";
 import React from "react";
 
 import { FileThumbnail } from "@/components/file-viewer";
@@ -51,7 +51,18 @@ const BORDER_RADIUS_CLASSES = {
   sm: "rounded-sm",
   md: "rounded-md",
   lg: "rounded-lg",
+  xl: "rounded-xl",
   full: "rounded-full",
+} as const;
+
+/**
+ * 背景样式映射
+ */
+export const BACKGROUND_CLASSES = {
+  muted: "bg-muted",
+  transparent: "bg-transparent",
+  white: "bg-white",
+  gray: "bg-foreground/10",
 } as const;
 
 /**
@@ -84,6 +95,9 @@ const getFileItemMediaClasses = (
     ? BORDER_RADIUS_CLASSES.full
     : BORDER_RADIUS_CLASSES[borderRadius];
 
+  // 背景样式
+  const backgroundClasses = BACKGROUND_CLASSES[background];
+
   return {
     containerClasses: cn(
       "relative group",
@@ -96,7 +110,7 @@ const getFileItemMediaClasses = (
       "bg-background",
       borderClasses,
       radiusClasses,
-      background
+      backgroundClasses
     ),
     customStyle: width || height
       ? {
@@ -126,6 +140,16 @@ const UploadProgressOverlay: React.FC<{ progress: number }> = ({
       <Progress value={progress} className="h-1 bg-white/20" />
     </div>
     <span className="text-white text-xs">{Math.round(progress)}%</span>
+  </div>
+);
+
+/**
+ * 处理进度遮罩组件
+ */
+const ProcessingProgressOverlay: React.FC = () => (
+  <div className="absolute inset-0 bg-black/70 flex flex-col items-center justify-center">
+    {/* Lucide React Loading 图标 */}
+    <Loader2 className="w-8 h-8 text-white animate-spin mb-2" />
   </div>
 );
 
@@ -252,7 +276,14 @@ export const FileItemMedia: React.FC<FileItemMediaProps> = ({
   // 如果文件信息不存在，返回 null
   if (!fileInfo) return null;
 
-  const { name, progress, status, url, file, type = "" } = fileInfo;
+  const {
+    name,
+    progress,
+    status,
+    url,
+    file,
+    type = ""
+  } = fileInfo;
 
   // 获取样式类名
   const { containerClasses, cardClasses, customStyle } =
@@ -264,7 +295,9 @@ export const FileItemMedia: React.FC<FileItemMediaProps> = ({
   // 检查是否应该显示编辑按钮
   const shouldShowEditButton = !readonly &&
     status !== FileUploadStatus.UPLOADING &&
-    status !== FileUploadStatus.PENDING;
+    status !== FileUploadStatus.PENDING &&
+    status !== FileUploadStatus.PROCESSING &&
+    status !== FileUploadStatus.UPLOADED_PENDING_PROCESS;
 
   // 创建编辑按钮组件 - 内部包含下拉菜单逻辑
   const EditButton: React.ComponentType<React.SVGProps<SVGSVGElement>> = () => (
@@ -303,13 +336,23 @@ export const FileItemMedia: React.FC<FileItemMediaProps> = ({
         status === FileUploadStatus.ERROR &&
           "border-red-300 bg-red-50 dark:border-red-700 dark:bg-red-950/20",
         status === FileUploadStatus.UPLOADING &&
-          "border-blue-300 bg-blue-50 dark:border-blue-700 dark:bg-blue-950/20"
+          "border-blue-300 bg-blue-50 dark:border-blue-700 dark:bg-blue-950/20",
+        (status === FileUploadStatus.PROCESSING || status === FileUploadStatus.UPLOADED_PENDING_PROCESS) &&
+          "border-orange-300 bg-orange-50 dark:border-orange-700 dark:bg-orange-950/20"
       )}>
         <div className="relative w-full h-full">
           {/* 上传进度遮罩 - 在缩略图之上显示 */}
           {status === FileUploadStatus.UPLOADING && (
             <div className="absolute inset-0 z-30">
               <UploadProgressOverlay progress={progress} />
+            </div>
+          )}
+
+          {/* 处理进度遮罩 - 显示文件处理进度 */}
+          {(status === FileUploadStatus.PROCESSING ||
+            status === FileUploadStatus.UPLOADED_PENDING_PROCESS) && (
+            <div className="absolute inset-0 z-30">
+              <ProcessingProgressOverlay />
             </div>
           )}
 

@@ -3,6 +3,7 @@
  */
 
 import type { UploadCallbacks, FileValidator, InitialFileInfo } from "./base";
+import type { FileProcessorConfig } from "./processors";
 
 /**
  * 上传配置 - 专门负责服务器交互相关的配置
@@ -59,6 +60,8 @@ export interface UploadContextOptions {
   initialFiles?: (string | InitialFileInfo)[];
   /** 文件校验函数 */
   validator?: FileValidator;
+  /** 文件处理器配置 */
+  processorConfig?: FileProcessorConfig;
 }
 
 /**
@@ -124,9 +127,11 @@ export interface MediaSelectorConfig extends BaseSelectorConfig {
   /** 边框样式 */
   borderStyle?: "dashed" | "solid" | "none";
   /** 边框圆角 */
-  borderRadius?: "none" | "sm" | "md" | "lg" | "full";
-  /** 背景样式类名 */
-  background?: string;
+  borderRadius?: "none" | "sm" | "md" | "lg" | "xl" | "full";
+  /** 背景样式 */
+  background?: "muted" | "transparent" | "white" | "gray";
+  /** 自定义类名 */
+  className?: string;
 }
 
 /**
@@ -181,9 +186,9 @@ export interface FileItemMediaConfig {
   /** 边框样式 */
   borderStyle?: "dashed" | "solid" | "none";
   /** 边框圆角 */
-  borderRadius?: "none" | "sm" | "md" | "lg" | "full";
-  /** 背景样式类名 */
-  background?: string;
+  borderRadius?: "none" | "sm" | "md" | "lg" | "xl" | "full";
+  /** 背景样式 */
+  background?: "muted" | "transparent" | "white" | "gray";
   /** 自定义类名 */
   className?: string;
 }

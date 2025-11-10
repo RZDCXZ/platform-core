@@ -53,9 +53,9 @@ export const DEFAULT_MEDIA_SELECTOR_CONFIG: Required<
   size: "default" as const,
   width: "",
   height: "",
-  borderStyle: "dashed" as const,
+  borderStyle: "none" as const,
   borderRadius: "lg" as const,
-  background: "",
+  background: "gray" as const,
   className: "",
 };
 
@@ -108,9 +108,9 @@ export const DEFAULT_FILE_ITEM_MEDIA_CONFIG: Required<
   size: "default" as const,
   width: "",
   height: "",
-  borderStyle: "dashed" as const,
+  borderStyle: "none" as const,
   borderRadius: "lg" as const,
-  background: "",
+  background: "gray" as const,
   className: "",
 };
 

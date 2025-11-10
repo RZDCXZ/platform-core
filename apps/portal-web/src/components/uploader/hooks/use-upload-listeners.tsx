@@ -12,7 +12,7 @@ import {
   FILE_STATES,
   useUploady,
 } from "@rpldy/uploady";
-import { useState, useRef } from "react";
+import { useRef } from "react";
 
 import { FileUploadStatus } from "@/components/uploader/types";
 import type {
@@ -35,10 +35,9 @@ export const useUploadListeners = (
   fileManagement: ReturnType<typeof useFileManagement>,
   replaceTargetId?: string | null,
   setReplaceTargetId?: (id: string | null) => void,
-  itemIdToReplaceIdRef?: React.RefObject<Map<string, string>>
+  itemIdToReplaceIdRef?: React.RefObject<Map<string, string>>,
+  setUploadingState?: (uploading: boolean) => void
 ) => {
-  // 用于映射 BatchItem.id 到被替换文件的原始URL
-  const itemIdToReplacedUrlRef = useRef<Map<string, string>>(new Map());
   const {
     callbacks,
     validator,
@@ -50,14 +49,15 @@ export const useUploadListeners = (
 
   const {
     files,
-    setFiles,
     findFileInfoByItem,
     createFileInfoFromItem,
     updateFileStatus,
     addFile,
+    executeFileProcessors,
+    triggerCompletionCallbacks,
+    hasProcessors,
   } = fileManagement;
 
-  const [uploading, setUploading] = useState(false);
   const uploady = useUploady();
 
   // 用于跟踪校验失败的文件ID，使用 ref 来避免异步状态更新的时序问题
@@ -152,13 +152,6 @@ export const useUploadListeners = (
           // 建立 BatchItem.id 到替换目标ID的映射关系
           itemIdToReplaceIdRef.current.set(item.id, replaceTargetId);
 
-          // 获取被替换文件的原始URL
-          const existingFileInfo = files.find(f => f.id === replaceTargetId);
-          if (existingFileInfo?.url) {
-            // 记录被替换文件的URL
-            itemIdToReplacedUrlRef.current.set(item.id, existingFileInfo.url);
-          }
-
           // 设置 fileInfo 的 ID 为替换目标ID
           fileInfo.id = replaceTargetId;
           addFile(fileInfo, true); // 使用替换模式
@@ -184,37 +177,43 @@ export const useUploadListeners = (
 
   // 监听批次开始
   useBatchStartListener(() => {
-    setUploading(true);
+    setUploadingState?.(true);
   });
 
   // 监听批次完成
   useBatchFinishListener((_batch) => {
-    // 检查是否还有其他批次在上传
-    setTimeout(() => {
-      setFiles((prevFiles) => {
-        const hasUploadingFiles = prevFiles.some(
-          (f) => f.status === FileUploadStatus.UPLOADING
-        );
-        if (!hasUploadingFiles) {
-          setUploading(false);
-          const results: UploadResult[] = prevFiles.map((f) => ({
-            id: f.id,
-            success: f.status === FileUploadStatus.SUCCESS,
-            url: f.url,
-            name: f.name,
-            error: f.error,
-          }));
-          callbacks?.onBatchFinish?.(results);
+    // 检查所有文件的状态，判断批次是否真正完成
+    const hasUploadingFiles = files.some(
+      (f) => f.status === FileUploadStatus.UPLOADING
+    );
 
-          const successResults = results.filter((r) => r.success);
+    // 检查是否有文件还在处理中（上传中、待处理、处理中）
+    const hasProcessingFiles = files.some(
+      (f) => f.status === FileUploadStatus.PENDING ||
+             f.status === FileUploadStatus.UPLOADED_PENDING_PROCESS ||
+             f.status === FileUploadStatus.PROCESSING
+    );
 
-          if (successResults.length > 0) {
-            callbacks?.onBatchSuccess?.(successResults);
-          }
-        }
-        return prevFiles;
-      });
-    }, 100);
+    // 只有当没有文件在上传且没有文件在处理时，才认为批次真正完成
+    if (!hasUploadingFiles && !hasProcessingFiles) {
+      setUploadingState?.(false);
+
+      const results = files.map((f) => ({
+        id: f.id,
+        success: f.status === FileUploadStatus.SUCCESS,
+        url: f.url,
+        name: f.name,
+        processingData: f.processingData,
+        error: f.error,
+      }));
+
+      callbacks?.onBatchFinish?.(results);
+
+      const successResults = results.filter((r) => r.success);
+      if (successResults.length > 0) {
+        callbacks?.onBatchSuccess?.(successResults);
+      }
+    }
   });
 
   // 监听单个文件开始上传
@@ -279,7 +278,7 @@ export const useUploadListeners = (
   });
 
   // 监听上传完成
-  useItemFinishListener((item) => {
+  useItemFinishListener(async (item) => {
     const fileInfo = findFileInfoByItem(item);
     if (fileInfo) {
       // 清除校验失败标记（如果有的话）
@@ -287,7 +286,6 @@ export const useUploadListeners = (
 
       // 清除ID映射关系
       itemIdToReplaceIdRef?.current?.delete(item.id);
-      itemIdToReplacedUrlRef.current.delete(item.id);
 
       const success = item.state === FILE_STATES.FINISHED;
 
@@ -302,30 +300,62 @@ export const useUploadListeners = (
         url = url || item.uploadResponse?.url;
       }
 
-      const result: UploadResult = {
-        id: fileInfo.id,
-        success,
-        url,
-        name: fileInfo.name,
-        response: item.uploadResponse,
-        error: success ? undefined : "上传失败",
-      };
-
-      updateFileStatus(fileInfo.id, {
-        status: success
-          ? FileUploadStatus.SUCCESS
-          : FileUploadStatus.ERROR,
-        progress: success ? 100 : fileInfo.progress,
-        url: result.url,
-        error: result.error,
-      });
-
       if (success) {
-        callbacks?.onSuccess?.(result);
+        // 上传成功
+        updateFileStatus(fileInfo.id, {
+          status: FileUploadStatus.SUCCESS,
+          url,
+        });
+
+        // 判断是否有处理器需要执行
+        if (hasProcessors) {
+          // 有处理器，执行文件处理
+          await executeFileProcessors({
+            ...fileInfo,
+            url,
+            status: FileUploadStatus.SUCCESS,
+          });
+        } else {
+          // 没有处理器，直接触发完成回调
+          const result: UploadResult = {
+            id: fileInfo.id,
+            success: true,
+            url,
+            name: fileInfo.name,
+            response: item.uploadResponse,
+          };
+
+          callbacks?.onSuccess?.(result);
+          callbacks?.onFinish?.(result);
+
+          // 触发完成回调
+          triggerCompletionCallbacks({
+            ...fileInfo,
+            status: FileUploadStatus.SUCCESS,
+            url,
+          });
+        }
       } else {
+        // 上传失败
+        const result: UploadResult = {
+          id: fileInfo.id,
+          success: false,
+          url,
+          name: fileInfo.name,
+          response: item.uploadResponse,
+          error: "上传失败",
+        };
+
+        updateFileStatus(fileInfo.id, {
+          status: FileUploadStatus.ERROR,
+          progress: fileInfo.progress,
+          url: result.url,
+          error: result.error,
+        });
+
         callbacks?.onError?.(result);
+        callbacks?.onFinish?.(result);
       }
-      callbacks?.onFinish?.(result);
     }
   });
 
@@ -379,8 +409,5 @@ export const useUploadListeners = (
     }
   });
 
-  return {
-    uploading,
-    setUploading,
-  };
+  // 这个 Hook 现在主要负责监听上传事件，不再管理 uploading 状态
 };

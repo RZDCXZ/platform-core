@@ -7,7 +7,7 @@ import type {
 import {
   ResourceUploader,
   type ResourceUploaderProps,
-} from "@/components/forms/upload/resource-uploader";
+} from "@/components/reource-uploader/resource-uploader";
 import type { UploadResult } from "@/components/uploader";
 
 import { useFieldValidator } from "./use-field-validator";

@@ -20,6 +20,10 @@ export enum FileUploadStatus {
   PENDING = "pending",
   /** 上传中 */
   UPLOADING = "uploading",
+  /** 上传完成，等待处理 */
+  UPLOADED_PENDING_PROCESS = "uploaded_pending_process",
+  /** 处理中 */
+  PROCESSING = "processing",
   /** 上传成功 */
   SUCCESS = "success",
   /** 上传失败 */
@@ -87,6 +91,16 @@ export interface UploadFileInfo {
   error?: string;
   /** 上传结果 URL */
   url?: string;
+  /** 文件处理进度 (0-100) */
+  processingProgress?: number;
+  /** 当前正在执行的处理器名称 */
+  currentProcessor?: string;
+  /** 处理器执行状态 */
+  processingStatus?: "idle" | "processing" | "completed" | "error";
+  /** 处理器执行消息 */
+  processingMessage?: string;
+  /** 处理器执行结果数据 */
+  processingData?: Record<string, unknown>;
 }
 
 /**
@@ -103,6 +117,8 @@ export interface UploadResult {
   name?: string;
   /** 错误信息 */
   error?: string;
+  /** 处理器执行结果数据 */
+  processingData?: Record<string, unknown>;
   /** 原始响应数据 */
   response?: unknown;
 }
@@ -169,4 +185,10 @@ export interface UploadCallbacks {
   onRemove?: (fileInfo: UploadFileInfo) => void;
   /** URL 输入文件添加回调 */
   onUrlAdd?: (result: UploadResult) => void;
+  /** 文件处理开始回调 */
+  onProcessStart?: (fileInfo: UploadFileInfo) => void;
+  /** 文件处理完成回调 */
+  onProcessCompleted?: (fileInfo: UploadFileInfo, data: Record<string, unknown>) => void;
+  /** 文件处理失败回调 */
+  onProcessError?: (fileInfo: UploadFileInfo, error: string) => void;
 }

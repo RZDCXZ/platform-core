@@ -66,7 +66,18 @@ const BORDER_RADIUS_CLASSES = {
   sm: "rounded-sm",
   md: "rounded-md",
   lg: "rounded-lg",
+  xl: "rounded-xl",
   full: "rounded-full",
+} as const;
+
+/**
+ * 背景样式映射
+ */
+export const BACKGROUND_CLASSES = {
+  muted: "bg-muted",
+  transparent: "bg-transparent",
+  white: "bg-white",
+  gray: "bg-foreground/10",
 } as const;
 
 /**
@@ -99,6 +110,9 @@ const getMediaSelectorClasses = (
     ? BORDER_RADIUS_CLASSES.full
     : BORDER_RADIUS_CLASSES[borderRadius];
 
+  // 背景样式
+  const backgroundClasses = BACKGROUND_CLASSES[background];
+
   return {
     containerClasses: cn(
       "relative flex flex-col items-center justify-center",
@@ -108,7 +122,7 @@ const getMediaSelectorClasses = (
       sizeClasses,
       borderClasses,
       radiusClasses,
-      background,
+      backgroundClasses,
       className
     ),
     customStyle: width || height

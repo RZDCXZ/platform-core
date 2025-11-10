@@ -3,17 +3,22 @@
 import { Package } from "lucide-react";
 import React, { useMemo } from "react";
 
-import { ResourcePickerAdapter, type ResourceSelectType } from "@/components/resource-picker";
 import {
   Uploader,
   type UploaderProps,
   type CustomFileInputProps,
 } from "@/components/uploader";
+import { createMd5Processor } from "@/components/uploader/processors/md5-processor";
 import type { PresetLabelKey } from "@/features/resource-label";
+
+import { createSyncResourceProcessor } from "./processors/sync-resource-processor";
+import { ResourcePickerAdapter, type ResourceSelectType } from "./resource-picker";
 
 export interface ResourceUploaderProps extends UploaderProps {
   /** 是否启用资源库选择功能 */
   enableResourcePicker?: boolean;
+  /** 是否同步文件到资源库 */
+  syncResource?: boolean;
   /** 资源库选择器配置 */
   resourcePickerConfig?: {
     /** 允许选择的资源类型 */
@@ -32,8 +37,10 @@ export interface ResourceUploaderProps extends UploaderProps {
  */
 export function ResourceUploader({
   enableResourcePicker = false,
+  syncResource = false,
   resourcePickerConfig,
   layout,
+  context,
   ...rest
 }: ResourceUploaderProps) {
   // 构建 customInputs 配置
@@ -81,10 +88,42 @@ export function ResourceUploader({
     customInputs,
   };
 
+  // 根据 syncResource 配置处理器
+  const enhancedContext = useMemo(() => {
+    if (!syncResource) {
+      return context;
+    }
+
+    // 如果需要同步到资源库，则启用 MD5 处理器
+    // MD5 值用于资源库的去重和索引
+    const syncProcessorConfig = {
+      processors: [
+        createMd5Processor(),
+        createSyncResourceProcessor({
+          labelKeys: resourcePickerConfig?.presetLabelKeys,
+        }),
+      ],
+      parallel: false, // MD5 计算串行执行
+      timeout: 30000 // 30秒超时
+    };
+
+    return {
+      ...context,
+      processorConfig: context?.processorConfig ? {
+        ...context.processorConfig,
+        processors: [
+          ...(context.processorConfig.processors || []),
+          ...syncProcessorConfig.processors,
+        ],
+      } : syncProcessorConfig,
+    };
+  }, [syncResource, resourcePickerConfig?.presetLabelKeys, context]);
+
   return (
     <Uploader
       {...rest}
       layout={enhancedLayout}
+      context={enhancedContext}
     />
   );
 }

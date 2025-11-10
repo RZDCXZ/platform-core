@@ -42,6 +42,7 @@ export const listDeviceGiftCardByCampaignId = makeAction(
 export const deleteCampaignAction = makeAction(
   async (campaignId: string) => {
     await deleteCampaign(campaignId);
+    revalidatePath(routes.apps.rcm.campaign.path, "layout");
   },
   {
     permission: {

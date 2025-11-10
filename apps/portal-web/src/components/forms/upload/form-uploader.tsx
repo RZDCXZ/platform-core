@@ -5,6 +5,7 @@ import {
   type ControllerProps,
 } from "react-hook-form";
 
+import { ResourceUploader, type ResourceUploaderProps } from "@/components/reource-uploader";
 import {
   FormControl,
   FormDescription,
@@ -19,8 +20,6 @@ import {
   type UploadFileInfo,
 } from "@/components/uploader";
 import { cn } from "@/lib/utils";
-
-import { ResourceUploader, type ResourceUploaderProps } from "./resource-uploader";
 
 /**
  * 将表单值转换为 initialFiles 格式，包含稳定的 ID
@@ -162,6 +161,18 @@ export function FormUploader<T extends FieldValues>({
               layout={{
                 selector: "media",
                 listType: "media-list",
+                selectorConfigs: {
+                  media: {
+                    borderRadius: "xl",
+                    borderStyle: "none",
+                  },
+                },
+                listConfigs: {
+                  fileItemMedia: {
+                    borderRadius: "xl",
+                    borderStyle: "none",
+                  }
+                },
                 ...rest.layout
               }}
               context={{

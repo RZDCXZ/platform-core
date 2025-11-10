@@ -16,7 +16,7 @@ import {
   type TableType,
 } from "@/components/data-table";
 import { FilePreview } from "@/components/file-preview";
-import { ResourceSelectType } from "@/components/resource-picker";
+import { ResourceSelectType } from "@/components/reource-uploader/resource-picker";
 import { Asset, MediaAssets } from "@/features/common/media-asset";
 import { type PresetLabelKey } from "@/features/resource-label";
 

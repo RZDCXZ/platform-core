@@ -14,6 +14,7 @@ import {
 import { FilePreview } from "@/components/file-preview";
 import { FormInput } from "@/components/forms/input";
 import { FormRadioGroup } from "@/components/forms/radio-group";
+import { FormUploader } from "@/components/forms/upload";
 import { Spin } from "@/components/loading";
 import { Button } from "@/components/ui/button";
 import {
@@ -26,11 +27,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
-import { FormUploadWithResource } from "@/components/upload-with-resource";
+// import { FormUploadWithResource } from "@/components/upload-with-resource";
 import {
   MediaAssetsEdit,
   MediaAssetsView,
 } from "@/components/upload-with-resource/media-assets-edit-cell";
+import { FileTypeAlias } from "@/components/uploader/types";
 import { PresetLabelKey } from "@/features/resource-label";
 import {
   toTriggerWebsiteTypeLabel,
@@ -110,7 +112,7 @@ export function TriggerWebsiteSettingModal({
     },
   });
 
-  const [formKey, setFormKey] = useState(0);
+  // const [formKey, setFormKey] = useState(0);
   const form = useForm<TriggerWebsiteSettingsSchemaType>({
     resolver: zodResolver(triggerWebsiteSettingsSchema),
     defaultValues: {
@@ -140,7 +142,7 @@ export function TriggerWebsiteSettingModal({
         character: setting.h200?.character || {},
         signature: setting.h200?.signature || {},
       });
-      setFormKey((k) => k + 1);
+      // setFormKey((k) => k + 1);
     }
   }, [setting, reset, resetAssets]);
 
@@ -228,7 +230,7 @@ export function TriggerWebsiteSettingModal({
               setValue={setAssetsValue}
               dir={uploadPaths.common.resource}
             />
-            <FormUploadWithResource
+            {/* <FormUploadWithResource
               accept="audio/*"
               key={`${formKey}-audio`}
               allowedResourceTypes={["audio"]}
@@ -243,6 +245,19 @@ export function TriggerWebsiteSettingModal({
               presetLabelKeys={[PresetLabelKey.TRIGGER_H200_AUDIO]}
               syncResource
               label="展示音频"
+            /> */}
+            <FormUploader
+              accept={FileTypeAlias.AUDIO}
+              control={control}
+              name="h200.audioUrl"
+              label="展示音频"
+              enableResourcePicker
+              syncResource
+              upload={{ uploadDir: uploadPaths.trigger.h200.audioUrl(trigger?.id || "") }}
+              resourcePickerConfig={{
+                presetLabelKeys: [PresetLabelKey.TRIGGER_H200_AUDIO],
+                allowedTypes: ["audio"],
+              }}
             />
             <FormInput
               label="购买链接"

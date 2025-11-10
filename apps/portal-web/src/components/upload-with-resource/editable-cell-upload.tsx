@@ -10,7 +10,7 @@ import type { PluginContext } from "@/components/file-upload/types";
 import {
   ResourcePicker,
   ResourceSelectType,
-} from "@/components/resource-picker";
+} from "@/components/reource-uploader/resource-picker";
 import { type PresetLabelKey } from "@/features/resource-label";
 
 import { useResourcePlugin } from "./use-resource-plugin";

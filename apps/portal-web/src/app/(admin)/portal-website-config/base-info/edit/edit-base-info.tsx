@@ -9,10 +9,12 @@ import { useForm } from "react-hook-form";
 
 import { upsertBaseInfo } from "@/app/(admin)/portal-website-config/action";
 import { FormInput } from "@/components/forms/input";
+import { FormUploader } from "@/components/forms/upload";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
-import { FormUploadWithResource } from "@/components/upload-with-resource/form-upload-with-resource";
+// import { FormUploadWithResource } from "@/components/upload-with-resource/form-upload-with-resource";
+import { FileTypeAlias } from "@/components/uploader/types";
 import { PortalBaseInfo } from "@/features/portal-website-config";
 import { PresetLabelKey } from "@/features/resource-label";
 import { useToast } from "@/hooks/use-toast";
@@ -63,7 +65,7 @@ export function EditPortalBaseInfo({ baseInfo }: HookProp) {
       <form onSubmit={onSubmit}>
         <Card className="w-[360px] rounded border-[0.5px] p-5">
           <CardContent className="flex flex-col gap-6 p-0">
-            <FormUploadWithResource
+            {/* <FormUploadWithResource
               label="Logo (建议尺寸240x80像素)"
               accept="image/*"
               control={form.control}
@@ -81,6 +83,33 @@ export function EditPortalBaseInfo({ baseInfo }: HookProp) {
               fileThumbnailClassName="object-contain"
               filePreviewClassName="object-contain"
               uploadItemPreviewClassName="rounded"
+            /> */}
+            <FormUploader
+              accept={FileTypeAlias.IMAGE}
+              control={form.control}
+              name="logo"
+              layout={{
+                listConfigs: {
+                  fileItemMedia: {
+                    className: "w-[320px] h-[106px]",
+                  },
+                  fileListMedia: {
+                    columns: 1,
+                  },
+                },
+                selectorConfigs: {
+                  media: {
+                    className: "w-[320px] h-[106px]",
+                  },
+                },
+              }}
+              syncResource
+              upload={{
+                uploadDir: uploadPaths.portalWebsiteConfig.basicInfo.logo,
+              }}
+              resourcePickerConfig={{
+                presetLabelKeys: [PresetLabelKey.PORTAL_LOGO],
+              }}
             />
             <FormInput
               label="联系电话"

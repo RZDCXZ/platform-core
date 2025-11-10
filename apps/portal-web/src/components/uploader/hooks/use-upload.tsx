@@ -48,19 +48,23 @@ const useHook = (
   // 替换目标文件ID状态 - 用于标记当前操作是替换哪个文件
   const [replaceTargetId, setReplaceTargetId] = useState<string | null>(null);
 
+  // 上传状态管理
+  const [uploading, setUploading] = useState(false);
+
   // 用于映射 BatchItem.id 到替换目标ID的映射表
   const itemIdToReplaceIdRef = useRef<Map<string, string>>(new Map());
 
   // 使用文件管理 Hook
-  const fileManagement = useFileManagement(options, itemIdToReplaceIdRef);
+  const fileManagement = useFileManagement(options, itemIdToReplaceIdRef, setUploading);
 
   // 使用上传监听器 Hook
-  const { uploading, setUploading } = useUploadListeners(
+  useUploadListeners(
     options,
     fileManagement,
     replaceTargetId,
     setReplaceTargetId,
-    itemIdToReplaceIdRef
+    itemIdToReplaceIdRef,
+    setUploading
   );
 
   // 重试上传

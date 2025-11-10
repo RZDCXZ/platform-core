@@ -7,7 +7,7 @@ import { FormUpload, type FormUploadProps } from "@/components/forms/upload";
 import {
   ResourcePicker,
   ResourceSelectType,
-} from "@/components/resource-picker";
+} from "@/components/reource-uploader/resource-picker";
 import { MediaAssets } from "@/features/common/media-asset";
 import { type PresetLabelKey } from "@/features/resource-label";
 
