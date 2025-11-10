@@ -4,6 +4,7 @@ import { Check, Loader2, X } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
+import { useConfirmDialog } from "@/components/dialog";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { FormUpload } from "@/components/forms/upload";
@@ -24,7 +25,6 @@ import {
   createResourceWithBaseInfo,
   createResourceWithLabelMerge,
 } from "./action";
-import { DuplicateConfirmDialog } from "./resource-duplicate-confirm-dialog";
 import { createResourceSchema, CreateResourceSchemaType } from "./schema";
 import { useResource } from "./use-resource";
 
@@ -36,11 +36,9 @@ export function CreateResourceModal() {
     partnerId,
     initialLabelId,
   } = useResource();
+  const { confirm } = useConfirmDialog();
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [showDuplicateConfirm, setShowDuplicateConfirm] = useState(false);
-  const [pendingData, setPendingData] =
-    useState<CreateResourceSchemaType | null>(null);
 
   const createForm = useForm<CreateResourceSchemaType>({
     resolver: zodResolver(createResourceSchema),
@@ -86,8 +84,29 @@ export function CreateResourceModal() {
         setShowCreateModal(false);
       } else if (response.errorCode === "DUPLICATE_PARTNER_KEY") {
         // 出现重复key错误时，显示确认对话框
-        setPendingData(data);
-        setShowDuplicateConfirm(true);
+        try {
+          await confirm({
+            title: "文件重复",
+            description: "已经有相同的文件存在，是否覆盖？",
+            confirmText: "是",
+            cancelText: "否",
+            onConfirm: async () => {
+              const overwriteResponse = await createResourceWithBaseInfo({
+                ...data,
+                overwrite: true,
+              });
+              if (overwriteResponse.success) {
+                toaster.success("资源覆盖成功");
+                resetCreate();
+                setShowCreateModal(false);
+              } else {
+                toaster.error(overwriteResponse.message || "资源覆盖失败");
+              }
+            },
+          });
+        } catch {
+          toaster.error("覆盖失败，请重试");
+        }
       } else if (response.errors) {
         Object.entries(response.errors).forEach(([key, value]) => {
           setErrorCreate(key as keyof CreateResourceSchemaType, {
@@ -100,30 +119,6 @@ export function CreateResourceModal() {
     }
     setIsLoading(false);
   });
-  const handleOverwrite = async () => {
-    if (!pendingData) return;
-    setIsLoading(true);
-    setShowDuplicateConfirm(false);
-    const response = await createResourceWithBaseInfo({
-      ...pendingData,
-      overwrite: true,
-    });
-    if (response.success) {
-      toaster.success("资源覆盖成功");
-      resetCreate();
-      setShowCreateModal(false);
-    } else {
-      toaster.error(response.message || "资源覆盖失败");
-    }
-    setIsLoading(false);
-    setPendingData(null);
-  };
-  const handleCancelOverwrite = () => {
-    setShowDuplicateConfirm(false);
-    setShowCreateModal(false);
-    resetCreate();
-    setPendingData(null);
-  };
   return (
     <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
       <DialogContent className="bg-card gap-0 p-0">
@@ -213,12 +208,6 @@ export function CreateResourceModal() {
               </DialogClose>
             </DialogFooter>
           </form>
-          <DuplicateConfirmDialog
-            open={showDuplicateConfirm}
-            isLoading={isLoading}
-            onConfirm={handleOverwrite}
-            onCancel={handleCancelOverwrite}
-          />
         </Form>
       </DialogContent>
     </Dialog>

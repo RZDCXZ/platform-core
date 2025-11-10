@@ -1,12 +1,15 @@
 import { Link, PenLine, Eye, Trash2 } from "lucide-react";
 
+import { useConfirmDialog } from "@/components/dialog";
 import { FileThumbnail } from "@/components/file-preview";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import type { Resource } from "@/features/resource/types";
+import { useToast } from "@/hooks/use-toast";
 import { permissions, routes } from "@/lib/route";
 import { cn } from "@/lib/utils";
 
+import { deleteResourceById } from "./action";
 import { useResource } from "./use-resource";
 
 interface ResourceCardProps {
@@ -18,9 +21,33 @@ function ResourceCard({ resource, className }: ResourceCardProps) {
   const {
     showResourceDetail,
     handleCopyResourceLink,
-    showDeleteResourceConfirmation,
     showResourceEdit,
   } = useResource();
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleDelete = async (resourceToDelete: Resource) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除资源 <b>{resourceToDelete.name}</b>。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await deleteResourceById(resourceToDelete.id);
+          if (response.success) {
+            toaster.success("资源删除成功");
+          } else {
+            toaster.error(response.message || "资源删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
   return (
     <div
       className={cn(
@@ -99,7 +126,7 @@ function ResourceCard({ resource, className }: ResourceCardProps) {
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                showDeleteResourceConfirmation(resource.id);
+                handleDelete(resource);
               }}
               variant="link"
             >

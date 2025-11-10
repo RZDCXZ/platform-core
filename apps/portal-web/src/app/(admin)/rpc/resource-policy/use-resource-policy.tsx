@@ -28,17 +28,11 @@ const useHook = ({
   const [currentPolicy, setCurrentPolicy] = useState<ResourcePolicy | null>(
     null,
   );
-  const [showSyncDialog, setShowSyncDialog] = useState(false);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [canDelete, setCanDelete] = useState<boolean>(false);
   const [canSync, setCanSync] = useState<boolean>(false);
   const [canEdit, setCanEdit] = useState<boolean>(false);
-  const [deletingResourcePolicy, setDeletingResourcePolicy] = useState<{
-    id: string;
-    displayName: string;
-  } | null>(null);
   const searchList = useSearchList({
     defaultValues: {
       scope: "",
@@ -69,10 +63,7 @@ const useHook = ({
     });
     setCanSync(syncPermission);
   }, [user?.permissions]);
-  const handleDeleteResourcePolicy = (id: string, displayName: string) => {
-    setDeletingResourcePolicy({ id, displayName: displayName });
-    setShowDeleteModal(true);
-  };
+
   // 编辑处理函数
   const handleEditResourcePolicy = (resourcePolicy: ResourcePolicy) => {
     setCurrentPolicy(resourcePolicy);
@@ -84,8 +75,6 @@ const useHook = ({
     total,
     sorting,
     ...searchList,
-    showSyncDialog,
-    setShowSyncDialog,
     currentPolicy,
     setCurrentPolicy,
     showCreateModal,
@@ -93,12 +82,7 @@ const useHook = ({
     showEditModal,
     setShowEditModal,
     toaster,
-    handleDeleteResourcePolicy,
     handleEditResourcePolicy,
-    showDeleteModal,
-    setShowDeleteModal,
-    deletingResourcePolicy,
-    setDeletingResourcePolicy,
     canDelete,
     canEdit,
     canSync,

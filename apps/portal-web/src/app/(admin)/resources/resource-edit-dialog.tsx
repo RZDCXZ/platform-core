@@ -6,7 +6,7 @@ import { Check, Loader2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
-import { DuplicateConfirmDialog } from "@/app/(admin)/resources/resource-duplicate-confirm-dialog";
+import { useConfirmDialog } from "@/components/dialog";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { FormUpload } from "@/components/forms/upload";
@@ -34,11 +34,8 @@ function ResourceEditDialog() {
     setShowEditDialog,
     partnerId,
   } = useResource();
+  const { confirm } = useConfirmDialog();
   const toaster = useToast();
-  const [editPendingData, setEditPendingData] =
-    useState<EditResourceSchemaType | null>(null);
-  const [showEditDuplicateConfirm, setShowEditDuplicateConfirm] =
-    useState(false);
   const [isEditLoading, setIsEditLoading] = useState<boolean>(false);
   const handleCancel = () => {
     hideResourceEdit();
@@ -80,8 +77,6 @@ function ResourceEditDialog() {
     setResourceToEdit(null);
     setShowEditDialog(false);
     resetEdit();
-    setEditPendingData(null);
-    setShowEditDuplicateConfirm(false);
   };
   // 设置编辑表单错误
   const setEditErrors = (errors: Record<string, string>) => {
@@ -98,8 +93,32 @@ function ResourceEditDialog() {
       toaster.success("资源已更新");
       hideResourceEdit();
     } else if (response.errorCode === "DUPLICATE_PARTNER_KEY") {
-      setEditPendingData(data);
-      setShowEditDuplicateConfirm(true);
+      // 出现重复key错误时，显示确认对话框
+      try {
+        await confirm({
+          title: "文件重复",
+          description: "已经有相同的文件存在，是否覆盖？",
+          confirmText: "是",
+          cancelText: "否",
+          onConfirm: async () => {
+            const overwriteResponse = await updqateResourceById(
+              resourceToEdit.id,
+              {
+                ...data,
+                overwrite: true,
+              },
+            );
+            if (overwriteResponse.success) {
+              toaster.success("资源覆盖成功");
+              hideResourceEdit();
+            } else {
+              toaster.error(overwriteResponse.message || "资源覆盖失败");
+            }
+          },
+        });
+      } catch {
+        toaster.error("覆盖失败，请重试");
+      }
     } else if (response.errors) {
       setEditErrors(response.errors);
     } else {
@@ -107,31 +126,8 @@ function ResourceEditDialog() {
     }
     setIsEditLoading(false);
   });
-  // 编辑覆盖处理
-  const handleEditOverwrite = async () => {
-    if (!editPendingData || !resourceToEdit) return;
-    setIsEditLoading(true);
-    setShowEditDuplicateConfirm(false);
-    const response = await updqateResourceById(resourceToEdit.id, {
-      ...editPendingData,
-      overwrite: true,
-    });
-    if (response.success) {
-      toaster.success("资源覆盖成功");
-      hideResourceEdit();
-    } else {
-      toaster.error(response.message || "资源覆盖失败");
-    }
-    setIsEditLoading(false);
-    setEditPendingData(null);
-  };
-  const handleEditCancelOverwrite = () => {
-    setShowEditDuplicateConfirm(false);
-    setEditPendingData(null);
-  };
   return (
-    <>
-      <Dialog open={showEditDialog} onOpenChange={setShowEditDialog}>
+    <Dialog open={showEditDialog} onOpenChange={setShowEditDialog}>
         <DialogContent className="bg-card text-foreground/85 flex h-[528px] w-[460px] !max-w-none flex-col gap-0 overflow-hidden p-0">
           {/* 标题栏 */}
           <DialogHeader className="h-13 border-border/40 flex justify-center border-b px-5 py-4">
@@ -239,14 +235,6 @@ function ResourceEditDialog() {
           </div>
         </DialogContent>
       </Dialog>
-
-      <DuplicateConfirmDialog
-        open={showEditDuplicateConfirm}
-        isLoading={isEditLoading}
-        onConfirm={handleEditOverwrite}
-        onCancel={handleEditCancelOverwrite}
-      />
-    </>
   );
 }
 
