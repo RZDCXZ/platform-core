@@ -149,7 +149,7 @@ const UploadProgressOverlay: React.FC<{ progress: number }> = ({
 const ProcessingProgressOverlay: React.FC = () => (
   <div className="absolute inset-0 bg-black/70 flex flex-col items-center justify-center">
     {/* Lucide React Loading 图标 */}
-    <Loader2 className="w-8 h-8 text-white animate-spin mb-2" />
+    <Loader2 className="w-6 h-6 text-white animate-spin" />
   </div>
 );
 

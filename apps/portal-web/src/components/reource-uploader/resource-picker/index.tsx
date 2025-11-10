@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
-import { MediaAssetResourceType } from "@/components/upload-with-resource/media-assets-edit-cell";
 import { CustomFileInputProps } from "@/components/uploader";
+import { MediaAssetResourceType } from "@/features/common/media-asset/type";
 import type { PresetLabelKey } from "@/features/resource-label";
 
 import { ResourcePickerDialog } from "./resource-picker-dialog";

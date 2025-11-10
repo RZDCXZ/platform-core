@@ -163,6 +163,8 @@ const useHook = (
         success: true,
         url: uploadFileInfo.url,
         name: uploadFileInfo.name,
+        size: uploadFileInfo.size,
+        type: uploadFileInfo.type,
       };
       callbacks?.onUrlAdd?.(uploadResult);
     },

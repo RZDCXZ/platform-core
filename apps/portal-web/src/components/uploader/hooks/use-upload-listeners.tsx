@@ -322,7 +322,8 @@ export const useUploadListeners = (
             success: true,
             url,
             name: fileInfo.name,
-            response: item.uploadResponse,
+            size: fileInfo.size,
+            type: fileInfo.type,
           };
 
           callbacks?.onSuccess?.(result);
@@ -342,8 +343,9 @@ export const useUploadListeners = (
           success: false,
           url,
           name: fileInfo.name,
-          response: item.uploadResponse,
           error: "上传失败",
+          size: fileInfo.size,
+          type: fileInfo.type,
         };
 
         updateFileStatus(fileInfo.id, {
@@ -370,6 +372,10 @@ export const useUploadListeners = (
         id: fileInfo.id,
         success: false,
         error: fileInfo.error?.toString() || "上传错误",
+        url: fileInfo.url,
+        name: fileInfo.name,
+        size: fileInfo.size,
+        type: fileInfo.type,
       };
 
       updateFileStatus(fileInfo.id, {

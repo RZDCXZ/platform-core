@@ -115,12 +115,14 @@ export interface UploadResult {
   url?: string;
   /** 文件名 */
   name?: string;
+  /** 文件大小 (字节) */
+  size?: number;
+  /** 文件类型 */
+  type?: string;
   /** 错误信息 */
   error?: string;
   /** 处理器执行结果数据 */
   processingData?: Record<string, unknown>;
-  /** 原始响应数据 */
-  response?: unknown;
 }
 
 /**
