@@ -22,7 +22,7 @@ import { useResourcePolicy } from "./use-resource-policy";
 const columnHelper = createColumnHelper<ResourcePolicy>();
 
 export const useResourcePolicyColumns = () => {
-  const { handleEditResourcePolicy, canDelete, canEdit, canSync } =
+  const { setShowEditModal, canDelete, canEdit, canSync, setCurrentPolicy } =
     useResourcePolicy();
   const { confirm } = useConfirmDialog();
   const toaster = useToast();
@@ -171,7 +171,10 @@ export const useResourcePolicyColumns = () => {
                   type: "button",
                   label: "编辑",
                   icon: PenLine,
-                  handler: handleEditResourcePolicy,
+                  handler: (policy) => {
+                    setCurrentPolicy(policy);
+                    setShowEditModal(true);
+                  },
                 });
               canSync &&
                 actions.push({

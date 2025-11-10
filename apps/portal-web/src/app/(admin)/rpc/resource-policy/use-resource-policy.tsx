@@ -6,7 +6,6 @@ import { useAuthContext } from "@/contexts/auth";
 import { type ResourcePolicy } from "@/features/resource-policy";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
-import { useToast } from "@/hooks/use-toast";
 import { checkPermission, permissions } from "@/lib/route";
 
 interface HookProps {
@@ -24,7 +23,6 @@ const useHook = ({
   sorting,
   pageIndex,
 }: HookProps) => {
-  const toaster = useToast();
   const [currentPolicy, setCurrentPolicy] = useState<ResourcePolicy | null>(
     null,
   );
@@ -64,12 +62,6 @@ const useHook = ({
     setCanSync(syncPermission);
   }, [user?.permissions]);
 
-  // 编辑处理函数
-  const handleEditResourcePolicy = (resourcePolicy: ResourcePolicy) => {
-    setCurrentPolicy(resourcePolicy);
-    setShowEditModal(true);
-  };
-
   return {
     resourcePolicies,
     total,
@@ -81,8 +73,6 @@ const useHook = ({
     setShowCreateModal,
     showEditModal,
     setShowEditModal,
-    toaster,
-    handleEditResourcePolicy,
     canDelete,
     canEdit,
     canSync,
