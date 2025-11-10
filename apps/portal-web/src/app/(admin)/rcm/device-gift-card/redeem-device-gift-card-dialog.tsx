@@ -39,8 +39,8 @@ export function RedeemDeviceGiftCardDialog() {
           hideDeviceGiftCardRedeem();
         } else if (response.errors) {
           // 处理字段级错误
-          Object.entries(response.errors).forEach(([key, value]) => {
-            setError(key as keyof RedeemDeviceGiftCardSchemaType, {
+          Object.entries(response.errors).forEach(([, value]) => {
+            setError("uid", {
               message: value,
             });
           });

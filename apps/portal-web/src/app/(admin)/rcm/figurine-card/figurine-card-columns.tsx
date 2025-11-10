@@ -54,6 +54,9 @@ export const useFigurineCardColumns = () => {
     columnHelper.accessor((row) => row.figurine.name || "", {
       id: "figurineAsset",
       header: "小塑像形象",
+      meta: {
+        exportHeader: "小塑像名称",
+      },
       cell: ({ row }) => {
         if (row.original.figurineAsset?.url) {
           return (

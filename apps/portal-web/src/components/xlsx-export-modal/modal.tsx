@@ -141,7 +141,7 @@ export function ExportModal<K extends object, T extends object = object>(
           </AlertDialogTitle>
         </AlertDialogHeader>
         <AlertDialogDescription
-          className="border-border flex flex-col gap-6 border-b-[0.5px] p-5"
+          className="border-border flex flex-col gap-3 border-b-[0.5px] p-5"
           asChild
         >
           <div>
@@ -150,12 +150,12 @@ export function ExportModal<K extends object, T extends object = object>(
               : total === 0
                 ? "没有可导出的记录。"
                 : `本次将导出 ${total} 条记录。`}
-            <p className="my-2" style={{ color: getColor(status) }}>
+            <p style={{ color: getColor(status) }}>
               {getTip(status, error)}
             </p>
             <Progress
               className={cn(
-                "h-[20px] w-[450px]",
+                // "h-[20px] w-[450px]",
                 status === ExportStatus.FAILURE && "[&>div]:bg-error", // 失败时进度条颜色为error色
               )}
               value={progress}
