@@ -11,7 +11,6 @@ import { permissions } from "@/lib/route";
 
 import { BomTable } from "./bom-table";
 import { CreateBomModal } from "./create-bom";
-import { DeleteBomModal } from "./delete-bom";
 
 export function BomDrawer() {
   const { openDrawer, setOpenDrawer, currentMaterial, archived } =
@@ -48,7 +47,6 @@ export function BomDrawer() {
         <BomTable />
       </BaseSheet>
       <CreateBomModal />
-      <DeleteBomModal />
     </>
   );
 }

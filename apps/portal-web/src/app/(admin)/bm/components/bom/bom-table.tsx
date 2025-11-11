@@ -1,17 +1,15 @@
 "use client";
 
-import { useMemo } from "react";
-
 import { useBom } from "@/app/(admin)/bm/components/use-bom";
 import { useMaterial } from "@/app/(admin)/bm/context";
 import { ControlledDataTable } from "@/components/data-table";
 import { usePermission } from "@/hooks/use-permission";
 import { permissions } from "@/lib/route";
 
-import { getBomColumns } from "./bom-column";
+import { useBomColumns } from "./bom-column";
 
 export function BomTable() {
-  const { boms, showDeleteConfirm, handleUpdateBom } = useBom();
+  const { boms } = useBom();
   const { archived } = useMaterial();
 
   const { hasPermission: canEdit } = usePermission({
@@ -22,15 +20,7 @@ export function BomTable() {
     requiredPermissions: [permissions.bm.material.edit],
   });
 
-  const columns = useMemo(
-    () =>
-      getBomColumns(
-        { canDelete, archived },
-        showDeleteConfirm,
-        handleUpdateBom,
-      ),
-    [canDelete, archived, showDeleteConfirm, handleUpdateBom],
-  );
+  const columns = useBomColumns({ canDelete, archived });
 
   return (
     <div className="flex-1 overflow-auto px-4">
