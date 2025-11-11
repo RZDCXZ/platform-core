@@ -30,7 +30,6 @@ const useHook = ({
   products = [],
 }: HookProp) => {
 
-  const [showCreateModal, setShowCreateModal] = useState(false);
   const [toBeDelete, setToBeDelete] = useState<Product>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
   const [canEdit, setCanEdit] = useState<boolean>(false);
@@ -78,8 +77,6 @@ const useHook = ({
     sorting,
     total,
     products,
-    showCreateModal,
-    setShowCreateModal,
     canDelete,
     toBeDelete,
     showDeleteConfirm,

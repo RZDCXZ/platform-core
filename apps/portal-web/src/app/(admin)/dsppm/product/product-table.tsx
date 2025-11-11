@@ -5,7 +5,6 @@ import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
 
-import { CreateProductModal } from "./create-product";
 import { DeleteProductModal } from "./delete-product";
 import { useProductColumns } from "./product-column";
 import { useProduct } from "./use-product";
@@ -44,7 +43,6 @@ export function ProductTable() {
           />
         </div>
       </NakedCard>
-      <CreateProductModal />
       <DeleteProductModal />
     </>
   );
