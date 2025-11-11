@@ -8,11 +8,12 @@ import {
   TableAction,
   TableActions,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { AudioTrack } from "@/features/audio-track/type";
 import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
-import { updateAudioTrackAction } from "./action";
+import { deleteAudioTrackAction, updateAudioTrackAction } from "./action";
 import { updateAudioTrackSchema } from "./schema";
 import { useAudioTrack } from "./use-audio-track";
 
@@ -20,11 +21,8 @@ const columnHelper = createColumnHelper<AudioTrack>();
 
 export const useAudioTrackColumns = () => {
   const toaster = useToast();
-  const {
-    suggestTags,
-    setSelectedAudioTrack,
-    showDeleteConfirm,
-  } = useAudioTrack();
+  const { suggestTags, setSelectedAudioTrack } = useAudioTrack();
+  const { confirm } = useConfirmDialog();
   const tagOptions = suggestTags.map((tag) => ({
     label: tag,
     value: tag,
@@ -117,8 +115,25 @@ export const useAudioTrackColumns = () => {
             icon: Trash2,
             permissions: [permissions.mm.audioTrack.delete],
             className: "text-error/70!",
-            handler: () => {
-              showDeleteConfirm(row.original.id);
+            handler: async () => {
+              try {
+                await confirm({
+                  title: "确认删除",
+                  description: `您即将删除曲库 ${row.original.title}。您确定要继续吗？`,
+                  onConfirm: async () => {
+                    const response = await deleteAudioTrackAction(
+                      row.original.id,
+                    );
+                    if (response.success) {
+                      toaster.success("曲库删除成功");
+                    } else {
+                      toaster.error(response.message || "曲库删除失败");
+                    }
+                  },
+                });
+              } catch {
+                toaster.error("删除失败，请重试");
+              }
             },
           },
         ];

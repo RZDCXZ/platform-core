@@ -11,7 +11,6 @@ import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import { listMessagesAction } from "./action";
-import { DeleteMessageModal } from "./delete-message";
 import { MessageSearchBar } from "./message-search";
 import { MessageTable } from "./message-table";
 import { MessagesProvider } from "./use-message";
@@ -30,7 +29,9 @@ const toQuery = (searchParams: SearchParamsType): ListMessagesQuery => {
   const timeParams = parseTimeRange(searchParams);
   const tags = parseToArray(searchParams.tags);
   const restParams = Object.fromEntries(
-    Object.entries(searchParams).filter(([key]) => !/(\.start|\.end)$/.test(key)),
+    Object.entries(searchParams).filter(
+      ([key]) => !/(\.start|\.end)$/.test(key),
+    ),
   );
 
   return {
@@ -76,7 +77,6 @@ async function MessageListPage(props: {
           <MessageSearchBar />
           <MessageTable />
         </div>
-        <DeleteMessageModal />
       </MessagesProvider>
     </div>
   );

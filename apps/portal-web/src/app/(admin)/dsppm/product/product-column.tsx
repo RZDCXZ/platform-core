@@ -13,20 +13,22 @@ import {
   TableActions,
   UpdateFieldDto,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import { capabilitiesOptions, type Product } from "@/features/product";
 import { PresetLabelKey } from "@/features/resource-label";
 import { useToast } from "@/hooks/use-toast";
 
-import { updateProductAction } from "./action";
+import { deleteProductAction, updateProductAction } from "./action";
 import { editProductSchema } from "./schema";
 import { useProduct } from "./use-product";
 
 const columnHelper = createColumnHelper<Product>();
 
 export const useProductColumns = () => {
-  const { showDeleteConfirm, canDelete, products } = useProduct();
+  const { canDelete, products } = useProduct();
   const toaster = useToast();
+  const { confirm } = useConfirmDialog();
   const handleUpdateProduct = async ({
     rowIndex,
     columnId,
@@ -322,8 +324,25 @@ export const useProductColumns = () => {
                   type: "button",
                   label: "删除",
                   icon: Trash2,
-                  handler: () => {
-                    showDeleteConfirm(row.original.id);
+                  handler: async () => {
+                    try {
+                      await confirm({
+                        title: "确认删除",
+                        description: `您即将删除产品 ${row.original.name}。您确定要继续吗？`,
+                        onConfirm: async () => {
+                          const response = await deleteProductAction(
+                            row.original.id,
+                          );
+                          if (response.success) {
+                            toaster.success("产品删除成功");
+                          } else {
+                            toaster.error(response.message || "产品删除失败");
+                          }
+                        },
+                      });
+                    } catch {
+                      toaster.error("删除失败，请重试");
+                    }
                   },
                   className: "text-error hover:text-error",
                 },
