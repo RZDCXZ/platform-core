@@ -528,7 +528,7 @@ function ControlledDataTable({
         </div>
       ) : null}
       <div
-        className="flex min-h-0 flex-1 flex-col"
+        className="flex min-h-0 flex-1 flex-col overflow-y-auto"
         ref={loadingOverlayContainerRef}
       >
         <Spin className="h-full" spinning={loading}>

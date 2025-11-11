@@ -103,7 +103,7 @@ export function FormDialog({
                 disabled={isLoading}
                 size="sm"
                 type="submit"
-                className="w-[70px] gap-1.5 rounded-lg text-xs"
+                className="gap-1.5 rounded-lg text-xs"
               >
                 {isLoading ? (
                   <Loader2 size={16} className="animate-spin" />
@@ -120,7 +120,7 @@ export function FormDialog({
                     variant="outline"
                     size="sm"
                     disabled={isLoading}
-                    className="w-[70px] gap-1.5 rounded-lg text-xs"
+                    className="gap-1.5 rounded-lg text-xs"
                   >
                     <X size={16} />
                     {buttonText.cancel}

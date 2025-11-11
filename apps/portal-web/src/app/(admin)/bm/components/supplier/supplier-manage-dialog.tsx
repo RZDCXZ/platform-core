@@ -11,7 +11,6 @@ import {
 
 import { SupplierTable } from "./supplier-table";
 import { SupplierProvider, useSupplier } from "./use-supplier";
-
 interface SupplierManageDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
