@@ -4,6 +4,7 @@ import { FileUploadStatus } from "@/components/uploader/types";
 import type {
   UploadFileInfo,
   UploadContextOptions,
+  UploadResult,
 } from "@/components/uploader/types";
 import { convertToUploadFileInfo } from "@/components/uploader/utils";
 import { getMimeTypeFromFilename } from "@/lib/file";
@@ -175,6 +176,8 @@ export const useFileManagement = (
           name: f.name,
           processingData: f.processingData,
           error: f.error,
+          type: f.type,
+          size: f.size,
         }));
 
         options.callbacks?.onBatchFinish?.(results);
@@ -192,15 +195,16 @@ export const useFileManagement = (
   // 触发完成回调
   const triggerCompletionCallbacks = useCallback(
     (fileInfo: UploadFileInfo) => {
-      const result = {
+      const result: UploadResult = {
         id: fileInfo.id,
         success: true,
         url: fileInfo.url,
         name: fileInfo.name,
         processingData: fileInfo.processingData,
         error: fileInfo.error,
+        type: fileInfo.type,
+        size: fileInfo.size,
       };
-
       options.callbacks?.onSuccess?.(result);
       options.callbacks?.onFinish?.(result);
 

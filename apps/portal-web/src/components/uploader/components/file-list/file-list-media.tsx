@@ -60,6 +60,9 @@ export const FileListMedia: React.FC<FileListMediaProps> = ({
 
   const flexClass = getFlexStyles(gap);
 
+  if (!files.length && !showEmptyState) {
+    return null;
+  }
   return (
     <div className={cn(flexClass, configClassName, className)}>
       {/* 文件列表 */}

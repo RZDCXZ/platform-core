@@ -91,7 +91,6 @@ export const DEFAULT_FILE_LIST_MEDIA_CONFIG: Required<
 > & {
   emptyStateContent: React.ReactNode;
 } = {
-  columns: 4,
   gap: "md" as const,
   showEmptyState: false,
   emptyStateText: "暂无文件",

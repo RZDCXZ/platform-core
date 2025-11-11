@@ -75,13 +75,16 @@ export const getFigurineEditColumns = ({
 
       return (
         <EditableCellMediaAsset
-          columnId="mediaAssets"
-          rowIndex={row.index}
           value={mediaAssetFields}
           canView={true}
           title="小塑像内容"
           table={table}
-          updateField={handleUpdate}
+          onUpdate={(mediaAsset) => {
+            handleUpdate({
+              rowIndex: row.index,
+              data: mediaAsset,
+            });
+          }}
         />
       );
     },
