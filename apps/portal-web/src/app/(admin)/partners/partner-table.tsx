@@ -5,7 +5,6 @@ import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
 
 import { usePartnerColumns } from "./partner-columns";
-import { DeletePartnerModal } from "./partner-delete-dialog";
 import { PartnerTableToolbar } from "./partner-table-toolbar";
 import { usePartners } from "./use-partners";
 
@@ -41,8 +40,6 @@ function PartnerTable() {
           />
         </div>
       </NakedCard>
-
-      <DeletePartnerModal />
     </>
   );
 }

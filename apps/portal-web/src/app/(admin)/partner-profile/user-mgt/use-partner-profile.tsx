@@ -1,14 +1,13 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import type { MyInfo } from "@/features/auth";
 import type { Namespace } from "@/features/namespace";
 import type { User } from "@/features/user";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
-import { useToast } from "@/hooks/use-toast";
 
 interface HookProp {
   users: User[];
@@ -31,7 +30,6 @@ const useHook = ({
   pageIndex,
   sorting,
 }: HookProp) => {
-  const toaster = useToast();
   const searchParams = useSearchParams();
 
   const selectedNamespace = useMemo(
@@ -51,38 +49,10 @@ const useHook = ({
     sorting,
   });
 
-  const [userToBeDelete, setUserToBeDelete] = useState<User>();
-
-  const [namespaceToBeDelete, setNamespaceToBeDelete] = useState<Namespace>();
-
-  const showDeleteUserConfirmation = (id?: User["id"]) => {
-    if (id) {
-      setUserToBeDelete(users.find(({ id: cId }) => cId === id));
-    } else {
-      setUserToBeDelete(undefined);
-    }
-  };
-
-  const showDeleteNamespaceConfirmation = (id?: Namespace["id"]) => {
-    if (users.length > 0) {
-      toaster.error("请将该分组下用户移出后再次尝试删除");
-      return;
-    }
-    if (id) {
-      setNamespaceToBeDelete(namespaces.find(({ id: cId }) => cId === id));
-    } else {
-      setNamespaceToBeDelete(undefined);
-    }
-  };
-
   return {
     myInfo,
     users,
-    userToBeDelete,
-    showDeleteUserConfirmation,
     namespaces,
-    namespaceToBeDelete,
-    showDeleteNamespaceConfirmation,
     selectedNamespace,
     handlePageChange: searchList.handlePageChange,
     handleSortChange: searchList.handleSortChange,

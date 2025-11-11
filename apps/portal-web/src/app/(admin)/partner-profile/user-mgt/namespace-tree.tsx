@@ -5,6 +5,7 @@ import { Plus } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { useConfirmDialog } from "@/components/dialog";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Tree } from "@/components/tree";
 import { Button } from "@/components/ui/button";
@@ -17,9 +18,11 @@ import {
 import type { Namespace } from "@/features/namespace";
 import { buildTree } from "@/features/namespace/helper";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions, routes } from "@/lib/route";
 import { cn } from "@/lib/utils";
 
+import { deleteNamespaceById } from "./action";
 import { usePartnerProfile } from "./use-partner-profile";
 
 interface NamespaceTreeProps {
@@ -30,14 +33,11 @@ function NamespaceTree({ className }: NamespaceTreeProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const {
-    myInfo,
-    namespaces,
-    selectedNamespace,
-    showDeleteNamespaceConfirmation,
-  } = usePartnerProfile();
+  const { myInfo, namespaces, selectedNamespace, users } = usePartnerProfile();
   const { scope: myScope } = myInfo;
   const [isCheck, setIsCheck] = useState<boolean>(true);
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
   const treeData = buildTree(namespaces).find(
     (tree) => tree.data?.ns === myScope,
   )?.children;
@@ -78,6 +78,38 @@ function NamespaceTree({ className }: NamespaceTreeProps) {
     router.push(
       `${routes.apps.partnerProfile.namespace.create.path}?parent=${ns}`,
     );
+  };
+
+  const handleDeleteNamespace = async (namespace: Namespace) => {
+    if (users.length > 0) {
+      toaster.error("请将该分组下用户移出后再次尝试删除");
+      return;
+    }
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除组织 <b>{namespace.name}</b>。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await deleteNamespaceById(namespace.id);
+          if (response.success) {
+            if (selectedNamespace?.id === namespace.id) {
+              const params = new URLSearchParams(searchParams?.toString() || "");
+              params.delete("ns");
+              router.push(`${pathname}?${params.toString()}`);
+            }
+            toaster.success("分组删除成功");
+          } else {
+            toaster.error(response.message || "分组删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
   };
 
   useEffect(() => {
@@ -159,7 +191,7 @@ function NamespaceTree({ className }: NamespaceTreeProps) {
           handleCreateNamespace((node.data as Namespace).ns, e);
         }}
         onDeleteNode={(node) => {
-          showDeleteNamespaceConfirmation((node.data as Namespace).id);
+          handleDeleteNamespace(node.data as Namespace);
         }}
         onSelectNode={(nodes) => {
           if (!isArray(nodes)) {

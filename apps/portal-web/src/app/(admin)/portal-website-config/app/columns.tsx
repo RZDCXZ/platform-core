@@ -3,24 +3,76 @@
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Trash2 } from "lucide-react";
 
+import { upsertAppList } from "@/app/(admin)/portal-website-config/action";
 import {
   createColumnHelper,
   EditableCellInput,
   TableAction,
   TableActions,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { Switch } from "@/components/ui/switch";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
 import type { PortalApp } from "@/features/portal-website-config";
 import { PresetLabelKey } from "@/features/resource-label";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
 import { portalAppEditSchema } from "./schema";
 import { useEditPortalAppList } from "./use-edit-app";
 const columnHelper = createColumnHelper<PortalApp>();
 export const usePortalAppEditColumns = () => {
-  const { handleUpdateField, canEdit, showAppInfo, showDeleteConfirmation } =
-    useEditPortalAppList();
+  const { handleUpdateField, canEdit, appList } = useEditPortalAppList();
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleDelete = async (app: PortalApp) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除 Portal App <b>{app.name}</b>。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const newList = appList.filter(({ appId }) => appId !== app.appId);
+          const response = await upsertAppList(newList);
+          if (response.success) {
+            toaster.success("portal App 删除成功");
+          } else {
+            toaster.error(response.message || "portal App 删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
+
+  const handleShowInList = async (app: PortalApp) => {
+    try {
+      await confirm({
+        title: app.showInList ? "下架确认" : "上架确认",
+        description: (
+          <div>
+            {app.showInList
+              ? `确认将 ${app.name} 下架吗？`
+              : `确认将 ${app.name} 上架吗？`}
+          </div>
+        ),
+        onConfirm: async () => {
+          await handleUpdateField({
+            rowIndex: appList.findIndex((a) => a.appId === app.appId),
+            columnId: "showInList",
+            value: !app.showInList,
+          });
+        },
+      });
+    } catch {
+      toaster.error("操作失败，请重试");
+    }
+  };
 
   return [
     columnHelper.accessor("name", {
@@ -158,7 +210,7 @@ export const usePortalAppEditColumns = () => {
         <Switch
           checked={!!row.original.showInList}
           onCheckedChange={() => {
-            showAppInfo(row.original);
+            handleShowInList(row.original);
           }}
           disabled={!canEdit}
           className="data-[state=checked]:bg-primary/10 data-[state=checked]:border-primary data-[state=unchecked]:border-foreground/40 [&>span]:data-[state=checked]:bg-primary! [&>span]:data-[state=unchecked]:bg-foreground/40! data-[state=unchecked]:bg-foreground/10 cursor-pointer p-1 [&>span]:size-3"
@@ -179,7 +231,7 @@ export const usePortalAppEditColumns = () => {
             icon: Trash2,
             permissions: [permissions.portalWebsiteConfig.delete],
             handler: () => {
-              showDeleteConfirmation(row.original.appId);
+              handleDelete(row.original);
             },
             className: "text-error hover:text-error",
           },
