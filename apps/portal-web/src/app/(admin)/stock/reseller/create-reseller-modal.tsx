@@ -5,7 +5,6 @@ import { FormInput } from "@/components/forms/input";
 
 import { createResellerWithBaseInfo } from "./action";
 import { createResellerSchema, type CreateResellerSchemaType } from "./schema";
-import { useReseller } from "./use-reseller";
 
 interface CreateResellerModalProps {
   open: boolean;
@@ -18,8 +17,6 @@ export function CreateResellerModal({
   onOpenChange,
   bu,
 }: CreateResellerModalProps) {
-  const { reset: resetSearch } = useReseller();
-
   const { form, handleSubmit, isLoading, resetForm } = useFormDialog({
     schema: createResellerSchema,
     defaultValues: {
@@ -33,7 +30,6 @@ export function CreateResellerModal({
         if (response.success) {
           toast.success("经销商创建成功");
           close();
-          resetSearch();
           onOpenChange(false);
         } else if (response.errors) {
           Object.entries(response.errors).forEach(([key, value]) => {

@@ -5,7 +5,6 @@ import { typeOptions } from "@/features/character/dto";
 
 import { createCharacterAction } from "./action";
 import { createCharacterSchema, type CreateCharacterSchemaType } from "./schema";
-import { useCharacter } from "./use-character";
 
 interface CreateCharacterModalProps {
   open: boolean;
@@ -16,8 +15,6 @@ export function CreateCharacterModal({
   open,
   onOpenChange,
 }: CreateCharacterModalProps) {
-  const { reset: resetSearch } = useCharacter();
-
   const { form, handleSubmit, isLoading, resetForm } = useFormDialog({
     schema: createCharacterSchema,
     defaultValues: {
@@ -32,7 +29,6 @@ export function CreateCharacterModal({
         const response = await createCharacterAction(data);
         if (response.success) {
           toast.success("角色创建成功");
-          resetSearch(); // 刷新列表数据
           close(); // 重置表单
           onOpenChange(false); // 关闭弹窗
         } else if (response.errors) {

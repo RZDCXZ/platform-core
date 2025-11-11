@@ -3,7 +3,6 @@ import { FormInput } from "@/components/forms/input";
 
 import { createProductAction } from "./action";
 import { createProductSchema, CreateProductSchemaType } from "./schema";
-import { useProduct } from "./use-product";
 
 interface CreateProductModalProps {
   open: boolean;
@@ -14,8 +13,6 @@ export function CreateProductModal({
   open,
   onOpenChange,
 }: CreateProductModalProps) {
-  const { reset: resetSearch } = useProduct();
-
   const { form, handleSubmit, isLoading, resetForm } = useFormDialog({
     schema: createProductSchema,
     defaultValues: {
@@ -31,7 +28,6 @@ export function CreateProductModal({
         const response = await createProductAction(data);
         if (response.success) {
           toast.success("产品创建成功");
-          resetSearch(); // 刷新列表数据
           close(); // 重置表单
           onOpenChange(false); // 关闭弹窗
         } else if (response.errors) {

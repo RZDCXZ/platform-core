@@ -3,7 +3,6 @@ import { getMyInfo } from "@/features/auth";
 import { routes } from "@/lib/route";
 
 import { getwdt } from "./action";
-import { CreateWarehouseDialog } from "./create-warehouse-dialog";
 import { WdtWarehouseListProvider, ListWarehouse } from "./use-warehouse";
 import { WdtWarehouseTable } from "./warehouse-table";
 
@@ -47,7 +46,6 @@ async function WdtWarehouselicationPage() {
 
       <WdtWarehouseListProvider id={id} warehouseList={warehouseList}>
         <WdtWarehouseTable />
-        <CreateWarehouseDialog />
       </WdtWarehouseListProvider>
     </div>
   );

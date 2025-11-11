@@ -1,6 +1,7 @@
 "use client";
 
 import { Download, Plus } from "lucide-react";
+import { useState } from "react";
 
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { useTrigger } from "@/app/(admin)/dce/character/use-trigger";
@@ -18,13 +19,9 @@ import TriggerSearchBar from "./trigger-search";
 
 export default function TriggerInfoDrawer() {
   const { openDrawer, setOpenDrawer, character } = useCharacter();
-  const {
-    setShowCreateModal,
-    exportVisible,
-    setExportVisible,
-    handleExport,
-    wwwEndpoint,
-  } = useTrigger();
+  const [showCreateModal, setShowCreateModal] = useState(false);
+  const { exportVisible, setExportVisible, handleExport, wwwEndpoint } =
+    useTrigger();
 
   return (
     <>
@@ -67,7 +64,10 @@ export default function TriggerInfoDrawer() {
         </div>
         <TriggerEditTable />
       </BaseSheet>
-      <CreateTriggerModal />
+      <CreateTriggerModal
+        open={showCreateModal}
+        onOpenChange={setShowCreateModal}
+      />
       {exportVisible ? (
         <ExportModal
           api={handleExport}

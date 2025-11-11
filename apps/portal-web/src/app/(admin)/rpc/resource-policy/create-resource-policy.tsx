@@ -67,7 +67,7 @@ export function CreateResourcePolicyModal() {
     deps: [currentPolicy?.id], // 当 currentPolicy 变化时重置表单
     async onSubmit(
       data: CreateResourcePolicySchemaType | EditResourcePolicySchemaType,
-      { toast, close, setError }
+      { toast, close, setError },
     ) {
       try {
         let response;
@@ -180,7 +180,7 @@ export function CreateResourcePolicyModal() {
         accept="image/*"
         control={form.control}
         dir={uploadPaths.resourcePolicy.thumbnail(
-          isEditMode && currentPolicy?.id ? currentPolicy.id : undefined
+          isEditMode && currentPolicy?.id ? currentPolicy.id : undefined,
         )}
         defaultFiles={
           isEditMode && currentPolicy?.thumbnail

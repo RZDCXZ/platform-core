@@ -4,14 +4,11 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import {
-  createTriggerAction,
   listTriggersAction,
   updateTriggerAction,
 } from "@/app/(admin)/dce/chat-topic/action";
 import {
-  editTriggerInfoSchema,
   listTriggersQuerySchema,
-  type EditTriggerInfoSchemaType,
   type ListTriggersQuerySchemaType,
 } from "@/app/(admin)/dce/chat-topic/schema";
 import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
@@ -25,7 +22,6 @@ const useHook = ({ wwwEndpoint }: { wwwEndpoint: string }) => {
   const [triggers, setTriggers] = useState<Trigger[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const toaster = useToast();
-  const [showCreateModal, setShowCreateModal] = useState(false);
   const [exportVisible, setExportVisible] = useState(false);
 
   // 搜索表单
@@ -97,46 +93,6 @@ const useHook = ({ wwwEndpoint }: { wwwEndpoint: string }) => {
     }
   };
 
-  const createForm = useForm<EditTriggerInfoSchemaType>({
-    resolver: zodResolver(editTriggerInfoSchema),
-    defaultValues: {
-      description: "",
-      key: "",
-      type: "CHAT_TOPIC",
-    },
-  });
-
-  const {
-    handleSubmit: handleSubmitCreate,
-    reset: resetCreate,
-    setError: setErrorCreate,
-  } = createForm;
-
-  const handleCreateTrigger = handleSubmitCreate(async (data) => {
-    if (!chatTopic) return;
-    setIsLoading(true);
-    const response = await createTriggerAction({
-      ...data,
-      target: chatTopic.id,
-    });
-    if (response.success) {
-      toaster.success("触发器创建成功");
-      resetCreate();
-      setShowCreateModal(false);
-
-      setTriggers((pre) => [...pre, response.data!]);
-    } else if (response.errors) {
-      Object.entries(response.errors).forEach(([key, value]) => {
-        setErrorCreate(key as keyof EditTriggerInfoSchemaType, {
-          message: value,
-        });
-      });
-    } else {
-      toaster.error(response.message || "触发器创建失败");
-    }
-    setIsLoading(false);
-  });
-
   const handleUpdateWebsiteSettingInfo = async ({
     id,
     setting,
@@ -178,20 +134,16 @@ const useHook = ({ wwwEndpoint }: { wwwEndpoint: string }) => {
   return {
     triggers,
     handleUpdateTrigger,
-    handleCreateTrigger,
     isLoading,
-    createForm,
     handleUpdateWebsiteSettingInfo,
-    setShowCreateModal,
-    showCreateModal,
     handleExport,
     exportVisible,
     setExportVisible,
     filterForm,
     handleSearch,
     resetSearch,
-    setTriggers,
     wwwEndpoint,
+    setTriggers,
   };
 };
 

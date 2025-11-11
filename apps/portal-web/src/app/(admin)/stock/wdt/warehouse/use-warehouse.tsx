@@ -14,15 +14,15 @@ interface HookProp {
   warehouseList: ListWarehouse[];
   id: string;
 }
+
 const useHook = ({ warehouseList, id }: HookProp) => {
   const [canEdit, setCanEdit] = useState<boolean>(false);
   const [canDelete, setCanDelete] = useState<boolean>(false);
 
-  const [showCreateModal, setShowCreateModal] = useState(false);
-
   const {
     state: { user },
   } = useAuthContext();
+
   useEffect(() => {
     const deletePermission = checkPermission({
       requiredPermissions: [permissions.wdt.delete],
@@ -39,12 +39,11 @@ const useHook = ({ warehouseList, id }: HookProp) => {
   return {
     id,
     warehouseList,
-    showCreateModal,
-    setShowCreateModal,
     canEdit,
     canDelete,
   };
 };
+
 const [useWdtWarehouse, WdtWarehouseListProvider] =
   createHookedContext(useHook);
 

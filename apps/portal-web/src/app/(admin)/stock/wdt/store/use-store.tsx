@@ -1,16 +1,11 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
 
 import { useAuthContext } from "@/contexts/auth";
 import type { Store } from "@/features/partner";
 import { createHookedContext } from "@/hooks/create-hooked-context";
-import { makeErrorSequence } from "@/lib/error";
 import { checkPermission, permissions } from "@/lib/route";
-
-import { wdtStoreEditSchema, WdtStoreEditSchemaType } from "./schema";
 
 export interface ListStore extends Store {
   id: string;
@@ -26,13 +21,12 @@ interface HookProp {
 }
 
 const useHook = ({ storeList, resellers, id }: HookProp) => {
-  const [isLoading, setIsLoading] = useState(false);
   const [canDelete, setCanDelete] = useState<boolean>(false);
   const [canEdit, setCanEdit] = useState<boolean>(false);
-  const [showCreateModal, setShowCreateModal] = useState(false);
   const {
     state: { user },
   } = useAuthContext();
+
   useEffect(() => {
     const deletePermission = checkPermission({
       requiredPermissions: [permissions.wdt.delete],
@@ -45,35 +39,16 @@ const useHook = ({ storeList, resellers, id }: HookProp) => {
     });
     setCanEdit(editPermission);
   }, [user?.permissions]);
-  const form = useForm<WdtStoreEditSchemaType>({
-    resolver: zodResolver(wdtStoreEditSchema),
-    defaultValues: {
-      name: "",
-      reseller: "",
-      outboundType: "",
-    },
-  });
-
-  const { handleSubmit, setError, reset } = form;
-
-  const setErrors = makeErrorSequence(setError);
 
   return {
     id,
-    showCreateModal,
-    setShowCreateModal,
-    isLoading,
     storeList,
-    form,
     resellers,
-    setIsLoading,
-    handleSubmit,
-    setErrors,
-    reset,
     canEdit,
     canDelete,
   };
 };
+
 const [useStore, StoreProvider] = createHookedContext(useHook);
 
 export { StoreProvider, useStore };

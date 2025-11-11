@@ -22,14 +22,13 @@ const columnHelper = createColumnHelper<ListStore>();
 export const useStoreColumns = () => {
   const { confirm } = useConfirmDialog();
   const toaster = useToast();
-  const { setIsLoading, resellers, storeList, id, canDelete } = useStore();
+  const { resellers, storeList, id, canDelete } = useStore();
 
   const handleUpdateStore = async ({
     rowIndex,
     columnId,
     value,
   }: UpdateFieldDto) => {
-    setIsLoading(true);
     const storeToUpdate = storeList[rowIndex];
     const updatedStore = {
       ...storeToUpdate,
@@ -50,8 +49,6 @@ export const useStoreColumns = () => {
       }
     } catch {
       toaster.error("更新失败，请重试");
-    } finally {
-      setIsLoading(false);
     }
   };
 

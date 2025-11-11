@@ -6,12 +6,9 @@ import { useForm } from "react-hook-form";
 import {
   listFigurinesAction,
   updateFigurineAction,
-  createFigurineAction,
 } from "@/app/(admin)/dce/character/action";
 import {
-  editFigurineInfoSchema,
   listFigurinesQuerySchema,
-  type EditFigurineInfoSchemaType,
   type ListFigurineQuerySchemaType,
 } from "@/app/(admin)/dce/character/schema";
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
@@ -24,7 +21,6 @@ const useHook = () => {
   const [figurines, setFigurines] = useState<Figurine[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const toaster = useToast();
-  const [showCreateModal, setShowCreateModal] = useState(false);
 
   // 搜索表单
   const filterForm = useForm<ListFigurineQuerySchemaType>({
@@ -106,52 +102,10 @@ const useHook = () => {
     }
   };
 
-  const createForm = useForm<EditFigurineInfoSchemaType>({
-    resolver: zodResolver(editFigurineInfoSchema),
-    defaultValues: {
-      name: "",
-    },
-  });
-
-  const {
-    handleSubmit: handleSubmitCreate,
-    reset: resetCreate,
-    setError: setErrorCreate,
-  } = createForm;
-
-  const handleCreateFigurine = handleSubmitCreate(async (data) => {
-    if (!character) return;
-    setIsLoading(true);
-    const response = await createFigurineAction({
-      ...data,
-      characterId: character.id,
-    });
-    if (response.success) {
-      toaster.success("小塑像创建成功");
-      resetCreate();
-      setShowCreateModal(false);
-
-      setFigurines((pre) => [...pre, response.data!]);
-    } else if (response.errors) {
-      Object.entries(response.errors).forEach(([key, value]) => {
-        setErrorCreate(key as keyof EditFigurineInfoSchemaType, {
-          message: value,
-        });
-      });
-    } else {
-      toaster.error(response.message || "小塑像创建失败");
-    }
-    setIsLoading(false);
-  });
-
   return {
     figurines,
     handleUpdateFigurine,
-    handleCreateFigurine,
     isLoading,
-    createForm,
-    showCreateModal,
-    setShowCreateModal,
     filterForm,
     handleSearch,
     resetSearch,
