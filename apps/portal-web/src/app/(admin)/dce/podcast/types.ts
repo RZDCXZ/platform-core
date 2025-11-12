@@ -9,6 +9,7 @@ export interface PodcastWithExpandInfo extends Podcast {
   shelfToScopes: ShelfItem[];
   shelfToDeviceSeries: ShelfItem[];
   shelfToCharacters: ShelfItem[];
+  canShelf: boolean;
 }
 
 export interface ListPodcastsExpandQuery extends listPodcastQuery {
