@@ -13,7 +13,6 @@ import { Uploader, UploadResult } from "@/components/uploader";
 import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
-import { DeleteResourceModal } from "./delete-resource";
 import { ResourceTable } from "./resource-table";
 
 export function ResourceDrawer() {
@@ -86,7 +85,6 @@ export function ResourceDrawer() {
         )}
         <ResourceTable />
       </Spin>
-      <DeleteResourceModal />
     </BaseSheet>
   );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { useCallback } from "react";
+
 import { useMaterial } from "@/app/(admin)/bm/context";
 import { ControlledDataTable } from "@/components/data-table";
 import { Card, CardContent } from "@/components/ui/card";
@@ -38,6 +40,19 @@ export function MaterialTable({
 
   const { columns, columnVisibility } = useMaterialColumns();
 
+  // 使用 useCallback 稳定 toolbarComponent 引用，避免不必要的组件卸载/挂载
+  const toolbarComponent = useCallback(
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- generic type for props
+    (props: any) => (
+      <MaterialTableToolbar
+        {...props}
+        basePath={basePath}
+        showActions={showActions}
+      />
+    ),
+    [basePath, showActions],
+  );
+
   return (
     <>
       <Card className="flex grow flex-col overflow-hidden !rounded-lg !py-0 shadow-sm">
@@ -55,13 +70,7 @@ export function MaterialTable({
               total={total}
               context={{ disableEdit: archived ? true : !canEdit }}
               showPagination={false}
-              toolbarComponent={(props) => (
-                <MaterialTableToolbar
-                  {...props}
-                  basePath={basePath}
-                  showActions={showActions}
-                />
-              )}
+              toolbarComponent={toolbarComponent}
               columnVisibility={columnVisibility}
             />
           </div>
