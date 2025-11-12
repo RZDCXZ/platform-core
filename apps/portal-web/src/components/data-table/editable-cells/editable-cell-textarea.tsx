@@ -109,7 +109,7 @@ export function EditableCellTextarea({
                   <DialogTitle>{title}</DialogTitle>
                 </DialogHeader>
                 <DialogBody className="p-0">
-                  <div className="whitespace-pre-line break-words">
+                  <div className={cn("whitespace-pre-line break-words", className)}>
                     {showLinks ? (
                       <AutoLinkText text={value} />
                     ) : (

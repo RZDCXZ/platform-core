@@ -695,6 +695,25 @@ export const useCharacterColumns = () => {
           />
         ),
       }),
+      columnHelper.accessor("parameter", {
+        id: "parameter",
+        header: "拓展信息",
+        meta: { tabs: ["tech-info"] },
+        cell: ({ row, getValue, table }) => (
+          <EditableCellTextarea
+            columnId="parameter"
+            rowIndex={row.index}
+            schema={editCharacterSchema.shape.parameter}
+            title="拓展信息"
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateCharacter(row.original.id, columnId, value)
+            }
+            value={getValue()}
+            editorProps={{ className: "font-mono" }}
+          />
+        ),
+      }),
       columnHelper.accessor("triggerCount", {
         id: "trigger-count",
         header: "触发器总数",

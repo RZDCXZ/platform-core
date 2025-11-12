@@ -41,6 +41,7 @@ export const editCharacterSchema = z.object({
   tunedLLMId: z.string().optional(),
   tunedLLMBackupId: z.string().optional(),
   prompt: z.string().optional(),
+  parameter: z.string().optional(),
   triggerCount: z.number().optional(),
   figurineCount: z.number().optional(),
   shelfToScopes: z.array(z.string()).optional(),
