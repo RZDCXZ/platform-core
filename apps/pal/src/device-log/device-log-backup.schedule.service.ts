@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common";
 
+import { settings } from "src/config";
 import { dayjs } from "src/lib/dayjs";
 
 import { DeviceLogBackupService } from "./device-log-backup.service";
@@ -18,14 +19,20 @@ export class DeviceLogBackupScheduleService {
 
     const limit = 100;
     const failedBackups: { id: string; error: any }[] = [];
+    const maxRetryCount = settings.deviceLogBackup.maxRetryCount;
 
     while (true) {
+      // 只查询重试次数小于最大重试次数的记录
       const backups = await this.deviceLogBackupService.list({
         _limit: limit,
-        _offset: 0, // 每次都从头查
+        _offset: 0,
         status: DeviceLogBackupStatus.OPEN,
+        retryCount_lt: maxRetryCount,
       });
-      if (!backups.length) break;
+
+      if (!backups.length) {
+        break;
+      }
 
       for (const backup of backups) {
         try {

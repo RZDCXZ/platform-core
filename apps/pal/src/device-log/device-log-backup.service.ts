@@ -314,6 +314,7 @@ export class DeviceLogBackupService {
         console.error("Filed to save device log to disk", res.error);
         await this.deviceLogBackupModel.findByIdAndUpdate(deviceLogBackupId, {
           remark: JSON.stringify(res.error),
+          $inc: { retryCount: 1 },
         });
         throw new BadRequestException(res.error.toString());
       }
@@ -321,6 +322,7 @@ export class DeviceLogBackupService {
       console.error("Filed to save device log to disk", error);
       await this.deviceLogBackupModel.findByIdAndUpdate(deviceLogBackupId, {
         remark: JSON.stringify(error),
+        $inc: { retryCount: 1 },
       });
       // @ts-expect-error 历史遗留问题，暂时忽略，不影响业务逻辑
       if (error.response?.status === HttpStatus.BAD_REQUEST) {

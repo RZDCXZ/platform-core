@@ -2506,6 +2506,15 @@
             }
           },
           {
+            "name": "retryCount_lt",
+            "required": false,
+            "in": "query",
+            "description": "重试次数小于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "userId",
             "required": false,
             "in": "query",
@@ -2632,6 +2641,15 @@
               "items": {
                 "type": "string"
               }
+            }
+          },
+          {
+            "name": "retryCount",
+            "required": false,
+            "in": "query",
+            "description": "重试次数",
+            "schema": {
+              "type": "number"
             }
           },
           {
@@ -22308,6 +22326,10 @@
           "remark": {
             "type": "string",
             "description": "备注: 主要用来记录保存磁盘时的错误信息"
+          },
+          "retryCount": {
+            "type": "number",
+            "description": "重试次数"
           },
           "logIds": {
             "description": "deviceLog id数组",

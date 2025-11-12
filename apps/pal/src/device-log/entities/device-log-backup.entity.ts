@@ -213,6 +213,14 @@ export class DeviceLogBackupDoc {
   remark?: string;
 
   /**
+   * 重试次数
+   */
+  @IsOptional()
+  @IsNumber()
+  @Prop({ default: 0 })
+  retryCount?: number;
+
+  /**
    * deviceLog id数组
    */
   @IsOptional()
