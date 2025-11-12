@@ -24,6 +24,7 @@ import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
 import { deleteChatTopicsAction } from "./action";
+import { ChatTopicPromptsInfoEditCell } from "./chat-topic-prompts-edit-cell";
 import { editChatTopicSchema } from "./schema";
 import { useChatTopic } from "./use-chat-topic";
 
@@ -415,6 +416,19 @@ export const useChatTopicColumns = () => {
               handleUpdateChatTopic(row.original.id, columnId, value)
             }
             value={getValue()}
+          />
+        ),
+      }),
+      columnHelper.accessor("chatTopicPrompts", {
+        id: "chatTopicPrompts",
+        header: "交互提示词",
+        meta: { tabs: ["tech-info"] },
+        cell: ({ row, table }) => (
+          <ChatTopicPromptsInfoEditCell
+            chatTopicPrompts={row.original.chatTopicPrompts}
+            id={row.original.id}
+            row={row}
+            table={table}
           />
         ),
       }),

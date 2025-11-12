@@ -368,7 +368,7 @@ export const useVoiceColumns = () => {
 
       columnHelper.accessor("voicePrompts", {
         id: "voicePrompts",
-        header: "声音提示词",
+        header: "交互提示词",
         meta: { tabs: ["tech-info"] },
         cell: ({ row, table }) => (
           <VoicePromptsInfoEditCell
