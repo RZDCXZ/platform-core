@@ -6,7 +6,7 @@ on:
 env:
   DEPLOY: platform-core-${{ github.event.pull_request.number }}
   PR_CLEAN_PLAYBOOK: playbooks/sites/haivivi/uninstall.yaml
-  CLUSTER_DIR: ~/Workspace/36node-cluster
+  CLUSTER_DIR: ~/Workspace
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -33,5 +33,12 @@ jobs:
           port: ${{ secrets.DEPLOY_PORT }}
           script: |
             cd ${{ env.CLUSTER_DIR }}
+            # 检查 haivivi-cluster 目录是否存在，不存在则克隆
+            if [ ! -d "haivivi-cluster" ]; then
+              git clone ${{ secrets.CLUSTER_REPO }} haivivi-cluster
+            fi
+            cd haivivi-cluster
+            git checkout ${{ secrets.CLUSTER_BRANCH }}
+            git pull
             source .envrc
-            ansible-playbook ${{ env.PR_CLEAN_PLAYBOOK }} -e "deploy=${{ env.DEPLOY }}"
+            ansible-playbook -i inventories/z-aliyun-stage ${{ env.PR_CLEAN_PLAYBOOK }} -e "deploy=${{ env.DEPLOY }}"
