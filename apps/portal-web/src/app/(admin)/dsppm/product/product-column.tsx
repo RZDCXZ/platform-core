@@ -300,7 +300,7 @@ export const useProductColumns = () => {
           schema={editProductSchema.shape.guaranteeDays}
           table={table}
           updateField={handleUpdateProduct}
-          value={row.original.guaranteeDays || ""}
+          value={row.original.guaranteeDays ?? ""}
           editorProps={{
             classNames: {
               input: "field-sizing-content",
