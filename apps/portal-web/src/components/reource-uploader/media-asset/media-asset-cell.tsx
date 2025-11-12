@@ -5,6 +5,7 @@ import { memo, useCallback, useMemo } from "react";
 
 import { FileThumbnail } from "@/components/file-viewer";
 import { ResourceUploader } from "@/components/reource-uploader";
+import { UploadResult } from "@/components/uploader";
 import { Asset, PresetLabelKey } from "@/features";
 import { MediaAssetResourceType } from "@/features/common/media-asset/type";
 
@@ -56,12 +57,12 @@ const AssetEditor = memo(function AssetEditor({
   }, [assetType]);
 
   const handleUploadSuccess = useCallback(
-    (result: { url?: string; type?: string }) => {
+    (result: UploadResult) => {
       if (result.url) {
         onUpdate?.({
           url: result.url,
           mimeType: result.type || "",
-          settings: asset?.settings || "",
+          settings: result.metadata?.settings as string || asset?.settings || "",
         });
       }
     },
@@ -72,8 +73,22 @@ const AssetEditor = memo(function AssetEditor({
     onUpdate?.(undefined);
   }, [onUpdate]);
 
+  const initialFiles = useMemo(() => {
+    if (!asset?.url) {
+      return [];
+    }
+    return [{
+      url: asset.url,
+      type: asset.mimeType,
+      metadata: {
+        settings: asset.settings,
+      },
+    }];
+  }, [asset]);
+
   return (
     <ResourceUploader
+      enableFileInfoEditor={true}
       enableResourcePicker={true}
       syncResource={true}
       resourcePickerConfig={{
@@ -90,7 +105,7 @@ const AssetEditor = memo(function AssetEditor({
         uploadDir: uploadDir || uploadPaths.common.resource,
       }}
       context={{
-        initialFiles: asset?.url ? [asset.url] : [],
+        initialFiles,
         callbacks: {
           onSuccess: handleUploadSuccess,
           onUrlAdd: handleUploadSuccess,

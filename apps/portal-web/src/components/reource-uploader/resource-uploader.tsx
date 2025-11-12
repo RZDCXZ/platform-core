@@ -1,6 +1,6 @@
 "use client";
 
-import { Package } from "lucide-react";
+import { Package, FileType2 } from "lucide-react";
 import React, { useMemo } from "react";
 
 import {
@@ -11,12 +11,15 @@ import {
 import { createMd5Processor } from "@/components/uploader/processors/md5-processor";
 import type { PresetLabelKey } from "@/features/resource-label";
 
+import { FileInfoEditor } from "./file-info-editor";
 import { createSyncResourceProcessor } from "./processors/sync-resource-processor";
 import { ResourcePickerAdapter, type ResourceSelectType } from "./resource-picker";
 
 export interface ResourceUploaderProps extends UploaderProps {
   /** 是否启用资源库选择功能 */
   enableResourcePicker?: boolean;
+  /** 是否启用文件信息编辑功能 */
+  enableFileInfoEditor?: boolean;
   /** 是否同步文件到资源库 */
   syncResource?: boolean;
   /** 资源库选择器配置 */
@@ -37,6 +40,7 @@ export interface ResourceUploaderProps extends UploaderProps {
  */
 export function ResourceUploader({
   enableResourcePicker = false,
+  enableFileInfoEditor = true,
   syncResource = false,
   resourcePickerConfig,
   layout,
@@ -46,42 +50,68 @@ export function ResourceUploader({
   // 构建 customInputs 配置
   const customInputs = useMemo(() => {
     const existingInputs = layout?.customInputs || [];
+    const newInputs = [...existingInputs];
 
-    if (!enableResourcePicker) {
-      return existingInputs;
+    // 添加资源库选择器
+    if (enableResourcePicker) {
+      const resourcePickerInput = {
+        key: "resource-picker",
+        label: resourcePickerConfig?.label || "资源库",
+        icon: <Package className="h-4 w-4" />,
+        component: (props: CustomFileInputProps) => (
+          <ResourcePickerAdapter
+            {...props}
+            allowedTypes={resourcePickerConfig?.allowedTypes}
+            presetLabelKeys={resourcePickerConfig?.presetLabelKeys}
+            currentType={
+              resourcePickerConfig?.currentType &&
+              resourcePickerConfig.currentType !== "audio"
+                ? resourcePickerConfig.currentType
+                : undefined
+            }
+          />
+        ),
+      };
+
+      // 检查是否已存在相同的 key，避免重复添加
+      const hasResourcePicker = existingInputs.some(
+        input => input.key === resourcePickerInput.key
+      );
+
+      if (!hasResourcePicker) {
+        newInputs.push(resourcePickerInput);
+      }
     }
 
-    const resourcePickerInput = {
-      key: "resource-picker",
-      label: resourcePickerConfig?.label || "资源库",
-      icon: <Package className="h-4 w-4" />,
-      component: (props: CustomFileInputProps) => (
-        <ResourcePickerAdapter
-          {...props}
-          allowedTypes={resourcePickerConfig?.allowedTypes}
-          presetLabelKeys={resourcePickerConfig?.presetLabelKeys}
-          currentType={
-            resourcePickerConfig?.currentType &&
-            resourcePickerConfig.currentType !== "audio"
-              ? resourcePickerConfig.currentType
-              : undefined
-          }
-        />
-      ),
-      location: "selector" as const, // 资源库选择只在初始选择时显示
-    };
+    // 添加文件信息编辑器
+    if (enableFileInfoEditor) {
+      const fileInfoEditorInput = {
+        key: "file-info-editor",
+        label: "信息",
+        icon: <FileType2 className="h-4 w-4" />,
+        component: (props: CustomFileInputProps) => (
+          <FileInfoEditor {...props} />
+        ),
+        location: "item" as const, // 文件信息编辑器只在文件项中显示
+      };
 
-    // 检查是否已存在相同的 key，避免重复添加
-    const hasResourcePicker = existingInputs.some(
-      input => input.key === resourcePickerInput.key
-    );
+      // 检查是否已存在相同的 key，避免重复添加
+      const hasFileInfoEditor = existingInputs.some(
+        input => input.key === fileInfoEditorInput.key
+      );
 
-    if (hasResourcePicker) {
-      return existingInputs;
+      if (!hasFileInfoEditor) {
+        newInputs.push(fileInfoEditorInput);
+      }
     }
 
-    return [...existingInputs, resourcePickerInput];
-  }, [enableResourcePicker, resourcePickerConfig, layout?.customInputs]);
+    return newInputs;
+  }, [
+    enableResourcePicker,
+    enableFileInfoEditor,
+    resourcePickerConfig,
+    layout?.customInputs
+  ]);
 
   // 合并 layout 配置
   const enhancedLayout = {

@@ -44,7 +44,7 @@ export interface ResourcePickerAdapterProps extends CustomFileInputProps {
 }
 
 export const ResourcePickerAdapter: React.FC<ResourcePickerAdapterProps> = ({
-  onAddFiles,
+  onFilesChange,
   onClose,
   allowedTypes,
   presetLabelKeys,
@@ -58,7 +58,7 @@ export const ResourcePickerAdapter: React.FC<ResourcePickerAdapterProps> = ({
   };
 
   const handleSelected = (url: string) => {
-    onAddFiles([url]);
+    onFilesChange([url]);
     handleClose();
   };
 

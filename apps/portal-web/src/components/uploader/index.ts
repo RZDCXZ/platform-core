@@ -42,7 +42,7 @@ export type {
   UploaderProps,
   InitialFileInfo,
   UploadCallbacks,
-  AddFileCallback,
+  FileInputCallback,
   CustomFileInputProps,
   CustomInputConfig,
 } from "./types";

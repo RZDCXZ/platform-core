@@ -20,7 +20,7 @@ import { Progress } from "@/components/ui/progress";
 import { useLayout } from "@/components/uploader/hooks/use-layout";
 import { useUpload } from "@/components/uploader/hooks/use-upload";
 import { FileUploadStatus } from "@/components/uploader/types";
-import type { AddFileCallback, FileItemMediaConfig } from "@/components/uploader/types";
+import type { FileInputCallback, FileItemMediaConfig } from "@/components/uploader/types";
 import { cn } from "@/lib/utils";
 
 /**
@@ -175,7 +175,7 @@ const EditDropdownMenu: React.FC<{
   };
 
   // 替换文件的回调 - 这里是替换而不是添加
-  const handleAddFiles: AddFileCallback = (files) => {
+  const handleFilesChange: FileInputCallback = (files) => {
     if (files.length > 0) {
       // 为新文件使用当前文件的 ID，实现替换
       files.forEach((file) => {
@@ -195,7 +195,9 @@ const EditDropdownMenu: React.FC<{
 
   // 获取当前文件信息
   const currentFile = getFileInfo(fileId);
-  const currentFileWithId = currentFile ? { ...currentFile, id: fileId } : undefined;
+  const currentFileWithId = currentFile
+    ? { ...currentFile, id: fileId }
+    : undefined;
 
   // 获取当前活跃的自定义输入组件配置
   const activeInputConfig = itemCustomInputs.find(
@@ -243,9 +245,10 @@ const EditDropdownMenu: React.FC<{
       {/* 自定义文件输入组件渲染 */}
       {activeCustomInput && ActiveCustomComponent && (
         <ActiveCustomComponent
-          onAddFiles={handleAddFiles}
+          onFilesChange={handleFilesChange}
           currentFile={currentFileWithId}
           onClose={handleCloseCustomInput}
+          mode="update"
         />
       )}
     </>
@@ -342,7 +345,8 @@ export const FileItemMedia: React.FC<FileItemMediaProps> = ({
           "border-red-300 bg-red-50 dark:border-red-700 dark:bg-red-950/20",
         status === FileUploadStatus.UPLOADING &&
           "border-blue-300 bg-blue-50 dark:border-blue-700 dark:bg-blue-950/20",
-        (status === FileUploadStatus.PROCESSING || status === FileUploadStatus.UPLOADED_PENDING_PROCESS) &&
+        (status === FileUploadStatus.PROCESSING ||
+         status === FileUploadStatus.UPLOADED_PENDING_PROCESS) &&
           "border-orange-300 bg-orange-50 dark:border-orange-700 dark:bg-orange-950/20"
       )}>
         <div className="relative w-full h-full">

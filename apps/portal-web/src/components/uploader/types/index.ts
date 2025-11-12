@@ -30,7 +30,7 @@ export type {
   FileItemMediaConfig,
   ListConfigs,
   UploaderLayoutConfig,
-  AddFileCallback,
+  FileInputCallback,
   CustomFileInputProps,
   CustomInputConfig,
 } from "./config";

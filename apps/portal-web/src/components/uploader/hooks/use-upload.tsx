@@ -165,6 +165,7 @@ const useHook = (
         name: uploadFileInfo.name,
         size: uploadFileInfo.size,
         type: uploadFileInfo.type,
+        metadata: uploadFileInfo.metadata,
       };
       callbacks?.onUrlAdd?.(uploadResult);
     },

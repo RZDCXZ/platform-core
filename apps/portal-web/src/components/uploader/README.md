@@ -376,12 +376,14 @@ function AdvancedUpload() {
 
 ```typescript
 export interface CustomFileInputProps {
-  /** 添加文件回调函数 */
-  onAddFiles: AddFileCallback;
+  /** 文件操作回调函数 - 根据上下文可能是添加或替换操作 */
+  onFilesChange: FileInputCallback;
   /** 关闭组件回调函数 */
   onClose: () => void;
   /** 当前文件信息（可选，仅在编辑模式下提供） */
   currentFile?: UploadFileInfo & { id: string };
+  /** 操作模式："add" 表示添加新文件，"replace" 表示替换当前文件 */
+  mode: "add" | "replace";
 }
 
 export interface CustomInputConfig {
@@ -439,20 +441,18 @@ const customInputs: CustomInputConfig[] = [
 
 ```tsx
 const MyCustomInput: React.FC<CustomFileInputProps> = ({
-  onAddFiles,
-  currentFile, // 仅在文件项中使用时提供
-  onClose
+  onFilesChange,
+  currentFile, // 仅在替换模式下提供
+  onClose,
+  mode // "add" 或 "replace"
 }) => {
-  // 如果有 currentFile，说明是编辑模式
-  const isEditMode = !!currentFile;
-  
   // 使用当前文件信息作为初始值
   const [fileName, setFileName] = useState(currentFile?.name || "");
   const [fileUrl, setFileUrl] = useState(currentFile?.url || "");
   
   const handleSubmit = () => {
-    // 通过 onAddFiles 添加或替换文件
-    onAddFiles([{
+    // 根据模式添加或替换文件
+    onFilesChange([{
       url: fileUrl,
       name: fileName
     }]);
@@ -471,7 +471,7 @@ const MyCustomInput: React.FC<CustomFileInputProps> = ({
 - **`"item"`**: 自定义输入组件仅在文件项（如 FileItemMedia）的编辑下拉菜单中出现，并会接收 `currentFile` 属性
 - **`"both"`** (默认): 自定义输入组件在选择器和文件项的下拉菜单中都会出现
 
-在文件项中使用时，`onAddFiles` 会自动替换当前文件，无需额外的更新逻辑。
+在文件项中使用时，`mode` 为 "replace"，`onFilesChange` 会自动替换当前文件；在选择器中使用时，`mode` 为 "add"，会添加新文件到列表。
 
 这个功能特别适用于：
 - 资源库选择器：只在初始选择时需要，设置为 `"selector"`

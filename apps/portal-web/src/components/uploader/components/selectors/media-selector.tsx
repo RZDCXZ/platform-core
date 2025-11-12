@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useLayout } from "@/components/uploader/hooks/use-layout";
 import { useUpload } from "@/components/uploader/hooks/use-upload";
-import type { AddFileCallback, MediaSelectorConfig } from "@/components/uploader/types";
+import type { FileInputCallback, MediaSelectorConfig } from "@/components/uploader/types";
 import { cn } from "@/lib/utils";
 
 /**
@@ -177,7 +177,7 @@ export const MediaSelector: React.FC<MediaSelectorProps> = ({
   };
 
   // 添加文件的回调
-  const handleAddFiles: AddFileCallback = (files) => {
+  const handleFilesChange: FileInputCallback = (files) => {
     // 将文件添加到上传组件的 files 列表
     files.forEach((file) => {
       addFile(file);
@@ -236,8 +236,9 @@ export const MediaSelector: React.FC<MediaSelectorProps> = ({
       {/* 自定义文件输入组件渲染 */}
       {activeCustomInput && ActiveCustomComponent && (
         <ActiveCustomComponent
-          onAddFiles={handleAddFiles}
+          onFilesChange={handleFilesChange}
           onClose={handleCloseCustomInput}
+          mode="add"
         />
       )}
     </>

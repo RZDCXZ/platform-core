@@ -101,6 +101,8 @@ export interface UploadFileInfo {
   processingMessage?: string;
   /** 处理器执行结果数据 */
   processingData?: Record<string, unknown>;
+  /** 额外数据 */
+  metadata?: Record<string, unknown>;
 }
 
 /**
@@ -123,6 +125,8 @@ export interface UploadResult {
   error?: string;
   /** 处理器执行结果数据 */
   processingData?: Record<string, unknown>;
+  /** 额外数据 */
+  metadata?: Record<string, unknown>;
 }
 
 /**
@@ -140,6 +144,8 @@ export interface InitialFileInfo {
   type?: string;
   /** 文件 URL */
   url: string;
+  /** 额外数据 */
+  metadata?: Record<string, unknown>;
 }
 
 /**

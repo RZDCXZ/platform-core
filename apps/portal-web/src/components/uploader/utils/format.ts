@@ -42,6 +42,7 @@ export function convertToUploadFileInfo(
     progress: 100,
     file: null, // 通过URL添加的文件没有原始 File 对象
     url: fileInfo.url,
+    metadata: fileInfo.metadata || {}
   };
 }
 
