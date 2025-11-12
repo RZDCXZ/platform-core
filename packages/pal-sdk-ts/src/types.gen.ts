@@ -2432,6 +2432,10 @@ export type DeviceLogBackup = {
      */
     remark?: string;
     /**
+     * 重试次数
+     */
+    retryCount?: number;
+    /**
      * deviceLog id数组
      */
     logIds?: Array<(string)>;
@@ -6953,6 +6957,14 @@ export type ListDeviceLogBackupsData = {
          * 按id筛选
          */
         id?: Array<(string)>;
+        /**
+         * 重试次数
+         */
+        retryCount?: number;
+        /**
+         * 重试次数小于
+         */
+        retryCount_lt?: number;
         /**
          * 来源
          */

@@ -39,6 +39,7 @@ export class ListDeviceLogBackupQuery extends IntersectionType(
       "deviceSeries",
       "status",
       "userFigurineTokenIds",
+      "retryCount",
     ] as const),
   ),
   OmitType(QueryDto, ["_sort"]),
@@ -105,4 +106,12 @@ export class ListDeviceLogBackupQuery extends IntersectionType(
   @Type(() => Number)
   @IsNumber()
   "_maxCountLimit"?: number;
+
+  /**
+   * 重试次数小于
+   */
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  "retryCount_lt"?: number;
 }
