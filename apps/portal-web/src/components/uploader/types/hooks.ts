@@ -68,6 +68,10 @@ export interface LayoutState {
   fileItemMediaConfig: Required<FileItemMediaConfig>;
   /** 自定义输入组件配置列表 */
   customInputs: CustomInputConfig[];
+  /** 用于选择器的自定义输入组件配置列表 */
+  selectorCustomInputs: CustomInputConfig[];
+  /** 用于文件项的自定义输入组件配置列表 */
+  itemCustomInputs: CustomInputConfig[];
 
   /** 是否显示选择器 */
   showSelector?: boolean;

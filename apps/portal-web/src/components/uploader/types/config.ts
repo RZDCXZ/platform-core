@@ -34,6 +34,8 @@ export interface CustomFileInputProps {
   onAddFiles: AddFileCallback;
   /** 关闭组件回调函数 */
   onClose: () => void;
+  /** 当前文件信息（可选，仅在编辑模式下提供） */
+  currentFile?: import("./base").UploadFileInfo & { id: string };
 }
 
 /**
@@ -48,6 +50,8 @@ export interface CustomInputConfig {
   icon: React.ReactNode;
   /** 自定义输入组件 */
   component: React.ComponentType<CustomFileInputProps>;
+  /** 挂载位置：在选择器、文件项还是两个地方都挂载，默认为 "both" */
+  location?: "selector" | "item" | "both";
 }
 
 /**

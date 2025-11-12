@@ -151,7 +151,7 @@ export const MediaSelector: React.FC<MediaSelectorProps> = ({
   const {
     mediaSelectorConfig,
     showSelector,
-    customInputs,
+    selectorCustomInputs,
     avatarStyle
   } = useLayout();
   const { showFileUpload } = useUploady();
@@ -190,7 +190,7 @@ export const MediaSelector: React.FC<MediaSelectorProps> = ({
   };
 
   // 获取当前活跃的自定义输入组件配置
-  const activeInputConfig = customInputs.find(
+  const activeInputConfig = selectorCustomInputs.find(
     (input) => input.key === activeCustomInput,
   );
   const ActiveCustomComponent = activeInputConfig?.component;
@@ -218,7 +218,7 @@ export const MediaSelector: React.FC<MediaSelectorProps> = ({
               </DropdownMenuItem>
 
               {/* 自定义输入组件菜单项 */}
-              {customInputs.map((inputConfig) => (
+              {selectorCustomInputs.map((inputConfig) => (
                 <DropdownMenuItem
                   key={inputConfig.key}
                   onClick={() => handleCustomInput(inputConfig.key)}

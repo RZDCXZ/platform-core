@@ -44,4 +44,5 @@ export type {
   UploadCallbacks,
   AddFileCallback,
   CustomFileInputProps,
+  CustomInputConfig,
 } from "./types";

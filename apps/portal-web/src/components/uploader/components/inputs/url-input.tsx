@@ -55,12 +55,17 @@ const validateUrl = (url: string): { isValid: boolean; error?: string } => {
 
 export const UrlInput: React.FC<CustomFileInputProps> = ({
   onAddFiles,
+  currentFile,
   onClose,
 }) => {
-  const [url, setUrl] = React.useState("");
-  const [name, setName] = React.useState("");
+  // 如果是编辑模式，使用当前文件的信息作为初始值
+  const [url, setUrl] = React.useState(currentFile?.url || "");
+  const [name, setName] = React.useState(currentFile?.name || "");
   const [isLoading, setIsLoading] = React.useState(false);
   const [urlError, setUrlError] = React.useState<string>("");
+
+  // 判断是否为编辑模式
+  const isEditMode = !!currentFile;
 
   const handleSubmit = async () => {
     // 校验 URL 格式
@@ -78,7 +83,7 @@ export const UrlInput: React.FC<CustomFileInputProps> = ({
       // 如果没有提供名称，从 URL 中提取
       const fileName = name.trim() || getFileNameFromUrl(url.trim());
 
-      // 添加文件到上传列表
+      // 始终通过 onAddFiles 来添加或替换文件
       onAddFiles([
         {
           url: url.trim(),
@@ -126,9 +131,12 @@ export const UrlInput: React.FC<CustomFileInputProps> = ({
     <Dialog open onOpenChange={onClose}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>添加 URL 文件</DialogTitle>
+          <DialogTitle>{isEditMode ? "编辑文件信息" : "添加 URL 文件"}</DialogTitle>
           <DialogDescription>
-            输入文件的 URL 地址，系统将自动添加到上传列表
+            {isEditMode
+              ? "修改文件的 URL 地址和名称"
+              : "输入文件的 URL 地址，系统将自动添加到上传列表"
+            }
           </DialogDescription>
         </DialogHeader>
 

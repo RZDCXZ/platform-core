@@ -162,8 +162,8 @@ const EditDropdownMenu: React.FC<{
   onRemoveFile: () => void;
   children: React.ReactNode;
 }> = ({ fileId, onSelectFile, onRemoveFile, children }) => {
-  const { customInputs } = useLayout();
-  const { addFile } = useUpload();
+  const { itemCustomInputs } = useLayout();
+  const { addFile, getFileInfo } = useUpload();
 
   // 当前活跃的自定义输入组件
   const [activeCustomInput, setActiveCustomInput] = React.useState<
@@ -193,8 +193,12 @@ const EditDropdownMenu: React.FC<{
     setActiveCustomInput(null);
   };
 
+  // 获取当前文件信息
+  const currentFile = getFileInfo(fileId);
+  const currentFileWithId = currentFile ? { ...currentFile, id: fileId } : undefined;
+
   // 获取当前活跃的自定义输入组件配置
-  const activeInputConfig = customInputs.find(
+  const activeInputConfig = itemCustomInputs.find(
     (input) => input.key === activeCustomInput,
   );
   const ActiveCustomComponent = activeInputConfig?.component;
@@ -214,7 +218,7 @@ const EditDropdownMenu: React.FC<{
             文件
           </DropdownMenuItem>
           {/* 自定义输入组件菜单项 - 在文件和删除之间 */}
-          {customInputs.map((inputConfig) => (
+          {itemCustomInputs.map((inputConfig) => (
             <DropdownMenuItem
               key={inputConfig.key}
               onClick={() => handleCustomInput(inputConfig.key)}
@@ -240,6 +244,7 @@ const EditDropdownMenu: React.FC<{
       {activeCustomInput && ActiveCustomComponent && (
         <ActiveCustomComponent
           onAddFiles={handleAddFiles}
+          currentFile={currentFileWithId}
           onClose={handleCloseCustomInput}
         />
       )}

@@ -68,6 +68,7 @@ export function ResourceUploader({
           }
         />
       ),
+      location: "selector" as const, // 资源库选择只在初始选择时显示
     };
 
     // 检查是否已存在相同的 key，避免重复添加

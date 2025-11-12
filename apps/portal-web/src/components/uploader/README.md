@@ -365,3 +365,115 @@ function AdvancedUpload() {
 2. **维护**：
    - 定期修复 bug 和优化性能。
    - 根据用户反馈增加新功能。
+
+## 自定义输入组件配置
+
+### CustomInputConfig.location 新特性
+
+从 v1.58.0 开始，`CustomInputConfig` 支持 `location` 属性，用于控制自定义输入组件的挂载位置。
+
+#### 类型定义
+
+```typescript
+export interface CustomFileInputProps {
+  /** 添加文件回调函数 */
+  onAddFiles: AddFileCallback;
+  /** 关闭组件回调函数 */
+  onClose: () => void;
+  /** 当前文件信息（可选，仅在编辑模式下提供） */
+  currentFile?: UploadFileInfo & { id: string };
+}
+
+export interface CustomInputConfig {
+  key: string;
+  label: string;
+  icon: React.ReactNode;
+  component: React.ComponentType<CustomFileInputProps>;
+  /** 挂载位置：在选择器、文件项还是两个地方都挂载，默认为 "both" */
+  location?: "selector" | "item" | "both";
+}
+```
+
+#### 使用示例
+
+```tsx
+import { Uploader, type CustomInputConfig } from "@/components/uploader";
+import { ResourcePickerInput } from "./custom-inputs";
+import { Package, Link, Database } from "lucide-react";
+
+const customInputs: CustomInputConfig[] = [
+  {
+    key: "url-input",
+    label: "URL",
+    icon: <Link className="h-4 w-4" />,
+    component: UrlInput,
+    location: "both" // 默认值，在选择器和文件项都显示
+  },
+  {
+    key: "resource-picker", 
+    label: "资源库",
+    icon: <Package className="h-4 w-4" />,
+    component: ResourcePickerInput,
+    location: "selector" // 只在选择器中显示
+  },
+  {
+    key: "file-info-editor",
+    label: "编辑信息",
+    icon: <Database className="h-4 w-4" />,
+    component: FileInfoEditor,
+    location: "item" // 只在文件项编辑菜单中显示
+  }
+];
+
+<Uploader
+  layout={{
+    selector: "media", // MediaSelector 会显示 customInputs
+    customInputs: customInputs
+  }}
+/>
+```
+
+#### 编辑模式支持
+
+当自定义输入组件在文件项中使用时，会收到当前文件的信息：
+
+```tsx
+const MyCustomInput: React.FC<CustomFileInputProps> = ({
+  onAddFiles,
+  currentFile, // 仅在文件项中使用时提供
+  onClose
+}) => {
+  // 如果有 currentFile，说明是编辑模式
+  const isEditMode = !!currentFile;
+  
+  // 使用当前文件信息作为初始值
+  const [fileName, setFileName] = useState(currentFile?.name || "");
+  const [fileUrl, setFileUrl] = useState(currentFile?.url || "");
+  
+  const handleSubmit = () => {
+    // 通过 onAddFiles 添加或替换文件
+    onAddFiles([{
+      url: fileUrl,
+      name: fileName
+    }]);
+    onClose();
+  };
+  
+  return (
+    // 你的 UI 实现
+  );
+};
+```
+
+#### 行为说明
+
+- **`"selector"`**: 自定义输入组件仅在选择器（如 MediaSelector）的下拉菜单中出现
+- **`"item"`**: 自定义输入组件仅在文件项（如 FileItemMedia）的编辑下拉菜单中出现，并会接收 `currentFile` 属性
+- **`"both"`** (默认): 自定义输入组件在选择器和文件项的下拉菜单中都会出现
+
+在文件项中使用时，`onAddFiles` 会自动替换当前文件，无需额外的更新逻辑。
+
+这个功能特别适用于：
+- 资源库选择器：只在初始选择时需要，设置为 `"selector"`
+- 文件信息编辑器：只在编辑现有文件时需要，设置为 `"item"`  
+- URL 输入：在选择和编辑时都需要，设置为 `"both"`

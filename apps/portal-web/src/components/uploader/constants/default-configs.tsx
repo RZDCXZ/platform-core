@@ -67,6 +67,7 @@ export const DEFAULT_URL_INPUT_CONFIG = {
   label: "URL",
   icon: <Link className="h-4 w-4" />,
   component: UrlInput,
+  location: "both" as const,
 };
 
 /**
