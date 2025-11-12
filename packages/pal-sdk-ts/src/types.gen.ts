@@ -1074,7 +1074,7 @@ export type CreateCharacterDto = {
     /**
      * 备用声音资源Id
      */
-    voiceBackupId?: string;
+    voiceBackupId?: (string) | null;
     /**
      * labels
      */
@@ -2431,6 +2431,10 @@ export type DeviceLogBackup = {
      * 备注: 主要用来记录保存磁盘时的错误信息
      */
     remark?: string;
+    /**
+     * 重试次数
+     */
+    retryCount?: number;
     /**
      * deviceLog id数组
      */
@@ -4675,7 +4679,7 @@ export type UpdateCharacterDto = {
     /**
      * 备用声音资源Id
      */
-    voiceBackupId?: string;
+    voiceBackupId?: (string) | null;
     /**
      * labels
      */
@@ -6954,6 +6958,14 @@ export type ListDeviceLogBackupsData = {
          */
         id?: Array<(string)>;
         /**
+         * 重试次数
+         */
+        retryCount?: number;
+        /**
+         * 重试次数小于
+         */
+        retryCount_lt?: number;
+        /**
          * 来源
          */
         source?: DeviceLogSource;
@@ -7475,7 +7487,7 @@ export type ListCharactersData = {
         /**
          * 备用声音资源Id
          */
-        voiceBackupId?: string;
+        voiceBackupId?: (string) | null;
         /**
          * 声音资源Id
          */

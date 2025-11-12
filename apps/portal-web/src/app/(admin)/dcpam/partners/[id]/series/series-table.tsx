@@ -6,10 +6,8 @@ import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
 
-import { BatchShelfDialog } from "./batch-shelf-dialog";
 import { DeviceSeriesDetailDialog } from "./series-detail-dialog";
 import { CharacterToolbar } from "./series-toolbar";
-import { ShelfDialog } from "./shelf-dialog";
 
 function SeriesTable() {
   const {
@@ -20,8 +18,6 @@ function SeriesTable() {
     pageIndex,
     pageSize,
     total,
-    showShelfDialog,
-    showBatchShelfDialog,
     hideDeviceSeriesDetail,
     showDetailDialog,
     deviceSeriesDetail,
@@ -49,10 +45,6 @@ function SeriesTable() {
           />
         </div>
       </NakedCard>
-
-      <ShelfDialog open={showShelfDialog} />
-
-      <BatchShelfDialog open={showBatchShelfDialog} />
 
       <DeviceSeriesDetailDialog
         deviceSeries={deviceSeriesDetail}

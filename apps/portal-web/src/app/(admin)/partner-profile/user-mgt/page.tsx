@@ -13,8 +13,6 @@ import {
   listAllNamespaces,
   listAllUsers,
 } from "./action";
-import { DeleteNamespaceDialog } from "./delete-namespace-dialog";
-import { DeleteUserDialog } from "./delete-user-dialog";
 import { PartnerProfileCard } from "./partner-profile-card";
 import { PartnerProfileProvider } from "./use-partner-profile";
 
@@ -106,8 +104,6 @@ async function PartnerProfilePage(props: {
         users={usersResp.data?.result || []}
       >
         <PartnerProfileCard />
-        <DeleteUserDialog />
-        <DeleteNamespaceDialog />
       </PartnerProfileProvider>
     </div>
   );

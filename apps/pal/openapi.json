@@ -1,5 +1,5 @@
 {
-  "hash": "bc8d1efb31ed356be21755914fcc227fe96842a82b3e52afdf018cb54c5ed7b7",
+  "hash": "38893c9c36272ccd5e49dd0f2b5de1f19b93162885784ee8c2e62d99fbe892df",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -2506,6 +2506,15 @@
             }
           },
           {
+            "name": "retryCount_lt",
+            "required": false,
+            "in": "query",
+            "description": "重试次数小于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "userId",
             "required": false,
             "in": "query",
@@ -2632,6 +2641,15 @@
               "items": {
                 "type": "string"
               }
+            }
+          },
+          {
+            "name": "retryCount",
+            "required": false,
+            "in": "query",
+            "description": "重试次数",
+            "schema": {
+              "type": "number"
             }
           },
           {
@@ -4100,6 +4118,7 @@
             "in": "query",
             "description": "备用声音资源Id",
             "schema": {
+              "nullable": true,
               "type": "string"
             }
           },
@@ -22308,6 +22327,10 @@
             "type": "string",
             "description": "备注: 主要用来记录保存磁盘时的错误信息"
           },
+          "retryCount": {
+            "type": "number",
+            "description": "重试次数"
+          },
           "logIds": {
             "description": "deviceLog id数组",
             "type": "array",
@@ -23090,6 +23113,7 @@
           },
           "voiceBackupId": {
             "type": "string",
+            "nullable": true,
             "description": "备用声音资源Id"
           },
           "labelIds": {
@@ -23766,6 +23790,7 @@
           },
           "voiceBackupId": {
             "type": "string",
+            "nullable": true,
             "description": "备用声音资源Id"
           },
           "labelIds": {

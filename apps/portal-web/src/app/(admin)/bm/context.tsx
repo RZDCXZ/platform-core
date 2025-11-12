@@ -41,7 +41,6 @@ const useHook = ({
   const searchParams = useSearchParams();
   const currentTab = searchParams?.get("tab") || "base-info";
   const toaster = useToast();
-  const [isLoading, setIsLoading] = useState(false);
   const [openDrawer, setOpenDrawer] = useState<"bom" | "resource" | false>(
     false,
   );
@@ -181,7 +180,6 @@ const useHook = ({
     columnId,
     value,
   }: UpdateFieldDto) => {
-    setIsLoading(true);
     const material = materials[rowIndex];
     try {
       const updatePayload =
@@ -196,8 +194,6 @@ const useHook = ({
       }
     } catch (error) {
       toaster.error("物料更新失败，请重试");
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -206,7 +202,6 @@ const useHook = ({
     const material = materials[rowIndex];
     if (!material) return;
 
-    setIsLoading(true);
     try {
       const bomIds = Array.isArray(value) ? (value as string[]) : [];
       const currentItems = material.bom || [];
@@ -244,8 +239,6 @@ const useHook = ({
       toaster.success("物料更新成功");
     } catch (error) {
       toaster.error("物料更新失败，请重试");
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -255,8 +248,6 @@ const useHook = ({
     materials,
     currentTab,
     handleUpdateMaterial,
-    isLoading,
-    setIsLoading,
     openDrawer,
     setOpenDrawer,
     currentMaterial,

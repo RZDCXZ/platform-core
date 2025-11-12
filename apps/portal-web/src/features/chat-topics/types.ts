@@ -11,6 +11,10 @@ export interface ChatTopicMediaAssets {
   cover?: MediaAssets;
 }
 
+export interface ChatTopicPrompts {
+  hello?: string;
+}
+
 export interface ChatTopic {
   avatarUrl?: string;
   coverImageUrl?: string;
@@ -23,6 +27,7 @@ export interface ChatTopic {
   mediaAssets?: ChatTopicMediaAssets;
   themeColor?: string;
   triggerCount?: number;
+  chatTopicPrompts?: ChatTopicPrompts;
   labels?: Label[];
   id: string;
   createAt?: Date;
@@ -68,6 +73,7 @@ export interface UpdateChatTopicDto {
   tunedLLMId?: string;
   labelIds?: string[];
   tunedLLMBackupId?: string | null;
+  chatTopicPrompts?: ChatTopicPrompts;
 }
 export interface ListChatTopicWithAccessPolicyQuery extends ListChatTopicQuery {
   scope?: string[];
@@ -76,4 +82,3 @@ export interface ListChatTopicWithAccessPolicyQuery extends ListChatTopicQuery {
 export interface ChatTopicWithAccessPolicy extends ChatTopic {
   accessPolicy?: AccessPolicy;
 }
-

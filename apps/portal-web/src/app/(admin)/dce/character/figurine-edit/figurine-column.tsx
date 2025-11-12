@@ -26,7 +26,7 @@ export const getFigurineEditColumns = ({
     value?: unknown;
     data?: Record<string, unknown>;
   }) => void;
-  onDelete: (id: string) => void;
+  onDelete: (figurine: Figurine) => void;
   canDelete: boolean;
 }) => [
   columnHelper.accessor("name", {
@@ -107,7 +107,7 @@ export const getFigurineEditColumns = ({
                     data-cy="partner-delete-button"
                     onClick={(event) => {
                       event.stopPropagation();
-                      onDelete(row.original.id);
+                      onDelete(row.original);
                     }}
                     size="sm"
                   >

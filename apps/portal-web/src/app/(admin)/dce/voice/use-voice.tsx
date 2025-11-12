@@ -38,7 +38,6 @@ const useHook = ({
   // 获取当前标签页
   const currentTab = searchParams?.get("tab") || "base-info";
   const [voice, setVoice] = useState<Voice | undefined>(undefined);
-  const [toBeDeleteVoice, setToBeDeleteVoice] = useState<Voice | undefined>();
   const [showShelfDrawer, setShowShelfDrawer] = useState(false);
   const [shelfVoice, setShelfVoice] = useState<Voice | undefined>();
 
@@ -96,10 +95,6 @@ const useHook = ({
     }
   };
 
-  const showDeleteConfirm = (voice?: Voice) => {
-    setToBeDeleteVoice(voice);
-  };
-
   const handleShowShelfDrawer = (open: boolean, voice?: Voice) => {
     setShelfVoice(voice);
     setShowShelfDrawer(open);
@@ -115,10 +110,7 @@ const useHook = ({
     setVoice,
     currentTab,
     handleUpdateVoice,
-    showDeleteConfirm,
     handleShowShelfDrawer,
-    toBeDeleteVoice,
-    setToBeDeleteVoice,
     showShelfDrawer,
     setShowShelfDrawer,
     shelfVoice,

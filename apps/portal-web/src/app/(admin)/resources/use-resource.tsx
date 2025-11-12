@@ -48,7 +48,6 @@ const useHook = ({
   const [showDetailDialog, setShowDetailDialog] = useState(false);
   const [resourceToEdit, setResourceToEdit] = useState<Resource | null>(null);
   const [showEditDialog, setShowEditDialog] = useState(false);
-  const [resourceToBeDelete, setResourceToBeDelete] = useState<Resource>();
   // 资源检索
   const resourceLabelOptions = useMemo(
     () =>
@@ -77,14 +76,6 @@ const useHook = ({
   const showResourceEdit = (resource: Resource) => {
     setResourceToEdit(resource);
     setShowEditDialog(true);
-  };
-  // 资源删除
-  const showDeleteResourceConfirmation = (id?: Resource["id"]) => {
-    if (id) {
-      setResourceToBeDelete(resource.find(({ id: cId }) => cId === id));
-    } else {
-      setResourceToBeDelete(undefined);
-    }
   };
   // 资源详情
   const showResourceDetail = (resource: Resource) => {
@@ -127,12 +118,9 @@ const useHook = ({
     resourceToEdit,
     showResourceEdit,
     showEditDialog,
-    resourceToBeDelete,
     partnerId,
-    showDeleteResourceConfirmation,
     setResourceToEdit,
-    setShowEditDialog
-
+    setShowEditDialog,
   };
 };
 

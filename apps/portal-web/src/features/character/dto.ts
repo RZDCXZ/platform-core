@@ -57,6 +57,7 @@ export function toCharacter(character: BaseCharacter): Character {
     tunedLLM: character.tunedLLM,
     tunedLLMBackup: character.tunedLLMBackup,
     voice: character.voice,
+    voiceBackup: character.voiceBackup,
     displayOrder: character.displayOrder,
     series: character.series,
     keywords: character.keywords,

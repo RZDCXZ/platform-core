@@ -6,7 +6,6 @@ import { stringToSortingState } from "@/helpers/search";
 import { usePermission } from "@/hooks/use-permission";
 import { permissions } from "@/lib/route";
 
-import { DeleteVoiceModal } from "./delete-voice";
 import { useVoice } from "./use-voice";
 import { useVoiceColumns } from "./voice-columns";
 import { VoiceShelf } from "./voice-shelf";
@@ -26,8 +25,6 @@ export function VoiceTable() {
     pageSize,
     sorting,
     total,
-    toBeDeleteVoice,
-    setToBeDeleteVoice,
     showShelfDrawer,
     setShowShelfDrawer,
     shelfVoice,
@@ -56,10 +53,6 @@ export function VoiceTable() {
           />
         </div>
       </NakedCard>
-      <DeleteVoiceModal
-        voice={toBeDeleteVoice}
-        onClose={() => setToBeDeleteVoice(undefined)}
-      />
       <VoiceShelf
         open={showShelfDrawer}
         onOpenChange={setShowShelfDrawer}

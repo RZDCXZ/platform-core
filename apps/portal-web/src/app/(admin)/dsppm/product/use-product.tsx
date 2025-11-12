@@ -10,9 +10,7 @@ import { checkPermission, permissions } from "@/lib/route";
 
 import { searchProductSchema } from "./schema.ts";
 
-import type {
-  SearchProductSchemaType,
-} from "./schema.ts";
+import type { SearchProductSchemaType } from "./schema.ts";
 
 interface HookProp {
   pageSize: number;
@@ -29,9 +27,6 @@ const useHook = ({
   total,
   products = [],
 }: HookProp) => {
-
-  const [showCreateModal, setShowCreateModal] = useState(false);
-  const [toBeDelete, setToBeDelete] = useState<Product>();
   const [canDelete, setCanDelete] = useState<boolean>(false);
   const [canEdit, setCanEdit] = useState<boolean>(false);
   const searchList = useSearchList<SearchProductSchemaType>({
@@ -64,13 +59,7 @@ const useHook = ({
     });
     setCanEdit(editPermission);
   }, [user?.permissions]);
-  const showDeleteConfirm = (id?: Product["id"]) => {
-    if (id) {
-      setToBeDelete(products.find(({ id: pid }) => pid === id));
-    } else {
-      setToBeDelete(undefined);
-    }
-  };
+
   return {
     ...searchList,
     pageIndex,
@@ -78,13 +67,8 @@ const useHook = ({
     sorting,
     total,
     products,
-    showCreateModal,
-    setShowCreateModal,
     canDelete,
-    toBeDelete,
-    showDeleteConfirm,
     canEdit,
-    setToBeDelete,
   };
 };
 

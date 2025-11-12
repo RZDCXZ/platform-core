@@ -19,7 +19,7 @@ export const apcPermissionRoles = {
   [apcPermissions.accessPolicy.create]: ["pt:hvv.apc:admin"],
   [apcPermissions.accessPolicy.edit]: ["pt:hvv.apc:admin"],
   [apcPermissions.accessPolicy.delete]: ["pt:hvv.apc:admin"],
-  [apcPermissions.accessPolicy.sync]: ["pt:hvv.apc:admin"],
+  [apcPermissions.accessPolicy.sync]: ["pt:hvv.apc:admin", "pt:hvv.apc:editor"],
 };
 
 export const apcRoutes = {

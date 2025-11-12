@@ -1,12 +1,15 @@
 import { copyToClipboard } from "@repo/ts-utils/copy";
 import { Link, Trash2 } from "lucide-react";
+import { useCallback } from "react";
 
-import { useResource } from "@/app/(admin)/bm/components/use-resource";
+import { deleteMaterialResourceAction } from "@/app/(admin)/bm/action";
+import { useMaterial } from "@/app/(admin)/bm/context";
 import {
   createColumnHelper,
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { FilePreview } from "@/components/file-preview";
 import { MIME_TYPE_MAP } from "@/components/file-upload/constants";
 import dayjs from "@/dayjs-config";
@@ -33,7 +36,39 @@ export const useResourceColumns = ({
   archived?: boolean;
 }) => {
   const toaster = useToast();
-  const { showDeleteConfirm } = useResource();
+  const { confirm } = useConfirmDialog();
+  const { currentMaterial, setCurrentMaterial } = useMaterial();
+
+  const handleDelete = useCallback(
+    async (resource: MaterialResource) => {
+      if (!currentMaterial?.id) return;
+      try {
+        await confirm({
+          title: "确认删除",
+          description: `您即将删除资源: ${resource.name}。您确定要继续吗？`,
+          onConfirm: async () => {
+            const response = await deleteMaterialResourceAction(
+              currentMaterial.id,
+              resource.id,
+            );
+            if (response.success) {
+              toaster.success("资源删除成功");
+              setCurrentMaterial((pre) => ({
+                ...pre!,
+                resources: pre!.resources.filter((t) => t.id !== resource.id),
+              }));
+            } else {
+              toaster.error(response.message || "资源删除失败");
+            }
+          },
+        });
+      } catch {
+        toaster.error("删除失败，请重试");
+      }
+    },
+    [confirm, currentMaterial, setCurrentMaterial, toaster],
+  );
+
   return [
     columnHelper.accessor("url", {
       id: "url",
@@ -49,7 +84,7 @@ export const useResourceColumns = ({
     }),
     columnHelper.accessor("name", {
       id: "name",
-      header: "文件名"
+      header: "文件名",
     }),
     columnHelper.display({
       id: "format",
@@ -89,17 +124,15 @@ export const useResourceColumns = ({
           ...(archived
             ? []
             : [
-              {
-                type: "button" as const,
-                label: "删除",
-                icon: Trash2,
-                className: "text-error/70! hover:bg-error/5!",
-                permissions: [permissions.bm.material.edit],
-                handler: () => {
-                  showDeleteConfirm(row.original);
+                {
+                  type: "button" as const,
+                  label: "删除",
+                  icon: Trash2,
+                  className: "text-error/70! hover:bg-error/5!",
+                  permissions: [permissions.bm.material.edit],
+                  handler: handleDelete,
                 },
-              },
-            ]),
+              ]),
         ];
         return <TableActions actions={actions} data={row.original} />;
       },

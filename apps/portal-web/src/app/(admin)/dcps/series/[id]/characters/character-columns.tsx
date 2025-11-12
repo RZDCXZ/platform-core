@@ -1,16 +1,22 @@
 import { Eye } from "lucide-react";
 
 import {
+  createAccessPolicyInSeries,
+  deleteAccessPolicyInSeries,
+} from "@/app/(admin)/dcps/series/[id]/characters/action";
+import {
   createColumnHelper,
   TableAction,
   TableActions,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { FilePreview } from "@/components/file-preview";
 import { SmartTagList } from "@/components/smart-tag-list";
 import { TextTruncate } from "@/components/text-truncate";
 import { Switch } from "@/components/ui/switch";
 import type { CharacterWithAccessPolicy } from "@/features/character";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions, routes } from "@/lib/route";
 
 import { useCharactersInSeries } from "./use-characters";
@@ -18,12 +24,42 @@ import { useCharactersInSeries } from "./use-characters";
 const columnHelper = createColumnHelper<CharacterWithAccessPolicy>();
 
 export const useCharacterColumnsInSeries = () => {
-  const { setShowCharacterInfo, setCharacterInfo, showAccessPolicyOperation } =
-    useCharactersInSeries();
+  const {
+    setShowCharacterInfo,
+    setCharacterInfo,
+    seriesId,
+    seriesNo,
+    seriesName,
+  } = useCharactersInSeries();
+
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
 
   const { hasPermission: canShelf } = usePermission({
     requiredPermissions: [permissions.dcps.edit],
   });
+
+  const handleShelf = async (character: CharacterWithAccessPolicy) => {
+    const isListed = !!character.accessPolicy;
+    const operationName = isListed ? "下架" : "上架";
+
+    await confirm({
+      title: `角色${operationName}确认`,
+      description: `确认将 ${character.name} 从设备系列 ${seriesName} ${operationName}吗?`,
+      onConfirm: async () => {
+        try {
+          if (isListed) {
+            await deleteAccessPolicyInSeries(character, seriesId);
+          } else {
+            await createAccessPolicyInSeries(character, seriesId, seriesNo);
+          }
+          toaster.success(`${operationName}成功`);
+        } catch (error) {
+          toaster.error(`${operationName}失败，请重试`);
+        }
+      },
+    });
+  };
 
   return [
     columnHelper.accessor("name", {
@@ -102,7 +138,7 @@ export const useCharacterColumnsInSeries = () => {
         <Switch
           checked={!!row.original.accessPolicy}
           onCheckedChange={() => {
-            showAccessPolicyOperation?.(row.original);
+            handleShelf(row.original);
           }}
           disabled={!canShelf}
           className="data-[state=checked]:bg-primary/10 data-[state=checked]:border-primary data-[state=unchecked]:border-foreground/40 [&>span]:data-[state=checked]:bg-primary! [&>span]:data-[state=unchecked]:bg-foreground/40! data-[state=unchecked]:bg-foreground/10 cursor-pointer p-1 [&>span]:size-3"

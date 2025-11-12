@@ -1,7 +1,7 @@
 "use client";
 
 import { Trash2 } from "lucide-react";
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 
 import {
   createColumnHelper,
@@ -9,22 +9,49 @@ import {
   TableAction,
   TableActions,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import type { Supplier } from "@/features/supplier";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
+import { deleteSupplierAction } from "./action";
 import { editSupplierSchema } from "./schema";
 import { useSupplier } from "./use-supplier";
 
 const columnHelper = createColumnHelper<Supplier>();
 
 export const useSupplierColumns = () => {
-  const { showDeleteConfirm } = useSupplier();
+  const { refresh, handleUpdateSupplier } = useSupplier();
   const { hasPermission: canDelete } = usePermission({
     requiredPermissions: [permissions.bm.supplier.manage],
   });
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
 
-  const { handleUpdateSupplier } = useSupplier();
+  const handleDelete = useCallback(
+    async (supplier: Supplier) => {
+      try {
+        await confirm({
+          title: "确认删除",
+          description: `您即将删除供应商 ${supplier.name}。您确定要继续吗？`,
+          onConfirm: async () => {
+            // 不触发页面级 revalidate，避免弹窗因刷新而关闭
+            const res = await deleteSupplierAction(supplier.id, false);
+            if (res.success) {
+              toaster.success("供应商删除成功");
+              await refresh();
+            } else {
+              toaster.error(res.message || "供应商删除失败");
+            }
+          },
+        });
+      } catch {
+        toaster.error("删除失败，请重试");
+      }
+    },
+    [confirm, refresh, toaster],
+  );
   const columns = useMemo(
     () => [
       columnHelper.accessor("name", {
@@ -64,9 +91,7 @@ export const useSupplierColumns = () => {
                     icon: Trash2,
                     className: "text-error/70!",
                     permissions: [permissions.bm.supplier.manage],
-                    handler: (supplier: Supplier) => {
-                      showDeleteConfirm(supplier);
-                    },
+                    handler: handleDelete,
                   },
                 ];
                 return <TableActions actions={actions} data={row.original} />;
@@ -75,7 +100,7 @@ export const useSupplierColumns = () => {
           ]
         : []),
     ],
-    [showDeleteConfirm, canDelete, handleUpdateSupplier],
+    [handleDelete, canDelete, handleUpdateSupplier],
   );
 
   return { columns };

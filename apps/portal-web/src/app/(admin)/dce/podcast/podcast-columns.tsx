@@ -15,12 +15,15 @@ import {
   type TableAction,
 } from "@/components/data-table";
 import { EditableCellTimeRangePicker } from "@/components/data-table/editable-cells/editable-cell-time-range-picker";
+import { useConfirmDialog } from "@/components/dialog";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import type { PodcastWithAccessPolicy } from "@/features/podcast";
 import { PresetLabelKey } from "@/features/resource-label";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
+import { deletePodcastAction } from "./action";
 import { editPodcastSchema, timeRangeSchema } from "./schema";
 import { PodcastWithExpandInfo } from "./types";
 import { usePodcast } from "./use-podcast";
@@ -32,7 +35,6 @@ export const usePodcastColumns = () => {
     currentTab,
     handleUpdate,
     handleUpdatePodcastWithAccessPolicy,
-    handleDeletePodcast,
     tunedLlmOptions,
     labelOptions,
     scopesOptions,
@@ -44,6 +46,32 @@ export const usePodcastColumns = () => {
     requiredPermissions: [permissions.dce.edit],
   });
 
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleDelete = async (podcast: PodcastWithAccessPolicy) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除播客 <b>{podcast.title}</b>。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await deletePodcastAction(podcast.id);
+          if (response.success) {
+            toaster.success("播客删除成功");
+          } else {
+            toaster.error(response.message || "播客删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
+
   const columns = useMemo(
     () => [
       columnHelper.accessor("title", {
@@ -52,11 +80,7 @@ export const usePodcastColumns = () => {
         maxSize: 480,
         meta: {
           fixed: "left",
-          tabs: [
-            "base-info",
-            "tech-info",
-            "config-info"
-          ],
+          tabs: ["base-info", "tech-info", "config-info"],
           inlineEditing: true,
         },
         cell: ({ cell, row, table }) => (
@@ -271,6 +295,7 @@ export const usePodcastColumns = () => {
               }
               return val;
             }}
+            canEdit={row.original.canShelf}
           />
         ),
       }),
@@ -312,6 +337,7 @@ export const usePodcastColumns = () => {
               }
               return val;
             }}
+            canEdit={row.original.canShelf}
           />
         ),
       }),
@@ -353,6 +379,7 @@ export const usePodcastColumns = () => {
               }
               return val;
             }}
+            canEdit={row.original.canShelf}
           />
         ),
       }),
@@ -368,8 +395,9 @@ export const usePodcastColumns = () => {
               icon: Trash2,
               className: "text-error/70! hover:bg-error/5!",
               permissions: [permissions.dce.delete],
-              handler: (podcast: PodcastWithAccessPolicy) =>
-                handleDeletePodcast(podcast),
+              handler: () => {
+                handleDelete(row.original);
+              },
             },
           ];
           return <TableActions actions={actions} data={row.original} />;
@@ -458,7 +486,7 @@ export const usePodcastColumns = () => {
       scopesOptions,
       deviceSeriesOptions,
       characterOptions,
-      canEdit
+      canEdit,
     ],
   );
 

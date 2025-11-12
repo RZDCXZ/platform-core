@@ -11,11 +11,12 @@ import {
   TableActions,
   UpdateFieldDto,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { SmartTagList } from "@/components/smart-tag-list";
 import type { ResourceLabel } from "@/features/resource-label/types";
 import { useToast } from "@/hooks/use-toast";
 
-import { updateResourceLabelById } from "./action";
+import { deleteResourceLabelAction, updateResourceLabelById } from "./action";
 import {
   CreateResourceLabelSchemaType,
   editResourceLabelSchema,
@@ -25,10 +26,34 @@ import { useResourceLabel } from "./use-resource-label";
 const columnHelper = createColumnHelper<ResourceLabel>();
 
 export const useResourceLabelColumns = () => {
-  const { showDeleteConfirm, canDelete, resourceLabels } = useResourceLabel();
+  const { canDelete, resourceLabels } = useResourceLabel();
+  const { confirm } = useConfirmDialog();
   const toaster = useToast();
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   useState<CreateResourceLabelSchemaType | null>(null);
+
+  const handleDelete = async (label: ResourceLabel) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除标签 <b>{label.name}</b>。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await deleteResourceLabelAction(label.id);
+          if (response.success) {
+            toaster.success("资源标签删除成功");
+          } else {
+            toaster.error(response.message || "资源标签删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
   const handleUpdateResourceLabel = async ({
     rowIndex,
     columnId,
@@ -175,7 +200,7 @@ export const useResourceLabelColumns = () => {
                   label: "删除",
                   icon: Trash2,
                   handler: () => {
-                    showDeleteConfirm(row.original.id);
+                    handleDelete(row.original);
                   },
                   className: "text-error hover:text-error",
                 },

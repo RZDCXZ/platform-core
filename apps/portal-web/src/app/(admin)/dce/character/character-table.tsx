@@ -9,7 +9,6 @@ import { permissions } from "@/lib/route";
 import { useCharacterColumns } from "./character-columns";
 import { CharacterShelf } from "./character-shelf";
 import { CharacterTableToolbar } from "./character-table-toolbar";
-import { DeleteCharacterModal } from "./delete-character";
 import { useCharacter } from "./use-character";
 
 export function CharacterTable() {
@@ -26,8 +25,6 @@ export function CharacterTable() {
     pageSize,
     sorting,
     total,
-    toBeDeleteCharacter,
-    setToBeDeleteCharacter,
     showShelfDrawer,
     setShowShelfDrawer,
     shelfCharacter,
@@ -58,10 +55,6 @@ export function CharacterTable() {
           </div>
         </CardContent>
       </Card>
-      <DeleteCharacterModal
-        character={toBeDeleteCharacter}
-        onClose={() => setToBeDeleteCharacter(undefined)}
-      />
       <CharacterShelf
         open={showShelfDrawer}
         onOpenChange={setShowShelfDrawer}

@@ -114,6 +114,10 @@ export class CharacterService {
       updateData["$unset"] = { tunedLLMBackup: "" };
       delete (updateData.$set as any).tunedLLMBackup;
     }
+    if (updateDto.voiceBackupId === null) {
+      updateData["$unset"] = { voiceBackup: "" };
+      delete (updateData.$set as any).voiceBackup;
+    }
     const updatedCharacter = await this.characterModel
       .findByIdAndUpdate(id, updateData, { new: true })
       .exec();

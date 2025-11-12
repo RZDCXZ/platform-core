@@ -26,7 +26,7 @@ export const getTriggerEditColumns = ({
   onWebsiteSettingView,
 }: {
   handleUpdate: (props: UpdateFieldDto) => void;
-  onDelete: (id: string) => void;
+  onDelete: (trigger: Trigger) => void;
   canDelete: boolean;
   onWebsiteSettingEdit: (trigger: Trigger) => void;
   onWebsiteSettingView: (trigger: Trigger) => void;
@@ -131,7 +131,7 @@ export const getTriggerEditColumns = ({
                     data-cy="partner-delete-button"
                     onClick={(event) => {
                       event.stopPropagation();
-                      onDelete(row.original.id);
+                      onDelete(row.original);
                     }}
                     size="sm"
                   >

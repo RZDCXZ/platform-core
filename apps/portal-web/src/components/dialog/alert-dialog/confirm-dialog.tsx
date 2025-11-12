@@ -83,7 +83,10 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             {title}
           </AlertDialogTitle>
         </AlertDialogHeader>
-        <AlertDialogDescription asChild={typeof description !== "string"} className="text-foreground/100 border-b p-5">
+        <AlertDialogDescription
+          asChild={typeof description !== "string"}
+          className="text-foreground/100 p-5"
+        >
           {description}
         </AlertDialogDescription>
         <AlertDialogFooter className={DIALOG_STYLES.footer}>

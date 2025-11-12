@@ -9,20 +9,45 @@ import {
   TableAction,
   TableActions,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import type { Reseller } from "@/features/reseller";
+import { useToast } from "@/hooks/use-toast";
 import { permissions, routes } from "@/lib/route";
 
+import { deleteResellerById } from "./action";
 import { editResellerSchema } from "./schema";
 import { useReseller } from "./use-reseller";
 
 const columnHelper = createColumnHelper<Reseller>();
 
 export const useResellerColumns = () => {
-  const {
-    showDeleteResellerConfirmation,
-    showResellerDetail,
-    handleUpdateReseller,
-  } = useReseller();
+  const { showResellerDetail, handleUpdateReseller } = useReseller();
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleDelete = async (id: string, name: string) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除经销商 <b>{name}</b>
+            。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await deleteResellerById(id);
+          if (response.success) {
+            toaster.success("经销商删除成功");
+          } else {
+            toaster.error(response.message || "经销商删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
 
   return [
     columnHelper.accessor("name", {
@@ -105,7 +130,9 @@ export const useResellerColumns = () => {
             type: "button",
             label: "删除",
             icon: Trash2,
-            handler: () => showDeleteResellerConfirmation(row.original.id),
+            handler: () => {
+              handleDelete(row.original.id, row.original.name);
+            },
             permissions: [permissions.reseller.delete],
             className: "text-error/70! hover:bg-error/5!",
           },

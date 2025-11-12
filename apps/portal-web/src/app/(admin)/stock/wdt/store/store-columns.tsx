@@ -9,6 +9,7 @@ import {
   EditableCellInput,
   TableActions,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
@@ -19,22 +20,15 @@ import { useStore, type ListStore } from "./use-store";
 const columnHelper = createColumnHelper<ListStore>();
 
 export const useStoreColumns = () => {
+  const { confirm } = useConfirmDialog();
   const toaster = useToast();
-  const {
-    setIsLoading,
-    showDeleteConfirmation,
-    resellers,
-    storeList,
-    id,
-    canDelete
-  } = useStore();
+  const { resellers, storeList, id, canDelete } = useStore();
 
   const handleUpdateStore = async ({
     rowIndex,
     columnId,
     value,
   }: UpdateFieldDto) => {
-    setIsLoading(true);
     const storeToUpdate = storeList[rowIndex];
     const updatedStore = {
       ...storeToUpdate,
@@ -55,8 +49,35 @@ export const useStoreColumns = () => {
       }
     } catch {
       toaster.error("更新失败，请重试");
-    } finally {
-      setIsLoading(false);
+    }
+  };
+
+  const handleDelete = async (store: ListStore) => {
+    const transformedData = {
+      syncConfigWdtWeiWaiXuLie: {
+        store: storeList.filter(({ id: storeId }) => storeId !== store.id),
+      },
+    };
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除店铺 <b>{store.name}</b>
+            。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await updateStoreById(id, transformedData);
+          if (response.success) {
+            toaster.success("店铺删除成功");
+          } else {
+            toaster.error(response.message || "店铺删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
     }
   };
 
@@ -126,25 +147,24 @@ export const useStoreColumns = () => {
     }),
     ...(canDelete
       ? [
-        columnHelper.display({
-          id: "actions",
-          header: "操作",
-          cell: ({ row }) => {
-            const actions: TableAction<ListStore>[] = [
-              {
-                type: "button",
-                label: "删除",
-                icon: Trash2,
-                className: "text-error/70! hover:bg-error/20!",
-                permissions: [permissions.wdt.delete],
-                handler: (store) => showDeleteConfirmation(store.id),
-              },
-            ];
-            return <TableActions actions={actions} data={row.original} />;
-          },
-        }),
-      ]
+          columnHelper.display({
+            id: "actions",
+            header: "操作",
+            cell: ({ row }) => {
+              const actions: TableAction<ListStore>[] = [
+                {
+                  type: "button",
+                  label: "删除",
+                  icon: Trash2,
+                  className: "text-error/70! hover:bg-error/20!",
+                  permissions: [permissions.wdt.delete],
+                  handler: (store) => handleDelete(store),
+                },
+              ];
+              return <TableActions actions={actions} data={row.original} />;
+            },
+          }),
+        ]
       : []),
   ];
 };
-

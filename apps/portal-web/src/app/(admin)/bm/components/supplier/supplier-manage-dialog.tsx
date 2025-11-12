@@ -9,10 +9,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-import { DeleteSupplierModal } from "./delete-supplier";
 import { SupplierTable } from "./supplier-table";
 import { SupplierProvider, useSupplier } from "./use-supplier";
-
 interface SupplierManageDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -32,7 +30,6 @@ const SupplierContent = ({ open }: { open: boolean }) => {
         </DialogTitle>
       </DialogHeader>
       <SupplierTable />
-      <DeleteSupplierModal />
     </>
   );
 };
@@ -44,7 +41,12 @@ export function SupplierManageDialog({
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="bg-card max-w-none! h-[440px] w-[650px] gap-0 overflow-visible p-0 [&_.relative>.absolute.z-10]:!z-[60]">
+        <DialogContent
+          onInteractOutside={(e) => {
+            e.preventDefault();
+          }}
+          className="bg-card max-w-none! h-[440px] w-[650px] gap-0 overflow-visible p-0 [&_.relative>.absolute.z-10]:!z-[60]"
+        >
           <SupplierProvider>
             <SupplierContent open={open} />
           </SupplierProvider>

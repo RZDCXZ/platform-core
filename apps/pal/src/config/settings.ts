@@ -136,4 +136,7 @@ export const settings = env({
     hourlyTimeline: 180, // 小时时序图缓存时间（秒）- 3分钟
     weeklyTimeline: 1800, // 周时序图缓存时间（秒）- 30分钟
   },
+  deviceLogBackup: {
+    maxRetryCount: 5, // 设备日志备份最大重试次数
+  },
 });
