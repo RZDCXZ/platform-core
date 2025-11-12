@@ -411,7 +411,7 @@ const permissionRoles: Record<string, string[]> = {
   [permissions.apc.accessPolicy.create]: ["pt:hvv.apc:admin"],
   [permissions.apc.accessPolicy.edit]: ["pt:hvv.apc:admin"],
   [permissions.apc.accessPolicy.delete]: ["pt:hvv.apc:admin"],
-  [permissions.apc.accessPolicy.sync]: ["pt:hvv.apc:admin"],
+  [permissions.apc.accessPolicy.sync]: ["pt:hvv.apc:admin", "pt:hvv.apc:editor"],
 
   // 消息与推送管理
   [permissions.mpm.message.view]: [
