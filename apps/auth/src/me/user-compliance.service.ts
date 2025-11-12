@@ -37,7 +37,7 @@ export class UserComplianceService
     Record<string, FieldConfig> = {
     "avatar": {
       contentType: ContentType.IMAGE,
-      defaultContent: "https://example.com/default-avatar.png",
+      defaultContent: "https://static.haivivi.cn/bubblepal/common/illegal.jpeg",
       bizType: "USER_AVATAR",
     },
     "intro": {
