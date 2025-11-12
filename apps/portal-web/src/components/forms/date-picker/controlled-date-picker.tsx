@@ -204,16 +204,18 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
           align="start"
         >
           <div className="flex flex-col">
-            <div className="flex">
-              <Calendar
-                mode="single"
-                selected={tempDate ?? undefined}
-                onSelect={handleDateSelect}
-                className={cn(classNames?.calendar, "bg-card pt-1.5! w-full")}
-                formatters={{
-                  formatMonthDropdown: (date) => chineseMonths[date.getMonth()],
-                  formatWeekdayName: (date) => chineseWeekdays[date.getDay()],
-                }}
+          <div className="flex">
+            <Calendar
+              mode="single"
+              selected={tempDate ?? undefined}
+              onSelect={handleDateSelect}
+              // Ensure calendar opens on the selected month when reopening
+              defaultMonth={(tempDate ?? value) ?? undefined}
+              className={cn(classNames?.calendar, "bg-card pt-1.5! w-full")}
+              formatters={{
+                formatMonthDropdown: (date) => chineseMonths[date.getMonth()],
+                formatWeekdayName: (date) => chineseWeekdays[date.getDay()],
+              }}
                 locale={zhCN}
                 disabled={[
                   ...(minDate ? [{ before: minDate }] : []),
