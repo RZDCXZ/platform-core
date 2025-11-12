@@ -37,6 +37,7 @@ export const editCharacterSchema = z.object({
   intro: z.string().optional(),
   story: z.string().optional(),
   voiceId: z.string().optional(),
+  voiceBackupId: z.string().optional(),
   tunedLLMId: z.string().optional(),
   tunedLLMBackupId: z.string().optional(),
   prompt: z.string().optional(),

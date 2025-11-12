@@ -47,7 +47,7 @@ export class CreateCharacterDto extends OmitType(CharacterDoc, [
    */
   @IsOptional()
   @IsMongoId()
-  voiceBackupId?: string;
+  voiceBackupId?: string | null;
   /**
    * labels
    */

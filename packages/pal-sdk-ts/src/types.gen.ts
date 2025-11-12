@@ -1074,7 +1074,7 @@ export type CreateCharacterDto = {
     /**
      * 备用声音资源Id
      */
-    voiceBackupId?: string;
+    voiceBackupId?: (string) | null;
     /**
      * labels
      */
@@ -4675,7 +4675,7 @@ export type UpdateCharacterDto = {
     /**
      * 备用声音资源Id
      */
-    voiceBackupId?: string;
+    voiceBackupId?: (string) | null;
     /**
      * labels
      */
@@ -7475,7 +7475,7 @@ export type ListCharactersData = {
         /**
          * 备用声音资源Id
          */
-        voiceBackupId?: string;
+        voiceBackupId?: (string) | null;
         /**
          * 声音资源Id
          */

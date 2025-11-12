@@ -576,6 +576,36 @@ export const useCharacterColumns = () => {
           />
         ),
       }),
+      columnHelper.accessor("voiceBackup", {
+        id: "voiceBackup",
+        header: "备用声音",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["tech-info"], inlineEditing: true },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="voiceBackupId"
+            dataFieldName="voiceBackup"
+            editorProps={{
+              options: voiceOptions,
+              allowClear: true,
+              classNames: "w-full w-[400px]! text-sm",
+              placeholder: "请选择备用声音",
+              searchAble: true,
+            }}
+            rowIndex={row.index}
+            schema={editCharacterSchema.shape.voiceBackupId}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateCharacter(row.original.id, columnId, value)
+            }
+            value={row.original.voiceBackup?.id}
+            valueTransformForTable={(value: unknown) =>
+              value ? { id: value } : null
+            }
+          />
+        ),
+      }),
       columnHelper.accessor("prompt", {
         id: "prompt",
         header: "提示词",
