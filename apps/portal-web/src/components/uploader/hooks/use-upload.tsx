@@ -11,16 +11,13 @@ import type {
   InitialFileInfo,
   UploadFileInfo,
 } from "@/components/uploader/types";
-import {
-  validateFile,
-  validateBuiltinRules,
-  convertToUploadFileInfo,
-} from "@/components/uploader/utils";
+import { convertToUploadFileInfo } from "@/components/uploader/utils";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { getFileExtension } from "@/lib/file/types";
 
 import { useFileManagement } from "./use-file-management";
 import { useFileProcessor } from "./use-file-processor";
+import { useFileValidator } from "./use-file-validator";
 import { useUploadListeners } from "./use-upload-listeners";
 
 /**
@@ -56,6 +53,14 @@ const useHook = (
     setUploading
   );
 
+  // 使用文件校验 Hook
+  const fileValidator = useFileValidator({
+    validator,
+    maxFileSize,
+    minFileSize,
+    accept,
+  });
+
   // 直接使用文件处理器 Hook
   const fileProcessor = useFileProcessor({
     config: processorConfig,
@@ -64,14 +69,10 @@ const useHook = (
     triggerCompletionCallbacks: fileManagement.triggerCompletionCallbacks,
   });
 
-  // 使用上传监听器 Hook
+    // 使用上传监听器 Hook
   useUploadListeners({
     callbacks,
-    validator,
     maxFiles,
-    maxFileSize,
-    minFileSize,
-    accept,
     // 文件管理方法
     files: fileManagement.files,
     findFileInfoByItem: fileManagement.findFileInfoByItem,
@@ -84,6 +85,8 @@ const useHook = (
     hasProcessors: fileProcessor.hasProcessors,
     // 上传状态管理
     setUploadingState: setUploading,
+    // 文件校验方法
+    validateFileComplete: fileValidator.validateFileComplete,
   });
 
   // 重试上传
@@ -93,29 +96,8 @@ const useHook = (
       if (fileInfo && fileInfo.file && uploady) {
         const file = fileInfo.file;
 
-        // 首先执行内置校验（如果有相关配置）
-        if (
-          maxFileSize !== undefined ||
-          minFileSize !== undefined ||
-          accept
-        ) {
-          const builtinResult = validateBuiltinRules(file, {
-            maxSize: maxFileSize,
-            minSize: minFileSize,
-            accept,
-          });
-          if (!builtinResult.valid) {
-            // 内置校验失败，更新错误信息
-            fileManagement.updateFileStatus(id, {
-              error: builtinResult.error,
-            });
-            callbacks?.onValidationFailed?.(fileInfo, builtinResult.error!);
-            return;
-          }
-        }
-
-        // 然后执行自定义校验
-        validateFile(file, validator).then((validationResult) => {
+        // 使用新的校验 Hook 执行完整校验
+        fileValidator.validateFileComplete(file).then((validationResult) => {
           if (validationResult.valid) {
             // 重置文件状态
             fileManagement.updateFileStatus(id, {
@@ -127,7 +109,7 @@ const useHook = (
             // 使用 uploady 重新上传文件
             uploady.upload([fileInfo.file!]);
           } else {
-            // 自定义校验仍然失败，更新错误信息
+            // 校验失败，更新错误信息
             fileManagement.updateFileStatus(id, {
               error: validationResult.error,
             });
@@ -142,10 +124,7 @@ const useHook = (
     [
       fileManagement,
       uploady,
-      validator,
-      maxFileSize,
-      minFileSize,
-      accept,
+      fileValidator,
       callbacks,
     ]
   );

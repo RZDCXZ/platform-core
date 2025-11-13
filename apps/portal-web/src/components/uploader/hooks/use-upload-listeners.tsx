@@ -17,11 +17,10 @@ import { useRef } from "react";
 import { FileUploadStatus } from "@/components/uploader/types";
 import type {
   UploadFileInfo,
-  FileValidator,
   UploadCallbacks,
 } from "@/components/uploader/types";
-import { validateFile, validateBuiltinRules } from "@/components/uploader/utils";
 
+import type { FileValidationResult } from "./use-file-validator";
 import type { BatchItem } from "@rpldy/uploady";
 
 /**
@@ -30,16 +29,8 @@ import type { BatchItem } from "@rpldy/uploady";
 export interface UseUploadListenersOptions {
   /** 文件上传相关回调 */
   callbacks?: UploadCallbacks;
-  /** 自定义文件校验器 */
-  validator?: FileValidator;
   /** 最大文件数量 */
   maxFiles?: number;
-  /** 最大文件大小（字节） */
-  maxFileSize?: number;
-  /** 最小文件大小（字节） */
-  minFileSize?: number;
-  /** 接受的文件类型 */
-  accept?: import("../types/base").AcceptType;
 
   // 文件管理相关方法
   /** 当前文件列表 */
@@ -64,20 +55,18 @@ export interface UseUploadListenersOptions {
   // 上传状态管理
   /** 设置上传状态 */
   setUploadingState: (uploading: boolean) => void;
-}
 
-/**
+  // 文件校验相关方法
+  /** 执行完整文件校验 */
+  validateFileComplete: (file: File) => Promise<FileValidationResult>;
+}/**
  * 上传监听器相关的 Hook
  * 处理所有 @rpldy/uploady 的监听器逻辑
  */
 export const useUploadListeners = (options: UseUploadListenersOptions) => {
   const {
     callbacks,
-    validator,
     maxFiles = Infinity,
-    maxFileSize,
-    minFileSize,
-    accept,
     files,
     findFileInfoByItem,
     createFileInfoFromItem,
@@ -87,6 +76,7 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
     triggerCompletionCallbacks,
     hasProcessors,
     setUploadingState,
+    validateFileComplete,
   } = options;
 
   const uploady = useUploady();
@@ -140,31 +130,11 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
         // 创建新的文件信息
         const fileInfo = createFileInfoFromItem(item);
         const file = item.file as File;
-        let validationPassed = true;
-        let validationError: string | undefined;
 
-        // 执行内置校验（如果有相关配置）
-        if (maxFileSize !== undefined || minFileSize !== undefined || accept) {
-          const builtinResult = validateBuiltinRules(file, {
-            maxSize: maxFileSize,
-            minSize: minFileSize,
-            accept,
-          });
-
-          if (!builtinResult.valid) {
-            validationPassed = false;
-            validationError = builtinResult.error;
-          }
-        }
-
-        // 执行自定义校验（只有内置校验通过时才执行）
-        if (validationPassed && validator) {
-          const validationResult = await validateFile(file, validator);
-          if (!validationResult.valid) {
-            validationPassed = false;
-            validationError = validationResult.error;
-          }
-        }
+        // 使用传入的校验函数执行完整校验
+        const validationResult = await validateFileComplete(file);
+        const validationPassed = validationResult.valid;
+        const validationError = validationResult.error;
 
         // 如果校验失败，标记文件状态为错误并阻止上传
         if (!validationPassed) {
