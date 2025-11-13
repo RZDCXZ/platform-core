@@ -6,7 +6,6 @@ import {
   useItemCancelListener,
   useItemAbortListener,
   useBatchStartListener,
-  useBatchFinishListener,
   useRequestPreSend,
   useBatchAddListener,
   FILE_STATES,
@@ -17,7 +16,6 @@ import { useRef } from "react";
 import { FileUploadStatus } from "@/components/uploader/types";
 import type {
   UploadFileInfo,
-  UploadCallbacks,
 } from "@/components/uploader/types";
 
 import type { FileValidationResult } from "./use-file-validator";
@@ -27,8 +25,6 @@ import type { BatchItem } from "@rpldy/uploady";
  * 上传监听器参数类型
  */
 export interface UseUploadListenersOptions {
-  /** 文件上传相关回调 */
-  callbacks?: UploadCallbacks;
   /** 最大文件数量 */
   maxFiles?: number;
 
@@ -39,12 +35,8 @@ export interface UseUploadListenersOptions {
   findFileInfoByItem: (item: BatchItem) => UploadFileInfo | undefined;
   /** 从批次项创建文件信息 */
   createFileInfoFromItem: (item: BatchItem) => UploadFileInfo;
-  /** 更新文件状态 */
-  updateFileStatus: (fileId: string, updates: Partial<UploadFileInfo>) => void;
   /** 添加文件到列表 */
   addFileToList: (fileInfo: UploadFileInfo, update?: boolean) => void;
-  /** 触发完成回调 */
-  triggerCompletionCallbacks: (fileInfo: UploadFileInfo) => void;
 
   // 文件处理器相关方法
   /** 执行文件处理器 */
@@ -56,6 +48,25 @@ export interface UseUploadListenersOptions {
   /** 设置上传状态 */
   setUploadingState: (uploading: boolean) => void;
 
+  // 文件状态管理方法 - 来自 useFileStatus
+  /** 设置文件为上传中状态 */
+  setFileUploading: (fileId: string) => void;
+  /** 更新上传进度 */
+  updateProgress: (fileId: string, progress: number) => void;
+  /** 设置文件为成功状态 */
+  setSuccess: (
+    fileId: string,
+    url?: string,
+    additionalData?: Record<string, unknown>,
+    shouldCallback?: boolean
+  ) => void;
+  /** 设置文件为错误状态 */
+  setError: (fileId: string, error: string) => void;
+  /** 设置文件为校验失败状态 */
+  setValidationFailed: (fileId: string, error: string) => void;
+  /** 设置文件为取消状态 */
+  setCancelled: (fileId: string, reason?: string) => void;
+
   // 文件校验相关方法
   /** 执行完整文件校验 */
   validateFileComplete: (file: File) => Promise<FileValidationResult>;
@@ -65,17 +76,20 @@ export interface UseUploadListenersOptions {
  */
 export const useUploadListeners = (options: UseUploadListenersOptions) => {
   const {
-    callbacks,
     maxFiles = Infinity,
     files,
     findFileInfoByItem,
     createFileInfoFromItem,
-    updateFileStatus,
     addFileToList,
     executeFileProcessors,
-    triggerCompletionCallbacks,
     hasProcessors,
     setUploadingState,
+    setFileUploading,
+    updateProgress,
+    setSuccess,
+    setError,
+    setValidationFailed,
+    setCancelled,
     validateFileComplete,
   } = options;
 
@@ -104,12 +118,10 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
           // 只有在非替换模式下才检查是否超过最大文件数量限制（包括现有文件和已验证的新文件）
           const currentFileCount = files.length + validItems.length;
           if (currentFileCount >= maxFiles) {
-            // 超过限制，创建错误文件信息并触发回调，但不添加到文件列表
+            // 超过限制，创建错误文件信息但不添加到文件列表
             const errorFileInfo = createFileInfoFromItem(item);
             errorFileInfo.status = FileUploadStatus.ERROR;
             errorFileInfo.error = `文件数量超过限制，最多只能上传 ${maxFiles} 个文件`;
-            // 触发校验失败回调
-            callbacks?.onValidationFailed?.(errorFileInfo, errorFileInfo.error);
 
             // 阻止该文件上传
             uploady.abort(item.id);
@@ -138,8 +150,13 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
 
         // 如果校验失败，标记文件状态为错误并阻止上传
         if (!validationPassed) {
-          fileInfo.status = FileUploadStatus.ERROR;
-          fileInfo.error = validationError;
+          // 先添加到文件列表，然后设置状态
+          if (replaceTargetId) {
+            fileInfo.id = replaceTargetId;
+            addFileToList(fileInfo, true);
+          } else {
+            addFileToList(fileInfo);
+          }
 
           // 标记为校验失败的文件
           validationFailedFilesRef.current.add(fileInfo.id);
@@ -147,8 +164,12 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
           // 阻止该文件上传
           uploady.abort(item.id);
 
-          // 触发校验失败回调
-          callbacks?.onValidationFailed?.(fileInfo, validationError!);
+          // 使用 useFileStatus 的方法设置校验失败状态
+          setValidationFailed(fileInfo.id, validationError!);
+
+          // 跳过后续的添加逻辑
+          newFileInfos.push(fileInfo);
+          continue;
         }
 
         if (replaceTargetId) {
@@ -160,48 +181,15 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
         }
 
         newFileInfos.push(fileInfo);
-        // 触发文件添加回调
-        callbacks?.onAdd?.(fileInfo);
       } else {
         newFileInfos.push(existingFileInfo);
-        callbacks?.onAdd?.(existingFileInfo);
       }
-    }
-
-    // 触发批量添加回调
-    if (newFileInfos.length > 0) {
-      callbacks?.onBatchAdd?.(newFileInfos);
     }
   });
 
   // 监听批次开始
   useBatchStartListener(() => {
     setUploadingState(true);
-  });
-
-  // 监听批次完成
-  useBatchFinishListener((_batch) => {
-    // 检查所有文件的状态，判断批次是否真正完成
-    const hasUploadingFiles = files.some(
-      (f: UploadFileInfo) => f.status === FileUploadStatus.UPLOADING
-    );
-
-    // 检查是否有文件还在处理中（上传中、待处理、处理中）
-    const hasProcessingFiles = files.some(
-      (f: UploadFileInfo) => f.status === FileUploadStatus.PENDING ||
-             f.status === FileUploadStatus.UPLOADED_PENDING_PROCESS ||
-             f.status === FileUploadStatus.PROCESSING
-    );
-
-    // 只有当没有文件在上传且没有文件在处理时，才认为批次真正完成
-    if (!hasUploadingFiles && !hasProcessingFiles) {
-      setUploadingState(false);
-
-      const successResults = files.filter((f: UploadFileInfo) => f.status === FileUploadStatus.SUCCESS);
-      if (successResults.length > 0) {
-        callbacks?.onBatchSuccess?.(successResults);
-      }
-    }
   });
 
   // 监听单个文件开始上传
@@ -218,7 +206,7 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
     }
 
     // 更新文件状态为上传中
-    updateFileStatus(fileInfo.id, { status: FileUploadStatus.UPLOADING });
+    setFileUploading(fileInfo.id);
 
     return true; // 继续上传
   });
@@ -227,7 +215,7 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
   useItemProgressListener((item) => {
     const fileInfo = findFileInfoByItem(item);
     if (fileInfo) {
-      updateFileStatus(fileInfo.id, { progress: item.completed || 0 });
+      updateProgress(fileInfo.id, item.completed || 0);
     }
   });
 
@@ -283,41 +271,24 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
       }
 
       if (success) {
-        // 上传成功
-        updateFileStatus(fileInfo.id, {
-          status: FileUploadStatus.SUCCESS,
-          url,
-        });
-
         // 判断是否有处理器需要执行
         if (hasProcessors) {
-          // 有处理器，执行文件处理
+          // 有处理器，先设置成功状态（不会触发回调，因为还有处理中的文件）
+          setSuccess(fileInfo.id, url, {}, false);
+
+          // 执行文件处理
           await executeFileProcessors({
             ...fileInfo,
             url,
             status: FileUploadStatus.SUCCESS,
           });
         } else {
-          // 没有处理器，直接触发完成回调
-          const completedFileInfo = {
-            ...fileInfo,
-            status: FileUploadStatus.SUCCESS,
-            url,
-          };
-
-          callbacks?.onSuccess?.(completedFileInfo);
-
-          // 触发完成回调
-          triggerCompletionCallbacks(completedFileInfo);
+          // 没有处理器，使用 setSuccess 自动触发批次完成检查和回调
+          setSuccess(fileInfo.id, url);
         }
       } else {
-        // 上传失败
-        updateFileStatus(fileInfo.id, {
-          status: FileUploadStatus.ERROR,
-          progress: fileInfo.progress,
-          url,
-          error: "上传失败",
-        });
+        // 上传失败，使用 setError 统一处理
+        setError(fileInfo.id, "上传失败");
       }
     }
   });
@@ -331,10 +302,7 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
 
       const errorMessage = fileInfo.error?.toString() || "上传错误";
 
-      updateFileStatus(fileInfo.id, {
-        status: FileUploadStatus.ERROR,
-        error: errorMessage,
-      });
+      setError(fileInfo.id, errorMessage);
     }
   });
 
@@ -347,10 +315,7 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
         return;
       }
 
-      updateFileStatus(fileInfo.id, {
-        status: FileUploadStatus.CANCELLED,
-        error: "上传取消",
-      });
+      setCancelled(fileInfo.id, "上传取消");
     }
   });
 
@@ -358,12 +323,7 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
   useItemAbortListener((item) => {
     const fileInfo = findFileInfoByItem(item);
     if (fileInfo) {
-      updateFileStatus(fileInfo.id, {
-        status: FileUploadStatus.CANCELLED,
-        error: "上传终止",
-      });
+      setCancelled(fileInfo.id, "上传终止");
     }
   });
-
-  // 这个 Hook 现在主要负责监听上传事件，不再管理 uploading 状态
 };

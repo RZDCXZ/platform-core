@@ -15,7 +15,7 @@ import { convertToUploadFileInfo } from "@/components/uploader/utils";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { getFileExtension } from "@/lib/file/types";
 
-import { useFileManagement } from "./use-file-management";
+import { useFileManager } from "./use-file-manager";
 import { useFileProcessor } from "./use-file-processor";
 import { useFileValidator } from "./use-file-validator";
 import { useUploadListeners } from "./use-upload-listeners";
@@ -47,11 +47,14 @@ const useHook = (
   // 上传状态管理
   const [uploading, setUploading] = useState(false);
 
-  // 使用文件管理 Hook（不包含处理器配置）
-  const fileManagement = useFileManagement(
-    { ...options, processorConfig: undefined },
-    setUploading
-  );
+  // 使用文件管理 Hook（合并了列表管理和状态管理）
+  const fileManager = useFileManager({
+    initialFiles: options.initialFiles?.filter(
+      (item): item is InitialFileInfo => typeof item === "object"
+    ),
+    callbacks: options.callbacks,
+    setUploading,
+  });
 
   // 使用文件校验 Hook
   const fileValidator = useFileValidator({
@@ -65,21 +68,27 @@ const useHook = (
   const fileProcessor = useFileProcessor({
     config: processorConfig,
     enabled: !!processorConfig,
-    updateFileStatus: fileManagement.updateFileStatus,
-    triggerCompletionCallbacks: fileManagement.triggerCompletionCallbacks,
+    setProcessing: fileManager.setProcessing,
+    setSuccess: fileManager.setSuccess,
+    setError: fileManager.setError,
+    updateFile: fileManager.updateFile,
   });
 
     // 使用上传监听器 Hook
   useUploadListeners({
-    callbacks,
     maxFiles,
     // 文件管理方法
-    files: fileManagement.files,
-    findFileInfoByItem: fileManagement.findFileInfoByItem,
-    createFileInfoFromItem: fileManagement.createFileInfoFromItem,
-    updateFileStatus: fileManagement.updateFileStatus,
-    addFileToList: fileManagement.addFileToList,
-    triggerCompletionCallbacks: fileManagement.triggerCompletionCallbacks,
+    files: fileManager.files,
+    findFileInfoByItem: fileManager.findFileInfoByItem,
+    createFileInfoFromItem: fileManager.createFileInfoFromItem,
+    addFileToList: fileManager.addFile,
+    // 文件状态管理方法
+    setSuccess: fileManager.setSuccess,
+    setError: fileManager.setError,
+    setFileUploading: fileManager.setFileUploading,
+    updateProgress: fileManager.updateProgress,
+    setValidationFailed: fileManager.setValidationFailed,
+    setCancelled: fileManager.setCancelled,
     // 文件处理器方法
     executeFileProcessors: fileProcessor.executeFileProcessors,
     hasProcessors: fileProcessor.hasProcessors,
@@ -92,7 +101,7 @@ const useHook = (
   // 重试上传
   const retryUpload = useCallback(
     (id: string) => {
-      const fileInfo = fileManagement.getFileInfo(id);
+      const fileInfo = fileManager.getFileInfo(id);
       if (fileInfo && fileInfo.file && uploady) {
         const file = fileInfo.file;
 
@@ -100,8 +109,9 @@ const useHook = (
         fileValidator.validateFileComplete(file).then((validationResult) => {
           if (validationResult.valid) {
             // 重置文件状态
-            fileManagement.updateFileStatus(id, {
-              status: fileManagement.files.find((f) => f.id === id)?.status,
+            const currentFile = fileManager.files.find((f: UploadFileInfo) => f.id === id);
+            fileManager.updateFile(id, {
+              status: currentFile?.status,
               progress: 0,
               error: undefined,
             });
@@ -109,44 +119,32 @@ const useHook = (
             // 使用 uploady 重新上传文件
             uploady.upload([fileInfo.file!]);
           } else {
-            // 校验失败，更新错误信息
-            fileManagement.updateFileStatus(id, {
-              error: validationResult.error,
-            });
-            callbacks?.onValidationFailed?.(
-              fileInfo,
-              validationResult.error!
-            );
+            // 校验失败，使用统一的校验失败方法
+            fileManager.setValidationFailed(id, validationResult.error!);
           }
         });
       }
     },
     [
-      fileManagement,
+      fileManager,
       uploady,
       fileValidator,
-      callbacks,
     ]
   );
 
   // 清空文件列表（同时清除上传状态）
   const clearFiles = useCallback(() => {
-    fileManagement.clearFiles();
+    fileManager.clearFiles();
     setUploading(false);
-  }, [fileManagement, setUploading]);
+  }, [fileManager, setUploading]);
 
-  // 带回调的删除文件
+  // 删除文件（回调已集成到 fileManager.removeFile 中）
   const removeFileWithCallback = useCallback(
     (id: string) => {
-      const fileInfo = fileManagement.getFileInfo(id);
-      if (fileInfo) {
-        // 调用删除回调
-        callbacks?.onRemove?.(fileInfo);
-      }
-      // 执行实际删除
-      fileManagement.removeFile(id);
+      // fileManager.removeFile 已经包含了回调触发逻辑
+      fileManager.removeFile(id);
     },
-    [fileManagement, callbacks]
+    [fileManager]
   );
 
   // 添加文件的方法，支持字符串URL和文件信息对象
@@ -157,7 +155,7 @@ const useHook = (
       if (update) {
         // 更新模式：需要获取现有文件信息并合并
         const fileInfo = typeof fileData === "string" ? { url: fileData } : fileData;
-        const existingFile = fileInfo.id ? fileManagement.getFileInfo(fileInfo.id) : undefined;
+        const existingFile = fileInfo.id ? fileManager.getFileInfo(fileInfo.id) : undefined;
 
         if (existingFile) {
           // 合并现有文件信息和新提供的信息，只更新用户提供的字段
@@ -189,12 +187,12 @@ const useHook = (
         uploadFileInfo = convertToUploadFileInfo(fileData, "added");
       }
 
-      fileManagement.addFileToList(uploadFileInfo, update);
+      fileManager.addFile(uploadFileInfo, update);
 
       // 触发成功回调（URL 添加也视为成功）
       callbacks?.onSuccess?.(uploadFileInfo);
     },
-    [fileManagement, callbacks]
+    [fileManager, callbacks]
   );
 
   // 启动文件替换选择
@@ -208,12 +206,12 @@ const useHook = (
   );
 
   return {
-    files: fileManagement.files,
+    files: fileManager.files,
     uploading,
     clearFiles,
     removeFile: removeFileWithCallback,
     retryUpload,
-    getFileInfo: fileManagement.getFileInfo,
+    getFileInfo: fileManager.getFileInfo,
     addFile,
     showFileUploadForReplace,
   };

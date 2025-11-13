@@ -5,7 +5,6 @@
 
 import { useCallback, useRef } from "react";
 
-import { FileUploadStatus } from "@/components/uploader/types";
 import type { UploadFileInfo } from "@/components/uploader/types";
 import type {
   FileProcessor,
@@ -19,10 +18,16 @@ export interface UseFileProcessorOptions {
   config?: FileProcessorConfig;
   /** 是否启用处理器 */
   enabled?: boolean;
-  /** 文件状态更新回调 */
-  updateFileStatus?: (fileId: string, updates: Partial<UploadFileInfo>) => void;
-  /** 完成回调触发函数 */
-  triggerCompletionCallbacks?: (fileInfo: UploadFileInfo) => void;
+
+  // 文件状态管理方法 - 来自 useFileStatus
+  /** 设置文件为处理中状态 */
+  setProcessing?: (fileId: string, message?: string, progress?: number) => void;
+  /** 设置文件为成功状态 */
+  setSuccess?: (fileId: string, url?: string, additionalData?: Record<string, unknown>) => void;
+  /** 设置文件为错误状态 */
+  setError?: (fileId: string, error: string) => void;
+  /** 更新文件信息（用于处理进度等细节更新） */
+  updateFile?: (fileId: string, updates: Partial<UploadFileInfo>) => void;
 }
 
 /**
@@ -32,8 +37,10 @@ export const useFileProcessor = (options: UseFileProcessorOptions = {}) => {
   const {
     config,
     enabled = true,
-    updateFileStatus,
-    triggerCompletionCallbacks
+    setProcessing,
+    setSuccess,
+    setError,
+    updateFile
   } = options;
 
   // 存储处理器配置的引用
@@ -84,8 +91,8 @@ export const useFileProcessor = (options: UseFileProcessorOptions = {}) => {
         fileInfo,
         onProgress: (progressInfo) => {
           // 内部处理进度更新
-          if (updateFileStatus) {
-            updateFileStatus(fileInfo.id, {
+          if (updateFile) {
+            updateFile(fileInfo.id, {
               processing: {
                 ...fileInfo.processing,
                 progress: Math.round(progressInfo.progress),
@@ -128,75 +135,47 @@ export const useFileProcessor = (options: UseFileProcessorOptions = {}) => {
 
       return { success: true, data: mergedData };
     },
-    [enabled, executeProcessor, updateFileStatus]
+    [enabled, executeProcessor, updateFile]
   );
 
   // 执行文件处理器（集成状态管理）
   const executeFileProcessors = useCallback(
     async (fileInfo: UploadFileInfo) => {
-      if (!fileInfo || !enabled || !configRef.current || !updateFileStatus) return;
+      if (!fileInfo || !enabled || !configRef.current || !setProcessing) return;
 
       // 开始处理
-      updateFileStatus(fileInfo.id, {
-        status: FileUploadStatus.PROCESSING,
-        processing: {
-          ...fileInfo.processing,
-          status: "processing" as const,
-          message: "开始处理文件...",
-          progress: 0
-        }
-      });
+      setProcessing(fileInfo.id, "开始处理文件...", 0);
 
       try {
         const result = await processFile(fileInfo);
 
         if (result.success) {
-          // 处理成功
-          const updatedFileInfo = {
-            ...fileInfo,
-            status: FileUploadStatus.SUCCESS,
-            processing: {
-              ...fileInfo.processing,
-              data: result.data,
-              status: "completed" as const,
-              message: "处理完成",
-              progress: 100,
-            }
-          };
+          // 处理成功 - 更新处理状态信息
+          if (updateFile) {
+            updateFile(fileInfo.id, {
+              processing: {
+                ...fileInfo.processing,
+                data: result.data,
+                status: "completed" as const,
+                message: "处理完成",
+                progress: 100,
+              }
+            });
+          }
 
-          updateFileStatus(fileInfo.id, {
-            status: FileUploadStatus.SUCCESS,
-            processing: updatedFileInfo.processing
-          });
-
-          triggerCompletionCallbacks?.(updatedFileInfo);
+          // 设置为成功状态，传递处理结果作为额外数据
+          setSuccess?.(fileInfo.id, fileInfo.url, result.data);
         } else {
           // 处理失败
-          updateFileStatus(fileInfo.id, {
-            status: FileUploadStatus.ERROR,
-            processing: {
-              ...fileInfo.processing,
-              status: "error" as const,
-              message: result.error || "处理失败",
-            },
-            error: result.error || "处理失败"
-          });
+          setError?.(fileInfo.id, result.error || "处理失败");
         }
       } catch (error) {
         const errorMessage = error instanceof Error ? error.message : "处理器执行异常";
-        updateFileStatus(fileInfo.id, {
-          status: FileUploadStatus.ERROR,
-          processing: {
-            ...fileInfo.processing,
-            status: "error" as const,
-            message: errorMessage,
-          },
-          error: errorMessage
-        });
+        setError?.(fileInfo.id, errorMessage);
         console.error("文件处理器执行失败:", error);
       }
     },
-    [enabled, processFile, updateFileStatus, triggerCompletionCallbacks]
+    [enabled, processFile, setProcessing, setSuccess, setError, updateFile]
   );
 
   return {

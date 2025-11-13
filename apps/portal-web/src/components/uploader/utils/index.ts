@@ -31,12 +31,6 @@ export {
   normalizeAcceptType,
 } from "./types";
 
-// === 文件校验工具 ===
-export {
-  validateBuiltinRules,
-  validateFile,
-} from "./validation";
-
 // === 配置转换工具 ===
 export {
   convertToUploadyProps,
