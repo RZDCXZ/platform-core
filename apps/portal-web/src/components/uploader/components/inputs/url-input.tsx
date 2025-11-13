@@ -66,7 +66,7 @@ export const UrlInput: React.FC<CustomFileInputProps> = ({
   const [urlError, setUrlError] = React.useState<string>("");
 
   // 判断是否为编辑模式
-  const isReplaceMode = mode === "update";
+  const isUpdateMode = mode === "update";
 
   const handleSubmit = async () => {
     // 校验 URL 格式
@@ -132,9 +132,9 @@ export const UrlInput: React.FC<CustomFileInputProps> = ({
     <Dialog open onOpenChange={onClose}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>{isReplaceMode ? "编辑文件信息" : "添加 URL 文件"}</DialogTitle>
+          <DialogTitle>{isUpdateMode ? "编辑文件信息" : "添加 URL 文件"}</DialogTitle>
           <DialogDescription>
-            {isReplaceMode
+            {isUpdateMode
               ? "修改文件的 URL 地址和名称"
               : "输入文件的 URL 地址，系统将自动添加到上传列表"
             }

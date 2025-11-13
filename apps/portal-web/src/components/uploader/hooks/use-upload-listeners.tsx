@@ -51,7 +51,7 @@ export const useUploadListeners = (
     findFileInfoByItem,
     createFileInfoFromItem,
     updateFileStatus,
-    addFile,
+    addFileToList,
     executeFileProcessors,
     triggerCompletionCallbacks,
     hasProcessors,
@@ -153,10 +153,10 @@ export const useUploadListeners = (
 
           // 设置 fileInfo 的 ID 为替换目标ID
           fileInfo.id = replaceTargetId;
-          addFile(fileInfo, true); // 使用替换模式
+          addFileToList(fileInfo, true); // 使用更新模式，覆盖现有文件
           setReplaceTargetId(null); // 清除替换状态
         } else {
-          addFile(fileInfo); // 正常添加模式
+          addFileToList(fileInfo); // 正常添加模式
         }
 
         newFileInfos.push(fileInfo);

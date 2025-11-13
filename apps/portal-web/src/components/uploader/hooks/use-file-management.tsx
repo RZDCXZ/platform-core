@@ -261,20 +261,20 @@ export const useFileManagement = (
     []
   );
 
-  // 添加文件
-  const addFile = useCallback((fileInfo: UploadFileInfo, replace = false) => {
+  // 添加文件到内部列表，如果文件已存在可选择更新
+  const addFileToList = useCallback((fileInfo: UploadFileInfo, update = false) => {
     setFiles((prevFiles) => {
       const existingIndex = prevFiles.findIndex((f) => f.id === fileInfo.id);
 
       if (existingIndex !== -1) {
         // 文件已存在
-        if (replace) {
-          // 替换现有文件
+        if (update) {
+          // 更新现有文件信息
           const newFiles = [...prevFiles];
           newFiles[existingIndex] = fileInfo;
           return newFiles;
         } else {
-          // 不替换，保持原样
+          // 不更新，保持原样
           return prevFiles;
         }
       } else {
@@ -300,7 +300,7 @@ export const useFileManagement = (
     findFileInfoByItem,
     createFileInfoFromItem,
     updateFileStatus,
-    addFile,
+    addFileToList,
     clearFiles,
     removeFile,
     getFileInfo,

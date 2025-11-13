@@ -183,7 +183,7 @@ const EditDropdownMenu: React.FC<{
           ? { url: file, id: fileId }
           : { ...file, id: fileId };
 
-        addFile(fileWithId, true); // 使用 replace=true 来替换现有文件
+        addFile(fileWithId, true); // 使用 update=true 来更新现有文件
       });
     }
     setActiveCustomInput(null);

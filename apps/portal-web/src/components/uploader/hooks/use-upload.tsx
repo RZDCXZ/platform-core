@@ -9,6 +9,7 @@ import type {
   ExtendedUploadContextState,
   UploadContextOptions,
   InitialFileInfo,
+  UploadFileInfo,
 } from "@/components/uploader/types";
 import {
   validateFile,
@@ -16,6 +17,7 @@ import {
   convertToUploadFileInfo,
 } from "@/components/uploader/utils";
 import { createHookedContext } from "@/hooks/create-hooked-context";
+import { getFileExtension } from "@/lib/file/types";
 
 import { useFileManagement } from "./use-file-management";
 import { useUploadListeners } from "./use-upload-listeners";
@@ -150,11 +152,47 @@ const useHook = (
     [fileManagement, callbacks]
   );
 
-  // 添加URL文件的方法，支持字符串URL和文件信息对象
-  const addUrlFile = useCallback(
-    (fileData: string | InitialFileInfo, replace = false) => {
-      const uploadFileInfo = convertToUploadFileInfo(fileData, "added");
-      fileManagement.addFile(uploadFileInfo, replace);
+  // 添加文件的方法，支持字符串URL和文件信息对象
+  const addFile = useCallback(
+    (fileData: string | InitialFileInfo, update = false) => {
+      let uploadFileInfo: UploadFileInfo;
+
+      if (update) {
+        // 更新模式：需要获取现有文件信息并合并
+        const fileInfo = typeof fileData === "string" ? { url: fileData } : fileData;
+        const existingFile = fileInfo.id ? fileManagement.getFileInfo(fileInfo.id) : undefined;
+
+        if (existingFile) {
+          // 合并现有文件信息和新提供的信息，只更新用户提供的字段
+          uploadFileInfo = {
+            ...existingFile,
+            // 只更新用户明确提供的字段
+            ...(fileInfo.url !== undefined && { url: fileInfo.url }),
+            ...(fileInfo.name !== undefined && {
+              name: fileInfo.name,
+              nameWithoutExtension: fileInfo.nameWithoutExtension || fileInfo.name.replace(/\.[^/.]+$/, ""),
+              extension: fileInfo.extension || getFileExtension(fileInfo.name),
+            }),
+            ...(fileInfo.nameWithoutExtension !== undefined && { nameWithoutExtension: fileInfo.nameWithoutExtension }),
+            ...(fileInfo.extension !== undefined && { extension: fileInfo.extension }),
+            ...(fileInfo.size !== undefined && { size: fileInfo.size }),
+            ...(fileInfo.type !== undefined && { type: fileInfo.type }),
+            ...(fileInfo.error !== undefined && { error: fileInfo.error }),
+            ...(fileInfo.processing !== undefined && { processing: fileInfo.processing }),
+            ...(fileInfo.metadata !== undefined && {
+              metadata: { ...existingFile.metadata, ...fileInfo.metadata }
+            }),
+          };
+        } else {
+          // 如果现有文件不存在，回退到创建新文件
+          uploadFileInfo = convertToUploadFileInfo(fileData, "added");
+        }
+      } else {
+        // 添加模式：直接转换
+        uploadFileInfo = convertToUploadFileInfo(fileData, "added");
+      }
+
+      fileManagement.addFileToList(uploadFileInfo, update);
 
       // 触发成功回调（URL 添加也视为成功）
       callbacks?.onSuccess?.(uploadFileInfo);
@@ -180,7 +218,7 @@ const useHook = (
     removeFile: removeFileWithCallback,
     retryUpload,
     getFileInfo: fileManagement.getFileInfo,
-    addFile: addUrlFile, // 重命名为更明确的函数名
+    addFile,
     showFileUploadForReplace,
   };
 };
