@@ -17,7 +17,6 @@ import { useRef } from "react";
 import { FileUploadStatus } from "@/components/uploader/types";
 import type {
   UploadFileInfo,
-  UploadResult,
 } from "@/components/uploader/types";
 import { validateFile, validateBuiltinRules } from "@/components/uploader/utils";
 
@@ -198,16 +197,7 @@ export const useUploadListeners = (
     if (!hasUploadingFiles && !hasProcessingFiles) {
       setUploadingState?.(false);
 
-      const results = files.map((f) => ({
-        id: f.id,
-        success: f.status === FileUploadStatus.SUCCESS,
-        url: f.url,
-        name: f.name,
-        processing: f.processing,
-        error: f.error,
-      }));
-
-      const successResults = results.filter((r) => r.success);
+      const successResults = files.filter((f) => f.status === FileUploadStatus.SUCCESS);
       if (successResults.length > 0) {
         callbacks?.onBatchSuccess?.(successResults);
       }
@@ -312,41 +302,24 @@ export const useUploadListeners = (
           });
         } else {
           // 没有处理器，直接触发完成回调
-          const result: UploadResult = {
-            id: fileInfo.id,
-            success: true,
-            url,
-            name: fileInfo.name,
-            size: fileInfo.size,
-            type: fileInfo.type,
-          };
-
-          callbacks?.onSuccess?.(result);
-
-          // 触发完成回调
-          triggerCompletionCallbacks({
+          const completedFileInfo = {
             ...fileInfo,
             status: FileUploadStatus.SUCCESS,
             url,
-          });
+          };
+
+          callbacks?.onSuccess?.(completedFileInfo);
+
+          // 触发完成回调
+          triggerCompletionCallbacks(completedFileInfo);
         }
       } else {
         // 上传失败
-        const result: UploadResult = {
-          id: fileInfo.id,
-          success: false,
-          url,
-          name: fileInfo.name,
-          error: "上传失败",
-          size: fileInfo.size,
-          type: fileInfo.type,
-        };
-
         updateFileStatus(fileInfo.id, {
           status: FileUploadStatus.ERROR,
           progress: fileInfo.progress,
-          url: result.url,
-          error: result.error,
+          url,
+          error: "上传失败",
         });
       }
     }
@@ -359,19 +332,11 @@ export const useUploadListeners = (
       // 清除校验失败标记（如果有的话）
       validationFailedFilesRef.current.delete(fileInfo.id);
 
-      const result: UploadResult = {
-        id: fileInfo.id,
-        success: false,
-        error: fileInfo.error?.toString() || "上传错误",
-        url: fileInfo.url,
-        name: fileInfo.name,
-        size: fileInfo.size,
-        type: fileInfo.type,
-      };
+      const errorMessage = fileInfo.error?.toString() || "上传错误";
 
       updateFileStatus(fileInfo.id, {
         status: FileUploadStatus.ERROR,
-        error: result.error,
+        error: errorMessage,
       });
     }
   });

@@ -15,7 +15,6 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import {
-  type UploadResult,
   type InitialFileInfo,
   type UploadFileInfo,
 } from "@/components/uploader";
@@ -108,13 +107,13 @@ export function FormUploader<T extends FieldValues>({
 
   // 基于 ID 的简单文件管理
   const calculateFormValueWithIdBasedManagement = useCallback((
-    uploadResults: UploadResult[],
+    fileInfos: UploadFileInfo[],
     isMultiple: boolean,
   ): unknown => {
-    // 直接遍历 uploadResults 更新映射关系
-    uploadResults.forEach(result => {
-      if (result.success && result.url) {
-        fileIdToUrlRef.current.set(result.id, result.url);
+    // 直接遍历 fileInfos 更新映射关系
+    fileInfos.forEach(fileInfo => {
+      if (fileInfo.status === "success" && fileInfo.url) {
+        fileIdToUrlRef.current.set(fileInfo.id, fileInfo.url);
       }
     });
 
@@ -178,16 +177,16 @@ export function FormUploader<T extends FieldValues>({
               context={{
                 initialFiles: initializeFileMap(field.value),
                 callbacks: {
-                  onUrlAdd: (result: UploadResult) => {
+                  onUrlAdd: (fileInfo: UploadFileInfo) => {
                     // 处理 URL 输入文件添加
-                    if (result.success && result.url) {
-                      fileIdToUrlRef.current.set(result.id, result.url);
+                    if (fileInfo.url) {
+                      fileIdToUrlRef.current.set(fileInfo.id, fileInfo.url);
                       updateFormValue(field.onChange);
                     }
                   },
-                  onBatchSuccess: (results: UploadResult[]) => {
+                  onBatchSuccess: (fileInfos: UploadFileInfo[]) => {
                     calculateFormValueWithIdBasedManagement(
-                      results,
+                      fileInfos,
                       isMultiple,
                     );
                     updateFormValue(field.onChange);

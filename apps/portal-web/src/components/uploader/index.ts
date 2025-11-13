@@ -36,7 +36,6 @@ export type {
   ListConfigs,
   UploadConfig,
   UploadFileInfo,
-  UploadResult,
   ExtendedUploadContextState,
   UploadContextOptions,
   UploaderProps,

@@ -5,7 +5,7 @@ import { memo, useCallback, useMemo } from "react";
 
 import { FileThumbnail } from "@/components/file-viewer";
 import { ResourceUploader } from "@/components/reource-uploader";
-import { UploadResult } from "@/components/uploader";
+import { UploadFileInfo } from "@/components/uploader";
 import { Asset, PresetLabelKey } from "@/features";
 import { MediaAssetResourceType } from "@/features/common/media-asset/type";
 
@@ -57,12 +57,12 @@ const AssetEditor = memo(function AssetEditor({
   }, [assetType]);
 
   const handleUploadSuccess = useCallback(
-    (result: UploadResult) => {
-      if (result.url) {
+    (fileInfo: UploadFileInfo) => {
+      if (fileInfo.url) {
         onUpdate?.({
-          url: result.url,
-          mimeType: result.type || "",
-          settings: result.metadata?.settings as string || asset?.settings || "",
+          url: fileInfo.url,
+          mimeType: fileInfo.type || "",
+          settings: fileInfo.metadata?.settings as string || asset?.settings || "",
         });
       }
     },

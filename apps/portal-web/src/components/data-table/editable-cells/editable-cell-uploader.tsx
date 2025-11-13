@@ -10,7 +10,7 @@ import {
   ResourceUploader,
   type ResourceUploaderProps,
 } from "@/components/reource-uploader/resource-uploader";
-import type { UploadResult, InitialFileInfo } from "@/components/uploader";
+import type { UploadFileInfo, InitialFileInfo } from "@/components/uploader";
 
 import { useFieldValidator } from "./use-field-validator";
 
@@ -120,20 +120,20 @@ export function EditableCellUploader({
         context={{
           initialFiles: getInitialFiles(),
           callbacks: {
-            onSuccess: (result: UploadResult) => {
+            onSuccess: (fileInfo: UploadFileInfo) => {
               // 直接更新值
-              if (result.success && result.url) {
-                validateAndUpdate(result.url);
+              if (fileInfo.status === "success" && fileInfo.url) {
+                validateAndUpdate(fileInfo.url);
               }
             },
             onRemove: () => {
               // 单选模式下移除文件就是清空值
               validateAndUpdate("");
             },
-            onUrlAdd: (result: UploadResult) => {
+            onUrlAdd: (fileInfo: UploadFileInfo) => {
               // 处理 URL 输入文件添加
-              if (result.success && result.url) {
-                validateAndUpdate(result.url);
+              if (fileInfo.url) {
+                validateAndUpdate(fileInfo.url);
               }
             },
           },

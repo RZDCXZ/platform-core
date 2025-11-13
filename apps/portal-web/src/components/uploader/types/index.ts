@@ -8,7 +8,6 @@ export type {
   AcceptType,
   FileValidator,
   UploadFileInfo,
-  UploadResult,
   InitialFileInfo,
   FileValidationResult,
   UploadCallbacks,

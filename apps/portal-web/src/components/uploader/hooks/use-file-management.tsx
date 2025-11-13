@@ -4,7 +4,6 @@ import { FileUploadStatus } from "@/components/uploader/types";
 import type {
   UploadFileInfo,
   UploadContextOptions,
-  UploadResult,
 } from "@/components/uploader/types";
 import { convertToUploadFileInfo } from "@/components/uploader/utils";
 import { getMimeTypeFromFilename } from "@/lib/file";
@@ -97,7 +96,8 @@ export const useFileManagement = (
       );
       setFiles(uploadFileInfos);
     }
-  }, [initialFiles]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- 这里仅需要在初始挂载时运行，避免外部因为 initialFiles 变化导致重复设置
+  }, []);
 
   // 使用 Map 来快速查找文件信息
   const fileMap = useMemo(() => {
@@ -167,19 +167,7 @@ export const useFileManagement = (
       if (!hasUploadingFiles && !hasProcessingFiles) {
         setUploading?.(false);
 
-        const results = prevFiles.map((f) => ({
-          id: f.id,
-          success: f.status === FileUploadStatus.SUCCESS,
-          url: f.url,
-          name: f.name,
-          processing: f.processing,
-          metadata: f.metadata,
-          error: f.error,
-          type: f.type,
-          size: f.size,
-        }));
-
-        const successResults = results.filter((r) => r.success);
+        const successResults = prevFiles.filter((f) => f.status === FileUploadStatus.SUCCESS);
         if (successResults.length > 0) {
           options.callbacks?.onBatchSuccess?.(successResults);
         }
@@ -192,18 +180,7 @@ export const useFileManagement = (
   // 触发完成回调
   const triggerCompletionCallbacks = useCallback(
     (fileInfo: UploadFileInfo) => {
-      const result: UploadResult = {
-        id: fileInfo.id,
-        success: true,
-        url: fileInfo.url,
-        name: fileInfo.name,
-        processing: fileInfo.processing,
-        metadata: fileInfo.metadata,
-        error: fileInfo.error,
-        type: fileInfo.type,
-        size: fileInfo.size,
-      };
-      options.callbacks?.onSuccess?.(result);
+      options.callbacks?.onSuccess?.(fileInfo);
 
       // 在文件完成后检查批次是否完成
       setTimeout(() => {

@@ -9,7 +9,6 @@ import type {
   ExtendedUploadContextState,
   UploadContextOptions,
   InitialFileInfo,
-  UploadResult,
 } from "@/components/uploader/types";
 import {
   validateFile,
@@ -157,17 +156,8 @@ const useHook = (
       const uploadFileInfo = convertToUploadFileInfo(fileData, "added");
       fileManagement.addFile(uploadFileInfo, replace);
 
-      // 触发专门的 URL 添加回调，传递 UploadResult 格式数据
-      const uploadResult: UploadResult = {
-        id: uploadFileInfo.id,
-        success: true,
-        url: uploadFileInfo.url,
-        name: uploadFileInfo.name,
-        size: uploadFileInfo.size,
-        type: uploadFileInfo.type,
-        metadata: uploadFileInfo.metadata,
-      };
-      callbacks?.onUrlAdd?.(uploadResult);
+      // 触发专门的 URL 添加回调
+      callbacks?.onUrlAdd?.(uploadFileInfo);
     },
     [fileManagement, callbacks]
   );
