@@ -9,8 +9,6 @@ import { convertToUploadFileInfo } from "@/components/uploader/utils";
 import { getMimeTypeFromFilename } from "@/lib/file";
 import { getFileNameWithoutExtension } from "@/lib/file/format/filename";
 
-import { useFileProcessor } from "./use-file-processor";
-
 import type { BatchItem } from "@rpldy/uploady";
 
 /**
@@ -22,99 +20,8 @@ export const useFileManagement = (
   options: UploadContextOptions = {},
   setUploading?: (uploading: boolean) => void
 ) => {
-  const { initialFiles, processorConfig } = options;
+  const { initialFiles } = options;
   const [files, setFiles] = useState<UploadFileInfo[]>([]);
-
-  // 文件处理器
-  const fileProcessor = useFileProcessor({
-    config: processorConfig,
-    enabled: !!processorConfig,
-    onProcessed: (fileInfo, data) => {
-      // 处理器执行成功，更新文件状态
-      const updatedFileInfo = {
-        ...fileInfo,
-        status: FileUploadStatus.SUCCESS,
-        processing: {
-          ...fileInfo.processing,
-          data: data,
-          status: "completed" as const,
-          message: "处理完成",
-          progress: 100,
-        }
-      };
-
-      updateFileStatus(fileInfo.id, {
-        status: FileUploadStatus.SUCCESS,
-        processing: {
-          ...fileInfo.processing,
-          data: data,
-          status: "completed" as const,
-          message: "处理完成",
-          progress: 100,
-        }
-      });
-
-      // 触发完成回调
-      triggerCompletionCallbacks(updatedFileInfo);
-    },
-    onProcessFailed: (fileInfo, error) => {
-      // 处理器执行失败，更新文件状态为错误
-      updateFileStatus(fileInfo.id, {
-        status: FileUploadStatus.ERROR,
-        processing: {
-          ...fileInfo.processing,
-          status: "error" as const,
-          message: error,
-          currentProcessor: undefined,
-        },
-        error
-      });
-    },
-    onProgress: (fileInfo, processor, progress, message) => {
-      // 更新处理进度 - progress 已经是百分比形式 (0-100)
-      updateFileStatus(fileInfo.id, {
-        processing: {
-          ...fileInfo.processing,
-          progress: Math.round(progress),
-          currentProcessor: processor,
-          message: message || `${processor} 处理中...`,
-        },
-        metadata: {
-          ...fileInfo.metadata,
-          [`${processor}Progress`]: progress / 100 // 归一化为 0-1 形式
-        }
-      });
-    }
-  });
-
-  // 初始化文件列表
-  useEffect(() => {
-    if (initialFiles && initialFiles.length > 0) {
-      const uploadFileInfos: UploadFileInfo[] = initialFiles.map(
-        (item, index) => convertToUploadFileInfo(item, "initial", index)
-      );
-      setFiles(uploadFileInfos);
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- 这里仅需要在初始挂载时运行，避免外部因为 initialFiles 变化导致重复设置
-  }, []);
-
-  // 使用 Map 来快速查找文件信息
-  const fileMap = useMemo(() => {
-    const map = new Map<string, UploadFileInfo>();
-    files.forEach((file) => {
-      map.set(file.id, file);
-    });
-    return map;
-  }, [files]);
-
-  // 根据 BatchItem 查找对应的 UploadFileInfo
-  const findFileInfoByItem = useCallback(
-    (item: BatchItem): UploadFileInfo | undefined => {
-      // 直接根据 ID 查找
-      return fileMap.get(item.id);
-    },
-    [fileMap]
-  );
 
   // 更新文件状态
   const updateFileStatus = useCallback(
@@ -127,14 +34,6 @@ export const useFileManagement = (
       );
     },
     []
-  );
-
-  // 获取文件信息
-  const getFileInfo = useCallback(
-    (id: string) => {
-      return files.find((f) => f.id === id);
-    },
-    [files]
   );
 
   // 检查并触发批次完成回调
@@ -178,53 +77,41 @@ export const useFileManagement = (
     [options.callbacks, checkAndTriggerBatchCompletion]
   );
 
-  // 处理文件处理器逻辑，专注于文件处理器的执行
-  const executeFileProcessors = useCallback(
-    async (fileInfo: UploadFileInfo) => {
-      if (!fileInfo) return;
+  // 初始化文件列表
+  useEffect(() => {
+    if (initialFiles && initialFiles.length > 0) {
+      const uploadFileInfos: UploadFileInfo[] = initialFiles.map(
+        (item, index) => convertToUploadFileInfo(item, "initial", index)
+      );
+      setFiles(uploadFileInfos);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- 这里仅需要在初始挂载时运行，避免外部因为 initialFiles 变化导致重复设置
+  }, []);
 
-      // 更新为等待处理状态
-      updateFileStatus(fileInfo.id, {
-        status: FileUploadStatus.UPLOADED_PENDING_PROCESS,
-        processing: {
-          ...fileInfo.processing,
-          progress: 0,
-          status: "idle" as const,
-          message: "等待处理..."
-        }
-      });
+  // 使用 Map 来快速查找文件信息
+  const fileMap = useMemo(() => {
+    const map = new Map<string, UploadFileInfo>();
+    files.forEach((file) => {
+      map.set(file.id, file);
+    });
+    return map;
+  }, [files]);
 
-      try {
-        // 开始处理前，更新状态为处理中
-        const processingFileInfo = {
-          ...fileInfo,
-          status: FileUploadStatus.PROCESSING,
-          processing: {
-            ...fileInfo.processing,
-            status: "processing" as const,
-            message: "开始处理文件...",
-          }
-        };
-
-        updateFileStatus(fileInfo.id, {
-          status: FileUploadStatus.PROCESSING,
-          processing: {
-            ...fileInfo.processing,
-            status: "processing" as const,
-            message: "开始处理文件..."
-          }
-        });
-
-        await fileProcessor.processFile(
-          processingFileInfo,
-        );
-        // 处理器执行成功，onProcessed 回调会处理后续逻辑
-      } catch (error) {
-        // 处理器执行失败，onProcessFailed 回调会处理错误
-        console.error("文件处理器执行失败:", error);
-      }
+  // 根据 BatchItem 查找对应的 UploadFileInfo
+  const findFileInfoByItem = useCallback(
+    (item: BatchItem): UploadFileInfo | undefined => {
+      // 直接根据 ID 查找
+      return fileMap.get(item.id);
     },
-    [fileProcessor, updateFileStatus]
+    [fileMap]
+  );
+
+  // 获取文件信息
+  const getFileInfo = useCallback(
+    (id: string) => {
+      return files.find((f) => f.id === id);
+    },
+    [files]
   );
 
   // 从 BatchItem 创建 UploadFileInfo（简化版本）
@@ -293,14 +180,6 @@ export const useFileManagement = (
     removeFile,
     getFileInfo,
     triggerCompletionCallbacks,
-    executeFileProcessors,
     checkAndTriggerBatchCompletion,
-    // 处理器相关方法
-    addProcessor: fileProcessor.addProcessor,
-    removeProcessor: fileProcessor.removeProcessor,
-    setProcessorEnabled: fileProcessor.setProcessorEnabled,
-    getProcessors: fileProcessor.getProcessors,
-    getEnabledProcessors: fileProcessor.getEnabledProcessors,
-    hasProcessors: fileProcessor.hasProcessors,
   };
 };

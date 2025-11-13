@@ -20,6 +20,7 @@ import { createHookedContext } from "@/hooks/create-hooked-context";
 import { getFileExtension } from "@/lib/file/types";
 
 import { useFileManagement } from "./use-file-management";
+import { useFileProcessor } from "./use-file-processor";
 import { useUploadListeners } from "./use-upload-listeners";
 
 /**
@@ -43,21 +44,47 @@ export interface ExtendedUploadContextOptions extends UploadContextOptions {
 const useHook = (
   options: ExtendedUploadContextOptions = {}
 ): ExtendedUploadContextState => {
-  const { validator, maxFileSize, minFileSize, accept, callbacks } = options;
+  const { validator, maxFiles, maxFileSize, minFileSize, accept, callbacks, processorConfig } = options;
   const uploady = useUploady();
 
   // 上传状态管理
   const [uploading, setUploading] = useState(false);
 
-  // 使用文件管理 Hook
-  const fileManagement = useFileManagement(options, setUploading);
-
-  // 使用上传监听器 Hook
-  useUploadListeners(
-    options,
-    fileManagement,
+  // 使用文件管理 Hook（不包含处理器配置）
+  const fileManagement = useFileManagement(
+    { ...options, processorConfig: undefined },
     setUploading
   );
+
+  // 直接使用文件处理器 Hook
+  const fileProcessor = useFileProcessor({
+    config: processorConfig,
+    enabled: !!processorConfig,
+    updateFileStatus: fileManagement.updateFileStatus,
+    triggerCompletionCallbacks: fileManagement.triggerCompletionCallbacks,
+  });
+
+  // 使用上传监听器 Hook
+  useUploadListeners({
+    callbacks,
+    validator,
+    maxFiles,
+    maxFileSize,
+    minFileSize,
+    accept,
+    // 文件管理方法
+    files: fileManagement.files,
+    findFileInfoByItem: fileManagement.findFileInfoByItem,
+    createFileInfoFromItem: fileManagement.createFileInfoFromItem,
+    updateFileStatus: fileManagement.updateFileStatus,
+    addFileToList: fileManagement.addFileToList,
+    triggerCompletionCallbacks: fileManagement.triggerCompletionCallbacks,
+    // 文件处理器方法
+    executeFileProcessors: fileProcessor.executeFileProcessors,
+    hasProcessors: fileProcessor.hasProcessors,
+    // 上传状态管理
+    setUploadingState: setUploading,
+  });
 
   // 重试上传
   const retryUpload = useCallback(

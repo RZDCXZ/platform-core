@@ -17,23 +17,60 @@ import { useRef } from "react";
 import { FileUploadStatus } from "@/components/uploader/types";
 import type {
   UploadFileInfo,
+  FileValidator,
+  UploadCallbacks,
 } from "@/components/uploader/types";
 import { validateFile, validateBuiltinRules } from "@/components/uploader/utils";
 
-import { useFileManagement } from "./use-file-management";
-
-import type { ExtendedUploadContextOptions } from "./use-upload";
 import type { BatchItem } from "@rpldy/uploady";
+
+/**
+ * 上传监听器参数类型
+ */
+export interface UseUploadListenersOptions {
+  /** 文件上传相关回调 */
+  callbacks?: UploadCallbacks;
+  /** 自定义文件校验器 */
+  validator?: FileValidator;
+  /** 最大文件数量 */
+  maxFiles?: number;
+  /** 最大文件大小（字节） */
+  maxFileSize?: number;
+  /** 最小文件大小（字节） */
+  minFileSize?: number;
+  /** 接受的文件类型 */
+  accept?: import("../types/base").AcceptType;
+
+  // 文件管理相关方法
+  /** 当前文件列表 */
+  files: UploadFileInfo[];
+  /** 根据批次项查找文件信息 */
+  findFileInfoByItem: (item: BatchItem) => UploadFileInfo | undefined;
+  /** 从批次项创建文件信息 */
+  createFileInfoFromItem: (item: BatchItem) => UploadFileInfo;
+  /** 更新文件状态 */
+  updateFileStatus: (fileId: string, updates: Partial<UploadFileInfo>) => void;
+  /** 添加文件到列表 */
+  addFileToList: (fileInfo: UploadFileInfo, update?: boolean) => void;
+  /** 触发完成回调 */
+  triggerCompletionCallbacks: (fileInfo: UploadFileInfo) => void;
+
+  // 文件处理器相关方法
+  /** 执行文件处理器 */
+  executeFileProcessors: (fileInfo: UploadFileInfo) => Promise<void>;
+  /** 是否有处理器 */
+  hasProcessors: boolean;
+
+  // 上传状态管理
+  /** 设置上传状态 */
+  setUploadingState: (uploading: boolean) => void;
+}
 
 /**
  * 上传监听器相关的 Hook
  * 处理所有 @rpldy/uploady 的监听器逻辑
  */
-export const useUploadListeners = (
-  options: ExtendedUploadContextOptions = {},
-  fileManagement: ReturnType<typeof useFileManagement>,
-  setUploadingState?: (uploading: boolean) => void
-) => {
+export const useUploadListeners = (options: UseUploadListenersOptions) => {
   const {
     callbacks,
     validator,
@@ -41,9 +78,6 @@ export const useUploadListeners = (
     maxFileSize,
     minFileSize,
     accept,
-  } = options;
-
-  const {
     files,
     findFileInfoByItem,
     createFileInfoFromItem,
@@ -52,7 +86,8 @@ export const useUploadListeners = (
     executeFileProcessors,
     triggerCompletionCallbacks,
     hasProcessors,
-  } = fileManagement;
+    setUploadingState,
+  } = options;
 
   const uploady = useUploady();
 
@@ -80,7 +115,7 @@ export const useUploadListeners = (
           const currentFileCount = files.length + validItems.length;
           if (currentFileCount >= maxFiles) {
             // 超过限制，创建错误文件信息并触发回调，但不添加到文件列表
-            const errorFileInfo = await createFileInfoFromItem(item);
+            const errorFileInfo = createFileInfoFromItem(item);
             errorFileInfo.status = FileUploadStatus.ERROR;
             errorFileInfo.error = `文件数量超过限制，最多只能上传 ${maxFiles} 个文件`;
             // 触发校验失败回调
@@ -103,7 +138,7 @@ export const useUploadListeners = (
 
       if (!existingFileInfo) {
         // 创建新的文件信息
-        const fileInfo = await createFileInfoFromItem(item);
+        const fileInfo = createFileInfoFromItem(item);
         const file = item.file as File;
         let validationPassed = true;
         let validationError: string | undefined;
@@ -171,28 +206,28 @@ export const useUploadListeners = (
 
   // 监听批次开始
   useBatchStartListener(() => {
-    setUploadingState?.(true);
+    setUploadingState(true);
   });
 
   // 监听批次完成
   useBatchFinishListener((_batch) => {
     // 检查所有文件的状态，判断批次是否真正完成
     const hasUploadingFiles = files.some(
-      (f) => f.status === FileUploadStatus.UPLOADING
+      (f: UploadFileInfo) => f.status === FileUploadStatus.UPLOADING
     );
 
     // 检查是否有文件还在处理中（上传中、待处理、处理中）
     const hasProcessingFiles = files.some(
-      (f) => f.status === FileUploadStatus.PENDING ||
+      (f: UploadFileInfo) => f.status === FileUploadStatus.PENDING ||
              f.status === FileUploadStatus.UPLOADED_PENDING_PROCESS ||
              f.status === FileUploadStatus.PROCESSING
     );
 
     // 只有当没有文件在上传且没有文件在处理时，才认为批次真正完成
     if (!hasUploadingFiles && !hasProcessingFiles) {
-      setUploadingState?.(false);
+      setUploadingState(false);
 
-      const successResults = files.filter((f) => f.status === FileUploadStatus.SUCCESS);
+      const successResults = files.filter((f: UploadFileInfo) => f.status === FileUploadStatus.SUCCESS);
       if (successResults.length > 0) {
         callbacks?.onBatchSuccess?.(successResults);
       }
@@ -204,7 +239,7 @@ export const useUploadListeners = (
     let fileInfo = findFileInfoByItem(item);
     if (!fileInfo) {
       // 创建新的文件信息
-      fileInfo = await createFileInfoFromItem(item);
+      fileInfo = createFileInfoFromItem(item);
     }
 
     // 检查是否是校验失败的文件，如果是则阻止上传
