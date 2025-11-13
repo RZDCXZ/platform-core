@@ -17,6 +17,12 @@ import {
   type TableAction,
 } from "@/components/data-table";
 import { useConfirmDialog } from "@/components/dialog";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import type { Character } from "@/features/character";
 import { genderOptions, typeOptions } from "@/features/character/dto";
@@ -48,6 +54,8 @@ export const useCharacterColumns = () => {
     scopesOptions,
     setCharacter,
     setOpenDrawer,
+    setDebugCharacterId,
+    setShowDebugDialog,
   } = useCharacter();
 
   const { hasPermission: canEdit } = usePermission({
@@ -712,6 +720,28 @@ export const useCharacterColumns = () => {
             value={getValue()}
             editorProps={{ className: "font-mono" }}
           />
+        ),
+      }),
+      columnHelper.display({
+        id: "debug-info",
+        header: "调试信息",
+        meta: { tabs: ["tech-info"] },
+        cell: ({ row }) => (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setDebugCharacterId(row.original.id);
+                  setShowDebugDialog(true);
+                }}
+              >
+                <Eye className="h-4 w-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>查看</TooltipContent>
+          </Tooltip>
         ),
       }),
       columnHelper.accessor("triggerCount", {

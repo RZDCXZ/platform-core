@@ -7,6 +7,7 @@ import { usePermission } from "@/hooks/use-permission";
 import { permissions } from "@/lib/route";
 
 import { useCharacterColumns } from "./character-columns";
+import { CharacterDebugDialog } from "./character-debug-dialog";
 import { CharacterShelf } from "./character-shelf";
 import { CharacterTableToolbar } from "./character-table-toolbar";
 import { useCharacter } from "./use-character";
@@ -60,6 +61,7 @@ export function CharacterTable() {
         onOpenChange={setShowShelfDrawer}
         character={shelfCharacter}
       />
+      <CharacterDebugDialog />
     </>
   );
 }
