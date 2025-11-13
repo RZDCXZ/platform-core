@@ -27,6 +27,7 @@ export function CreateAccessPolicyModal() {
     showEditModal,
     setShowEditModal,
     currentPolicy,
+    setCurrentPolicy,
   } = useAccessPolicy();
 
   // 确定当前是否为编辑模式
@@ -76,6 +77,7 @@ export function CreateAccessPolicyModal() {
             toast.success("访问策略更新成功");
             close();
             setShowEditModal(false);
+            setCurrentPolicy(null);
           }
         } else {
           // 创建模式
@@ -110,6 +112,7 @@ export function CreateAccessPolicyModal() {
     if (!open) {
       setShowCreateModal(false);
       setShowEditModal(false);
+      setCurrentPolicy(null);
     }
   };
 
