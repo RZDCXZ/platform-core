@@ -207,8 +207,6 @@ export const useUploadListeners = (
         error: f.error,
       }));
 
-      callbacks?.onBatchFinish?.(results);
-
       const successResults = results.filter((r) => r.success);
       if (successResults.length > 0) {
         callbacks?.onBatchSuccess?.(successResults);
@@ -232,7 +230,6 @@ export const useUploadListeners = (
     // 更新文件状态为上传中
     updateFileStatus(fileInfo.id, { status: FileUploadStatus.UPLOADING });
 
-    callbacks?.onStart?.(fileInfo);
     return true; // 继续上传
   });
 
@@ -240,9 +237,7 @@ export const useUploadListeners = (
   useItemProgressListener((item) => {
     const fileInfo = findFileInfoByItem(item);
     if (fileInfo) {
-      const updatedFileInfo = { ...fileInfo, progress: item.completed || 0 };
       updateFileStatus(fileInfo.id, { progress: item.completed || 0 });
-      callbacks?.onProgress?.(updatedFileInfo);
     }
   });
 
@@ -327,7 +322,6 @@ export const useUploadListeners = (
           };
 
           callbacks?.onSuccess?.(result);
-          callbacks?.onFinish?.(result);
 
           // 触发完成回调
           triggerCompletionCallbacks({
@@ -354,9 +348,6 @@ export const useUploadListeners = (
           url: result.url,
           error: result.error,
         });
-
-        callbacks?.onError?.(result);
-        callbacks?.onFinish?.(result);
       }
     }
   });
@@ -382,9 +373,6 @@ export const useUploadListeners = (
         status: FileUploadStatus.ERROR,
         error: result.error,
       });
-
-      callbacks?.onError?.(result);
-      callbacks?.onFinish?.(result);
     }
   });
 

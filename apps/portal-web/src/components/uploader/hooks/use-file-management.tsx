@@ -52,23 +52,11 @@ export const useFileManagement = (
         processingData: data
       });
 
-      // 触发处理完成回调
-      options.callbacks?.onProcessCompleted?.(updatedFileInfo, data);
-
       // 触发完成回调
       triggerCompletionCallbacks(updatedFileInfo);
     },
     onProcessFailed: (fileInfo, error) => {
       // 处理器执行失败，更新文件状态为错误
-      const updatedFileInfo = {
-        ...fileInfo,
-        status: FileUploadStatus.ERROR,
-        processingStatus: "error" as const,
-        processingMessage: error,
-        currentProcessor: undefined,
-        error
-      };
-
       updateFileStatus(fileInfo.id, {
         status: FileUploadStatus.ERROR,
         processingStatus: "error",
@@ -76,9 +64,6 @@ export const useFileManagement = (
         currentProcessor: undefined,
         error
       });
-
-      // 触发处理失败回调
-      options.callbacks?.onProcessError?.(updatedFileInfo, error);
     },
     onProgress: (fileInfo, processor, progress, message) => {
       // 更新处理进度 - progress 已经是百分比形式 (0-100)
@@ -180,8 +165,6 @@ export const useFileManagement = (
           size: f.size,
         }));
 
-        options.callbacks?.onBatchFinish?.(results);
-
         const successResults = results.filter((r) => r.success);
         if (successResults.length > 0) {
           options.callbacks?.onBatchSuccess?.(successResults);
@@ -206,7 +189,6 @@ export const useFileManagement = (
         size: fileInfo.size,
       };
       options.callbacks?.onSuccess?.(result);
-      options.callbacks?.onFinish?.(result);
 
       // 在文件完成后检查批次是否完成
       setTimeout(() => {
@@ -244,9 +226,6 @@ export const useFileManagement = (
           processingMessage: "开始处理文件..."
         });
 
-        // 触发处理开始回调
-        options.callbacks?.onProcessStart?.(processingFileInfo);
-
         await fileProcessor.processFile(
           processingFileInfo,
         );
@@ -256,7 +235,7 @@ export const useFileManagement = (
         console.error("文件处理器执行失败:", error);
       }
     },
-    [fileProcessor, updateFileStatus, options.callbacks]
+    [fileProcessor, updateFileStatus]
   );
 
   // 从 BatchItem 创建 UploadFileInfo（简化版本）

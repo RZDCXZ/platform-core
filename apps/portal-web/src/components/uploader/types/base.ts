@@ -173,30 +173,14 @@ export interface UploadCallbacks {
   onAdd?: (fileInfo: UploadFileInfo) => void;
   /** 批量文件添加回调 */
   onBatchAdd?: (fileInfos: UploadFileInfo[]) => void;
-  /** 上传开始回调 */
-  onStart?: (fileInfo: UploadFileInfo) => void;
-  /** 上传进度回调 */
-  onProgress?: (fileInfo: UploadFileInfo) => void;
   /** 上传成功回调 */
   onSuccess?: (result: UploadResult) => void;
   /** 批量上传成功回调 */
   onBatchSuccess?: (results: UploadResult[]) => void;
-  /** 上传失败回调 */
-  onError?: (result: UploadResult) => void;
-  /** 上传完成回调 (无论成功还是失败) */
-  onFinish?: (result: UploadResult) => void;
-  /** 批量上传完成回调 */
-  onBatchFinish?: (results: UploadResult[]) => void;
   /** 文件校验失败回调 */
   onValidationFailed?: (fileInfo: UploadFileInfo, error: string) => void;
   /** 文件删除回调 */
   onRemove?: (fileInfo: UploadFileInfo) => void;
   /** URL 输入文件添加回调 */
   onUrlAdd?: (result: UploadResult) => void;
-  /** 文件处理开始回调 */
-  onProcessStart?: (fileInfo: UploadFileInfo) => void;
-  /** 文件处理完成回调 */
-  onProcessCompleted?: (fileInfo: UploadFileInfo, data: Record<string, unknown>) => void;
-  /** 文件处理失败回调 */
-  onProcessError?: (fileInfo: UploadFileInfo, error: string) => void;
 }
