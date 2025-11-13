@@ -38,7 +38,7 @@ export class VirtualDeviceComplianceService
     Record<string, FieldConfig> = {
     "avatar": {
       contentType: ContentType.IMAGE,
-      defaultContent: "https://example.com/default-avatar.png",
+      defaultContent: "https://static.haivivi.cn/bubblepal/common/illegal.jpeg",
       bizType: "VIRTUAL_DEVICES_AVATAR"
     },
     "name": {
@@ -63,7 +63,7 @@ export class VirtualDeviceComplianceService
     },
     "child.avatarUrl": {
       contentType: ContentType.IMAGE,
-      defaultContent: "https://example.com/default-avatar.png",
+      defaultContent: "https://static.haivivi.cn/bubblepal/common/illegal.jpeg",
       bizType: "VIRTUAL_DEVICES_CHILD_AVATAR"
     },
   };
@@ -83,8 +83,10 @@ export class VirtualDeviceComplianceService
       serviceName: "VirtualDeviceComplianceService",
       fieldConfigs: VirtualDeviceComplianceService.COMPLIANCE_FIELD_CONFIGS,
       windowConfig: {
-        maxTasks: settings.compliance?.window?.virtualDevice?.maxResources ?? 100,
-        maxWindowTime: settings.compliance?.window?.virtualDevice?.maxWindowTime ?? 60000,
+        maxTasks: settings.compliance?.window?.virtualDevice?.maxResources ??
+          100,
+        maxWindowTime: settings.compliance?.window?.virtualDevice
+          ?.maxWindowTime ?? 60000,
         redisKeyPrefix: "compliance:virtual-device",
         windowKey: "virtual-device"
       },

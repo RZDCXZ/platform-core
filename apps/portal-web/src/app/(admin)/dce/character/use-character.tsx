@@ -62,6 +62,8 @@ const useHook = ({
   const [openDrawer, setOpenDrawer] = useState<string | false>(false);
   const [showShelfDrawer, setShowShelfDrawer] = useState(false);
   const [shelfCharacter, setShelfCharacter] = useState<Character | undefined>();
+  const [debugCharacterId, setDebugCharacterId] = useState<string | null>(null);
+  const [showDebugDialog, setShowDebugDialog] = useState<boolean>(false);
 
   const toaster = useToast();
 
@@ -347,6 +349,10 @@ const useHook = ({
     setShowShelfDrawer,
     shelfCharacter,
     handleUpdateCharacterWithAccessPolicy,
+    showDebugDialog,
+    debugCharacterId,
+    setDebugCharacterId,
+    setShowDebugDialog,
   };
 };
 

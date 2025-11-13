@@ -60,6 +60,11 @@ export async function getCharacter(characterId: string): Promise<Character> {
   return toCharacter(res.data);
 }
 
+export async function getCharacterRaw(characterId: string) {
+  const res = await pal.getCharacter({ path: { characterId } });
+  return res.data;
+}
+
 export async function updateCharacter(
   characterId: string,
   dto: UpdateCharacterDto,
