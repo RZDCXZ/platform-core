@@ -66,6 +66,22 @@ export enum FileTypeAlias {
 export type AcceptType = string | FileTypeAlias | (string | FileTypeAlias)[];
 
 /**
+ * 文件处理信息
+ */
+export interface FileProcessingInfo {
+  /** 文件处理进度 (0-100) */
+  progress?: number;
+  /** 当前正在执行的处理器名称 */
+  currentProcessor?: string;
+  /** 处理器执行状态 */
+  status?: "idle" | "processing" | "completed" | "error";
+  /** 处理器执行消息 */
+  message?: string;
+  /** 处理器执行结果数据 */
+  data?: Record<string, unknown>;
+}
+
+/**
  * 上传文件信息
  */
 export interface UploadFileInfo {
@@ -91,16 +107,8 @@ export interface UploadFileInfo {
   error?: string;
   /** 上传结果 URL */
   url?: string;
-  /** 文件处理进度 (0-100) */
-  processingProgress?: number;
-  /** 当前正在执行的处理器名称 */
-  currentProcessor?: string;
-  /** 处理器执行状态 */
-  processingStatus?: "idle" | "processing" | "completed" | "error";
-  /** 处理器执行消息 */
-  processingMessage?: string;
-  /** 处理器执行结果数据 */
-  processingData?: Record<string, unknown>;
+  /** 文件处理信息 */
+  processing?: FileProcessingInfo;
   /** 额外数据 */
   metadata?: Record<string, unknown>;
 }
@@ -123,8 +131,8 @@ export interface UploadResult {
   type?: string;
   /** 错误信息 */
   error?: string;
-  /** 处理器执行结果数据 */
-  processingData?: Record<string, unknown>;
+  /** 文件处理信息 */
+  processing?: FileProcessingInfo;
   /** 额外数据 */
   metadata?: Record<string, unknown>;
 }

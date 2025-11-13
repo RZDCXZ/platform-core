@@ -36,20 +36,24 @@ export const useFileManagement = (
       const updatedFileInfo = {
         ...fileInfo,
         status: FileUploadStatus.SUCCESS,
-        processingProgress: 100,
-        processingStatus: "completed" as const,
-        processingMessage: "处理完成",
-        currentProcessor: undefined,
-        processingData: data
+        processing: {
+          ...fileInfo.processing,
+          data: data,
+          status: "completed" as const,
+          message: "处理完成",
+          progress: 100,
+        }
       };
 
       updateFileStatus(fileInfo.id, {
         status: FileUploadStatus.SUCCESS,
-        processingProgress: 100,
-        processingStatus: "completed",
-        processingMessage: "处理完成",
-        currentProcessor: undefined,
-        processingData: data
+        processing: {
+          ...fileInfo.processing,
+          data: data,
+          status: "completed" as const,
+          message: "处理完成",
+          progress: 100,
+        }
       });
 
       // 触发完成回调
@@ -59,19 +63,28 @@ export const useFileManagement = (
       // 处理器执行失败，更新文件状态为错误
       updateFileStatus(fileInfo.id, {
         status: FileUploadStatus.ERROR,
-        processingStatus: "error",
-        processingMessage: error,
-        currentProcessor: undefined,
+        processing: {
+          ...fileInfo.processing,
+          status: "error" as const,
+          message: error,
+          currentProcessor: undefined,
+        },
         error
       });
     },
     onProgress: (fileInfo, processor, progress, message) => {
       // 更新处理进度 - progress 已经是百分比形式 (0-100)
       updateFileStatus(fileInfo.id, {
-        processingProgress: Math.round(progress),
-        currentProcessor: processor,
-        processingMessage: message || `${processor} 处理中...`,
-        [`${processor}Progress`]: progress / 100 // 归一化为 0-1 形式
+        processing: {
+          ...fileInfo.processing,
+          progress: Math.round(progress),
+          currentProcessor: processor,
+          message: message || `${processor} 处理中...`,
+        },
+        metadata: {
+          ...fileInfo.metadata,
+          [`${processor}Progress`]: progress / 100 // 归一化为 0-1 形式
+        }
       });
     }
   });
@@ -159,7 +172,8 @@ export const useFileManagement = (
           success: f.status === FileUploadStatus.SUCCESS,
           url: f.url,
           name: f.name,
-          processingData: f.processingData,
+          processing: f.processing,
+          metadata: f.metadata,
           error: f.error,
           type: f.type,
           size: f.size,
@@ -183,7 +197,8 @@ export const useFileManagement = (
         success: true,
         url: fileInfo.url,
         name: fileInfo.name,
-        processingData: fileInfo.processingData,
+        processing: fileInfo.processing,
+        metadata: fileInfo.metadata,
         error: fileInfo.error,
         type: fileInfo.type,
         size: fileInfo.size,
@@ -206,9 +221,12 @@ export const useFileManagement = (
       // 更新为等待处理状态
       updateFileStatus(fileInfo.id, {
         status: FileUploadStatus.UPLOADED_PENDING_PROCESS,
-        processingProgress: 0,
-        processingStatus: "idle",
-        processingMessage: "等待处理..."
+        processing: {
+          ...fileInfo.processing,
+          progress: 0,
+          status: "idle" as const,
+          message: "等待处理..."
+        }
       });
 
       try {
@@ -216,14 +234,20 @@ export const useFileManagement = (
         const processingFileInfo = {
           ...fileInfo,
           status: FileUploadStatus.PROCESSING,
-          processingStatus: "processing" as const,
-          processingMessage: "开始处理文件...",
+          processing: {
+            ...fileInfo.processing,
+            status: "processing" as const,
+            message: "开始处理文件...",
+          }
         };
 
         updateFileStatus(fileInfo.id, {
           status: FileUploadStatus.PROCESSING,
-          processingStatus: "processing",
-          processingMessage: "开始处理文件..."
+          processing: {
+            ...fileInfo.processing,
+            status: "processing" as const,
+            message: "开始处理文件..."
+          }
         });
 
         await fileProcessor.processFile(

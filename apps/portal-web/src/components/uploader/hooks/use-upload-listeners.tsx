@@ -203,7 +203,7 @@ export const useUploadListeners = (
         success: f.status === FileUploadStatus.SUCCESS,
         url: f.url,
         name: f.name,
-        processingData: f.processingData,
+        processing: f.processing,
         error: f.error,
       }));
 
