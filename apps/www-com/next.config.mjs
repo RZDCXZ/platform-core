@@ -53,12 +53,12 @@ const nextConfig = {
         permanent: false, // 如果这是一个永久重定向，请设置为 true
       },
       {
-        source: "/en/product/bubblepal ",
+        source: "/en/product/bubblepal",
         destination: "https://shops.haivivi.com/",
         permanent: false, // 如果这是一个永久重定向，请设置为 true
       },
       {
-        source: "/zh/product/bubblepal ",
+        source: "/zh/product/bubblepal",
         destination: "https://shops.haivivi.com/",
         permanent: false, // 如果这是一个永久重定向，请设置为 true
       },
