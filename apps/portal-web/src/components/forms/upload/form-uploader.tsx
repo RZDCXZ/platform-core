@@ -177,8 +177,8 @@ export function FormUploader<T extends FieldValues>({
               context={{
                 initialFiles: initializeFileMap(field.value),
                 callbacks: {
-                  onUrlAdd: (fileInfo: UploadFileInfo) => {
-                    // 处理 URL 输入文件添加
+                  onSuccess: (fileInfo: UploadFileInfo) => {
+                    // 处理单个文件成功（包括 URL 添加和上传成功）
                     if (fileInfo.url) {
                       fileIdToUrlRef.current.set(fileInfo.id, fileInfo.url);
                       updateFormValue(field.onChange);

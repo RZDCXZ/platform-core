@@ -34,7 +34,7 @@ export interface ExtendedUploadContextState {
   retryUpload: (id: string) => void;
   /** 获取文件信息 */
   getFileInfo: (id: string) => UploadFileInfo | undefined;
-  /** 添加 URL 文件（会触发 onUrlAdd 回调） */
+  /** 添加 URL 文件（会触发 onSuccess 回调） */
   addFile: (fileData: string | InitialFileInfo, replace?: boolean) => void;
   /** 显示文件选择器进行文件替换 */
   showFileUploadForReplace: (targetFileId: string) => void;

@@ -156,8 +156,8 @@ const useHook = (
       const uploadFileInfo = convertToUploadFileInfo(fileData, "added");
       fileManagement.addFile(uploadFileInfo, replace);
 
-      // 触发专门的 URL 添加回调
-      callbacks?.onUrlAdd?.(uploadFileInfo);
+      // 触发成功回调（URL 添加也视为成功）
+      callbacks?.onSuccess?.(uploadFileInfo);
     },
     [fileManagement, callbacks]
   );

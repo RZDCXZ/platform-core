@@ -108,7 +108,6 @@ const AssetEditor = memo(function AssetEditor({
         initialFiles,
         callbacks: {
           onSuccess: handleUploadSuccess,
-          onUrlAdd: handleUploadSuccess,
           onRemove: handleRemove,
           onValidationFailed: (fileInfo, error) => {
             console.warn(

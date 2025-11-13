@@ -167,6 +167,4 @@ export interface UploadCallbacks {
   onValidationFailed?: (fileInfo: UploadFileInfo, error: string) => void;
   /** 文件删除回调 */
   onRemove?: (fileInfo: UploadFileInfo) => void;
-  /** URL 输入文件添加回调 */
-  onUrlAdd?: (fileInfo: UploadFileInfo) => void;
 }

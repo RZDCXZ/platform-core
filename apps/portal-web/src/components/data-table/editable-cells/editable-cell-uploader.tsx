@@ -130,12 +130,6 @@ export function EditableCellUploader({
               // 单选模式下移除文件就是清空值
               validateAndUpdate("");
             },
-            onUrlAdd: (fileInfo: UploadFileInfo) => {
-              // 处理 URL 输入文件添加
-              if (fileInfo.url) {
-                validateAndUpdate(fileInfo.url);
-              }
-            },
           },
         }}
       />
