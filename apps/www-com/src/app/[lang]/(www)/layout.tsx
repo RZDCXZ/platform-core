@@ -44,6 +44,7 @@ export default async function RootLayout(props: {
   return (
     <html lang={locale}>
       <link href="/favicon.ico" rel="icon" sizes="any" />
+      <link rel="canonical" href="https://shops.haivivi.com" />
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -67,6 +68,33 @@ export default async function RootLayout(props: {
               j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})
               (window,document,'script','dataLayer','GTM-NBPW324W');`,
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Product",
+              "name": "Haivivi BubblePal: The AI Toy | Official US Shop",
+              "image": "https://cdn.shopify.com/s/files/1/0717/2197/5975/files/banner.png?v=1761306288",
+              "description": "Meet BubblePal, AI companion toy that brings your child's favorite toy to life! Powered by Gemini & ChatGPT for safe, interactive learning.",
+              "brand": {
+                "@type": "Brand",
+                "name": "Haivivi"
+              },
+              "url": "https://www.haivivi.com",
+              "offers": {
+                "@type": "Offer",
+                "url": "https://shops.haivivi.com",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "Haivivi Store"
+                }
+              }
+            })
           }}
         />
       </head>

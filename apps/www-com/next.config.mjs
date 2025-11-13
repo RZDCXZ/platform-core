@@ -39,17 +39,17 @@ const nextConfig = {
       },
       {
         source: "/product",
-        destination: "/product/bubblepal",
+        destination: "https://shops.haivivi.com/",
         permanent: false, // 如果这是一个永久重定向，请设置为 true
       },
       {
         source: "/zh/product",
-        destination: "/zh/product/bubblepal",
+        destination: "https://shops.haivivi.com/",
         permanent: false, // 如果这是一个永久重定向，请设置为 true
       },
       {
         source: "/en/product",
-        destination: "/en/product/bubblepal",
+        destination: "https://shops.haivivi.com/",
         permanent: false, // 如果这是一个永久重定向，请设置为 true
       },
     ];
