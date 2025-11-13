@@ -11,7 +11,7 @@ import {
 import { createMd5Processor } from "@/components/uploader/processors/md5-processor";
 import type { PresetLabelKey } from "@/features/resource-label";
 
-import { FileInfoEditor } from "./file-info-editor";
+import { FileInfoEditor } from "./media-asset/file-info-editor";
 import { createSyncResourceProcessor } from "./processors/sync-resource-processor";
 import { ResourcePickerAdapter, type ResourceSelectType } from "./resource-picker";
 
