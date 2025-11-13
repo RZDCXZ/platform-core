@@ -20,7 +20,6 @@ import type { BatchItem } from "@rpldy/uploady";
  */
 export const useFileManagement = (
   options: UploadContextOptions = {},
-  itemIdToReplaceIdRef?: React.RefObject<Map<string, string>>,
   setUploading?: (uploading: boolean) => void
 ) => {
   const { initialFiles, processorConfig } = options;
@@ -111,21 +110,10 @@ export const useFileManagement = (
   // 根据 BatchItem 查找对应的 UploadFileInfo
   const findFileInfoByItem = useCallback(
     (item: BatchItem): UploadFileInfo | undefined => {
-      // 首先尝试直接查找
-      const fileInfo = fileMap.get(item.id);
-      if (fileInfo) {
-        return fileInfo;
-      }
-
-      // 如果直接查找失败，检查是否有替换映射
-      const replaceId = itemIdToReplaceIdRef?.current?.get(item.id);
-      if (replaceId) {
-        return fileMap.get(replaceId);
-      }
-
-      return undefined;
+      // 直接根据 ID 查找
+      return fileMap.get(item.id);
     },
-    [fileMap, itemIdToReplaceIdRef]
+    [fileMap]
   );
 
   // 更新文件状态

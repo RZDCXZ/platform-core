@@ -32,9 +32,6 @@ import type { BatchItem } from "@rpldy/uploady";
 export const useUploadListeners = (
   options: ExtendedUploadContextOptions = {},
   fileManagement: ReturnType<typeof useFileManagement>,
-  replaceTargetId?: string | null,
-  setReplaceTargetId?: (id: string | null) => void,
-  itemIdToReplaceIdRef?: React.RefObject<Map<string, string>>,
   setUploadingState?: (uploading: boolean) => void
 ) => {
   const {
@@ -63,7 +60,10 @@ export const useUploadListeners = (
   const validationFailedFilesRef = useRef<Set<string>>(new Set());
 
   // 处理批量文件添加
-  useBatchAddListener(async (batch) => {
+  useBatchAddListener(async (batch, options) => {
+    // 从 options.userData 获取替换目标信息
+    const replaceTargetId = options.userData?.replaceTargetId as string;
+
     // 为批次中的每个文件创建 UploadFileInfo
     const newFileInfos: UploadFileInfo[] = [];
     const validItems: BatchItem[] = [];
@@ -146,15 +146,10 @@ export const useUploadListeners = (
           callbacks?.onValidationFailed?.(fileInfo, validationError!);
         }
 
-        // 如果有替换目标ID，则为新文件设置该ID，并使用替换模式添加
-        if (replaceTargetId && setReplaceTargetId && itemIdToReplaceIdRef) {
-          // 建立 BatchItem.id 到替换目标ID的映射关系
-          itemIdToReplaceIdRef.current.set(item.id, replaceTargetId);
-
-          // 设置 fileInfo 的 ID 为替换目标ID
+        if (replaceTargetId) {
+          // 设置 fileInfo 的 ID 为替换目标ID，并使用替换模式添加
           fileInfo.id = replaceTargetId;
           addFileToList(fileInfo, true); // 使用更新模式，覆盖现有文件
-          setReplaceTargetId(null); // 清除替换状态
         } else {
           addFileToList(fileInfo); // 正常添加模式
         }
@@ -268,9 +263,6 @@ export const useUploadListeners = (
     if (fileInfo) {
       // 清除校验失败标记（如果有的话）
       validationFailedFilesRef.current.delete(fileInfo.id);
-
-      // 清除ID映射关系
-      itemIdToReplaceIdRef?.current?.delete(item.id);
 
       const success = item.state === FILE_STATES.FINISHED;
 

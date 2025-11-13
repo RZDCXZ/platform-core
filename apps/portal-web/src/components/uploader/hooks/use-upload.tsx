@@ -3,7 +3,7 @@
  */
 
 import { useUploady } from "@rpldy/uploady";
-import { useCallback, useState, useRef } from "react";
+import { useCallback, useState } from "react";
 
 import type {
   ExtendedUploadContextState,
@@ -46,25 +46,16 @@ const useHook = (
   const { validator, maxFileSize, minFileSize, accept, callbacks } = options;
   const uploady = useUploady();
 
-  // 替换目标文件ID状态 - 用于标记当前操作是替换哪个文件
-  const [replaceTargetId, setReplaceTargetId] = useState<string | null>(null);
-
   // 上传状态管理
   const [uploading, setUploading] = useState(false);
 
-  // 用于映射 BatchItem.id 到替换目标ID的映射表
-  const itemIdToReplaceIdRef = useRef<Map<string, string>>(new Map());
-
   // 使用文件管理 Hook
-  const fileManagement = useFileManagement(options, itemIdToReplaceIdRef, setUploading);
+  const fileManagement = useFileManagement(options, setUploading);
 
   // 使用上传监听器 Hook
   useUploadListeners(
     options,
     fileManagement,
-    replaceTargetId,
-    setReplaceTargetId,
-    itemIdToReplaceIdRef,
     setUploading
   );
 
@@ -203,12 +194,11 @@ const useHook = (
   // 启动文件替换选择
   const showFileUploadForReplace = useCallback(
     (targetFileId: string) => {
-      setReplaceTargetId(targetFileId);
       if (uploady) {
-        uploady.showFileUpload();
+        uploady.showFileUpload({ userData: { replaceTargetId: targetFileId } });
       }
     },
-    [uploady, setReplaceTargetId]
+    [uploady]
   );
 
   return {
