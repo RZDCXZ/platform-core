@@ -1,7 +1,5 @@
 "use client";
 
-import { useRef, useCallback } from "react";
-
 import type {
   EditableCellProps,
   UpdateFieldDto,
@@ -15,7 +13,7 @@ import type { UploadFileInfo, InitialFileInfo } from "@/components/uploader";
 import { useFieldValidator } from "./use-field-validator";
 
 /**
- * 将表单值转换为 initialFiles 格式，包含稳定的 ID
+ * 将表单值转换为 initialFiles 格式
  * @param fieldValue 表单字段的当前值
  * @returns 转换后的 InitialFileInfo 数组
  */
@@ -33,10 +31,7 @@ function convertFieldValueToInitialFiles(
     urls.push(fieldValue as string);
   }
 
-  return urls.map((url, index) => ({
-    id: `existing-${index}-${Math.random().toString(36).substr(2, 9)}`,
-    url,
-  }));
+  return urls.map((url) => ({ url }));
 }
 
 export interface EditableCellUploaderProps
@@ -57,26 +52,6 @@ export function EditableCellUploader({
   value,
 }: EditableCellUploaderProps) {
   const disableEdit = table.options.meta?.context.disableEdit;
-
-  // 记录初始化是否已完成
-  const initializedRef = useRef(false);
-
-  // 缓存初始文件列表，只在第一次渲染时计算
-  const initialFilesRef = useRef<InitialFileInfo[]>([]);
-
-  // 初始化文件映射（只执行一次）
-  const getInitialFiles = useCallback(() => {
-    if (initializedRef.current) {
-      return initialFilesRef.current;
-    }
-    const initialFiles = convertFieldValueToInitialFiles(value);
-
-    // 缓存结果并标记为已初始化
-    initialFilesRef.current = initialFiles;
-    initializedRef.current = true;
-
-    return initialFiles;
-  }, [value]);
 
   const { validateAndUpdate, error } = useFieldValidator({
     schema,
@@ -118,7 +93,7 @@ export function EditableCellUploader({
           readonly: disableEdit || editorProps?.layout?.readonly,
         }}
         context={{
-          initialFiles: getInitialFiles(),
+          initialFiles: convertFieldValueToInitialFiles(value),
           callbacks: {
             onSuccess: (fileInfo: UploadFileInfo) => {
               // 直接更新值
