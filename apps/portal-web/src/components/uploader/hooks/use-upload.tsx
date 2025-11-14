@@ -82,7 +82,6 @@ const useHook = (
     setError: fileManager.setError,
     setFileUploading: fileManager.setFileUploading,
     updateProgress: fileManager.updateProgress,
-    setValidationFailed: fileManager.setValidationFailed,
     setCancelled: fileManager.setCancelled,
     // 文件处理器方法
     executeFileProcessors: fileProcessor.executeFileProcessors,
@@ -91,6 +90,8 @@ const useHook = (
     setUploadingState: setUploading,
     // 文件校验方法
     validateFileComplete: fileValidator.validateFileComplete,
+    onValidationFailed: options.callbacks?.onValidationFailed,
+    onBatchAdd: options.callbacks?.onBatchAdd,
   });
 
   // 重试上传

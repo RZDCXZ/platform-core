@@ -34,7 +34,11 @@ export interface UseUploadListenersOptions {
   /** 从批次项创建文件信息 */
   createFileInfoFromItem: (item: BatchItem) => UploadFileInfo;
   /** 添加文件到列表 */
-  addFileToList: (fileInfo: UploadFileInfo, update?: boolean) => void;
+  addFileToList: (
+    fileInfo: UploadFileInfo,
+    update?: boolean,
+    onAdd?: (addedFileInfo: UploadFileInfo, updatedFiles: UploadFileInfo[]) => void
+  ) => void;
 
   // 文件处理器相关方法
   /** 执行文件处理器 */
@@ -60,14 +64,18 @@ export interface UseUploadListenersOptions {
   ) => void;
   /** 设置文件为错误状态 */
   setError: (fileId: string, error: string) => void;
-  /** 设置文件为校验失败状态 */
-  setValidationFailed: (fileId: string, error: string) => void;
   /** 设置文件为取消状态 */
   setCancelled: (fileId: string, reason?: string) => void;
 
   // 文件校验相关方法
   /** 执行完整文件校验 */
   validateFileComplete: (file: File) => Promise<FileValidationResult>;
+
+  // 回调函数
+  /** 校验失败回调 */
+  onValidationFailed?: (fileInfo: UploadFileInfo, error: string) => void;
+  /** 批量添加完成回调 */
+  onBatchAdd?: (addedFiles: UploadFileInfo[]) => void;
 } /**
  * 上传监听器相关的 Hook
  * 处理所有 @rpldy/uploady 的监听器逻辑
@@ -86,9 +94,10 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
     updateProgress,
     setSuccess,
     setError,
-    setValidationFailed,
     setCancelled,
     validateFileComplete,
+    onValidationFailed,
+    onBatchAdd,
   } = options;
 
   const uploady = useUploady();
@@ -103,6 +112,9 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
     const replaceTargetId = options.userData?.replaceTargetId as string;
     const isReplaceMode = Boolean(replaceTargetId);
     const maxAllowedFiles = maxFiles + (isReplaceMode ? 1 : 0);
+
+    // 用于收集成功添加的文件信息
+    const addedFiles: UploadFileInfo[] = [];
 
     // 辅助函数：检查文件数量限制
     const isWithinFileLimit = (currentValidCount: number): boolean => {
@@ -126,12 +138,21 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
         // 校验失败：标记状态并阻止上传
         validationFailedFilesRef.current.add(fileInfo.id);
         uploady.abort(item.id);
-        setValidationFailed(fileInfo.id, validationResult.error!);
-        return;
-      }
 
-      // 校验通过：添加到文件列表
-      addFileToList(fileInfo, isReplaceMode);
+        // 使用 addFileToList 的回调直接触发校验失败回调
+        addFileToList({
+          ...fileInfo,
+          status: FileUploadStatus.ERROR,
+          error: validationResult.error,
+        }, isReplaceMode, (addedFileInfo) => {
+          onValidationFailed?.(addedFileInfo, validationResult.error!);
+        });
+      } else {
+        // 校验通过，正常添加文件
+        addFileToList(fileInfo, isReplaceMode);
+        // 添加到成功添加的文件列表
+        addedFiles.push(fileInfo);
+      }
     };
 
     // 主处理逻辑：过滤超出限制的文件并处理有效文件
@@ -141,6 +162,7 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
     for (const item of batch.items) {
       // 检查文件数量限制
       if (!isWithinFileLimit(validItemCount)) {
+        console.warn("已达最大文件数量限制，跳过文件：", item.file.name);
         uploady.abort(item.id);
         continue;
       }
@@ -152,6 +174,11 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
 
     // 等待所有文件处理完成
     await Promise.allSettled(processingPromises);
+
+    // 如果有成功添加的文件，触发批量添加回调
+    if (addedFiles.length > 0 && onBatchAdd) {
+      onBatchAdd(addedFiles);
+    }
   });
 
   // 监听批次开始
@@ -312,6 +339,9 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
       replaceTargetId || itemIdMappingRef.current.get(item.id) || item.id;
     const fileInfo = getFileInfo(targetId);
     if (fileInfo) {
+      if (validationFailedFilesRef.current.has(fileInfo.id)) {
+        return;
+      }
       // 清除 ID 映射
       itemIdMappingRef.current.delete(item.id);
 

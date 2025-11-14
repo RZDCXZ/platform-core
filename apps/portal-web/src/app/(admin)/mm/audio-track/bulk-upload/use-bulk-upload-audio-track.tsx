@@ -58,7 +58,6 @@ const useHook = ({ id: _id }: HookProp) => {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 移除 file 和 state 字段
       const { file, state: _state, ...createData } = dto;
       createData.url = fileUrl;
-
       const createResp = await createAudioTrackAction(createData);
       if (createResp.success) {
         updateState(index, AudioTrackCreationState.SUCCESS);
