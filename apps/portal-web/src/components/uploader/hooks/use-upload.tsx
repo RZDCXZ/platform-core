@@ -8,12 +8,9 @@ import { useCallback, useState } from "react";
 import type {
   ExtendedUploadContextState,
   UploadContextOptions,
-  InitialFileInfo,
   UploadFileInfo,
 } from "@/components/uploader/types";
-import { convertToUploadFileInfo } from "@/components/uploader/utils";
 import { createHookedContext } from "@/hooks/create-hooked-context";
-import { getFileExtension } from "@/lib/file/types";
 
 import { useFileManager } from "./use-file-manager";
 import { useFileProcessor } from "./use-file-processor";
@@ -41,7 +38,7 @@ export interface ExtendedUploadContextOptions extends UploadContextOptions {
 const useHook = (
   options: ExtendedUploadContextOptions = {}
 ): ExtendedUploadContextState => {
-  const { validator, maxFiles, maxFileSize, minFileSize, accept, callbacks, processorConfig } = options;
+  const { validator, maxFiles, maxFileSize, minFileSize, accept, processorConfig } = options;
   const uploady = useUploady();
 
   // 上传状态管理
@@ -49,9 +46,7 @@ const useHook = (
 
   // 使用文件管理 Hook（合并了列表管理和状态管理）
   const fileManager = useFileManager({
-    initialFiles: options.initialFiles?.filter(
-      (item): item is InitialFileInfo => typeof item === "object"
-    ),
+    initialFiles: options.initialFiles,
     callbacks: options.callbacks,
     setUploading,
   });
@@ -132,69 +127,6 @@ const useHook = (
     ]
   );
 
-  // 清空文件列表（同时清除上传状态）
-  const clearFiles = useCallback(() => {
-    fileManager.clearFiles();
-    setUploading(false);
-  }, [fileManager, setUploading]);
-
-  // 删除文件（回调已集成到 fileManager.removeFile 中）
-  const removeFileWithCallback = useCallback(
-    (id: string) => {
-      // fileManager.removeFile 已经包含了回调触发逻辑
-      fileManager.removeFile(id);
-    },
-    [fileManager]
-  );
-
-  // 添加文件的方法，支持字符串URL和文件信息对象
-  const addFile = useCallback(
-    (fileData: string | InitialFileInfo, update = false) => {
-      let uploadFileInfo: UploadFileInfo;
-
-      if (update) {
-        // 更新模式：需要获取现有文件信息并合并
-        const fileInfo = typeof fileData === "string" ? { url: fileData } : fileData;
-        const existingFile = fileInfo.id ? fileManager.getFileInfo(fileInfo.id) : undefined;
-
-        if (existingFile) {
-          // 合并现有文件信息和新提供的信息，只更新用户提供的字段
-          uploadFileInfo = {
-            ...existingFile,
-            // 只更新用户明确提供的字段
-            ...(fileInfo.url !== undefined && { url: fileInfo.url }),
-            ...(fileInfo.name !== undefined && {
-              name: fileInfo.name,
-              nameWithoutExtension: fileInfo.nameWithoutExtension || fileInfo.name.replace(/\.[^/.]+$/, ""),
-              extension: fileInfo.extension || getFileExtension(fileInfo.name),
-            }),
-            ...(fileInfo.nameWithoutExtension !== undefined && { nameWithoutExtension: fileInfo.nameWithoutExtension }),
-            ...(fileInfo.extension !== undefined && { extension: fileInfo.extension }),
-            ...(fileInfo.size !== undefined && { size: fileInfo.size }),
-            ...(fileInfo.type !== undefined && { type: fileInfo.type }),
-            ...(fileInfo.error !== undefined && { error: fileInfo.error }),
-            ...(fileInfo.processing !== undefined && { processing: fileInfo.processing }),
-            ...(fileInfo.metadata !== undefined && {
-              metadata: { ...existingFile.metadata, ...fileInfo.metadata }
-            }),
-          };
-        } else {
-          // 如果现有文件不存在，回退到创建新文件
-          uploadFileInfo = convertToUploadFileInfo(fileData, "added");
-        }
-      } else {
-        // 添加模式：直接转换
-        uploadFileInfo = convertToUploadFileInfo(fileData, "added");
-      }
-
-      fileManager.addFile(uploadFileInfo, update);
-
-      // 触发成功回调（URL 添加也视为成功）
-      callbacks?.onSuccess?.(uploadFileInfo);
-    },
-    [fileManager, callbacks]
-  );
-
   // 启动文件替换选择
   const showFileUploadForReplace = useCallback(
     (targetFileId: string) => {
@@ -208,11 +140,11 @@ const useHook = (
   return {
     files: fileManager.files,
     uploading,
-    clearFiles,
-    removeFile: removeFileWithCallback,
+    clearFiles: fileManager.clearFiles,
+    removeFile: fileManager.removeFile,
     retryUpload,
     getFileInfo: fileManager.getFileInfo,
-    addFile,
+    addFileAdvanced: fileManager.addFileAdvanced,
     showFileUploadForReplace,
   };
 };

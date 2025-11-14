@@ -48,8 +48,8 @@ export const UrlInput: React.FC<CustomFileInputProps> = ({
   const { form, handleSubmit, isLoading, resetForm } = useFormDialog({
     schema: urlInputSchema,
     defaultValues: {
-      url: currentFile?.url || "",
-      name: currentFile?.name || "",
+      url: "",
+      name: "",
     },
     deps: [currentFile?.id], // 当文件变化时重置表单
     async onSubmit(data, { close }) {
@@ -106,10 +106,6 @@ export const UrlInput: React.FC<CustomFileInputProps> = ({
       isLoading={isLoading}
       onSubmit={handleSubmit}
       onReset={resetForm}
-      buttonText={{
-        submit: isUpdateMode ? "更新" : "添加",
-        cancel: "取消",
-      }}
     >
       <FormInput
         name="url"

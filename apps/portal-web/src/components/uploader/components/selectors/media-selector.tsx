@@ -155,7 +155,7 @@ export const MediaSelector: React.FC<MediaSelectorProps> = ({
     avatarStyle
   } = useLayout();
   const { showFileUpload } = useUploady();
-  const { addFile } = useUpload();
+  const { addFileAdvanced } = useUpload();
 
   // 当前活跃的自定义输入组件
   const [activeCustomInput, setActiveCustomInput] = React.useState<
@@ -180,7 +180,7 @@ export const MediaSelector: React.FC<MediaSelectorProps> = ({
   const handleFilesChange: FileInputCallback = (files) => {
     // 将文件添加到上传组件的 files 列表
     files.forEach((file) => {
-      addFile(file);
+      addFileAdvanced(file);
     });
     setActiveCustomInput(null);
   };

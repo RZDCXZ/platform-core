@@ -14,6 +14,7 @@ import type {
 import { convertToUploadFileInfo } from "@/components/uploader/utils";
 import { getMimeTypeFromFilename } from "@/lib/file";
 import { getFileNameWithoutExtension } from "@/lib/file/format/filename";
+import { getFileExtension } from "@/lib/file/types";
 
 import type { BatchItem } from "@rpldy/uploady";
 
@@ -21,8 +22,8 @@ import type { BatchItem } from "@rpldy/uploady";
  * 文件管理选项
  */
 export interface UseFileManagerOptions {
-  /** 初始文件列表 */
-  initialFiles?: InitialFileInfo[];
+  /** 初始文件列表 (可以是 URL 字符串数组或文件信息对象数组) */
+  initialFiles?: (string | InitialFileInfo)[];
   /** 回调函数集合 */
   callbacks?: UploadCallbacks;
   /** 设置全局上传状态函数 */
@@ -93,45 +94,162 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
 
   /**
    * 更新文件信息
+   * 支持可选的回调函数来处理更新后的逻辑
    */
   const updateFile = useCallback(
-    (fileId: string, updates: Partial<UploadFileInfo>) => {
-      setFiles((prevFiles) =>
-        prevFiles.map((f) => (f.id === fileId ? { ...f, ...updates } : f))
-      );
+    (
+      fileId: string,
+      updates: Partial<UploadFileInfo>,
+      onUpdate?: (updatedFileInfo: UploadFileInfo, updatedFiles: UploadFileInfo[]) => void
+    ) => {
+      const fileInfo = getFileInfo(fileId);
+      if (!fileInfo) return;
+
+      setFiles((prevFiles) => {
+        const updatedFiles = prevFiles.map((f) =>
+          f.id === fileId ? { ...f, ...updates } : f
+        );
+
+        // 获取更新后的文件信息
+        const updatedFileInfo = {
+          ...fileInfo,
+          ...updates,
+        };
+
+        // 触发回调，让调用者处理自己的逻辑
+        onUpdate?.(updatedFileInfo, updatedFiles);
+
+        return updatedFiles;
+      });
     },
-    []
+    [getFileInfo]
+  );
+
+  /**
+   * 批次检查辅助函数
+   * 检查是否应该触发批次完成回调
+   */
+  const checkAndTriggerBatchComplete = useCallback(
+    (updatedFiles: UploadFileInfo[]) => {
+      const hasUploading = updatedFiles.some((f) => f.status === FileUploadStatus.UPLOADING);
+      const hasProcessing = updatedFiles.some(
+        (f) => f.status === FileUploadStatus.PENDING ||
+               f.status === FileUploadStatus.UPLOADED_PENDING_PROCESS ||
+               f.status === FileUploadStatus.PROCESSING
+      );
+
+      // 如果没有上传中或处理中的文件，触发批次完成
+      if (!hasUploading && !hasProcessing) {
+        setTimeout(() => {
+          setGlobalUploading?.(false);
+
+          // 获取所有成功的文件并触发批次成功回调
+          const successResults = updatedFiles.filter((f) => f.status === FileUploadStatus.SUCCESS);
+          if (successResults.length > 0) {
+            callbacks?.onBatchSuccess?.(successResults);
+          }
+        }, 10);
+      }
+    },
+    [setGlobalUploading, callbacks]
   );
 
   /**
    * 添加文件到列表
+   * 支持可选的回调函数来处理添加后的逻辑
    */
   const addFile = useCallback(
-    (fileInfo: UploadFileInfo, replace = false) => {
+    (
+      fileInfo: UploadFileInfo,
+      replace = false,
+      onAdd?: (addedFileInfo: UploadFileInfo, updatedFiles: UploadFileInfo[]) => void
+    ) => {
       setFiles((prevFiles) => {
         const existingIndex = prevFiles.findIndex((f) => f.id === fileInfo.id);
+        let updatedFiles: UploadFileInfo[];
 
         if (existingIndex !== -1) {
           // 文件已存在
           if (replace) {
             // 替换现有文件信息
-            const newFiles = [...prevFiles];
-            newFiles[existingIndex] = fileInfo;
-            return newFiles;
+            updatedFiles = [...prevFiles];
+            updatedFiles[existingIndex] = fileInfo;
           } else {
             // 不替换，保持原样
-            return prevFiles;
+            updatedFiles = prevFiles;
           }
         } else {
           // 文件不存在，直接添加
-          return [...prevFiles, fileInfo];
+          updatedFiles = [...prevFiles, fileInfo];
         }
-      });
 
-      // 触发添加回调
-      callbacks?.onAdd?.(fileInfo);
+        // 触发回调，让调用者处理自己的逻辑
+        onAdd?.(fileInfo, updatedFiles);
+
+        // 触发默认的添加回调
+        callbacks?.onAdd?.(fileInfo);
+
+        return updatedFiles;
+      });
     },
     [callbacks]
+  );
+
+  /**
+   * 高级添加文件方法，支持字符串URL和文件信息对象
+   * 这个方法提供了更丰富的功能，包括更新模式和自动转换
+   */
+  const addFileAdvanced = useCallback(
+    (fileData: string | InitialFileInfo, update = false) => {
+      let uploadFileInfo: UploadFileInfo;
+
+      if (update) {
+        // 更新模式：需要获取现有文件信息并合并
+        const fileInfo = typeof fileData === "string" ? { url: fileData } : fileData;
+        const existingFile = fileInfo.id ? getFileInfo(fileInfo.id) : undefined;
+
+        if (existingFile) {
+          // 合并现有文件信息和新提供的信息，只更新用户提供的字段
+          uploadFileInfo = {
+            ...existingFile,
+            // 只更新用户明确提供的字段
+            ...(fileInfo.url !== undefined && { url: fileInfo.url }),
+            ...(fileInfo.name !== undefined && {
+              name: fileInfo.name,
+              nameWithoutExtension: fileInfo.nameWithoutExtension || fileInfo.name.replace(/\.[^/.]+$/, ""),
+              extension: fileInfo.extension || getFileExtension(fileInfo.name),
+            }),
+            ...(fileInfo.nameWithoutExtension !== undefined && { nameWithoutExtension: fileInfo.nameWithoutExtension }),
+            ...(fileInfo.extension !== undefined && { extension: fileInfo.extension }),
+            ...(fileInfo.size !== undefined && { size: fileInfo.size }),
+            ...(fileInfo.type !== undefined && { type: fileInfo.type }),
+            ...(fileInfo.error !== undefined && { error: fileInfo.error }),
+            ...(fileInfo.processing !== undefined && { processing: fileInfo.processing }),
+            ...(fileInfo.metadata !== undefined && {
+              metadata: { ...existingFile.metadata, ...fileInfo.metadata }
+            }),
+          };
+        } else {
+          // 如果现有文件不存在，回退到创建新文件
+          uploadFileInfo = convertToUploadFileInfo(fileData, "added");
+        }
+      } else {
+        // 添加模式：直接转换
+        uploadFileInfo = convertToUploadFileInfo(fileData, "added");
+      }
+
+      // 使用基础的 addFile 方法，并在回调中处理成功逻辑
+      addFile(uploadFileInfo, update, (addedFileInfo, updatedFiles) => {
+        // 触发成功回调（URL 添加也视为成功）
+        callbacks?.onSuccess?.(addedFileInfo);
+
+        // 检查并触发批次完成回调
+        checkAndTriggerBatchComplete(updatedFiles);
+      });
+
+      return uploadFileInfo;
+    },
+    [addFile, callbacks, getFileInfo, checkAndTriggerBatchComplete]
   );
 
   /**
@@ -155,32 +273,8 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
    */
   const clearFiles = useCallback(() => {
     setFiles([]);
-  }, []);
-
-  /**
-   * 获取成功的文件
-   */
-  const getSuccessFiles = useCallback(() => {
-    return files.filter((f) => f.status === FileUploadStatus.SUCCESS);
-  }, [files]);
-
-  /**
-   * 检查是否有上传中的文件
-   */
-  const hasUploadingFiles = useCallback(() => {
-    return files.some((f) => f.status === FileUploadStatus.UPLOADING);
-  }, [files]);
-
-  /**
-   * 检查是否有处理中的文件
-   */
-  const hasProcessingFiles = useCallback(() => {
-    return files.some(
-      (f) => f.status === FileUploadStatus.PENDING ||
-             f.status === FileUploadStatus.UPLOADED_PENDING_PROCESS ||
-             f.status === FileUploadStatus.PROCESSING
-    );
-  }, [files]);
+    setGlobalUploading?.(false);
+  }, [setGlobalUploading]);
 
   // =================== 状态管理方法 ===================
 
@@ -189,15 +283,12 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
    */
   const setFileUploading = useCallback(
     (fileId: string) => {
-      const fileInfo = getFileInfo(fileId);
-      if (fileInfo) {
-        updateFile(fileId, {
-          status: FileUploadStatus.UPLOADING,
-          progress: 0,
-        });
-      }
+      updateFile(fileId, {
+        status: FileUploadStatus.UPLOADING,
+        progress: 0,
+      });
     },
-    [updateFile, getFileInfo]
+    [updateFile]
   );
 
   /**
@@ -205,12 +296,9 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
    */
   const updateProgress = useCallback(
     (fileId: string, progress: number) => {
-      const fileInfo = getFileInfo(fileId);
-      if (!fileInfo) return;
-
       updateFile(fileId, { progress });
     },
-    [updateFile, getFileInfo]
+    [updateFile]
   );
 
   /**
@@ -236,30 +324,16 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
         };
       }
 
-      updateFile(fileId, updates);
-
-      if (shouldCallback) {
-        // 获取更新后的文件信息并触发成功回调
-        const updatedFileInfo = {
-          ...fileInfo,
-          ...updates,
-        };
+      // 使用统一的更新函数
+      updateFile(fileId, updates, shouldCallback ? (updatedFileInfo, updatedFiles) => {
+        // 触发成功回调
         callbacks?.onSuccess?.(updatedFileInfo);
-        // 检查并触发批次完成回调
-        setTimeout(() => {
-          if (!hasUploadingFiles() && !hasProcessingFiles()) {
-            setGlobalUploading?.(false);
 
-            // 获取所有成功的文件并触发批次成功回调
-            const successResults = getSuccessFiles();
-            if (successResults.length > 0) {
-              callbacks?.onBatchSuccess?.(successResults);
-            }
-          }
-        }, 10);
-      }
+        // 检查并触发批次完成
+        checkAndTriggerBatchComplete(updatedFiles);
+      } : undefined);
     },
-    [updateFile, getFileInfo, callbacks, hasUploadingFiles, hasProcessingFiles, setGlobalUploading, getSuccessFiles]
+    [getFileInfo, updateFile, callbacks, checkAndTriggerBatchComplete]
   );
 
   /**
@@ -267,15 +341,12 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
    */
   const setError = useCallback(
     (fileId: string, error: string) => {
-      const fileInfo = getFileInfo(fileId);
-      if (!fileInfo) return;
-
       updateFile(fileId, {
         status: FileUploadStatus.ERROR,
         error,
       });
     },
-    [updateFile, getFileInfo]
+    [updateFile]
   );
 
   /**
@@ -304,15 +375,12 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
    */
   const setCancelled = useCallback(
     (fileId: string, reason = "用户取消") => {
-      const fileInfo = getFileInfo(fileId);
-      if (!fileInfo) return;
-
       updateFile(fileId, {
         status: FileUploadStatus.CANCELLED,
         error: reason,
       });
     },
-    [updateFile, getFileInfo]
+    [updateFile]
   );
 
   /**
@@ -320,22 +388,15 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
    */
   const setValidationFailed = useCallback(
     (fileId: string, error: string) => {
-      const fileInfo = getFileInfo(fileId);
-      if (!fileInfo) return;
-
       updateFile(fileId, {
         status: FileUploadStatus.ERROR,
         error,
+      }, (updatedFileInfo) => {
+        // 触发校验失败回调
+        callbacks?.onValidationFailed?.(updatedFileInfo, error);
       });
-
-      // 触发校验失败回调
-      callbacks?.onValidationFailed?.({
-        ...fileInfo,
-        status: FileUploadStatus.ERROR,
-        error,
-      }, error);
     },
-    [updateFile, getFileInfo, callbacks]
+    [updateFile, callbacks]
   );
 
   return {
@@ -344,20 +405,17 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
 
     // 查询操作
     getFileInfo,
-    getSuccessFiles,
-
-    // 状态检查
-    hasUploadingFiles,
-    hasProcessingFiles,
 
     // CRUD 操作
-    updateFile,
+    updateFile, // 统一的文件状态更新函数，支持可选回调
     addFile,
+    addFileAdvanced, // 新增的高级添加方法
     removeFile,
     clearFiles,
 
     // 工具方法
     createFileInfoFromItem,
+    checkAndTriggerBatchComplete, // 批次检查辅助函数
 
     // 状态管理方法
     setFileUploading,

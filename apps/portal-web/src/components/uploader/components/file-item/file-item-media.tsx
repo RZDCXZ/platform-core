@@ -163,7 +163,7 @@ const EditDropdownMenu: React.FC<{
   children: React.ReactNode;
 }> = ({ fileId, onSelectFile, onRemoveFile, children }) => {
   const { itemCustomInputs } = useLayout();
-  const { addFile, getFileInfo } = useUpload();
+  const { addFileAdvanced, getFileInfo } = useUpload();
 
   // 当前活跃的自定义输入组件
   const [activeCustomInput, setActiveCustomInput] = React.useState<
@@ -183,7 +183,7 @@ const EditDropdownMenu: React.FC<{
           ? { url: file, id: fileId }
           : { ...file, id: fileId };
 
-        addFile(fileWithId, true); // 使用 update=true 来更新现有文件
+        addFileAdvanced(fileWithId, true); // 使用 update=true 来更新现有文件
       });
     }
     setActiveCustomInput(null);
