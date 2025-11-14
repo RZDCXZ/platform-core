@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
 import { FileTypeAlias } from "@/components/uploader/types";
+import { PresetLabelKey } from "@/features";
 import { useToast } from "@/hooks/use-toast";
 
 import { portalAppEditSchema, PortalAppEditSchemaType } from "./schema";
@@ -98,8 +99,10 @@ export function CreateAppModal() {
                   }}
                   name="icon"
                   enableResourcePicker
+                  syncResource
                   resourcePickerConfig={{
-                    allowedTypes: ["image"],
+                    allowedTypes: ["image", "gif"],
+                    presetLabelKeys: [PresetLabelKey.PORTAL_APP_ICON]
                   }}
                 />
                 <FormInput

@@ -34,14 +34,15 @@ export function convertToUploadFileInfo(
   return {
     id: fileId,
     name: fileName,
-    nameWithoutExtension: fileName.replace(/\.[^/.]+$/, ""),
-    extension: getFileExtension(fileName),
+    nameWithoutExtension: fileInfo.nameWithoutExtension || fileName.replace(/\.[^/.]+$/, ""),
+    extension: fileInfo.extension || getFileExtension(fileName),
     size: fileInfo.size || 0,
     type: fileInfo.type || getMimeTypeFromFilename(fileName),
     status: FileUploadStatus.SUCCESS,
     progress: 100,
     file: null, // 通过URL添加的文件没有原始 File 对象
     url: fileInfo.url,
+    metadata: fileInfo.metadata || {}
   };
 }
 

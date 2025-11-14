@@ -10,3 +10,5 @@ export interface MediaAssets {
   riv?: Asset;
   gif?: Asset;
 }
+
+export type MediaAssetResourceType = "image" | "mp4" | "riv" | "gif";

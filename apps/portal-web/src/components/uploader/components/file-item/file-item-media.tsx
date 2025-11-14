@@ -20,14 +20,14 @@ import { Progress } from "@/components/ui/progress";
 import { useLayout } from "@/components/uploader/hooks/use-layout";
 import { useUpload } from "@/components/uploader/hooks/use-upload";
 import { FileUploadStatus } from "@/components/uploader/types";
-import type { AddFileCallback, FileItemMediaConfig } from "@/components/uploader/types";
+import type { FileInputCallback, FileItemMediaConfig } from "@/components/uploader/types";
 import { cn } from "@/lib/utils";
 
 /**
  * 预定义尺寸映射
  */
 const SIZE_CLASSES = {
-  xs: "h-12 w-12",
+  xs: "h-11 w-11",
   sm: "h-16 w-16",
   default: "h-24 w-24",
   lg: "h-32 w-32",
@@ -149,7 +149,7 @@ const UploadProgressOverlay: React.FC<{ progress: number }> = ({
 const ProcessingProgressOverlay: React.FC = () => (
   <div className="absolute inset-0 bg-black/70 flex flex-col items-center justify-center">
     {/* Lucide React Loading 图标 */}
-    <Loader2 className="w-8 h-8 text-white animate-spin mb-2" />
+    <Loader2 className="w-6 h-6 text-white animate-spin" />
   </div>
 );
 
@@ -162,8 +162,8 @@ const EditDropdownMenu: React.FC<{
   onRemoveFile: () => void;
   children: React.ReactNode;
 }> = ({ fileId, onSelectFile, onRemoveFile, children }) => {
-  const { customInputs } = useLayout();
-  const { addFile } = useUpload();
+  const { itemCustomInputs } = useLayout();
+  const { addFileAdvanced, getFileInfo } = useUpload();
 
   // 当前活跃的自定义输入组件
   const [activeCustomInput, setActiveCustomInput] = React.useState<
@@ -175,7 +175,7 @@ const EditDropdownMenu: React.FC<{
   };
 
   // 替换文件的回调 - 这里是替换而不是添加
-  const handleAddFiles: AddFileCallback = (files) => {
+  const handleFilesChange: FileInputCallback = (files) => {
     if (files.length > 0) {
       // 为新文件使用当前文件的 ID，实现替换
       files.forEach((file) => {
@@ -183,7 +183,7 @@ const EditDropdownMenu: React.FC<{
           ? { url: file, id: fileId }
           : { ...file, id: fileId };
 
-        addFile(fileWithId, true); // 使用 replace=true 来替换现有文件
+        addFileAdvanced(fileWithId, true); // 使用 update=true 来更新现有文件
       });
     }
     setActiveCustomInput(null);
@@ -193,8 +193,14 @@ const EditDropdownMenu: React.FC<{
     setActiveCustomInput(null);
   };
 
+  // 获取当前文件信息
+  const currentFile = getFileInfo(fileId);
+  const currentFileWithId = currentFile
+    ? { ...currentFile, id: fileId }
+    : undefined;
+
   // 获取当前活跃的自定义输入组件配置
-  const activeInputConfig = customInputs.find(
+  const activeInputConfig = itemCustomInputs.find(
     (input) => input.key === activeCustomInput,
   );
   const ActiveCustomComponent = activeInputConfig?.component;
@@ -214,7 +220,7 @@ const EditDropdownMenu: React.FC<{
             文件
           </DropdownMenuItem>
           {/* 自定义输入组件菜单项 - 在文件和删除之间 */}
-          {customInputs.map((inputConfig) => (
+          {itemCustomInputs.map((inputConfig) => (
             <DropdownMenuItem
               key={inputConfig.key}
               onClick={() => handleCustomInput(inputConfig.key)}
@@ -239,8 +245,10 @@ const EditDropdownMenu: React.FC<{
       {/* 自定义文件输入组件渲染 */}
       {activeCustomInput && ActiveCustomComponent && (
         <ActiveCustomComponent
-          onAddFiles={handleAddFiles}
+          onFilesChange={handleFilesChange}
+          currentFile={currentFileWithId}
           onClose={handleCloseCustomInput}
+          mode="update"
         />
       )}
     </>
@@ -306,7 +314,7 @@ export const FileItemMedia: React.FC<FileItemMediaProps> = ({
       onSelectFile={handleSelectFile}
       onRemoveFile={handleRemoveFile}
     >
-      <Edit3 className="h-5 w-5 text-white hover:scale-110 transition-transform duration-200" />
+      <Edit3 className="h-4 w-4 text-white hover:scale-110 transition-transform duration-200" />
     </EditDropdownMenu>
   );
 
@@ -337,7 +345,8 @@ export const FileItemMedia: React.FC<FileItemMediaProps> = ({
           "border-red-300 bg-red-50 dark:border-red-700 dark:bg-red-950/20",
         status === FileUploadStatus.UPLOADING &&
           "border-blue-300 bg-blue-50 dark:border-blue-700 dark:bg-blue-950/20",
-        (status === FileUploadStatus.PROCESSING || status === FileUploadStatus.UPLOADED_PENDING_PROCESS) &&
+        (status === FileUploadStatus.PROCESSING ||
+         status === FileUploadStatus.UPLOADED_PENDING_PROCESS) &&
           "border-orange-300 bg-orange-50 dark:border-orange-700 dark:bg-orange-950/20"
       )}>
         <div className="relative w-full h-full">
@@ -364,7 +373,7 @@ export const FileItemMedia: React.FC<FileItemMediaProps> = ({
             size={undefined} // 使用容器的完整尺寸
             rounded={layoutAvatarStyle ? "full" : fileItemMediaConfig.borderRadius}
             objectFit="cover"
-            enablePreview={!readonly}
+            // enablePreview={!readonly}
             buttons={customButtons}
             className="w-full h-full"
           />

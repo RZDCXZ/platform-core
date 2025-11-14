@@ -108,6 +108,20 @@ const useHook = (config: ExtendedLayoutConfig = {}): LayoutState => {
     return customInputs;
   }, [customInputs]);
 
+  // 为选择器过滤的 customInputs（location 为 "selector" 或 "both"）
+  const selectorCustomInputs: CustomInputConfig[] = useMemo(() => {
+    return mergedCustomInputs.filter(
+      (input) => !input.location || input.location === "selector" || input.location === "both"
+    );
+  }, [mergedCustomInputs]);
+
+  // 为文件项过滤的 customInputs（location 为 "item" 或 "both"）
+  const itemCustomInputs: CustomInputConfig[] = useMemo(() => {
+    return mergedCustomInputs.filter(
+      (input) => !input.location || input.location === "item" || input.location === "both"
+    );
+  }, [mergedCustomInputs]);
+
   // 是否显示选择器（只读模式下不显示）
   const showSelector = useMemo(() => {
     return !readonly && files.length < maxFiles;
@@ -122,7 +136,9 @@ const useHook = (config: ExtendedLayoutConfig = {}): LayoutState => {
     fileListTextConfig: mergedFileListTextConfig,
     fileListMediaConfig: mergedFileListMediaConfig,
     fileItemMediaConfig: mergedFileItemMediaConfig,
-    customInputs: mergedCustomInputs,
+    customInputs: mergedCustomInputs, // 保留原有的完整列表以向后兼容
+    selectorCustomInputs, // 用于选择器的自定义输入
+    itemCustomInputs, // 用于文件项的自定义输入
     showSelector,
     multiple,
     avatarStyle,

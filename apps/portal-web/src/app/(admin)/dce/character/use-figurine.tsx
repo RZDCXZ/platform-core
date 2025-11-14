@@ -72,7 +72,6 @@ const useHook = () => {
   }) => {
     setIsLoading(true);
     const figurine = figurines[rowIndex];
-
     try {
       const response = await updateFigurineAction(figurine.id, {
         ...(columnId && { [columnId]: value }),

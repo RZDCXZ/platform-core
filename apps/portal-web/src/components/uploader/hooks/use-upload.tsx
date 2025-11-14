@@ -3,22 +3,18 @@
  */
 
 import { useUploady } from "@rpldy/uploady";
-import { useCallback, useState, useRef } from "react";
+import { useCallback, useState } from "react";
 
 import type {
   ExtendedUploadContextState,
   UploadContextOptions,
-  InitialFileInfo,
-  UploadResult,
+  UploadFileInfo,
 } from "@/components/uploader/types";
-import {
-  validateFile,
-  validateBuiltinRules,
-  convertToUploadFileInfo,
-} from "@/components/uploader/utils";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 
-import { useFileManagement } from "./use-file-management";
+import { useFileManager } from "./use-file-manager";
+import { useFileProcessor } from "./use-file-processor";
+import { useFileValidator } from "./use-file-validator";
 import { useUploadListeners } from "./use-upload-listeners";
 
 /**
@@ -42,65 +38,76 @@ export interface ExtendedUploadContextOptions extends UploadContextOptions {
 const useHook = (
   options: ExtendedUploadContextOptions = {}
 ): ExtendedUploadContextState => {
-  const { validator, maxFileSize, minFileSize, accept, callbacks } = options;
+  const { validator, maxFiles, maxFileSize, minFileSize, accept, processorConfig } = options;
   const uploady = useUploady();
-
-  // 替换目标文件ID状态 - 用于标记当前操作是替换哪个文件
-  const [replaceTargetId, setReplaceTargetId] = useState<string | null>(null);
 
   // 上传状态管理
   const [uploading, setUploading] = useState(false);
 
-  // 用于映射 BatchItem.id 到替换目标ID的映射表
-  const itemIdToReplaceIdRef = useRef<Map<string, string>>(new Map());
+  // 使用文件管理 Hook（合并了列表管理和状态管理）
+  const fileManager = useFileManager({
+    initialFiles: options.initialFiles,
+    callbacks: options.callbacks,
+    setUploading,
+  });
 
-  // 使用文件管理 Hook
-  const fileManagement = useFileManagement(options, itemIdToReplaceIdRef, setUploading);
+  // 使用文件校验 Hook
+  const fileValidator = useFileValidator({
+    validator,
+    maxFileSize,
+    minFileSize,
+    accept,
+  });
 
-  // 使用上传监听器 Hook
-  useUploadListeners(
-    options,
-    fileManagement,
-    replaceTargetId,
-    setReplaceTargetId,
-    itemIdToReplaceIdRef,
-    setUploading
-  );
+  // 直接使用文件处理器 Hook
+  const fileProcessor = useFileProcessor({
+    config: processorConfig,
+    enabled: !!processorConfig,
+    setProcessing: fileManager.setProcessing,
+    setSuccess: fileManager.setSuccess,
+    setError: fileManager.setError,
+    updateFile: fileManager.updateFile,
+  });
+
+    // 使用上传监听器 Hook
+  useUploadListeners({
+    maxFiles,
+    // 文件管理方法
+    files: fileManager.files,
+    getFileInfo: fileManager.getFileInfo,
+    createFileInfoFromItem: fileManager.createFileInfoFromItem,
+    addFileToList: fileManager.addFile,
+    // 文件状态管理方法
+    setSuccess: fileManager.setSuccess,
+    setError: fileManager.setError,
+    setFileUploading: fileManager.setFileUploading,
+    updateProgress: fileManager.updateProgress,
+    setCancelled: fileManager.setCancelled,
+    // 文件处理器方法
+    executeFileProcessors: fileProcessor.executeFileProcessors,
+    hasProcessors: fileProcessor.hasProcessors,
+    // 上传状态管理
+    setUploadingState: setUploading,
+    // 文件校验方法
+    validateFileComplete: fileValidator.validateFileComplete,
+    onValidationFailed: options.callbacks?.onValidationFailed,
+    onBatchAdd: options.callbacks?.onBatchAdd,
+  });
 
   // 重试上传
   const retryUpload = useCallback(
     (id: string) => {
-      const fileInfo = fileManagement.getFileInfo(id);
+      const fileInfo = fileManager.getFileInfo(id);
       if (fileInfo && fileInfo.file && uploady) {
         const file = fileInfo.file;
 
-        // 首先执行内置校验（如果有相关配置）
-        if (
-          maxFileSize !== undefined ||
-          minFileSize !== undefined ||
-          accept
-        ) {
-          const builtinResult = validateBuiltinRules(file, {
-            maxSize: maxFileSize,
-            minSize: minFileSize,
-            accept,
-          });
-          if (!builtinResult.valid) {
-            // 内置校验失败，更新错误信息
-            fileManagement.updateFileStatus(id, {
-              error: builtinResult.error,
-            });
-            callbacks?.onValidationFailed?.(fileInfo, builtinResult.error!);
-            return;
-          }
-        }
-
-        // 然后执行自定义校验
-        validateFile(file, validator).then((validationResult) => {
+        // 使用新的校验 Hook 执行完整校验
+        fileValidator.validateFileComplete(file).then((validationResult) => {
           if (validationResult.valid) {
             // 重置文件状态
-            fileManagement.updateFileStatus(id, {
-              status: fileManagement.files.find((f) => f.id === id)?.status,
+            const currentFile = fileManager.files.find((f: UploadFileInfo) => f.id === id);
+            fileManager.updateFile(id, {
+              status: currentFile?.status,
               progress: 0,
               error: undefined,
             });
@@ -108,86 +115,37 @@ const useHook = (
             // 使用 uploady 重新上传文件
             uploady.upload([fileInfo.file!]);
           } else {
-            // 自定义校验仍然失败，更新错误信息
-            fileManagement.updateFileStatus(id, {
-              error: validationResult.error,
-            });
-            callbacks?.onValidationFailed?.(
-              fileInfo,
-              validationResult.error!
-            );
+            // 校验失败，使用统一的校验失败方法
+            fileManager.setValidationFailed(id, validationResult.error!);
           }
         });
       }
     },
     [
-      fileManagement,
+      fileManager,
       uploady,
-      validator,
-      maxFileSize,
-      minFileSize,
-      accept,
-      callbacks,
+      fileValidator,
     ]
-  );
-
-  // 清空文件列表（同时清除上传状态）
-  const clearFiles = useCallback(() => {
-    fileManagement.clearFiles();
-    setUploading(false);
-  }, [fileManagement, setUploading]);
-
-  // 带回调的删除文件
-  const removeFileWithCallback = useCallback(
-    (id: string) => {
-      const fileInfo = fileManagement.getFileInfo(id);
-      if (fileInfo) {
-        // 调用删除回调
-        callbacks?.onRemove?.(fileInfo);
-      }
-      // 执行实际删除
-      fileManagement.removeFile(id);
-    },
-    [fileManagement, callbacks]
-  );
-
-  // 添加URL文件的方法，支持字符串URL和文件信息对象
-  const addUrlFile = useCallback(
-    (fileData: string | InitialFileInfo, replace = false) => {
-      const uploadFileInfo = convertToUploadFileInfo(fileData, "added");
-      fileManagement.addFile(uploadFileInfo, replace);
-
-      // 触发专门的 URL 添加回调，传递 UploadResult 格式数据
-      const uploadResult: UploadResult = {
-        id: uploadFileInfo.id,
-        success: true,
-        url: uploadFileInfo.url,
-        name: uploadFileInfo.name,
-      };
-      callbacks?.onUrlAdd?.(uploadResult);
-    },
-    [fileManagement, callbacks]
   );
 
   // 启动文件替换选择
   const showFileUploadForReplace = useCallback(
     (targetFileId: string) => {
-      setReplaceTargetId(targetFileId);
       if (uploady) {
-        uploady.showFileUpload();
+        uploady.showFileUpload({ userData: { replaceTargetId: targetFileId },  });
       }
     },
-    [uploady, setReplaceTargetId]
+    [uploady]
   );
 
   return {
-    files: fileManagement.files,
+    files: fileManager.files,
     uploading,
-    clearFiles,
-    removeFile: removeFileWithCallback,
+    clearFiles: fileManager.clearFiles,
+    removeFile: fileManager.removeFile,
     retryUpload,
-    getFileInfo: fileManagement.getFileInfo,
-    addFile: addUrlFile, // 重命名为更明确的函数名
+    getFileInfo: fileManager.getFileInfo,
+    addFileAdvanced: fileManager.addFileAdvanced,
     showFileUploadForReplace,
   };
 };

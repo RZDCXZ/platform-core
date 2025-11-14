@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useLayout } from "@/components/uploader/hooks/use-layout";
 import { useUpload } from "@/components/uploader/hooks/use-upload";
-import type { AddFileCallback, MediaSelectorConfig } from "@/components/uploader/types";
+import type { FileInputCallback, MediaSelectorConfig } from "@/components/uploader/types";
 import { cn } from "@/lib/utils";
 
 /**
@@ -151,11 +151,11 @@ export const MediaSelector: React.FC<MediaSelectorProps> = ({
   const {
     mediaSelectorConfig,
     showSelector,
-    customInputs,
+    selectorCustomInputs,
     avatarStyle
   } = useLayout();
   const { showFileUpload } = useUploady();
-  const { addFile } = useUpload();
+  const { addFileAdvanced } = useUpload();
 
   // 当前活跃的自定义输入组件
   const [activeCustomInput, setActiveCustomInput] = React.useState<
@@ -177,10 +177,10 @@ export const MediaSelector: React.FC<MediaSelectorProps> = ({
   };
 
   // 添加文件的回调
-  const handleAddFiles: AddFileCallback = (files) => {
+  const handleFilesChange: FileInputCallback = (files) => {
     // 将文件添加到上传组件的 files 列表
     files.forEach((file) => {
-      addFile(file);
+      addFileAdvanced(file);
     });
     setActiveCustomInput(null);
   };
@@ -190,7 +190,7 @@ export const MediaSelector: React.FC<MediaSelectorProps> = ({
   };
 
   // 获取当前活跃的自定义输入组件配置
-  const activeInputConfig = customInputs.find(
+  const activeInputConfig = selectorCustomInputs.find(
     (input) => input.key === activeCustomInput,
   );
   const ActiveCustomComponent = activeInputConfig?.component;
@@ -218,7 +218,7 @@ export const MediaSelector: React.FC<MediaSelectorProps> = ({
               </DropdownMenuItem>
 
               {/* 自定义输入组件菜单项 */}
-              {customInputs.map((inputConfig) => (
+              {selectorCustomInputs.map((inputConfig) => (
                 <DropdownMenuItem
                   key={inputConfig.key}
                   onClick={() => handleCustomInput(inputConfig.key)}
@@ -236,8 +236,9 @@ export const MediaSelector: React.FC<MediaSelectorProps> = ({
       {/* 自定义文件输入组件渲染 */}
       {activeCustomInput && ActiveCustomComponent && (
         <ActiveCustomComponent
-          onAddFiles={handleAddFiles}
+          onFilesChange={handleFilesChange}
           onClose={handleCloseCustomInput}
+          mode="add"
         />
       )}
     </>

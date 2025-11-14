@@ -67,6 +67,7 @@ export const DEFAULT_URL_INPUT_CONFIG = {
   label: "URL",
   icon: <Link className="h-4 w-4" />,
   component: UrlInput,
+  location: "both" as const,
 };
 
 /**
@@ -91,7 +92,6 @@ export const DEFAULT_FILE_LIST_MEDIA_CONFIG: Required<
 > & {
   emptyStateContent: React.ReactNode;
 } = {
-  columns: 4,
   gap: "md" as const,
   showEmptyState: false,
   emptyStateText: "暂无文件",

@@ -72,12 +72,33 @@ export function FormDialog({
     onOpenChange(newOpen);
   };
 
+  // 处理提交函数
+  const handleSubmit = async (e?: React.BaseSyntheticEvent) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    await onSubmit(e);
+  };
+
+  // 处理键盘事件
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      e.stopPropagation();
+      void handleSubmit();
+    }
+  };
+
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className={cn(
-        DIALOG_STYLES.content,
-        classNames?.content
-      )}>
+      <DialogContent
+        className={cn(
+          DIALOG_STYLES.content,
+          classNames?.content
+        )}
+        onKeyDown={handleKeyDown}
+      >
         <DialogHeader className={cn(
           DIALOG_STYLES.header,
           classNames?.header
@@ -86,7 +107,7 @@ export function FormDialog({
         </DialogHeader>
 
         <Form {...form}>
-          <form onSubmit={onSubmit} className="contents">
+          <form onSubmit={handleSubmit} className="contents">
             <DialogBody className={cn(
               DIALOG_STYLES.formBody,
               classNames?.body
@@ -102,7 +123,8 @@ export function FormDialog({
                 color="primary"
                 disabled={isLoading}
                 size="sm"
-                type="submit"
+                type="button"
+                onClick={handleSubmit}
                 className="gap-1.5 rounded-lg text-xs"
               >
                 {isLoading ? (

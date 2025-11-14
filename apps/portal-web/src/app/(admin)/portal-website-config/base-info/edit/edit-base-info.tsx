@@ -93,9 +93,6 @@ export function EditPortalBaseInfo({ baseInfo }: HookProp) {
                   fileItemMedia: {
                     className: "w-[320px] h-[106px]",
                   },
-                  fileListMedia: {
-                    columns: 1,
-                  },
                 },
                 selectorConfigs: {
                   media: {

@@ -35,7 +35,7 @@ export const HoverButtons: React.FC<HoverButtonsProps> = ({
               onClick={button.onClick}
               title={button.title}
             >
-              <IconComponent className="h-5 w-5 text-white transition-transform duration-200 hover:scale-110" />
+              <IconComponent className="h-4 w-4 text-white transition-transform duration-200 hover:scale-110" />
             </button>
           );
         })}

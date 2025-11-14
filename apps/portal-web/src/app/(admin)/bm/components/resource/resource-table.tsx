@@ -12,9 +12,9 @@ export function ResourceTable() {
   const columns = useResourceColumns({ archived });
 
   return (
-    <div className="flex-1 overflow-auto px-4">
+    <div className="h-full overflow-auto px-4 pb-4">
       <ControlledDataTable
-        className="bg-card border-border h-full rounded-lg border-[0.5px]"
+        className="bg-card border-border rounded-lg border-[0.5px]"
         columns={columns}
         data={data}
         tableScroll={false}

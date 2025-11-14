@@ -66,6 +66,22 @@ export enum FileTypeAlias {
 export type AcceptType = string | FileTypeAlias | (string | FileTypeAlias)[];
 
 /**
+ * 文件处理信息
+ */
+export interface FileProcessingInfo {
+  /** 文件处理进度 (0-100) */
+  progress?: number;
+  /** 当前正在执行的处理器名称 */
+  currentProcessor?: string;
+  /** 处理器执行状态 */
+  status?: "idle" | "processing" | "completed" | "error";
+  /** 处理器执行消息 */
+  message?: string;
+  /** 处理器执行结果数据 */
+  data?: Record<string, unknown>;
+}
+
+/**
  * 上传文件信息
  */
 export interface UploadFileInfo {
@@ -91,52 +107,30 @@ export interface UploadFileInfo {
   error?: string;
   /** 上传结果 URL */
   url?: string;
-  /** 文件处理进度 (0-100) */
-  processingProgress?: number;
-  /** 当前正在执行的处理器名称 */
-  currentProcessor?: string;
-  /** 处理器执行状态 */
-  processingStatus?: "idle" | "processing" | "completed" | "error";
-  /** 处理器执行消息 */
-  processingMessage?: string;
-  /** 处理器执行结果数据 */
-  processingData?: Record<string, unknown>;
-}
-
-/**
- * 上传结果
- */
-export interface UploadResult {
-  /** 文件唯一标识 */
-  id: string;
-  /** 是否成功 */
-  success: boolean;
-  /** 上传结果 URL */
-  url?: string;
-  /** 文件名 */
-  name?: string;
-  /** 错误信息 */
-  error?: string;
-  /** 处理器执行结果数据 */
-  processingData?: Record<string, unknown>;
-  /** 原始响应数据 */
-  response?: unknown;
+  /** 文件处理信息 */
+  processing?: FileProcessingInfo;
+  /** 额外数据 */
+  metadata?: Record<string, unknown>;
 }
 
 /**
  * 初始文件信息 (基于已上传的文件 URL)
- * 可以是完整的文件信息对象，也可以是简单的 URL 字符串
+ * 继承自 UploadFileInfo，但部分属性为可选或重写类型
  */
-export interface InitialFileInfo {
-  /** 文件唯一标识 */
+export interface InitialFileInfo extends Omit<UploadFileInfo, "file" | "status" | "progress" | "id" | "name" | "nameWithoutExtension" | "extension" | "size" | "type"> {
+  /** 文件唯一标识（可选，如果不提供会自动生成） */
   id?: string;
-  /** 文件名 */
+  /** 文件名（可选，如果不提供会从 URL 中提取） */
   name?: string;
-  /** 文件大小 (字节) */
+  /** 文件名（不带扩展名）（可选，如果不提供会从 name 中提取） */
+  nameWithoutExtension?: string;
+  /** 文件扩展名（可选，如果不提供会从 name 中提取） */
+  extension?: string;
+  /** 文件大小（可选，已上传文件可能无法获取大小） */
   size?: number;
-  /** 文件类型 */
+  /** 文件类型（可选，如果不提供会从文件名推断） */
   type?: string;
-  /** 文件 URL */
+  /** 文件 URL（必须提供） */
   url: string;
 }
 
@@ -165,30 +159,12 @@ export interface UploadCallbacks {
   onAdd?: (fileInfo: UploadFileInfo) => void;
   /** 批量文件添加回调 */
   onBatchAdd?: (fileInfos: UploadFileInfo[]) => void;
-  /** 上传开始回调 */
-  onStart?: (fileInfo: UploadFileInfo) => void;
-  /** 上传进度回调 */
-  onProgress?: (fileInfo: UploadFileInfo) => void;
   /** 上传成功回调 */
-  onSuccess?: (result: UploadResult) => void;
+  onSuccess?: (fileInfo: UploadFileInfo) => void;
   /** 批量上传成功回调 */
-  onBatchSuccess?: (results: UploadResult[]) => void;
-  /** 上传失败回调 */
-  onError?: (result: UploadResult) => void;
-  /** 上传完成回调 (无论成功还是失败) */
-  onFinish?: (result: UploadResult) => void;
-  /** 批量上传完成回调 */
-  onBatchFinish?: (results: UploadResult[]) => void;
+  onBatchSuccess?: (fileInfos: UploadFileInfo[]) => void;
   /** 文件校验失败回调 */
   onValidationFailed?: (fileInfo: UploadFileInfo, error: string) => void;
   /** 文件删除回调 */
   onRemove?: (fileInfo: UploadFileInfo) => void;
-  /** URL 输入文件添加回调 */
-  onUrlAdd?: (result: UploadResult) => void;
-  /** 文件处理开始回调 */
-  onProcessStart?: (fileInfo: UploadFileInfo) => void;
-  /** 文件处理完成回调 */
-  onProcessCompleted?: (fileInfo: UploadFileInfo, data: Record<string, unknown>) => void;
-  /** 文件处理失败回调 */
-  onProcessError?: (fileInfo: UploadFileInfo, error: string) => void;
 }

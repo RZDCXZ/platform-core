@@ -2,7 +2,7 @@
  * 上传组件配置类型定义
  */
 
-import type { UploadCallbacks, FileValidator, InitialFileInfo } from "./base";
+import type { UploadCallbacks, FileValidator, InitialFileInfo, UploadFileInfo } from "./base";
 import type { FileProcessorConfig } from "./processors";
 
 /**
@@ -22,18 +22,22 @@ export interface UploadConfig {
 }
 
 /**
- * 自定义文件输入组件的添加文件回调函数类型
+ * 自定义文件输入组件的回调函数类型
  */
-export type AddFileCallback = (files: (string | InitialFileInfo)[]) => void;
+export type FileInputCallback = (files: (string | InitialFileInfo)[]) => void;
 
 /**
  * 自定义文件输入组件属性
  */
 export interface CustomFileInputProps {
-  /** 添加文件回调函数 */
-  onAddFiles: AddFileCallback;
+  /** 文件操作回调函数 - 根据上下文可能是添加或替换操作 */
+  onFilesChange: FileInputCallback;
   /** 关闭组件回调函数 */
   onClose: () => void;
+  /** 当前文件信息（可选，仅在编辑模式下提供） */
+  currentFile?: UploadFileInfo;
+  /** 操作模式：添加新文件或更新现有文件 */
+  mode: "add" | "update";
 }
 
 /**
@@ -48,6 +52,8 @@ export interface CustomInputConfig {
   icon: React.ReactNode;
   /** 自定义输入组件 */
   component: React.ComponentType<CustomFileInputProps>;
+  /** 挂载位置：在选择器、文件项还是两个地方都挂载，默认为 "both" */
+  location?: "selector" | "item" | "both";
 }
 
 /**
@@ -167,8 +173,6 @@ export type FileListTextConfig = BaseFileListConfig;
  * 文件列表媒体配置
  */
 export interface FileListMediaConfig extends BaseFileListConfig {
-  /** 每行显示的列数 */
-  columns?: number;
   /** 卡片间距 */
   gap?: "sm" | "md" | "lg";
 }

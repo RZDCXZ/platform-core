@@ -9,125 +9,177 @@ import type { UploadFileInfo } from "@/components/uploader/types";
 import type {
   FileProcessor,
   FileProcessorConfig,
-  FileProcessorContext
+  FileProcessorContext,
+  FileProcessorResult
 } from "@/components/uploader/types/processors";
-import { FileProcessorManager } from "@/components/uploader/utils/processor-manager";
 
 export interface UseFileProcessorOptions {
   /** 处理器配置 */
   config?: FileProcessorConfig;
   /** 是否启用处理器 */
   enabled?: boolean;
-  /** 处理完成回调 */
-  onProcessed?: (fileInfo: UploadFileInfo, data: Record<string, unknown>) => void;
-  /** 处理失败回调 */
-  onProcessFailed?: (fileInfo: UploadFileInfo, error: string) => void;
-  /** 处理进度回调 */
-  onProgress?: (fileInfo: UploadFileInfo, processor: string, progress: number, message?: string) => void;
+
+  // 文件状态管理方法 - 来自 useFileStatus
+  /** 设置文件为处理中状态 */
+  setProcessing?: (fileId: string, message?: string, progress?: number) => void;
+  /** 设置文件为成功状态 */
+  setSuccess?: (fileId: string, url?: string, additionalData?: Record<string, unknown>) => void;
+  /** 设置文件为错误状态 */
+  setError?: (fileId: string, error: string) => void;
+  /** 更新文件信息（用于处理进度等细节更新） */
+  updateFile?: (fileId: string, updates: Partial<UploadFileInfo>) => void;
 }
 
 /**
  * 文件处理器 Hook
  */
 export const useFileProcessor = (options: UseFileProcessorOptions = {}) => {
-  const { config, enabled = true, onProcessed, onProcessFailed, onProgress } = options;
+  const {
+    config,
+    enabled = true,
+    setProcessing,
+    setSuccess,
+    setError,
+    updateFile
+  } = options;
 
-  // 创建处理器管理器
-  const managerRef = useRef<FileProcessorManager | null>(null);
+  // 存储处理器配置的引用
+  const configRef = useRef<FileProcessorConfig | null>(null);
 
-  // 获取或创建管理器
-  const getManager = useCallback(() => {
-    if (!managerRef.current && config) {
-      managerRef.current = new FileProcessorManager(config);
-    }
-    return managerRef.current;
-  }, [config]);
+  // 更新配置
+  if (config && config !== configRef.current) {
+    configRef.current = { ...config };
+  }
+
+  /**
+   * 执行单个处理器（带超时）
+   */
+  const executeProcessor = useCallback(
+    async (processor: FileProcessor, context: FileProcessorContext): Promise<FileProcessorResult> => {
+      const timeout = configRef.current?.timeout;
+
+      if (timeout) {
+        return Promise.race([
+          processor.process(context),
+          new Promise<FileProcessorResult>((_, reject) => {
+            setTimeout(() => {
+              reject(new Error(`处理器 ${processor.name} 执行超时`));
+            }, timeout);
+          })
+        ]);
+      } else {
+        return processor.process(context);
+      }
+    },
+    []
+  );
 
   // 处理文件
   const processFile = useCallback(
     async (fileInfo: UploadFileInfo) => {
-      if (!enabled || !config) {
+      if (!enabled || !configRef.current) {
         return { success: true, data: {} };
       }
 
-      const manager = getManager();
-      if (!manager) {
+      const enabledProcessors = configRef.current.processors.filter(p => p.enabled !== false);
+
+      if (enabledProcessors.length === 0) {
         return { success: true, data: {} };
       }
 
       const context: FileProcessorContext = {
         fileInfo,
         onProgress: (progressInfo) => {
-          onProgress?.(fileInfo, progressInfo.processor, progressInfo.progress, progressInfo.message);
+          // 内部处理进度更新
+          if (updateFile) {
+            updateFile(fileInfo.id, {
+              processing: {
+                ...fileInfo.processing,
+                progress: Math.round(progressInfo.progress),
+                currentProcessor: progressInfo.processor,
+                message: progressInfo.message || `${progressInfo.processor} 处理中...`,
+              },
+              metadata: {
+                ...fileInfo.metadata,
+                [`${progressInfo.processor}Progress`]: progressInfo.progress / 100 // 归一化为 0-1 形式
+              }
+            });
+          }
         }
       };
 
+      const mergedData: Record<string, unknown> = {};
+
+      // 串行执行所有启用的处理器
+      for (const processor of enabledProcessors) {
+        try {
+          const processorContext: FileProcessorContext = {
+            ...context,
+            previousResults: { ...mergedData }
+          };
+
+          const result = await executeProcessor(processor, processorContext);
+
+          if (result.success && result.data) {
+            Object.assign(mergedData, result.data);
+          } else if (!result.success) {
+            console.error(`Processor ${processor.name} failed:`, result.error);
+            return { success: false, error: result.error || "处理失败" };
+          }
+        } catch (error) {
+          const errorMessage = error instanceof Error ? error.message : "处理器执行异常";
+          console.error(`Processor ${processor.name} threw error:`, error);
+          return { success: false, error: errorMessage };
+        }
+      }
+
+      return { success: true, data: mergedData };
+    },
+    [enabled, executeProcessor, updateFile]
+  );
+
+  // 执行文件处理器（集成状态管理）
+  const executeFileProcessors = useCallback(
+    async (fileInfo: UploadFileInfo) => {
+      if (!fileInfo || !enabled || !configRef.current || !setProcessing) return;
+
+      // 开始处理
+      setProcessing(fileInfo.id, "开始处理文件...", 0);
+
       try {
-        const result = await manager.execute(context);
+        const result = await processFile(fileInfo);
 
         if (result.success) {
-          onProcessed?.(fileInfo, result.data);
-          return { success: true, data: result.data };
+          // 处理成功 - 更新处理状态信息
+          if (updateFile) {
+            updateFile(fileInfo.id, {
+              processing: {
+                ...fileInfo.processing,
+                data: result.data,
+                status: "completed" as const,
+                message: "处理完成",
+                progress: 100,
+              }
+            });
+          }
+
+          // 设置为成功状态，传递处理结果作为额外数据
+          setSuccess?.(fileInfo.id, fileInfo.url, result.data);
         } else {
-          onProcessFailed?.(fileInfo, result.error || "处理失败");
-          return { success: false, error: result.error };
+          // 处理失败
+          setError?.(fileInfo.id, result.error || "处理失败");
         }
       } catch (error) {
         const errorMessage = error instanceof Error ? error.message : "处理器执行异常";
-        onProcessFailed?.(fileInfo, errorMessage);
-        return { success: false, error: errorMessage };
+        setError?.(fileInfo.id, errorMessage);
+        console.error("文件处理器执行失败:", error);
       }
     },
-    [enabled, config, getManager, onProcessed, onProcessFailed, onProgress]
+    [enabled, processFile, setProcessing, setSuccess, setError, updateFile]
   );
-
-  // 添加处理器
-  const addProcessor = useCallback(
-    (processor: FileProcessor) => {
-      const manager = getManager();
-      manager?.addProcessor(processor);
-    },
-    [getManager]
-  );
-
-  // 移除处理器
-  const removeProcessor = useCallback(
-    (name: string) => {
-      const manager = getManager();
-      manager?.removeProcessor(name);
-    },
-    [getManager]
-  );
-
-  // 启用/禁用处理器
-  const setProcessorEnabled = useCallback(
-    (name: string, processorEnabled: boolean) => {
-      const manager = getManager();
-      manager?.setProcessorEnabled(name, processorEnabled);
-    },
-    [getManager]
-  );
-
-  // 获取处理器列表
-  const getProcessors = useCallback(() => {
-    const manager = getManager();
-    return manager?.getProcessors() || [];
-  }, [getManager]);
-
-  // 获取启用的处理器
-  const getEnabledProcessors = useCallback(() => {
-    const manager = getManager();
-    return manager?.getEnabledProcessors() || [];
-  }, [getManager]);
 
   return {
-    processFile,
-    addProcessor,
-    removeProcessor,
-    setProcessorEnabled,
-    getProcessors,
-    getEnabledProcessors,
-    isEnabled: enabled && !!config,
-    hasProcessors: getEnabledProcessors().length > 0
+    executeFileProcessors,
+    hasProcessors: !!configRef.current?.processors?.some((p: FileProcessor) => p.enabled !== false)
   };
 };

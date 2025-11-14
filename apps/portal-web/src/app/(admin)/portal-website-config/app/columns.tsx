@@ -7,14 +7,15 @@ import { upsertAppList } from "@/app/(admin)/portal-website-config/action";
 import {
   createColumnHelper,
   EditableCellInput,
+  EditableCellUploader,
   TableAction,
   TableActions,
 } from "@/components/data-table";
 import { useConfirmDialog } from "@/components/dialog";
 import { Switch } from "@/components/ui/switch";
-import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
+import { FileTypeAlias } from "@/components/uploader/types";
+import { PresetLabelKey } from "@/features";
 import type { PortalApp } from "@/features/portal-website-config";
-import { PresetLabelKey } from "@/features/resource-label";
 import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
@@ -100,28 +101,48 @@ export const usePortalAppEditColumns = () => {
     }),
     columnHelper.accessor("icon", {
       header: "APP 图标",
-      cell: ({ row, getValue, table }) => (
-        <EditableCellUploadWithResource
-          allowedResourceTypes={["image", "gif"]}
-          presetLabelKeys={[PresetLabelKey.PORTAL_APP_ICON]}
-          syncResource
+      cell: ({ row, table }) => (
+        // <EditableCellUploadWithResource
+        //   allowedResourceTypes={["image", "gif"]}
+        //   presetLabelKeys={[PresetLabelKey.PORTAL_APP_ICON]}
+        //   syncResource
+        //   columnId="icon"
+        //   editorProps={{
+        //     accept: "image/*",
+        //     defaultFiles: getValue() ? [getValue()] : [],
+        //     multiple: false,
+        //     maxFiles: 1,
+        //     dir: uploadPaths.portalWebsiteConfig.app.icon,
+        //   }}
+        //   rowIndex={row.index}
+        //   schema={portalAppEditSchema.shape.icon}
+        //   table={table}
+        //   updateField={handleUpdateField}
+        //   uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
+        //   uploadItemClassName="w-11 h-11 rounded border-0"
+        //   uploadItemPreviewClassName="rounded"
+        //   iconClassName="size-3"
+        //   overlayClassName="rounded"
+        // />
+        <EditableCellUploader
           columnId="icon"
-          editorProps={{
-            accept: "image/*",
-            defaultFiles: getValue() ? [getValue()] : [],
-            multiple: false,
-            maxFiles: 1,
-            dir: uploadPaths.portalWebsiteConfig.app.icon,
-          }}
           rowIndex={row.index}
           schema={portalAppEditSchema.shape.icon}
           table={table}
           updateField={handleUpdateField}
-          uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
-          uploadItemClassName="w-11 h-11 rounded border-0"
-          uploadItemPreviewClassName="rounded"
-          iconClassName="size-3"
-          overlayClassName="rounded"
+          editorProps={{
+            accept: [FileTypeAlias.IMAGE],
+            upload: {
+              uploadDir: uploadPaths.portalWebsiteConfig.app.icon,
+            },
+            enableResourcePicker: true,
+            resourcePickerConfig: {
+              allowedTypes: ["image", "gif"],
+              presetLabelKeys: [PresetLabelKey.PORTAL_APP_ICON]
+            },
+            syncResource: true,
+          }}
+          value={row.original.icon}
         />
       ),
     }),

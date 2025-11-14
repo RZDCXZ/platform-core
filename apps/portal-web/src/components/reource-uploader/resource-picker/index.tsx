@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
-import { MediaAssetResourceType } from "@/components/upload-with-resource/media-assets-edit-cell";
 import { CustomFileInputProps } from "@/components/uploader";
+import { MediaAssetResourceType } from "@/features/common/media-asset/type";
 import type { PresetLabelKey } from "@/features/resource-label";
 
 import { ResourcePickerDialog } from "./resource-picker-dialog";
@@ -44,7 +44,7 @@ export interface ResourcePickerAdapterProps extends CustomFileInputProps {
 }
 
 export const ResourcePickerAdapter: React.FC<ResourcePickerAdapterProps> = ({
-  onAddFiles,
+  onFilesChange,
   onClose,
   allowedTypes,
   presetLabelKeys,
@@ -58,7 +58,7 @@ export const ResourcePickerAdapter: React.FC<ResourcePickerAdapterProps> = ({
   };
 
   const handleSelected = (url: string) => {
-    onAddFiles([url]);
+    onFilesChange([url]);
     handleClose();
   };
 

@@ -30,25 +30,16 @@ const DefaultEmptyState: React.FC<{ text: string }> = ({ text }) => (
 );
 
 /**
- * 获取网格样式 - Ant Design 风格
+ * 获取 Flex 样式
  */
-const getGridStyles = (columns: number, gap: string) => {
+const getFlexStyles = (gap: string) => {
   const gapClass = {
     sm: "gap-2",
     md: "gap-4",
     lg: "gap-6",
   }[gap];
 
-  const colsClass = {
-    1: "grid-cols-1",
-    2: "grid-cols-2",
-    3: "grid-cols-3",
-    4: "grid-cols-4",
-    5: "grid-cols-5",
-    6: "grid-cols-6",
-  }[Math.min(columns, 6)] || "grid-cols-4";
-
-  return cn("grid", colsClass, gapClass);
+  return cn("flex items-center justify-start flex-wrap", gapClass);
 };
 
 /**
@@ -60,7 +51,6 @@ export const FileListMedia: React.FC<FileListMediaProps> = ({
   const { files } = useUpload();
   const { fileListMediaConfig } = useLayout();
   const {
-    columns,
     gap,
     showEmptyState,
     emptyStateText,
@@ -68,10 +58,13 @@ export const FileListMedia: React.FC<FileListMediaProps> = ({
     className: configClassName,
   } = fileListMediaConfig;
 
-  const gridClass = getGridStyles(columns, gap);
+  const flexClass = getFlexStyles(gap);
 
+  if (!files.length && !showEmptyState) {
+    return null;
+  }
   return (
-    <div className={cn(gridClass, configClassName, className)}>
+    <div className={cn(flexClass, configClassName, className)}>
       {/* 文件列表 */}
       {files.map((file) => (
         <FileItemMedia
