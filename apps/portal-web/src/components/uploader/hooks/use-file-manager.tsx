@@ -68,16 +68,6 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
   );
 
   /**
-   * 根据 BatchItem 查找对应的 UploadFileInfo
-   */
-  const findFileInfoByItem = useCallback(
-    (item: BatchItem): UploadFileInfo | undefined => {
-      return fileMap.get(item.id);
-    },
-    [fileMap]
-  );
-
-  /**
    * 从 BatchItem 创建 UploadFileInfo
    */
   const createFileInfoFromItem = useCallback(
@@ -354,7 +344,6 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
 
     // 查询操作
     getFileInfo,
-    findFileInfoByItem,
     getSuccessFiles,
 
     // 状态检查

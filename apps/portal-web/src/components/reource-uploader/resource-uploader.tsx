@@ -40,7 +40,7 @@ export interface ResourceUploaderProps extends UploaderProps {
  */
 export function ResourceUploader({
   enableResourcePicker = false,
-  enableFileInfoEditor = true,
+  enableFileInfoEditor = false,
   syncResource = false,
   resourcePickerConfig,
   layout,

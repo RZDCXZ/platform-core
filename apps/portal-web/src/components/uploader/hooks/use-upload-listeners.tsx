@@ -14,9 +14,7 @@ import {
 import { useRef } from "react";
 
 import { FileUploadStatus } from "@/components/uploader/types";
-import type {
-  UploadFileInfo,
-} from "@/components/uploader/types";
+import type { UploadFileInfo } from "@/components/uploader/types";
 
 import type { FileValidationResult } from "./use-file-validator";
 import type { BatchItem } from "@rpldy/uploady";
@@ -32,7 +30,7 @@ export interface UseUploadListenersOptions {
   /** 当前文件列表 */
   files: UploadFileInfo[];
   /** 根据批次项查找文件信息 */
-  findFileInfoByItem: (item: BatchItem) => UploadFileInfo | undefined;
+  getFileInfo: (id: string) => UploadFileInfo | undefined;
   /** 从批次项创建文件信息 */
   createFileInfoFromItem: (item: BatchItem) => UploadFileInfo;
   /** 添加文件到列表 */
@@ -58,7 +56,7 @@ export interface UseUploadListenersOptions {
     fileId: string,
     url?: string,
     additionalData?: Record<string, unknown>,
-    shouldCallback?: boolean
+    shouldCallback?: boolean,
   ) => void;
   /** 设置文件为错误状态 */
   setError: (fileId: string, error: string) => void;
@@ -70,7 +68,7 @@ export interface UseUploadListenersOptions {
   // 文件校验相关方法
   /** 执行完整文件校验 */
   validateFileComplete: (file: File) => Promise<FileValidationResult>;
-}/**
+} /**
  * 上传监听器相关的 Hook
  * 处理所有 @rpldy/uploady 的监听器逻辑
  */
@@ -78,7 +76,7 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
   const {
     maxFiles = Infinity,
     files,
-    findFileInfoByItem,
+    getFileInfo,
     createFileInfoFromItem,
     addFileToList,
     executeFileProcessors,
@@ -97,94 +95,63 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
 
   // 用于跟踪校验失败的文件ID，使用 ref 来避免异步状态更新的时序问题
   const validationFailedFilesRef = useRef<Set<string>>(new Set());
+  // 用于映射原始 item ID 到替换目标 ID 的关系
+  const itemIdMappingRef = useRef<Map<string, string>>(new Map());
 
   // 处理批量文件添加
   useBatchAddListener(async (batch, options) => {
-    // 从 options.userData 获取替换目标信息
     const replaceTargetId = options.userData?.replaceTargetId as string;
+    const isReplaceMode = Boolean(replaceTargetId);
+    const maxAllowedFiles = maxFiles + (isReplaceMode ? 1 : 0);
 
-    // 为批次中的每个文件创建 UploadFileInfo
-    const newFileInfos: UploadFileInfo[] = [];
-    const validItems: BatchItem[] = [];
+    // 辅助函数：检查文件数量限制
+    const isWithinFileLimit = (currentValidCount: number): boolean => {
+      return (files.length + currentValidCount) < maxAllowedFiles;
+    };
 
-    // 首先检查每个文件是否超过数量限制
-    for (let i = 0; i < batch.items.length; i++) {
-      const item = batch.items[i];
-      const fileInfo = findFileInfoByItem(item);
+    // 辅助函数：处理单个文件项
+    const processFileItem = async (item: BatchItem): Promise<void> => {
+      const fileInfo = createFileInfoFromItem(item);
 
-      if (!fileInfo) {
-        // 如果是替换模式，不需要检查文件数量限制，因为是替换现有文件
-        if (!replaceTargetId) {
-          // 只有在非替换模式下才检查是否超过最大文件数量限制（包括现有文件和已验证的新文件）
-          const currentFileCount = files.length + validItems.length;
-          if (currentFileCount >= maxFiles) {
-            // 超过限制，创建错误文件信息但不添加到文件列表
-            const errorFileInfo = createFileInfoFromItem(item);
-            errorFileInfo.status = FileUploadStatus.ERROR;
-            errorFileInfo.error = `文件数量超过限制，最多只能上传 ${maxFiles} 个文件`;
-
-            // 阻止该文件上传
-            uploady.abort(item.id);
-            continue;
-          }
-        }
-
-        // 文件通过数量限制检查（或者是替换模式），加入有效列表
-        validItems.push(item);
+      // 处理替换模式下的ID映射
+      if (isReplaceMode) {
+        fileInfo.id = replaceTargetId;
+        itemIdMappingRef.current.set(item.id, replaceTargetId);
       }
+
+      // 执行文件校验
+      const validationResult = await validateFileComplete(item.file as File);
+
+      if (!validationResult.valid) {
+        // 校验失败：标记状态并阻止上传
+        validationFailedFilesRef.current.add(fileInfo.id);
+        uploady.abort(item.id);
+        setValidationFailed(fileInfo.id, validationResult.error!);
+        return;
+      }
+
+      // 校验通过：添加到文件列表
+      addFileToList(fileInfo, isReplaceMode);
+    };
+
+    // 主处理逻辑：过滤超出限制的文件并处理有效文件
+    let validItemCount = 0;
+    const processingPromises: Promise<void>[] = [];
+
+    for (const item of batch.items) {
+      // 检查文件数量限制
+      if (!isWithinFileLimit(validItemCount)) {
+        uploady.abort(item.id);
+        continue;
+      }
+
+      validItemCount++;
+      // 并行处理文件校验（但要注意不要过多的并发）
+      processingPromises.push(processFileItem(item));
     }
 
-    // 处理通过数量限制检查的文件，并执行其他校验
-    for (const item of validItems) {
-      const existingFileInfo = findFileInfoByItem(item);
-
-      if (!existingFileInfo) {
-        // 创建新的文件信息
-        const fileInfo = createFileInfoFromItem(item);
-        const file = item.file as File;
-
-        // 使用传入的校验函数执行完整校验
-        const validationResult = await validateFileComplete(file);
-        const validationPassed = validationResult.valid;
-        const validationError = validationResult.error;
-
-        // 如果校验失败，标记文件状态为错误并阻止上传
-        if (!validationPassed) {
-          // 先添加到文件列表，然后设置状态
-          if (replaceTargetId) {
-            fileInfo.id = replaceTargetId;
-            addFileToList(fileInfo, true);
-          } else {
-            addFileToList(fileInfo);
-          }
-
-          // 标记为校验失败的文件
-          validationFailedFilesRef.current.add(fileInfo.id);
-
-          // 阻止该文件上传
-          uploady.abort(item.id);
-
-          // 使用 useFileStatus 的方法设置校验失败状态
-          setValidationFailed(fileInfo.id, validationError!);
-
-          // 跳过后续的添加逻辑
-          newFileInfos.push(fileInfo);
-          continue;
-        }
-
-        if (replaceTargetId) {
-          // 设置 fileInfo 的 ID 为替换目标ID，并使用替换模式添加
-          fileInfo.id = replaceTargetId;
-          addFileToList(fileInfo, true); // 使用更新模式，覆盖现有文件
-        } else {
-          addFileToList(fileInfo); // 正常添加模式
-        }
-
-        newFileInfos.push(fileInfo);
-      } else {
-        newFileInfos.push(existingFileInfo);
-      }
-    }
+    // 等待所有文件处理完成
+    await Promise.allSettled(processingPromises);
   });
 
   // 监听批次开始
@@ -193,8 +160,10 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
   });
 
   // 监听单个文件开始上传
-  useItemStartListener(async (item) => {
-    let fileInfo = findFileInfoByItem(item);
+  useItemStartListener(async (item, options) => {
+    // 从 options.userData 获取替换目标信息
+    const replaceTargetId = options.userData?.replaceTargetId as string;
+    let fileInfo = getFileInfo(replaceTargetId || item.id);
     if (!fileInfo) {
       // 创建新的文件信息
       fileInfo = createFileInfoFromItem(item);
@@ -213,7 +182,9 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
 
   // 监听上传进度
   useItemProgressListener((item) => {
-    const fileInfo = findFileInfoByItem(item);
+    // 首先尝试从映射中获取替换目标 ID，如果没有则使用原始 ID
+    const targetId = itemIdMappingRef.current.get(item.id) || item.id;
+    const fileInfo = getFileInfo(targetId);
     if (fileInfo) {
       updateProgress(fileInfo.id, item.completed || 0);
     }
@@ -235,7 +206,7 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
         try {
           // 尝试直接使用文件名，如果包含非 Latin1 字符则进行编码
           requestOptions.destination.params.filename = encodeURIComponent(
-            file.name
+            file.name,
           );
         } catch (error) {
           // 如果编码失败，使用时间戳生成备用文件名
@@ -251,20 +222,24 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
   });
 
   // 监听上传完成
-  useItemFinishListener(async (item) => {
-    const fileInfo = findFileInfoByItem(item);
+  useItemFinishListener(async (item, options) => {
+    const replaceTargetId = options.userData?.replaceTargetId as string;
+    const targetId =
+      replaceTargetId || itemIdMappingRef.current.get(item.id) || item.id;
+    const fileInfo = getFileInfo(targetId);
     if (fileInfo) {
       // 清除校验失败标记（如果有的话）
       validationFailedFilesRef.current.delete(fileInfo.id);
+      // 清除 ID 映射
+      itemIdMappingRef.current.delete(item.id);
 
       const success = item.state === FILE_STATES.FINISHED;
 
       // TUS 上传如果触发分片，uploadResponse.results 只有最后一个元素的 data 才有数据
       let url: string | undefined;
       if (success && item.uploadResponse?.results) {
-        const lastResult = item.uploadResponse.results[
-          item.uploadResponse.results.length - 1
-        ];
+        const lastResult =
+          item.uploadResponse.results[item.uploadResponse.results.length - 1];
         url = lastResult.data?.url;
         // 如果没找到，尝试从 uploadResponse 直接获取
         url = url || item.uploadResponse?.url;
@@ -294,11 +269,16 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
   });
 
   // 监听上传错误
-  useItemErrorListener((item) => {
-    const fileInfo = findFileInfoByItem(item);
+  useItemErrorListener((item, options) => {
+    const replaceTargetId = options.userData?.replaceTargetId as string;
+    const targetId =
+      replaceTargetId || itemIdMappingRef.current.get(item.id) || item.id;
+    const fileInfo = getFileInfo(targetId);
     if (fileInfo) {
       // 清除校验失败标记（如果有的话）
       validationFailedFilesRef.current.delete(fileInfo.id);
+      // 清除 ID 映射
+      itemIdMappingRef.current.delete(item.id);
 
       const errorMessage = fileInfo.error?.toString() || "上传错误";
 
@@ -307,22 +287,34 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
   });
 
   // 监听上传取消
-  useItemCancelListener((item) => {
-    const fileInfo = findFileInfoByItem(item);
+  useItemCancelListener((item, options) => {
+    const replaceTargetId = options.userData?.replaceTargetId as string;
+    const targetId =
+      replaceTargetId || itemIdMappingRef.current.get(item.id) || item.id;
+    const fileInfo = getFileInfo(targetId);
     if (fileInfo) {
       // 如果是校验失败的文件，不要覆盖错误状态
       if (validationFailedFilesRef.current.has(fileInfo.id)) {
         return;
       }
 
+      // 清除 ID 映射
+      itemIdMappingRef.current.delete(item.id);
+
       setCancelled(fileInfo.id, "上传取消");
     }
   });
 
   // 监听上传中止
-  useItemAbortListener((item) => {
-    const fileInfo = findFileInfoByItem(item);
+  useItemAbortListener((item, options) => {
+    const replaceTargetId = options.userData?.replaceTargetId as string;
+    const targetId =
+      replaceTargetId || itemIdMappingRef.current.get(item.id) || item.id;
+    const fileInfo = getFileInfo(targetId);
     if (fileInfo) {
+      // 清除 ID 映射
+      itemIdMappingRef.current.delete(item.id);
+
       setCancelled(fileInfo.id, "上传终止");
     }
   });

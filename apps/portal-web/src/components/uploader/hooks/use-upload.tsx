@@ -79,7 +79,7 @@ const useHook = (
     maxFiles,
     // 文件管理方法
     files: fileManager.files,
-    findFileInfoByItem: fileManager.findFileInfoByItem,
+    getFileInfo: fileManager.getFileInfo,
     createFileInfoFromItem: fileManager.createFileInfoFromItem,
     addFileToList: fileManager.addFile,
     // 文件状态管理方法
@@ -199,7 +199,7 @@ const useHook = (
   const showFileUploadForReplace = useCallback(
     (targetFileId: string) => {
       if (uploady) {
-        uploady.showFileUpload({ userData: { replaceTargetId: targetFileId } });
+        uploady.showFileUpload({ userData: { replaceTargetId: targetFileId },  });
       }
     },
     [uploady]
