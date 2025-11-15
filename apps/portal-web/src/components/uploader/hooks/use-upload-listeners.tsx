@@ -32,12 +32,13 @@ export interface UseUploadListenersOptions {
   /** 根据批次项查找文件信息 */
   getFileInfo: (id: string) => UploadFileInfo | undefined;
   /** 从批次项创建文件信息 */
-  createFileInfoFromItem: (item: BatchItem) => UploadFileInfo;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 需要支持自定义 metadata
+  createFileInfoFromItem: (item: BatchItem, userData?: any) => UploadFileInfo;
   /** 添加文件到列表 */
   addFileToList: (
     fileInfo: UploadFileInfo,
     update?: boolean,
-    onAdd?: (addedFileInfo: UploadFileInfo, updatedFiles: UploadFileInfo[]) => void
+    onAdd?: (addedFileInfo: UploadFileInfo, updatedFiles: UploadFileInfo[]) => void,
   ) => void;
 
   // 文件处理器相关方法
@@ -123,7 +124,7 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
 
     // 辅助函数：处理单个文件项
     const processFileItem = async (item: BatchItem): Promise<void> => {
-      const fileInfo = createFileInfoFromItem(item);
+      const fileInfo = createFileInfoFromItem(item, options.userData);
 
       // 处理替换模式下的ID映射
       if (isReplaceMode) {
@@ -193,7 +194,7 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
     let fileInfo = getFileInfo(replaceTargetId || item.id);
     if (!fileInfo) {
       // 创建新的文件信息
-      fileInfo = createFileInfoFromItem(item);
+      fileInfo = createFileInfoFromItem(item, options.userData);
     }
 
     // 检查是否是校验失败的文件，如果是则阻止上传

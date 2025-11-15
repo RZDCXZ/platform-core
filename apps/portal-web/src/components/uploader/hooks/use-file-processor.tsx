@@ -23,7 +23,12 @@ export interface UseFileProcessorOptions {
   /** 设置文件为处理中状态 */
   setProcessing?: (fileId: string, message?: string, progress?: number) => void;
   /** 设置文件为成功状态 */
-  setSuccess?: (fileId: string, url?: string, additionalData?: Record<string, unknown>) => void;
+  setSuccess?: (
+    fileId: string,
+    url?: string,
+    additionalData?: Record<string, unknown>,
+    shouldCallback?: boolean
+  ) => void;
   /** 设置文件为错误状态 */
   setError?: (fileId: string, error: string) => void;
   /** 更新文件信息（用于处理进度等细节更新） */
@@ -148,7 +153,6 @@ export const useFileProcessor = (options: UseFileProcessorOptions = {}) => {
 
       try {
         const result = await processFile(fileInfo);
-
         if (result.success) {
           // 处理成功 - 更新处理状态信息
           if (updateFile) {
@@ -162,9 +166,8 @@ export const useFileProcessor = (options: UseFileProcessorOptions = {}) => {
               }
             });
           }
-
           // 设置为成功状态，传递处理结果作为额外数据
-          setSuccess?.(fileInfo.id, fileInfo.url, result.data);
+          setSuccess?.(fileInfo.id, fileInfo.url, result.data, true);
         } else {
           // 处理失败
           setError?.(fileInfo.id, result.error || "处理失败");

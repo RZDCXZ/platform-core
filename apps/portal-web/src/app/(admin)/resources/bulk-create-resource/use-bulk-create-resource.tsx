@@ -56,35 +56,32 @@ const useHook = ({ id, initialLabelId }: HookProp) => {
     });
   };
 
-  const handleCreateReource = async (index: number) => {
+  const handleCreateReource = async (url: string, md5: string, index: number) => {
     const dto = resourcesTobeCreate[index];
     updateState(index, ResourceCreationState.PROCESSING);
+    if (!url) {
+      updateState(index, ResourceCreationState.FAILED);
+      return Promise.reject(new Error("上传失败"));
+    }
     try {
-      // 使用 tus 上传
-      const uploadResult = await uploadFileWithTus({
-        file: dto.file,
-        dir: uploadPaths.resource.url(),
-        hashFile: true,
-      });
-      const fileUrl = uploadResult.url;
-      const hash = uploadResult.hash;
       // 根据是否有初始标签选择不同的创建策略
+      console.log("创建资源:", { name: dto.name, url, contentType: dto.contentType, md5, index });
       const createResp = initialLabelId
         ? await createResourceWithLabelMerge({
             name: dto.name,
-            url: fileUrl,
+            url,
             contentType: dto.contentType,
             labelIds: [initialLabelId],
             partnerId: id,
-            key: hash || undefined,
+            key: md5 || undefined,
           })
         : await createResourceWithBaseInfo({
             name: dto.name,
-            url: fileUrl,
+            url,
             contentType: dto.contentType,
             labelIds: [],
             partnerId: id,
-            key: hash || undefined,
+            key: md5 || undefined,
           });
 
       if (createResp.success) {
@@ -124,39 +121,46 @@ const useHook = ({ id, initialLabelId }: HookProp) => {
   };
 
   const retry = async (index: number) => {
-    await handleCreateReource(index);
+    // await handleCreateReource(index);
   };
 
-  const handleCreate = async () => {
+  const handleCreate = async (executor: (resource: ResourceWithCreationState, index: number) => void) => {
     setIsLoading(true);
     shouldRedirectRef.current = true;
     try {
-      const creationPromises = resourcesTobeCreate.map((dto, index) =>
-        limit(() => {
-          if (dto.state === ResourceCreationState.SUCCESS) {
-            return Promise.resolve();
-          }
-          return handleCreateReource(index);
-        }),
-      );
+      // const creationPromises = resourcesTobeCreate.map((dto, index) =>
+      //   limit(() => {
+      //     if (dto.state === ResourceCreationState.SUCCESS) {
+      //       return Promise.resolve();
+      //     }
+      //     return executor(dto, index);
+      //   }),
+      // );
 
-      const results = await Promise.allSettled(creationPromises);
-      // 判断是否有失败的请求
-      const hasFailed = results.some((result) => result.status === "rejected");
-
-      if (hasFailed) {
-        toaster.error("部分资源创建失败");
-      } else {
-        toaster.success("新建资源成功");
-
-        if (shouldRedirectRef.current) {
-          if (initialLabelId) {
-            router.push(`${routes.apps.resource.byLabel.path(initialLabelId)}`);
-          } else {
-            router.push(`${routes.apps.resource.index.path}`);
-          }
+      for (let i = 0; i < resourcesTobeCreate.length; i++) {
+        const dto = resourcesTobeCreate[i];
+        if (dto.state === ResourceCreationState.SUCCESS) {
+          continue;
         }
+        executor(dto, i);
       }
+      // const results = await Promise.allSettled(creationPromises);
+      // // 判断是否有失败的请求
+      // const hasFailed = results.some((result) => result.status === "rejected");
+
+      // if (hasFailed) {
+      //   toaster.error("部分资源创建失败");
+      // } else {
+      //   toaster.success("新建资源成功");
+
+      //   if (shouldRedirectRef.current) {
+      //     if (initialLabelId) {
+      //       // router.push(`${routes.apps.resource.byLabel.path(initialLabelId)}`);
+      //     } else {
+      //       // router.push(`${routes.apps.resource.index.path}`);
+      //     }
+      //   }
+      // }
     } catch {
       toaster.error("新建资源失败");
     } finally {
@@ -172,6 +176,8 @@ const useHook = ({ id, initialLabelId }: HookProp) => {
     retry,
     resourcesTobeCreate,
     setResourcesTobeCreate,
+    updateState,
+    handleCreateReource,
   };
 };
 

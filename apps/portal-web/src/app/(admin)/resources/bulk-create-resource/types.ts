@@ -2,6 +2,7 @@ import type { CreateResourceDto } from "@/features/resource";
 
 export enum ResourceCreationState {
   WAITING = "WAITING",
+  UPLOADING = "UPLOADING",
   PROCESSING = "PROCESSING",
   SUCCESS = "SUCCESS",
   FAILED = "FAILED",

@@ -19,6 +19,9 @@ export { UrlInput } from "./components/inputs/url-input";
 export { useUpload } from "./hooks/use-upload";
 export { useLayout, LayoutProvider } from "./hooks/use-layout";
 
+// Headless Hook
+export { useManualUploader } from "./hooks/use-manual-uploader";
+
 // 类型定义
 export type {
   SelectorType,
