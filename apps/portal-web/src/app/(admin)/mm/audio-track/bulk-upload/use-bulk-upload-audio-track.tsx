@@ -1,14 +1,15 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { useRouter } from "next/navigation";
 import pLimit from "p-limit";
 import { useRef, useState } from "react";
 
 import { createAudioTrackAction } from "@/app/(admin)/mm/audio-track/action";
+import { uploadFileWithTus } from "@/components/uploader";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 import { routes } from "@/lib/route";
-import { uploadFileWithTus } from "@/lib/upload/tus-upload";
 
 import { AudioTrackCreationState, AudioTrackToBeCreated, BulkUploadStage } from "./types";
 
@@ -49,12 +50,14 @@ const useHook = ({ id: _id }: HookProp) => {
 
     try {
       // 使用 tus 上传音频文件
-      const uploadResult = await uploadFileWithTus({
-        file: dto.file,
-        dir: "portal/audio-tracks",
-        hashFile: true,
+      const uploadResult = await uploadFileWithTus(dto.file, {
+        uploadDir: uploadPaths.mm.url(),
       });
-      const fileUrl = uploadResult.url;
+      const fileUrl = uploadResult.fileInfo.url;
+      if (!fileUrl) {
+        updateState(index, AudioTrackCreationState.FAILED);
+        return await Promise.reject(new Error("上传失败"));
+      }
       // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 移除 file 和 state 字段
       const { file, state: _state, ...createData } = dto;
       createData.url = fileUrl;

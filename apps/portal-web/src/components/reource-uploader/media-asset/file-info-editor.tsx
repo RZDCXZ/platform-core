@@ -38,7 +38,7 @@ export const FileInfoEditor: React.FC<CustomFileInputProps> = ({
           url: currentFile.url || "",
           type: data.mimeType || currentFile.type,
           metadata: {
-            settings: data.settings || currentFile.metadata?.settings,
+            settings: data.settings,
           },
         };
 

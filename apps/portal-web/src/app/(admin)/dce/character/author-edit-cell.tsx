@@ -145,6 +145,10 @@ export function AuthorInfoEditCell({
   const handleEdit = () => {
     reset();
     // setFormKey((k) => k + 1);
+    form.setValue("designer.name", designer?.name || "");
+    form.setValue("designer.avatar", designer?.avatar || "");
+    form.setValue("animator.name", animator?.name || "");
+    form.setValue("animator.avatar", animator?.avatar || "");
   };
   return (
     <EditableCellCustomForm

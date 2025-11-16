@@ -117,9 +117,6 @@ export const useFileProcessor = (options: UseFileProcessorOptions) => {
     async (fileInfo: UploadFileInfo) => {
       if (!fileInfo || !enabled || !configRef.current || !setProcessing) return;
 
-      // 开始处理
-      setProcessing(fileInfo.id, "开始处理文件...", 0);
-
       try {
         const result = await processFile(fileInfo);
         if (result.success) {

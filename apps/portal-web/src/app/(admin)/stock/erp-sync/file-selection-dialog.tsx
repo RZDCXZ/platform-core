@@ -173,8 +173,12 @@ export function FileSelectionDialog({
               validator: handleValidateFile,
               callbacks: {
                 onSuccess: (result) => {
-                  setFileUrl(result.url || "");
-                  setFileName(result.name || "");
+                  if (result.url) {
+                    setFileUrl(result.url);
+                    setFileName(result.name || "");
+                  } else{
+                    toaster.error("上传失败");
+                  }
                 }
               }
             }}

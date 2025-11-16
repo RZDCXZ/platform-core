@@ -27,15 +27,6 @@ const useHook = ({
   pageIndex,
 }: HookProps) => {
   const [filePickerVisible, setFilePickerVisible] = useState(false);
-  const [fileUrl, setFileUrl] = useState<string>("");
-  const [fileName, setFileName] = useState<string>("");
-  const [errorFile, setErrorFile] = useState<File | null>(null);
-  const [errorMessage, setErrorMessage] = useState<string>("");
-
-  const clearError = () => {
-    setErrorFile(null);
-    setErrorMessage("");
-  };
 
   const { handlePageChange, handleSortChange } =
     useSearchList<ListLicenseImportRecordQuery>({
@@ -46,12 +37,8 @@ const useHook = ({
     });
 
   return {
-    errorFile,
-    errorMessage,
-    fileUrl,
     filePickerVisible,
     setFilePickerVisible,
-    clearError,
     licenseRecords,
     handlePageChange,
     handleSortChange,
@@ -60,11 +47,6 @@ const useHook = ({
     pageIndex,
     sorting,
     partnerId,
-    fileName,
-    setFileUrl,
-    setFileName,
-    setErrorFile,
-    setErrorMessage,
   };
 };
 

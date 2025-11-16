@@ -62,11 +62,11 @@ const AssetEditor = memo(function AssetEditor({
         onUpdate?.({
           url: fileInfo.url,
           mimeType: fileInfo.type || "",
-          settings: fileInfo.metadata?.settings as string || asset?.settings || "",
+          settings: fileInfo.metadata?.settings as string || "",
         });
       }
     },
-    [asset?.settings, onUpdate]
+    [onUpdate]
   );
 
   const handleRemove = useCallback(() => {

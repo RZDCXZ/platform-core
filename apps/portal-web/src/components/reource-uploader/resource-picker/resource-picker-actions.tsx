@@ -18,7 +18,7 @@ export function ResourcePickerActions() {
         className="gap-[6px] rounded-lg"
         disabled={!selectResource}
         onClick={() => {
-          onSelcted?.(selectResource?.url ?? "");
+          onSelcted?.(selectResource?.url ?? "", selectResource);
           modalRef.current?.close();
         }}
       >

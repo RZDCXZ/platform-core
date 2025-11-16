@@ -105,7 +105,6 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
 
       // 执行文件校验
       const validationResult = await validateFileComplete(item.file as File);
-
       if (!validationResult.valid) {
         // 校验失败：标记状态并阻止上传
         validationFailedFilesRef.current.add(fileInfo.id);
@@ -129,9 +128,8 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
       }
     };
 
-    // 主处理逻辑：过滤超出限制的文件并处理有效文件
+    // 主处理逻辑：过滤超出限制的文件并串行处理有效文件
     let validItemCount = 0;
-    const processingPromises: Promise<void>[] = [];
 
     for (const item of batch.items) {
       // 检查文件数量限制
@@ -142,12 +140,9 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
       }
 
       validItemCount++;
-      // 并行处理文件校验（但要注意不要过多的并发）
-      processingPromises.push(processFileItem(item));
+      // 串行处理文件校验
+      await processFileItem(item);
     }
-
-    // 等待所有文件处理完成
-    await Promise.allSettled(processingPromises);
 
     // 如果有成功添加的文件，触发批量添加回调
     if (addedFiles.length > 0 && callbacks?.onBatchAdd) {
@@ -266,12 +261,6 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
         } else {
           // 没有处理器，使用 setSuccess
           setSuccess(fileInfo.id, url);
-          try {
-            callbacks?.onSuccess?.(fileInfo);
-          } catch (error) {
-            console.error("onSuccess 回调执行失败:", error);
-            // 不要让回调中的错误影响整个上传流程
-          }
         }
       } else {
         // 上传失败，使用 setError 统一处理

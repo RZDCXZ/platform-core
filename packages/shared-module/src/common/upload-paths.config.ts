@@ -265,5 +265,12 @@ export const uploadPaths = {
   achievement: {
     badge: (id?: string): string => createPathFromTemplate("/ach/${id}/b", { id }),
     badgeInactive: (id?: string): string => createPathFromTemplate("/ach/${id}/bi", { id })
+  },
+  /**
+   * 曲库相关文件上传路径
+   */
+  mm: {
+    cover: (id?: string): string => createPathFromTemplate("/mm/${id}/c", { id }),
+    url: (id?: string): string => createPathFromTemplate("/mm/${id}/url", { id })
   }
 } as const;

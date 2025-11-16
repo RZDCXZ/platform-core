@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { CustomFileInputProps } from "@/components/uploader";
+import { Resource } from "@/features";
 import { MediaAssetResourceType } from "@/features/common/media-asset/type";
 import type { PresetLabelKey } from "@/features/resource-label";
 
@@ -14,7 +15,7 @@ export type ResourceSelectType = "audio" | MediaAssetResourceType;
 export interface ResourcePickerProps {
   open: boolean;
   onClose?: () => void;
-  onSelcted: ((url: string) => void) | undefined;
+  onSelcted: ((url: string, resource?: Resource) => void) | undefined;
   allowedTypes?: ResourceSelectType[]; // ✅ 使用约束类型
   presetLabelKeys?: PresetLabelKey[];
   currentType?: MediaAssetResourceType;
@@ -57,9 +58,15 @@ export const ResourcePickerAdapter: React.FC<ResourcePickerAdapterProps> = ({
     onClose();
   };
 
-  const handleSelected = (url: string) => {
-    onFilesChange([url]);
-    handleClose();
+  const handleSelected = (url: string, resource?: Resource) => {
+    if (resource) {
+      onFilesChange([{
+        url: url,
+        name: resource.name,
+        type: resource.contentType,
+      }]);
+      handleClose();
+    }
   };
 
   return (

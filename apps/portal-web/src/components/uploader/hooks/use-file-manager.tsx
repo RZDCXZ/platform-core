@@ -151,6 +151,33 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
     []
   );
 
+    /**
+   * 批次检查辅助函数
+   * 检查是否应该触发批次成功回调
+   */
+  const checkAndTriggerBatchSuccess = useCallback(
+    (updatedFiles: UploadFileInfo[]) => {
+      const hasUploading = updatedFiles.some((f) => f.status === FileUploadStatus.UPLOADING);
+      const hasProcessing = updatedFiles.some(
+        (f) => f.status === FileUploadStatus.PENDING ||
+               f.status === FileUploadStatus.UPLOADED_PENDING_PROCESS ||
+               f.status === FileUploadStatus.PROCESSING
+      );
+
+      // 如果没有上传中或处理中的文件，触发批次完成
+      if (!hasUploading && !hasProcessing) {
+        setGlobalUploading?.(false);
+
+        // 获取所有成功的文件并触发批次成功回调
+        const successResults = updatedFiles.filter((f) => f.status === FileUploadStatus.SUCCESS);
+        if (successResults.length > 0) {
+          callbacks?.onBatchSuccess?.(successResults);
+        }
+      }
+    },
+    [setGlobalUploading, callbacks]
+  );
+
   /**
    * 高级添加文件方法，支持字符串URL和文件信息对象
    * 这个方法提供了更丰富的功能，包括更新模式和自动转换
@@ -158,12 +185,11 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
   const addFileAdvanced = useCallback(
     (fileData: string | InitialFileInfo, update = false) => {
       let uploadFileInfo: UploadFileInfo;
-
+      let updatedFiles = [...files];
       if (update) {
         // 更新模式：需要获取现有文件信息并合并
         const fileInfo = typeof fileData === "string" ? { url: fileData } : fileData;
         const existingFile = fileInfo.id ? getFileInfo(fileInfo.id) : undefined;
-
         if (existingFile) {
           // 合并现有文件信息和新提供的信息，只更新用户提供的字段
           uploadFileInfo = {
@@ -180,28 +206,32 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
             ...(fileInfo.size !== undefined && { size: fileInfo.size }),
             ...(fileInfo.type !== undefined && { type: fileInfo.type }),
             ...(fileInfo.error !== undefined && { error: fileInfo.error }),
-            ...(fileInfo.processing !== undefined && { processing: fileInfo.processing }),
             ...(fileInfo.metadata !== undefined && {
               metadata: { ...existingFile.metadata, ...fileInfo.metadata }
             }),
           };
+          updatedFiles = [...files].map((f) =>
+            f.id === uploadFileInfo.id ? uploadFileInfo : f
+          );
         } else {
           // 如果现有文件不存在，回退到创建新文件
           uploadFileInfo = convertToUploadFileInfo(fileData, "added");
+          updatedFiles.push(uploadFileInfo);
         }
       } else {
         // 添加模式：直接转换
         uploadFileInfo = convertToUploadFileInfo(fileData, "added");
+        updatedFiles.push(uploadFileInfo);
       }
 
       // 使用基础的 addFile 方法
       addFile(uploadFileInfo, update);
       // 触发回调
-      callbacks?.onAdd?.(uploadFileInfo);
-
+      callbacks?.onSuccess?.(uploadFileInfo);
+      checkAndTriggerBatchSuccess(updatedFiles);
       return uploadFileInfo;
     },
-    [addFile, callbacks, getFileInfo]
+    [addFile, callbacks, checkAndTriggerBatchSuccess, files, getFileInfo]
   );
 
   /**
@@ -249,33 +279,6 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
       updateFile(fileId, { progress });
     },
     [updateFile]
-  );
-
-  /**
-   * 批次检查辅助函数
-   * 检查是否应该触发批次成功回调
-   */
-  const checkAndTriggerBatchSuccess = useCallback(
-    (updatedFiles: UploadFileInfo[]) => {
-      const hasUploading = updatedFiles.some((f) => f.status === FileUploadStatus.UPLOADING);
-      const hasProcessing = updatedFiles.some(
-        (f) => f.status === FileUploadStatus.PENDING ||
-               f.status === FileUploadStatus.UPLOADED_PENDING_PROCESS ||
-               f.status === FileUploadStatus.PROCESSING
-      );
-
-      // 如果没有上传中或处理中的文件，触发批次完成
-      if (!hasUploading && !hasProcessing) {
-        setGlobalUploading?.(false);
-
-        // 获取所有成功的文件并触发批次成功回调
-        const successResults = updatedFiles.filter((f) => f.status === FileUploadStatus.SUCCESS);
-        if (successResults.length > 0) {
-          callbacks?.onBatchSuccess?.(successResults);
-        }
-      }
-    },
-    [setGlobalUploading, callbacks]
   );
 
   /**
@@ -345,18 +348,12 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
    * 设置文件为处理中状态
    */
   const setProcessing = useCallback(
-    (fileId: string, message?: string, progress?: number) => {
+    (fileId: string) => {
       const fileInfo = getFileInfo(fileId);
       if (!fileInfo) return;
 
       updateFile(fileId, {
         status: FileUploadStatus.PROCESSING,
-        processing: {
-          ...fileInfo.processing,
-          status: "processing" as const,
-          message: message || "正在处理文件...",
-          progress: progress ?? fileInfo.processing?.progress ?? 0,
-        },
       });
     },
     [updateFile, getFileInfo]

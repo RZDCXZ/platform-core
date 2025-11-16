@@ -4,6 +4,7 @@ import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Download } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { read, utils } from "xlsx";
 
 import { BaseDialog } from "@/components/dialog";
@@ -23,13 +24,11 @@ export function LicenseImportDialog() {
   const {
     filePickerVisible,
     setFilePickerVisible,
-    fileUrl,
     partnerId,
-    fileName,
-    setFileName,
-    setFileUrl,
-    setErrorMessage,
   } = useLicense();
+
+  const [fileUrl, setFileUrl] = useState<string>("");
+  const [fileName, setFileName] = useState<string>("");
 
   const onSubmit = async () => {
     const response = await createLicenseImportRecordWithBaseInfo({
@@ -75,15 +74,11 @@ export function LicenseImportDialog() {
       );
 
       if (missingHeaders.length > 0) {
-        setErrorMessage(
-          `缺少"${missingHeaders.join("、")}"列，请检查表格后重新上传。`,
-        );
         return {
           valid: false,
           error: `缺少"${missingHeaders.join("、")}"列，请检查表格后重新上传。`,
         };
       }
-
       return { valid: true };
     } catch (err) {
       console.error("Excel 文件读取失败:", err);
@@ -103,7 +98,6 @@ export function LicenseImportDialog() {
 
     return await validateExcelHeaders(file);
   };
-
   return (
     <BaseDialog
       open={filePickerVisible}
@@ -140,8 +134,12 @@ export function LicenseImportDialog() {
             validator: handleValidateFile,
             callbacks: {
               onSuccess: (result) => {
-                setFileUrl(result.url || "");
-                setFileName(result.name || "");
+                if (result.url) {
+                  setFileUrl(result.url);
+                  setFileName(result.name || "");
+                }else{
+                  toaster.error("上传失败");
+                }
               },
             },
           }}
