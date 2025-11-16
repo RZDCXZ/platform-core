@@ -16,7 +16,10 @@ import { useRef } from "react";
 import { FileUploadStatus } from "@/components/uploader/types";
 import type { UploadFileInfo } from "@/components/uploader/types";
 
-import type { FileValidationResult } from "./use-file-validator";
+import { useFileManager } from "./use-file-manager";
+import { useFileProcessor } from "./use-file-processor";
+
+import type { useFileValidator } from "./use-file-validator";
 import type { BatchItem } from "@rpldy/uploady";
 
 /**
@@ -25,80 +28,49 @@ import type { BatchItem } from "@rpldy/uploady";
 export interface UseUploadListenersOptions {
   /** 最大文件数量 */
   maxFiles?: number;
-
-  // 文件管理相关方法
-  /** 当前文件列表 */
-  files: UploadFileInfo[];
-  /** 根据批次项查找文件信息 */
-  getFileInfo: (id: string) => UploadFileInfo | undefined;
-  /** 从批次项创建文件信息 */
-  createFileInfoFromItem: (item: BatchItem) => UploadFileInfo;
-  /** 添加文件到列表 */
-  addFileToList: (
-    fileInfo: UploadFileInfo,
-    update?: boolean,
-    onAdd?: (addedFileInfo: UploadFileInfo, updatedFiles: UploadFileInfo[]) => void
-  ) => void;
-
-  // 文件处理器相关方法
-  /** 执行文件处理器 */
-  executeFileProcessors: (fileInfo: UploadFileInfo) => Promise<void>;
-  /** 是否有处理器 */
-  hasProcessors: boolean;
-
-  // 上传状态管理
-  /** 设置上传状态 */
+  /** 回调函数 */
+  callbacks?: import("../types/base").UploadCallbacks;
+  /** 文件管理器 */
+  fileManager: ReturnType<typeof useFileManager>;
+  /** 文件校验器 */
+  fileValidator: ReturnType<typeof useFileValidator>;
+  /** 文件处理器 */
+  fileProcessor: ReturnType<typeof useFileProcessor>;
+  /** 设置上传状态的函数 */
   setUploadingState: (uploading: boolean) => void;
+}
 
-  // 文件状态管理方法 - 来自 useFileStatus
-  /** 设置文件为上传中状态 */
-  setFileUploading: (fileId: string) => void;
-  /** 更新上传进度 */
-  updateProgress: (fileId: string, progress: number) => void;
-  /** 设置文件为成功状态 */
-  setSuccess: (
-    fileId: string,
-    url?: string,
-    additionalData?: Record<string, unknown>,
-    shouldCallback?: boolean,
-  ) => void;
-  /** 设置文件为错误状态 */
-  setError: (fileId: string, error: string) => void;
-  /** 设置文件为取消状态 */
-  setCancelled: (fileId: string, reason?: string) => void;
-
-  // 文件校验相关方法
-  /** 执行完整文件校验 */
-  validateFileComplete: (file: File) => Promise<FileValidationResult>;
-
-  // 回调函数
-  /** 校验失败回调 */
-  onValidationFailed?: (fileInfo: UploadFileInfo, error: string) => void;
-  /** 批量添加完成回调 */
-  onBatchAdd?: (addedFiles: UploadFileInfo[]) => void;
-} /**
+/**
  * 上传监听器相关的 Hook
  * 处理所有 @rpldy/uploady 的监听器逻辑
  */
 export const useUploadListeners = (options: UseUploadListenersOptions) => {
   const {
     maxFiles = Infinity,
+    callbacks,
+    fileManager,
+    fileValidator,
+    fileProcessor,
+    setUploadingState,
+  } = options;
+
+  const {
     files,
     getFileInfo,
-    createFileInfoFromItem,
-    addFileToList,
-    executeFileProcessors,
-    hasProcessors,
-    setUploadingState,
+    addFile: addFileToList,
     setFileUploading,
     updateProgress,
     setSuccess,
     setError,
     setCancelled,
+    createFileInfoFromItem,
+  } = fileManager;
+
+  const {
     validateFileComplete,
-    onValidationFailed,
-    onBatchAdd,
-  } = options;
+  } = fileValidator;
+
+  const { hasProcessors, executeFileProcessors } = fileProcessor;
 
   const uploady = useUploady();
 
@@ -123,7 +95,7 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
 
     // 辅助函数：处理单个文件项
     const processFileItem = async (item: BatchItem): Promise<void> => {
-      const fileInfo = createFileInfoFromItem(item);
+      const fileInfo = createFileInfoFromItem(item, options.userData);
 
       // 处理替换模式下的ID映射
       if (isReplaceMode) {
@@ -139,17 +111,19 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
         validationFailedFilesRef.current.add(fileInfo.id);
         uploady.abort(item.id);
 
-        // 使用 addFileToList 的回调直接触发校验失败回调
+        // 添加文件到列表，标记为错误状态
         addFileToList({
           ...fileInfo,
           status: FileUploadStatus.ERROR,
           error: validationResult.error,
-        }, isReplaceMode, (addedFileInfo) => {
-          onValidationFailed?.(addedFileInfo, validationResult.error!);
-        });
+        }, isReplaceMode);
+        // 触发校验失败回调
+        callbacks?.onValidationFailed?.(fileInfo, validationResult.error!);
       } else {
         // 校验通过，正常添加文件
         addFileToList(fileInfo, isReplaceMode);
+        // 触发添加回调
+        callbacks?.onAdd?.(fileInfo);
         // 添加到成功添加的文件列表
         addedFiles.push(fileInfo);
       }
@@ -176,8 +150,13 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
     await Promise.allSettled(processingPromises);
 
     // 如果有成功添加的文件，触发批量添加回调
-    if (addedFiles.length > 0 && onBatchAdd) {
-      onBatchAdd(addedFiles);
+    if (addedFiles.length > 0 && callbacks?.onBatchAdd) {
+      try {
+        callbacks.onBatchAdd(addedFiles);
+      } catch (error) {
+        console.error("onBatchAdd 回调执行失败:", error);
+        // 不要让回调中的错误影响整个上传流程
+      }
     }
   });
 
@@ -193,7 +172,7 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
     let fileInfo = getFileInfo(replaceTargetId || item.id);
     if (!fileInfo) {
       // 创建新的文件信息
-      fileInfo = createFileInfoFromItem(item);
+      fileInfo = createFileInfoFromItem(item, options.userData);
     }
 
     // 检查是否是校验失败的文件，如果是则阻止上传
@@ -276,7 +255,7 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
         // 判断是否有处理器需要执行
         if (hasProcessors) {
           // 有处理器，先设置成功状态（不会触发回调，因为还有处理中的文件）
-          setSuccess(fileInfo.id, url, {}, false);
+          setSuccess(fileInfo.id, url, undefined, false);
 
           // 执行文件处理
           await executeFileProcessors({
@@ -285,8 +264,14 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
             status: FileUploadStatus.SUCCESS,
           });
         } else {
-          // 没有处理器，使用 setSuccess 自动触发批次完成检查和回调
+          // 没有处理器，使用 setSuccess
           setSuccess(fileInfo.id, url);
+          try {
+            callbacks?.onSuccess?.(fileInfo);
+          } catch (error) {
+            console.error("onSuccess 回调执行失败:", error);
+            // 不要让回调中的错误影响整个上传流程
+          }
         }
       } else {
         // 上传失败，使用 setError 统一处理

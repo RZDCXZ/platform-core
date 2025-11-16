@@ -34,8 +34,8 @@ export interface ExtendedUploadContextState {
   retryUpload: (id: string) => void;
   /** 获取文件信息 */
   getFileInfo: (id: string) => UploadFileInfo | undefined;
-  /** 添加 URL 文件（会触发 onSuccess 回调），如果文件 ID 已存在可选择更新 */
-  addFileAdvanced: (fileData: string | InitialFileInfo, update?: boolean) => UploadFileInfo;
+  /** 添加 URL 文件，可选择是否触发回调和是否更新现有文件 */
+  addFileAdvanced: (fileData: string | InitialFileInfo, update?: boolean, shouldCallback?: boolean) => UploadFileInfo;
   /** 显示文件选择器进行文件替换 */
   showFileUploadForReplace: (targetFileId: string) => void;
 }

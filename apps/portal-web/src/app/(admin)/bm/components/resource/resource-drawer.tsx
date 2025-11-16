@@ -2,7 +2,7 @@
 
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Plus } from "lucide-react";
-import { useState, useRef } from "react";
+import { useState } from "react";
 
 import { useResource } from "@/app/(admin)/bm/components/use-resource";
 import { useMaterial } from "@/app/(admin)/bm/context";
@@ -21,23 +21,14 @@ export function ResourceDrawer() {
   const { handleCreateResource } = useResource();
   const toast = useToast();
   const [loading, setLoading] = useState(false);
-  const processingUrls = useRef<Set<string>>(new Set());
 
   const handleSingleFileSuccess = async (fileInfo: UploadFileInfo) => {
     try {
-      if (!fileInfo.url || processingUrls.current.has(fileInfo.url)) {
+      if (!fileInfo.url) {
         return;
       }
 
-      // 标记正在处理
-      processingUrls.current.add(fileInfo.url);
-
-      try {
-        await handleCreateResource(fileInfo.name || "未命名文件", fileInfo.url);
-      } finally {
-        // 处理完成后移除标记
-        processingUrls.current.delete(fileInfo.url);
-      }
+      await handleCreateResource(fileInfo.name || "未命名文件", fileInfo.url);
     } catch (error) {
       toast.error("创建资源时发生错误");
     }

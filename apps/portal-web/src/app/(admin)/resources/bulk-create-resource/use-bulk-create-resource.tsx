@@ -1,6 +1,7 @@
 "use client";
 
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
+import { get } from "lodash";
 import { useRouter } from "next/navigation";
 import pLimit from "p-limit";
 import { useRef, useState } from "react";
@@ -9,10 +10,11 @@ import {
   createResourceWithBaseInfo,
   createResourceWithLabelMerge,
 } from "@/app/(admin)/resources/action";
+import { uploadFileWithTus } from "@/components/uploader";
+import { Md5Processor } from "@/components/uploader/processors";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 import { routes } from "@/lib/route";
-import { uploadFileWithTus } from "@/lib/upload/tus-upload";
 
 import { ResourceCreationState } from "./types";
 
@@ -61,13 +63,20 @@ const useHook = ({ id, initialLabelId }: HookProp) => {
     updateState(index, ResourceCreationState.PROCESSING);
     try {
       // 使用 tus 上传
-      const uploadResult = await uploadFileWithTus({
-        file: dto.file,
-        dir: uploadPaths.resource.url(),
-        hashFile: true,
+      const uploadResult = await uploadFileWithTus(dto.file, {
+        uploadDir: uploadPaths.resource.url(),
+        processorConfig: {
+          processors: [
+            new Md5Processor(),
+          ]
+        }
       });
-      const fileUrl = uploadResult.url;
-      const hash = uploadResult.hash;
+      const fileUrl = uploadResult.fileInfo.url;
+      if (!fileUrl) {
+        updateState(index, ResourceCreationState.FAILED);
+        return await Promise.reject(new Error("上传失败"));
+      }
+      const hash = get(uploadResult.fileInfo.metadata, "md5.md5", "") as string;
       // 根据是否有初始标签选择不同的创建策略
       const createResp = initialLabelId
         ? await createResourceWithLabelMerge({
