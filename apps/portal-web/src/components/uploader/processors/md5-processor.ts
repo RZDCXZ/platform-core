@@ -46,15 +46,6 @@ export class Md5Processor implements FileProcessor {
           if (this.options.onProgress) {
             this.options.onProgress(progress);
           }
-
-          // 调用上下文的进度回调
-          if (context.onProgress) {
-            context.onProgress({
-              processor: this.name,
-              progress,
-              message: `正在计算 MD5... ${Math.round(progress * 100)}%`
-            });
-          }
         }
       });
 
