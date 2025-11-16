@@ -39,7 +39,7 @@ export class SyncResourceProcessor implements FileProcessor {
       }
 
       // 从前面处理器的结果中获取 MD5
-      const md5 = previousResults?.md5 || fileInfo.processing?.data?.md5;
+      const md5 = previousResults?.md5 || fileInfo.metadata?.md5;
 
       if (!md5) {
         return {
