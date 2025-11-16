@@ -12,7 +12,7 @@ import type {
   CustomButtonConfig,
   FileThumbnailProps,
 } from "@/components/file-viewer/types/thumbnail";
-import { isRiveType } from "@/lib/file";
+import { generateFilePreview, isRiveType } from "@/lib/file";
 import { generateThumbnail } from "@/lib/file/thumbnail";
 
 /**
@@ -39,8 +39,13 @@ export const useThumbnailGeneration = ({
   });
 
   const getFileSource = useCallback(() => {
-    if (fileUrl) return fileUrl;
-    return null;
+    if (!fileUrl) {
+      return null;
+    }
+    if (fileUrl instanceof File) {
+      return fileUrl;
+    };
+    return generateFilePreview(fileUrl);
   }, [fileUrl]);
 
   const generateFileThumbnail = useCallback(async () => {

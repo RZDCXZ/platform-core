@@ -3,7 +3,7 @@
 import { Phone } from "lucide-react";
 
 import { DescriptionItem } from "@/components/description";
-import { FilePreview } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import type { Partner } from "@/features/partner";
@@ -155,11 +155,7 @@ function PartnerDetail({ partner }: { partner: Partner }) {
             className="text-sm"
           >
             {partner.licensePic ? (
-              <FilePreview
-                file={partner.licensePic}
-                thumbnailClassName="w-[246px]! h-[174px]!"
-                className="w-[246px]! h-[174px]!"
-              />
+              <FileThumbnail fileUrl={partner.licensePic} className="w-[246px] h-[174px]" rounded="lg" />
             ) : (
               <span className="text-foreground text-sm">暂无</span>
             )}

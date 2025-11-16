@@ -7,7 +7,7 @@ import {
   DescriptionContent,
   DescriptionItem,
 } from "@/components/description";
-import { FilePreview } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Partner } from "@/features/partner";
 
@@ -42,11 +42,7 @@ function InfoDetail({ info }: { info: Partner | undefined }) {
             </DescriptionItem>
             <DescriptionItem key="5" label="营业执照:">
               {info?.licensePic ? (
-                <FilePreview
-                  file={info.licensePic}
-                  className="h-[180px] w-[250px]"
-                  fileThumbnailClassName="![width:auto] ![height:auto] object-contain！"
-                />
+                <FileThumbnail fileUrl={info.licensePic} className="h-[180px] w-[250px]" rounded="lg" />
               ) : (
                 <p className="text-base-content/80 text-sm">暂无</p>
               )}

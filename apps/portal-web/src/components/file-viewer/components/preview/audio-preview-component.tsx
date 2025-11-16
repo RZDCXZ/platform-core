@@ -9,6 +9,7 @@ import Plyr, { type PlyrOptions } from "plyr-react";
 import React, { useEffect, useState } from "react";
 
 import type { BasePreviewComponentProps } from "@/components/file-viewer/types/preview";
+import "./media-preview.css";
 
 /**
  * 音频预览组件属性

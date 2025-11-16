@@ -115,9 +115,9 @@ export const uploadPaths = {
    */
   digitalContentDraft: {
     audioTrackMetadata: {
-      cover: (id?: string): string => createPathFromTemplate("/dca/${id}/atm/c", { id })
+      cover: (id?: string): string => createPathFromTemplate("/dca/private/${id}/atm/c", { id })
     },
-    url: (id?: string): string => createPathFromTemplate("/dca/${id}/url", { id })
+    url: (id?: string): string => createPathFromTemplate("/dca/private/${id}/url", { id })
   },
   /**
    * 角色相关文件上传路径
@@ -206,7 +206,7 @@ export const uploadPaths = {
    * 合作伙伴相关文件上传路径
    */
   partner: {
-    licensePic: (id?: string) => createPathFromTemplate("/ptn/${id}/lp", { id })
+    licensePic: (id?: string) => createPathFromTemplate("/ptn/private/${id}/lp", { id })
   },
   /**
    * 资源库相关文件上传路径

@@ -59,8 +59,8 @@ export const cookDigitalContentDraftStored = async (count: number = 20) => {
           const albumName = faker.music.songName();
           const publishTime = faker.date.past().toISOString();
           const url = faker.helpers.arrayElement([
-            "https://s3.z-aliyun-stage.36node.com/haivivi-dev/v23/resource/1752037587637_e275e394.mp3",
-            "https://s3.z-aliyun-stage.36node.com/haivivi-dev/v23/resource/1752037643247_96ec93a9.mp3",
+            "https://s3.z-aliyun-stage.36node.com/haivivi-dev/mock/private/test-audio.mp3",
+            "https://s3.z-aliyun-stage.36node.com/haivivi-dev/mock/private/test-audio1.mp3",
           ]);
 
           // 1. 先创建曲库资源
@@ -136,8 +136,8 @@ export const cookDigitalContentDraftPending = async (count: number = 80) => {
           type: "AUDIO_TRACK",
           title: faker.music.songName(),
           url: faker.helpers.arrayElement([
-            "https://s3.z-aliyun-stage.36node.com/haivivi-dev/v23/resource/1752037587637_e275e394.mp3",
-            "https://s3.z-aliyun-stage.36node.com/haivivi-dev/v23/resource/1752037643247_96ec93a9.mp3",
+            "https://s3.z-aliyun-stage.36node.com/haivivi-dev/mock/private/test-audio.mp3",
+            "https://s3.z-aliyun-stage.36node.com/haivivi-dev/mock/private/test-audio1.mp3",
           ]),
           audioTrackMetadata: {
             title: faker.music.songName(),

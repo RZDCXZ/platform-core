@@ -5,7 +5,6 @@
 
 "use client";
 
-import Image from "next/image";
 import React, { useEffect, useState } from "react";
 
 import type { ImagePreviewComponentProps } from "@/components/file-viewer/types/preview";
@@ -19,7 +18,6 @@ export const ImagePreviewComponent: React.FC<ImagePreviewComponentProps> = ({
   alt,
   className,
   objectFit = "contain",
-  sizes = "90vw",
   name: _name,
   onError
 }) => {
@@ -59,19 +57,16 @@ export const ImagePreviewComponent: React.FC<ImagePreviewComponentProps> = ({
   }
 
   return (
-    <Image
+    // eslint-disable-next-line @next/next/no-img-element -- 私有链接是需要转换的，使用 Image 组件会有问题
+    <img
       src={imageUrl}
       alt={alt}
-      width={0}
-      height={0}
-      sizes={sizes}
       className={cn(
         `object-${objectFit}`,
         "h-auto max-h-[80vh] w-auto max-w-full",
         className
       )}
       onError={handleImageError}
-      unoptimized={typeof src !== "string"} // File 对象需要禁用优化
     />
   );
 };

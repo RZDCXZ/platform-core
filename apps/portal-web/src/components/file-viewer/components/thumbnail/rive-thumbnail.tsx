@@ -12,7 +12,7 @@ import React, { useCallback, useEffect, useState } from "react";
 
 import { ICON_SIZE_MAP } from "@/components/file-viewer/constants/thumbnail";
 import { getObjectFitClass } from "@/components/file-viewer/utils/thumbnail";
-import { getFileTypeIcon } from "@/lib/file";
+import { generateFilePreview, getFileTypeIcon } from "@/lib/file";
 import { cn } from "@/lib/utils";
 
 /**
@@ -94,7 +94,7 @@ export const RiveThumbnail: React.FC<RiveThumbnailProps> = ({
 
     try {
       if (typeof fileUrl === "string") {
-        url = fileUrl;
+        url = generateFilePreview(fileUrl);
       } else {
         url = URL.createObjectURL(fileUrl);
         shouldCleanup = true;
