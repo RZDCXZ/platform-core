@@ -1,6 +1,13 @@
 // 主要上传组件
 export { default as Uploader } from "./uploader";
 
+// TUS 独立上传客户端
+export {
+  TusUploadClient,
+  createTusUploadClient,
+  uploadFileWithTus,
+} from "./tus-client";
+
 // 选择器组件
 export { ButtonSelector } from "./components/selectors/button-selector";
 export { DragDropSelector } from "./components/selectors/drag-drop-selector";
@@ -18,9 +25,6 @@ export { UrlInput } from "./components/inputs/url-input";
 // Hook 和工具
 export { useUpload } from "./hooks/use-upload";
 export { useLayout, LayoutProvider } from "./hooks/use-layout";
-
-// Headless Hook
-export { useManualUploader } from "./hooks/use-manual-uploader";
 
 // 类型定义
 export type {
@@ -48,3 +52,9 @@ export type {
   CustomFileInputProps,
   CustomInputConfig,
 } from "./types";
+
+// TUS 客户端相关类型
+export type {
+  TusUploadOptions,
+  TusUploadResult,
+} from "./tus-client";

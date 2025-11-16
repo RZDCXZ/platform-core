@@ -13,39 +13,25 @@ import type {
   FileProcessorResult
 } from "@/components/uploader/types/processors";
 
+import { useFileManager } from "./use-file-manager";
+
 export interface UseFileProcessorOptions {
   /** 处理器配置 */
   config?: FileProcessorConfig;
   /** 是否启用处理器 */
   enabled?: boolean;
-
-  // 文件状态管理方法 - 来自 useFileStatus
-  /** 设置文件为处理中状态 */
-  setProcessing?: (fileId: string, message?: string, progress?: number) => void;
-  /** 设置文件为成功状态 */
-  setSuccess?: (
-    fileId: string,
-    url?: string,
-    additionalData?: Record<string, unknown>,
-    shouldCallback?: boolean
-  ) => void;
-  /** 设置文件为错误状态 */
-  setError?: (fileId: string, error: string) => void;
-  /** 更新文件信息（用于处理进度等细节更新） */
-  updateFile?: (fileId: string, updates: Partial<UploadFileInfo>) => void;
+  /** 文件管理器 */
+  fileManager: ReturnType<typeof useFileManager>;
 }
 
 /**
  * 文件处理器 Hook
  */
-export const useFileProcessor = (options: UseFileProcessorOptions = {}) => {
+export const useFileProcessor = (options: UseFileProcessorOptions) => {
   const {
     config,
     enabled = true,
-    setProcessing,
-    setSuccess,
-    setError,
-    updateFile
+    fileManager: { setProcessing, setSuccess, setError }
   } = options;
 
   // 存储处理器配置的引用
@@ -94,23 +80,6 @@ export const useFileProcessor = (options: UseFileProcessorOptions = {}) => {
 
       const context: FileProcessorContext = {
         fileInfo,
-        onProgress: (progressInfo) => {
-          // 内部处理进度更新
-          if (updateFile) {
-            updateFile(fileInfo.id, {
-              processing: {
-                ...fileInfo.processing,
-                progress: Math.round(progressInfo.progress),
-                currentProcessor: progressInfo.processor,
-                message: progressInfo.message || `${progressInfo.processor} 处理中...`,
-              },
-              metadata: {
-                ...fileInfo.metadata,
-                [`${progressInfo.processor}Progress`]: progressInfo.progress / 100 // 归一化为 0-1 形式
-              }
-            });
-          }
-        }
       };
 
       const mergedData: Record<string, unknown> = {};
@@ -140,7 +109,7 @@ export const useFileProcessor = (options: UseFileProcessorOptions = {}) => {
 
       return { success: true, data: mergedData };
     },
-    [enabled, executeProcessor, updateFile]
+    [enabled, executeProcessor]
   );
 
   // 执行文件处理器（集成状态管理）
@@ -154,20 +123,8 @@ export const useFileProcessor = (options: UseFileProcessorOptions = {}) => {
       try {
         const result = await processFile(fileInfo);
         if (result.success) {
-          // 处理成功 - 更新处理状态信息
-          if (updateFile) {
-            updateFile(fileInfo.id, {
-              processing: {
-                ...fileInfo.processing,
-                data: result.data,
-                status: "completed" as const,
-                message: "处理完成",
-                progress: 100,
-              }
-            });
-          }
           // 设置为成功状态，传递处理结果作为额外数据
-          setSuccess?.(fileInfo.id, fileInfo.url, result.data, true);
+          setSuccess?.(fileInfo.id, fileInfo.url, result.data);
         } else {
           // 处理失败
           setError?.(fileInfo.id, result.error || "处理失败");
@@ -178,7 +135,7 @@ export const useFileProcessor = (options: UseFileProcessorOptions = {}) => {
         console.error("文件处理器执行失败:", error);
       }
     },
-    [enabled, processFile, setProcessing, setSuccess, setError, updateFile]
+    [enabled, processFile, setProcessing, setSuccess, setError]
   );
 
   return {

@@ -24,8 +24,6 @@ export interface FileProcessorContext {
   fileInfo: UploadFileInfo;
   /** 前面处理器的累积结果数据 */
   previousResults?: Record<string, unknown>;
-  /** 进度回调 */
-  onProgress?: (progress: FileProcessorProgress) => void;
 }
 
 /**
@@ -58,8 +56,6 @@ export interface FileProcessor {
 export interface FileProcessorConfig {
   /** 处理器列表 */
   processors: FileProcessor[];
-  /** 是否并行处理（默认为 false，串行执行） */
-  parallel?: boolean;
   /** 处理器超时时间（毫秒） */
   timeout?: number;
 }

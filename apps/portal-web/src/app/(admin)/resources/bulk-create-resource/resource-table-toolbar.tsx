@@ -1,20 +1,13 @@
 "use client";
 
-import { type Table } from "@tanstack/react-table";
 import { Upload, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
 import { useBulkCreateResource } from "./use-bulk-create-resource";
 
-interface ResourceTableToolbarProps {
-  table?: Table<unknown>;
-  pagination?: React.ReactNode;
-  onImport?: () => void;
-}
-
-export function ResourceTableToolbar({ onImport }: ResourceTableToolbarProps) {
-  const { isLoading, setStage, resourcesTobeCreate } =
+export function ResourceTableToolbar() {
+  const { isLoading, setStage, handleCreate, resourcesTobeCreate } =
     useBulkCreateResource();
   return (
     <div className="flex items-center justify-between border-b-[0.5px] p-4">
@@ -25,7 +18,7 @@ export function ResourceTableToolbar({ onImport }: ResourceTableToolbarProps) {
         <Button
           className="h-[32px] w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
           disabled={isLoading || !resourcesTobeCreate.length}
-          onClick={onImport}
+          onClick={handleCreate}
         >
           <Upload size={16} />
           导入

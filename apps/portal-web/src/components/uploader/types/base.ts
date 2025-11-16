@@ -107,8 +107,6 @@ export interface UploadFileInfo {
   error?: string;
   /** 上传结果 URL */
   url?: string;
-  /** 文件处理信息 */
-  processing?: FileProcessingInfo;
   /** 额外数据 */
   metadata?: Record<string, unknown>;
 }

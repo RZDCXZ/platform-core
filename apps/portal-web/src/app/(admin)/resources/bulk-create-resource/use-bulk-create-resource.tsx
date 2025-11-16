@@ -1,6 +1,7 @@
 "use client";
 
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
+import { get } from "lodash";
 import { useRouter } from "next/navigation";
 import pLimit from "p-limit";
 import { useRef, useState } from "react";
@@ -9,10 +10,11 @@ import {
   createResourceWithBaseInfo,
   createResourceWithLabelMerge,
 } from "@/app/(admin)/resources/action";
+import { uploadFileWithTus } from "@/components/uploader";
+import { Md5Processor } from "@/components/uploader/processors";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 import { routes } from "@/lib/route";
-import { uploadFileWithTus } from "@/lib/upload/tus-upload";
 
 import { ResourceCreationState } from "./types";
 
@@ -56,32 +58,42 @@ const useHook = ({ id, initialLabelId }: HookProp) => {
     });
   };
 
-  const handleCreateReource = async (url: string, md5: string, index: number) => {
+  const handleCreateReource = async (index: number) => {
     const dto = resourcesTobeCreate[index];
     updateState(index, ResourceCreationState.PROCESSING);
-    if (!url) {
-      updateState(index, ResourceCreationState.FAILED);
-      return Promise.reject(new Error("上传失败"));
-    }
     try {
+      // 使用 tus 上传
+      const uploadResult = await uploadFileWithTus(dto.file, {
+        uploadDir: uploadPaths.resource.url(),
+        processorConfig: {
+          processors: [
+            new Md5Processor(),
+          ]
+        }
+      });
+      const fileUrl = uploadResult.fileInfo.url;
+      if (!fileUrl) {
+        updateState(index, ResourceCreationState.FAILED);
+        return await Promise.reject(new Error("上传失败"));
+      }
+      const hash = get(uploadResult.fileInfo.metadata, "md5.md5", "") as string;
       // 根据是否有初始标签选择不同的创建策略
-      console.log("创建资源:", { name: dto.name, url, contentType: dto.contentType, md5, index });
       const createResp = initialLabelId
         ? await createResourceWithLabelMerge({
             name: dto.name,
-            url,
+            url: fileUrl,
             contentType: dto.contentType,
             labelIds: [initialLabelId],
             partnerId: id,
-            key: md5 || undefined,
+            key: hash || undefined,
           })
         : await createResourceWithBaseInfo({
             name: dto.name,
-            url,
+            url: fileUrl,
             contentType: dto.contentType,
             labelIds: [],
             partnerId: id,
-            key: md5 || undefined,
+            key: hash || undefined,
           });
 
       if (createResp.success) {
@@ -121,46 +133,39 @@ const useHook = ({ id, initialLabelId }: HookProp) => {
   };
 
   const retry = async (index: number) => {
-    // await handleCreateReource(index);
+    await handleCreateReource(index);
   };
 
-  const handleCreate = async (executor: (resource: ResourceWithCreationState, index: number) => void) => {
+  const handleCreate = async () => {
     setIsLoading(true);
     shouldRedirectRef.current = true;
     try {
-      // const creationPromises = resourcesTobeCreate.map((dto, index) =>
-      //   limit(() => {
-      //     if (dto.state === ResourceCreationState.SUCCESS) {
-      //       return Promise.resolve();
-      //     }
-      //     return executor(dto, index);
-      //   }),
-      // );
+      const creationPromises = resourcesTobeCreate.map((dto, index) =>
+        limit(() => {
+          if (dto.state === ResourceCreationState.SUCCESS) {
+            return Promise.resolve();
+          }
+          return handleCreateReource(index);
+        }),
+      );
 
-      for (let i = 0; i < resourcesTobeCreate.length; i++) {
-        const dto = resourcesTobeCreate[i];
-        if (dto.state === ResourceCreationState.SUCCESS) {
-          continue;
+      const results = await Promise.allSettled(creationPromises);
+      // 判断是否有失败的请求
+      const hasFailed = results.some((result) => result.status === "rejected");
+
+      if (hasFailed) {
+        toaster.error("部分资源创建失败");
+      } else {
+        toaster.success("新建资源成功");
+
+        if (shouldRedirectRef.current) {
+          if (initialLabelId) {
+            router.push(`${routes.apps.resource.byLabel.path(initialLabelId)}`);
+          } else {
+            router.push(`${routes.apps.resource.index.path}`);
+          }
         }
-        executor(dto, i);
       }
-      // const results = await Promise.allSettled(creationPromises);
-      // // 判断是否有失败的请求
-      // const hasFailed = results.some((result) => result.status === "rejected");
-
-      // if (hasFailed) {
-      //   toaster.error("部分资源创建失败");
-      // } else {
-      //   toaster.success("新建资源成功");
-
-      //   if (shouldRedirectRef.current) {
-      //     if (initialLabelId) {
-      //       // router.push(`${routes.apps.resource.byLabel.path(initialLabelId)}`);
-      //     } else {
-      //       // router.push(`${routes.apps.resource.index.path}`);
-      //     }
-      //   }
-      // }
     } catch {
       toaster.error("新建资源失败");
     } finally {
@@ -176,8 +181,6 @@ const useHook = ({ id, initialLabelId }: HookProp) => {
     retry,
     resourcesTobeCreate,
     setResourcesTobeCreate,
-    updateState,
-    handleCreateReource,
   };
 };
 

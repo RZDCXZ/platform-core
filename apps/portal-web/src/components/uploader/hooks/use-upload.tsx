@@ -44,14 +44,14 @@ const useHook = (
   // 上传状态管理
   const [uploading, setUploading] = useState(false);
 
-  // 使用文件管理 Hook（合并了列表管理和状态管理）
+  // 文件管理器
   const fileManager = useFileManager({
     initialFiles: options.initialFiles,
     callbacks: options.callbacks,
     setUploading,
   });
 
-  // 使用文件校验 Hook
+  // 文件校验器
   const fileValidator = useFileValidator({
     validator,
     maxFileSize,
@@ -59,39 +59,21 @@ const useHook = (
     accept,
   });
 
-  // 直接使用文件处理器 Hook
+  // 文件处理器
   const fileProcessor = useFileProcessor({
     config: processorConfig,
     enabled: !!processorConfig,
-    setProcessing: fileManager.setProcessing,
-    setSuccess: fileManager.setSuccess,
-    setError: fileManager.setError,
-    updateFile: fileManager.updateFile,
+    fileManager,
   });
 
-    // 使用上传监听器 Hook
+  // 上传监听器
   useUploadListeners({
     maxFiles,
-    // 文件管理方法
-    files: fileManager.files,
-    getFileInfo: fileManager.getFileInfo,
-    createFileInfoFromItem: fileManager.createFileInfoFromItem,
-    addFileToList: fileManager.addFile,
-    // 文件状态管理方法
-    setSuccess: fileManager.setSuccess,
-    setError: fileManager.setError,
-    setFileUploading: fileManager.setFileUploading,
-    updateProgress: fileManager.updateProgress,
-    setCancelled: fileManager.setCancelled,
-    // 文件处理器方法
-    executeFileProcessors: fileProcessor.executeFileProcessors,
-    hasProcessors: fileProcessor.hasProcessors,
-    // 上传状态管理
+    callbacks: options.callbacks,
+    fileManager,
+    fileValidator,
+    fileProcessor,
     setUploadingState: setUploading,
-    // 文件校验方法
-    validateFileComplete: fileValidator.validateFileComplete,
-    onValidationFailed: options.callbacks?.onValidationFailed,
-    onBatchAdd: options.callbacks?.onBatchAdd,
   });
 
   // 重试上传

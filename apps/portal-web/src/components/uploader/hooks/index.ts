@@ -8,7 +8,3 @@
 // === 主要 Hooks ===
 export { useUpload, UploadProvider } from "./use-upload";
 export { useLayout, LayoutProvider } from "./use-layout";
-
-// === Headless Hook ===
-export { useManualUploader } from "./use-manual-uploader";
-export type { UseManualUploaderConfig, UseManualUploaderReturn } from "./use-manual-uploader";
