@@ -14,6 +14,7 @@ import { cookAccessPolicy } from "./pal/access-policy";
 import { cookAchievements } from "./pal/achievement";
 import { cookAchievementProgress } from "./pal/achievement-progress";
 import { cookAchievementTypes } from "./pal/achievement-type";
+import { cookAlbums } from "./pal/album";
 import { cookAudioTracks } from "./pal/audio-track";
 import { cookCampaigns } from "./pal/campaigns";
 import { cookCharacters } from "./pal/character/character";
@@ -38,9 +39,10 @@ import { cookLabels } from "./pal/label";
 import { cookOrders } from "./pal/order";
 import { cookPayments } from "./pal/payment";
 import { cookPlans } from "./pal/plan";
-import { cookPodcasts } from "./pal/podcast";
+import { cookPlaylists } from "./pal/playlist";
 import { cookPods } from "./pal/pod";
 import { cookPodMembers } from "./pal/pod-member";
+import { cookPodcasts } from "./pal/podcast";
 import { cookPresetPrompts } from "./pal/preset-prompt";
 import { cookReports } from "./pal/report";
 import { cookSubscriptions } from "./pal/subscription";
@@ -396,6 +398,16 @@ export const taskList: TaskType[] = [
     id: "init-audio-tracks",
     name: "初始化曲库",
     handle: cookAudioTracks,
+  },
+  {
+    id: "init-album",
+    name: "初始化专辑",
+    handle: cookAlbums,
+  },
+  {
+    id: "init-playlist",
+    name: "初始化播放列表",
+    handle: cookPlaylists,
   },
   {
     id: "init-portal-website-config",

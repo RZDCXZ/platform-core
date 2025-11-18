@@ -1,5 +1,5 @@
 {
-  "hash": "653f49deca5065cee30bcf0b1bdf7c80589636527c9c9de90b7460e0b16b1b9a",
+  "hash": "12be311ba2e52bb648309f9c9d00c05ca63749fc11f93ed61fb34142244fa899",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -21170,6 +21170,376 @@
           }
         ]
       }
+    },
+    "/pal/v1/playlists": {
+      "post": {
+        "operationId": "createPlaylist",
+        "summary": "",
+        "description": "Create Playlist",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePlaylistDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The playlist has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Playlist"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "playlists"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listPlaylists",
+        "summary": "",
+        "description": "List Playlists",
+        "parameters": [
+          {
+            "name": "playOrder",
+            "required": false,
+            "in": "query",
+            "description": "播放方式",
+            "schema": {
+              "$ref": "#/components/schemas/PlayOrder"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "description": "按userId筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "albumId",
+            "required": false,
+            "in": "query",
+            "description": "按albumId筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "audioTrackId",
+            "required": false,
+            "in": "query",
+            "description": "按audioTrackId筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "virtualDeviceId",
+            "required": false,
+            "in": "query",
+            "description": "按virtualDeviceId筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of playlist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Playlist"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "playlists"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/playlists/{playlistId}": {
+      "get": {
+        "operationId": "getPlaylist",
+        "summary": "",
+        "description": "Find Playlist by id",
+        "parameters": [
+          {
+            "name": "playlistId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The Playlist with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Playlist"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "playlists"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updatePlaylist",
+        "summary": "",
+        "description": "Update Playlist",
+        "parameters": [
+          {
+            "name": "playlistId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePlaylistDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Playlist updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Playlist"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "playlists"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deletePlaylist",
+        "summary": "",
+        "description": "Delete Playlist",
+        "parameters": [
+          {
+            "name": "playlistId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "playlists"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
     }
   },
   "info": {
@@ -30458,6 +30828,162 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "PlayOrder": {
+        "type": "string",
+        "description": "播放方式",
+        "enum": [
+          "LIST_REPEAT",
+          "SINGLE_REPEAT",
+          "SHUFFLE"
+        ]
+      },
+      "CreatePlaylistDto": {
+        "type": "object",
+        "properties": {
+          "playOrder": {
+            "$ref": "#/components/schemas/PlayOrder"
+          },
+          "virtualDeviceId": {
+            "type": "string",
+            "description": "虚拟设备 ID"
+          },
+          "albumId": {
+            "type": "string",
+            "description": "专辑 ID"
+          },
+          "audioTrackId": {
+            "type": "string",
+            "description": "歌曲 ID"
+          },
+          "userId": {
+            "type": "string",
+            "description": "用户 ID"
+          },
+          "playbackDuration": {
+            "type": "number",
+            "description": "当前播放进度（单位：秒）"
+          },
+          "stopPlayDeadline": {
+            "format": "date-time",
+            "type": "string",
+            "description": "播放截止时间"
+          }
+        },
+        "required": [
+          "virtualDeviceId",
+          "albumId",
+          "audioTrackId",
+          "userId",
+          "playbackDuration"
+        ]
+      },
+      "Playlist": {
+        "type": "object",
+        "properties": {
+          "playOrder": {
+            "$ref": "#/components/schemas/PlayOrder"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "userId": {
+            "type": "string",
+            "description": "用户 ID"
+          },
+          "virtualDevice": {
+            "description": "虚拟设备",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VirtualDevice"
+              }
+            ]
+          },
+          "album": {
+            "description": "专辑",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Album"
+              }
+            ]
+          },
+          "audioTrack": {
+            "description": "歌曲",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AudioTrack"
+              }
+            ]
+          },
+          "playbackDuration": {
+            "type": "number",
+            "description": "当前播放进度（单位：秒）"
+          },
+          "stopPlayDeadline": {
+            "format": "date-time",
+            "type": "string",
+            "description": "播放截止时间"
+          }
+        },
+        "required": [
+          "id",
+          "userId",
+          "virtualDevice",
+          "audioTrack",
+          "playbackDuration"
+        ]
+      },
+      "UpdatePlaylistDto": {
+        "type": "object",
+        "properties": {
+          "playOrder": {
+            "$ref": "#/components/schemas/PlayOrder"
+          },
+          "virtualDeviceId": {
+            "type": "string",
+            "description": "虚拟设备 ID"
+          },
+          "albumId": {
+            "type": "string",
+            "description": "专辑 ID"
+          },
+          "audioTrackId": {
+            "type": "string",
+            "description": "歌曲 ID"
+          },
+          "userId": {
+            "type": "string",
+            "description": "用户 ID"
+          },
+          "playbackDuration": {
+            "type": "number",
+            "description": "当前播放进度（单位：秒）"
+          },
+          "stopPlayDeadline": {
+            "format": "date-time",
+            "type": "string",
+            "description": "播放截止时间"
           }
         }
       }

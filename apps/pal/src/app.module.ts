@@ -48,6 +48,7 @@ import { MqttModule } from "./mqtt";
 import { OrderModule } from "./order";
 import { PaymentModule } from "./payment";
 import { PlanModule } from "./plan";
+import { PlaylistModule } from "./playlist";
 import { PodMemberModule } from "./pod-member";
 // eslint-disable-next-line import/order -- ignore next line
 import { PodModule } from "./pod/pod.module";
@@ -141,6 +142,7 @@ import { VoiceModule } from "./voice";
     LabelModule,
     HistoricalComplianceModule,
     AlbumModule,
+    PlaylistModule,
   ],
   controllers: [HelloController],
   providers: [
