@@ -134,8 +134,9 @@ export class SMSTemplateController {
   @Delete(":smsTemplateId")
   async delete(
     @Param("smsTemplateId") smsTemplateId: string,
-    @Body() deleteDto: BaseDeleteDto,
+    @Req() req: Request,
   ) {
+    const deleteDto = req.body as BaseDeleteDto;
     await this.smsTemplateService.delete(smsTemplateId, deleteDto);
   }
 

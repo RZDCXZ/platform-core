@@ -14,7 +14,7 @@ import { CreatePushProjectDto, ListPushProjectQuery, PushProject, UpdatePushProj
 export async function listPushProjects(query: ListPushProjectQuery = {}): Promise<IResponsePaginated<PushProject>> {
   const { limit = 10, offset = 0, sort, ...filter } = query;
   const res = await pushClient.get<BaseProject[]>({
-    url: '/project',
+    url: '/projects',
     query: {
       _limit: limit,
       _offset: offset,
@@ -37,7 +37,7 @@ export async function listPushProjects(query: ListPushProjectQuery = {}): Promis
 export async function createPushProject(dto: CreatePushProjectDto): Promise<PushProject> {
   try {
     const res = await pushClient.post<BaseProject>({
-      url: `/project`,
+      url: `/projects`,
       body: dto as unknown as Record<string, unknown>,
     });
     return toProject(res.data);
@@ -54,7 +54,7 @@ export async function createPushProject(dto: CreatePushProjectDto): Promise<Push
 export async function deletePushProject(id: string): Promise<void> {
   try {
     await pushClient.delete({
-      url: `/project/${id}`,
+      url: `/projects/${id}`,
       path: {
         projectId: id,
       },
@@ -72,7 +72,7 @@ export async function deletePushProject(id: string): Promise<void> {
 export async function restorePushProject(id: string): Promise<void> {
   try {
     await pushClient.post({
-      url: `/project/${id}/@restore`,
+      url: `/projects/${id}/@restore`,
       path: {
         projectId: id,
       },
@@ -92,7 +92,7 @@ export async function restorePushProject(id: string): Promise<void> {
 export async function updateProject(id: string, dto: UpdatePushProjectDto): Promise<PushProject> {
   try {
     const res = await pushClient.patch<BaseProject>({
-      url: `/project/${id}`,
+      url: `/projects/${id}`,
       path: {
         projectId: id,
       },
@@ -112,7 +112,7 @@ export async function updateProject(id: string, dto: UpdatePushProjectDto): Prom
  */
 export async function getPushProject(id: string): Promise<PushProject | undefined> {
   const res = await pushClient.get<BaseProject>({
-    url: `/project/${id}`,
+    url: `/projects/${id}`,
     path: {
       searchCriteria: id,
     },

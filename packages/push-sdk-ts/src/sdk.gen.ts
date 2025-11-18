@@ -22,7 +22,7 @@ export const hello = <ThrowOnError extends boolean = true>(options?: OptionsLega
 export const createProject = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<CreateProjectData, ThrowOnError>) => {
     return (options?.client ?? client).post<CreateProjectResponse, CreateProjectError, ThrowOnError>({
         ...options,
-        url: '/push/v1/project',
+        url: '/push/v1/projects',
         responseTransformer: CreateProjectResponseTransformer
     });
 };
@@ -33,7 +33,7 @@ export const createProject = <ThrowOnError extends boolean = true>(options: Opti
 export const listProject = <ThrowOnError extends boolean = true>(options?: OptionsLegacyParser<ListProjectData, ThrowOnError>) => {
     return (options?.client ?? client).get<ListProjectResponse, ListProjectError, ThrowOnError>({
         ...options,
-        url: '/push/v1/project',
+        url: '/push/v1/projects',
         responseTransformer: ListProjectResponseTransformer
     });
 };
@@ -44,7 +44,7 @@ export const listProject = <ThrowOnError extends boolean = true>(options?: Optio
 export const getProject = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<GetProjectData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetProjectResponse, GetProjectError, ThrowOnError>({
         ...options,
-        url: '/push/v1/project/{searchCriteria}',
+        url: '/push/v1/projects/{searchCriteria}',
         responseTransformer: GetProjectResponseTransformer
     });
 };
@@ -55,7 +55,7 @@ export const getProject = <ThrowOnError extends boolean = true>(options: Options
 export const updateProject = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<UpdateProjectData, ThrowOnError>) => {
     return (options?.client ?? client).patch<UpdateProjectResponse, UpdateProjectError, ThrowOnError>({
         ...options,
-        url: '/push/v1/project/{searchCriteria}',
+        url: '/push/v1/projects/{searchCriteria}',
         responseTransformer: UpdateProjectResponseTransformer
     });
 };
@@ -66,7 +66,7 @@ export const updateProject = <ThrowOnError extends boolean = true>(options: Opti
 export const deleteProject = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<DeleteProjectData, ThrowOnError>) => {
     return (options?.client ?? client).delete<DeleteProjectResponse, DeleteProjectError, ThrowOnError>({
         ...options,
-        url: '/push/v1/project/{searchCriteria}'
+        url: '/push/v1/projects/{searchCriteria}'
     });
 };
 
@@ -76,7 +76,7 @@ export const deleteProject = <ThrowOnError extends boolean = true>(options: Opti
 export const restoreProject = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<RestoreProjectData, ThrowOnError>) => {
     return (options?.client ?? client).post<RestoreProjectResponse, RestoreProjectError, ThrowOnError>({
         ...options,
-        url: '/push/v1/project/{searchCriteria}/@restore'
+        url: '/push/v1/projects/{searchCriteria}/@restore'
     });
 };
 

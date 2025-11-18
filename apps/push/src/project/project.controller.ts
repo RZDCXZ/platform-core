@@ -9,6 +9,7 @@ import {
   Patch,
   Post,
   Query,
+  Req,
   Res,
 } from "@nestjs/common";
 import {
@@ -31,7 +32,7 @@ import { ProjectService } from "./project.service";
 
 @ApiTags("project")
 @ApiBearerAuth()
-@Controller("project")
+@Controller("projects")
 export class ProjectController {
   constructor(private readonly projectService: ProjectService) {}
 
@@ -109,9 +110,10 @@ export class ProjectController {
   @Delete(":searchCriteria")
   async delete(
     @Param("searchCriteria") searchCriteria: string,
-    @Body() deleteDto: BaseDeleteDto,
+    @Req() req: Request
   ) {
-    await this.projectService.deleteByIdOrProjectKey(searchCriteria, deleteDto);
+    const dto = req.body as BaseDeleteDto;
+    await this.projectService.deleteByIdOrProjectKey(searchCriteria, dto);
   }
 
   /**

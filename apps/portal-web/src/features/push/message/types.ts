@@ -11,7 +11,7 @@ export type ChannelType =
   | "EMAIL"
   | "MKTEMAIL"
   | "APPPUSH"
-  | "INSITE";
+  | "INBOX";
 
 export type AppActionType = "url" | "internal";
 
@@ -107,7 +107,7 @@ export interface AppMsgChannelConfig {
   actionContent?: string;
 }
 
-export interface InSiteMsgChannelConfig {
+export interface InboxMsgChannelConfig {
   channelType: ChannelType;
   language: string;
   action?: AppActionType;
@@ -125,7 +125,7 @@ export interface Message {
     | EmailMsgChannelConfig
     | MktEmailMsgChannelConfig
     | AppMsgChannelConfig
-    | InSiteMsgChannelConfig
+    | InboxMsgChannelConfig
   >;
   messageStatus: MessageStatus;
   id: string;

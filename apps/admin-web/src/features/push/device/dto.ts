@@ -8,7 +8,7 @@ export function toDevice(device: BaseDevice): PushDevice {
     userId: device.userId,
     project: device.project,
     provider: device.provider,
-    platform: device.platform,
+    platform: device.devicePlatform,
     deviceToken: device.deviceToken,
     deviceModel: device.deviceModel,
     lastActiveTime: device.lastActiveTime,

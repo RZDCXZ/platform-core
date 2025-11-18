@@ -9,6 +9,7 @@ import {
   Patch,
   Post,
   Query,
+  Req,
   Res,
 } from "@nestjs/common";
 import {
@@ -112,9 +113,10 @@ export class DeviceController {
   @Delete(":deviceId")
   async delete(
     @Param("deviceId") deviceId: string,
-    @Body() deleteDto: BaseDeleteDto,
+    @Req() req: Request,
   ) {
-    await this.deviceService.delete(deviceId, deleteDto);
+    const dto = req.body as BaseDeleteDto;
+    await this.deviceService.delete(deviceId, dto);
   }
 
   /**

@@ -231,10 +231,10 @@ export class MessageService {
       message.project.id,
       message.channelConfig,
     );
-    // 只校验非INSITE类型的provider是否为null，INSITE类型允许为null
+    // 只校验非INBOX类型的provider是否为null，INBOX类型允许为null
     const needProviderTypes = message.channelConfig
       .map((cfg) => cfg.channelType)
-      .filter((type) => type !== ChannelType.INSITE);
+      .filter((type) => type !== ChannelType.INBOX);
     if (
       needProviderTypes.length > 0 &&
       needProviderTypes.some((type) => !providerMap.get(type))
@@ -359,7 +359,7 @@ export class MessageService {
           providerMap.set(channelType, provider as Provider | null);
           break;
         }
-        case ChannelType.INSITE: {
+        case ChannelType.INBOX: {
           // 应用内消息不需要特定的provider
           providerMap.set(channelType, null);
           break;
@@ -406,15 +406,15 @@ export class MessageService {
     for (const channelType of availableChannelTypes) {
       for (const recipient of recipients) {
         try {
-          if (channelType === ChannelType.INSITE) {
-            // INSITE类型不校验联系方式和provider
+          if (channelType === ChannelType.INBOX) {
+            // INBOX类型不校验联系方式和provider
             deliveryRecords.push({
               status: DeliveryRecordStatus.PENDING,
               projectId: message.project.id,
               messageId: message.id,
               userId: recipient.userId,
               recipientId: recipient.id,
-              providerId: "", // 必须为string，INSITE类型传空字符串
+              providerId: "", // 必须为string，INBOX类型传空字符串
               channelType: channelType,
             });
             continue;
@@ -457,7 +457,7 @@ export class MessageService {
               );
 
             // 如果用户没有设备或设备没有平台信息，跳过该投递记录
-            if (!userDevice || !userDevice.platform) {
+            if (!userDevice || !userDevice.devicePlatform) {
               continue;
             }
 
@@ -465,7 +465,7 @@ export class MessageService {
             const isCurrentProviderSupported =
               this.providerService.isProviderSupportPlatform(
                 provider,
-                userDevice.platform,
+                userDevice.devicePlatform,
               );
 
             // 如果当前提供商不支持该平台，重新匹配一个支持的提供商
@@ -473,7 +473,7 @@ export class MessageService {
               const platformSupportedProvider =
                 await this.providerService.getAppPushProviderByPlatform(
                   message.project.id,
-                  userDevice.platform,
+                  userDevice.devicePlatform,
                 );
 
               // 如果找不到支持该平台的提供商，跳过该投递记录

@@ -1,4 +1,4 @@
-import { Body, Controller, Post, Request } from "@nestjs/common";
+import { Body, Controller, Param, Post, Request } from "@nestjs/common";
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
@@ -25,8 +25,9 @@ export class UserDeviceController {
     description: "The user device has been successfully created or updated.",
     type: PalAppUserDevice,
   })
-  @Post()
+  @Post(":deviceToken/@touch")
   upsert(
+    @Param("deviceToken") deviceToken: string, // 这里需要保留，否则接口文档里无法填写这个参数
     @Request() req: RequestWithPassport,
     @Body() createDto: PalAppCreateUserDeviceDto,
   ) {

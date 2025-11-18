@@ -106,7 +106,7 @@ describe("SMSTemplate (e2e)", () => {
   it("should CRUD smsTemplate", async () => {
     // 创建项目和服务商
     let resp = await request(app.getHttpServer())
-      .post("/project")
+      .post("/projects")
       .send(mockProject("project1"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")

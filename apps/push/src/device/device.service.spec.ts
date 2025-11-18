@@ -77,12 +77,13 @@ const mockDevice = (
   userId,
   providerKey,
   deviceToken: faker.string.alphanumeric(),
-  platform: faker.helpers.arrayElement([
+  devicePlatform: faker.helpers.arrayElement([
     DevicePlatform.IOS,
     DevicePlatform.ANDROID,
     DevicePlatform.HARMONYOS,
   ]),
   deviceModel: faker.string.alphanumeric(),
+  appBundleId: faker.string.uuid(),
   createBy: new ObjectId().toString(),
 });
 
@@ -255,13 +256,13 @@ describe("DeviceService", () => {
         mockDevice(project.key, provider.key),
       );
       const updateDto: UpdateDeviceDto = {
-        platform: DevicePlatform.HARMONYOS,
+        devicePlatform: DevicePlatform.HARMONYOS,
         updateBy: new ObjectId().toString(),
       };
       const updated = await deviceService.update(device.id, updateDto);
 
       expect(updated).toBeDefined();
-      expect(updated?.platform).toBe(DevicePlatform.HARMONYOS);
+      expect(updated?.devicePlatform).toBe(DevicePlatform.HARMONYOS);
     });
 
     it("should update device model", async () => {

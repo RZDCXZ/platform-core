@@ -25,6 +25,7 @@ import { FieldNullMiddleware } from "./common/field-null.middleware";
 import { settings } from "./config";
 import { FeedbackModule } from "./feedback";
 import { HelloController } from "./hello.controller";
+import { InboxMessageModule } from "./inbox-message";
 import { InvitationModule } from "./invitation";
 import { PalClientModule } from "./pal-client";
 import { PlanModule } from "./plan";
@@ -97,6 +98,7 @@ import { VoiceModule } from "./voice";
     ChatTopicModule,
     UserFigurineTokenModule,
     PodcastModule,
+    InboxMessageModule
   ],
   controllers: [HelloController],
   providers: [

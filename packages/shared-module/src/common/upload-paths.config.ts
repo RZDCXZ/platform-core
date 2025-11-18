@@ -103,7 +103,7 @@ export const uploadPaths = {
    * 消息管理相关文件上传路径
    */
   message: {
-    insite: {
+    inbox: {
       file: (id?: string): string => createPathFromTemplate("/msg/${id}/i/f", { id })
     }
   },

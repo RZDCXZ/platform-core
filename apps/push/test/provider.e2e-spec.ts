@@ -84,7 +84,7 @@ describe("Provider (e2e)", () => {
 
     // Create a project first
     const projectResp = await request(app.getHttpServer())
-      .post("/project")
+      .post("/projects")
       .send(mockProject("testproject"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")

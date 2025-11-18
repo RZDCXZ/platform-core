@@ -88,4 +88,34 @@ export const settings = env({
     },
   },
   checkInPoint: 5,
+  userDevice: {
+    cnHaiviviBubblepal: {
+      ios: {
+        projectKey: "",
+        providerKey: ""
+      },
+      android: {
+        projectKey: "",
+        providerKey: ""
+      },
+      harmonyos: {
+        projectKey: "",
+        providerKey: ""
+      }
+    },
+    cnHaiviviPal: {
+      ios: {
+        projectKey: "",
+        providerKey: ""
+      },
+      android: {
+        projectKey: "",
+        providerKey: ""
+      },
+      harmonyos: {
+        projectKey: "",
+        providerKey: ""
+      }
+    }
+  },
 });

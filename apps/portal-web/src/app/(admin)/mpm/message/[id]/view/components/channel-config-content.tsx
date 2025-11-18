@@ -50,8 +50,8 @@ export function ChannelConfigContent({
                   </DescriptionItem>
                 )}
 
-                {/* INSITE独有的HTML内容 */}
-                {config.channelType === "INSITE" &&
+                {/* INBOX独有的HTML内容 */}
+                {config.channelType === "INBOX" &&
                   "html" in config &&
                   config.html && (
                     <DescriptionItem
@@ -69,8 +69,8 @@ export function ChannelConfigContent({
                     </DescriptionItem>
                   )}
 
-                {/* INSITE独有的Markdown内容 */}
-                {config.channelType === "INSITE" &&
+                {/* INBOX独有的Markdown内容 */}
+                {config.channelType === "INBOX" &&
                   "markdown" in config &&
                   config.markdown && (
                     <DescriptionItem

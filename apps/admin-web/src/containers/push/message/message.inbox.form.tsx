@@ -5,7 +5,7 @@ import { AppPushActionRadio } from 'src/features/push/message';
 
 import { MarkdownEditor } from '../../../components/markdown-editor/editor';
 
-const InSiteForm: React.FC<{ parentField: number }> = ({ parentField }) => {
+const InboxForm: React.FC<{ parentField: number }> = ({ parentField }) => {
   // 三个内容字段至少填写一个
   const validateAtLeastOneContent = ({ getFieldValue }) => ({
     validator: (_, value) => {
@@ -48,4 +48,4 @@ const InSiteForm: React.FC<{ parentField: number }> = ({ parentField }) => {
   );
 };
 
-export default InSiteForm;
+export default InboxForm;

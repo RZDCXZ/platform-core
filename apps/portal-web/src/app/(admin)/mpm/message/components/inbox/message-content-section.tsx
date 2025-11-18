@@ -11,15 +11,15 @@ import { FormTextarea } from "@/components/forms/textarea";
 import { Button } from "@/components/ui/button";
 import { appActionTypeUiList, FormLanguageSelect } from "@/features/push/message";
 
-import type { CreateInsiteMessageSchemaType } from "./schema";
+import type { CreateInboxMessageSchemaType } from "./schema";
 
-interface InsiteMessageContentSectionProps {
-  control: Control<CreateInsiteMessageSchemaType>;
+interface InboxMessageContentSectionProps {
+  control: Control<CreateInboxMessageSchemaType>;
 }
 
-export function InsiteMessageContentSection({
+export function InboxMessageContentSection({
   control,
-}: InsiteMessageContentSectionProps) {
+}: InboxMessageContentSectionProps) {
   const { fields, append, remove } = useFieldArray({
     control,
     name: "channelConfig",
@@ -32,7 +32,7 @@ export function InsiteMessageContentSection({
 
   const handleAddLanguage = () => {
     append({
-      channelType: "INSITE",
+      channelType: "INBOX",
       language: "",
       title: "",
       content: "",
@@ -113,7 +113,7 @@ export function InsiteMessageContentSection({
             control={control}
             showToolbar={true}
             height={200}
-            uploadDir={uploadPaths.message.insite.file()}
+            uploadDir={uploadPaths.message.inbox.file()}
             className="border-border focus-visible:border-border rounded border-[0.5px]"
           />
           <FormRadioGroup

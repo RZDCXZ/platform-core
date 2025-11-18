@@ -100,7 +100,7 @@ export type AppMsgChannelConfig = MessageChannelConfigBase & {
   actionContent?: string;
 };
 
-export type InSiteMsgChannelConfig = MessageChannelConfigBase & {
+export type InboxMsgChannelConfig = MessageChannelConfigBase & {
   title: string;
   content?: string;
   html?: string;
@@ -115,7 +115,7 @@ export type MessageChannelConfig =
   | EmailMsgChannelConfig
   | MktEmailMsgChannelConfig
   | AppMsgChannelConfig
-  | InSiteMsgChannelConfig;
+  | InboxMsgChannelConfig;
 
 export type ChannelLanguageSelection = {
   channelType: ChannelType;

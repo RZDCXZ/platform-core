@@ -127,7 +127,7 @@ export const cookDeliveryRecords = async (count: number = 100) => {
         const projectId = message.project.id;
         const channelTypes = message.channelConfig
           .map((config) => config.channelType)
-          .filter((type) => ["APPPUSH", "INSITE"].includes(type)); // 只生成APPPUSH和INSITE类型的投递记录
+          .filter((type) => ["APPPUSH", "INBOX"].includes(type)); // 只生成APPPUSH和INBOX类型的投递记录
         if (channelTypes.length === 0) {
           return;
         }
@@ -151,8 +151,8 @@ export const cookDeliveryRecords = async (count: number = 100) => {
                 p.type === "JIGUANG" &&
                 p.channelConfig?.appPush?.enabled === true,
             );
-          } else if (type === "INSITE") {
-            // INSITE是站内消息，不需要特定的Provider类型
+          } else if (type === "INBOX") {
+            // INBOX是站内消息，不需要特定的Provider类型
             provider = providers[0];
           }
 

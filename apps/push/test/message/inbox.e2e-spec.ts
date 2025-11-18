@@ -54,14 +54,14 @@ const mockRecipient = (project: string, userId: string): CreateRecipientDto =>
     createBy: new ObjectId().toString(),
   }) as unknown as CreateRecipientDto;
 
-const mockInSiteMessage = (projectId: string) => ({
+const mockInboxMessage = (projectId: string) => ({
   projectId,
   title: faker.string.alphanumeric(),
   tags: [faker.string.alphanumeric()],
   recipient: [],
   channelConfig: [
     {
-      channelType: ChannelType.INSITE,
+      channelType: ChannelType.INBOX,
       language: "zh",
       title: faker.lorem.sentence(),
       content: faker.string.alphanumeric(),
@@ -78,13 +78,13 @@ const defaultJwtPayload: JwtPayload = {
   ns: "",
 };
 
-describe("MessageController INSITE (e2e)", () => {
+describe("MessageController INBOX (e2e)", () => {
   let app: INestApplication;
   let token: string;
   let jwtService: JwtService;
   let superUser: string;
 
-  const mongoUrl = `${settings.mongo.testBaseUrl}/push-message-insite-e2e`;
+  const mongoUrl = `${settings.mongo.testBaseUrl}/push-message-inbox-e2e`;
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
@@ -126,7 +126,7 @@ describe("MessageController INSITE (e2e)", () => {
   const createTestData = async () => {
     // 创建项目
     const projectRes = await request(app.getHttpServer())
-      .post("/project")
+      .post("/projects")
       .send(mockProject("test-project"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -165,9 +165,9 @@ describe("MessageController INSITE (e2e)", () => {
   };
 
   describe("POST /message", () => {
-    it("should create an INSITE message", async () => {
+    it("should create an INBOX message", async () => {
       const { project } = await createTestData();
-      const messageDto = mockInSiteMessage(project.id);
+      const messageDto = mockInboxMessage(project.id);
 
       const response = await request(app.getHttpServer())
         .post("/message")
@@ -184,19 +184,19 @@ describe("MessageController INSITE (e2e)", () => {
       expect(response.body.project).toBeDefined();
       expect(response.body.channelConfig).toHaveLength(1);
       expect(response.body.channelConfig[0].channelType).toBe(
-        ChannelType.INSITE,
+        ChannelType.INBOX,
       );
       expect(response.body.channelConfig[0].title).toBeDefined();
       expect(response.body.channelConfig[0].content).toBeDefined();
     });
 
-    it("should return 400 when INSITE required fields are missing", async () => {
+    it("should return 400 when INBOX required fields are missing", async () => {
       const { project } = await createTestData();
       const invalidDto = {
         projectId: project.id,
         channelConfig: [
           {
-            channelType: ChannelType.INSITE,
+            channelType: ChannelType.INBOX,
             language: "zh",
           },
         ],
@@ -213,12 +213,12 @@ describe("MessageController INSITE (e2e)", () => {
   });
 
   describe("GET /message", () => {
-    it("should list INSITE messages", async () => {
+    it("should list INBOX messages", async () => {
       const { project } = await createTestData();
 
       await request(app.getHttpServer())
         .post("/message")
-        .send(mockInSiteMessage(project.id))
+        .send(mockInboxMessage(project.id))
         .set("Authorization", `Bearer ${token}`)
         .set("Content-Type", "application/json")
         .set("Accept", "application/json")
@@ -231,13 +231,13 @@ describe("MessageController INSITE (e2e)", () => {
 
       expect(response.body).toHaveLength(1);
       expect(response.body[0].channelConfig[0].channelType).toBe(
-        ChannelType.INSITE,
+        ChannelType.INBOX,
       );
     });
   });
 
   describe("Validation", () => {
-    it("should reject INSITE message with invalid channel config", async () => {
+    it("should reject INBOX message with invalid channel config", async () => {
       const { project } = await createTestData();
 
       await request(app.getHttpServer())
@@ -247,7 +247,7 @@ describe("MessageController INSITE (e2e)", () => {
           title: faker.lorem.sentence(),
           channelConfig: [
             {
-              channelType: ChannelType.INSITE,
+              channelType: ChannelType.INBOX,
               language: "zh",
               // 缺少必需的 title
             },

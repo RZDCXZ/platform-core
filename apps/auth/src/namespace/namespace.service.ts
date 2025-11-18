@@ -318,6 +318,7 @@ export class NamespaceService {
       id: user.id,
       phone: user.phone,
       email: user.email,
+      lang: user.language,
     }));
     if (result) {
       // 如果结果数量达到1000，则继续递归调用，直到结果数量小于1000

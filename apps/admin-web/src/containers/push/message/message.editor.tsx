@@ -214,7 +214,7 @@ const MessageEditor: React.FC = () => {
                 action: item.action,
                 actionContent: item.actionContent,
               };
-            case 'INSITE':
+            case 'INBOX':
               return {
                 ...baseConfig,
                 title: item.title,

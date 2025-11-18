@@ -130,7 +130,7 @@ describe("MessageController MKTSMS (e2e)", () => {
   const createTestData = async () => {
     // 创建项目
     const projectRes = await request(app.getHttpServer())
-      .post("/project")
+      .post("/projects")
       .send(mockProject("test-project"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")

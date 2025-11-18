@@ -5,7 +5,7 @@ import { PageTitle } from "@/components/page-title";
 import { getPortalPushConfig } from "@/features/portal-website-config";
 import { routes } from "@/lib/route";
 
-import { InsiteMessageEditForm } from "./message-edit-form";
+import { InboxMessageEditForm } from "./message-edit-form";
 
 import type { Metadata } from "next";
 
@@ -52,7 +52,7 @@ export default async function Page({ params }: PageProps) {
         ]}
       />
       <div className="h-full flex-1 overflow-x-auto">
-        <InsiteMessageEditForm
+        <InboxMessageEditForm
           message={message}
           projectId={pushConfig?.projectId}
         />

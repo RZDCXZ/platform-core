@@ -126,7 +126,7 @@ describe("MessageController EMAIL (e2e)", () => {
   const createTestData = async () => {
     // 创建项目
     const projectRes = await request(app.getHttpServer())
-      .post("/project")
+      .post("/projects")
       .send(mockProject("test-project"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -320,7 +320,7 @@ describe("MessageController EMAIL (e2e)", () => {
 
       // 创建另一个项目
       const project2Res = await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(mockProject("another-project"))
         .set("Authorization", `Bearer ${token}`)
         .set("Content-Type", "application/json")

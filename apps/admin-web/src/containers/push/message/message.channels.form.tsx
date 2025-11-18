@@ -9,7 +9,7 @@ import { ChannelType } from 'src/features/push/provider';
 import { AddContentModal, AddContentModalData } from './message.add-content-modal';
 import AppPushForm from './message.app-push.form';
 import EmailForm from './message.email.form';
-import InSiteForm from './message.insite.form';
+import InboxForm from './message.inbox.form';
 import SMSForm from './message.sms.form';
 
 const MessageChannelsForm: React.FC<{ form: FormInstance }> = ({ form }: { form: FormInstance }) => {
@@ -94,7 +94,7 @@ const subForm: Partial<Record<ChannelType, React.FC<SubFormProps>>> = {
   EMAIL: EmailForm,
   MKTEMAIL: EmailForm,
   APPPUSH: AppPushForm,
-  INSITE: InSiteForm,
+  INBOX: InboxForm,
 };
 
 interface FormContentProps {

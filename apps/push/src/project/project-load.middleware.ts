@@ -11,7 +11,7 @@ export class LoadProjectMiddleware implements NestMiddleware {
   constructor(private readonly projectService: ProjectService) {}
 
   getSearchCriteria(req: Request): string | undefined {
-    const match = req.originalUrl.match(/project\/([^/]+)/);
+    const match = req.originalUrl.match(/projects\/([^/]+)/);
     return match && match[1] ? decodeURIComponent(match[1]) : undefined;
   }
 
