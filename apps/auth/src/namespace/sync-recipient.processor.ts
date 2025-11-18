@@ -31,6 +31,7 @@ export class SyncRecipientProcessor {
             projectId: projectId,
             email: recipient.email ? recipient.email : null,
             phone: recipient.phone ? recipient.phone : null,
+            lang: recipient.lang ? recipient.lang : null,
           },
         });
       }

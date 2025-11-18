@@ -36,7 +36,7 @@ export class PalAppUserDeviceDoc extends UserDeviceBaseDoc {
     enum: DevicePlatform,
     enumName: "DevicePlatform",
   })
-  platform!: DevicePlatform;
+  devicePlatform!: DevicePlatform;
 }
 
 export class PalAppUserDevice extends IntersectionType(
@@ -51,7 +51,7 @@ export class PalAppUserDevice extends IntersectionType(
     entity.projectKey = data.project?.key;
     entity.providerKey = data.provider?.key;
     entity.deviceToken = data.deviceToken;
-    entity.platform = data.platform as DevicePlatform;
+    entity.devicePlatform = data.devicePlatform as DevicePlatform;
     entity.deviceModel = data.deviceModel;
     entity.lastActiveTime = data.lastActiveTime;
     entity.createAt = data.createAt;

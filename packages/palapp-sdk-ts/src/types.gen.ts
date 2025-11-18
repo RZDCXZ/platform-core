@@ -212,6 +212,142 @@ export type HighlightWordDoc = {
 };
 
 /**
+ * 动作类型
+ */
+export type InboxActionType = 'url' | 'internal';
+
+export type InboxMessage = {
+    status: InboxStatus;
+    action?: InboxActionType;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 消息 ID
+     */
+    messageId: string;
+    /**
+     * 用户 ID
+     */
+    userId: string;
+    /**
+     * 语言
+     */
+    language: string;
+    /**
+     * 消息标题
+     */
+    title: string;
+    /**
+     * 发送时间
+     */
+    sendAt: Date;
+    /**
+     * 阅读时间
+     */
+    readAt?: Date;
+    /**
+     * 动作内容：URL地址或内部动作标识
+     */
+    actionContent?: string;
+    /**
+     * 自定义数据
+     */
+    data?: string;
+};
+
+export type InboxMessageContent = {
+    status: InboxStatus;
+    action?: InboxActionType;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 消息 ID
+     */
+    messageId: string;
+    /**
+     * 用户 ID
+     */
+    userId: string;
+    /**
+     * 语言
+     */
+    language: string;
+    /**
+     * 消息标题
+     */
+    title: string;
+    /**
+     * 发送时间
+     */
+    sendAt: Date;
+    /**
+     * 阅读时间
+     */
+    readAt?: Date;
+    /**
+     * 动作内容：URL地址或内部动作标识
+     */
+    actionContent?: string;
+    /**
+     * 自定义数据
+     */
+    data?: string;
+    /**
+     * 消息文本内容
+     */
+    content?: string;
+    /**
+     * 消息 html 内容
+     */
+    html?: string;
+    /**
+     * 消息 markdown 内容
+     */
+    markdown?: string;
+};
+
+/**
+ * 消息读取状态
+ */
+export type InboxStatus = 'UNREAD' | 'READ';
+
+/**
  * 状态
  */
 export type InvitationStatus = 'PENDING' | 'ACCEPTED' | 'REJECTED';
@@ -736,18 +872,14 @@ export type PalAppCreateUserDeviceDto = {
      */
     deviceModel?: string;
     /**
-     * 最后活跃时间
+     * 应用包名/应用唯一标识
      */
-    lastActiveTime?: Date;
-    platform: DevicePlatform;
+    appBundleId: string;
     /**
-     * 项目Key
+     * 应用版本号
      */
-    projectKey: string;
-    /**
-     * 提供商Key
-     */
-    providerKey: string;
+    appVersion?: string;
+    devicePlatform: DevicePlatform;
 };
 
 export type PalAppCreateVirtualDeviceDto = {
@@ -2017,7 +2149,15 @@ export type PalAppUserDevice = {
      * 最后活跃时间
      */
     lastActiveTime?: Date;
-    platform: DevicePlatform;
+    /**
+     * 应用包名/应用唯一标识
+     */
+    appBundleId: string;
+    /**
+     * 应用版本号
+     */
+    appVersion?: string;
+    devicePlatform: DevicePlatform;
     /**
      * Entity id
      */
@@ -4082,6 +4222,9 @@ export type ListPointBalanceChangesError = unknown;
 
 export type UpsertUserDeviceData = {
     body: PalAppCreateUserDeviceDto;
+    path: {
+        deviceToken: string;
+    };
 };
 
 export type UpsertUserDeviceResponse = (PalAppUserDevice);
@@ -4839,6 +4982,101 @@ export type GetPodcastData = {
 export type GetPodcastResponse = (PalAppPodcast);
 
 export type GetPodcastError = unknown;
+
+export type ListInboxMessagesData = {
+    query: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序字段
+         */
+        _sort?: string;
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 语言
+         */
+        language: string;
+        /**
+         * 消息读取状态
+         */
+        status?: InboxStatus;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListInboxMessagesResponse = (Array<InboxMessage>);
+
+export type ListInboxMessagesError = unknown;
+
+export type GetInboxMessageData = {
+    path: {
+        inboxMessageId: string;
+    };
+    query: {
+        /**
+         * 语言
+         */
+        language: string;
+    };
+};
+
+export type GetInboxMessageResponse = (InboxMessageContent);
+
+export type GetInboxMessageError = unknown;
+
+export type ReadInboxMessageData = {
+    path: {
+        inboxMessageId: string;
+    };
+};
+
+export type ReadInboxMessageResponse = (void);
+
+export type ReadInboxMessageError = unknown;
 
 export type ListAchievementTypeResponseTransformer = (data: any) => Promise<ListAchievementTypeResponse>;
 
@@ -5746,5 +5984,30 @@ export type GetPodcastResponseTransformer = (data: any) => Promise<GetPodcastRes
 
 export const GetPodcastResponseTransformer: GetPodcastResponseTransformer = async (data) => {
     PalAppPodcastModelResponseTransformer(data);
+    return data;
+};
+
+export type GetInboxMessageResponseTransformer = (data: any) => Promise<GetInboxMessageResponse>;
+
+export type InboxMessageContentModelResponseTransformer = (data: any) => InboxMessageContent;
+
+export const InboxMessageContentModelResponseTransformer: InboxMessageContentModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.sendAt) {
+        data.sendAt = new Date(data.sendAt);
+    }
+    if (data?.readAt) {
+        data.readAt = new Date(data.readAt);
+    }
+    return data;
+};
+
+export const GetInboxMessageResponseTransformer: GetInboxMessageResponseTransformer = async (data) => {
+    InboxMessageContentModelResponseTransformer(data);
     return data;
 };

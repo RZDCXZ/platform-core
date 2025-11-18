@@ -5,9 +5,9 @@ import {
   validateBasicMessage,
 } from "@/app/(admin)/mpm/message/components/schema";
 
-// Channel配置schema for INSITE messages
-const insiteChannelConfigSchema = z.object({
-  channelType: z.literal("INSITE"),
+// Channel配置schema for INBOX messages
+const inboxChannelConfigSchema = z.object({
+  channelType: z.literal("INBOX"),
   language: z.string(),
   title: z.string(),
   content: z.string().optional(),
@@ -18,10 +18,10 @@ const insiteChannelConfigSchema = z.object({
 });
 
 // 统一的站内消息schema，根据publish字段进行条件验证
-export const createInsiteMessageSchema = messageBasicSchema
+export const createInboxMessageSchema = messageBasicSchema
   .extend({
     channelConfig: z
-      .array(insiteChannelConfigSchema)
+      .array(inboxChannelConfigSchema)
       .min(1, "请至少添加一个语言版本"),
   })
   .superRefine((data, ctx) => {
@@ -56,6 +56,6 @@ export const createInsiteMessageSchema = messageBasicSchema
     }
   });
 
-export type CreateInsiteMessageSchemaType = z.infer<
-  typeof createInsiteMessageSchema
+export type CreateInboxMessageSchemaType = z.infer<
+  typeof createInboxMessageSchema
 >;

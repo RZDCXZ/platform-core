@@ -20,7 +20,7 @@ import {
   EmailMsgChannelConfig,
   MktEmailMsgChannelConfig,
   AppMsgChannelConfig,
-  InSiteMsgChannelConfig,
+  InboxMsgChannelConfig,
   MessageChannelConfigBase,
   ChannelType,
 } from "../entities/message.entity";
@@ -66,7 +66,7 @@ export class CreateMessageDto extends OmitType(MessageDoc, [
       { $ref: getSchemaPath(EmailMsgChannelConfig) },
       { $ref: getSchemaPath(MktEmailMsgChannelConfig) },
       { $ref: getSchemaPath(AppMsgChannelConfig) },
-      { $ref: getSchemaPath(InSiteMsgChannelConfig) },
+      { $ref: getSchemaPath(InboxMsgChannelConfig) },
     ],
   })
   @Type(() => MessageChannelConfigBase, {
@@ -94,8 +94,8 @@ export class CreateMessageDto extends OmitType(MessageDoc, [
           name: ChannelType.APPPUSH,
         },
         {
-          value: InSiteMsgChannelConfig,
-          name: ChannelType.INSITE,
+          value: InboxMsgChannelConfig,
+          name: ChannelType.INBOX,
         },
       ],
     },

@@ -10,6 +10,7 @@ import {
   Patch,
   Post,
   Query,
+  Req,
   Res,
 } from "@nestjs/common";
 import {
@@ -37,7 +38,7 @@ import { UpdateMessageDto } from "./dto/update-message.dto";
 import {
   AppMsgChannelConfig,
   EmailMsgChannelConfig,
-  InSiteMsgChannelConfig,
+  InboxMsgChannelConfig,
   Message,
   MktEmailMsgChannelConfig,
   MktSmsMsgChannelConfig,
@@ -54,7 +55,7 @@ import { MessageService } from "./message.service";
   EmailMsgChannelConfig,
   MktEmailMsgChannelConfig,
   AppMsgChannelConfig,
-  InSiteMsgChannelConfig,
+  InboxMsgChannelConfig,
 )
 export class MessageController {
   constructor(private readonly messageService: MessageService) {}
@@ -159,9 +160,10 @@ export class MessageController {
   @Delete(":messageId")
   async delete(
     @Param("messageId") messageId: string,
-    @Body() deleteDto: BaseDeleteDto,
+    @Req() req: Request,
   ) {
-    await this.messageService.delete(messageId, deleteDto);
+    const dto = req.body as BaseDeleteDto;
+    await this.messageService.delete(messageId, dto);
   }
 
   /**

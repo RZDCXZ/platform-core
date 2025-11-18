@@ -75,7 +75,7 @@ export const cookPushMessages = async (count: number = 100) => {
     const results = [];
 
     // 为每种渠道类型生成一条消息
-    const channelTypes = ["APPPUSH", "INSITE"];
+    const channelTypes = ["APPPUSH", "INBOX"];
 
     for (const channelType of channelTypes) {
       // 对于APPPUSH，检查provider是否支持
@@ -107,7 +107,7 @@ export const cookPushMessages = async (count: number = 100) => {
       } else {
         channelConfig = [
           {
-            channelType: "INSITE",
+            channelType: "INBOX",
             language: "zh",
             title: faker.helpers.arrayElement([
               ...NORMAL_TITLES,

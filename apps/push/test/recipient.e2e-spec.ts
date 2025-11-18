@@ -90,7 +90,7 @@ describe("Recipient (e2e)", () => {
   async function createProject(projectKey: string) {
     const projectData = mockProject(projectKey);
     const response = await request(app.getHttpServer())
-      .post("/project")
+      .post("/projects")
       .send(projectData)
       .set("Authorization", `Bearer ${token}`)
       .expect(201);

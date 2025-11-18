@@ -105,9 +105,9 @@ export const useMessageColumns = () => {
                 router.push(
                   routes.apps.mpm.message.appPushEdit.path(message.id),
                 );
-              } else if (firstChannelType === "INSITE") {
+              } else if (firstChannelType === "INBOX") {
                 router.push(
-                  routes.apps.mpm.message.insiteEdit.path(message.id),
+                  routes.apps.mpm.message.inboxEdit.path(message.id),
                 );
               }
             },
@@ -125,9 +125,9 @@ export const useMessageColumns = () => {
               router.push(
                 routes.apps.mpm.message.appPushDetail.path(message.id),
               );
-            } else if (firstChannelType === "INSITE") {
+            } else if (firstChannelType === "INBOX") {
               router.push(
-                routes.apps.mpm.message.insiteDetail.path(message.id),
+                routes.apps.mpm.message.inboxDetail.path(message.id),
               );
             }
           },

@@ -154,7 +154,7 @@ describe("DeliveryRecordController (e2e)", () => {
   const createTestData = async () => {
     // 创建项目
     const projectRes = await request(app.getHttpServer())
-      .post("/project")
+      .post("/projects")
       .send(mockProject("test-project"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -430,7 +430,7 @@ describe("DeliveryRecordController (e2e)", () => {
 
       // 创建另一个项目和相关资源
       const project2Res = await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(mockProject("another-project"))
         .set("Authorization", `Bearer ${token}`)
         .set("Content-Type", "application/json")

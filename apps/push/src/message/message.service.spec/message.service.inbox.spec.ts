@@ -70,8 +70,8 @@ const mockRecipient = (
   createBy: new ObjectId().toString(),
 });
 
-const createInSiteChannelConfig = () => ({
-  channelType: ChannelType.INSITE,
+const createInboxChannelConfig = () => ({
+  channelType: ChannelType.INBOX,
   language: "zh",
   title: faker.lorem.sentence(),
   content: faker.lorem.paragraph(),
@@ -101,7 +101,7 @@ jest.mock("@haivivi/aiot-sdk-ts-fetch", () => ({
   getProjectGear: jest.fn(),
 }));
 
-describe("MessageService - INSITE Channel", () => {
+describe("MessageService - INBOX Channel", () => {
   let messageService: MessageService;
   let mongoConnection: Connection;
   let module: TestingModule;
@@ -111,7 +111,7 @@ describe("MessageService - INSITE Channel", () => {
   let recipientModel: Model<Recipient>;
   let deliveryRecordModel: Model<DeliveryRecord>;
 
-  const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-push-message-insite-test-${Date.now()}`;
+  const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-push-message-inbox-test-${Date.now()}`;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -215,20 +215,20 @@ describe("MessageService - INSITE Channel", () => {
     jest.clearAllMocks();
   });
 
-  describe("checkChannelConfig - InSite", () => {
-    it("should validate INSITE channel configuration successfully", async () => {
-      const project = await projectModel.create(mockProject("insite-check-1"));
-      const channelConfig = [createInSiteChannelConfig()];
+  describe("checkChannelConfig - Inbox", () => {
+    it("should validate INBOX channel configuration successfully", async () => {
+      const project = await projectModel.create(mockProject("inbox-check-1"));
+      const channelConfig = [createInboxChannelConfig()];
       await expect(
         messageService.checkChannelConfig(project.id, channelConfig),
       ).resolves.not.toThrow();
     });
 
-    it("should throw ConflictException for duplicate INSITE channel configuration", async () => {
-      const project = await projectModel.create(mockProject("insite-check-2"));
+    it("should throw ConflictException for duplicate INBOX channel configuration", async () => {
+      const project = await projectModel.create(mockProject("inbox-check-2"));
       const channelConfig = [
-        createInSiteChannelConfig(),
-        createInSiteChannelConfig(),
+        createInboxChannelConfig(),
+        createInboxChannelConfig(),
       ];
       await expect(
         messageService.checkChannelConfig(project.id, channelConfig),
@@ -236,31 +236,31 @@ describe("MessageService - INSITE Channel", () => {
     });
   });
 
-  describe("matchProvider - InSite", () => {
-    it("should return null for INSITE provider", async () => {
-      const project = await projectModel.create(mockProject("insite-match-1"));
-      const channelConfig = [createInSiteChannelConfig()];
+  describe("matchProvider - Inbox", () => {
+    it("should return null for INBOX provider", async () => {
+      const project = await projectModel.create(mockProject("inbox-match-1"));
+      const channelConfig = [createInboxChannelConfig()];
       const providerMap = await messageService.matchProvider(
         project.id,
         channelConfig,
       );
-      expect(providerMap.get(ChannelType.INSITE)).toBeNull();
+      expect(providerMap.get(ChannelType.INBOX)).toBeNull();
     });
   });
 
-  describe("createDeliveryRecords - InSite", () => {
-    it("should create delivery records for INSITE recipients without provider", async () => {
+  describe("createDeliveryRecords - Inbox", () => {
+    it("should create delivery records for INBOX recipients without provider", async () => {
       const project = await projectModel.create(
-        mockProject("insite-delivery-1"),
+        mockProject("inbox-delivery-1"),
       );
       const recipient = await recipientModel.create(mockRecipient(project.id));
       const message = await messageService.create(
-        mockMessage(project.id, [createInSiteChannelConfig()], false, [
+        mockMessage(project.id, [createInboxChannelConfig()], false, [
           recipient.id,
         ]),
       );
       const providerMap = new Map();
-      providerMap.set(ChannelType.INSITE, null);
+      providerMap.set(ChannelType.INBOX, null);
       const deliveryRecords = await messageService.createDeliveryRecords(
         message,
         providerMap,
@@ -273,13 +273,13 @@ describe("MessageService - INSITE Channel", () => {
         userId: recipient.userId,
         recipientId: recipient.id,
         providerId: "",
-        channelType: ChannelType.INSITE,
+        channelType: ChannelType.INBOX,
       });
     });
 
-    it("should create delivery records for INSITE recipients regardless of contact info", async () => {
+    it("should create delivery records for INBOX recipients regardless of contact info", async () => {
       const project = await projectModel.create(
-        mockProject("insite-delivery-2"),
+        mockProject("inbox-delivery-2"),
       );
       const recipient = await recipientModel.create({
         ...mockRecipient(project.id),
@@ -287,19 +287,19 @@ describe("MessageService - INSITE Channel", () => {
         phone: "",
       });
       const message = await messageService.create(
-        mockMessage(project.id, [createInSiteChannelConfig()], false, [
+        mockMessage(project.id, [createInboxChannelConfig()], false, [
           recipient.id,
         ]),
       );
       const providerMap = new Map();
-      providerMap.set(ChannelType.INSITE, null);
+      providerMap.set(ChannelType.INBOX, null);
       const deliveryRecords = await messageService.createDeliveryRecords(
         message,
         providerMap,
         [recipient],
       );
       expect(deliveryRecords).toHaveLength(1);
-      expect(deliveryRecords[0]!.channelType).toBe(ChannelType.INSITE);
+      expect(deliveryRecords[0]!.channelType).toBe(ChannelType.INBOX);
     });
   });
 });

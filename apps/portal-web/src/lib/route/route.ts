@@ -522,8 +522,8 @@ export const routes = {
           path: (id: string) => `/mpm/message/${id}/edit/app-push`,
           permissions: [permissions.mpm.message.edit],
         },
-        insiteEdit: {
-          path: (id: string) => `/mpm/message/${id}/edit/insite`,
+        inboxEdit: {
+          path: (id: string) => `/mpm/message/${id}/edit/inbox`,
           permissions: [permissions.mpm.message.edit],
         },
         delete: {
@@ -534,8 +534,8 @@ export const routes = {
           path: (id: string) => `/mpm/message/${id}/view/app-push`,
           permissions: [permissions.mpm.message.view],
         },
-        insiteDetail: {
-          path: (id: string) => `/mpm/message/${id}/view/insite`,
+        inboxDetail: {
+          path: (id: string) => `/mpm/message/${id}/view/inbox`,
           permissions: [permissions.mpm.message.view],
         },
       },

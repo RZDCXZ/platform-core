@@ -118,11 +118,17 @@ export const listAllPodcasts = makeAction(
         DEVICE_SERIES_CODE: [],
         CHARACTER: [],
       };
+      const cover = podcast.mediaAssets?.cover;
+      const hasMediaAssets =
+        !!cover && !!(cover.gif || cover.image || cover.mp4 || cover.riv);
+      const canShelf = !!podcast.title && hasMediaAssets;
+
       const podcastData: PodcastWithExpandInfo = {
         ...podcast,
         shelfToScopes: policies.USER_SCOPE,
         shelfToDeviceSeries: policies.DEVICE_SERIES_CODE,
         shelfToCharacters: policies.CHARACTER,
+        canShelf,
       };
 
       // 过滤条件

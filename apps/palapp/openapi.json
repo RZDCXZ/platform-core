@@ -1,5 +1,5 @@
 {
-  "hash": "e2eb3c0b0315619268c33005497e5cac146996a09cdba03dc3351287cd588955",
+  "hash": "f20b807c59b007dc82e23501ab08b6c2f5e5e2e5c2a663554e70864f27088d85",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -4551,12 +4551,21 @@
         ]
       }
     },
-    "/palapp/v1/user-device": {
+    "/palapp/v1/user-device/{deviceToken}/@touch": {
       "post": {
         "operationId": "upsertUserDevice",
         "summary": "",
         "description": "Create or update user device",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "deviceToken",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -7154,6 +7163,274 @@
         },
         "tags": [
           "podcasts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/inbox-messages": {
+      "get": {
+        "operationId": "listInboxMessages",
+        "summary": "",
+        "description": "List inbox messages for user",
+        "parameters": [
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序字段",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "消息读取状态",
+            "schema": {
+              "$ref": "#/components/schemas/InboxStatus"
+            }
+          },
+          {
+            "name": "language",
+            "required": true,
+            "in": "query",
+            "description": "语言",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InboxMessage"
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "List of inbox messages for the user.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InboxMessage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "inbox-message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/inbox-messages/{inboxMessageId}": {
+      "get": {
+        "operationId": "getInboxMessage",
+        "summary": "",
+        "description": "Find inbox message by id",
+        "parameters": [
+          {
+            "name": "inboxMessageId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "language",
+            "required": true,
+            "in": "query",
+            "description": "语言",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The inbox message with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InboxMessageContent"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "inbox-message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/inbox-messages/{inboxMessageId}/@read": {
+      "post": {
+        "operationId": "readInboxMessage",
+        "summary": "",
+        "description": "Mark inbox message as read",
+        "parameters": [
+          {
+            "name": "inboxMessageId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The inbox message marked as read."
+          }
+        },
+        "tags": [
+          "inbox-message"
         ],
         "security": [
           {
@@ -9898,28 +10175,22 @@
             "type": "string",
             "description": "设备型号"
           },
-          "lastActiveTime": {
-            "format": "date-time",
+          "appBundleId": {
             "type": "string",
-            "description": "最后活跃时间"
+            "description": "应用包名/应用唯一标识"
           },
-          "platform": {
+          "appVersion": {
+            "type": "string",
+            "description": "应用版本号"
+          },
+          "devicePlatform": {
             "$ref": "#/components/schemas/DevicePlatform"
-          },
-          "projectKey": {
-            "type": "string",
-            "description": "项目Key"
-          },
-          "providerKey": {
-            "type": "string",
-            "description": "提供商Key"
           }
         },
         "required": [
           "deviceToken",
-          "platform",
-          "projectKey",
-          "providerKey"
+          "appBundleId",
+          "devicePlatform"
         ]
       },
       "PalAppUserDevice": {
@@ -9938,7 +10209,15 @@
             "type": "string",
             "description": "最后活跃时间"
           },
-          "platform": {
+          "appBundleId": {
+            "type": "string",
+            "description": "应用包名/应用唯一标识"
+          },
+          "appVersion": {
+            "type": "string",
+            "description": "应用版本号"
+          },
+          "devicePlatform": {
             "$ref": "#/components/schemas/DevicePlatform"
           },
           "id": {
@@ -9974,7 +10253,8 @@
         },
         "required": [
           "deviceToken",
-          "platform",
+          "appBundleId",
+          "devicePlatform",
           "id",
           "projectKey",
           "providerKey"
@@ -11021,6 +11301,186 @@
         "required": [
           "title",
           "id"
+        ]
+      },
+      "InboxStatus": {
+        "type": "string",
+        "description": "消息读取状态",
+        "enum": [
+          "UNREAD",
+          "READ"
+        ]
+      },
+      "InboxActionType": {
+        "type": "string",
+        "description": "动作类型",
+        "enum": [
+          "url",
+          "internal"
+        ]
+      },
+      "InboxMessage": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/InboxStatus"
+          },
+          "action": {
+            "$ref": "#/components/schemas/InboxActionType"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "messageId": {
+            "type": "string",
+            "description": "消息 ID"
+          },
+          "userId": {
+            "type": "string",
+            "description": "用户 ID"
+          },
+          "language": {
+            "type": "string",
+            "description": "语言"
+          },
+          "title": {
+            "type": "string",
+            "description": "消息标题"
+          },
+          "sendAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "发送时间"
+          },
+          "readAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "阅读时间"
+          },
+          "actionContent": {
+            "type": "string",
+            "description": "动作内容：URL地址或内部动作标识"
+          },
+          "data": {
+            "type": "string",
+            "description": "自定义数据"
+          }
+        },
+        "required": [
+          "status",
+          "id",
+          "messageId",
+          "userId",
+          "language",
+          "title",
+          "sendAt"
+        ]
+      },
+      "InboxMessageContent": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/InboxStatus"
+          },
+          "action": {
+            "$ref": "#/components/schemas/InboxActionType"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "messageId": {
+            "type": "string",
+            "description": "消息 ID"
+          },
+          "userId": {
+            "type": "string",
+            "description": "用户 ID"
+          },
+          "language": {
+            "type": "string",
+            "description": "语言"
+          },
+          "title": {
+            "type": "string",
+            "description": "消息标题"
+          },
+          "sendAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "发送时间"
+          },
+          "readAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "阅读时间"
+          },
+          "actionContent": {
+            "type": "string",
+            "description": "动作内容：URL地址或内部动作标识"
+          },
+          "data": {
+            "type": "string",
+            "description": "自定义数据"
+          },
+          "content": {
+            "type": "string",
+            "description": "消息文本内容"
+          },
+          "html": {
+            "type": "string",
+            "description": "消息 html 内容"
+          },
+          "markdown": {
+            "type": "string",
+            "description": "消息 markdown 内容"
+          }
+        },
+        "required": [
+          "status",
+          "id",
+          "messageId",
+          "userId",
+          "language",
+          "title",
+          "sendAt"
         ]
       }
     }

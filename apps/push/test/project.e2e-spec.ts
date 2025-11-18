@@ -86,7 +86,7 @@ describe("Project (e2e)", () => {
       const projectData = mockProject(uniqueKey("test-project"));
 
       const response = await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(projectData)
         .set("Authorization", `Bearer ${token}`)
         .set("Content-Type", "application/json")
@@ -112,7 +112,7 @@ describe("Project (e2e)", () => {
       };
 
       await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(invalidData)
         .set("Authorization", `Bearer ${token}`)
         .set("Content-Type", "application/json")
@@ -128,19 +128,19 @@ describe("Project (e2e)", () => {
       const project2 = mockProject(uniqueKey("project2"));
 
       await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(project1)
         .set("Authorization", `Bearer ${token}`)
         .expect(201);
 
       await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(project2)
         .set("Authorization", `Bearer ${token}`)
         .expect(201);
 
       const response = await request(app.getHttpServer())
-        .get("/project")
+        .get("/projects")
         .set("Authorization", `Bearer ${token}`)
         .expect(200);
 
@@ -153,13 +153,13 @@ describe("Project (e2e)", () => {
       const project1 = mockProject(uniqueKey("project1"));
 
       await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(project1)
         .set("Authorization", `Bearer ${token}`)
         .expect(201);
 
       const response = await request(app.getHttpServer())
-        .get("/project?_count=true")
+        .get("/projects?_count=true")
         .set("Authorization", `Bearer ${token}`)
         .expect(200);
 
@@ -170,14 +170,14 @@ describe("Project (e2e)", () => {
       // Create multiple projects
       for (let i = 0; i < 5; i++) {
         await request(app.getHttpServer())
-          .post("/project")
+          .post("/projects")
           .send(mockProject(`project-${i}`))
           .set("Authorization", `Bearer ${token}`)
           .expect(201);
       }
 
       const response = await request(app.getHttpServer())
-        .get("/project?_limit=2&_offset=1")
+        .get("/projects?_limit=2&_offset=1")
         .set("Authorization", `Bearer ${token}`)
         .expect(200);
 
@@ -192,19 +192,19 @@ describe("Project (e2e)", () => {
       };
 
       await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(enabledProject)
         .set("Authorization", `Bearer ${token}`)
         .expect(201);
 
       await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(disabledProject)
         .set("Authorization", `Bearer ${token}`)
         .expect(201);
 
       const response = await request(app.getHttpServer())
-        .get("/project?status=ENABLED")
+        .get("/projects?status=ENABLED")
         .set("Authorization", `Bearer ${token}`)
         .expect(200);
 
@@ -216,7 +216,7 @@ describe("Project (e2e)", () => {
       // Create and delete a project
       const projectData = mockProject(uniqueKey("test-project"));
       const createResponse = await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(projectData)
         .set("Authorization", `Bearer ${token}`)
         .expect(201);
@@ -230,14 +230,14 @@ describe("Project (e2e)", () => {
       };
 
       await request(app.getHttpServer())
-        .delete(`/project/${project.id}`)
+        .delete(`/projects/${project.id}`)
         .send(deleteData)
         .set("Authorization", `Bearer ${token}`)
         .expect(204);
 
       // Test normal listing (should not include deleted)
       const normalResponse = await request(app.getHttpServer())
-        .get("/project")
+        .get("/projects")
         .set("Authorization", `Bearer ${token}`)
         .expect(200);
 
@@ -245,7 +245,7 @@ describe("Project (e2e)", () => {
 
       // Test withDeleted (should include deleted)
       const withDeletedResponse = await request(app.getHttpServer())
-        .get("/project?withDeleted=true")
+        .get("/projects?withDeleted=true")
         .set("Authorization", `Bearer ${token}`)
         .expect(200);
 
@@ -253,7 +253,7 @@ describe("Project (e2e)", () => {
 
       // Test onlyDeleted (should only include deleted)
       const onlyDeletedResponse = await request(app.getHttpServer())
-        .get("/project?onlyDeleted=true")
+        .get("/projects?onlyDeleted=true")
         .set("Authorization", `Bearer ${token}`)
         .expect(200);
 
@@ -262,11 +262,11 @@ describe("Project (e2e)", () => {
     });
   });
 
-  describe("GET /project/:searchCriteria", () => {
+  describe("GET /projects/:searchCriteria", () => {
     it("should get project by id", async () => {
       const projectData = mockProject(uniqueKey("test-project"));
       const createResponse = await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(projectData)
         .set("Authorization", `Bearer ${token}`)
         .expect(201);
@@ -274,7 +274,7 @@ describe("Project (e2e)", () => {
       const project = createResponse.body as Project;
 
       const response = await request(app.getHttpServer())
-        .get(`/project/${project.id}`)
+        .get(`/projects/${project.id}`)
         .set("Authorization", `Bearer ${token}`)
         .expect(200);
 
@@ -285,13 +285,13 @@ describe("Project (e2e)", () => {
     it("should get project by key", async () => {
       const projectData = mockProject(uniqueKey("test-project"));
       await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(projectData)
         .set("Authorization", `Bearer ${token}`)
         .expect(201);
 
       const response = await request(app.getHttpServer())
-        .get(`/project/key:${projectData.key}`)
+        .get(`/projects/key:${projectData.key}`)
         .set("Authorization", `Bearer ${token}`)
         .expect(200);
 
@@ -300,24 +300,24 @@ describe("Project (e2e)", () => {
 
     it("should return 404 for non-existent project", async () => {
       await request(app.getHttpServer())
-        .get(`/project/${new ObjectId().toString()}`)
+        .get(`/projects/${new ObjectId().toString()}`)
         .set("Authorization", `Bearer ${token}`)
         .expect(404);
     });
 
     it("should return 404 for invalid search criteria", async () => {
       await request(app.getHttpServer())
-        .get("/project/invalid-format")
+        .get("/projects/invalid-format")
         .set("Authorization", `Bearer ${token}`)
         .expect(404);
     });
   });
 
-  describe("PATCH /project/:searchCriteria", () => {
+  describe("PATCH /projects/:searchCriteria", () => {
     it("should update project by id", async () => {
       const projectData = mockProject(uniqueKey("test-project"));
       const createResponse = await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(projectData)
         .set("Authorization", `Bearer ${token}`)
         .expect(201);
@@ -331,7 +331,7 @@ describe("Project (e2e)", () => {
       };
 
       const response = await request(app.getHttpServer())
-        .patch(`/project/${project.id}`)
+        .patch(`/projects/${project.id}`)
         .send(updateData)
         .set("Authorization", `Bearer ${token}`)
         .expect(200);
@@ -344,7 +344,7 @@ describe("Project (e2e)", () => {
     it("should update project by key", async () => {
       const projectData = mockProject(uniqueKey("test-project"));
       await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(projectData)
         .set("Authorization", `Bearer ${token}`)
         .expect(201);
@@ -355,7 +355,7 @@ describe("Project (e2e)", () => {
       };
 
       const response = await request(app.getHttpServer())
-        .patch(`/project/key:${projectData.key}`)
+        .patch(`/projects/key:${projectData.key}`)
         .send(updateData)
         .set("Authorization", `Bearer ${token}`)
         .expect(200);
@@ -371,7 +371,7 @@ describe("Project (e2e)", () => {
       };
 
       await request(app.getHttpServer())
-        .patch(`/project/${new ObjectId().toString()}`)
+        .patch(`/projects/${new ObjectId().toString()}`)
         .send(updateData)
         .set("Authorization", `Bearer ${token}`)
         .expect(404);
@@ -384,18 +384,18 @@ describe("Project (e2e)", () => {
       };
 
       await request(app.getHttpServer())
-        .patch("/project/invalid-format")
+        .patch("/projects/invalid-format")
         .send(updateData)
         .set("Authorization", `Bearer ${token}`)
         .expect(404);
     });
   });
 
-  describe("DELETE /project/:searchCriteria", () => {
+  describe("DELETE /projects/:searchCriteria", () => {
     it("should delete project by id", async () => {
       const projectData = mockProject(uniqueKey("test-project"));
       const createResponse = await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(projectData)
         .set("Authorization", `Bearer ${token}`)
         .expect(201);
@@ -408,14 +408,14 @@ describe("Project (e2e)", () => {
       };
 
       await request(app.getHttpServer())
-        .delete(`/project/${project.id}`)
+        .delete(`/projects/${project.id}`)
         .send(deleteData)
         .set("Authorization", `Bearer ${token}`)
         .expect(204);
 
       // Verify project is soft deleted
       const response = await request(app.getHttpServer())
-        .get(`/project/${project.id}`)
+        .get(`/projects/${project.id}`)
         .set("Authorization", `Bearer ${token}`)
         .expect(200);
 
@@ -426,7 +426,7 @@ describe("Project (e2e)", () => {
     it("should delete project by key", async () => {
       const projectData = mockProject(uniqueKey("test-project"));
       await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(projectData)
         .set("Authorization", `Bearer ${token}`)
         .expect(201);
@@ -437,14 +437,14 @@ describe("Project (e2e)", () => {
       };
 
       await request(app.getHttpServer())
-        .delete(`/project/key:${projectData.key}`)
+        .delete(`/projects/key:${projectData.key}`)
         .send(deleteData)
         .set("Authorization", `Bearer ${token}`)
         .expect(204);
 
       // Verify project is soft deleted
       const response = await request(app.getHttpServer())
-        .get(`/project/key:${projectData.key}`)
+        .get(`/projects/key:${projectData.key}`)
         .set("Authorization", `Bearer ${token}`)
         .expect(200);
 
@@ -453,11 +453,11 @@ describe("Project (e2e)", () => {
     });
   });
 
-  describe("POST /project/:searchCriteria/@restore", () => {
+  describe("POST /projects/:searchCriteria/@restore", () => {
     it("should restore deleted project by id", async () => {
       const projectData = mockProject(uniqueKey("test-project"));
       const createResponse = await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(projectData)
         .set("Authorization", `Bearer ${token}`)
         .expect(201);
@@ -471,14 +471,14 @@ describe("Project (e2e)", () => {
       };
 
       await request(app.getHttpServer())
-        .delete(`/project/${project.id}`)
+        .delete(`/projects/${project.id}`)
         .send(deleteData)
         .set("Authorization", `Bearer ${token}`)
         .expect(204);
 
       // Restore the project
       const response = await request(app.getHttpServer())
-        .post(`/project/${project.id}/@restore`)
+        .post(`/projects/${project.id}/@restore`)
         .set("Authorization", `Bearer ${token}`)
         .expect(201);
 
@@ -491,7 +491,7 @@ describe("Project (e2e)", () => {
 
       // 先创建项目
       await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(projectData)
         .set("Authorization", `Bearer ${token}`)
         .expect(201);
@@ -503,14 +503,14 @@ describe("Project (e2e)", () => {
       };
 
       await request(app.getHttpServer())
-        .delete(`/project/key:${projectData.key}`)
+        .delete(`/projects/key:${projectData.key}`)
         .send(deleteData)
         .set("Authorization", `Bearer ${token}`)
         .expect(204);
 
       // Restore the project
       const response = await request(app.getHttpServer())
-        .post(`/project/key:${projectData.key}/@restore`)
+        .post(`/projects/key:${projectData.key}/@restore`)
         .set("Authorization", `Bearer ${token}`)
         .expect(201);
 
@@ -521,7 +521,7 @@ describe("Project (e2e)", () => {
     it("should throw error when trying to restore non-deleted project", async () => {
       const projectData = mockProject(uniqueKey("test-project"));
       const createResponse = await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(projectData)
         .set("Authorization", `Bearer ${token}`)
         .expect(201);
@@ -530,7 +530,7 @@ describe("Project (e2e)", () => {
 
       // Try to restore a non-deleted project
       await request(app.getHttpServer())
-        .post(`/project/${project.id}/@restore`)
+        .post(`/projects/${project.id}/@restore`)
         .set("Authorization", `Bearer ${token}`)
         .expect(412); // PreconditionFailedException
     });
@@ -538,12 +538,12 @@ describe("Project (e2e)", () => {
 
   describe("Authentication", () => {
     it("should require authentication", async () => {
-      await request(app.getHttpServer()).get("/project").expect(401);
+      await request(app.getHttpServer()).get("/projects").expect(401);
     });
 
     it("should reject invalid token", async () => {
       await request(app.getHttpServer())
-        .get("/project")
+        .get("/projects")
         .set("Authorization", "Bearer invalid-token")
         .expect(401);
     });

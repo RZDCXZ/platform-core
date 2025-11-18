@@ -6,7 +6,7 @@ import { MarkdownPreview } from 'src/components/markdown-editor/preview';
 import {
   AppMsgChannelConfig,
   EmailMsgChannelConfig,
-  InSiteMsgChannelConfig,
+  InboxMsgChannelConfig,
   MktEmailMsgChannelConfig,
   MktSmsMsgChannelConfig,
   SmsMsgChannelConfig,
@@ -156,8 +156,8 @@ function MessageInfoPage() {
                   </Card>
                 );
 
-              case 'INSITE':
-                const inSiteChannel = channel as InSiteMsgChannelConfig;
+              case 'INBOX':
+                const inboxChannel = channel as InboxMsgChannelConfig;
                 return (
                   <Card
                     key={idx}
@@ -167,16 +167,16 @@ function MessageInfoPage() {
                     bodyStyle={{ paddingBottom: 16 }}
                   >
                     <Descriptions column={1}>
-                      <Descriptions.Item label="标题">{inSiteChannel.title || '--'}</Descriptions.Item>
-                      <Descriptions.Item label="内容">{inSiteChannel.content || '--'}</Descriptions.Item>
-                      <Descriptions.Item label="HTML内容">{inSiteChannel.html || '--'}</Descriptions.Item>
+                      <Descriptions.Item label="标题">{inboxChannel.title || '--'}</Descriptions.Item>
+                      <Descriptions.Item label="内容">{inboxChannel.content || '--'}</Descriptions.Item>
+                      <Descriptions.Item label="HTML内容">{inboxChannel.html || '--'}</Descriptions.Item>
                       <Descriptions.Item label="MARKDOWN内容">
-                        {inSiteChannel.markdown ? <MarkdownPreview value={inSiteChannel.markdown} /> : <>--</>}
+                        {inboxChannel.markdown ? <MarkdownPreview value={inboxChannel.markdown} /> : <>--</>}
                       </Descriptions.Item>
                       <Descriptions.Item label="动作">
-                        {toAppPushActionText(inSiteChannel.action) || '--'}
+                        {toAppPushActionText(inboxChannel.action) || '--'}
                       </Descriptions.Item>
-                      <Descriptions.Item label="动作内容">{inSiteChannel.actionContent || '--'}</Descriptions.Item>
+                      <Descriptions.Item label="动作内容">{inboxChannel.actionContent || '--'}</Descriptions.Item>
                     </Descriptions>
                   </Card>
                 );

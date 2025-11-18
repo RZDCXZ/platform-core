@@ -56,4 +56,30 @@ export class UserDeviceBaseDoc extends MongoBaseDocWithSoftDelete {
   @Type(() => Date)
   @Prop()
   lastActiveTime?: Date;
+
+  /**
+   * appBundleId
+   */
+  @ApiProperty({
+    type: String,
+    description: "应用包名/应用唯一标识",
+    required: true,
+  })
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  appBundleId!: string;
+
+  /**
+   * appVersion
+   */
+  @ApiProperty({
+    type: String,
+    description: "应用版本号",
+    required: false,
+  })
+  @IsOptional()
+  @IsString()
+  @Prop()
+  appVersion?: string;
 }

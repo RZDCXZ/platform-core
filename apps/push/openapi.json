@@ -1,5 +1,5 @@
 {
-  "hash": "7fa2929d35e343421819246d1bad045e98ca4d461eb72e85c6a9d0ff7af86daa",
+  "hash": "3ef196146243acb232fe5aa6951830003695b23d4a0859dca6432ab017ed45b7",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -25,7 +25,7 @@
         ]
       }
     },
-    "/push/v1/project": {
+    "/push/v1/projects": {
       "post": {
         "operationId": "createProject",
         "summary": "",
@@ -315,7 +315,7 @@
         ]
       }
     },
-    "/push/v1/project/{searchCriteria}": {
+    "/push/v1/projects/{searchCriteria}": {
       "get": {
         "operationId": "getProject",
         "summary": "",
@@ -410,16 +410,6 @@
             }
           }
         ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BaseDeleteDto"
-              }
-            }
-          }
-        },
         "responses": {
           "204": {
             "description": "No content."
@@ -435,7 +425,7 @@
         ]
       }
     },
-    "/push/v1/project/{searchCriteria}/@restore": {
+    "/push/v1/projects/{searchCriteria}/@restore": {
       "post": {
         "operationId": "restoreProject",
         "summary": "",
@@ -894,16 +884,6 @@
             }
           }
         ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BaseDeleteDto"
-              }
-            }
-          }
-        },
         "responses": {
           "204": {
             "description": "No content."
@@ -1378,16 +1358,6 @@
             }
           }
         ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BaseDeleteDto"
-              }
-            }
-          }
-        },
         "responses": {
           "204": {
             "description": "No content."
@@ -2050,16 +2020,6 @@
             }
           }
         ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BaseDeleteDto"
-              }
-            }
-          }
-        },
         "responses": {
           "204": {
             "description": "No content."
@@ -2515,16 +2475,6 @@
             }
           }
         ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BaseDeleteDto"
-              }
-            }
-          }
-        },
         "responses": {
           "204": {
             "description": "No content."
@@ -2911,7 +2861,7 @@
                   "EMAIL",
                   "MKTEMAIL",
                   "APPPUSH",
-                  "INSITE"
+                  "INBOX"
                 ]
               }
             }
@@ -3191,16 +3141,6 @@
             }
           }
         ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BaseDeleteDto"
-              }
-            }
-          }
-        },
         "responses": {
           "204": {
             "description": "Message deleted successfully."
@@ -3841,16 +3781,6 @@
             }
           }
         ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BaseDeleteDto"
-              }
-            }
-          }
-        },
         "responses": {
           "204": {
             "description": "No content."
@@ -4564,16 +4494,6 @@
             }
           }
         ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BaseDeleteDto"
-              }
-            }
-          }
-        },
         "responses": {
           "204": {
             "description": "No content."
@@ -4892,10 +4812,6 @@
             "description": "bundle ID"
           }
         }
-      },
-      "BaseDeleteDto": {
-        "type": "object",
-        "properties": {}
       },
       "SMSTemplateType": {
         "type": "string",
@@ -5495,7 +5411,7 @@
           "EMAIL",
           "MKTEMAIL",
           "APPPUSH",
-          "INSITE"
+          "INBOX"
         ]
       },
       "UpdateProviderDto": {
@@ -5557,7 +5473,7 @@
               "EMAIL",
               "MKTEMAIL",
               "APPPUSH",
-              "INSITE"
+              "INBOX"
             ],
             "type": "string"
           }
@@ -5577,7 +5493,7 @@
               "EMAIL",
               "MKTEMAIL",
               "APPPUSH",
-              "INSITE"
+              "INBOX"
             ],
             "type": "string"
           }
@@ -5825,6 +5741,10 @@
           "signatureId": {
             "type": "string",
             "description": "签名 ID"
+          },
+          "data": {
+            "type": "string",
+            "description": "自定义数据"
           }
         },
         "required": [
@@ -5852,6 +5772,10 @@
           "signatureId": {
             "type": "string",
             "description": "签名 ID"
+          },
+          "data": {
+            "type": "string",
+            "description": "自定义数据"
           }
         },
         "required": [
@@ -5919,6 +5843,10 @@
           "replyTo": {
             "type": "string",
             "description": "回复地址"
+          },
+          "data": {
+            "type": "string",
+            "description": "自定义数据"
           }
         },
         "required": [
@@ -5961,6 +5889,10 @@
           "replyTo": {
             "type": "string",
             "description": "回复地址"
+          },
+          "data": {
+            "type": "string",
+            "description": "自定义数据"
           }
         },
         "required": [
@@ -6007,6 +5939,10 @@
           "actionContent": {
             "type": "string",
             "description": "动作内容：URL地址或内部动作标识"
+          },
+          "data": {
+            "type": "string",
+            "description": "自定义数据"
           }
         },
         "required": [
@@ -6016,7 +5952,7 @@
           "content"
         ]
       },
-      "InSiteMsgChannelConfig": {
+      "InboxMsgChannelConfig": {
         "type": "object",
         "properties": {
           "channelType": {
@@ -6049,6 +5985,10 @@
           "actionContent": {
             "type": "string",
             "description": "动作内容：URL地址或内部动作标识"
+          },
+          "data": {
+            "type": "string",
+            "description": "自定义数据"
           }
         },
         "required": [
@@ -6089,7 +6029,7 @@
                   "$ref": "#/components/schemas/AppMsgChannelConfig"
                 },
                 {
-                  "$ref": "#/components/schemas/InSiteMsgChannelConfig"
+                  "$ref": "#/components/schemas/InboxMsgChannelConfig"
                 }
               ]
             }
@@ -6200,7 +6140,7 @@
                   "$ref": "#/components/schemas/AppMsgChannelConfig"
                 },
                 {
-                  "$ref": "#/components/schemas/InSiteMsgChannelConfig"
+                  "$ref": "#/components/schemas/InboxMsgChannelConfig"
                 }
               ]
             }
@@ -6324,7 +6264,7 @@
                   "$ref": "#/components/schemas/AppMsgChannelConfig"
                 },
                 {
-                  "$ref": "#/components/schemas/InSiteMsgChannelConfig"
+                  "$ref": "#/components/schemas/InboxMsgChannelConfig"
                 }
               ]
             }
@@ -6385,11 +6325,19 @@
             "type": "string",
             "description": "最后活跃时间"
           },
+          "appBundleId": {
+            "type": "string",
+            "description": "应用包名/应用唯一标识"
+          },
+          "appVersion": {
+            "type": "string",
+            "description": "应用版本号"
+          },
           "userId": {
             "type": "string",
             "description": "用户 ID"
           },
-          "platform": {
+          "devicePlatform": {
             "description": "设备平台",
             "enum": [
               "iOS",
@@ -6410,7 +6358,9 @@
         },
         "required": [
           "deviceToken",
+          "appBundleId",
           "userId",
+          "devicePlatform",
           "projectKey",
           "providerKey"
         ]
@@ -6431,11 +6381,19 @@
             "type": "string",
             "description": "最后活跃时间"
           },
+          "appBundleId": {
+            "type": "string",
+            "description": "应用包名/应用唯一标识"
+          },
+          "appVersion": {
+            "type": "string",
+            "description": "应用版本号"
+          },
           "userId": {
             "type": "string",
             "description": "用户 ID"
           },
-          "platform": {
+          "devicePlatform": {
             "description": "设备平台",
             "enum": [
               "iOS",
@@ -6495,7 +6453,9 @@
         },
         "required": [
           "deviceToken",
+          "appBundleId",
           "userId",
+          "devicePlatform",
           "id",
           "project",
           "provider"
@@ -6517,11 +6477,19 @@
             "type": "string",
             "description": "最后活跃时间"
           },
+          "appBundleId": {
+            "type": "string",
+            "description": "应用包名/应用唯一标识"
+          },
+          "appVersion": {
+            "type": "string",
+            "description": "应用版本号"
+          },
           "userId": {
             "type": "string",
             "description": "用户 ID"
           },
-          "platform": {
+          "devicePlatform": {
             "description": "设备平台",
             "enum": [
               "iOS",

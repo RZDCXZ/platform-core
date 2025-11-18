@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 
 import dotenv from "dotenv";
-import { isArray } from "lodash";
+import { isArray, upperFirst } from "lodash";
 
 import { isBoolean, toBoolean } from "../boolean";
 import { isNumber } from "../number";
@@ -38,4 +38,9 @@ export function env<T = Record<string, any>>(settings: T, base = ""): T {
     }
   }
   return result;
+}
+
+export function dotToCamel(str: string): string {
+  const parts = str.split(".");
+  return parts[0] + parts.slice(1).map(p => upperFirst(p)).join("");
 }

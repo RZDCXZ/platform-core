@@ -28,7 +28,7 @@ export const editProductSchema = z.object({
   picture: z.string().optional(),
   themeCssColor: z.string().optional(),
   capabilities: z.array(z.string()).optional(),
-  guaranteeDays: z.number().int().min(1, "请输入正整数").optional(),
+  guaranteeDays: z.number().int().min(0, "请输入正整数").optional(),
 });
 
 export type CreateProductSchemaType = z.infer<typeof createProductSchema>;

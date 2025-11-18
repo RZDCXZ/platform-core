@@ -23,7 +23,7 @@ jest.mock("src/message/integration/sender-factory", () => ({
   getAppSender: jest.fn(),
 }));
 
-describe("SendMessageProcessor - INSITE Channel", () => {
+describe("SendMessageProcessor - INBOX Channel", () => {
   let processor: SendMessageProcessor;
   let messageService: jest.Mocked<MessageService>;
 
@@ -107,22 +107,22 @@ describe("SendMessageProcessor - INSITE Channel", () => {
     expect(processor).toBeDefined();
   });
 
-  describe("pushInSiteMessage - INSITE", () => {
+  describe("pushInboxMessage - INBOX", () => {
     let deliveryRecord: any;
     let channelConfig: any;
 
     beforeEach(() => {
       deliveryRecord = {
-        channelType: ChannelType.INSITE,
+        channelType: ChannelType.INBOX,
         recipient: {
           email: faker.internet.email(),
         },
         message: { channelConfig: [] },
         provider: {
           type: ProviderType.ALIYUN,
-          extras: JSON.stringify({ insite: {} }),
+          extras: JSON.stringify({ inbox: {} }),
           channelConfig: {
-            insite: {
+            inbox: {
               enabled: true,
             },
           },
@@ -131,34 +131,34 @@ describe("SendMessageProcessor - INSITE Channel", () => {
       };
 
       channelConfig = {
-        channelType: ChannelType.INSITE,
+        channelType: ChannelType.INBOX,
         language: "zh",
         title: faker.string.alphanumeric(),
         content: faker.string.alphanumeric(),
       };
     });
 
-    it("should successfully send INSITE message", async () => {
-      await processor.pushInSiteMessage(deliveryRecord, channelConfig);
+    it("should successfully send INBOX message", async () => {
+      await processor.pushInboxMessage(deliveryRecord, channelConfig);
 
       expect(deliveryRecord.status).toBe(DeliveryRecordStatus.DELIVERED);
       expect(deliveryRecord.save).toBeCalled();
     });
 
-    it("should handle INSITE message with different languages", async () => {
+    it("should handle INBOX message with different languages", async () => {
       channelConfig.language = "en";
 
-      await processor.pushInSiteMessage(deliveryRecord, channelConfig);
+      await processor.pushInboxMessage(deliveryRecord, channelConfig);
 
       expect(deliveryRecord.status).toBe(DeliveryRecordStatus.DELIVERED);
       expect(deliveryRecord.save).toBeCalled();
     });
 
-    it("should handle INSITE message with empty content", async () => {
+    it("should handle INBOX message with empty content", async () => {
       channelConfig.content = "";
 
       await expect(
-        processor.pushInSiteMessage(deliveryRecord, channelConfig),
+        processor.pushInboxMessage(deliveryRecord, channelConfig),
       ).rejects.toThrow("内容、HTML内容、MD格式内容至少填写一项");
 
       expect(deliveryRecord.status).toBe(DeliveryRecordStatus.FAILED);
@@ -167,35 +167,35 @@ describe("SendMessageProcessor - INSITE Channel", () => {
 
     it("should throw error when configs missing", async () => {
       // 站内信不需要 configs 参数，所以这个测试应该移除或修改
-      await processor.pushInSiteMessage(deliveryRecord, channelConfig);
+      await processor.pushInboxMessage(deliveryRecord, channelConfig);
       expect(deliveryRecord.status).toBe(DeliveryRecordStatus.DELIVERED);
       expect(deliveryRecord.save).toBeCalled();
     });
 
     it("should throw error when channelConfig missing", async () => {
       await expect(
-        processor.pushInSiteMessage(deliveryRecord, undefined as any),
+        processor.pushInboxMessage(deliveryRecord, undefined as any),
       ).rejects.toThrow("缺少应用内消息推送渠道配置");
       expect(deliveryRecord.status).toBe(DeliveryRecordStatus.FAILED);
       expect(deliveryRecord.save).toBeCalled();
     });
   });
 
-  describe("pushByProvider - INSITE", () => {
+  describe("pushByProvider - INBOX", () => {
     let deliveryRecord: any;
 
     beforeEach(() => {
       deliveryRecord = {
-        channelType: ChannelType.INSITE,
+        channelType: ChannelType.INBOX,
         recipient: {
           email: faker.internet.email(),
         },
         message: { channelConfig: [] },
         provider: {
           type: ProviderType.ALIYUN,
-          extras: JSON.stringify({ insite: {} }),
+          extras: JSON.stringify({ inbox: {} }),
           channelConfig: {
-            insite: {
+            inbox: {
               enabled: true,
             },
           },
@@ -204,9 +204,9 @@ describe("SendMessageProcessor - INSITE Channel", () => {
       };
     });
 
-    it("should handle INSITE channel type in pushByProvider", async () => {
+    it("should handle INBOX channel type in pushByProvider", async () => {
       const mockChannelConfig = {
-        channelType: ChannelType.INSITE,
+        channelType: ChannelType.INBOX,
         language: "zh",
         title: faker.string.alphanumeric(),
         content: faker.string.alphanumeric(),
@@ -216,11 +216,11 @@ describe("SendMessageProcessor - INSITE Channel", () => {
         mockChannelConfig,
       );
 
-      jest.spyOn(processor, "pushInSiteMessage").mockResolvedValue(undefined);
+      jest.spyOn(processor, "pushInboxMessage").mockResolvedValue(undefined);
 
       await processor.pushByProvider(deliveryRecord);
 
-      expect(processor.pushInSiteMessage).toHaveBeenCalledWith(
+      expect(processor.pushInboxMessage).toHaveBeenCalledWith(
         deliveryRecord,
         mockChannelConfig,
       );
@@ -230,7 +230,7 @@ describe("SendMessageProcessor - INSITE Channel", () => {
       deliveryRecord.provider.extras = "invalid json";
 
       const mockChannelConfig = {
-        channelType: ChannelType.INSITE,
+        channelType: ChannelType.INBOX,
         language: "zh",
         title: faker.string.alphanumeric(),
         content: faker.string.alphanumeric(),
@@ -249,7 +249,7 @@ describe("SendMessageProcessor - INSITE Channel", () => {
       deliveryRecord.provider.extras = undefined;
 
       const mockChannelConfig = {
-        channelType: ChannelType.INSITE,
+        channelType: ChannelType.INBOX,
         language: "zh",
         title: faker.string.alphanumeric(),
         content: faker.string.alphanumeric(),
@@ -259,11 +259,11 @@ describe("SendMessageProcessor - INSITE Channel", () => {
         mockChannelConfig,
       );
 
-      jest.spyOn(processor, "pushInSiteMessage").mockResolvedValue(undefined);
+      jest.spyOn(processor, "pushInboxMessage").mockResolvedValue(undefined);
 
       await processor.pushByProvider(deliveryRecord);
 
-      expect(processor.pushInSiteMessage).toHaveBeenCalledWith(
+      expect(processor.pushInboxMessage).toHaveBeenCalledWith(
         deliveryRecord,
         mockChannelConfig,
       );

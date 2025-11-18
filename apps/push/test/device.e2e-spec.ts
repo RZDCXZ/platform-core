@@ -70,12 +70,13 @@ const mockDevice = (
   userId,
   providerKey,
   deviceToken: faker.string.alphanumeric(),
-  platform: faker.helpers.arrayElement([
+  devicePlatform: faker.helpers.arrayElement([
     DevicePlatform.IOS,
     DevicePlatform.ANDROID,
     DevicePlatform.HARMONYOS,
   ]),
   deviceModel: faker.string.alphanumeric(),
+  appBundleId: faker.string.uuid(),
   createBy: new ObjectId().toString(),
 });
 
@@ -132,7 +133,7 @@ describe("DeviceController (e2e)", () => {
   const createTestData = async () => {
     // 创建项目
     const projectRes = await request(app.getHttpServer())
-      .post("/project")
+      .post("/projects")
       .send(mockProject("test-project"))
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
@@ -186,7 +187,7 @@ describe("DeviceController (e2e)", () => {
       expect(response.body).toMatchObject({
         userId: deviceDto.userId,
         deviceToken: deviceDto.deviceToken,
-        platform: deviceDto.platform,
+        devicePlatform: deviceDto.devicePlatform,
         deviceModel: deviceDto.deviceModel,
       });
       expect(response.body.id).toBeDefined();
@@ -249,7 +250,7 @@ describe("DeviceController (e2e)", () => {
 
       // 创建另一个项目
       const project2Res = await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(mockProject("another-project"))
         .set("Authorization", `Bearer ${token}`)
         .set("Content-Type", "application/json")
@@ -371,7 +372,7 @@ describe("DeviceController (e2e)", () => {
 
       // 创建另一个项目和提供商
       const project2Res = await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(mockProject("another-project"))
         .set("Authorization", `Bearer ${token}`)
         .set("Content-Type", "application/json")
@@ -631,7 +632,7 @@ describe("DeviceController (e2e)", () => {
 
       const updateDto: UpdateDeviceDto = {
         deviceToken: "new-token",
-        platform: DevicePlatform.HARMONYOS,
+        devicePlatform: DevicePlatform.HARMONYOS,
         deviceModel: "Huawei Mate 60 Pro",
         updateBy: superUser,
       };
@@ -645,7 +646,7 @@ describe("DeviceController (e2e)", () => {
         .expect(200);
 
       expect(response.body.deviceToken).toBe(updateDto.deviceToken);
-      expect(response.body.platform).toBe(updateDto.platform);
+      expect(response.body.devicePlatform).toBe(updateDto.devicePlatform);
       expect(response.body.deviceModel).toBe(updateDto.deviceModel);
       expect(response.body.updateBy).toBe(updateDto.updateBy);
     });
@@ -665,7 +666,7 @@ describe("DeviceController (e2e)", () => {
 
       // 创建另一个项目
       const project2Res = await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(mockProject("another-project"))
         .set("Authorization", `Bearer ${token}`)
         .set("Content-Type", "application/json")
@@ -815,7 +816,7 @@ describe("DeviceController (e2e)", () => {
 
       // 创建另一个项目和提供商
       const project2Res = await request(app.getHttpServer())
-        .post("/project")
+        .post("/projects")
         .send(mockProject("another-project"))
         .set("Authorization", `Bearer ${token}`)
         .set("Content-Type", "application/json")

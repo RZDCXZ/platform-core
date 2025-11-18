@@ -45,7 +45,7 @@ export enum ChannelType {
   EMAIL = "EMAIL",
   MKTEMAIL = "MKTEMAIL",
   APPPUSH = "APPPUSH",
-  INSITE = "INSITE",
+  INBOX = "INBOX",
 }
 
 export enum ChannelExtrasKey {
@@ -54,7 +54,7 @@ export enum ChannelExtrasKey {
   EMAIL = "email",
   MKTEMAIL = "marketEmail",
   APPPUSH = "appPush",
-  INSITE = "insite",
+  INBOX = "inbox",
 }
 
 export type MessageChannelConfig =
@@ -63,7 +63,7 @@ export type MessageChannelConfig =
   | EmailMsgChannelConfig
   | MktEmailMsgChannelConfig
   | AppMsgChannelConfig
-  | InSiteMsgChannelConfig;
+  | InboxMsgChannelConfig;
 
 export class MessageChannelConfigBase {
   /**
@@ -89,6 +89,14 @@ export class MessageChannelConfigBase {
   })
   @Prop()
   language!: string;
+
+  /**
+   * 自定义数据
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  data?: string;
 }
 
 export class SmsMsgChannelConfigBase extends MessageChannelConfigBase {
@@ -250,7 +258,7 @@ export class AppMsgChannelConfigBase extends MessageChannelConfigBase {
 // App推送渠道配置
 export class AppMsgChannelConfig extends AppMsgChannelConfigBase {}
 
-export class InSiteMsgChannelConfigBase extends MessageChannelConfigBase {
+export class InboxMsgChannelConfigBase extends MessageChannelConfigBase {
   /**
    * 标题
    */
@@ -306,7 +314,7 @@ export class InSiteMsgChannelConfigBase extends MessageChannelConfigBase {
 }
 
 // 站内信渠道配置
-export class InSiteMsgChannelConfig extends InSiteMsgChannelConfigBase {}
+export class InboxMsgChannelConfig extends InboxMsgChannelConfigBase {}
 
 // 消息发送统计信息
 export class StatusSummary {
@@ -403,7 +411,7 @@ export class MessageDoc extends MongoBaseDoc {
       { $ref: getSchemaPath(EmailMsgChannelConfig) },
       { $ref: getSchemaPath(MktEmailMsgChannelConfig) },
       { $ref: getSchemaPath(AppMsgChannelConfig) },
-      { $ref: getSchemaPath(InSiteMsgChannelConfig) },
+      { $ref: getSchemaPath(InboxMsgChannelConfig) },
     ],
   })
   @Type(() => MessageChannelConfigBase, {
@@ -431,8 +439,8 @@ export class MessageDoc extends MongoBaseDoc {
           name: ChannelType.APPPUSH,
         },
         {
-          value: InSiteMsgChannelConfig,
-          name: ChannelType.INSITE,
+          value: InboxMsgChannelConfig,
+          name: ChannelType.INBOX,
         },
       ],
     },

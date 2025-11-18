@@ -2,7 +2,7 @@ import { PushProject } from '../project';
 
 export type ProviderType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK' | 'JIGUANG';
 export type ProviderStatus = 'ENABLED' | 'DISABLED' | 'ERROR';
-export type ChannelType = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INSITE';
+export type ChannelType = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INBOX';
 
 export type IOSPushConfig = {
   enabled?: boolean;

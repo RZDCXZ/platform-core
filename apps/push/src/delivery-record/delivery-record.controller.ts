@@ -10,6 +10,7 @@ import {
   Patch,
   Post,
   Query,
+  Req,
   Res,
   ValidationPipe,
 } from "@nestjs/common";
@@ -154,9 +155,10 @@ export class DeliveryRecordController {
   @Delete(":deliveryRecordId")
   async delete(
     @Param("deliveryRecordId") deliveryRecordId: string,
-    @Body() deleteDto: BaseDeleteDto,
+    @Req() req: Request
   ) {
-    await this.deliveryRecordService.delete(deliveryRecordId, deleteDto);
+    const dto = req.body as BaseDeleteDto;
+    await this.deliveryRecordService.delete(deliveryRecordId, dto);
   }
 
   /**

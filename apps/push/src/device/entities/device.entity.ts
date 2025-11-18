@@ -4,7 +4,7 @@ import { DevicePlatform , UserDeviceBaseDoc } from "@repo/shared-module/user-dev
 import {
   IsEnum,
   IsMongoId,
-  IsNotEmpty, IsOptional,
+  IsNotEmpty,
   IsString,
 } from "class-validator";
 import { Document } from "mongoose";
@@ -55,7 +55,7 @@ export class DeviceDoc extends UserDeviceBaseDoc {
   /**
    * 设备平台，如"iOS"、"Android"、"HarmonyOS"
    */
-  @IsOptional()
+  @IsNotEmpty()
   @IsEnum(DevicePlatform)
   @ApiProperty({
     description: "设备平台",
@@ -66,7 +66,7 @@ export class DeviceDoc extends UserDeviceBaseDoc {
     type: String,
     enum: DevicePlatform,
   })
-  platform?: DevicePlatform;
+  devicePlatform!: DevicePlatform;
 }
 export const DeviceSchema = helper(SchemaFactory.createForClass(DeviceDoc));
 

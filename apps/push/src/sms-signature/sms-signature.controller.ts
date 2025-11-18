@@ -131,9 +131,10 @@ export class SMSSignatureController {
   @Delete(":smsSignatureId")
   async delete(
     @Param("smsSignatureId") smsSignatureId: string,
-    @Body() deleteDto: BaseDeleteDto,
+    @Req() req: Request,
   ) {
-    await this.smsSignatureService.delete(smsSignatureId, deleteDto);
+    const dto = req.body as BaseDeleteDto;
+    await this.smsSignatureService.delete(smsSignatureId, dto);
   }
 
   /**

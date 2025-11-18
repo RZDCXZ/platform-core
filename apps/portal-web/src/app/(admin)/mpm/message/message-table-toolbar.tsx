@@ -27,8 +27,8 @@ export function MessageTableToolbar({ pagination }: MessageTableToolbarProps) {
     router.push("/mpm/message/create/app-push");
   };
 
-  const handleCreateInsiteMessage = () => {
-    router.push("/mpm/message/create/insite");
+  const handleCreateInboxMessage = () => {
+    router.push("/mpm/message/create/inbox");
   };
 
   return (
@@ -46,7 +46,7 @@ export function MessageTableToolbar({ pagination }: MessageTableToolbarProps) {
               <DropdownMenuItem onClick={handleCreatePushMessage}>
                 推送通知
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={handleCreateInsiteMessage}>
+              <DropdownMenuItem onClick={handleCreateInboxMessage}>
                 应用内消息
               </DropdownMenuItem>
             </DropdownMenuContent>

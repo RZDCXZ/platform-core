@@ -93,7 +93,7 @@ describe("SMSSignature (e2e)", () => {
 
     // 创建依赖的project和provider
     const projectRes = await request(app.getHttpServer())
-      .post("/project")
+      .post("/projects")
       .send(mockProject("sms-signature-project"))
       .set("Authorization", `Bearer ${token}`)
       .expect(201);

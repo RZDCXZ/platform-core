@@ -5,11 +5,11 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 
 import { updateMessageAction } from "@/app/(admin)/mpm/message/action";
-import { InsiteMessageContentSection } from "@/app/(admin)/mpm/message/components/insite/message-content-section";
+import { InboxMessageContentSection } from "@/app/(admin)/mpm/message/components/inbox/message-content-section";
 import {
-  createInsiteMessageSchema,
-  CreateInsiteMessageSchemaType,
-} from "@/app/(admin)/mpm/message/components/insite/schema";
+  createInboxMessageSchema,
+  CreateInboxMessageSchemaType,
+} from "@/app/(admin)/mpm/message/components/inbox/schema";
 import { MessageActions } from "@/app/(admin)/mpm/message/components/message-actions";
 import { MessageBasicSection } from "@/app/(admin)/mpm/message/components/message-basic-section";
 import { MessageFormLayout } from "@/app/(admin)/mpm/message/components/message-form-layout";
@@ -18,20 +18,20 @@ import { toRecipient, Message, toRecipientValue } from "@/features/message";
 import { useToast } from "@/hooks/use-toast";
 import { routes } from "@/lib/route";
 
-interface InsiteMessageEditFormProps {
+interface InboxMessageEditFormProps {
   message: Message;
   projectId?: string;
 }
 
-export function InsiteMessageEditForm({
+export function InboxMessageEditForm({
   message,
   projectId,
-}: InsiteMessageEditFormProps) {
+}: InboxMessageEditFormProps) {
   const router = useRouter();
   const toaster = useToast();
 
-  const form = useForm<CreateInsiteMessageSchemaType>({
-    resolver: zodResolver(createInsiteMessageSchema),
+  const form = useForm<CreateInboxMessageSchemaType>({
+    resolver: zodResolver(createInboxMessageSchema),
     mode: "onSubmit",
     reValidateMode: "onChange",
     defaultValues: {
@@ -44,10 +44,10 @@ export function InsiteMessageEditForm({
         ? new Date(message.scheduledAt)
         : undefined,
       channelConfig: message.channelConfig
-        ?.filter((config) => config.channelType === "INSITE")
+        ?.filter((config) => config.channelType === "INBOX")
         .map((config) => ({
           ...config,
-          channelType: "INSITE" as const,
+          channelType: "INBOX" as const,
           action: "action" in config ? config.action || undefined : undefined,
         })),
     },
@@ -63,7 +63,7 @@ export function InsiteMessageEditForm({
     form.handleSubmit((data) => onUpdate(data))();
   };
 
-  const onUpdate = async (data: CreateInsiteMessageSchemaType) => {
+  const onUpdate = async (data: CreateInboxMessageSchemaType) => {
     if (!projectId) {
       toaster.error("请先设置消息所属项目");
       return;
@@ -87,7 +87,7 @@ export function InsiteMessageEditForm({
           if (key === "channelConfig") {
             toaster.error(message);
           } else {
-            form.setError(key as keyof CreateInsiteMessageSchemaType, {
+            form.setError(key as keyof CreateInboxMessageSchemaType, {
               message,
             });
           }
@@ -113,7 +113,7 @@ export function InsiteMessageEditForm({
             projectId={projectId}
           />
         }
-        rightPanel={<InsiteMessageContentSection control={form.control} />}
+        rightPanel={<InboxMessageContentSection control={form.control} />}
         actions={
           <MessageActions
             onPublish={handlePublish}

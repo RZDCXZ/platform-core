@@ -39,6 +39,10 @@ export type AppMsgChannelConfig = {
      * 动作内容：URL地址或内部动作标识
      */
     actionContent?: string;
+    /**
+     * 自定义数据
+     */
+    data?: string;
 };
 
 export type AppPushChannelConfig = {
@@ -58,10 +62,6 @@ export type AppPushChannelConfig = {
      * 鸿蒙推送配置
      */
     harmony?: (HarmonyPushConfig);
-};
-
-export type BaseDeleteDto = {
-    [key: string]: unknown;
 };
 
 export type ChannelConfig = {
@@ -94,7 +94,7 @@ export type ChannelConfig = {
 /**
  * 渠道类型
  */
-export type ChannelType = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INSITE';
+export type ChannelType = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INBOX';
 
 export type CreateDeliveryRecordDto = {
     channelType: ChannelType;
@@ -171,13 +171,21 @@ export type CreateDeviceDto = {
      */
     lastActiveTime?: Date;
     /**
+     * 应用包名/应用唯一标识
+     */
+    appBundleId: string;
+    /**
+     * 应用版本号
+     */
+    appVersion?: string;
+    /**
      * 用户 ID
      */
     userId: string;
     /**
      * 设备平台
      */
-    platform?: 'iOS' | 'Android' | 'HarmonyOS';
+    devicePlatform: 'iOS' | 'Android' | 'HarmonyOS';
     /**
      * 项目Key
      */
@@ -191,7 +199,7 @@ export type CreateDeviceDto = {
 /**
  * 设备平台
  */
-export type platform = 'iOS' | 'Android' | 'HarmonyOS';
+export type devicePlatform = 'iOS' | 'Android' | 'HarmonyOS';
 
 export type CreateMessageDto = {
     /**
@@ -205,7 +213,7 @@ export type CreateMessageDto = {
     /**
      * 渠道信息配置
      */
-    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig | InSiteMsgChannelConfig)>;
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig | InboxMsgChannelConfig)>;
     /**
      * 消息过期时间
      */
@@ -463,13 +471,21 @@ export type Device = {
      */
     lastActiveTime?: Date;
     /**
+     * 应用包名/应用唯一标识
+     */
+    appBundleId: string;
+    /**
+     * 应用版本号
+     */
+    appVersion?: string;
+    /**
      * 用户 ID
      */
     userId: string;
     /**
      * 设备平台
      */
-    platform?: 'iOS' | 'Android' | 'HarmonyOS';
+    devicePlatform: 'iOS' | 'Android' | 'HarmonyOS';
     /**
      * Entity id
      */
@@ -564,6 +580,10 @@ export type EmailMsgChannelConfig = {
      * 回复地址
      */
     replyTo?: string;
+    /**
+     * 自定义数据
+     */
+    data?: string;
 };
 
 export type HarmonyPushConfig = {
@@ -600,7 +620,7 @@ export type InboxChannelConfig = {
     badgeEnabled?: boolean;
 };
 
-export type InSiteMsgChannelConfig = {
+export type InboxMsgChannelConfig = {
     channelType: ChannelType;
     /**
      * 语言代码 (ISO 639-1 标准，如: zh, en, ja)
@@ -627,6 +647,10 @@ export type InSiteMsgChannelConfig = {
      * 动作内容：URL地址或内部动作标识
      */
     actionContent?: string;
+    /**
+     * 自定义数据
+     */
+    data?: string;
 };
 
 export type IOSPushConfig = {
@@ -640,7 +664,7 @@ export type Message = {
     /**
      * 渠道信息配置
      */
-    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig | InSiteMsgChannelConfig)>;
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig | InboxMsgChannelConfig)>;
     messageStatus: MessageStatus;
     /**
      * Entity id
@@ -735,6 +759,10 @@ export type MktEmailMsgChannelConfig = {
      * 回复地址
      */
     replyTo?: string;
+    /**
+     * 自定义数据
+     */
+    data?: string;
 };
 
 export type MktSmsMsgChannelConfig = {
@@ -751,6 +779,10 @@ export type MktSmsMsgChannelConfig = {
      * 签名 ID
      */
     signatureId: string;
+    /**
+     * 自定义数据
+     */
+    data?: string;
 };
 
 export type PostmarkWebhookDto = {
@@ -912,13 +944,13 @@ export type Quotas = {
     /**
      * 渠道类型
      */
-    type: 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INSITE';
+    type: 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INBOX';
 };
 
 /**
  * 渠道类型
  */
-export type type = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INSITE';
+export type type = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INBOX';
 
 export type Recipient = {
     /**
@@ -992,6 +1024,10 @@ export type SmsMsgChannelConfig = {
      * 签名 ID
      */
     signatureId: string;
+    /**
+     * 自定义数据
+     */
+    data?: string;
 };
 
 export type SMSSignature = {
@@ -1204,13 +1240,21 @@ export type UpdateDeviceDto = {
      */
     lastActiveTime?: Date;
     /**
+     * 应用包名/应用唯一标识
+     */
+    appBundleId?: string;
+    /**
+     * 应用版本号
+     */
+    appVersion?: string;
+    /**
      * 用户 ID
      */
     userId?: string;
     /**
      * 设备平台
      */
-    platform?: 'iOS' | 'Android' | 'HarmonyOS';
+    devicePlatform?: 'iOS' | 'Android' | 'HarmonyOS';
     /**
      * 项目Key
      */
@@ -1229,7 +1273,7 @@ export type UpdateMessageDto = {
     /**
      * 渠道信息配置
      */
-    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig | InSiteMsgChannelConfig)>;
+    channelConfig: Array<(SmsMsgChannelConfig | MktSmsMsgChannelConfig | EmailMsgChannelConfig | MktEmailMsgChannelConfig | AppMsgChannelConfig | InboxMsgChannelConfig)>;
     /**
      * 项目ID
      */
@@ -1331,7 +1375,7 @@ export type UpdateProviderQuotasDto = {
     /**
      * 渠道类型
      */
-    type: 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INSITE';
+    type: 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INBOX';
 };
 
 export type UpdateProviderStatusDto = {
@@ -1540,7 +1584,6 @@ export type UpdateProjectResponse = (Project);
 export type UpdateProjectError = unknown;
 
 export type DeleteProjectData = {
-    body: BaseDeleteDto;
     path: {
         searchCriteria: string;
     };
@@ -1698,7 +1741,6 @@ export type UpdateSmsTemplateResponse = (SMSTemplate);
 export type UpdateSmsTemplateError = unknown;
 
 export type DeleteSmsTemplateData = {
-    body: BaseDeleteDto;
     path: {
         smsTemplateId: string;
     };
@@ -1856,7 +1898,6 @@ export type UpdateProviderResponse = (Provider);
 export type UpdateProviderError = unknown;
 
 export type DeleteProviderData = {
-    body: BaseDeleteDto;
     path: {
         searchCriteria: string;
     };
@@ -2052,7 +2093,6 @@ export type UpdateSmsSignatureResponse = (SMSSignature);
 export type UpdateSmsSignatureError = unknown;
 
 export type DeleteSmsSignatureData = {
-    body: BaseDeleteDto;
     path: {
         smsSignatureId: string;
     };
@@ -2202,7 +2242,6 @@ export type UpdateRecipientResponse = (Recipient);
 export type UpdateRecipientError = unknown;
 
 export type DeleteRecipientData = {
-    body: BaseDeleteDto;
     path: {
         recipientId: string;
     };
@@ -2263,7 +2302,7 @@ export type ListMessageData = {
         /**
          * 渠道类型筛选，支持多个值。格式: channelTypes[]=EMAIL&channelTypes[]=SMS 或 channelTypes=EMAIL
          */
-        channelTypes?: Array<('SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INSITE')>;
+        channelTypes?: Array<('SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INBOX')>;
         /**
          * 创建时间大于该时间
          */
@@ -2419,7 +2458,6 @@ export type GetMessageResponse = (Message);
 export type GetMessageError = (unknown);
 
 export type DeleteMessageData = {
-    body: BaseDeleteDto;
     path: {
         messageId: string;
     };
@@ -2608,7 +2646,6 @@ export type UpdateDeviceResponse = (Device);
 export type UpdateDeviceError = unknown;
 
 export type DeleteDeviceData = {
-    body: BaseDeleteDto;
     path: {
         deviceId: string;
     };
@@ -2800,7 +2837,6 @@ export type UpdateDeliveryRecordResponse = (DeliveryRecord);
 export type UpdateDeliveryRecordError = unknown;
 
 export type DeleteDeliveryRecordData = {
-    body: BaseDeleteDto;
     path: {
         deliveryRecordId: string;
     };

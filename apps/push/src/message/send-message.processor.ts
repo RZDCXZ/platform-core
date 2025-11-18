@@ -26,8 +26,8 @@ import {
   ChannelType,
   EmailMsgChannelConfig,
   EmailMsgChannelConfigBase,
-  InSiteMsgChannelConfig,
-  InSiteMsgChannelConfigBase,
+  InboxMsgChannelConfig,
+  InboxMsgChannelConfigBase,
   Message,
   MessageStatus,
   MktEmailMsgChannelConfig,
@@ -184,7 +184,7 @@ export class SendMessageProcessor {
       throw new Error(error);
     }
     if (
-      deliveryRecord.channelType !== ChannelType.INSITE &&
+      deliveryRecord.channelType !== ChannelType.INBOX &&
       !deliveryRecord.provider
     ) {
       deliveryRecord.status = DeliveryRecordStatus.FAILED;
@@ -247,10 +247,10 @@ export class SendMessageProcessor {
       message.project.id,
       channelConfig,
     );
-    //如果提供商全部为空，则抛出错误（但INSITE类型允许providerMap全为null）
+    //如果提供商全部为空，则抛出错误（但INBOX类型允许providerMap全为null）
     const needProviderTypes = message.channelConfig
       .map((cfg) => cfg.channelType)
-      .filter((type) => type !== ChannelType.INSITE);
+      .filter((type) => type !== ChannelType.INBOX);
     if (
       needProviderTypes.length > 0 &&
       needProviderTypes.some((type) => !providerMap.get(type))
@@ -313,19 +313,19 @@ export class SendMessageProcessor {
   }
   async pushByProvider(deliveryRecord: DeliveryRecordDocument) {
     try {
-      if (deliveryRecord.channelType === ChannelType.INSITE) {
+      if (deliveryRecord.channelType === ChannelType.INBOX) {
         const channelConfig = this.messageService.selectChannelConfigByLanguage(
-          ChannelType.INSITE,
+          ChannelType.INBOX,
           deliveryRecord.recipient.lang || [],
           deliveryRecord.message.channelConfig,
-        ) as InSiteMsgChannelConfig;
-        await this.pushInSiteMessage(deliveryRecord, channelConfig);
+        ) as InboxMsgChannelConfig;
+        await this.pushInboxMessage(deliveryRecord, channelConfig);
         return;
       }
       // 其它类型依赖provider
       const provider = deliveryRecord.provider;
       if (!provider) {
-        throw new Error("Provider not found for non-INSITE channel");
+        throw new Error("Provider not found for non-INBOX channel");
       }
       const message = deliveryRecord.message;
       const extras = JSON.parse(provider.extras ?? "{}");
@@ -646,9 +646,9 @@ export class SendMessageProcessor {
     }
   }
 
-  async pushInSiteMessage(
+  async pushInboxMessage(
     deliveryRecord: DeliveryRecordDocument,
-    channelConfig: InSiteMsgChannelConfigBase,
+    channelConfig: InboxMsgChannelConfigBase,
   ): Promise<void> {
     if (!channelConfig) {
       const error = "缺少应用内消息推送渠道配置";

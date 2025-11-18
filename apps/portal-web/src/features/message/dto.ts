@@ -29,7 +29,7 @@ export function toMessageStatusText(status: MessageStatus): string {
 // 渠道类型选项
 export const channelTypeOptions: { text: string; value: ChannelType }[] = [
   { text: "推送通知", value: "APPPUSH" },
-  { text: "应用内消息", value: "INSITE" },
+  { text: "应用内消息", value: "INBOX" },
   { text: "短信", value: "SMS" },
   { text: "邮件", value: "EMAIL" },
   { text: "营销短信", value: "MKTSMS" },

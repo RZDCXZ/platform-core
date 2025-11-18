@@ -378,6 +378,7 @@ export class UserService {
             id: user.id,
             phone: user.phone,
             email: user.email,
+            lang: user.language,
           },
         ],
       },
