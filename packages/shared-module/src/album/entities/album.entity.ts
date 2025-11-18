@@ -1,0 +1,59 @@
+import { Prop } from "@nestjs/mongoose";
+import { ApiProperty } from "@nestjs/swagger";
+import { IsNotEmpty, IsOptional, IsString } from "class-validator";
+
+import { AlbumAssets } from "./album-assets.entity";
+import { MongoBaseDoc } from "../../common/mongo/mongo.entity";
+
+export class AlbumBaseDoc extends MongoBaseDoc {
+  /**
+   * 专辑标题
+   */
+  @IsNotEmpty()
+  @IsString()
+  @Prop()
+  @ApiProperty({
+    type: String,
+    description: "专辑标题",
+    required: true,
+  })
+  title!: string;
+
+  /**
+   * 专辑描述
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  @ApiProperty({
+    type: String,
+    description: "专辑描述",
+    required: false,
+  })
+  description?: string;
+
+  /**
+   * 专辑相关资源配置，如封面、背景图
+   */
+  @IsOptional()
+  @ApiProperty({
+    type: AlbumAssets,
+    description: "专辑相关资源配置，如封面、背景图",
+    required: false,
+  })
+  @Prop({ type: AlbumAssets })
+  albumAssets?: AlbumAssets;
+
+  /**
+   * 背景色，用于 APP 上 UI 展示颜色
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  @ApiProperty({
+    type: String,
+    description: "背景色，用于 APP 上 UI 展示颜色",
+    required: false,
+  })
+  bgColor?: string;
+}

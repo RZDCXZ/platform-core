@@ -273,6 +273,60 @@ export type AggregateAchievementDto = {
  */
 export type group = 'achievementType';
 
+export type Album = {
+    /**
+     * 专辑标题
+     */
+    title: string;
+    /**
+     * 专辑描述
+     */
+    description?: string;
+    /**
+     * 专辑相关资源配置，如封面、背景图
+     */
+    albumAssets?: (AlbumAssets);
+    /**
+     * 背景色，用于 APP 上 UI 展示颜色
+     */
+    bgColor?: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 标签
+     */
+    labels?: Array<Label>;
+};
+
+export type AlbumAssets = {
+    /**
+     * 封面
+     */
+    cover: (MediaAssets);
+    /**
+     * 背景
+     */
+    background?: (MediaAssets);
+};
+
 /**
  * 泡泡屋状态
  */
@@ -913,6 +967,29 @@ export type CreateAchievementTypeDto = {
      * 展示顺序
      */
     displayOrder?: number;
+};
+
+export type CreateAlbumDto = {
+    /**
+     * 专辑标题
+     */
+    title: string;
+    /**
+     * 专辑描述
+     */
+    description?: string;
+    /**
+     * 专辑相关资源配置，如封面、背景图
+     */
+    albumAssets?: (AlbumAssets);
+    /**
+     * 背景色，用于 APP 上 UI 展示颜色
+     */
+    bgColor?: string;
+    /**
+     * 标签
+     */
+    labelIds?: Array<(string)>;
 };
 
 export type CreateAudioTrackDto = {
@@ -4502,6 +4579,29 @@ export type UpdateAchievementTypeDto = {
      * 展示顺序
      */
     displayOrder?: number;
+};
+
+export type UpdateAlbumDto = {
+    /**
+     * 专辑标题
+     */
+    title?: string;
+    /**
+     * 专辑描述
+     */
+    description?: string;
+    /**
+     * 专辑相关资源配置，如封面、背景图
+     */
+    albumAssets?: (AlbumAssets);
+    /**
+     * 背景色，用于 APP 上 UI 展示颜色
+     */
+    bgColor?: string;
+    /**
+     * 标签
+     */
+    labelIds?: Array<(string)>;
 };
 
 export type UpdateAudioTrackDto = {
@@ -12837,6 +12937,126 @@ export type DeleteLabelResponse = (void);
 
 export type DeleteLabelError = unknown;
 
+export type CreateAlbumData = {
+    body: CreateAlbumDto;
+};
+
+export type CreateAlbumResponse = (Album);
+
+export type CreateAlbumError = unknown;
+
+export type ListAlbumsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 专辑描述
+         */
+        description?: string;
+        /**
+         * 描述 模糊查询
+         */
+        description_like?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 标签
+         */
+        labelIds?: Array<(string)>;
+        /**
+         * 专辑标题
+         */
+        title?: string;
+        /**
+         * 标题 模糊查询
+         */
+        title_like?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListAlbumsResponse = (Array<Album>);
+
+export type ListAlbumsError = unknown;
+
+export type GetAlbumData = {
+    path: {
+        albumId: string;
+    };
+};
+
+export type GetAlbumResponse = (Album);
+
+export type GetAlbumError = unknown;
+
+export type UpdateAlbumData = {
+    body: UpdateAlbumDto;
+    path: {
+        albumId: string;
+    };
+};
+
+export type UpdateAlbumResponse = (Album);
+
+export type UpdateAlbumError = unknown;
+
+export type DeleteAlbumData = {
+    path: {
+        albumId: string;
+    };
+};
+
+export type DeleteAlbumResponse = (void);
+
+export type DeleteAlbumError = unknown;
+
 export type CreateAchievementTypeResponseTransformer = (data: any) => Promise<CreateAchievementTypeResponse>;
 
 export type AchievementTypeModelResponseTransformer = (data: any) => AchievementType;
@@ -14988,5 +15208,50 @@ export type UpdateLabelResponseTransformer = (data: any) => Promise<UpdateLabelR
 
 export const UpdateLabelResponseTransformer: UpdateLabelResponseTransformer = async (data) => {
     LabelModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateAlbumResponseTransformer = (data: any) => Promise<CreateAlbumResponse>;
+
+export type AlbumModelResponseTransformer = (data: any) => Album;
+
+export const AlbumModelResponseTransformer: AlbumModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    if (Array.isArray(data?.labels)) {
+        data.labels.forEach(LabelModelResponseTransformer);
+    }
+    return data;
+};
+
+export const CreateAlbumResponseTransformer: CreateAlbumResponseTransformer = async (data) => {
+    AlbumModelResponseTransformer(data);
+    return data;
+};
+
+export type ListAlbumsResponseTransformer = (data: any) => Promise<ListAlbumsResponse>;
+
+export const ListAlbumsResponseTransformer: ListAlbumsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(AlbumModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetAlbumResponseTransformer = (data: any) => Promise<GetAlbumResponse>;
+
+export const GetAlbumResponseTransformer: GetAlbumResponseTransformer = async (data) => {
+    AlbumModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateAlbumResponseTransformer = (data: any) => Promise<UpdateAlbumResponse>;
+
+export const UpdateAlbumResponseTransformer: UpdateAlbumResponseTransformer = async (data) => {
+    AlbumModelResponseTransformer(data);
     return data;
 };

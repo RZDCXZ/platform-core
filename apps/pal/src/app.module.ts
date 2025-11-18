@@ -17,6 +17,7 @@ import { AchievementModule } from "./achievement";
 import { AchievementProgressModule } from "./achievement-progress/achievement-progress.module";
 import { AchievementTypeModule } from "./achievement-type";
 import { AiotClientModule } from "./aiot-client";
+import { AlbumModule } from "./album";
 import { AudioTrackModule } from "./audio-track";
 import { AuthModule } from "./auth";
 import { AuthClientModule } from "./auth-client";
@@ -139,6 +140,7 @@ import { VoiceModule } from "./voice";
     PodMemberModule,
     LabelModule,
     HistoricalComplianceModule,
+    AlbumModule,
   ],
   controllers: [HelloController],
   providers: [
