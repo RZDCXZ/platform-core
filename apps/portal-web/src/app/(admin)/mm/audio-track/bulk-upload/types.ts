@@ -9,6 +9,7 @@ export enum AudioTrackCreationState {
 
 export interface AudioTrackToBeCreated extends CreateAudioTrackDto {
   file: File;
+  coverBlob?: Blob;
   state: AudioTrackCreationState;
   errors?: Record<string, string>;
 }

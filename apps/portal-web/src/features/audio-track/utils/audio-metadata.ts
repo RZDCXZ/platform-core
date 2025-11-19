@@ -6,7 +6,7 @@ export interface ParsedAudioMetadata {
   albumName?: string;
   genre?: string;
   durationMillisec?: number;
-  coverUrl?: string;
+  coverBlob?: Blob;
   lyrics?: string;
   publishTime?: string;
 }
@@ -61,6 +61,12 @@ export async function parseAudioFile(file: File): Promise<ParsedAudioMetadata> {
       }
     }
 
+    // 提取封面图
+    const picture = metadata.common.picture?.[0];
+    const coverBlob = picture
+      ? new Blob([new Uint8Array(picture.data)], { type: picture.format })
+      : undefined;
+
     return {
       title: metadata.common.title,
       artist: artist,
@@ -69,11 +75,7 @@ export async function parseAudioFile(file: File): Promise<ParsedAudioMetadata> {
       durationMillisec: metadata.format.duration
         ? Math.round(metadata.format.duration * 1000)
         : undefined,
-      coverUrl: metadata.common.picture?.[0]
-        ? `data:${metadata.common.picture[0].format};base64,${Buffer.from(
-            metadata.common.picture[0].data,
-          ).toString("base64")}`
-        : undefined,
+      coverBlob: coverBlob,
       lyrics: lyrics,
       publishTime: metadata.common.year
         ? metadata.common.year.toString()
