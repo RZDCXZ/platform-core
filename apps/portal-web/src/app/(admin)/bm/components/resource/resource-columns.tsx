@@ -10,8 +10,8 @@ import {
   type TableAction,
 } from "@/components/data-table";
 import { useConfirmDialog } from "@/components/dialog";
-import { FilePreview } from "@/components/file-preview";
 import { MIME_TYPE_MAP } from "@/components/file-upload/constants";
+import { FileThumbnail } from "@/components/file-viewer";
 import dayjs from "@/dayjs-config";
 import type { MaterialResource } from "@/features/material/type";
 import { useToast } from "@/hooks/use-toast";
@@ -75,10 +75,9 @@ export const useResourceColumns = ({
       header: "资源",
       cell: ({ row }) =>
         row.original.url ? (
-          <FilePreview
-            file={row.original.url}
-            className="rounded bg-transparent"
-            controllPreview={true}
+          <FileThumbnail
+            fileUrl={row.original.url}
+            enablePreview={false}
           />
         ) : null,
     }),

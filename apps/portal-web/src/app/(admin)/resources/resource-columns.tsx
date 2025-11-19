@@ -9,7 +9,7 @@ import {
   TableActions,
 } from "@/components/data-table";
 import { useConfirmDialog } from "@/components/dialog";
-import { FilePreview } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import { SmartTagList } from "@/components/smart-tag-list";
 import { TextTruncate } from "@/components/text-truncate";
 import type { Resource } from "@/features/resource";
@@ -62,10 +62,9 @@ export const useResourceColumns = () => {
       cell: ({ row }) => (
         <div className="flex items-center gap-3">
           {row.original.url ? (
-            <FilePreview
-              className="flex-shrink-0 rounded"
-              file={row.original.url}
-              objectFit="cover"
+            <FileThumbnail
+              className="flex-shrink-0"
+              fileUrl={row.original.url}
             />
           ) : null}
           <TextTruncate text={row.original.name} />

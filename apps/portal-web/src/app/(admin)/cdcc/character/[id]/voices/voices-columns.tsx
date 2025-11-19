@@ -6,7 +6,7 @@ import {
   type TableAction,
 } from "@/components/data-table";
 import { useConfirmDialog } from "@/components/dialog";
-import { FilePreview } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import { Switch } from "@/components/ui/switch";
 import { type VoiceWithAccessPolicy } from "@/features/voice";
 import { usePermission } from "@/hooks/use-permission";
@@ -62,7 +62,7 @@ export const useVoiceColumns = () => {
       header: "演示音频",
       cell: ({ row }) =>
         row.original.showcaseAudio ? (
-          <FilePreview file={row.original.showcaseAudio} className="rounded" />
+          <FileThumbnail fileUrl={row.original.showcaseAudio}/>
         ) : null,
     }),
     columnHelper.accessor("voicer", {

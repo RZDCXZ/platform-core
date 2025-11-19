@@ -23,7 +23,7 @@ import {
 import invariant from "tiny-invariant";
 
 import { DropIndicator } from "@/app/(admin)/portal-website-config/ad/edit/drop-indicator";
-import { FilePreview } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import type { AccessPolicyListResult } from "@/features/access-policy";
 
 import type { ItemPosition } from "./sort-list";
@@ -236,9 +236,8 @@ export function SortListItem({
         </div>
         <div className="flex grow items-center justify-between">
           <div className="inline-flex items-center justify-center gap-2">
-            <FilePreview
-              file={item.voice?.showcaseAudio ?? ""}
-              className="h-11 w-11 rounded"
+            <FileThumbnail
+              fileUrl={item.voice?.showcaseAudio ?? ""}
             />
             <span className="text-sm leading-6">{item.voice?.name}</span>
           </div>

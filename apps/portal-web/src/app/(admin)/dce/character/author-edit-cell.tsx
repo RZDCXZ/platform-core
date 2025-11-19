@@ -13,7 +13,7 @@ import {
   DescriptionContent,
   DescriptionItem,
 } from "@/components/description";
-import { FilePreview } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import { FormInput } from "@/components/forms/input";
 import { FormUploader } from "@/components/forms/upload";
 import { Form } from "@/components/ui/form";
@@ -43,10 +43,9 @@ export function AuthorInfoView({
         </DescriptionItem>
         <DescriptionItem key="2" label="创作者头像">
           {designer?.avatar ? (
-            <FilePreview
-              file={designer.avatar}
-              className="h-[64px] w-[64px]"
-              fileThumbnailClassName="![width:auto] ![height:auto] object-contain！"
+            <FileThumbnail
+              fileUrl={designer.avatar}
+              size="md"
             />
           ) : (
             "--"
@@ -57,10 +56,9 @@ export function AuthorInfoView({
         </DescriptionItem>
         <DescriptionItem key="4" label="动画作者头像">
           {animator?.avatar ? (
-            <FilePreview
-              file={animator.avatar}
-              className="h-[64px] w-[64px]"
-              fileThumbnailClassName="![width:auto] ![height:auto] object-contain！"
+            <FileThumbnail
+              fileUrl={animator.avatar}
+              size="md"
             />
           ) : (
             "--"

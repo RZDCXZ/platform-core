@@ -10,7 +10,7 @@ import {
   TableActions,
 } from "@/components/data-table";
 import { useConfirmDialog } from "@/components/dialog";
-import { FilePreview } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import { SmartTagList } from "@/components/smart-tag-list";
 import { TextTruncate } from "@/components/text-truncate";
 import { Switch } from "@/components/ui/switch";
@@ -72,10 +72,9 @@ export const useCharacterColumnsInSeries = () => {
       cell: ({ row }) => (
         <div className="flex items-center gap-3">
           {row.original.avatar ? (
-            <FilePreview
-              className="flex-shrink-0 rounded"
-              file={row.original.avatar}
-              objectFit="cover"
+            <FileThumbnail
+              className="flex-shrink-0"
+              fileUrl={row.original.avatar}
             />
           ) : null}
           <TextTruncate text={row.original.name} />

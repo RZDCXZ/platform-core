@@ -75,7 +75,7 @@ export const useResourceCreationColumns = () => {
       meta: { inlineEditing: true },
       cell: ({ row }) => (
         <div className="flex items-center gap-3 pl-4">
-          <FileThumbnail fileUrl={row.original.file} type={row.original.contentType} objectFit="cover" />
+          <FileThumbnail fileUrl={row.original.file} type={row.original.contentType}/>
           {row.original.errors?.file ? (
             <div className="flex h-[56px] w-[56px] items-center justify-center text-sm font-normal leading-5 text-[#1E2328]">
               {row.original.errors.file}

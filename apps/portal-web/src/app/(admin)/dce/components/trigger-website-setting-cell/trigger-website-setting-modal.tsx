@@ -11,7 +11,7 @@ import {
   DescriptionContent,
   DescriptionItem,
 } from "@/components/description";
-import { FilePreview } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import { FormInput } from "@/components/forms/input";
 import { FormRadioGroup } from "@/components/forms/radio-group";
 import { FormUploader } from "@/components/forms/upload";
@@ -197,7 +197,7 @@ export function TriggerWebsiteSettingModal({
               <MediaAssetsView mediaAssets={mediaAssets} />
               <DescriptionItem label="展示音频">
                 {setting.h200?.audioUrl ? (
-                  <FilePreview file={setting.h200.audioUrl} />
+                  <FileThumbnail fileUrl={setting.h200.audioUrl} />
                 ) : null}
               </DescriptionItem>
               <DescriptionItem label="购买链接">

@@ -6,9 +6,9 @@
 
 "use client";
 
-import { useRive } from "@rive-app/react-canvas";
+import { useRive, Layout, Fit, Alignment } from "@rive-app/react-canvas";
 import { Loader2, AlertTriangle } from "lucide-react";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 import { ICON_SIZE_MAP } from "@/components/file-viewer/constants/thumbnail";
 import { getObjectFitClass } from "@/components/file-viewer/utils/thumbnail";
@@ -77,6 +77,33 @@ export const RiveThumbnail: React.FC<RiveThumbnailProps> = ({
     error: null,
   });
 
+  // 根据 objectFit 创建 Rive Layout 配置
+  const riveLayout = useMemo(() => {
+    let fit: Fit;
+    switch (objectFit) {
+      case "cover":
+        fit = Fit.Cover;
+        break;
+      case "fill":
+        fit = Fit.Fill;
+        break;
+      case "none":
+        fit = Fit.None;
+        break;
+      case "scale-down":
+        fit = Fit.ScaleDown;
+        break;
+      case "contain":
+      default:
+        fit = Fit.Contain;
+        break;
+    }
+
+    return new Layout({
+      fit,
+      alignment: Alignment.Center,
+    });
+  }, [objectFit]);
   const objectFitClass = getObjectFitClass(objectFit);
 
   // 创建和管理 Rive URL
@@ -139,6 +166,7 @@ export const RiveThumbnail: React.FC<RiveThumbnailProps> = ({
     src: riveState.url,
     autoplay,
     stateMachines,
+    layout: riveLayout,
     onLoad: handleRiveLoaded,
     onLoadError: handleRiveError,
   });

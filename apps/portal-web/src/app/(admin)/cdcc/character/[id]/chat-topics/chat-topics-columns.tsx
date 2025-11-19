@@ -6,7 +6,7 @@ import {
   type TableAction,
 } from "@/components/data-table";
 import { useConfirmDialog } from "@/components/dialog";
-import { FilePreview } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import { TextTruncate } from "@/components/text-truncate";
 import { Switch } from "@/components/ui/switch";
 import type { ChatTopicWithAccessPolicy } from "@/features/chat-topics";
@@ -72,9 +72,8 @@ export const useChatTopicColumns = () => {
       header: "聊天主题头像",
       cell: ({ row }) =>
         row.original.avatarUrl ? (
-          <FilePreview
-            file={row.original.avatarUrl}
-            className="rounded bg-transparent"
+          <FileThumbnail
+            fileUrl={row.original.avatarUrl}
           />
         ) : null,
     }),
@@ -82,9 +81,9 @@ export const useChatTopicColumns = () => {
       header: "聊天主题封面图",
       cell: ({ row }) =>
         row.original.coverImageUrl ? (
-          <FilePreview
-            file={row.original.coverImageUrl}
-            className="!w-auto rounded"
+          <FileThumbnail
+            fileUrl={row.original.coverImageUrl}
+            className="!w-auto"
             objectFit="contain"
           />
         ) : null,

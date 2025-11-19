@@ -9,7 +9,7 @@ import {
   DescriptionItem,
 } from "@/components/description";
 import { BaseDialog } from "@/components/dialog";
-import { FilePreview } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { AccessPolicyListResult } from "@/features/access-policy";
@@ -75,7 +75,7 @@ function CharacterDetailDialog({
           </DescriptionItem>
 
           <DescriptionItem label="角色头像">
-            {character.avatar && (<FilePreview file={character.avatar} className="rounded" />)}
+            {character.avatar && (<FileThumbnail fileUrl={character.avatar}/>)}
           </DescriptionItem>
 
           <DescriptionItem label="角色性别">

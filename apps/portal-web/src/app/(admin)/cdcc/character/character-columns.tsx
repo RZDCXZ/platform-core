@@ -7,7 +7,7 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
-import { FilePreview } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import { SmartTagList } from "@/components/smart-tag-list";
 import { type AccessPolicyListResult } from "@/features/access-policy";
 import type { CharacterWithAccessPolicy } from "@/features/character";
@@ -33,7 +33,7 @@ export const useCharacterColumns = () => {
       header: "角色头像",
       cell: ({ row }) =>
         row.original.avatar ? (
-          <FilePreview file={row.original.avatar} className="rounded" />
+          <FileThumbnail fileUrl={row.original.avatar}/>
         ) : null,
     }),
 

@@ -1,10 +1,15 @@
-export { EXTENSION_TO_MIME_MAP, getFileExtension, getMimeTypeFromFilename } from "./mime";
+export {
+  EXTENSION_TO_MIME_MAP,
+  getFileExtension,
+  getMimeTypeFromFilename,
+} from "./mime";
 export {
   isImageType,
   isVideoType,
   isAudioType,
   isPDFType,
   isRiveType,
+  isSvgFile,
   isTextType,
   isWordType,
   isExcelType,

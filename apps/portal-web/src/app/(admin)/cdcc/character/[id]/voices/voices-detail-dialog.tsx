@@ -9,7 +9,7 @@ import {
   DescriptionItem,
 } from "@/components/description";
 import { BaseDialog } from "@/components/dialog";
-import { FilePreview } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import {
   Tooltip,
   TooltipContent,
@@ -62,7 +62,7 @@ function VoiceDetailDialog({
           </DescriptionItem>
           <DescriptionItem label="演示音频">
             {voice.showcaseAudio && (
-              <FilePreview file={voice.showcaseAudio} className="rounded" />
+              <FileThumbnail fileUrl={voice.showcaseAudio}/>
             )}
           </DescriptionItem>
           <DescriptionItem label="声音作者">
