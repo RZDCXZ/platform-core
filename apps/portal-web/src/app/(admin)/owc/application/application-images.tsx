@@ -5,7 +5,7 @@ import { Info } from "lucide-react";
 import Image from "next/image";
 
 import { NakedCard } from "@/components/card-container";
-import { FormUpload } from "@/components/forms/upload/form-upload";
+import { FormUploader } from "@/components/forms/upload/form-uploader";
 import { Separator } from "@/components/ui/separator";
 import {
   Tooltip,
@@ -45,19 +45,28 @@ export function ApplicationImages() {
               </TooltipContent>
             </Tooltip>
           </div>
-          <FormUpload
+          <FormUploader
             name="appImageWebUrl"
             control={control}
             accept="image/*"
-            mode="media"
-            dir={uploadPaths.officialWebsite.application.appImageWeb}
-            listType="media"
             maxFiles={1}
-            uploadInputClassName="w-[148px] h-[80px] rounded"
-            uploadItemPreviewClassName="w-[148px] h-[80px] rounded"
-            uploadItemClassName="w-[148px] h-[80px] rounded"
-            fileThumbnailClassName="w-[148px] h-[80px] rounded"
-            overlayClassName="w-[148px] h-[80px] rounded"
+            upload={{
+              uploadDir: uploadPaths.officialWebsite.application.appImageWeb,
+            }}
+            layout={{
+              selectorConfigs: {
+                media: {
+                  width: "148px",
+                  height: "80px",
+                },
+              },
+              listConfigs: {
+                fileItemMedia: {
+                  width: "148px",
+                  height: "80px",
+                },
+              },
+            }}
           />
           <div className="text-foreground/60 mb-[-4px] text-sm font-normal">
             文字配图（建议尺寸均为 630*450）
@@ -67,37 +76,56 @@ export function ApplicationImages() {
               <span className="text-foreground w-[112px] text-center text-sm">
                 动态数据报告
               </span>
-              <FormUpload
+              <FormUploader
                 name="progressImageWebUrl"
                 control={control}
                 accept="image/*"
-                mode="media"
-                dir={uploadPaths.officialWebsite.application.progressImageWeb}
-                listType="media"
                 maxFiles={1}
-                uploadInputClassName="w-[112px] h-[80px] rounded"
-                uploadItemPreviewClassName="w-[112px] h-[80px] rounded"
-                uploadItemClassName="w-[112px] h-[80px] rounded"
-                fileThumbnailClassName="w-[112px] h-[80px] rounded"
-                overlayClassName="w-[112px] h-[80px] rounded"
+                upload={{
+                  uploadDir:
+                    uploadPaths.officialWebsite.application.progressImageWeb,
+                }}
+                layout={{
+                  selectorConfigs: {
+                    media: {
+                      width: "112px",
+                      height: "80px",
+                    },
+                  },
+                  listConfigs: {
+                    fileItemMedia: {
+                      width: "112px",
+                      height: "80px",
+                    },
+                  },
+                }}
               />
             </div>
             <div className="flex items-center gap-4">
-              <FormUpload
+              <FormUploader
                 name="conversationImageWebUrl"
                 control={control}
                 accept="image/*"
-                mode="media"
-                dir={
-                  uploadPaths.officialWebsite.application.conversationImageWeb
-                }
-                listType="media"
                 maxFiles={1}
-                uploadInputClassName="w-[112px] h-[80px] rounded"
-                uploadItemPreviewClassName="w-[112px] h-[80px] rounded"
-                uploadItemClassName="w-[112px] h-[80px] rounded"
-                fileThumbnailClassName="w-[112px] h-[80px] rounded"
-                overlayClassName="w-[112px] h-[80px] rounded"
+                upload={{
+                  uploadDir:
+                    uploadPaths.officialWebsite.application
+                      .conversationImageWeb,
+                }}
+                layout={{
+                  selectorConfigs: {
+                    media: {
+                      width: "112px",
+                      height: "80px",
+                    },
+                  },
+                  listConfigs: {
+                    fileItemMedia: {
+                      width: "112px",
+                      height: "80px",
+                    },
+                  },
+                }}
               />
               <span className="text-foreground w-[112px] text-center text-sm">
                 实时情绪捕捉
@@ -129,19 +157,28 @@ export function ApplicationImages() {
               </TooltipContent>
             </Tooltip>
           </div>
-          <FormUpload
+          <FormUploader
             name="appImageMobileUrl"
             control={control}
             accept="image/*"
-            mode="media"
-            dir={uploadPaths.officialWebsite.application.appImageMobile}
-            listType="media"
             maxFiles={1}
-            uploadInputClassName="w-[80px] h-[112px] rounded"
-            uploadItemPreviewClassName="w-[80px] h-[112px] rounded"
-            uploadItemClassName="w-[80px] h-[112px] rounded"
-            fileThumbnailClassName="w-[80px] h-[112px] rounded"
-            overlayClassName="w-[80px] h-[112px] rounded"
+            upload={{
+              uploadDir: uploadPaths.officialWebsite.application.appImageMobile,
+            }}
+            layout={{
+              selectorConfigs: {
+                media: {
+                  width: "80px",
+                  height: "112px",
+                },
+              },
+              listConfigs: {
+                fileItemMedia: {
+                  width: "80px",
+                  height: "112px",
+                },
+              },
+            }}
           />
           <div className="text-foreground/60 mb-[-4px] flex items-center gap-3 text-sm font-normal">
             <span>动态数据报告配图（建议尺寸 384*360）</span>
@@ -160,19 +197,31 @@ export function ApplicationImages() {
               </TooltipContent>
             </Tooltip>
           </div>
-          <FormUpload
+          <FormUploader
             name="progressImageMobileUrl"
             control={control}
             accept="image/*"
-            mode="media"
-            dir={uploadPaths.officialWebsite.application.progressImageMobile}
-            listType="media"
             maxFiles={1}
-            uploadInputClassName="w-[85px] h-[80px] rounded"
-            uploadItemPreviewClassName="w-[85px] h-[80px] rounded"
-            uploadItemClassName="w-[85px] h-[80px] rounded"
-            fileThumbnailClassName="w-[85px] h-[80px] rounded"
-            overlayClassName="w-[85px] h-[80px] rounded"
+            upload={{
+              uploadDir:
+                uploadPaths.officialWebsite.application.progressImageMobile,
+            }}
+            layout={{
+              selector: "media",
+              listType: "media-list",
+              selectorConfigs: {
+                media: {
+                  width: "85px",
+                  height: "80px",
+                },
+              },
+              listConfigs: {
+                fileItemMedia: {
+                  width: "85px",
+                  height: "80px",
+                },
+              },
+            }}
           />
           <div className="text-foreground/60 mb-[-4px] flex items-center gap-3 text-sm font-normal">
             <span>实时情绪捕捉配图（建议尺寸 384*360）</span>
@@ -191,21 +240,29 @@ export function ApplicationImages() {
               </TooltipContent>
             </Tooltip>
           </div>
-          <FormUpload
+          <FormUploader
             name="conversationImageMobileUrl"
             control={control}
             accept="image/*"
-            mode="media"
-            dir={
-              uploadPaths.officialWebsite.application.conversationImageMobile
-            }
-            listType="media"
             maxFiles={1}
-            uploadInputClassName="w-[85px] h-[80px] rounded"
-            uploadItemPreviewClassName="w-[85px] h-[80px] rounded"
-            uploadItemClassName="w-[85px] h-[80px] rounded"
-            fileThumbnailClassName="w-[85px] h-[80px] rounded"
-            overlayClassName="w-[85px] h-[80px] rounded"
+            upload={{
+              uploadDir:
+                uploadPaths.officialWebsite.application.conversationImageMobile,
+            }}
+            layout={{
+              selectorConfigs: {
+                media: {
+                  width: "85px",
+                  height: "80px",
+                },
+              },
+              listConfigs: {
+                fileItemMedia: {
+                  width: "85px",
+                  height: "80px",
+                },
+              },
+            }}
           />
         </div>
       </NakedCard>

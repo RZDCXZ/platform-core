@@ -5,7 +5,7 @@ import { Check, X } from "lucide-react";
 import { FormControlledCheckbox } from "@/components/forms/checkbox/form-checkbox";
 import { FormInput } from "@/components/forms/input";
 import { FormTextarea } from "@/components/forms/textarea";
-import { FormUpload } from "@/components/forms/upload";
+import { FormUploader } from "@/components/forms/upload/form-uploader";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -17,7 +17,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
-import { cn } from "@/lib/utils";
 
 import { useHome } from "./use-home";
 
@@ -61,39 +60,31 @@ export function HomeEditCommentDialog() {
                 allowClear
               />
               <div className="flex items-end">
-                <FormUpload
+                <FormUploader
                   label="图片（非必填）"
                   accept="image/*"
                   control={control}
-                  dir={uploadPaths.officialWebsite.home.comment.image}
-                  defaultFiles={
-                    currentEditComment && currentEditComment.imageUrl
-                      ? [currentEditComment.imageUrl]
-                      : []
-                  }
-                  listType="media"
-                  mode="media"
                   name="imageUrl"
-                  uploadInputClassName={cn(
-                    "w-[80px] h-[80px] rounded-lg",
-                    isCircle && "rounded-full",
-                  )}
-                  uploadItemPreviewClassName={cn(
-                    "w-[80px] h-[80px] rounded-lg",
-                    isCircle && "rounded-full",
-                  )}
-                  uploadItemClassName={cn(
-                    "w-[80px] h-[80px] rounded-lg",
-                    isCircle && "rounded-full",
-                  )}
-                  fileThumbnailClassName={cn(
-                    "w-[80px] h-[80px] rounded-lg",
-                    isCircle && "rounded-full",
-                  )}
-                  overlayClassName={cn(
-                    "w-[80px] h-[80px] rounded-lg",
-                    isCircle && "rounded-full",
-                  )}
+                  maxFiles={1}
+                  upload={{
+                    uploadDir: uploadPaths.officialWebsite.home.comment.image,
+                  }}
+                  layout={{
+                    selectorConfigs: {
+                      media: {
+                        width: "80px",
+                        height: "80px",
+                        borderRadius: isCircle ? "full" : "lg",
+                      },
+                    },
+                    listConfigs: {
+                      fileItemMedia: {
+                        width: "80px",
+                        height: "80px",
+                        borderRadius: isCircle ? "full" : "lg",
+                      },
+                    },
+                  }}
                 />
                 <span className="text-foreground/35 text-sm">
                   无论图片尺寸如何,将按高度等比例压缩。

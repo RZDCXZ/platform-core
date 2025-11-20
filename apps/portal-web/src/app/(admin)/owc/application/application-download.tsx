@@ -1,7 +1,7 @@
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 
 import { FormInput } from "@/components/forms/input/form-input";
-import { FormUpload } from "@/components/forms/upload/form-upload";
+import { FormUploader } from "@/components/forms/upload/form-uploader";
 
 import { useApplication } from "./use-application";
 
@@ -12,20 +12,29 @@ export function ApplicationDownload() {
 
   return (
     <div className="space-y-3">
-      <FormUpload
+      <FormUploader
         name="download"
         control={control}
         label="二维码图片 (建议尺寸 100*100)"
         accept="image/*"
-        mode="media"
-        dir={uploadPaths.officialWebsite.application.download}
-        listType="media"
         maxFiles={1}
-        uploadInputClassName="w-[80px] h-[80px] rounded"
-        uploadItemPreviewClassName="w-[80px] h-[80px] rounded"
-        uploadItemClassName="w-[80px] h-[80px] rounded"
-        fileThumbnailClassName="w-[80px] h-[80px] rounded"
-        overlayClassName="w-[80px] h-[80px] rounded"
+        upload={{
+          uploadDir: uploadPaths.officialWebsite.application.download,
+        }}
+        layout={{
+          selectorConfigs: {
+            media: {
+              width: "80px",
+              height: "80px",
+            },
+          },
+          listConfigs: {
+            fileItemMedia: {
+              width: "80px",
+              height: "80px",
+            },
+          },
+        }}
       />
       <FormInput
         name="androidUrl"

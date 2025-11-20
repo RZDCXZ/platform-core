@@ -2,7 +2,7 @@ import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import React from "react";
 import { ControllerProps } from "react-hook-form";
 
-import { FormUpload } from "@/components/forms/upload";
+import { FormUploader } from "@/components/forms/upload/form-uploader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 import { HomePageSchemaType } from "./schema";
@@ -27,54 +27,81 @@ const Banner: React.FC<{
         <p className="text-sm font-normal leading-tight">
           网页端Banner视频（建议尺寸 2560*1353）
         </p>
-        <FormUpload
+        <FormUploader
           className="pb-3 pt-2"
           name={`hero.${config.index}.bgVideoWebUrl`}
           control={control}
           accept="video/*"
-          mode="media"
-          dir={uploadPaths.officialWebsite.home.hero.bgVideoWeb}
-          listType="media"
           maxFiles={1}
-          uploadInputClassName="w-38 h-20 rounded"
-          uploadItemPreviewClassName="w-38 h-20 rounded"
-          uploadItemClassName="w-38 h-20 rounded"
-          fileThumbnailClassName="w-38 h-20 rounded"
-          overlayClassName="w-38 h-20 rounded"
+          upload={{
+            uploadDir: uploadPaths.officialWebsite.home.hero.bgVideoWeb,
+          }}
+          layout={{
+            selectorConfigs: {
+              media: {
+                width: "152px",
+                height: "80px",
+              },
+            },
+            listConfigs: {
+              fileItemMedia: {
+                width: "152px",
+                height: "80px",
+              },
+            },
+          }}
         />
         <p className="text-sm font-normal leading-tight">
           移动端Banner图片（建议尺寸 430*818）
         </p>
-        <FormUpload
+        <FormUploader
           className="pb-3 pt-2"
           name={`hero.${config.index}.bgImgMobileUrl`}
           control={control}
           accept="image/*"
-          mode="media"
-          dir={uploadPaths.officialWebsite.home.hero.bgImgMobile}
-          listType="media"
           maxFiles={1}
-          uploadInputClassName="h-38 w-20 rounded"
-          uploadItemPreviewClassName="h-38 w-20 rounded"
-          uploadItemClassName="h-38 w-20 rounded"
-          fileThumbnailClassName="h-38 w-20 rounded"
-          overlayClassName="h-38 w-20 rounded"
+          upload={{
+            uploadDir: uploadPaths.officialWebsite.home.hero.bgImgMobile,
+          }}
+          layout={{
+            selectorConfigs: {
+              media: {
+                width: "80px",
+                height: "152px",
+              },
+            },
+            listConfigs: {
+              fileItemMedia: {
+                width: "80px",
+                height: "152px",
+              },
+            },
+          }}
         />
         <p className="text-sm font-normal leading-tight">播放视频</p>
-        <FormUpload
+        <FormUploader
           className="pb-3 pt-2"
           name={`hero.${config.index}.videoUrl`}
           control={control}
           accept="video/*"
-          mode="media"
-          dir={uploadPaths.officialWebsite.home.hero.videoUrl}
-          listType="media"
           maxFiles={1}
-          uploadInputClassName="w-38 h-20 rounded"
-          uploadItemPreviewClassName="w-38 h-20 rounded"
-          uploadItemClassName="w-38 h-20 rounded"
-          fileThumbnailClassName="w-38 h-20 rounded"
-          overlayClassName="w-38 h-20 rounded"
+          upload={{
+            uploadDir: uploadPaths.officialWebsite.home.hero.videoUrl,
+          }}
+          layout={{
+            selectorConfigs: {
+              media: {
+                width: "152px",
+                height: "80px",
+              },
+            },
+            listConfigs: {
+              fileItemMedia: {
+                width: "152px",
+                height: "80px",
+              },
+            },
+          }}
         />
       </CardContent>
     </Card>

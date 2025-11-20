@@ -57,6 +57,7 @@ export interface FormUploaderProps<T extends FieldValues>
   label?: string;
   description?: string;
   labelClassName?: string;
+  onBatchSuccess?: (files: UploadFileInfo[]) => void;
 }
 
 export function FormUploader<T extends FieldValues>({
@@ -65,6 +66,7 @@ export function FormUploader<T extends FieldValues>({
   label,
   description,
   labelClassName,
+  onBatchSuccess,
   ...rest
 }: FormUploaderProps<T>) {
   // 判断是否为多文件模式
@@ -125,6 +127,7 @@ export function FormUploader<T extends FieldValues>({
                     setCurrentFiles(fileInfos);
                     const newValue = generateFormValue(fileInfos);
                     field.onChange(newValue);
+                    onBatchSuccess?.(fileInfos);
                   },
                   onRemove: (removedFileInfo: UploadFileInfo) => {
                     // 从当前文件列表中移除被删除的文件

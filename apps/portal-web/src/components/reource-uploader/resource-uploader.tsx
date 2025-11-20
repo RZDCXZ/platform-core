@@ -22,6 +22,8 @@ export interface ResourceUploaderProps extends UploaderProps {
   enableFileInfoEditor?: boolean;
   /** 是否同步文件到资源库 */
   syncResource?: boolean;
+  /** 是否启用文件 MD5 计算 */
+  enableHash?: boolean;
   /** 资源库选择器配置 */
   resourcePickerConfig?: {
     /** 允许选择的资源类型 */
@@ -42,6 +44,7 @@ export function ResourceUploader({
   enableResourcePicker = false,
   enableFileInfoEditor = false,
   syncResource = false,
+  enableHash = false,
   resourcePickerConfig,
   layout,
   context,
@@ -119,21 +122,28 @@ export function ResourceUploader({
     customInputs,
   };
 
-  // 根据 syncResource 配置处理器
+  // 根据 enableHash 或 syncResource 配置处理器
   const enhancedContext = useMemo(() => {
-    if (!syncResource) {
+    // 如果不需要 hash 也不需要同步资源库，直接返回原 context
+    if (!enableHash && !syncResource) {
       return context;
     }
 
-    // 如果需要同步到资源库，则启用 MD5 处理器
+    const processors = [];
+
+    // 如果启用 hash 或需要同步资源库，都需要 MD5 处理器
     // MD5 值用于资源库的去重和索引
-    const syncProcessorConfig = {
-      processors: [
-        createMd5Processor(),
-        createSyncResourceProcessor({
-          labelKeys: resourcePickerConfig?.presetLabelKeys,
-        }),
-      ],
+    processors.push(createMd5Processor());
+
+    // 只有 syncResource 时才添加同步处理器
+    if (syncResource) {
+      processors.push(createSyncResourceProcessor({
+        labelKeys: resourcePickerConfig?.presetLabelKeys,
+      }));
+    }
+
+    const processorConfig = {
+      processors,
       parallel: false, // MD5 计算串行执行
       timeout: 30000 // 30秒超时
     };
@@ -144,11 +154,11 @@ export function ResourceUploader({
         ...context.processorConfig,
         processors: [
           ...(context.processorConfig.processors || []),
-          ...syncProcessorConfig.processors,
+          ...processorConfig.processors,
         ],
-      } : syncProcessorConfig,
+      } : processorConfig,
     };
-  }, [syncResource, resourcePickerConfig?.presetLabelKeys, context]);
+  }, [enableHash, syncResource, resourcePickerConfig?.presetLabelKeys, context]);
 
   return (
     <Uploader

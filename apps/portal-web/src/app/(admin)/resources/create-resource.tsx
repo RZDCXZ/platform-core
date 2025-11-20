@@ -4,7 +4,8 @@ import { useConfirmDialog } from "@/components/dialog";
 import { useFormDialog, FormDialog } from "@/components/dialog/form-dialog";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
-import { FormUpload } from "@/components/forms/upload";
+import { FormUploader } from "@/components/forms/upload";
+import { Md5Result } from "@/components/uploader/utils";
 
 import {
   createResourceWithBaseInfo,
@@ -32,10 +33,7 @@ export function CreateResourceModal() {
       labelIds: initialLabelId ? [initialLabelId] : [],
     },
     deps: [initialLabelId, partnerId], // 当这些值变化时重置表单
-    async onSubmit(
-      data: CreateResourceSchemaType,
-      { toast, close, setError }
-    ) {
+    async onSubmit(data: CreateResourceSchemaType, { toast, close, setError }) {
       try {
         // 判断是否使用智能创建（有初始标签时）
         if (initialLabelId) {
@@ -114,33 +112,42 @@ export function CreateResourceModal() {
       onSubmit={handleSubmit}
       onReset={resetForm}
     >
-      <FormUpload
+      <FormUploader
         label="内容"
         control={form.control}
-        dir={uploadPaths.resource.url()}
-        listType="media"
-        mode="media"
         name="url"
-        onUploadResult={(files) => {
+        maxFiles={1}
+        enableHash
+        upload={{
+          uploadDir: uploadPaths.resource.url(),
+        }}
+        layout={{
+          selectorConfigs: {
+            media: {
+              width: "120px",
+              height: "120px",
+            },
+          },
+          listConfigs: {
+            fileItemMedia: {
+              width: "120px",
+              height: "120px",
+            },
+          },
+        }}
+        onBatchSuccess={(files) => {
           if (files[0]) {
             // 自动设置文件类型和 hash
-            form.setValue("contentType", files[0].mimeType);
-            if (files[0].hash) {
-              form.setValue("key", files[0].hash);
+            form.setValue("contentType", files[0].type);
+            if (files[0].metadata?.md5) {
+              form.setValue("key", (files[0].metadata.md5 as Md5Result).md5);
             }
             // 自动填充文件名（仅当用户未输入时）
-            if (
-              files[0].nameWithoutExtension &&
-              !form.getValues("name")
-            ) {
+            if (files[0].nameWithoutExtension && !form.getValues("name")) {
               form.setValue("name", files[0].nameWithoutExtension);
             }
           }
         }}
-        uploadInputClassName="w-[120px] h-[120px] rounded bg-[#1E23281A] border-[1px] radius-[4px]"
-        uploadItemClassName="w-[120px] h-[120px] rounded border-[1px] radius-[4px]"
-        uploadItemPreviewClassName="rounded"
-        hashFile
       />
       <FormInput
         control={form.control}
