@@ -1,6 +1,6 @@
 {
   "name": "@haivivi/admin-web",
-  "version": "1.59.0",
+  "version": "1.59.1",
   "description": "admin web for haivivi project",
   "private": true,
   "scripts": {

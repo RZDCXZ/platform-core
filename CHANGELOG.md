@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.59.1](https://github.com/haivivi/platform-core/compare/platform-core-v1.59.0...platform-core-v1.59.1) (2025-11-20)
+
+
+### Bug Fixes
+
+* **www:** video dialog index ([9dcffb9](https://github.com/haivivi/platform-core/commit/9dcffb9493a167d75a921ddcedf703b4e063f8e4))
+
 ## [1.59.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.58.0...platform-core-v1.59.0) (2025-11-18)
 
 
