@@ -36,9 +36,16 @@ export interface CustomButtonConfig {
   icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
   /** 按钮标题（hover 时显示） */
   title: string;
+  /** 按钮文字标签（显示在图标下方，可选） */
+  label?: string;
   /** 点击事件处理函数 */
   onClick: (e: React.MouseEvent) => void;
   /** 自定义样式类名 */
+  className?: string;
+}
+
+export interface ButtonsLayoutConfig {
+  layout: "horizontal" | "vertical" | "grid";
   className?: string;
 }
 
@@ -54,8 +61,8 @@ export interface FileThumbnailProps extends FileInfo {
   className?: string;
   /** 图片填充模式 */
   objectFit?: "contain" | "cover" | "fill" | "none" | "scale-down";
-  /** 是否显示文件名 */
-  showFileName?: boolean;
+  /** 文件名显示位置：hover 在悬停蒙版上显示，container 在容器内显示，both 两个地方都显示，none 不显示 */
+  showFileName?: "hover" | "container" | "both" | "none";
   /** 文件名显示的最大行数 */
   nameLines?: number;
   /** 图标大小 */
@@ -74,8 +81,10 @@ export interface FileThumbnailProps extends FileInfo {
   previewTitle?: string;
   /** 自定义按钮配置 */
   buttons?: CustomButtonConfig[];
-  /** 自定义按钮布局方式 */
-  buttonsLayout?: "horizontal" | "vertical" | "grid";
+  /** 自定义按钮布局方式和样式 */
+  buttonsLayout?: ButtonsLayoutConfig;
+  /** 悬停按钮容器的自定义样式类名 */
+  buttonContainerClassName?: string;
   /** 缩略图生成失败时的回调 */
   onThumbnailError?: (error: string) => void;
   /** 缩略图生成成功时的回调 */

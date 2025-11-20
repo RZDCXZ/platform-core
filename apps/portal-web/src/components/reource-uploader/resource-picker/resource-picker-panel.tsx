@@ -4,7 +4,7 @@ import { trim } from "lodash";
 import { Search, X } from "lucide-react";
 import { ChangeEvent, KeyboardEvent } from "react";
 
-import { FileThumbnail } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import { Spin } from "@/components/loading";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -84,10 +84,8 @@ export function ResourcePickerPanel() {
                   <Tooltip key={item.id}>
                     <TooltipTrigger className="size-full">
                       <FileThumbnail
-                        file={item.url || ""}
+                        fileUrl={item.url || ""}
                         className="size-full"
-                        fileThumbnailClassName="size-full object-cover"
-                        objectFit="cover"
                       />
                       <div
                         className={`absolute left-0 top-0 z-10 size-16 cursor-pointer rounded-[4px] ${selectResource?.id === item.id && "border-primary border-[3px]"} hover:bg-black/30`}

@@ -17,7 +17,7 @@ interface ThumbnailContentProps {
   displayContent: DisplayContent;
   objectFit?: string;
   iconSize?: "sm" | "md" | "lg" | "xl";
-  showFileName?: boolean;
+  showFileName?: "hover" | "container" | "both" | "none";
   name?: string;
   nameLines?: number;
   type?: string;
@@ -36,7 +36,7 @@ export const ThumbnailContent: React.FC<ThumbnailContentProps> = ({
   displayContent,
   objectFit = "cover",
   iconSize = "md",
-  showFileName = false,
+  showFileName = "none",
   name,
   nameLines = 2,
   type,
@@ -48,8 +48,11 @@ export const ThumbnailContent: React.FC<ThumbnailContentProps> = ({
   const nameLimitClass = getNameLimitClass(nameLines);
   const objectFitClass = getObjectFitClass(objectFit);
 
+  // 判断是否应该在容器内显示文件名
+  const shouldShowFileName = (showFileName === "container" || showFileName === "both") && name;
+
   const renderFileName = () => {
-    if (!showFileName || !name) return null;
+    if (!shouldShowFileName) return null;
 
     return (
       <div
