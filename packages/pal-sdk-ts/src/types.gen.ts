@@ -1770,10 +1770,6 @@ export type CreatePlaylistDto = {
      * 当前播放进度（单位：秒）
      */
     playbackDuration: number;
-    /**
-     * 播放截止时间
-     */
-    stopPlayDeadline?: Date;
 };
 
 export type CreatePodcastDto = {
@@ -3759,6 +3755,13 @@ export type PlanPeriod = 'MONTH' | 'QUARTER' | 'YEAR';
  */
 export type PlanType = 'ONE_TIME' | 'SUBSCRIPTION';
 
+export type PlaybackSettings = {
+    /**
+     * 播放截止时间
+     */
+    stopPlayDeadline?: Date;
+};
+
 export type Playlist = {
     playOrder?: PlayOrder;
     /**
@@ -3792,19 +3795,15 @@ export type Playlist = {
     /**
      * 专辑
      */
-    album?: (Album);
+    album: (Album);
     /**
      * 歌曲
      */
-    audioTrack: (AudioTrack);
+    audioTrack?: (AudioTrack);
     /**
      * 当前播放进度（单位：秒）
      */
     playbackDuration: number;
-    /**
-     * 播放截止时间
-     */
-    stopPlayDeadline?: Date;
 };
 
 /**
@@ -5248,10 +5247,6 @@ export type UpdatePlaylistDto = {
      * 当前播放进度（单位：秒）
      */
     playbackDuration?: number;
-    /**
-     * 播放截止时间
-     */
-    stopPlayDeadline?: Date;
 };
 
 export type UpdatePodcastDto = {
@@ -6018,6 +6013,10 @@ export type VirtualDevice = {
      */
     podcastId?: string;
     /**
+     * 播放列表 id
+     */
+    playlistId?: string;
+    /**
      * Entity id
      */
     id: string;
@@ -6069,12 +6068,16 @@ export type VirtualDevice = {
      * 隐私设置
      */
     privacySettings?: (PrivacySettings);
+    /**
+     * 播放设置
+     */
+    playbackSettings?: (PlaybackSettings);
 };
 
 /**
  * 虚拟设备聊天模式
  */
-export type VirtualDeviceChatMode = 'CHAT_TOPIC' | 'POD' | 'PODCAST';
+export type VirtualDeviceChatMode = 'CHAT_TOPIC' | 'POD' | 'PODCAST' | 'ALBUM';
 
 export type VirtualDeviceCountResult = {
     count: number;
@@ -6163,6 +6166,10 @@ export type VirtualDeviceWithChar = {
      */
     podcastId?: string;
     /**
+     * 播放列表 id
+     */
+    playlistId?: string;
+    /**
      * Entity id
      */
     id: string;
@@ -6215,6 +6222,10 @@ export type VirtualDeviceWithChar = {
      * 隐私设置
      */
     privacySettings?: (PrivacySettings);
+    /**
+     * 播放设置
+     */
+    playbackSettings?: (PlaybackSettings);
 };
 
 export type Voice = {
@@ -15495,9 +15506,6 @@ export const PlaylistModelResponseTransformer: PlaylistModelResponseTransformer 
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
-    }
-    if (data?.stopPlayDeadline) {
-        data.stopPlayDeadline = new Date(data.stopPlayDeadline);
     }
     return data;
 };

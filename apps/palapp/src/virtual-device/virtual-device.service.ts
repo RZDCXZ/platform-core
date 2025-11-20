@@ -7,10 +7,14 @@ import {
   deleteVdFamilyMember,
   deleteVirtualDevice,
   getAchievementProgress,
+  getAlbum,
+  getChatTopic,
   getConversation as getPalConversation,
   getConversationFromBackup as getPalConversationFromBackup,
   getDeviceLog as getPalDeviceLog,
   getDeviceLogFromBackup as getPalDeviceLogFromBackup,
+  getPod,
+  getPodcast,
   getReport,
   getVirtualDevice,
   listAchievementProgress,
@@ -23,22 +27,22 @@ import {
   listVdFamilyMembers,
   listVirtualDevices,
   ListVirtualDevicesData,
+  changeVirtualDeviceChatMode as palChangeVirtualDeviceChatMode,
   rejectInvitation,
   unbindDevice,
   updateVdFamilyMember,
   updateVirtualDevice,
   UpdateVirtualDeviceDto,
-  changeVirtualDeviceChatMode as palChangeVirtualDeviceChatMode,
-  getChatTopic,
-  getPod,
-  getPodcast,
 } from "@haivivi/pal-sdk-ts-fetch";
 import {
   ForbiddenException,
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
-import { ChangeVirtualDeviceChatModeDto, VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-mode";
+import {
+  ChangeVirtualDeviceChatModeDto,
+  VirtualDeviceChatMode,
+} from "@repo/shared-module/virtual-device/dto/change-chat-mode";
 import { intersection, uniqBy } from "lodash";
 
 import { errCodes } from "src/common";
@@ -888,7 +892,7 @@ export class VirtualDeviceService {
     return PalAppVirtualDeviceLog.transToInstance(virtualDeviceId, res.data);
   }
 
-    /**
+  /**
    * 判断是否可以更改聊天类型
    * @param userId
    * @param vd
@@ -947,6 +951,13 @@ export class VirtualDeviceService {
       await getPodcast({
         path: {
           podcastId: resourceId,
+        },
+      });
+    }
+    if (chatMode === VirtualDeviceChatMode.ALBUM && resourceId) {
+      await getAlbum({
+        path: {
+          albumId: resourceId,
         },
       });
     }

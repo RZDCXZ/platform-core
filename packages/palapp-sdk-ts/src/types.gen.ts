@@ -935,6 +935,10 @@ export type PalAppCreateVirtualDeviceDto = {
      * 聊天主题 id
      */
     chatTopicId?: string;
+    /**
+     * 播放列表 id
+     */
+    playlistId?: string;
     gender?: Gender;
     permissions?: Array<PalAppVdPermissionType>;
     /**
@@ -953,6 +957,10 @@ export type PalAppCreateVirtualDeviceDto = {
      * 隐私设置
      */
     privacySettings?: (PalAppPrivacySettings);
+    /**
+     * 播放设置
+     */
+    playbackSettings?: (PalAppPlaybackSettings);
 };
 
 export type PalAppDateTimeRange = {
@@ -1450,6 +1458,13 @@ export type PalAppPlanChannelItem = {
      * 应用信息
      */
     config: string;
+};
+
+export type PalAppPlaybackSettings = {
+    /**
+     * 播放截止时间
+     */
+    stopPlayDeadline?: Date;
 };
 
 export type PalAppPod = {
@@ -2388,6 +2403,10 @@ export type PalAppVirtualDevice = {
      * Podcast ID
      */
     podcastId?: string;
+    /**
+     * 播放列表 id
+     */
+    playlistId?: string;
     gender?: Gender;
     permissions?: Array<PalAppVdPermissionType>;
     /**
@@ -2442,6 +2461,10 @@ export type PalAppVirtualDevice = {
      * 隐私设置
      */
     privacySettings?: (PalAppPrivacySettings);
+    /**
+     * 播放设置
+     */
+    playbackSettings?: (PalAppPlaybackSettings);
 };
 
 export type PalAppVirtualDeviceLog = {
@@ -2723,7 +2746,7 @@ export type UserProfile = {
 /**
  * 虚拟设备聊天模式
  */
-export type VirtualDeviceChatMode = 'CHAT_TOPIC' | 'POD' | 'PODCAST';
+export type VirtualDeviceChatMode = 'CHAT_TOPIC' | 'POD' | 'PODCAST' | 'ALBUM';
 
 export type VoicePrompts = {
     /**

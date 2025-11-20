@@ -12,6 +12,7 @@ import { VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/ch
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
+import { Album, AlbumSchema } from "src/album";
 import { CharacterService } from "src/character";
 import { settings } from "src/config";
 import {
@@ -24,6 +25,7 @@ import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
 import { MqttService } from "src/mqtt/mqtt.service";
 import { OrderService } from "src/order";
 import { PlanService } from "src/plan";
+import { Playlist, PlaylistSchema } from "src/playlist";
 import {
   PresetPrompt,
   PresetPromptSchema,
@@ -73,6 +75,8 @@ describe("VirtualDeviceService", () => {
   let virtualDeviceModel: Model<VirtualDevice>;
   let presetPromptModel: Model<PresetPrompt>;
   let eventEmitter: EventEmitter2;
+  let playlistModel: Model<Playlist>;
+  let albumModel: Model<Album>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -87,6 +91,13 @@ describe("VirtualDeviceService", () => {
       PresetPromptSchema,
     );
 
+    playlistModel = mongoConnection.model<Playlist>(
+      Playlist.name,
+      PlaylistSchema,
+    );
+
+    albumModel = mongoConnection.model<Album>(Album.name, AlbumSchema);
+
     const module: TestingModule = await Test.createTestingModule({
       imports: [EventEmitterModule.forRoot()],
       providers: [
@@ -100,6 +111,14 @@ describe("VirtualDeviceService", () => {
         {
           provide: getModelToken(PresetPrompt.name),
           useValue: presetPromptModel,
+        },
+        {
+          provide: getModelToken(Playlist.name),
+          useValue: playlistModel,
+        },
+        {
+          provide: getModelToken(Album.name),
+          useValue: albumModel,
         },
         {
           provide: DeviceLogService,
@@ -581,6 +600,7 @@ describe("VirtualDeviceService", () => {
       expect(changed.chatTopicId).toBe(chatTopicId);
       expect(changed.podId).toBeNull();
       expect(changed.podcastId).toBeNull();
+      expect(changed.playlistId).toBeNull();
     });
 
     it("should reset chat type", async () => {
@@ -596,6 +616,7 @@ describe("VirtualDeviceService", () => {
       expect(changed.chatTopicId).toBeNull();
       expect(changed.podId).toBeNull();
       expect(changed.podcastId).toBeNull();
+      expect(changed.playlistId).toBeNull();
     });
 
     it("should change chat type to pod", async () => {
@@ -611,24 +632,33 @@ describe("VirtualDeviceService", () => {
       );
       expect(changed.podId).toBe(podId);
       expect(changed.podcastId).toBeNull();
+      expect(changed.playlistId).toBeNull();
+      expect(changed.chatTopicId).toBeNull();
     });
 
     it("should throw an error if id is null", async () => {
       const virtualDevice =
         await virtualDeviceService.create(mockVirtualDevice());
-        await expect(
-          virtualDeviceService.changeChatMode(virtualDevice.id, {
-            chatMode: VirtualDeviceChatMode.POD,
-            id: null,
-          }),
-        ).rejects.toThrow(BadRequestException);
+      await expect(
+        virtualDeviceService.changeChatMode(virtualDevice.id, {
+          chatMode: VirtualDeviceChatMode.POD,
+          id: null,
+        }),
+      ).rejects.toThrow(BadRequestException);
 
-        await expect(
-          virtualDeviceService.changeChatMode(virtualDevice.id, {
-            chatMode: VirtualDeviceChatMode.PODCAST,
-            id: null,
-          }),
-        ).rejects.toThrow(BadRequestException);
+      await expect(
+        virtualDeviceService.changeChatMode(virtualDevice.id, {
+          chatMode: VirtualDeviceChatMode.PODCAST,
+          id: null,
+        }),
+      ).rejects.toThrow(BadRequestException);
+
+      await expect(
+        virtualDeviceService.changeChatMode(virtualDevice.id, {
+          chatMode: VirtualDeviceChatMode.ALBUM,
+          id: null,
+        }),
+      ).rejects.toThrow(BadRequestException);
     });
 
     it("should change chat type to podcast", async () => {
@@ -644,6 +674,25 @@ describe("VirtualDeviceService", () => {
       );
       expect(changed.podcastId).toBe(podcastId);
       expect(changed.podId).toBeNull();
+      expect(changed.chatTopicId).toBeNull();
+      expect(changed.playlistId).toBeNull();
+    });
+
+    it("should change chat type to album", async () => {
+      const virtualDevice =
+        await virtualDeviceService.create(mockVirtualDevice());
+      const albumId = new ObjectId().toString();
+      const changed = await virtualDeviceService.changeChatMode(
+        virtualDevice.id,
+        {
+          chatMode: VirtualDeviceChatMode.ALBUM,
+          id: albumId,
+        },
+      );
+      expect(changed.podId).toBeNull();
+      expect(changed.podcastId).toBeNull();
+      expect(changed.chatTopicId).toBeNull();
+      expect(changed.playlistId).toBeDefined();
     });
   });
 });

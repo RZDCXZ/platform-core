@@ -1,5 +1,5 @@
 {
-  "hash": "f20b807c59b007dc82e23501ab08b6c2f5e5e2e5c2a663554e70864f27088d85",
+  "hash": "eb75d4cdafdbb2fde860877ff126b2ff4f055309ae5f9db40e8a2686e6ecdf90",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -8121,6 +8121,16 @@
           }
         }
       },
+      "PalAppPlaybackSettings": {
+        "type": "object",
+        "properties": {
+          "stopPlayDeadline": {
+            "format": "date-time",
+            "type": "string",
+            "description": "播放截止时间"
+          }
+        }
+      },
       "PalAppCreateVirtualDeviceDto": {
         "type": "object",
         "properties": {
@@ -8180,6 +8190,10 @@
             "type": "string",
             "description": "聊天主题 id"
           },
+          "playlistId": {
+            "type": "string",
+            "description": "播放列表 id"
+          },
           "gender": {
             "$ref": "#/components/schemas/Gender"
           },
@@ -8217,6 +8231,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/PalAppPrivacySettings"
+              }
+            ]
+          },
+          "playbackSettings": {
+            "description": "播放设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppPlaybackSettings"
               }
             ]
           }
@@ -8586,6 +8608,10 @@
             "type": "string",
             "description": "Podcast ID"
           },
+          "playlistId": {
+            "type": "string",
+            "description": "播放列表 id"
+          },
           "gender": {
             "$ref": "#/components/schemas/Gender"
           },
@@ -8678,6 +8704,14 @@
                 "$ref": "#/components/schemas/PalAppPrivacySettings"
               }
             ]
+          },
+          "playbackSettings": {
+            "description": "播放设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppPlaybackSettings"
+              }
+            ]
           }
         },
         "required": [
@@ -8760,7 +8794,8 @@
         "enum": [
           "CHAT_TOPIC",
           "POD",
-          "PODCAST"
+          "PODCAST",
+          "ALBUM"
         ]
       },
       "ChangeVirtualDeviceChatModeDto": {

@@ -19,6 +19,7 @@ import {
 import { Order, OrderSchema, OrderService } from "src/order";
 import { Payment, PaymentSchema, PaymentService } from "src/payment";
 import { Plan, PlanSchema, PlanService } from "src/plan";
+import { Playlist, PlaylistSchema } from "src/playlist";
 import { PresetPrompt, PresetPromptSchema } from "src/preset-prompt";
 import {
   Subscription,
@@ -65,6 +66,7 @@ describe("GearCheckInRecordService", () => {
   let campaignModel: Model<Campaign>;
   let virtualDeviceModel: Model<VirtualDevice>;
   let presetPromptModel: Model<PresetPrompt>;
+  let playlistModel: Model<Playlist>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -98,6 +100,10 @@ describe("GearCheckInRecordService", () => {
     presetPromptModel = mongoConnection.model<PresetPrompt>(
       PresetPrompt.name,
       PresetPromptSchema,
+    );
+    playlistModel = mongoConnection.model<Playlist>(
+      Playlist.name,
+      PlaylistSchema,
     );
 
     const module: TestingModule = await Test.createTestingModule({
@@ -160,6 +166,10 @@ describe("GearCheckInRecordService", () => {
         {
           provide: getModelToken(PresetPrompt.name),
           useValue: presetPromptModel,
+        },
+        {
+          provide: getModelToken(Playlist.name),
+          useValue: playlistModel,
         },
       ],
     }).compile();

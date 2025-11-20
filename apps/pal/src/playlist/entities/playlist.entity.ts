@@ -1,8 +1,6 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
-import { Type } from "class-transformer";
 import {
-  IsDate,
   IsEnum,
   IsMongoId,
   IsNotEmpty,
@@ -41,7 +39,7 @@ export class PlaylistDoc {
   @IsMongoId()
   @Prop({
     type: SchemaTypes.ObjectId,
-    ref: VirtualDevice.name,
+    ref: "VirtualDevice",
     autopopulate: true,
   })
   virtualDevice: VirtualDevice;
@@ -56,19 +54,19 @@ export class PlaylistDoc {
     ref: Album.name,
     autopopulate: true,
   })
-  album?: Album;
+  album: Album;
 
   /**
    * 歌曲
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsMongoId()
   @Prop({
     type: SchemaTypes.ObjectId,
     ref: AudioTrack.name,
     autopopulate: true,
   })
-  audioTrack: AudioTrack;
+  audioTrack?: AudioTrack;
 
   /**
    * 当前播放进度（单位：秒）
@@ -77,15 +75,6 @@ export class PlaylistDoc {
   @IsNumber()
   @Prop()
   playbackDuration: number;
-
-  /**
-   * 播放截止时间
-   */
-  @IsOptional()
-  @IsDate()
-  @Type(() => Date)
-  @Prop()
-  stopPlayDeadline?: Date;
 
   /**
    * 播放方式

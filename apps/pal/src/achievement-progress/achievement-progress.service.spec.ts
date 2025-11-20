@@ -4,21 +4,23 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
-import { AchievementService } from "src/achievement/achievement.service";
-import {
-  Achievement,
-  AchievementSchema,
-} from "src/achievement/entities/achievement.entity";
+// eslint-disable-next-line import/order -- ignore next line
 import {
   AchievementType,
   AchievementTypeSchema,
   AchievementTypeService,
 } from "src/achievement-type";
+import { AchievementService } from "src/achievement/achievement.service";
+import {
+  Achievement,
+  AchievementSchema,
+} from "src/achievement/entities/achievement.entity";
 import { settings } from "src/config";
 import { DeviceLogService } from "src/device-log";
 import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
 import { OrderService } from "src/order";
 import { PlanService } from "src/plan";
+import { Playlist, PlaylistSchema } from "src/playlist";
 import { UserService } from "src/user";
 import {
   VirtualDevice,
@@ -61,6 +63,7 @@ describe("AchievementProgressService", () => {
   let achievementTypeModel: Model<AchievementType>;
   let achievementModel: Model<Achievement>;
   let virtualDeviceModel: Model<VirtualDevice>;
+  let playlistModel: Model<Playlist>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -80,6 +83,10 @@ describe("AchievementProgressService", () => {
     virtualDeviceModel = mongoConnection.model<VirtualDevice>(
       VirtualDevice.name,
       VirtualDeviceSchema,
+    );
+    playlistModel = mongoConnection.model<Playlist>(
+      Playlist.name,
+      PlaylistSchema,
     );
 
     const module: TestingModule = await Test.createTestingModule({
@@ -124,6 +131,10 @@ describe("AchievementProgressService", () => {
         {
           provide: OrderService,
           useValue: {},
+        },
+        {
+          provide: getModelToken(Playlist.name),
+          useValue: playlistModel,
         },
         UserService,
       ],

@@ -11,6 +11,7 @@ import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
 import { dayjs } from "src/lib/dayjs";
 import { OrderService } from "src/order";
 import { PlanService } from "src/plan";
+import { Playlist, PlaylistSchema } from "src/playlist";
 import { PresetPrompt, PresetPromptSchema } from "src/preset-prompt";
 import { UserService } from "src/user";
 import {
@@ -110,6 +111,7 @@ describe("ReportService", () => {
   let reportModel: Model<Report>;
   let virtualDeviceModel: Model<VirtualDevice>;
   let presetPromptModel: Model<PresetPrompt>;
+  let playlistModel: Model<Playlist>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -122,6 +124,10 @@ describe("ReportService", () => {
     presetPromptModel = mongoConnection.model<PresetPrompt>(
       PresetPrompt.name,
       PresetPromptSchema,
+    );
+    playlistModel = mongoConnection.model<Playlist>(
+      Playlist.name,
+      PlaylistSchema,
     );
 
     const module: TestingModule = await Test.createTestingModule({
@@ -161,6 +167,10 @@ describe("ReportService", () => {
         {
           provide: getModelToken(PresetPrompt.name),
           useValue: presetPromptModel,
+        },
+        {
+          provide: getModelToken(Playlist.name),
+          useValue: playlistModel,
         },
       ],
     }).compile();

@@ -1,5 +1,5 @@
 {
-  "hash": "12be311ba2e52bb648309f9c9d00c05ca63749fc11f93ed61fb34142244fa899",
+  "hash": "0e641c9426b3c3c15995a0b039578683584cc06411aaeb16a87b92cfc9c380be",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -22257,6 +22257,16 @@
           }
         }
       },
+      "PlaybackSettings": {
+        "type": "object",
+        "properties": {
+          "stopPlayDeadline": {
+            "format": "date-time",
+            "type": "string",
+            "description": "播放截止时间"
+          }
+        }
+      },
       "VirtualDevice": {
         "type": "object",
         "properties": {
@@ -22349,6 +22359,10 @@
             "type": "string",
             "description": "Podcast ID"
           },
+          "playlistId": {
+            "type": "string",
+            "description": "播放列表 id"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -22430,6 +22444,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/PrivacySettings"
+              }
+            ]
+          },
+          "playbackSettings": {
+            "description": "播放设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PlaybackSettings"
               }
             ]
           }
@@ -25133,6 +25155,10 @@
             "type": "string",
             "description": "Podcast ID"
           },
+          "playlistId": {
+            "type": "string",
+            "description": "播放列表 id"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -25219,6 +25245,14 @@
                 "$ref": "#/components/schemas/PrivacySettings"
               }
             ]
+          },
+          "playbackSettings": {
+            "description": "播放设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PlaybackSettings"
+              }
+            ]
           }
         },
         "required": [
@@ -25234,7 +25268,8 @@
         "enum": [
           "CHAT_TOPIC",
           "POD",
-          "PODCAST"
+          "PODCAST",
+          "ALBUM"
         ]
       },
       "ChangeVirtualDeviceChatModeDto": {
@@ -30865,11 +30900,6 @@
           "playbackDuration": {
             "type": "number",
             "description": "当前播放进度（单位：秒）"
-          },
-          "stopPlayDeadline": {
-            "format": "date-time",
-            "type": "string",
-            "description": "播放截止时间"
           }
         },
         "required": [
@@ -30939,18 +30969,13 @@
           "playbackDuration": {
             "type": "number",
             "description": "当前播放进度（单位：秒）"
-          },
-          "stopPlayDeadline": {
-            "format": "date-time",
-            "type": "string",
-            "description": "播放截止时间"
           }
         },
         "required": [
           "id",
           "userId",
           "virtualDevice",
-          "audioTrack",
+          "album",
           "playbackDuration"
         ]
       },
@@ -30979,11 +31004,6 @@
           "playbackDuration": {
             "type": "number",
             "description": "当前播放进度（单位：秒）"
-          },
-          "stopPlayDeadline": {
-            "format": "date-time",
-            "type": "string",
-            "description": "播放截止时间"
           }
         }
       }

@@ -23,6 +23,7 @@ import {
 import { Label, LabelSchema } from "src/label/entities/label.entity";
 import { Order, OrderDocument, OrderSchema, OrderService } from "src/order";
 import { Plan, PlanSchema, PlanService } from "src/plan";
+import { Playlist, PlaylistSchema } from "src/playlist";
 import { Podcast, PodcastSchema, PodcastService } from "src/podcast";
 import { PresetPrompt, PresetPromptSchema } from "src/preset-prompt";
 import { Tag, TagSchema, TagService } from "src/tag";
@@ -126,6 +127,7 @@ describe("AccessPolicyService", () => {
   let labelModel: Model<Label>;
   let triggerModel: Model<Trigger>;
   let figurineModel: Model<Figurine>;
+  let playlistModel: Model<Playlist>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -173,6 +175,11 @@ describe("AccessPolicyService", () => {
     figurineModel = mongoConnection.model<Figurine>(
       Figurine.name,
       FigurineSchema,
+    );
+
+    playlistModel = mongoConnection.model<Playlist>(
+      Playlist.name,
+      PlaylistSchema,
     );
 
     const module: TestingModule = await Test.createTestingModule({
@@ -247,6 +254,10 @@ describe("AccessPolicyService", () => {
         {
           provide: getModelToken(Figurine.name),
           useValue: figurineModel,
+        },
+        {
+          provide: getModelToken(Playlist.name),
+          useValue: playlistModel,
         },
       ],
     }).compile();

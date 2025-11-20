@@ -9,6 +9,7 @@ import { connect, Connection, Model } from "mongoose";
 import { settings } from "src/config";
 import { OrderService } from "src/order";
 import { PlanService } from "src/plan";
+import { Playlist, PlaylistSchema } from "src/playlist";
 import { CreatePodDto } from "src/pod/dto/create-pod.dto";
 import { Pod, PodSchema, PodType } from "src/pod/entities/pod.entity";
 import { PodService } from "src/pod/pod.service";
@@ -20,6 +21,7 @@ import {
   VirtualDeviceService,
 } from "src/virtual-device";
 
+import { CharacterService } from "../character";
 import { CreatePodMemberDto } from "./dto/create-pod-member.dto";
 import {
   ApprovalStatus,
@@ -29,7 +31,6 @@ import {
   PodMemberSchema,
 } from "./entities/pod-member.entity";
 import { PodMemberService } from "./pod-member.service";
-import { CharacterService } from "../character";
 
 const mockPodMember = (
   podId: string,
@@ -48,7 +49,7 @@ const mockCharacterService = {
   get: jest.fn().mockResolvedValue({
     id: new ObjectId().toString(),
     avatar: "https://picsum.photos/200",
-    name: "Test Character"
+    name: "Test Character",
   }),
 };
 
@@ -73,6 +74,7 @@ describe("PodMemberService", () => {
   let podMemberModel: Model<PodMember>;
   let PodModel: Model<Pod>;
   let presetPromptModel: Model<PresetPrompt>;
+  let playlistModel: Model<Playlist>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -89,6 +91,11 @@ describe("PodMemberService", () => {
     presetPromptModel = mongoConnection.model<PresetPrompt>(
       PresetPrompt.name,
       PresetPromptSchema,
+    );
+
+    playlistModel = mongoConnection.model<Playlist>(
+      Playlist.name,
+      PlaylistSchema,
     );
 
     // 创建测试模块
@@ -113,6 +120,10 @@ describe("PodMemberService", () => {
         {
           provide: getModelToken(PresetPrompt.name),
           useValue: PresetPrompt,
+        },
+        {
+          provide: getModelToken(Playlist.name),
+          useValue: playlistModel,
         },
         {
           provide: OrderService,

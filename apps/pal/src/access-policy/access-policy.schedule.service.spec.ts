@@ -24,10 +24,11 @@ import {
 import { Label, LabelSchema } from "src/label/entities/label.entity";
 import { Order, OrderDocument, OrderSchema, OrderService } from "src/order";
 import { Plan, PlanSchema, PlanService } from "src/plan";
+import { Playlist, PlaylistSchema } from "src/playlist";
 import { Podcast, PodcastSchema, PodcastService } from "src/podcast";
-import { TagService, Tag, TagSchema } from "src/tag";
+import { Tag, TagSchema, TagService } from "src/tag";
 import { Trigger, TriggerSchema } from "src/trigger/entities/trigger.entity";
-import { TunedLLMService, TunedLLM, TunedLLMSchema } from "src/tuned-llm";
+import { TunedLLM, TunedLLMSchema, TunedLLMService } from "src/tuned-llm";
 import { UserService } from "src/user";
 import {
   UserFigurineToken,
@@ -38,7 +39,7 @@ import {
   VirtualDeviceSchema,
   VirtualDeviceService,
 } from "src/virtual-device";
-import { VoiceService, Voice, VoiceSchema } from "src/voice";
+import { Voice, VoiceSchema, VoiceService } from "src/voice";
 
 import { AccessPolicyScheduleService } from "./access-policy.schedule.service";
 import { AccessPolicyService } from "./access-policy.service";
@@ -104,6 +105,7 @@ describe("AccessPolicyScheduleService", () => {
   let labelModel: Model<Label>;
   let triggerModel: Model<Trigger>;
   let figurineModel: Model<Figurine>;
+  let playlistModel: Model<Playlist>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -141,6 +143,10 @@ describe("AccessPolicyScheduleService", () => {
     figurineModel = mongoConnection.model<Figurine>(
       Figurine.name,
       FigurineSchema,
+    );
+    playlistModel = mongoConnection.model<Playlist>(
+      Playlist.name,
+      PlaylistSchema,
     );
 
     const module: TestingModule = await Test.createTestingModule({
@@ -219,6 +225,10 @@ describe("AccessPolicyScheduleService", () => {
         {
           provide: getModelToken(Figurine.name),
           useValue: figurineModel,
+        },
+        {
+          provide: getModelToken(Playlist.name),
+          useValue: playlistModel,
         },
       ],
     }).compile();

@@ -13,7 +13,6 @@ export class ListPlaylistQuery extends IntersectionType(
   OmitType(UpdatePlaylistDto, [
     "userId",
     "playbackDuration",
-    "stopPlayDeadline",
     "album",
     "audioTrack",
     "virtualDevice",

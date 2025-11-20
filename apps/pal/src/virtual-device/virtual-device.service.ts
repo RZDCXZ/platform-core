@@ -12,7 +12,10 @@ import {
 } from "@nestjs/common";
 import { EventEmitter2 } from "@nestjs/event-emitter";
 import { InjectModel } from "@nestjs/mongoose";
-import { ChangeVirtualDeviceChatModeDto, VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-mode";
+import {
+  ChangeVirtualDeviceChatModeDto,
+  VirtualDeviceChatMode,
+} from "@repo/shared-module/virtual-device/dto/change-chat-mode";
 import { randomDigits } from "@repo/ts-utils/random";
 import { isMongoId } from "class-validator";
 import { last } from "lodash";
@@ -30,6 +33,7 @@ import { DeviceAuth } from "src/device-auth/entities/device-auth.entity";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { OrderService } from "src/order";
 import { PlanChannel, PlanService } from "src/plan";
+import { PlaylistDocument } from "src/playlist";
 import { UserService } from "src/user";
 import { PalUser } from "src/user/entities/user.entity";
 
@@ -73,6 +77,8 @@ export class VirtualDeviceService {
     private readonly virtualDeviceModel: Model<VirtualDeviceDocument>,
     private readonly orderService: OrderService,
     private readonly planService: PlanService,
+    @InjectModel("Playlist")
+    private readonly playlistModel: Model<PlaylistDocument>,
     private readonly userService: UserService,
   ) {}
 
@@ -194,9 +200,7 @@ export class VirtualDeviceService {
     return virtualDevice;
   }
 
-  async clearPodId(
-    id: string,
-  ): Promise<VirtualDeviceDocument> {
+  async clearPodId(id: string): Promise<VirtualDeviceDocument> {
     const virtualDevice = await this.virtualDeviceModel
       .findByIdAndUpdate(id, { podId: null }, { new: true })
       .exec();
@@ -554,15 +558,16 @@ export class VirtualDeviceService {
   ) {
     const { chatMode, id } = dto;
 
-    let updateDto: Record<string, any> = {};
+    const updateDto: Record<string, any> = {
+      chatTopicId: null,
+      podcastId: null,
+      podId: null,
+      playlistId: null,
+    };
 
     switch (chatMode) {
       case VirtualDeviceChatMode.CHAT_TOPIC:
-        updateDto = {
-          chatTopicId: id || null,
-          podcastId: null,
-          podId: null,
-        };
+        updateDto.chatTopicId = id || null;
         break;
 
       case VirtualDeviceChatMode.POD:
@@ -573,7 +578,7 @@ export class VirtualDeviceService {
             details: [{ field: "id", message: "Pod id is required" }],
           });
         }
-        updateDto = { podId: id, podcastId: null };
+        updateDto.podId = id;
         break;
 
       case VirtualDeviceChatMode.PODCAST:
@@ -584,7 +589,30 @@ export class VirtualDeviceService {
             details: [{ field: "id", message: "Podcast id is required" }],
           });
         }
-        updateDto = { podcastId: id, podId: null };
+        updateDto.podcastId = id;
+        break;
+
+      case VirtualDeviceChatMode.ALBUM:
+        if (!id) {
+          throw new BadRequestException({
+            code: errCodes.ALBUM_ID_REQUIRED,
+            message: "Album id is required",
+            details: [{ field: "id", message: "Album id is required" }],
+          });
+        }
+        const vd = await this.get(virtualDeviceId);
+        const playlist = await this.playlistModel
+          .findOneAndUpdate(
+            {
+              virtualDevice: virtualDeviceId,
+              album: id,
+            },
+            { $setOnInsert: { userId: vd.uid, playbackDuration: 0 } },
+            { upsert: true, new: true },
+          )
+          .exec();
+        updateDto.playlistId = playlist.id;
+
         break;
 
       default:
@@ -598,7 +626,6 @@ export class VirtualDeviceService {
     const virtualDevice = await this.virtualDeviceModel
       .findByIdAndUpdate(virtualDeviceId, updateDto, { new: true })
       .exec();
-
     if (virtualDevice) {
       this.eventEmitter.emit(
         EVENT_VIRTUAL_DEVICE_UPDATED,

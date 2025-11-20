@@ -10,6 +10,7 @@ import { DeviceLogModule } from "src/device-log";
 import { MqttModule } from "src/mqtt";
 import { OrderModule } from "src/order";
 import { PlanModule } from "src/plan";
+import { PlaylistSchema } from "src/playlist";
 import { RedisModule } from "src/redis";
 import { UserModule } from "src/user";
 
@@ -30,6 +31,10 @@ import { VirtualDeviceService } from "./virtual-device.service";
       {
         name: VirtualDevice.name,
         schema: VirtualDeviceSchema,
+      },
+      {
+        name: "Playlist",
+        schema: PlaylistSchema,
       },
     ]),
     BullModule.registerQueue({

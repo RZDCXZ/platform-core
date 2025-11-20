@@ -1,15 +1,19 @@
 import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
 import { EventEmitterModule } from "@nestjs/event-emitter";
-import { MongooseModule, getConnectionToken } from "@nestjs/mongoose";
+import { getConnectionToken, MongooseModule } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
-import { ChangeVirtualDeviceChatModeDto, VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-mode";
+import {
+  ChangeVirtualDeviceChatModeDto,
+  VirtualDeviceChatMode,
+} from "@repo/shared-module/virtual-device/dto/change-chat-mode";
 import { delay } from "@repo/ts-utils/time";
 import { ObjectId } from "mongodb";
 import { Connection } from "mongoose";
 import request from "supertest";
 
+import { AlbumModule } from "src/album";
 import { AuthModule } from "src/auth";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
@@ -24,7 +28,11 @@ import { dayjs } from "src/lib/dayjs";
 import { PresetPromptModule } from "src/preset-prompt";
 import { TtsModel, TtsModelModule, TtsModelService } from "src/tts-model";
 import { PalUser } from "src/user/entities/user.entity";
-import { VirtualDevice, VirtualDeviceModule, VirtualDeviceService } from "src/virtual-device";
+import {
+  VirtualDevice,
+  VirtualDeviceModule,
+  VirtualDeviceService,
+} from "src/virtual-device";
 import { Voice, VoiceModule, VoiceService } from "src/voice";
 
 import { mockUser } from "./factory/user";
@@ -55,6 +63,7 @@ describe("virtual device chat type (e2e)", () => {
         EventEmitterModule.forRoot(),
         PresetPromptModule,
         LabelModule,
+        AlbumModule,
       ],
       providers: [
         {
@@ -146,9 +155,10 @@ describe("virtual device chat type (e2e)", () => {
     expect(updateResp1.statusCode).toBe(200);
     const virtualDevice1 = updateResp1.body;
     expect(virtualDevice1).toBeDefined();
-      expect(virtualDevice1.chatTopicId).toBe(dto.id);
-      expect(virtualDevice1.podId).toBeNull();
-      expect(virtualDevice1.podcastId).toBeNull();
+    expect(virtualDevice1.chatTopicId).toBe(dto.id);
+    expect(virtualDevice1.podId).toBeNull();
+    expect(virtualDevice1.podcastId).toBeNull();
+    expect(virtualDevice1.playlistId).toBeNull();
     await delay(1000);
     // 校验Log
     const logs1 = await deviceLogService.list({
@@ -182,9 +192,10 @@ describe("virtual device chat type (e2e)", () => {
     expect(updateResp2.statusCode).toBe(200);
     const virtualDevice2 = updateResp2.body;
     expect(virtualDevice2).toBeDefined();
-      expect(virtualDevice2.chatTopicId).toBeNull();
-      expect(virtualDevice2.podId).toBeNull();
-      expect(virtualDevice2.podcastId).toBeNull();
+    expect(virtualDevice2.chatTopicId).toBeNull();
+    expect(virtualDevice2.podId).toBeNull();
+    expect(virtualDevice2.podcastId).toBeNull();
+    expect(virtualDevice2.playlistId).toBeNull();
     await delay(1000);
     // 校验Log
     const logs2 = await deviceLogService.list({
@@ -217,8 +228,10 @@ describe("virtual device chat type (e2e)", () => {
     expect(updateResp3.statusCode).toBe(200);
     const virtualDevice3 = updateResp3.body;
     expect(virtualDevice3).toBeDefined();
-      expect(virtualDevice3.podId).toBe(dto3.id);
-      expect(virtualDevice3.podcastId).toBeNull();
+    expect(virtualDevice3.podId).toBe(dto3.id);
+    expect(virtualDevice3.chatTopicId).toBeNull();
+    expect(virtualDevice3.podcastId).toBeNull();
+    expect(virtualDevice3.playlistId).toBeNull();
     await delay(1000);
     // 校验Log
     const logs3 = await deviceLogService.list({
@@ -261,8 +274,10 @@ describe("virtual device chat type (e2e)", () => {
     expect(updateResp4.statusCode).toBe(200);
     const virtualDevice4 = updateResp4.body;
     expect(virtualDevice4).toBeDefined();
-      expect(virtualDevice4.podId).toBeNull;
-      expect(virtualDevice4.podcastId).toBe(dto4.id);
+    expect(virtualDevice4.podId).toBeNull;
+    expect(virtualDevice4.chatTopicId).toBeNull;
+    expect(virtualDevice4.playlistId).toBeNull;
+    expect(virtualDevice4.podcastId).toBe(dto4.id);
     await delay(1000);
     // 校验Log
     const logs4 = await deviceLogService.list({
@@ -285,6 +300,53 @@ describe("virtual device chat type (e2e)", () => {
       .post(`/virtual-devices/${virtualDevice.id}/@changeChatType`)
       .send({
         chatMode: VirtualDeviceChatMode.PODCAST,
+      })
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(400);
+
+    // 切换聊天类型至 Album
+    const dto5: ChangeVirtualDeviceChatModeDto = {
+      chatMode: VirtualDeviceChatMode.ALBUM,
+      id: new ObjectId().toString(),
+    };
+
+    const updateResp5 = await request(app.getHttpServer())
+      .post(`/virtual-devices/${virtualDevice.id}/@changeChatType`)
+      .send(dto5)
+      .set("Authorization", `Bearer ${token}`)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json");
+    expect(updateResp5.statusCode).toBe(200);
+    const virtualDevice5 = updateResp5.body;
+    expect(virtualDevice5).toBeDefined();
+    expect(virtualDevice5.podId).toBeNull;
+    expect(virtualDevice5.chatTopicId).toBeNull;
+    expect(virtualDevice5.podcastId).toBeNull;
+    expect(virtualDevice5.playlistId).toBeDefined();
+    await delay(1000);
+    // 校验Log
+    const logs5 = await deviceLogService.list({
+      type: [DeviceLogType.VD_CHANGE_CHAT_MODE],
+      userId: user.id,
+      _sort: "-createAt",
+    });
+    expect(logs5[0]).toMatchObject({
+      userIds: [user.id],
+      virtualDeviceIds: [virtualDevice.id],
+    });
+    expect(logs5[0].payload).toBe(
+      JSON.stringify({
+        virtualDeviceId: virtualDevice.id,
+        changeChatModeReq: dto5,
+      }),
+    );
+
+    await request(app.getHttpServer())
+      .post(`/virtual-devices/${virtualDevice.id}/@changeChatType`)
+      .send({
+        chatMode: VirtualDeviceChatMode.ALBUM,
       })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")

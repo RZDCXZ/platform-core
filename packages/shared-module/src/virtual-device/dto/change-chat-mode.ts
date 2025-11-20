@@ -1,15 +1,11 @@
 import { ApiProperty } from "@nestjs/swagger";
-import {
-  IsEnum,
-  IsMongoId,
-  IsNotEmpty,
-  IsOptional,
-} from "class-validator";
+import { IsEnum, IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
 
 export enum VirtualDeviceChatMode {
-    CHAT_TOPIC = "CHAT_TOPIC",
-    POD = "POD",
-    PODCAST = "PODCAST",
+  CHAT_TOPIC = "CHAT_TOPIC",
+  POD = "POD",
+  PODCAST = "PODCAST",
+  ALBUM = "ALBUM",
 }
 export class ChangeVirtualDeviceChatModeDto {
   @IsNotEmpty()
