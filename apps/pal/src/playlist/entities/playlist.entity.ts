@@ -10,11 +10,11 @@ import {
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
-import { Album } from "src/album";
-import { AudioTrack } from "src/audio-track";
+import { Album } from "src/album/entities/album.entity";
+import { AudioTrack } from "src/audio-track/entities/audio-track.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
-import { VirtualDevice } from "src/virtual-device";
+import { VirtualDevice } from "src/virtual-device/entities/virtual-device.entity";
 
 export enum PlayOrder {
   LIST_REPEAT = "LIST_REPEAT",

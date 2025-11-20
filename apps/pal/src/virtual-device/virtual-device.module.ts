@@ -3,6 +3,7 @@ import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
 import { AiotClientModule } from "src/aiot-client";
+import { AuthClientModule } from "src/auth-client";
 import { CharacterModule } from "src/character";
 import { ChatTopicModule } from "src/chat-topic";
 import { JOB_COMPLIANCE_CHECK_VIRTUAL_DEVICE } from "src/config/constants";
@@ -50,6 +51,7 @@ import { VirtualDeviceService } from "./virtual-device.service";
       },
     }),
     CharacterModule,
+    AuthClientModule,
     AiotClientModule,
     OrderModule,
     PlanModule,

@@ -4,9 +4,10 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
+import { AccessPolicyService } from "src/access-policy";
 import { Album, AlbumSchema, AlbumService } from "src/album";
 import { CreateAlbumDto } from "src/album/dto/create-album.dto";
-import { AudioTrack, AudioTrackSchema } from "src/audio-track";
+import { AudioTrack, AudioTrackSchema, AudioTrackService } from "src/audio-track";
 import { settings } from "src/config";
 import { Label, LabelSchema } from "src/label/entities/label.entity";
 import { UserService } from "src/user";
@@ -45,6 +46,14 @@ describe("PlaylistService", () => {
   let virtualDeviceModel: Model<VirtualDevice>;
   let audioTrackModel: Model<AudioTrack>;
   let labelModel: Model<Label>;
+  const audioTrackService = {
+    get: jest.fn(),
+  };
+  const accessPolicyService = {
+    list: jest.fn(),
+    create: jest.fn(),
+    delete: jest.fn(),
+  };
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -74,6 +83,14 @@ describe("PlaylistService", () => {
         {
           provide: getModelToken(Album.name),
           useValue: albumModel,
+        },
+        {
+          provide: AudioTrackService,
+          useValue: audioTrackService,
+        },
+        {
+          provide: AccessPolicyService,
+          useValue: accessPolicyService,
         },
         UserService,
       ],

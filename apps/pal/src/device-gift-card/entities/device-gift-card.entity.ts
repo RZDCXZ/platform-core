@@ -11,11 +11,11 @@ import {
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
-import { Campaign } from "src/campaign";
+import { Campaign } from "src/campaign/entities/campaign.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
-import { Order } from "src/order";
-import { VirtualDevice } from "src/virtual-device";
+import { Order } from "src/order/entities/order.entity";
+import { VirtualDevice } from "src/virtual-device/entities/virtual-device.entity";
 
 @Schema()
 export class DeviceGiftCardDoc {

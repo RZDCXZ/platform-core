@@ -15,6 +15,7 @@ import request from "supertest";
 
 import { AlbumModule } from "src/album";
 import { AuthModule } from "src/auth";
+import { AuthClientModule } from "src/auth-client";
 import { Gender } from "src/common/person";
 import { settings } from "src/config";
 import {
@@ -55,7 +56,9 @@ describe("virtual device chat type (e2e)", () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [
         MongooseModule.forRoot(mongoUrl),
+        AuthClientModule,
         AuthModule,
+        AlbumModule,
         VirtualDeviceModule,
         DeviceLogModule,
         TtsModelModule,
@@ -63,7 +66,6 @@ describe("virtual device chat type (e2e)", () => {
         EventEmitterModule.forRoot(),
         PresetPromptModule,
         LabelModule,
-        AlbumModule,
       ],
       providers: [
         {
@@ -89,6 +91,7 @@ describe("virtual device chat type (e2e)", () => {
         whitelist: true,
       }),
     );
+
     await app.init();
 
     virtualDeviceService =

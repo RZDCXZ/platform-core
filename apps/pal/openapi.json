@@ -1,5 +1,5 @@
 {
-  "hash": "0e641c9426b3c3c15995a0b039578683584cc06411aaeb16a87b92cfc9c380be",
+  "hash": "d4aa9994b9083b31da8d94ef8c4cb0c7709617f9a79a28a1674c94fe233c2bbe",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -17045,6 +17045,693 @@
         ]
       }
     },
+    "/pal/v1/albums": {
+      "post": {
+        "operationId": "createAlbum",
+        "summary": "",
+        "description": "Create album",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAlbumDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The album has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Album"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "albums"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listAlbums",
+        "summary": "",
+        "description": "List albums",
+        "parameters": [
+          {
+            "name": "title",
+            "required": false,
+            "in": "query",
+            "description": "专辑标题",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "description",
+            "required": false,
+            "in": "query",
+            "description": "专辑描述",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "title_like",
+            "required": false,
+            "in": "query",
+            "description": "标题 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "description_like",
+            "required": false,
+            "in": "query",
+            "description": "描述 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "labelIds",
+            "required": false,
+            "in": "query",
+            "description": "标签",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of albums.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Album"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "albums"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/albums/{albumId}": {
+      "get": {
+        "operationId": "getAlbum",
+        "summary": "",
+        "description": "Find album by id",
+        "parameters": [
+          {
+            "name": "albumId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The Album with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Album"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "albums"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateAlbum",
+        "summary": "",
+        "description": "Update album",
+        "parameters": [
+          {
+            "name": "albumId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAlbumDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The album updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Album"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "albums"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteAlbum",
+        "summary": "",
+        "description": "Delete Album",
+        "parameters": [
+          {
+            "name": "albumId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "albums"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/albums/{albumId}/tracks": {
+      "get": {
+        "operationId": "listAlbumTracks",
+        "summary": "",
+        "description": "List album tracks",
+        "parameters": [
+          {
+            "name": "albumId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "displayOrder",
+                "-displayOrder"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "title_like",
+            "required": false,
+            "in": "query",
+            "description": "title 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filters",
+            "required": false,
+            "in": "query",
+            "description": "filters数组的过滤条件，mongodb查询语句的json字符串",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "displayOrder_gt",
+            "required": false,
+            "in": "query",
+            "description": "排序值大于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "displayOrder_gte",
+            "required": false,
+            "in": "query",
+            "description": "排序值大于等于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "displayOrder_lt",
+            "required": false,
+            "in": "query",
+            "description": "排序值小于",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "displayOrder_lte",
+            "required": false,
+            "in": "query",
+            "description": "排序值小于等于",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Audio tracks under the album.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AudioTrack"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "albums"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/albums/{albumId}/tracks/@add": {
+      "post": {
+        "operationId": "addAlbumTrack",
+        "summary": "",
+        "description": "Add album track",
+        "parameters": [
+          {
+            "name": "albumId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddAlbumTrackDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Audio track added to album.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudioTrack"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudioTrack"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "albums"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/albums/{albumId}/tracks/{audioTrackId}": {
+      "delete": {
+        "operationId": "removeAlbumTrack",
+        "summary": "",
+        "description": "Remove album track",
+        "parameters": [
+          {
+            "name": "albumId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "audioTrackId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "albums"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/pal/v1/user-figurine-tokens": {
       "post": {
         "operationId": "createUserFigurineToken",
@@ -20802,367 +21489,6 @@
         },
         "tags": [
           "labels"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/albums": {
-      "post": {
-        "operationId": "createAlbum",
-        "summary": "",
-        "description": "Create album",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateAlbumDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "The album has been successfully created.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Album"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "albums"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
-      "get": {
-        "operationId": "listAlbums",
-        "summary": "",
-        "description": "List albums",
-        "parameters": [
-          {
-            "name": "title",
-            "required": false,
-            "in": "query",
-            "description": "专辑标题",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "description",
-            "required": false,
-            "in": "query",
-            "description": "专辑描述",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "按id筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "_limit",
-            "required": false,
-            "in": "query",
-            "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_count",
-            "required": false,
-            "in": "query",
-            "description": "是否查询总数",
-            "schema": {
-              "default": true,
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "createAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "创建时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "title_like",
-            "required": false,
-            "in": "query",
-            "description": "标题 模糊查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "description_like",
-            "required": false,
-            "in": "query",
-            "description": "描述 模糊查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "labelIds",
-            "required": false,
-            "in": "query",
-            "description": "标签",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A paged array of albums.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Album"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "albums"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/albums/{albumId}": {
-      "get": {
-        "operationId": "getAlbum",
-        "summary": "",
-        "description": "Find album by id",
-        "parameters": [
-          {
-            "name": "albumId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The Album with expected id.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Album"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "albums"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
-      "patch": {
-        "operationId": "updateAlbum",
-        "summary": "",
-        "description": "Update album",
-        "parameters": [
-          {
-            "name": "albumId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateAlbumDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The album updated.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Album"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "albums"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
-      "delete": {
-        "operationId": "deleteAlbum",
-        "summary": "",
-        "description": "Delete Album",
-        "parameters": [
-          {
-            "name": "albumId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "No content."
-          }
-        },
-        "tags": [
-          "albums"
         ],
         "security": [
           {
@@ -29380,7 +29706,8 @@
           "VIRTUAL_DEVICE",
           "DEVICE_SERIES_CODE",
           "DEVICE",
-          "CHARACTER"
+          "CHARACTER",
+          "ALBUM"
         ]
       },
       "ResourceType": {
@@ -29391,7 +29718,8 @@
           "VOICE",
           "CHAT_TOPIC",
           "CHARACTER_FIGURINE",
-          "PODCAST"
+          "PODCAST",
+          "AUDIO_TRACK"
         ]
       },
       "CreateAccessPolicyDto": {
@@ -29537,6 +29865,9 @@
           "podcast": {
             "$ref": "#/components/schemas/Podcast"
           },
+          "audioTrack": {
+            "$ref": "#/components/schemas/AudioTrack"
+          },
           "id": {
             "type": "string"
           },
@@ -29651,6 +29982,167 @@
         },
         "required": [
           "count"
+        ]
+      },
+      "AlbumAssets": {
+        "type": "object",
+        "properties": {
+          "cover": {
+            "description": "封面",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "background": {
+            "description": "背景",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          }
+        },
+        "required": [
+          "cover"
+        ]
+      },
+      "CreateAlbumDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "专辑标题"
+          },
+          "description": {
+            "type": "string",
+            "description": "专辑描述"
+          },
+          "albumAssets": {
+            "description": "专辑相关资源配置，如封面、背景图",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AlbumAssets"
+              }
+            ]
+          },
+          "bgColor": {
+            "type": "string",
+            "description": "背景色，用于 APP 上 UI 展示颜色"
+          },
+          "labelIds": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title"
+        ]
+      },
+      "Album": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "专辑标题"
+          },
+          "description": {
+            "type": "string",
+            "description": "专辑描述"
+          },
+          "albumAssets": {
+            "description": "专辑相关资源配置，如封面、背景图",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AlbumAssets"
+              }
+            ]
+          },
+          "bgColor": {
+            "type": "string",
+            "description": "背景色，用于 APP 上 UI 展示颜色"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "labels": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Label"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "id"
+        ]
+      },
+      "UpdateAlbumDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "专辑标题"
+          },
+          "description": {
+            "type": "string",
+            "description": "专辑描述"
+          },
+          "albumAssets": {
+            "description": "专辑相关资源配置，如封面、背景图",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AlbumAssets"
+              }
+            ]
+          },
+          "bgColor": {
+            "type": "string",
+            "description": "背景色，用于 APP 上 UI 展示颜色"
+          },
+          "labelIds": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "AddAlbumTrackDto": {
+        "type": "object",
+        "properties": {
+          "audioTrackId": {
+            "type": "string",
+            "description": "Audio track id"
+          }
+        },
+        "required": [
+          "audioTrackId"
         ]
       },
       "CreateUserFigurineTokenDto": {
@@ -30714,155 +31206,6 @@
           "description": {
             "type": "string",
             "description": "标签描述"
-          }
-        }
-      },
-      "AlbumAssets": {
-        "type": "object",
-        "properties": {
-          "cover": {
-            "description": "封面",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
-          },
-          "background": {
-            "description": "背景",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
-          }
-        },
-        "required": [
-          "cover"
-        ]
-      },
-      "CreateAlbumDto": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "description": "专辑标题"
-          },
-          "description": {
-            "type": "string",
-            "description": "专辑描述"
-          },
-          "albumAssets": {
-            "description": "专辑相关资源配置，如封面、背景图",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AlbumAssets"
-              }
-            ]
-          },
-          "bgColor": {
-            "type": "string",
-            "description": "背景色，用于 APP 上 UI 展示颜色"
-          },
-          "labelIds": {
-            "description": "标签",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "title"
-        ]
-      },
-      "Album": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "description": "专辑标题"
-          },
-          "description": {
-            "type": "string",
-            "description": "专辑描述"
-          },
-          "albumAssets": {
-            "description": "专辑相关资源配置，如封面、背景图",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AlbumAssets"
-              }
-            ]
-          },
-          "bgColor": {
-            "type": "string",
-            "description": "背景色，用于 APP 上 UI 展示颜色"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
-          "labels": {
-            "description": "标签",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Label"
-            }
-          }
-        },
-        "required": [
-          "title",
-          "id"
-        ]
-      },
-      "UpdateAlbumDto": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "description": "专辑标题"
-          },
-          "description": {
-            "type": "string",
-            "description": "专辑描述"
-          },
-          "albumAssets": {
-            "description": "专辑相关资源配置，如封面、背景图",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AlbumAssets"
-              }
-            ]
-          },
-          "bgColor": {
-            "type": "string",
-            "description": "背景色，用于 APP 上 UI 展示颜色"
-          },
-          "labelIds": {
-            "description": "标签",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
           }
         }
       },

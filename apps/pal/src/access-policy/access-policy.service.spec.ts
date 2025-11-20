@@ -6,6 +6,8 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
+import { Album, AlbumSchema, AlbumService } from "src/album";
+import { AudioTrack, AudioTrackSchema, AudioTrackService } from "src/audio-track";
 import {
   Character,
   CharacterSchema,
@@ -128,6 +130,8 @@ describe("AccessPolicyService", () => {
   let triggerModel: Model<Trigger>;
   let figurineModel: Model<Figurine>;
   let playlistModel: Model<Playlist>;
+  let audioTrackModel: Model<AudioTrack>;
+  let AlbumModule: Model<Album>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -181,6 +185,8 @@ describe("AccessPolicyService", () => {
       Playlist.name,
       PlaylistSchema,
     );
+    audioTrackModel = mongoConnection.model<AudioTrack>(AudioTrack.name, AudioTrackSchema);
+    AlbumModule = mongoConnection.model<Album>(Album.name, AlbumSchema);
 
     const module: TestingModule = await Test.createTestingModule({
       imports: [EventEmitterModule.forRoot()],
@@ -258,6 +264,16 @@ describe("AccessPolicyService", () => {
         {
           provide: getModelToken(Playlist.name),
           useValue: playlistModel,
+        },
+        AudioTrackService,
+        {
+          provide: getModelToken(AudioTrack.name),
+          useValue: audioTrackModel,
+        },
+        AlbumService,
+        {
+          provide: getModelToken(Album.name),
+          useValue: AlbumModule,
         },
       ],
     }).compile();

@@ -2,6 +2,7 @@ import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
 import { AiotClientModule } from "src/aiot-client";
+import { AuthClientModule } from "src/auth-client";
 import {
   Character,
   CharacterSchema,
@@ -32,6 +33,7 @@ import {
       },
     ]),
     DeviceLogModule,
+    AuthClientModule,
     AiotClientModule,
   ],
   controllers: [DataAggregationController],

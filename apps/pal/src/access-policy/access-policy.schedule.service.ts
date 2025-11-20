@@ -2,6 +2,7 @@ import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 
+import { AudioTrackService } from "src/audio-track";
 import { CharacterService } from "src/character";
 import { ChatTopicService } from "src/chat-topic";
 import { PodcastService } from "src/podcast";
@@ -22,6 +23,7 @@ export class AccessPolicyScheduleService {
     private readonly voiceService: VoiceService,
     private readonly chatTopicService: ChatTopicService,
     private readonly podcastService: PodcastService,
+    private readonly audioTrackService: AudioTrackService,
   ) {}
 
   async syncAccessPolicyData() {
@@ -36,6 +38,9 @@ export class AccessPolicyScheduleService {
 
     // 同步PODCAST类型的AccessPolicy
     await this.syncPodcastAccessPolicies();
+
+    // 同步AUDIO_TRACK类型的AccessPolicy
+    await this.syncAudioTrackAccessPolicies();
   }
 
   async syncVoiceAccessPolicies() {
@@ -237,6 +242,26 @@ export class AccessPolicyScheduleService {
     }
   }
 
+  async syncAudioTrackAccessPolicies() {
+    const batchSize = 1000;
+    const cursor = this.accessPolicyModel
+      .find({ resourceType: ResourceType.AUDIO_TRACK })
+      .cursor({ batchSize });
+
+    let batch: string[] = [];
+    for await (const { resource } of cursor) {
+      batch.push(resource);
+      if (batch.length >= batchSize) {
+        await this.batchUpdateAudioTrackFilterData(batch);
+        batch = [];
+      }
+    }
+
+    if (batch.length > 0) {
+      await this.batchUpdateAudioTrackFilterData(batch);
+    }
+  }
+
   async batchUpdatePodcastFilterData(podcastIds: string[]) {
     const podcasts = await this.podcastService.list({
       id: podcastIds,
@@ -256,6 +281,32 @@ export class AccessPolicyScheduleService {
           filter: {
             resource: podcastId,
             resourceType: ResourceType.PODCAST,
+          },
+        },
+      });
+    }
+
+    ops.length && (await this.accessPolicyModel.bulkWrite(ops));
+  }
+
+  async batchUpdateAudioTrackFilterData(audioTrackIds: string[]) {
+    const audioTracks = await this.audioTrackService.list({
+      id: audioTrackIds,
+      _limit: audioTrackIds.length,
+    });
+    const foundAudioTrackIds = audioTracks.map((track) => track.id);
+    const notFoundAudioTrackIds = audioTrackIds.filter(
+      (id) => !foundAudioTrackIds.includes(id),
+    );
+
+    const ops: any[] = [];
+
+    for (const audioTrackId of notFoundAudioTrackIds) {
+      ops.push({
+        deleteOne: {
+          filter: {
+            resource: audioTrackId,
+            resourceType: ResourceType.AUDIO_TRACK,
           },
         },
       });

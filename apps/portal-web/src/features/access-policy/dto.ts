@@ -15,6 +15,7 @@ const ScopeLevelText: Record<ApScopeLevel, string> = {
   DEVICE: "设备",
   DEVICE_SERIES_CODE: "设备系列",
   CHARACTER: "角色",
+  ALBUM: "专辑",
 };
 
 const ResourceTypeText: Record<ApResourceType, string> = {
@@ -23,6 +24,7 @@ const ResourceTypeText: Record<ApResourceType, string> = {
   CHAT_TOPIC: "聊天主题",
   CHARACTER_FIGURINE: "小塑像角色",
   PODCAST: "播客",
+  AUDIO_TRACK: "歌曲",
 };
 
 export const toScopeLevelText = (scopeLevel: ApScopeLevel) =>

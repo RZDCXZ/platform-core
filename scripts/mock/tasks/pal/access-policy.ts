@@ -2,6 +2,8 @@ import { fakerZH_CN as faker } from "@faker-js/faker";
 import {
   createAccessPolicy,
   CreateAccessPolicyDto,
+  listAlbums,
+  listAudioTracks,
   listCharacters,
   listChatTopics,
   listPodcasts,
@@ -22,6 +24,7 @@ enum ResourceType {
   CHAT_TOPIC = "CHAT_TOPIC",
   CHARACTER_FIGURINE = "CHARACTER_FIGURINE",
   PODCAST = "PODCAST",
+  AUDIO_TRACK = "AUDIO_TRACK",
 }
 
 enum ScopeLevel {
@@ -31,6 +34,7 @@ enum ScopeLevel {
   DEVICE_SERIES_CODE = "DEVICE_SERIES_CODE",
   DEVICE = "DEVICE",
   CHARACTER = "CHARACTER",
+  ALBUM = "ALBUM",
 }
 
 const accessPolicyScopeLevelUiList = [
@@ -40,6 +44,7 @@ const accessPolicyScopeLevelUiList = [
   { value: ScopeLevel.VIRTUAL_DEVICE, text: "虚拟设备" },
   { value: ScopeLevel.DEVICE, text: "设备" },
   { value: ScopeLevel.CHARACTER, text: "角色" },
+  { value: ScopeLevel.ALBUM, text: "专辑" },
 ];
 
 const toAccessPolicyScopeLevelText = (scopeLevel: ScopeLevel) =>
@@ -51,6 +56,7 @@ const accessPolicyResourceTypeUiList = [
   { value: ResourceType.CHAT_TOPIC, text: "聊天主题" },
   { value: ResourceType.CHARACTER_FIGURINE, text: "小塑像角色" },
   { value: ResourceType.PODCAST, text: "播客" },
+  { value: ResourceType.AUDIO_TRACK, text: "歌曲" },
 ];
 
 const toAccessPolicyResourceTypeText = (resourceType: ResourceType) =>
@@ -76,6 +82,8 @@ export const cookAccessPolicy = async (count: number = 100) => {
   ).data;
   const chatTopics = (await listChatTopics({ query: { _limit: 100 } })).data;
   const podcasts = (await listPodcasts({ query: { _limit: 100 } })).data;
+  const audioTracks = (await listAudioTracks({ query: { _limit: 100 } })).data;
+  const albums = (await listAlbums({ query: { _limit: 100 } })).data;
 
   const uniqueKeys = new Set<string>();
   const accessPolicyDtos: CreateAccessPolicyDto[] = [];
@@ -102,6 +110,8 @@ export const cookAccessPolicy = async (count: number = 100) => {
       resource = faker.helpers.arrayElement(chatTopics).id;
     } else if (resourceType === ResourceType.PODCAST) {
       resource = faker.helpers.arrayElement(podcasts).id;
+    } else if (resourceType === ResourceType.AUDIO_TRACK) {
+      resource = faker.helpers.arrayElement(audioTracks).id;
     }
 
     let scope: string | undefined;
@@ -122,6 +132,8 @@ export const cookAccessPolicy = async (count: number = 100) => {
       scope = user.id;
     } else if (scopeLevel === ScopeLevel.CHARACTER) {
       scope = faker.helpers.arrayElement(charactors).id;
+    } else if (scopeLevel === ScopeLevel.ALBUM) {
+      scope = faker.helpers.arrayElement(albums).id;
     }
 
     if (!resource || !scope) continue;

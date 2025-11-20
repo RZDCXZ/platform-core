@@ -3,6 +3,7 @@ import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
 import { AiotClientModule } from "src/aiot-client";
+import { AuthClientModule } from "src/auth-client";
 import {
   Character,
   CharacterSchema,
@@ -37,6 +38,7 @@ import { HourlyAggregationProcessor } from "./hourly-aggregation.processor";
       },
     ]),
     DeviceLogModule,
+    AuthClientModule,
     AiotClientModule,
     BullModule.registerQueue({
       name: CRON_AGGREGATE_HOURLY,

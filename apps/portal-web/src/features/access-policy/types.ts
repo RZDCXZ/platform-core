@@ -44,7 +44,8 @@ type ApResourceType =
   | "VOICE"
   | "CHAT_TOPIC"
   | "CHARACTER_FIGURINE"
-  | "PODCAST";
+  | "PODCAST"
+  | "AUDIO_TRACK";
 
 type ApScopeLevel =
   | "USER_SCOPE"
@@ -52,7 +53,8 @@ type ApScopeLevel =
   | "VIRTUAL_DEVICE"
   | "DEVICE_SERIES_CODE"
   | "DEVICE"
-  | "CHARACTER";
+  | "CHARACTER"
+  | "ALBUM";
 
 // 定义 populate 字段的扩展类型
 export interface AccessPolicyPopulateFields {
