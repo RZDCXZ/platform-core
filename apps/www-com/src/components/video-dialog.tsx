@@ -113,7 +113,7 @@ export function VideoDialog({ url, children }: ComponentProps) {
       <Transition appear as={Fragment as any} show={isOpen}>
         <Dialog
           as="div"
-          className="relative z-10"
+          className="relative z-50"
           onClose={() => setShowControls(false)}
         >
           <Transition.Child

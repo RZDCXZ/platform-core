@@ -1,5 +1,38 @@
 # Changelog
 
+## [1.59.1](https://github.com/haivivi/platform-core/compare/platform-core-v1.59.0...platform-core-v1.59.1) (2025-11-20)
+
+
+### Bug Fixes
+
+* **www:** video dialog index ([9dcffb9](https://github.com/haivivi/platform-core/commit/9dcffb9493a167d75a921ddcedf703b4e063f8e4))
+
+## [1.59.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.58.0...platform-core-v1.59.0) (2025-11-18)
+
+
+### Features
+
+* [Portal Web] Bom 管理模块替换 AlertDialog 组件 ([#1408](https://github.com/haivivi/platform-core/issues/1408)) ([a35f4ee](https://github.com/haivivi/platform-core/commit/a35f4eef27a86c412823f7ad847f7679b13222d9))
+* [Portal Web] Bom 管理模块替换 FormDialog 组件 ([#1407](https://github.com/haivivi/platform-core/issues/1407)) ([95b9cc3](https://github.com/haivivi/platform-core/commit/95b9cc39ce6d2b7897ea7a67c375cc18913f4a6d))
+* milestone v28 ([#1297](https://github.com/haivivi/platform-core/issues/1297)) ([4c0d88f](https://github.com/haivivi/platform-core/commit/4c0d88ffc3fab29ea231078d74437f52ffaf1c64))
+* **pal:** 最近邀请列表返回结构增加id字段 ([#1378](https://github.com/haivivi/platform-core/issues/1378)) ([6b9a550](https://github.com/haivivi/platform-core/commit/6b9a550263ed0c987ac5119ddccd4394fe36fb05))
+* voiceBackup & chatTopicPrompts & volcIdentityVerify ([#1401](https://github.com/haivivi/platform-core/issues/1401)) ([4ab3059](https://github.com/haivivi/platform-core/commit/4ab3059d6bfe4de34e28d19e3ad6c55e1330a201))
+* **www-com:** seo ([c426b46](https://github.com/haivivi/platform-core/commit/c426b46e458e99d9d7e201aab145fe5d7e65fb9f))
+
+
+### Bug Fixes
+
+* apc dialog ([#1421](https://github.com/haivivi/platform-core/issues/1421)) ([c8b554c](https://github.com/haivivi/platform-core/commit/c8b554c83d69dafeeb8281555b0c1214e64147d8))
+* compliance default image ([ff1d429](https://github.com/haivivi/platform-core/commit/ff1d429c05a8728ccab854a0da60e4b5053d3a19))
+* mock ([167c6d8](https://github.com/haivivi/platform-core/commit/167c6d8c6cfa847ebcacf65f00160ddd8c0b74ab))
+* **pal:** device log backup ([119dc79](https://github.com/haivivi/platform-core/commit/119dc79c131554a0dfe20998bb3b0f8f3384e447))
+* **pal:** device log backup data ([917f409](https://github.com/haivivi/platform-core/commit/917f409598cbfc138152a9793e4be5a89a939cb3))
+* **pal:** hourly aggregation processor ([cc01ab3](https://github.com/haivivi/platform-core/commit/cc01ab35b054594dc0a878939a6e744c8fb467b7))
+* **portal-web:** trigger website settings update ([388ed46](https://github.com/haivivi/platform-core/commit/388ed467cf4cd6c9e03fa37b8828d5246a3b936f))
+* **www-com:** product page redirect ([dd171b3](https://github.com/haivivi/platform-core/commit/dd171b30b3519f1f59e6264cb17f85e712cb3eff))
+* **www-com:** product page redirect ([7bdd80f](https://github.com/haivivi/platform-core/commit/7bdd80f86c9c867882e62c44505ae2a53bcd5cad))
+* 访问策略-editor应有同步权限 ([#1418](https://github.com/haivivi/platform-core/issues/1418)) ([2d9f492](https://github.com/haivivi/platform-core/commit/2d9f492eb0dbaddc99b27241267b9be4da5849c4))
+
 ## [1.58.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.57.1...platform-core-v1.58.0) (2025-10-29)
 
 
