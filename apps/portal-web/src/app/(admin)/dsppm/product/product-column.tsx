@@ -81,7 +81,7 @@ export const useProductColumns = () => {
       header: "聚焦头像",
       meta: { tabs: ["base-info"] },
       cell: ({ row }) => (
-        <MediaAssetPreview assets={row.original.media?.focusIcon} />
+        <MediaAssetPreview key={row.original.id} assets={row.original.media?.focusIcon} />
       ),
     }),
 
@@ -90,7 +90,7 @@ export const useProductColumns = () => {
       header: "图标",
       meta: { tabs: ["base-info"] },
       cell: ({ row }) => (
-        <MediaAssetPreview assets={row.original.media?.icon} />
+        <MediaAssetPreview key={row.original.id} assets={row.original.media?.icon} />
       ),
     }),
 
@@ -99,7 +99,7 @@ export const useProductColumns = () => {
       header: "灰色图标",
       meta: { tabs: ["base-info"] },
       cell: ({ row }) => (
-        <MediaAssetPreview assets={row.original.media?.greyIcon} />
+        <MediaAssetPreview key={row.original.id} assets={row.original.media?.greyIcon} />
       ),
     }),
 
@@ -108,7 +108,7 @@ export const useProductColumns = () => {
       header: "正面",
       meta: { tabs: ["base-info"] },
       cell: ({ row }) => (
-        <MediaAssetPreview assets={row.original.media?.portrait} />
+        <MediaAssetPreview key={row.original.id} assets={row.original.media?.portrait} />
       ),
     }),
 
@@ -117,7 +117,7 @@ export const useProductColumns = () => {
       header: "45°角",
       meta: { tabs: ["base-info"] },
       cell: ({ row }) => (
-        <MediaAssetPreview assets={row.original.media?.portraitAlt} />
+        <MediaAssetPreview key={row.original.id} assets={row.original.media?.portraitAlt} />
       ),
     }),
 
@@ -126,7 +126,7 @@ export const useProductColumns = () => {
       header: "配对",
       meta: { tabs: ["base-info"] },
       cell: ({ row }) => (
-        <MediaAssetPreview assets={row.original.media?.pairing} />
+        <MediaAssetPreview key={row.original.id} assets={row.original.media?.pairing} />
       ),
     }),
 

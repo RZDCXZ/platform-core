@@ -61,6 +61,7 @@ export const useFigurineCardColumns = () => {
         if (row.original.figurineAsset?.url) {
           return (
             <FileThumbnail
+              key={row.original.id}
               fileUrl={row.original.figurineAsset.url}
               type={row.original.figurineAsset.mimeType}
             />

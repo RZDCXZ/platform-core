@@ -107,7 +107,7 @@ export const usePodcastColumns = () => {
         header: "封面",
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
-          <MediaAssetPreview assets={row.original.mediaAssets?.cover} />
+          <MediaAssetPreview key={row.original.id} assets={row.original.mediaAssets?.cover} />
         ),
       }),
       ...(canEdit

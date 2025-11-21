@@ -169,6 +169,7 @@ export const useMaterialColumns = () => {
         cell: ({ row, table }) => (
           <EditableCellUploader
             columnId="picture"
+            key={row.original.id}
             rowIndex={row.index}
             schema={editMaterialSchema.shape.picture}
             table={table}

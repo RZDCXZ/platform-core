@@ -129,7 +129,10 @@ export const useCharacterColumns = () => {
         header: "头像",
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
-          <MediaAssetPreview assets={row.original.mediaAssets?.avatar} />
+          <MediaAssetPreview
+            key={row.original.id}
+            assets={row.original.mediaAssets?.avatar}
+          />
         ),
       }),
       columnHelper.accessor("mediaAssets", {
@@ -138,6 +141,7 @@ export const useCharacterColumns = () => {
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
           <MediaAssetPreview
+            key={row.original.id}
             assets={row.original.mediaAssets?.advertiseAvatar}
           />
         ),
@@ -147,7 +151,10 @@ export const useCharacterColumns = () => {
         header: "肖像图",
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
-          <MediaAssetPreview assets={row.original.mediaAssets?.portrait} />
+          <MediaAssetPreview
+            key={row.original.id}
+            assets={row.original.mediaAssets?.portrait}
+          />
         ),
       }),
       columnHelper.accessor("mediaAssets", {
@@ -155,7 +162,10 @@ export const useCharacterColumns = () => {
         header: "背景",
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
-          <MediaAssetPreview assets={row.original.mediaAssets?.background} />
+          <MediaAssetPreview
+            key={row.original.id}
+            assets={row.original.mediaAssets?.background}
+          />
         ),
       }),
       ...(canEdit

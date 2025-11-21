@@ -152,6 +152,7 @@ export const useVoiceColumns = () => {
           // />
           <EditableCellUploader
             columnId="avatar"
+            key={row.original.id}
             rowIndex={row.index}
             schema={editVoiceSchema.shape.avatar}
             table={table}
@@ -283,6 +284,7 @@ export const useVoiceColumns = () => {
 
           <EditableCellUploader
             columnId="originalVoice"
+            key={row.original.id}
             rowIndex={row.index}
             schema={editVoiceSchema.shape.originalVoice}
             table={table}
@@ -380,6 +382,7 @@ export const useVoiceColumns = () => {
               maxFiles: 1,
               dir: uploadPaths.voice.showcaseAudio(row.original.id),
             }}
+            key={row.original.id}
             rowIndex={row.index}
             schema={editVoiceSchema.shape.showcaseAudio}
             table={table}

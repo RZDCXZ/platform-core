@@ -125,6 +125,7 @@ export const usePortalAppEditColumns = () => {
         //   overlayClassName="rounded"
         // />
         <EditableCellUploader
+          key={row.original.appId}
           columnId="icon"
           rowIndex={row.index}
           schema={portalAppEditSchema.shape.icon}

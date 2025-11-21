@@ -63,6 +63,7 @@ export const useResourceColumns = () => {
         <div className="flex items-center gap-3">
           {row.original.url ? (
             <FileThumbnail
+              key={row.original.url}
               className="flex-shrink-0"
               fileUrl={row.original.url}
             />

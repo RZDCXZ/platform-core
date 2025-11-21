@@ -135,7 +135,10 @@ export const useChatTopicColumns = () => {
         header: "头像",
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
-          <MediaAssetPreview assets={row.original.mediaAssets?.avatar} />
+          <MediaAssetPreview
+            key={row.original.id}
+            assets={row.original.mediaAssets?.avatar}
+          />
         ),
       }),
       columnHelper.accessor("mediaAssets", {
@@ -144,6 +147,7 @@ export const useChatTopicColumns = () => {
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
           <MediaAssetPreview
+            key={row.original.id}
             assets={row.original.mediaAssets?.advertiseAvatar}
           />
         ),
@@ -153,7 +157,10 @@ export const useChatTopicColumns = () => {
         header: "封面图",
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
-          <MediaAssetPreview assets={row.original.mediaAssets?.cover} />
+          <MediaAssetPreview
+            key={row.original.id}
+            assets={row.original.mediaAssets?.cover}
+          />
         ),
       }),
       ...(canEdit
