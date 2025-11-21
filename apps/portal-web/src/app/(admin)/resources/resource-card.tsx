@@ -140,6 +140,7 @@ function ResourceCard({ resource, className }: ResourceCardProps) {
         className="size-full"
         name={resource.name}
         showFileName="hover"
+        nameLines={1}
         fileUrl={resource.url!}
         buttons={buttons}
         buttonsLayout={{ layout: "grid", className: "gap-4" }}

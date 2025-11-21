@@ -2,7 +2,7 @@
 
 import { Link as LinkIcon } from "lucide-react";
 
-import { DirectFilePreview } from "@/components/file-preview";
+import { FilePreviewContainer } from "@/components/file-viewer";
 import {
   Tooltip,
   TooltipContent,
@@ -36,26 +36,19 @@ export function ResourcePickerPreview() {
           <LinkIcon size={16} className="text-accent-foreground" />
         )}
       </span>
-      <div className="flex h-[232px] w-full items-center justify-center">
+      <div className="flex h-[232px] w-full items-center justify-center overflow-hidden">
         {!selectResource?.url ? (
           <div className="bg-accent flex size-[232px] items-center justify-center text-sm text-black/35">
             请在右侧选择资源后预览
           </div>
         ) : (
           <div className="relative size-full">
-            <DirectFilePreview
-              file={selectResource.url}
-              objectFit="contain"
-              audioClassName="pt-4"
-              mediaOptions={{
-                ratio: "16:9",
-                controls: [
-                  "play",
-                  "progress",
-                  "current-time",
-                  "volume",
-                  "mute",
-                ],
+            <FilePreviewContainer
+              key={selectResource.url}
+              fileUrl={selectResource.url}
+              previewConfig={{
+                video: { options: { ratio: "16:9" } },
+                image: { className: "h-full w-full" },
               }}
             />
           </div>

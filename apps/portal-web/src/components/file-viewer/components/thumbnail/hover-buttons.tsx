@@ -7,6 +7,7 @@ import React from "react";
 import type { ButtonsLayoutConfig, CustomButtonConfig } from "@/components/file-viewer/types/thumbnail";
 import {
   getButtonsLayoutClass,
+  getNameLimitClass,
 } from "@/components/file-viewer/utils/thumbnail";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +16,7 @@ interface HoverButtonsProps {
   buttonsLayout?: ButtonsLayoutConfig;
   name?: string;
   showFileName?: "hover" | "container" | "both" | "none";
+  nameLines?: number;
   buttonContainerClassName?: string;
 }
 
@@ -23,12 +25,14 @@ export const HoverButtons: React.FC<HoverButtonsProps> = ({
   buttonsLayout = { layout: "horizontal" },
   name,
   showFileName = "none",
+  nameLines = 1,
   buttonContainerClassName,
 }) => {
   if (buttons.length === 0) return null;
 
   // 判断是否应该在悬停蒙版上显示文件名
   const shouldShowFileName = (showFileName === "hover" || showFileName === "both") && name;
+  const nameLimitClass = getNameLimitClass(nameLines);
 
   return (
     <div
@@ -39,13 +43,14 @@ export const HoverButtons: React.FC<HoverButtonsProps> = ({
     >
       {/* 顶部标题文本 */}
       {shouldShowFileName && (
-        <div className="flex w-full h-9 items-center text-white">
-          <h3
-            className="truncate text-sm font-semibold"
-            title={name}
-          >
-            {name}
-          </h3>
+        <div
+          className={cn(
+            "font-semibold break-all text-sm h-9 leading-9 items-center text-white",
+            nameLimitClass,
+          )}
+          title={name}
+        >
+          {name}
         </div>
       )}
       {/* 按钮区域 */}

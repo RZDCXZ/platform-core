@@ -35,9 +35,10 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
   type = "",
   fileUrl,
   className,
-  background = "transparent"
+  background = "transparent",
+  previewConfig,
 }) => {
-  const { state, error, setSuccess, setError } = usePreviewState(PreviewState.LOADING);
+  const { state, error, setLoading, setSuccess, setError } = usePreviewState(PreviewState.LOADING);
 
   const previewToUse = useMemo(() => {
     if (!fileUrl) {
@@ -50,6 +51,9 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
   }, [fileUrl]);
 
   React.useEffect(() => {
+    // 当 fileUrl 或 type 改变时，先重置为加载状态
+    setLoading();
+
     // 检查是否有可用的文件源
     if (!fileUrl) {
       setError("没有可用的文件源");
@@ -71,7 +75,7 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
     }
 
     setSuccess();
-  }, [type, fileUrl, setSuccess, setError]);
+  }, [type, fileUrl, setLoading, setSuccess, setError]);
 
   // 背景样式映射
   const backgroundClassName = {
@@ -154,6 +158,8 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
           alt={name || "Image Preview"}
           name={name}
           onError={handleError}
+          className={previewConfig?.image?.className}
+          {...(previewConfig?.image?.options)}
         />
       );
     }
@@ -165,6 +171,9 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
           src={previewToUse}
           name={name}
           onError={handleError}
+          className={previewConfig?.video?.className}
+          options={previewConfig?.video?.options}
+
         />
       );
     }
@@ -176,6 +185,8 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
           src={previewToUse}
           name={name}
           onError={handleError}
+          className={previewConfig?.audio?.className}
+          options={previewConfig?.audio?.options}
         />
       );
     }
@@ -187,6 +198,8 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
           src={previewToUse}
           name={name}
           onError={handleError}
+          className={previewConfig?.pdf?.className}
+          {...(previewConfig?.pdf?.options)}
         />
       );
     }
@@ -198,6 +211,8 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
           src={previewToUse}
           name={name}
           onError={handleError}
+          className={previewConfig?.rive?.className}
+          {...(previewConfig?.rive?.options)}
         />
       );
     }
@@ -209,6 +224,8 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
           src={previewToUse}
           name={name}
           onError={handleError}
+          className={previewConfig?.text?.className}
+          {...(previewConfig?.text?.options || {})}
         />
       );
     }

@@ -134,6 +134,7 @@ export const FileThumbnail: React.FC<FileThumbnailProps> = ({
           buttonsLayout={buttonsLayout}
           name={name}
           showFileName={showFileName}
+          nameLines={nameLines}
           buttonContainerClassName={buttonContainerClassName}
         />
       </div>
