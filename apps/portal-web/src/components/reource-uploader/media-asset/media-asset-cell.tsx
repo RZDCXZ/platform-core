@@ -22,7 +22,7 @@ const AssetViewer = memo(function AssetViewer({ asset }: { asset?: Asset }) {
       </div>
     );
   }
-  return <FileThumbnail fileUrl={asset.url} type={asset.mimeType} />;
+  return <FileThumbnail className="rounded-xl" fileUrl={asset.url} type={asset.mimeType} />;
 });
 
 /**
@@ -99,6 +99,16 @@ const AssetEditor = memo(function AssetEditor({
       layout={{
         listType: "media-list",
         selector: "media",
+        listConfigs: {
+          fileItemMedia: {
+            borderRadius: "xl",
+          }
+        },
+        selectorConfigs: {
+          media: {
+            borderRadius: "xl",
+          },
+        },
       }}
       accept={accept}
       upload={{
@@ -145,6 +155,7 @@ export const AssetCell = memo(function AssetCell({
 
   return mode === "edit" ? (
     <AssetEditor
+      key={asset?.url}
       asset={asset}
       assetType={assetType}
       presetLabelKeys={field.presetLabelKeys as PresetLabelKey[]}

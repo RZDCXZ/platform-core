@@ -15,8 +15,9 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import { EditableCellMediaAsset } from "@/components/data-table/editable-cells/editable-cell-media-asset";
 import { useConfirmDialog } from "@/components/dialog";
-import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
+import { MediaAssetField } from "@/components/reource-uploader/media-asset/types";
 import type { ChatTopic } from "@/features/chat-topics";
 import { PresetLabelKey } from "@/features/resource-label";
 import { usePermission } from "@/hooks/use-permission";
@@ -162,11 +163,11 @@ export const useChatTopicColumns = () => {
               header: "多媒体资源",
               meta: { tabs: ["base-info"] },
               cell: ({ row, table }) => {
-                const mediaAssets = [
+                const mediaAssets: MediaAssetField[] = [
                   {
                     label: "头像",
-                    field: "avatar",
-                    mediaAssets: row.original.mediaAssets?.avatar || {},
+                    id: "avatar",
+                    value: row.original.mediaAssets?.avatar || {},
                     presetLabelKeys: [PresetLabelKey.CHAT_TOPIC_AVATAR],
                     dir: uploadPaths.chatTopic.mediaAsset.avatar(
                       row.original.id,
@@ -174,9 +175,8 @@ export const useChatTopicColumns = () => {
                   },
                   {
                     label: "广告头像",
-                    field: "advertiseAvatar",
-                    mediaAssets:
-                      row.original.mediaAssets?.advertiseAvatar || {},
+                    id: "advertiseAvatar",
+                    value: row.original.mediaAssets?.advertiseAvatar || {},
                     presetLabelKeys: [PresetLabelKey.CHAT_TOPIC_AD_AVATAR],
                     dir: uploadPaths.chatTopic.mediaAsset.advertiseAvatar(
                       row.original.id,
@@ -184,8 +184,8 @@ export const useChatTopicColumns = () => {
                   },
                   {
                     label: "封面图",
-                    field: "cover",
-                    mediaAssets: row.original.mediaAssets?.cover || {},
+                    id: "cover",
+                    value: row.original.mediaAssets?.cover || {},
                     presetLabelKeys: [PresetLabelKey.CHAT_TOPIC_COVER],
                     dir: uploadPaths.chatTopic.mediaAsset.cover(
                       row.original.id,
@@ -194,25 +194,23 @@ export const useChatTopicColumns = () => {
                 ];
 
                 return (
-                  <MediaAssetsEditCell
-                    dir={uploadPaths.common.resource}
-                    mediaAssets={mediaAssets}
-                    id={row.original.id}
-                    row={row}
+                  <EditableCellMediaAsset
+                    value={mediaAssets}
                     table={table}
-                    hideView
+                    canView={false}
+                    title="多媒体资源"
                     onUpdate={(data) => {
                       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
                       const norm = (v: any) =>
                         v == null || v === "" ? null : v;
                       // 提取头像和封面图URL，优先级：gif > image
                       const avatarUrl =
-                        data.mediaAssets?.avatar?.gif?.url ||
-                        data.mediaAssets?.avatar?.image?.url ||
+                        data.avatar?.gif?.url ||
+                        data.avatar?.image?.url ||
                         null;
                       const coverUrl =
-                        data.mediaAssets?.cover?.gif?.url ||
-                        data.mediaAssets?.cover?.image?.url ||
+                        data.cover?.gif?.url ||
+                        data.cover?.image?.url ||
                         null;
 
                       // 原始url（从mediaAssets对象里提取）
@@ -227,7 +225,7 @@ export const useChatTopicColumns = () => {
 
                       // 构建批量更新的数据对象
                       const updateData: Record<string, unknown> = {
-                        mediaAssets: data.mediaAssets,
+                        mediaAssets: data,
                       };
 
                       // 只有当值发生变化时才添加到更新数据中

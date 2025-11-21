@@ -34,6 +34,24 @@ export function MediaAssetContent({
     setLocalFields(fields);
   }, [fields]);
 
+  // 在编辑模式下，将最新的媒体资源数据同步给父组件
+  useEffect(() => {
+    if (mode !== "edit" || !onUpdate) {
+      return;
+    }
+
+    const mediaAssets: Record<string, MediaAssets> = {};
+    localFields.forEach(field => {
+      const hasAnyValidAsset = field.value && Object.values(field.value).some(
+        asset => asset && asset.url
+      );
+
+      mediaAssets[field.id] = hasAnyValidAsset ? field.value! : {};
+    });
+
+    onUpdate(mediaAssets);
+  }, [localFields, mode, onUpdate]);
+
   const handleAssetUpdate = useCallback(
     (fieldId: string, type: MediaAssetResourceType, asset?: Asset) => {
       setLocalFields(prevFields => {
@@ -53,28 +71,10 @@ export function MediaAssetContent({
           }
           return field;
         });
-
-        // 通知父组件数据变化
-        if (mode === "edit" && onUpdate) {
-          const mediaAssets: Record<string, MediaAssets> = {};
-          newFields.forEach(field => {
-            const hasAnyValidAsset = field.value && Object.values(field.value).some(
-              asset => asset && asset.url
-            );
-
-            if (hasAnyValidAsset) {
-              mediaAssets[field.id] = field.value!;
-            } else {
-              mediaAssets[field.id] = {};
-            }
-          });
-          onUpdate(mediaAssets);
-        }
-
         return newFields;
       });
     },
-    [mode, onUpdate]
+    []
   );
 
   return (
@@ -88,7 +88,10 @@ export function MediaAssetContent({
         <div className="col-span-1 text-center">已填</div>
       </div>
       {localFields.map((field) => (
-        <div key={field.id} className="grid grid-cols-6 gap-4 border-b py-3">
+        <div
+          key={field.id}
+          className="grid grid-cols-6 gap-4 border-b py-3"
+        >
           <div className="col-span-1 flex items-center justify-center text-sm font-normal leading-5">
             {field.label}
           </div>

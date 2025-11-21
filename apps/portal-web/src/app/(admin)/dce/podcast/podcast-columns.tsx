@@ -14,9 +14,10 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import { EditableCellMediaAsset } from "@/components/data-table/editable-cells/editable-cell-media-asset";
 import { EditableCellTimeRangePicker } from "@/components/data-table/editable-cells/editable-cell-time-range-picker";
 import { useConfirmDialog } from "@/components/dialog";
-import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
+import { MediaAssetField } from "@/components/reource-uploader/media-asset/types";
 import type { PodcastWithAccessPolicy } from "@/features/podcast";
 import { PresetLabelKey } from "@/features/resource-label";
 import { usePermission } from "@/hooks/use-permission";
@@ -116,31 +117,29 @@ export const usePodcastColumns = () => {
               header: "多媒体资源",
               meta: { tabs: ["base-info"] },
               cell: ({ row, table }) => {
-                const mediaAssets = [
+                const mediaAssets: MediaAssetField[] = [
                   {
                     label: "封面",
-                    field: "cover",
-                    mediaAssets: row.original.mediaAssets?.cover || {},
+                    id: "cover",
+                    value: row.original.mediaAssets?.cover || {},
                     presetLabelKeys: [PresetLabelKey.PODCASTS_COVER],
                     dir: uploadPaths.podcast.mediaAssets.cover(row.original.id),
                   },
                 ];
 
                 return (
-                  <MediaAssetsEditCell
-                    dir={uploadPaths.common.resource}
-                    mediaAssets={mediaAssets}
-                    id={row.original.id}
-                    row={row}
+                  <EditableCellMediaAsset
+                    value={mediaAssets}
                     table={table}
-                    hideView
+                    canView={false}
+                    title="多媒体资源"
                     onUpdate={(data) => {
                       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
                       const norm = (v: any) =>
                         v == null || v === "" ? null : v;
                       const coverUrl =
-                        data.mediaAssets?.cover?.gif?.url ||
-                        data.mediaAssets?.cover?.image?.url ||
+                        data.cover?.gif?.url ||
+                        data.cover?.image?.url ||
                         null;
 
                       const oldCoverUrl =
@@ -149,7 +148,7 @@ export const usePodcastColumns = () => {
                         null;
 
                       const updateData: Record<string, unknown> = {
-                        mediaAssets: data.mediaAssets,
+                        mediaAssets: data,
                       };
 
                       if (norm(coverUrl) !== norm(oldCoverUrl)) {

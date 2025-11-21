@@ -13,8 +13,9 @@ import {
   TableActions,
   UpdateFieldDto,
 } from "@/components/data-table";
+import { EditableCellMediaAsset } from "@/components/data-table/editable-cells/editable-cell-media-asset";
 import { useConfirmDialog } from "@/components/dialog";
-import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
+import { MediaAssetField } from "@/components/reource-uploader/media-asset/types";
 import { capabilitiesOptions, type Product } from "@/features/product";
 import { PresetLabelKey } from "@/features/resource-label";
 import { useToast } from "@/hooks/use-toast";
@@ -132,66 +133,63 @@ export const useProductColumns = () => {
     columnHelper.accessor("media", {
       header: "多媒体资源",
       cell: ({ row, table }) => {
-        const mediaAssets = [
+        const mediaAssets: MediaAssetField[] = [
           {
             label: "聚焦图标",
-            field: "focusIcon",
-            mediaAssets: row.original.media?.focusIcon || {},
+            id: "focusIcon",
+            value: row.original.media?.focusIcon || {},
             presetLabelKeys: [PresetLabelKey.PRODUCT_FOCUS_ICON],
             dir: uploadPaths.product.mediaAsset.focusIcon(row.original.id),
           },
           {
             label: "图标",
-            field: "icon",
-            mediaAssets: row.original.media?.icon || {},
+            id: "icon",
+            value: row.original.media?.icon || {},
             presetLabelKeys: [PresetLabelKey.PRODUCT_ICON],
             dir: uploadPaths.product.mediaAsset.icon(row.original.id),
           },
           {
             label: "灰色图标",
-            field: "greyIcon",
-            mediaAssets: row.original.media?.greyIcon || {},
+            id: "greyIcon",
+            value: row.original.media?.greyIcon || {},
             presetLabelKeys: [PresetLabelKey.PRODUCT_GRAY_ICON],
             dir: uploadPaths.product.mediaAsset.greyIcon(row.original.id),
           },
           {
             label: "正面",
-            field: "portrait",
-            mediaAssets: row.original.media?.portrait || {},
+            id: "portrait",
+            value: row.original.media?.portrait || {},
             presetLabelKeys: [PresetLabelKey.PRODUCT_FRONT_VIEW],
             dir: uploadPaths.product.mediaAsset.portrait(row.original.id),
           },
           {
             label: "45°角",
-            field: "portraitAlt",
-            mediaAssets: row.original.media?.portraitAlt || {},
+            id: "portraitAlt",
+            value: row.original.media?.portraitAlt || {},
             dir: uploadPaths.product.mediaAsset.portraitAlt(row.original.id),
             presetLabelKeys: [PresetLabelKey.PRODUCT_ANGLE_VIEW],
           },
           {
             label: "配对",
-            field: "pairing",
-            mediaAssets: row.original.media?.pairing || {},
+            id: "pairing",
+            value: row.original.media?.pairing || {},
             presetLabelKeys: [PresetLabelKey.PRODUCT_PAIRING_VIDEO],
             dir: uploadPaths.product.mediaAsset.pairing(row.original.id),
           },
         ];
 
         return (
-          <MediaAssetsEditCell
-            columnId="media"
-            dir={uploadPaths.common.resource}
-            mediaAssets={mediaAssets}
-            id={row.original.id}
+          <EditableCellMediaAsset
+            value={mediaAssets}
+            table={table}
+            title="多媒体资源"
             onUpdate={(data) => {
               handleUpdateProduct({
                 rowIndex: row.index,
                 columnId: "media",
-                value: data.mediaAssets,
+                value: data,
               });
             }}
-            row={row}
-            table={table}
           />
         );
       },

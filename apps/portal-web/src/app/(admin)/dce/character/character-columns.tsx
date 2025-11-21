@@ -16,14 +16,15 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import { EditableCellMediaAsset } from "@/components/data-table/editable-cells/editable-cell-media-asset";
 import { useConfirmDialog } from "@/components/dialog";
+import { MediaAssetField } from "@/components/reource-uploader/media-asset/types";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import type { Character } from "@/features/character";
 import { genderOptions, typeOptions } from "@/features/character/dto";
 import { PresetLabelKey } from "@/features/resource-label";
@@ -164,11 +165,11 @@ export const useCharacterColumns = () => {
               header: "多媒体资源",
               meta: { tabs: ["base-info"] },
               cell: ({ row, table }) => {
-                const mediaAssets = [
+                const mediaAssets: MediaAssetField[] = [
                   {
                     label: "头像",
-                    field: "avatar",
-                    mediaAssets: row.original.mediaAssets?.avatar || {},
+                    id: "avatar",
+                    value: row.original.mediaAssets?.avatar || {},
                     presetLabelKeys: [PresetLabelKey.CHARACTER_AVATAR],
                     dir: uploadPaths.character.mediaAsset.avatar(
                       row.original.id,
@@ -176,9 +177,8 @@ export const useCharacterColumns = () => {
                   },
                   {
                     label: "广告头像",
-                    field: "advertiseAvatar",
-                    mediaAssets:
-                      row.original.mediaAssets?.advertiseAvatar || {},
+                    id: "advertiseAvatar",
+                    value: row.original.mediaAssets?.advertiseAvatar || {},
                     presetLabelKeys: [PresetLabelKey.CHARACTER_AD_AVATAR],
                     dir: uploadPaths.character.mediaAsset.advertiseAvatar(
                       row.original.id,
@@ -186,8 +186,8 @@ export const useCharacterColumns = () => {
                   },
                   {
                     label: "肖像图",
-                    field: "portrait",
-                    mediaAssets: row.original.mediaAssets?.portrait || {},
+                    id: "portrait",
+                    value: row.original.mediaAssets?.portrait || {},
                     presetLabelKeys: [PresetLabelKey.CHARACTER_PORTRAIT_PHOTO],
                     dir: uploadPaths.character.mediaAsset.portrait(
                       row.original.id,
@@ -195,8 +195,8 @@ export const useCharacterColumns = () => {
                   },
                   {
                     label: "背景",
-                    field: "background",
-                    mediaAssets: row.original.mediaAssets?.background || {},
+                    id: "background",
+                    value: row.original.mediaAssets?.background || {},
                     presetLabelKeys: [PresetLabelKey.CHARACTER_BACKGROUND],
                     dir: uploadPaths.character.mediaAsset.background(
                       row.original.id,
@@ -205,25 +205,23 @@ export const useCharacterColumns = () => {
                 ];
 
                 return (
-                  <MediaAssetsEditCell
-                    dir={uploadPaths.common.resource}
-                    mediaAssets={mediaAssets}
-                    id={row.original.id}
-                    row={row}
+                  <EditableCellMediaAsset
+                    value={mediaAssets}
                     table={table}
-                    hideView
+                    canView={false}
+                    title="多媒体资源"
                     onUpdate={(data) => {
                       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
                       const norm = (v: any) =>
                         v == null || v === "" ? null : v;
                       // 提取头像和肖像图URL，优先级：gif > image
                       const avatarUrl =
-                        data.mediaAssets?.avatar?.gif?.url ||
-                        data.mediaAssets?.avatar?.image?.url ||
+                        data.avatar?.gif?.url ||
+                        data.avatar?.image?.url ||
                         null;
                       const portraitUrl =
-                        data.mediaAssets?.portrait?.gif?.url ||
-                        data.mediaAssets?.portrait?.image?.url ||
+                        data.portrait?.gif?.url ||
+                        data.portrait?.image?.url ||
                         null;
 
                       // 原始url（从mediaAssets对象里提取）
@@ -238,7 +236,7 @@ export const useCharacterColumns = () => {
 
                       // 构建批量更新的数据对象
                       const updateData: Record<string, unknown> = {
-                        mediaAssets: data.mediaAssets,
+                        mediaAssets: data,
                       };
 
                       // 只有当值发生变化时才添加到更新数据中
