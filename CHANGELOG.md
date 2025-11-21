@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.59.2](https://github.com/haivivi/platform-core/compare/platform-core-v1.59.1...platform-core-v1.59.2) (2025-11-20)
+
+
+### Bug Fixes
+
+* **portal-web:** mpm router ([3982e71](https://github.com/haivivi/platform-core/commit/3982e716b2d86b7904fbd5e0f1f03fb213d544bf))
+
 ## [1.59.1](https://github.com/haivivi/platform-core/compare/platform-core-v1.59.0...platform-core-v1.59.1) (2025-11-20)
 
 
