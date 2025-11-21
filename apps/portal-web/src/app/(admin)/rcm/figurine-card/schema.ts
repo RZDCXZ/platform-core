@@ -19,7 +19,12 @@ export type CreateFigurineCardSchemaType = z.infer<
 >;
 
 export const searchFigurineCardSchema = z.object({
-  code: z.string().optional(),
+  code: z
+    .string()
+    .optional()
+    .refine((val) => !val || /^FIG[3-9A-Y]{12}$/.test(val), {
+      message: "请输入有效的 Code",
+    }),
   characterId: z.string().optional(),
   useBy: z
     .string()
