@@ -1,6 +1,6 @@
 import { type Table } from "@tanstack/react-table";
 import dayjs from "dayjs";
-import { LucideFileSymlink, Upload } from "lucide-react";
+import { Download, LucideFileSymlink } from "lucide-react";
 import { useState } from "react";
 
 import { listStockItem } from "@/app/(admin)/stock/action";
@@ -104,7 +104,7 @@ export function StockItemTableToolbar({ pagination }: StockItemToolbarProps) {
               size="sm"
               disabled={total === 0}
             >
-              <Upload size={20} />
+              <Download size={20} />
               导出
             </Button>
           </div>
