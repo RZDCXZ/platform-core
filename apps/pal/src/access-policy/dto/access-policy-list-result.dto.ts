@@ -1,6 +1,7 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { IsOptional } from "class-validator";
 
+import { Album } from "src/album";
 import { AudioTrack } from "src/audio-track";
 import { Character } from "src/character";
 import { ChatTopic } from "src/chat-topic";
@@ -29,6 +30,10 @@ export class AccessPolicyListResult extends AccessPolicyDoc {
   @IsOptional()
   @ApiProperty({ type: AudioTrack })
   audioTrack?: AudioTrack;
+
+  @IsOptional()
+  @ApiProperty({ type: Album })
+  album?: Album;
 
   @IsOptional()
   @ApiProperty()

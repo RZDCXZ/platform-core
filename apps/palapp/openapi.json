@@ -1,5 +1,5 @@
 {
-  "hash": "eb75d4cdafdbb2fde860877ff126b2ff4f055309ae5f9db40e8a2686e6ecdf90",
+  "hash": "16386ee7351f502b94d5c027a36b491ccaffcc21551ab87af23d01f3533a9761",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -7438,6 +7438,314 @@
           }
         ]
       }
+    },
+    "/palapp/v1/albums": {
+      "get": {
+        "operationId": "listAlbums",
+        "summary": "",
+        "description": "List albums",
+        "parameters": [
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "title_like",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "displayOrder_gt",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "displayOrder",
+                "-displayOrder"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "characterId",
+            "required": false,
+            "in": "query",
+            "description": "角色 ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "virtualDeviceId",
+            "required": false,
+            "in": "query",
+            "description": "虚拟设备 ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of album.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppAlbum"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "albums"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/albums/{albumId}": {
+      "get": {
+        "operationId": "getAlbum",
+        "summary": "",
+        "description": "Find album by id",
+        "parameters": [
+          {
+            "name": "albumId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The album with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppAlbum"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "albums"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/albums/{albumId}/tracks": {
+      "get": {
+        "operationId": "listAudioTracks",
+        "summary": "",
+        "description": "List audio tracks by expected album id",
+        "parameters": [
+          {
+            "name": "albumId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of audio tracks with expected album id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PalAppAudioTrack"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "albums"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/albums/{albumId}/tracks/{audioTrackId}": {
+      "get": {
+        "operationId": "getAudioTrack",
+        "summary": "",
+        "description": "Find audio track by id",
+        "parameters": [
+          {
+            "name": "albumId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "audioTrackId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The audio track with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppAudioTrack"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "albums"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
     }
   },
   "info": {
@@ -11516,6 +11824,160 @@
           "language",
           "title",
           "sendAt"
+        ]
+      },
+      "AlbumAssets": {
+        "type": "object",
+        "properties": {
+          "cover": {
+            "description": "封面",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "background": {
+            "description": "背景",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          }
+        },
+        "required": [
+          "cover"
+        ]
+      },
+      "PalAppAlbum": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "专辑标题"
+          },
+          "description": {
+            "type": "string",
+            "description": "专辑描述"
+          },
+          "albumAssets": {
+            "description": "专辑相关资源配置，如封面、背景图",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AlbumAssets"
+              }
+            ]
+          },
+          "bgColor": {
+            "type": "string",
+            "description": "背景色，用于 APP 上 UI 展示颜色"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "title",
+          "id"
+        ]
+      },
+      "PalAppAudioTrack": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "歌曲标题"
+          },
+          "url": {
+            "type": "string",
+            "description": "存储地址"
+          },
+          "description": {
+            "type": "string",
+            "description": "歌曲描述"
+          },
+          "artist": {
+            "type": "string",
+            "description": "作者"
+          },
+          "lyrics": {
+            "type": "string",
+            "description": "歌词"
+          },
+          "genre": {
+            "type": "string",
+            "description": "风格"
+          },
+          "coverUrl": {
+            "type": "string",
+            "description": "封面图片URL"
+          },
+          "publishTime": {
+            "type": "string",
+            "description": "发布时间"
+          },
+          "albumName": {
+            "type": "string",
+            "description": "专辑名称"
+          },
+          "durationMillisec": {
+            "type": "number",
+            "description": "歌曲时长（毫秒）"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "title",
+          "url",
+          "id"
         ]
       }
     }

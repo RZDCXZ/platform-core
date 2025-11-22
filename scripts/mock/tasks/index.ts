@@ -375,6 +375,16 @@ export const taskList: TaskType[] = [
     handle: cookHourlyAgg,
   },
   {
+    id: "init-audio-tracks",
+    name: "初始化曲库",
+    handle: cookAudioTracks,
+  },
+  {
+    id: "init-album",
+    name: "初始化专辑",
+    handle: cookAlbums,
+  },
+  {
     id: "init-access-policy",
     name: "初始化访问策略",
     handle: cookAccessPolicy,
@@ -393,16 +403,6 @@ export const taskList: TaskType[] = [
     id: "init-digital-content-draft",
     name: "初始化数字内容评审",
     handle: cookDigitalContentDraft,
-  },
-  {
-    id: "init-audio-tracks",
-    name: "初始化曲库",
-    handle: cookAudioTracks,
-  },
-  {
-    id: "init-album",
-    name: "初始化专辑",
-    handle: cookAlbums,
   },
   {
     id: "init-playlist",

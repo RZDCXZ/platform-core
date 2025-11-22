@@ -1,7 +1,8 @@
-import { Injectable } from "@nestjs/common";
+import { forwardRef, Inject, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 
+import { AlbumService } from "src/album";
 import { AudioTrackService } from "src/audio-track";
 import { CharacterService } from "src/character";
 import { ChatTopicService } from "src/chat-topic";
@@ -24,6 +25,8 @@ export class AccessPolicyScheduleService {
     private readonly chatTopicService: ChatTopicService,
     private readonly podcastService: PodcastService,
     private readonly audioTrackService: AudioTrackService,
+    @Inject(forwardRef(() => AlbumService))
+    private readonly albumService: AlbumService,
   ) {}
 
   async syncAccessPolicyData() {
@@ -41,6 +44,9 @@ export class AccessPolicyScheduleService {
 
     // 同步AUDIO_TRACK类型的AccessPolicy
     await this.syncAudioTrackAccessPolicies();
+
+    // 同步ALBUM类型的AccessPolicy
+    await this.syncAlbumAccessPolicies();
   }
 
   async syncVoiceAccessPolicies() {
@@ -262,6 +268,26 @@ export class AccessPolicyScheduleService {
     }
   }
 
+  async syncAlbumAccessPolicies() {
+    const batchSize = 1000;
+    const cursor = this.accessPolicyModel
+      .find({ resourceType: ResourceType.ALBUM })
+      .cursor({ batchSize });
+
+    let batch: string[] = [];
+    for await (const { resource } of cursor) {
+      batch.push(resource);
+      if (batch.length >= batchSize) {
+        await this.batchUpdateAlbumFilterData(batch);
+        batch = [];
+      }
+    }
+
+    if (batch.length > 0) {
+      await this.batchUpdateAlbumFilterData(batch);
+    }
+  }
+
   async batchUpdatePodcastFilterData(podcastIds: string[]) {
     const podcasts = await this.podcastService.list({
       id: podcastIds,
@@ -307,6 +333,32 @@ export class AccessPolicyScheduleService {
           filter: {
             resource: audioTrackId,
             resourceType: ResourceType.AUDIO_TRACK,
+          },
+        },
+      });
+    }
+
+    ops.length && (await this.accessPolicyModel.bulkWrite(ops));
+  }
+
+  async batchUpdateAlbumFilterData(albumIds: string[]) {
+    const albums = await this.albumService.list({
+      id: albumIds,
+      _limit: albumIds.length,
+    });
+    const foundAlbumIds = albums.map((album) => album.id);
+    const notFoundAlbumIds = albumIds.filter(
+      (id) => !foundAlbumIds.includes(id),
+    );
+
+    const ops: any[] = [];
+
+    for (const albumId of notFoundAlbumIds) {
+      ops.push({
+        deleteOne: {
+          filter: {
+            resource: albumId,
+            resourceType: ResourceType.ALBUM,
           },
         },
       });

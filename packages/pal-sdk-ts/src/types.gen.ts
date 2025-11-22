@@ -82,6 +82,7 @@ export type AccessPolicyListResult = {
     chatTopic?: ChatTopic;
     podcast?: Podcast;
     audioTrack?: AudioTrack;
+    album?: Album;
     id?: string;
     createAt?: Date;
     updateAt?: Date;
@@ -357,26 +358,6 @@ export type Asset = {
 
 export type AudioTrack = {
     /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-    /**
      * 歌曲标题
      */
     title: string;
@@ -420,6 +401,26 @@ export type AudioTrack = {
      * 标签
      */
     tags?: Array<(string)>;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
 };
 
 export type BindDeviceDto = {
@@ -4276,7 +4277,7 @@ export type ReportStatus = 'CREATED' | 'GENERATED' | 'SKIPPED' | 'RELEASED';
 /**
  * 资源类型
  */
-export type ResourceType = 'CHARACTER' | 'VOICE' | 'CHAT_TOPIC' | 'CHARACTER_FIGURINE' | 'PODCAST' | 'AUDIO_TRACK';
+export type ResourceType = 'CHARACTER' | 'VOICE' | 'CHAT_TOPIC' | 'CHARACTER_FIGURINE' | 'PODCAST' | 'AUDIO_TRACK' | 'ALBUM';
 
 /**
  * 范围层级
@@ -15179,6 +15180,21 @@ export type ListAccessPolicyResponseTransformer = (data: any) => Promise<ListAcc
 
 export type AccessPolicyListResultModelResponseTransformer = (data: any) => AccessPolicyListResult;
 
+export type AlbumModelResponseTransformer = (data: any) => Album;
+
+export const AlbumModelResponseTransformer: AlbumModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    if (Array.isArray(data?.labels)) {
+        data.labels.forEach(LabelModelResponseTransformer);
+    }
+    return data;
+};
+
 export const AccessPolicyListResultModelResponseTransformer: AccessPolicyListResultModelResponseTransformer = data => {
     if (data?.character) {
         CharacterModelResponseTransformer(data.character);
@@ -15194,6 +15210,9 @@ export const AccessPolicyListResultModelResponseTransformer: AccessPolicyListRes
     }
     if (data?.audioTrack) {
         AudioTrackModelResponseTransformer(data.audioTrack);
+    }
+    if (data?.album) {
+        AlbumModelResponseTransformer(data.album);
     }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
@@ -15226,21 +15245,6 @@ export const UpdateAccessPolicyResponseTransformer: UpdateAccessPolicyResponseTr
 };
 
 export type CreateAlbumResponseTransformer = (data: any) => Promise<CreateAlbumResponse>;
-
-export type AlbumModelResponseTransformer = (data: any) => Album;
-
-export const AlbumModelResponseTransformer: AlbumModelResponseTransformer = data => {
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
-    if (Array.isArray(data?.labels)) {
-        data.labels.forEach(LabelModelResponseTransformer);
-    }
-    return data;
-};
 
 export const CreateAlbumResponseTransformer: CreateAlbumResponseTransformer = async (data) => {
     AlbumModelResponseTransformer(data);

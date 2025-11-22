@@ -14,9 +14,9 @@ import {
 import { listProjectGears } from "@haivivi/aiot-sdk-ts-fetch";
 import { listNamespaces } from "@haivivi/auth-sdk-ts-fetch";
 import { listDeviceSeries } from "@haivivi/pms-sdk-ts-fetch";
-import { getUsersWithToken } from "../index";
-import { settings } from "../../settings";
 import pLimit from "p-limit";
+import { settings } from "../../settings";
+import { getUsersWithToken } from "../index";
 const limit = pLimit(settings.concurrency);
 enum ResourceType {
   CHARACTER = "CHARACTER",
@@ -25,6 +25,7 @@ enum ResourceType {
   CHARACTER_FIGURINE = "CHARACTER_FIGURINE",
   PODCAST = "PODCAST",
   AUDIO_TRACK = "AUDIO_TRACK",
+  ALBUM = "ALBUM",
 }
 
 enum ScopeLevel {
@@ -57,6 +58,7 @@ const accessPolicyResourceTypeUiList = [
   { value: ResourceType.CHARACTER_FIGURINE, text: "小塑像角色" },
   { value: ResourceType.PODCAST, text: "播客" },
   { value: ResourceType.AUDIO_TRACK, text: "歌曲" },
+  { value: ResourceType.ALBUM, text: "专辑" },
 ];
 
 const toAccessPolicyResourceTypeText = (resourceType: ResourceType) =>
@@ -112,6 +114,8 @@ export const cookAccessPolicy = async (count: number = 100) => {
       resource = faker.helpers.arrayElement(podcasts).id;
     } else if (resourceType === ResourceType.AUDIO_TRACK) {
       resource = faker.helpers.arrayElement(audioTracks).id;
+    } else if (resourceType === ResourceType.ALBUM) {
+      resource = faker.helpers.arrayElement(albums).id;
     }
 
     let scope: string | undefined;

@@ -42,6 +42,7 @@ export enum ResourceType {
   CHARACTER_FIGURINE = "CHARACTER_FIGURINE",
   PODCAST = "PODCAST",
   AUDIO_TRACK = "AUDIO_TRACK",
+  ALBUM = "ALBUM",
 }
 
 export const ResourceTypeText = {
@@ -51,6 +52,7 @@ export const ResourceTypeText = {
   [ResourceType.CHARACTER_FIGURINE]: "小塑像角色",
   [ResourceType.PODCAST]: "播客",
   [ResourceType.AUDIO_TRACK]: "歌曲",
+  [ResourceType.ALBUM]: "专辑",
 };
 
 @Schema()

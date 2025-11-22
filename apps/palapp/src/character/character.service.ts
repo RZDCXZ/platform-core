@@ -4,10 +4,9 @@ import {
   listAccessPolicy,
   ListAccessPolicyData,
 } from "@haivivi/pal-sdk-ts-fetch";
-import { HttpStatus, Injectable, NotFoundException } from "@nestjs/common";
+import { Injectable } from "@nestjs/common";
 
 import { ChatTopicService, PalAppChatTopic } from "src/chat-topic";
-import { errCodes } from "src/common";
 import { SerialNumber } from "src/device";
 import { VirtualDeviceService } from "src/virtual-device";
 
@@ -48,18 +47,6 @@ export class CharacterService {
       const virtualDeviceResult = await getVirtualDevice({
         path: { searchCriteria: virtualDeviceId },
       });
-      if (virtualDeviceResult.response.status !== HttpStatus.OK) {
-        throw new NotFoundException({
-          code: errCodes.VIRTUAL_DEVICE_NOT_FOUND,
-          message: `VirtualDevice ${virtualDeviceId} not found.`,
-          details: [
-            {
-              field: "virtualDeviceId",
-              message: `VirtualDevice ${virtualDeviceId} not found.`,
-            },
-          ],
-        });
-      }
       const virtualDevice = virtualDeviceResult.data;
       const { gearId, deviceSn } = virtualDevice;
       gearId && scopes.push(`DEVICE:${gearId}`);

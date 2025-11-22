@@ -2,11 +2,11 @@ import { getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
 import { getNamespace, getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   BadRequestException,
+  forwardRef,
   HttpStatus,
   Inject,
   Injectable,
   NotFoundException,
-  forwardRef,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { isObjectIdOrHexString, Model } from "mongoose";
@@ -397,6 +397,21 @@ export class AccessPolicyService {
         });
       }
       return { resourceName: audioTrack.title, resource: audioTrack };
+    } else if (resourceType === ResourceType.ALBUM) {
+      const album = await this.albumService.get(resourceId);
+      if (!album) {
+        throw new NotFoundException({
+          code: errCodes.ALBUM_NOT_FOUND,
+          message: `Album ${resourceId} not found.`,
+          details: [
+            {
+              field: "resource",
+              message: `Album ${resourceId} not found.`,
+            },
+          ],
+        });
+      }
+      return { resourceName: album.title, resource: album };
     }
   }
 
@@ -451,6 +466,9 @@ export class AccessPolicyService {
       case ResourceType.AUDIO_TRACK:
         result.audioTrack = resource;
         break;
+      case ResourceType.ALBUM:
+        result.album = resource;
+        break;
       default:
         break;
     }
@@ -483,7 +501,10 @@ export class AccessPolicyService {
     });
 
     const savedAccessPolicy = await createdAccessPolicy.save();
-    return this.buildAccessPolicyResult(savedAccessPolicy, resourceInfo.resource);
+    return this.buildAccessPolicyResult(
+      savedAccessPolicy,
+      resourceInfo.resource,
+    );
   }
 
   count(query: ListAccessPolicyQuery): Promise<number> {
@@ -506,6 +527,7 @@ export class AccessPolicyService {
       const chatTopicIds = [];
       const podcastIds = [];
       const audioTrackIds = [];
+      const albumIds = [];
       result.forEach((v) => {
         if (v.resourceType === ResourceType.VOICE) {
           voiceIds.push(v.resource);
@@ -520,30 +542,37 @@ export class AccessPolicyService {
           podcastIds.push(v.resource);
         } else if (v.resourceType === ResourceType.AUDIO_TRACK) {
           audioTrackIds.push(v.resource);
+        } else if (v.resourceType === ResourceType.ALBUM) {
+          albumIds.push(v.resource);
         }
       });
-      const [voices, characters, chatTopics, podcasts, audioTracks] = await Promise.all([
-        this.voiceService.list({
-          id: voiceIds,
-          _limit: voiceIds.length,
-        }),
-        this.characterService.list({
-          id: characterIds,
-          _limit: characterIds.length,
-        }),
-        this.chatTopicService.list({
-          id: chatTopicIds,
-          _limit: chatTopicIds.length,
-        }),
-        this.podcastService.list({
-          id: podcastIds,
-          _limit: podcastIds.length,
-        }),
-        this.audioTrackService.list({
-          id: audioTrackIds,
-          _limit: audioTrackIds.length,
-        }),
-      ]);
+      const [voices, characters, chatTopics, podcasts, audioTracks, albums] =
+        await Promise.all([
+          this.voiceService.list({
+            id: voiceIds,
+            _limit: voiceIds.length,
+          }),
+          this.characterService.list({
+            id: characterIds,
+            _limit: characterIds.length,
+          }),
+          this.chatTopicService.list({
+            id: chatTopicIds,
+            _limit: chatTopicIds.length,
+          }),
+          this.podcastService.list({
+            id: podcastIds,
+            _limit: podcastIds.length,
+          }),
+          this.audioTrackService.list({
+            id: audioTrackIds,
+            _limit: audioTrackIds.length,
+          }),
+          this.albumService.list({
+            id: albumIds,
+            _limit: albumIds.length,
+          }),
+        ]);
 
       return result.map<AccessPolicyListResult>((v) => {
         let resource: any;
@@ -557,11 +586,15 @@ export class AccessPolicyService {
             (character) => character.id === v.resource,
           );
         } else if (v.resourceType === ResourceType.CHAT_TOPIC) {
-          resource = chatTopics.find((chatTopic) => chatTopic.id === v.resource);
+          resource = chatTopics.find(
+            (chatTopic) => chatTopic.id === v.resource,
+          );
         } else if (v.resourceType === ResourceType.PODCAST) {
           resource = podcasts.find((podcast) => podcast.id === v.resource);
         } else if (v.resourceType === ResourceType.AUDIO_TRACK) {
           resource = audioTracks.find((track) => track.id === v.resource);
+        } else if (v.resourceType === ResourceType.ALBUM) {
+          resource = albums.find((album) => album.id === v.resource);
         }
         return this.buildAccessPolicyResult(v, resource);
       });
@@ -640,12 +673,12 @@ export class AccessPolicyService {
   }
 
   /**
-     * 根据 scope 和 resource 删除访问策略
-     * @param scopeLevel 范围层级
-     * @param scope 范围
-     * @param resourceType 资源类型
-     * @param resource 资源ID
-     */
+   * 根据 scope 和 resource 删除访问策略
+   * @param scopeLevel 范围层级
+   * @param scope 范围
+   * @param resourceType 资源类型
+   * @param resource 资源ID
+   */
   async deleteByScopeAndResource(
     scopeLevel: ScopeLevel,
     scope: string,
