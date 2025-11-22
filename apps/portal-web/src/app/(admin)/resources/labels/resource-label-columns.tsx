@@ -86,6 +86,8 @@ export const useResourceLabelColumns = () => {
         } else {
           toaster.error(response.message || "资源标签更新失败");
         }
+      } else {
+        toaster.success("标签列表更新成功");
       }
     } catch (error) {
       toaster.error("更新失败，请重试");
