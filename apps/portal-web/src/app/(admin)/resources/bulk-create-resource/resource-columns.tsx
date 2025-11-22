@@ -1,7 +1,6 @@
 "use client";
 
 import { RotateCw, Trash2 } from "lucide-react";
-import { useState } from "react";
 
 import { createColumnHelper, EditableCellInput, TableAction, TableActions, UpdateFieldDto } from "@/components/data-table";
 import { FileThumbnail } from "@/components/file-viewer";
@@ -43,24 +42,24 @@ const columnHelper = createColumnHelper<ResourceWithCreationState>();
 export const useResourceCreationColumns = () => {
   const {
     retry,
+    setResourcesTobeCreate,
   } = useBulkCreateResource();
-  const [resourcesTobeCreate, setResourcesTobeCreate] = useState<
-    ResourceWithCreationState[]
-  >([]);
   const handleUpdateField = ({ rowIndex, columnId, value }: UpdateFieldDto) => {
-    const newList = [...resourcesTobeCreate];
-    const row = newList[rowIndex];
-    const column = columnId as keyof ResourceWithCreationState;
-    const newRow = {
-      ...row,
-      [column]: value,
-      errors: {
-        ...row.errors,
-        [column]: undefined,
-      },
-    };
-    newList[rowIndex] = newRow;
-    setResourcesTobeCreate(newList);
+    setResourcesTobeCreate((prevList) => {
+      const newList = [...prevList];
+      const row = newList[rowIndex];
+      const column = columnId as keyof ResourceWithCreationState;
+      const newRow = {
+        ...row,
+        [column]: value,
+        errors: {
+          ...row.errors,
+          [column]: undefined,
+        },
+      };
+      newList[rowIndex] = newRow;
+      return newList;
+    });
   };
   const handleRemove = (index: number) => {
     setResourcesTobeCreate((prevList) => {
