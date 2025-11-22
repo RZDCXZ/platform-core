@@ -55,6 +55,10 @@ function createTusServer(options: TusServerConfigOptions = {}): Server {
     }),
     respectForwardedHeaders,
     onUploadFinish: handleUploadFinish,
+    generateUrl: (req, upload) => {
+      // 构建完整的上传 URL
+      return `${settings.tus.proto || upload.proto}://${upload.host}${upload.path}/${upload.id}`;
+    },
   });
 }
 

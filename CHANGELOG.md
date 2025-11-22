@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.59.3](https://github.com/haivivi/platform-core/compare/platform-core-v1.59.2...platform-core-v1.59.3) (2025-11-21)
+
+
+### Bug Fixes
+
+* **portal-web:** tus proto ([e15df00](https://github.com/haivivi/platform-core/commit/e15df006edcd337d35b78e3e0ef64f9c61793928))
+
 ## [1.59.2](https://github.com/haivivi/platform-core/compare/platform-core-v1.59.1...platform-core-v1.59.2) (2025-11-20)
 
 
