@@ -43,6 +43,7 @@ export function EditableCellInput({
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
   const [displayError, setDisplayError] = useState<string | null>(null);
+  const [localFieldError, setLocalFieldError] = useState<string | null>(fieldError || null);
   const inputRef = useRef<HTMLInputElement>(null);
   const disableEdit = table.options.meta?.context.disableEdit;
 
@@ -85,13 +86,18 @@ export function EditableCellInput({
     }
   }, [isEditing]);
 
+  // 同步外部 fieldError 到本地状态
   useEffect(() => {
-    const _error = fieldError || error;
+    setLocalFieldError(fieldError || null);
+  }, [fieldError]);
+
+  useEffect(() => {
+    const _error = localFieldError || error;
     if (_error) {
       setIsEditing(true);
     }
     setDisplayError(_error || null);
-  }, [fieldError, error]);
+  }, [localFieldError, error]);
 
   const { classNames, ...rest } = editorProps || {};
 
@@ -135,6 +141,8 @@ export function EditableCellInput({
       }}
       onChange={(e) => {
         setValue(e.target.value);
+        // 用户输入时清除后端错误，确保前端校验可以正常工作
+        setLocalFieldError(null);
       }}
       value={value as ControlledInputProps["value"]}
       // eslint-disable-next-line jsx-a11y/no-autofocus -- 自动聚焦
