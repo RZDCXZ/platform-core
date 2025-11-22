@@ -103,7 +103,8 @@ export const useDeviceGiftCardColumns = () => {
       id: "code",
       header: "code",
       meta: { inlineEditing: true },
-      maxSize: 240,
+      maxSize: 200,
+      size: 200,
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="code"
@@ -126,7 +127,8 @@ export const useDeviceGiftCardColumns = () => {
       id: "campaignId",
       header: "促销名",
       meta: { inlineEditing: true },
-      size: 144,
+      size: 210,
+      maxSize: 210,
       cell: ({ row, table }) => (
         <EditableCellCombobox
           columnId="campaignId"
@@ -150,6 +152,7 @@ export const useDeviceGiftCardColumns = () => {
         header: "兑换截止时间",
         meta: { inlineEditing: true },
         size: 210,
+        maxSize: 210,
         cell: ({ cell, row, table }) => (
           <EditableCellDatePicker
             columnId="expireAt"
@@ -162,7 +165,6 @@ export const useDeviceGiftCardColumns = () => {
               allowClear: false,
               placeholder: "请选择时间",
               showTime: true,
-              showIcon: false
             }}
           />
         ),

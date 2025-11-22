@@ -4,6 +4,7 @@ import { FileText } from "lucide-react";
 
 import { createColumnHelper, TableAction, TableActions } from "@/components/data-table";
 import { FileThumbnail } from "@/components/file-viewer";
+import { TextTruncate } from "@/components/text-truncate";
 import { FigurineCard } from "@/features/figurine-card";
 import { FigurineCardGenRecord } from "@/features/figurine-card-gen-record";
 import { permissions } from "@/lib/route";
@@ -43,6 +44,8 @@ export const useFigurineCardGenRecordColumns = () => {
     }),
     columnHelper.accessor("description", {
       header: "备注",
+      maxSize: 300,
+      cell: ({ row }) => <TextTruncate text={row.original.description || "--"} lines={1} />,
     }),
     columnHelper.accessor("createAt", {
       header: "创建时间",
