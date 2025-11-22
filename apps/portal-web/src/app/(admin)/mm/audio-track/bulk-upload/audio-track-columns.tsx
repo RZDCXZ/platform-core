@@ -80,6 +80,9 @@ export const useAudioTrackCreationColumns = () => {
     columnHelper.display({
       id: "actions",
       header: "操作",
+      meta: {
+        fixed: "right",
+      },
       size: 76,
       cell: ({ row }) => {
         const actions: TableAction<AudioTrackToBeCreated>[] = [];

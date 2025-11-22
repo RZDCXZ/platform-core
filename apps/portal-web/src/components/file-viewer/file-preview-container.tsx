@@ -173,7 +173,6 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
           onError={handleError}
           className={previewConfig?.video?.className}
           options={previewConfig?.video?.options}
-
         />
       );
     }

@@ -233,6 +233,9 @@ export const useCampaignColumns = () => {
             columnHelper.display({
               id: "actions",
               header: "操作",
+              meta: {
+                fixed: "right",
+              },
               size: 100,
               cell: ({ row }) => {
                 const actions: TableAction<Campaign>[] = [

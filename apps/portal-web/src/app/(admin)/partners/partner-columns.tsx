@@ -59,6 +59,9 @@ export const usePartnerColumns = () => {
     columnHelper.display({
       id: "actions",
       header: "操作",
+      meta: {
+        fixed: "right",
+      },
       cell: ({ row }) => {
         const actions: TableAction<Partner>[] = [
           {

@@ -62,6 +62,9 @@ export const useFigurineCardGenRecordColumns = () => {
     columnHelper.display({
       id: "actions",
       header: "操作",
+      meta: {
+        fixed: "right",
+      },
       cell: ({ row }) => {
         const actions: TableAction<FigurineCardGenRecord>[] = [
           {

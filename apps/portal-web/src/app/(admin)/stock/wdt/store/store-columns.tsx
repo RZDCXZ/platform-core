@@ -150,6 +150,9 @@ export const useStoreColumns = () => {
           columnHelper.display({
             id: "actions",
             header: "操作",
+            meta: {
+              fixed: "right",
+            },
             cell: ({ row }) => {
               const actions: TableAction<ListStore>[] = [
                 {

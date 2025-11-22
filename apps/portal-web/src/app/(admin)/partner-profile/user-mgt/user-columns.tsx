@@ -74,6 +74,9 @@ export const useUserColumns = () => {
     columnHelper.display({
       id: "actions",
       header: "操作",
+      meta: {
+        fixed: "right",
+      },
       size: 120,
       cell: ({ row }) => {
         const actions: TableAction<User>[] = [
