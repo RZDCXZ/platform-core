@@ -10,7 +10,7 @@ import { FormDeviceGiftCardTagSelect } from "@/features/device-gift-card/react";
 import { useDeviceGiftCard } from "./use-device-gift-card";
 
 export function DeviceGiftCardSearchForm() {
-  const { filterForm, reset, handleSearch } = useDeviceGiftCard();
+  const { filterForm, reset, handleSearch, tags } = useDeviceGiftCard();
   const columns = [
     {
       label: "code",
@@ -67,6 +67,7 @@ export function DeviceGiftCardSearchForm() {
           allowClear
           searchAble
           createAble={false}
+          tags={tags}
         />
       ),
     },

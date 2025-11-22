@@ -109,6 +109,7 @@ const useHook = ({
     tagOptions,
     showExportDialog,
     setShowExportDialog,
+    tags,
   };
 };
 

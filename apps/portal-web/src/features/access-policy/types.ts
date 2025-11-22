@@ -8,12 +8,6 @@ import { User } from "../user";
 import { VirtualDeviceWithChar } from "../virtual-devices";
 import { Voice } from "../voice";
 
-import type {
-  AccessPolicyListResult,
-  CreateAccessPolicyDto,
-  UpdateAccessPolicyDto,
-} from "@haivivi/pal-sdk-ts-fetch";
-
 type ListAccessPolicyQuery = Partial<
   Pick<AccessPolicy, "resource" | "resourceType">
 > & {
@@ -53,8 +47,7 @@ type ApScopeLevel =
   | "VIRTUAL_DEVICE"
   | "DEVICE_SERIES_CODE"
   | "DEVICE"
-  | "CHARACTER"
-  | "ALBUM";
+  | "CHARACTER";
 
 // 定义 populate 字段的扩展类型
 export interface AccessPolicyPopulateFields {
@@ -86,7 +79,47 @@ interface AccessPolicy extends AccessPolicyPopulateFields {
   createBy?: string;
   updateBy?: string;
 }
-
+interface CreateAccessPolicyDto {
+  scopeLevel: ApScopeLevel;
+  resourceType: ApResourceType;
+  displayName?: string;
+  title?: string;
+  scope: string;
+  resource: string;
+  displayOrder: number;
+  discription?: string;
+  thumbnail?: string;
+}
+interface UpdateAccessPolicyDto {
+  scopeLevel?: ApScopeLevel;
+  resourceType?: ApResourceType;
+  scope?: string;
+  resource?: string;
+  displayOrder?: number;
+  discription?: string;
+  thumbnail?: string;
+  displayName?: string;
+  title?: string;
+}
+interface AccessPolicyListResult {
+  scopeLevel: ApScopeLevel;
+  resourceType: ApResourceType;
+  character?: Character;
+  voice?: Voice;
+  chatTopic?: ChatTopic;
+  podcast?: Podcast;
+  id?: string;
+  createAt?: Date;
+  updateAt?: Date;
+  displayName: string;
+  title: string;
+  scope: string;
+  resource: string;
+  displayOrder: number;
+  filters?: Array<string>;
+  discription?: string;
+  thumbnail?: string;
+}
 export type {
   AccessPolicy,
   AccessPolicyListResult,

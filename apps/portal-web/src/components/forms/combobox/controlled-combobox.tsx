@@ -67,7 +67,7 @@ export function ControlledCombobox({
   classNames,
   placeholderClassName,
   searchAble = false,
-  placeholder = "请选择...",
+  placeholder,
   allowClear = false,
   multiple = false,
   maxTagCount = "responsive",
@@ -83,6 +83,14 @@ export function ControlledCombobox({
   renderValue,
   treeMode = false,
 }: ControlledComboboxProps) {
+  // 动态计算 placeholder：如果传入了就使用传入的，否则根据 createAble 决定
+  const finalPlaceholder = useMemo(() => {
+    if (placeholder !== undefined) {
+      return placeholder;
+    }
+    return createAble ? "请输入，用回车来创建标签" : "请选择";
+  }, [placeholder, createAble]);
+
   const [open, setOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [containerWidth, setContainerWidth] = useState<number>(0);
@@ -468,7 +476,7 @@ export function ControlledCombobox({
                       ControlledComboboxOption).value)
                   )
                 ) : (
-                  <span className="text-placeholder">{placeholder}</span>
+                  <span className="text-placeholder">{finalPlaceholder}</span>
                 )}
               </span>
             )}

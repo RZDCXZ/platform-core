@@ -22,15 +22,22 @@ import {
 
 import { suggestDeviceGiftCardTags } from "../service";
 
-type DeviceGiftCardTagSelectProps = Omit<ControlledComboboxProps, "options">;
+type DeviceGiftCardTagSelectProps = Omit<ControlledComboboxProps, "options"> & {
+  tags?: string[];
+};
 
 export function DeviceGiftCardTagSelect({
   value,
+  tags,
   ...comboboxProps
 }: DeviceGiftCardTagSelectProps) {
   const [suggestedTags, setSuggestedTags] = useState<string[]>([]);
 
   useEffect(() => {
+    // 如果传入了 tags 属性，就不调用接口
+    if (tags !== undefined) {
+      return;
+    }
     const fetchTags = async () => {
       try {
         const result = await suggestDeviceGiftCardTags();
@@ -42,19 +49,22 @@ export function DeviceGiftCardTagSelect({
     };
 
     fetchTags();
-  }, []);
+  }, [tags]);
 
   const options = useMemo(() => {
+    // 使用传入的 tags 或从接口获取的 suggestedTags
+    const baseTags = tags || suggestedTags;
+
     const currentTags = (Array.isArray(value) ? value : value ? [value] : [])
       .map(String)
-      .filter((value) => !suggestedTags.includes(value));
-    const allTags = Array.from(new Set([...currentTags, ...suggestedTags]));
+      .filter((value) => !baseTags.includes(value));
+    const allTags = Array.from(new Set([...currentTags, ...baseTags]));
 
     return allTags.map((tag) => ({
       label: tag,
       value: tag,
     }));
-  }, [suggestedTags, value]);
+  }, [tags, suggestedTags, value]);
 
   return (
     <ControlledCombobox
@@ -64,7 +74,6 @@ export function DeviceGiftCardTagSelect({
       createAble={true}
       searchAble={true}
       allowClear={true}
-      placeholder="请输入，用回车来创建标签"
       {...comboboxProps}
     />
   );

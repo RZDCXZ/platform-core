@@ -15,7 +15,6 @@ const ScopeLevelText: Record<ApScopeLevel, string> = {
   DEVICE: "设备",
   DEVICE_SERIES_CODE: "设备系列",
   CHARACTER: "角色",
-  ALBUM: "专辑",
 };
 
 const ResourceTypeText: Record<ApResourceType, string> = {
@@ -37,8 +36,8 @@ export function toAccessPolicy(
   policy: BaseAccessPolicy & Partial<AccessPolicyPopulateFields>,
 ): AccessPolicy {
   return {
-    scopeLevel: policy.scopeLevel,
-    resourceType: policy.resourceType,
+    scopeLevel: policy.scopeLevel as ApScopeLevel,
+    resourceType: policy.resourceType as ApResourceType,
     displayName: policy.displayName,
     title: policy.title,
     scope: policy.scope,

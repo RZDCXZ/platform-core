@@ -92,7 +92,7 @@ export const useCampaignColumns = () => {
         id: "name",
         header: "促销名",
         meta: { fixed: "left", inlineEditing: true },
-        size: 144,
+        maxSize: 320,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="name"
@@ -103,6 +103,11 @@ export const useCampaignColumns = () => {
               handleUpdate(row.original.id, columnId, value)
             }
             value={cell.getValue()}
+            editorProps={{
+              classNames: {
+                input: "field-sizing-content",
+              },
+            }}
           />
         ),
       }),
@@ -112,7 +117,7 @@ export const useCampaignColumns = () => {
         id: "gtmLabels",
         header: "GTM标记",
         meta: { inlineEditing: true },
-        size: 304,
+        size: 400,
         cell: ({ row, table }) => {
           return (
             <EditableCellCombobox
@@ -147,7 +152,7 @@ export const useCampaignColumns = () => {
           id: "planId",
           header: "套餐",
           meta: { inlineEditing: true },
-          size: 144,
+          size: 400,
           cell: ({ row, table }) => {
             return (
               <EditableCellCombobox
@@ -175,7 +180,7 @@ export const useCampaignColumns = () => {
         id: "quantity",
         header: "数量",
         meta: { inlineEditing: true },
-        size: 80,
+        size: 200,
         cell: ({ row, table }) => (
           <EditableCellInput
             columnId="quantity"
@@ -198,7 +203,6 @@ export const useCampaignColumns = () => {
           id: "expireAt",
           header: "兑换截止时间",
           meta: { inlineEditing: true },
-          size: 100,
           enableSorting: true,
           cell: ({ cell, row, table }) => (
             <EditableCellDatePicker
@@ -227,7 +231,6 @@ export const useCampaignColumns = () => {
             columnHelper.display({
               id: "actions",
               header: "操作",
-              size: 72,
               cell: ({ row }) => {
                 const actions: TableAction<Campaign>[] = [
                   {
