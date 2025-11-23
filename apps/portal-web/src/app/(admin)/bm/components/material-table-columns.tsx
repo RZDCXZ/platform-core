@@ -19,13 +19,11 @@ import {
   createColumnHelper,
   EditableCellCombobox,
   EditableCellTextarea,
-  // EditableCellUpload,
   EditableCellUploader,
   TableActions,
   type TableAction,
 } from "@/components/data-table";
 import { useConfirmDialog } from "@/components/dialog";
-// import { FilePreview } from "@/components/file-preview";
 import { TextTruncate } from "@/components/text-truncate";
 import { FileTypeAlias } from "@/components/uploader/types";
 import dayjs from "@/dayjs-config";
@@ -184,39 +182,6 @@ export const useMaterialColumns = () => {
             value={row.original.picture}
           />
         )
-        // cell: ({ row, table }) =>
-        //   isArchivedMode ? (
-        //     row.original.picture ? (
-        //       <FilePreview
-        //         file={row.original.picture}
-        //         className="size-11 rounded"
-        //       />
-        //     ) : (
-        //       <div className="text-muted-foreground">-</div>
-        //     )
-        //   ) : (
-        //     <EditableCellUpload
-        //       columnId="picture"
-        //       editorProps={{
-        //         accept: "image/*",
-        //         defaultFiles: row.original.picture
-        //           ? [row.original.picture]
-        //           : [],
-        //         multiple: false,
-        //         maxFiles: 1,
-        //         dir: uploadPaths.material.picture(row.original.id),
-        //       }}
-        //       rowIndex={row.index}
-        //       schema={editMaterialSchema.shape.picture}
-        //       table={table}
-        //       updateField={handleUpdateMaterial}
-        //       uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
-        //       uploadItemClassName="w-11 h-11 rounded border-0"
-        //       uploadItemPreviewClassName="rounded"
-        //       iconClassName="size-3"
-        //       overlayClassName="rounded"
-        //     />
-        //   ),
       }),
       columnHelper.accessor((row) => row.type, {
         id: "type",
