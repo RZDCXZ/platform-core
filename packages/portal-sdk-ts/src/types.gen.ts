@@ -791,6 +791,9 @@ export type ResourcePolicyListResult = {
     deviceMfr?: {
         [key: string]: unknown;
     };
+    deviceGenRecord?: {
+        [key: string]: unknown;
+    };
     id?: string;
     createAt?: Date;
     updateAt?: Date;
@@ -828,7 +831,7 @@ export type ResourcePolicyListResult = {
 /**
  * 资源类型
  */
-export type ResourcePolicyResourceType = 'DEVICE_SERIES' | 'PRODUCT' | 'RESELLER' | 'CHARACTER' | 'DEVICE_SELLER' | 'DEVICE_MFR';
+export type ResourcePolicyResourceType = 'DEVICE_SERIES' | 'PRODUCT' | 'RESELLER' | 'CHARACTER' | 'DEVICE_SELLER' | 'DEVICE_MFR' | 'DEVICE_GEN_RECORD';
 
 /**
  * 范围层级

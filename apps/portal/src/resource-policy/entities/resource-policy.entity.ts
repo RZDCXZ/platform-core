@@ -26,6 +26,7 @@ export enum ResourcePolicyResourceType {
   CHARACTER = "CHARACTER",
   DEVICE_SELLER = "DEVICE_SELLER",
   DEVICE_MFR = "DEVICE_MFR",
+  DEVICE_GEN_RECORD = "DEVICE_GEN_RECORD",
 }
 
 export const ResourcePolicyScopeLevelText = {
@@ -39,6 +40,7 @@ export const ResourcePolicyResourceTypeText = {
   [ResourcePolicyResourceType.CHARACTER]: "角色",
   [ResourcePolicyResourceType.DEVICE_SELLER]: "销售渠道",
   [ResourcePolicyResourceType.DEVICE_MFR]: "制造商",
+  [ResourcePolicyResourceType.DEVICE_GEN_RECORD]: "生产批次",
 };
 
 @Schema()

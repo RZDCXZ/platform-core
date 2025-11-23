@@ -1,9 +1,7 @@
-import { ResourcePolicyPopulateFields, type ResourcePolicy } from "./types";
+import { ResourcePolicyPopulateFields, ResourcePolicyResourceType, ResourcePolicyScopeLevel, type ResourcePolicy } from "./types";
 
 import type {
   ResourcePolicy as BaseResourcePolicy,
-  ResourcePolicyResourceType,
-  ResourcePolicyScopeLevel,
 } from "@haivivi/portal-sdk-ts-fetch";
 
 const ResourcePolicyScopeLevelText: Record<ResourcePolicyScopeLevel, string> = {
@@ -20,6 +18,7 @@ const ResourcePolicyResourceTypeText: Record<
   CHARACTER: "角色",
   DEVICE_SELLER: "销售渠道",
   DEVICE_MFR: "制造商",
+  DEVICE_GEN_RECORD: "生产批次",
 };
 
 export const toResourcePolicyResourceTypeText = (

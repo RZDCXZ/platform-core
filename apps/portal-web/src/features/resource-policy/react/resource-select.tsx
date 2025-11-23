@@ -67,7 +67,7 @@ type ResourceTypeOption = {
   label: string;
 };
 
-const resourceConfig: ResourceConfigType = {
+const resourceConfig: Omit<Partial<ResourceConfigType>, "DEVICE_GEN_RECORD"> = {
   DEVICE_SERIES: {
     fetchFn: listDeviceSeries,
     transform: (item: DeviceSeries) => ({
@@ -133,7 +133,7 @@ interface ResourceSelectProps
 }
 
 // Custom hook for fetching resource options
-function useResourceOptions(resourceType?: ResourcePolicyResourceType) {
+function useResourceOptions(resourceType?: Omit<ResourcePolicyResourceType, "DEVICE_GEN_RECORD">) {
   const [resources, setResources] = useState<ResourceOption[]>([]);
   const [loading, setLoading] = useState(false);
   const toast = useToast();
@@ -147,7 +147,7 @@ function useResourceOptions(resourceType?: ResourcePolicyResourceType) {
     const fetchResources = async () => {
       setLoading(true);
       try {
-        const config = resourceConfig[resourceType];
+        const config = resourceConfig[resourceType as keyof typeof resourceConfig];
         if (!config) {
           throw new Error(`Unsupported resource type: ${resourceType}`);
         }
@@ -175,7 +175,7 @@ function useResourceOptions(resourceType?: ResourcePolicyResourceType) {
 
 // 资源下拉框组件
 interface ResourceDropdownProps {
-  resourceType?: ResourcePolicyResourceType;
+  resourceType?:  Omit<ResourcePolicyResourceType, "DEVICE_GEN_RECORD">;
   value?: string;
   onChange?: (value: string) => void;
 }
