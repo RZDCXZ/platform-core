@@ -44,7 +44,7 @@ export const useFigurineCardGenRecordColumns = () => {
     }),
     columnHelper.accessor("description", {
       header: "备注",
-      maxSize: 300,
+      maxSize: 480,
       cell: ({ row }) => <TextTruncate text={row.original.description || "--"} lines={1} />,
     }),
     columnHelper.accessor("createAt", {

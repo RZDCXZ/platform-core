@@ -1,10 +1,9 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { IntersectionType } from "@nestjs/swagger";
+import { PlaylistBaseDoc } from "@repo/shared-module/playlist/entities/playlist";
 import {
-  IsEnum,
   IsMongoId,
   IsNotEmpty,
-  IsNumber,
   IsOptional,
 } from "class-validator";
 import { Document, SchemaTypes } from "mongoose";
@@ -16,22 +15,8 @@ import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
 import { VirtualDevice } from "src/virtual-device/entities/virtual-device.entity";
 
-export enum PlayOrder {
-  LIST_REPEAT = "LIST_REPEAT",
-  SINGLE_REPEAT = "SINGLE_REPEAT",
-  SHUFFLE = "SHUFFLE",
-}
-
 @Schema()
-export class PlaylistDoc {
-  /**
-   * 用户 ID
-   */
-  @IsNotEmpty()
-  @IsMongoId()
-  @Prop()
-  userId: string;
-
+export class PlaylistDoc extends PlaylistBaseDoc {
   /**
    * 虚拟设备
    */
@@ -67,26 +52,6 @@ export class PlaylistDoc {
     autopopulate: true,
   })
   audioTrack?: AudioTrack;
-
-  /**
-   * 当前播放进度（单位：秒）
-   */
-  @IsNotEmpty()
-  @IsNumber()
-  @Prop()
-  playbackDuration: number;
-
-  /**
-   * 播放方式
-   */
-  @IsOptional()
-  @IsEnum(PlayOrder)
-  @ApiProperty({
-    enum: PlayOrder,
-    enumName: "PlayOrder",
-  })
-  @Prop()
-  playOrder?: PlayOrder;
 }
 
 export const PlaylistSchema = helper(SchemaFactory.createForClass(PlaylistDoc));

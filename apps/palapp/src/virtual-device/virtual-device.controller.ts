@@ -36,10 +36,12 @@ import { PalAppListVirtualDeviceLogQuery } from "./dto/list-virtual-device-log.d
 import { PalAppListVirtualDeviceQuery } from "./dto/list-virtual-device.dto";
 import { PalAppRejectInviteVdFamilyMemberDto } from "./dto/reject-invite-family-member.dto";
 import { PalAppUpdateVdFamilyMemberDto } from "./dto/update-family-member.dto";
+import { PalAppUpdatePlaylistSettingDto } from "./dto/update-playlist-setting.dto";
 import { PalAppUpdateVirtualDeviceDto } from "./dto/update-virtual-device.dto";
 import { PalAppAchievementProgress } from "./entities/achievement-progress.entity";
 import { PalAppConversation } from "./entities/conversation.entity";
 import { PalAppVdInvitationResult } from "./entities/invitation.entity";
+import { PalAppPlaylist } from "./entities/playlist.entity";
 import { PalAppReport } from "./entities/report.entity";
 import { PalAppVirtualDeviceLog } from "./entities/virtual-device-log.entity";
 import {
@@ -703,5 +705,56 @@ export class VirtualDeviceController {
       );
 
     return deviceLog;
+  }
+
+  /**
+   * Get playlist
+   */
+  @ApiOperation({ operationId: "getPlaylist" })
+  @ApiOkResponse({
+    description: "The playlist with expected id.",
+    type: PalAppPlaylist,
+  })
+  @Get(":virtualDeviceId/playlist")
+  async getPlaylist(
+    @Request() req: RequestWithPassport,
+    @Param("virtualDeviceId") virtualDeviceId: string,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canView(req.user.subject, virtualDevice);
+    if (!virtualDevice.playlistId) {
+      return null;
+    }
+    const playlist =
+      await this.virtualDeviceService.getPlaylist(
+        virtualDevice.playlistId,
+      );
+    return playlist;
+  }
+
+  /**
+   * Update playlist setting
+   */
+  @ApiOperation({ operationId: "updatePlaylistSetting" })
+  @ApiOkResponse({
+    description: "The playlist has been updated.",
+    type: PalAppPlaylist,
+  })
+  @Patch(":virtualDeviceId/playlist/@updateSetting")
+  async updatePlaylistSetting(
+    @Request() req: RequestWithPassport,
+    @Param("virtualDeviceId") virtualDeviceId: string,
+    @Body() dto: PalAppUpdatePlaylistSettingDto,
+  ) {
+    const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
+    this.virtualDeviceService.canView(req.user.subject, virtualDevice);
+    if (!virtualDevice.playlistId) {
+      return null;
+    }
+    const playlist =
+      await this.virtualDeviceService.updatePlaylist(
+        virtualDevice.playlistId, dto
+      );
+    return playlist;
   }
 }

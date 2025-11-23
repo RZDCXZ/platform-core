@@ -13,6 +13,7 @@ import {
   getConversationFromBackup as getPalConversationFromBackup,
   getDeviceLog as getPalDeviceLog,
   getDeviceLogFromBackup as getPalDeviceLogFromBackup,
+  getPlaylist,
   getPod,
   getPodcast,
   getReport,
@@ -30,6 +31,7 @@ import {
   changeVirtualDeviceChatMode as palChangeVirtualDeviceChatMode,
   rejectInvitation,
   unbindDevice,
+  updatePlaylist,
   updateVdFamilyMember,
   updateVirtualDevice,
   UpdateVirtualDeviceDto,
@@ -57,10 +59,12 @@ import { PalAppListVirtualDeviceLogQuery } from "./dto/list-virtual-device-log.d
 import { PalAppListVirtualDeviceQuery } from "./dto/list-virtual-device.dto";
 import { PalAppRejectInviteVdFamilyMemberDto } from "./dto/reject-invite-family-member.dto";
 import { PalAppUpdateVdFamilyMemberDto } from "./dto/update-family-member.dto";
+import { PalAppUpdatePlaylistSettingDto } from "./dto/update-playlist-setting.dto";
 import { PalAppUpdateVirtualDeviceDto } from "./dto/update-virtual-device.dto";
 import { PalAppAchievementProgress } from "./entities/achievement-progress.entity";
 import { PalAppConversation } from "./entities/conversation.entity";
 import { PalAppVdInvitationResult } from "./entities/invitation.entity";
+import { PalAppPlaylist } from "./entities/playlist.entity";
 import { PalAppReport, ReportStatusEnum } from "./entities/report.entity";
 import { PalAppVirtualDeviceLog } from "./entities/virtual-device-log.entity";
 import {
@@ -968,5 +972,34 @@ export class VirtualDeviceService {
       body: dto,
     });
     return PalAppVirtualDevice.transToInstance(res.data);
+  }
+
+  /**
+   * Get playlist by id
+   * @param playlistId
+   * @returns [PalAppPlaylist]
+   */
+  async getPlaylist(playlistId: string): Promise<PalAppPlaylist> {
+    const res = await getPlaylist({
+      path: {
+        playlistId,
+      }
+    });;
+    return PalAppPlaylist.transToInstance(res.data);
+  }
+
+  /**
+   * Update playlist by id
+   * @param playlistId
+   * @returns [PalAppPlaylist]
+   */
+  async updatePlaylist(playlistId: string, dto: PalAppUpdatePlaylistSettingDto): Promise<PalAppPlaylist> {
+    const res = await updatePlaylist({
+      path: {
+        playlistId,
+      },
+      body: dto,
+    });
+    return PalAppPlaylist.transToInstance(res.data);
   }
 }

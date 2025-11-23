@@ -127,8 +127,7 @@ export const useDeviceGiftCardColumns = () => {
       id: "campaignId",
       header: "促销名",
       meta: { inlineEditing: true },
-      size: 210,
-      maxSize: 210,
+      maxSize: 480,
       cell: ({ row, table }) => (
         <EditableCellCombobox
           columnId="campaignId"
@@ -152,7 +151,6 @@ export const useDeviceGiftCardColumns = () => {
         header: "兑换截止时间",
         meta: { inlineEditing: true },
         size: 210,
-        maxSize: 210,
         cell: ({ cell, row, table }) => (
           <EditableCellDatePicker
             columnId="expireAt"

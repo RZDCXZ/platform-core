@@ -1584,6 +1584,50 @@ export type PalAppPlaybackSettings = {
     stopPlayDeadline?: Date;
 };
 
+export type PalAppPlaylist = {
+    /**
+     * 用户 ID
+     */
+    userId: string;
+    /**
+     * 当前播放进度（单位：秒）
+     */
+    playbackDuration: number;
+    playOrder?: PlayOrder;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 虚拟设备
+     */
+    virtualDevice: (PalAppVirtualDevice);
+    /**
+     * 专辑
+     */
+    album: (PalAppAlbum);
+    /**
+     * 歌曲
+     */
+    audioTrack?: (PalAppAudioTrack);
+};
+
 export type PalAppPod = {
     /**
      * 泡泡屋编号
@@ -2152,6 +2196,10 @@ export type PalAppUFTLog = {
  * 来源
  */
 export type PalAppUFTLogSource = 'User' | 'AIOT' | 'SYSTEM';
+
+export type PalAppUpdatePlaylistSettingDto = {
+    playOrder?: PlayOrder;
+};
 
 export type PalAppUpdatePodDto = {
     /**
@@ -2727,6 +2775,11 @@ export type PlanPeriod = 'MONTH' | 'QUARTER' | 'YEAR';
  * 套餐属性
  */
 export type PlanType = 'ONE_TIME' | 'SUBSCRIPTION';
+
+/**
+ * 播放方式
+ */
+export type PlayOrder = 'LIST_REPEAT' | 'SINGLE_REPEAT' | 'SHUFFLE';
 
 export type PodcastMediaAssets = {
     /**
@@ -3678,6 +3731,27 @@ export type GetVirtualDeviceLogFromBackupData = {
 export type GetVirtualDeviceLogFromBackupResponse = (PalAppVirtualDeviceLog);
 
 export type GetVirtualDeviceLogFromBackupError = unknown;
+
+export type GetPlaylistData = {
+    path: {
+        virtualDeviceId: string;
+    };
+};
+
+export type GetPlaylistResponse = (PalAppPlaylist);
+
+export type GetPlaylistError = unknown;
+
+export type UpdatePlaylistSettingData = {
+    body: PalAppUpdatePlaylistSettingDto;
+    path: {
+        virtualDeviceId: string;
+    };
+};
+
+export type UpdatePlaylistSettingResponse = (PalAppPlaylist);
+
+export type UpdatePlaylistSettingError = unknown;
 
 export type GetChatTopicsData = {
     query?: {
@@ -5680,6 +5754,32 @@ export type GetVirtualDeviceLogFromBackupResponseTransformer = (data: any) => Pr
 
 export const GetVirtualDeviceLogFromBackupResponseTransformer: GetVirtualDeviceLogFromBackupResponseTransformer = async (data) => {
     PalAppVirtualDeviceLogModelResponseTransformer(data);
+    return data;
+};
+
+export type GetPlaylistResponseTransformer = (data: any) => Promise<GetPlaylistResponse>;
+
+export type PalAppPlaylistModelResponseTransformer = (data: any) => PalAppPlaylist;
+
+export const PalAppPlaylistModelResponseTransformer: PalAppPlaylistModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const GetPlaylistResponseTransformer: GetPlaylistResponseTransformer = async (data) => {
+    PalAppPlaylistModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdatePlaylistSettingResponseTransformer = (data: any) => Promise<UpdatePlaylistSettingResponse>;
+
+export const UpdatePlaylistSettingResponseTransformer: UpdatePlaylistSettingResponseTransformer = async (data) => {
+    PalAppPlaylistModelResponseTransformer(data);
     return data;
 };
 

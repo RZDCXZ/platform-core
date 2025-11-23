@@ -1,5 +1,5 @@
 {
-  "hash": "16386ee7351f502b94d5c027a36b491ccaffcc21551ab87af23d01f3533a9761",
+  "hash": "c9e062eae3dfd8e845580227b301bcacfa256cedd17fac71ee38604bad112f4a",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -2502,6 +2502,90 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PalAppVirtualDeviceLog"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/playlist": {
+      "get": {
+        "operationId": "getPlaylist",
+        "summary": "",
+        "description": "Get playlist",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The playlist with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppPlaylist"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/playlist/@updateSetting": {
+      "patch": {
+        "operationId": "updatePlaylistSetting",
+        "summary": "",
+        "description": "Update playlist setting",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PalAppUpdatePlaylistSettingDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The playlist has been updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppPlaylist"
                 }
               }
             }
@@ -9699,6 +9783,246 @@
           "id"
         ]
       },
+      "PlayOrder": {
+        "type": "string",
+        "description": "播放方式",
+        "enum": [
+          "LIST_REPEAT",
+          "SINGLE_REPEAT",
+          "SHUFFLE"
+        ]
+      },
+      "AlbumAssets": {
+        "type": "object",
+        "properties": {
+          "cover": {
+            "description": "封面",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "background": {
+            "description": "背景",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          }
+        },
+        "required": [
+          "cover"
+        ]
+      },
+      "PalAppAlbum": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "专辑标题"
+          },
+          "description": {
+            "type": "string",
+            "description": "专辑描述"
+          },
+          "albumAssets": {
+            "description": "专辑相关资源配置，如封面、背景图",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AlbumAssets"
+              }
+            ]
+          },
+          "bgColor": {
+            "type": "string",
+            "description": "背景色，用于 APP 上 UI 展示颜色"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "title",
+          "id"
+        ]
+      },
+      "PalAppAudioTrack": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "歌曲标题"
+          },
+          "url": {
+            "type": "string",
+            "description": "存储地址"
+          },
+          "description": {
+            "type": "string",
+            "description": "歌曲描述"
+          },
+          "artist": {
+            "type": "string",
+            "description": "作者"
+          },
+          "lyrics": {
+            "type": "string",
+            "description": "歌词"
+          },
+          "genre": {
+            "type": "string",
+            "description": "风格"
+          },
+          "coverUrl": {
+            "type": "string",
+            "description": "封面图片URL"
+          },
+          "publishTime": {
+            "type": "string",
+            "description": "发布时间"
+          },
+          "albumName": {
+            "type": "string",
+            "description": "专辑名称"
+          },
+          "durationMillisec": {
+            "type": "number",
+            "description": "歌曲时长（毫秒）"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "title",
+          "url",
+          "id"
+        ]
+      },
+      "PalAppPlaylist": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "用户 ID"
+          },
+          "playbackDuration": {
+            "type": "number",
+            "description": "当前播放进度（单位：秒）"
+          },
+          "playOrder": {
+            "$ref": "#/components/schemas/PlayOrder"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "virtualDevice": {
+            "description": "虚拟设备",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppVirtualDevice"
+              }
+            ]
+          },
+          "album": {
+            "description": "专辑",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppAlbum"
+              }
+            ]
+          },
+          "audioTrack": {
+            "description": "歌曲",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppAudioTrack"
+              }
+            ]
+          }
+        },
+        "required": [
+          "userId",
+          "playbackDuration",
+          "id",
+          "virtualDevice",
+          "album"
+        ]
+      },
+      "PalAppUpdatePlaylistSettingDto": {
+        "type": "object",
+        "properties": {
+          "playOrder": {
+            "$ref": "#/components/schemas/PlayOrder"
+          }
+        }
+      },
       "ChatTopicMediaAssets": {
         "type": "object",
         "properties": {
@@ -11824,160 +12148,6 @@
           "language",
           "title",
           "sendAt"
-        ]
-      },
-      "AlbumAssets": {
-        "type": "object",
-        "properties": {
-          "cover": {
-            "description": "封面",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
-          },
-          "background": {
-            "description": "背景",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MediaAssets"
-              }
-            ]
-          }
-        },
-        "required": [
-          "cover"
-        ]
-      },
-      "PalAppAlbum": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "description": "专辑标题"
-          },
-          "description": {
-            "type": "string",
-            "description": "专辑描述"
-          },
-          "albumAssets": {
-            "description": "专辑相关资源配置，如封面、背景图",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AlbumAssets"
-              }
-            ]
-          },
-          "bgColor": {
-            "type": "string",
-            "description": "背景色，用于 APP 上 UI 展示颜色"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          }
-        },
-        "required": [
-          "title",
-          "id"
-        ]
-      },
-      "PalAppAudioTrack": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "description": "歌曲标题"
-          },
-          "url": {
-            "type": "string",
-            "description": "存储地址"
-          },
-          "description": {
-            "type": "string",
-            "description": "歌曲描述"
-          },
-          "artist": {
-            "type": "string",
-            "description": "作者"
-          },
-          "lyrics": {
-            "type": "string",
-            "description": "歌词"
-          },
-          "genre": {
-            "type": "string",
-            "description": "风格"
-          },
-          "coverUrl": {
-            "type": "string",
-            "description": "封面图片URL"
-          },
-          "publishTime": {
-            "type": "string",
-            "description": "发布时间"
-          },
-          "albumName": {
-            "type": "string",
-            "description": "专辑名称"
-          },
-          "durationMillisec": {
-            "type": "number",
-            "description": "歌曲时长（毫秒）"
-          },
-          "tags": {
-            "description": "标签",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          }
-        },
-        "required": [
-          "title",
-          "url",
-          "id"
         ]
       }
     }

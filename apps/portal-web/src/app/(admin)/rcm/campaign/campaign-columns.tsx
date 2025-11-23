@@ -92,8 +92,7 @@ export const useCampaignColumns = () => {
         id: "name",
         header: "促销名",
         meta: { fixed: "left", inlineEditing: true },
-        maxSize: 320,
-        size: 320,
+        maxSize: 480,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="name"
@@ -118,7 +117,7 @@ export const useCampaignColumns = () => {
         id: "gtmLabels",
         header: "GTM标记",
         meta: { inlineEditing: true },
-        minSize: 480,
+        size: 400,
         cell: ({ row, table }) => {
           return (
             <EditableCellCombobox
@@ -181,7 +180,6 @@ export const useCampaignColumns = () => {
         id: "quantity",
         header: "数量",
         meta: { inlineEditing: true },
-        size: 200,
         cell: ({ row, table }) => (
           <EditableCellInput
             columnId="quantity"
@@ -205,7 +203,6 @@ export const useCampaignColumns = () => {
           header: "兑换截止时间",
           meta: { inlineEditing: true },
           size: 210,
-          maxSize: 210,
           enableSorting: true,
           cell: ({ cell, row, table }) => (
             <EditableCellDatePicker
@@ -236,7 +233,6 @@ export const useCampaignColumns = () => {
               meta: {
                 fixed: "right",
               },
-              size: 100,
               cell: ({ row }) => {
                 const actions: TableAction<Campaign>[] = [
                   {

@@ -1758,6 +1758,14 @@ export type CreatePlanDto = {
 };
 
 export type CreatePlaylistDto = {
+    /**
+     * 用户 ID
+     */
+    userId: string;
+    /**
+     * 当前播放进度（单位：秒）
+     */
+    playbackDuration: number;
     playOrder?: PlayOrder;
     /**
      * 虚拟设备 ID
@@ -1771,14 +1779,6 @@ export type CreatePlaylistDto = {
      * 歌曲 ID
      */
     audioTrackId: string;
-    /**
-     * 用户 ID
-     */
-    userId: string;
-    /**
-     * 当前播放进度（单位：秒）
-     */
-    playbackDuration: number;
 };
 
 export type CreatePodcastDto = {
@@ -3772,6 +3772,14 @@ export type PlaybackSettings = {
 };
 
 export type Playlist = {
+    /**
+     * 用户 ID
+     */
+    userId: string;
+    /**
+     * 当前播放进度（单位：秒）
+     */
+    playbackDuration: number;
     playOrder?: PlayOrder;
     /**
      * Entity id
@@ -3794,10 +3802,6 @@ export type Playlist = {
      */
     updateBy?: string;
     /**
-     * 用户 ID
-     */
-    userId: string;
-    /**
      * 虚拟设备
      */
     virtualDevice: (VirtualDevice);
@@ -3809,15 +3813,8 @@ export type Playlist = {
      * 歌曲
      */
     audioTrack?: (AudioTrack);
-    /**
-     * 当前播放进度（单位：秒）
-     */
-    playbackDuration: number;
 };
 
-/**
- * 播放方式
- */
 export type PlayOrder = 'LIST_REPEAT' | 'SINGLE_REPEAT' | 'SHUFFLE';
 
 export type Pod = {
@@ -5235,6 +5232,14 @@ export type UpdatePlanDto = {
 };
 
 export type UpdatePlaylistDto = {
+    /**
+     * 用户 ID
+     */
+    userId?: string;
+    /**
+     * 当前播放进度（单位：秒）
+     */
+    playbackDuration?: number;
     playOrder?: PlayOrder;
     /**
      * 虚拟设备 ID
@@ -5248,14 +5253,6 @@ export type UpdatePlaylistDto = {
      * 歌曲 ID
      */
     audioTrackId?: string;
-    /**
-     * 用户 ID
-     */
-    userId?: string;
-    /**
-     * 当前播放进度（单位：秒）
-     */
-    playbackDuration?: number;
 };
 
 export type UpdatePodcastDto = {
@@ -13350,9 +13347,6 @@ export type ListPlaylistsData = {
          * 按id筛选
          */
         id?: Array<(string)>;
-        /**
-         * 播放方式
-         */
         playOrder?: PlayOrder;
         /**
          * 更新时间大于该时间

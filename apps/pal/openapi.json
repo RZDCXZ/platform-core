@@ -1,5 +1,5 @@
 {
-  "hash": "13b9a7a16165e2920366215c81437b78348bea08511abf9e77e0f12cfba29466",
+  "hash": "d28910c0e8be212b8a10beec637b39370df2efcbc1b289b5fc25b04f74f179dc",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -21543,7 +21543,6 @@
             "name": "playOrder",
             "required": false,
             "in": "query",
-            "description": "播放方式",
             "schema": {
               "$ref": "#/components/schemas/PlayOrder"
             }
@@ -31215,7 +31214,6 @@
       },
       "PlayOrder": {
         "type": "string",
-        "description": "播放方式",
         "enum": [
           "LIST_REPEAT",
           "SINGLE_REPEAT",
@@ -31225,6 +31223,14 @@
       "CreatePlaylistDto": {
         "type": "object",
         "properties": {
+          "userId": {
+            "type": "string",
+            "description": "用户 ID"
+          },
+          "playbackDuration": {
+            "type": "number",
+            "description": "当前播放进度（单位：秒）"
+          },
           "playOrder": {
             "$ref": "#/components/schemas/PlayOrder"
           },
@@ -31239,7 +31245,19 @@
           "audioTrackId": {
             "type": "string",
             "description": "歌曲 ID"
-          },
+          }
+        },
+        "required": [
+          "userId",
+          "playbackDuration",
+          "virtualDeviceId",
+          "albumId",
+          "audioTrackId"
+        ]
+      },
+      "Playlist": {
+        "type": "object",
+        "properties": {
           "userId": {
             "type": "string",
             "description": "用户 ID"
@@ -31247,19 +31265,7 @@
           "playbackDuration": {
             "type": "number",
             "description": "当前播放进度（单位：秒）"
-          }
-        },
-        "required": [
-          "virtualDeviceId",
-          "albumId",
-          "audioTrackId",
-          "userId",
-          "playbackDuration"
-        ]
-      },
-      "Playlist": {
-        "type": "object",
-        "properties": {
+          },
           "playOrder": {
             "$ref": "#/components/schemas/PlayOrder"
           },
@@ -31285,10 +31291,6 @@
             "type": "string",
             "description": "Entity updated by who"
           },
-          "userId": {
-            "type": "string",
-            "description": "用户 ID"
-          },
           "virtualDevice": {
             "description": "虚拟设备",
             "allOf": [
@@ -31312,23 +31314,27 @@
                 "$ref": "#/components/schemas/AudioTrack"
               }
             ]
-          },
-          "playbackDuration": {
-            "type": "number",
-            "description": "当前播放进度（单位：秒）"
           }
         },
         "required": [
-          "id",
           "userId",
+          "playbackDuration",
+          "id",
           "virtualDevice",
-          "album",
-          "playbackDuration"
+          "album"
         ]
       },
       "UpdatePlaylistDto": {
         "type": "object",
         "properties": {
+          "userId": {
+            "type": "string",
+            "description": "用户 ID"
+          },
+          "playbackDuration": {
+            "type": "number",
+            "description": "当前播放进度（单位：秒）"
+          },
           "playOrder": {
             "$ref": "#/components/schemas/PlayOrder"
           },
@@ -31343,14 +31349,6 @@
           "audioTrackId": {
             "type": "string",
             "description": "歌曲 ID"
-          },
-          "userId": {
-            "type": "string",
-            "description": "用户 ID"
-          },
-          "playbackDuration": {
-            "type": "number",
-            "description": "当前播放进度（单位：秒）"
           }
         }
       }
