@@ -67,6 +67,11 @@ export interface TableAction<TData = unknown> {
   handler?: (data: TData) => void;
 
   /**
+   * 条件隐藏，返回 true 时隐藏该操作
+   */
+  hidden?: (data: TData) => boolean;
+
+  /**
    * 自定义渲染函数，完全替换默认渲染
    */
   renderAction?: (data: TData) => React.ReactNode;

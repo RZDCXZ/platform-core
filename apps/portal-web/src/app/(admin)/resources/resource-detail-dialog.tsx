@@ -8,7 +8,7 @@ import {
   DescriptionItem,
 } from "@/components/description";
 import { BaseDialog } from "@/components/dialog";
-import { DirectFilePreview } from "@/components/file-preview";
+import { FilePreviewContainer } from "@/components/file-viewer";
 import { Badge } from "@/components/ui/badge";
 import type { Resource } from "@/features/resource/types";
 
@@ -70,22 +70,14 @@ function ResourceDetailDialog({
           </Description>
         </div>
         {/* 右侧：文件预览和标签 */}
-        <div className="flex flex-1 flex-col">
+        <div className="flex flex-1 flex-col max-h-[392px]">
           <div className="mb-4 flex-1 overflow-hidden">
             {resource.url ? (
-              <DirectFilePreview
-                file={resource.url}
-                objectFit="contain"
-                audioClassName="pt-4"
-                mediaOptions={{
-                  ratio: "16:9",
-                  controls: [
-                    "play",
-                    "progress",
-                    "current-time",
-                    "volume",
-                    "mute",
-                  ],
+              <FilePreviewContainer
+                fileUrl={resource.url}
+                previewConfig={{
+                  video: { options: { ratio: "16:9" } },
+                  image: { className: "h-full w-full" },
                 }}
               />
             ) : (

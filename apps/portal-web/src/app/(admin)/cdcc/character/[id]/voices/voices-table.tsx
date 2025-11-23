@@ -16,8 +16,6 @@ import {
 } from "@/components/ui/dialog";
 import { stringToSortingState } from "@/helpers/search";
 
-import { BatchShelfDialog } from "./batch-shelf-dialog";
-import { ShelfDialog } from "./shelf-dialog";
 import { SortList } from "./sort-list";
 import { useVoice } from "./use-voices";
 import { useVoiceColumns } from "./voices-columns";
@@ -33,8 +31,6 @@ function VoiceTable() {
     pageIndex,
     pageSize,
     total,
-    showShelfDialog,
-    showBatchShelfDialog,
     showSortVoiceModal,
     setShowSortVoiceModal,
     handleSetDisplayOrder,
@@ -109,8 +105,6 @@ function VoiceTable() {
         </DialogContent>
       </Dialog>
 
-      <ShelfDialog open={showShelfDialog} />
-      <BatchShelfDialog open={showBatchShelfDialog} />
       <VoiceDetailDialog
         voice={voiceDetail}
         open={showDetailDialog}

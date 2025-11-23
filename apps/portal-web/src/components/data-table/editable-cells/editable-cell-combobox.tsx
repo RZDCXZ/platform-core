@@ -199,7 +199,12 @@ export function EditableCellCombobox({
     displayContent = comboboxProps.renderValue && selectedOption ? (
       comboboxProps.renderValue(selectedOption.value)
     ) : (
-      <span style={{ color: selectedOption?.color || undefined }}>{label}</span>
+      <span
+        className="truncate"
+        style={{ color: selectedOption?.color || undefined }}
+      >
+        {label}
+      </span>
     );
   }
 

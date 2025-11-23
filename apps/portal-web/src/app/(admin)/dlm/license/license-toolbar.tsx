@@ -16,13 +16,10 @@ interface LicenseTableToolbarProps {
 }
 
 export function LicenseTableToolbar({ pagination }: LicenseTableToolbarProps) {
-  const { setFileUrl, setFileName, setFilePickerVisible, clearError } =
+  const { setFilePickerVisible } =
     useLicense();
 
   const showModal = () => {
-    setFileUrl("");
-    setFileName("");
-    clearError();
     setFilePickerVisible(true);
   };
   return (

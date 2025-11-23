@@ -1,5 +1,5 @@
 {
-  "hash": "9496e4f9f29977e2af9c91502e38ca08415f870e9fca8fa43358c4c01cf69085",
+  "hash": "7eb7840129663bb4f1367d71fc57fd79475c49722e93ea3db0ed22d2fe62ebf6",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -4004,7 +4004,8 @@
           "RESELLER",
           "CHARACTER",
           "DEVICE_SELLER",
-          "DEVICE_MFR"
+          "DEVICE_MFR",
+          "DEVICE_GEN_RECORD"
         ]
       },
       "CreateResourcePolicyDto": {
@@ -4154,6 +4155,9 @@
             "type": "object"
           },
           "deviceMfr": {
+            "type": "object"
+          },
+          "deviceGenRecord": {
             "type": "object"
           },
           "id": {

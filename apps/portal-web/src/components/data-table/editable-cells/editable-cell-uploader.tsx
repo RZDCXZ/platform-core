@@ -7,10 +7,32 @@ import type {
 import {
   ResourceUploader,
   type ResourceUploaderProps,
-} from "@/components/forms/upload/resource-uploader";
-import type { UploadResult } from "@/components/uploader";
+} from "@/components/reource-uploader/resource-uploader";
+import type { UploadFileInfo, InitialFileInfo } from "@/components/uploader";
 
 import { useFieldValidator } from "./use-field-validator";
+
+/**
+ * 将表单值转换为 initialFiles 格式
+ * @param fieldValue 表单字段的当前值
+ * @returns 转换后的 InitialFileInfo 数组
+ */
+function convertFieldValueToInitialFiles(
+  fieldValue: unknown,
+): InitialFileInfo[] {
+  if (!fieldValue) {
+    return [];
+  }
+
+  const urls: string[] = [];
+  if (Array.isArray(fieldValue)) {
+    urls.push(...fieldValue.filter(Boolean));
+  } else if (fieldValue) {
+    urls.push(fieldValue as string);
+  }
+
+  return urls.map((url) => ({ url }));
+}
 
 export interface EditableCellUploaderProps
   extends Omit<EditableCellProps, "value"> {
@@ -60,7 +82,6 @@ export function EditableCellUploader({
           listConfigs: {
             fileItemMedia: {
               size: "xs",
-              borderStyle: "none",
             },
           },
           selectorConfigs: {
@@ -72,12 +93,12 @@ export function EditableCellUploader({
           readonly: disableEdit || editorProps?.layout?.readonly,
         }}
         context={{
-          initialFiles: value ? (Array.isArray(value) ? value : [value]) : [],
+          initialFiles: convertFieldValueToInitialFiles(value),
           callbacks: {
-            onSuccess: (result: UploadResult) => {
+            onSuccess: (fileInfo: UploadFileInfo) => {
               // 直接更新值
-              if (result.success && result.url) {
-                validateAndUpdate(result.url);
+              if (fileInfo.status === "success" && fileInfo.url) {
+                validateAndUpdate(fileInfo.url);
               }
             },
             onRemove: () => {

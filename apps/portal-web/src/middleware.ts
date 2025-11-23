@@ -23,22 +23,50 @@ export const middleware: NextMiddleware = async (request: NextRequest) => {
 
   const { sessionKey, tokenExpireAt } = authCookie;
   if (dayjs().isAfter(dayjs(tokenExpireAt).subtract(10, "minutes"))) {
-    const sessionRes = await fetch(`${AUTH_ENDPOINT}/auth/v1/me/@refresh`, {
-      method: "POST",
-      body: JSON.stringify({ key: sessionKey }),
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-    const session = await sessionRes.json();
-    await updateAuthCookie(
-      {
-        token: session.token,
-        sessionKey: session.key,
-        tokenExpireAt: session.tokenExpireAt,
-      },
-      dayjs(session.expireAt).toDate(),
-    );
+    try {
+      const sessionRes = await fetch(`${AUTH_ENDPOINT}/auth/v1/me/@refresh`, {
+        method: "POST",
+        body: JSON.stringify({ key: sessionKey }),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+
+      if (!sessionRes.ok) {
+        // Session 刷新失败，创建响应对象来清除 cookie
+        const response = NextResponse.redirect(
+          new URL(
+            `${routes.pages.auth.login}?redirectTo=${request.nextUrl.pathname}`,
+            request.url,
+          ),
+        );
+        // 清除 cookie
+        response.cookies.delete("__HAIVIVI_PORTAL__AUTHENTICATED__");
+        return response;
+      }
+
+      const session = await sessionRes.json();
+      await updateAuthCookie(
+        {
+          token: session.token,
+          sessionKey: session.key,
+          tokenExpireAt: session.tokenExpireAt,
+        },
+        dayjs(session.expireAt).toDate(),
+      );
+    } catch (error) {
+      // 网络错误或其他问题，创建响应对象来清除 cookie
+      console.error("Failed to refresh session in middleware:", error);
+      const response = NextResponse.redirect(
+        new URL(
+          `${routes.pages.auth.login}?redirectTo=${request.nextUrl.pathname}`,
+          request.url,
+        ),
+      );
+      // 清除 cookie
+      response.cookies.delete("__HAIVIVI_PORTAL__AUTHENTICATED__");
+      return response;
+    }
   }
 
   return NextResponse.next();

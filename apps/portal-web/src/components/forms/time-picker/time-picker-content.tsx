@@ -36,33 +36,22 @@ function TimeColumn({
   className,
   hasValue = true,
 }: TimeColumnProps) {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const itemHeight = 32;
-
-  const scrollToSelected = useCallback(() => {
-    if (!scrollRef.current) return;
-
-    const selectedIndex = values.indexOf(selectedValue);
-    if (selectedIndex === -1) return;
-
-    const scrollTop = selectedIndex * itemHeight;
-    scrollRef.current.scrollTo({ top: scrollTop, behavior: "smooth" });
-  }, [selectedValue, values]);
+  // Ref the selected item and let the browser scroll it into nearest view
+  const selectedItemRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    scrollToSelected();
-  }, [scrollToSelected]);
+    if (!hasValue) return;
+    selectedItemRef.current?.scrollIntoView({ block: "nearest" });
+  }, [hasValue, selectedValue]);
 
   return (
     <div className={cn("flex flex-col", className)}>
-      <ScrollArea
-        className="h-58 [&>[data-slot=scroll-area-scrollbar]]:w-2"
-        ref={scrollRef}
-      >
+      <ScrollArea className="h-58 [&>[data-slot=scroll-area-scrollbar]]:w-2">
         <div className="py-2">
           {values.map((value) => (
             <div
               key={value}
+              ref={selectedValue === value && hasValue ? selectedItemRef : undefined}
               className={cn(
                 "flex h-8 cursor-pointer items-center justify-center rounded-md text-sm transition-colors",
                 selectedValue === value && hasValue

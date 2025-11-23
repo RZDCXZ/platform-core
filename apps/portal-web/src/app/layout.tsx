@@ -8,10 +8,7 @@ import { Toaster } from "sonner";
 import { ConfirmDialogProvider } from "@/components/dialog";
 import { ThemeProvider } from "@/components/theme";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { AccessControl } from "@/contexts/access-control";
 import { AuthContextProvider } from "@/contexts/auth";
-import { refreshSession, SessionWithToken } from "@/features/auth";
-import { getAuthCookie } from "@/lib/cookie/auth";
 
 // 配置 Fira Code 等宽字体
 const firaCode = Fira_Code({
@@ -40,21 +37,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const primary = "oklch(var(--p))";
-  const authCookie = await getAuthCookie();
-  let session: SessionWithToken | null = null;
-  if (authCookie) {
-    try {
-      session = await refreshSession(authCookie.sessionKey);
-    } catch (error) {
-      console.error("Failed to refresh session:", error);
-    }
-  }
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -69,14 +57,12 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <AuthContextProvider session={session}>
-            <AccessControl>
-              <TooltipProvider>
-                <ConfirmDialogProvider>
-                  {children}
-                </ConfirmDialogProvider>
-              </TooltipProvider>
-            </AccessControl>
+          <AuthContextProvider>
+            <TooltipProvider>
+              <ConfirmDialogProvider>
+                {children}
+              </ConfirmDialogProvider>
+            </TooltipProvider>
           </AuthContextProvider>
           <Toaster className="toaster-container" richColors />
         </ThemeProvider>

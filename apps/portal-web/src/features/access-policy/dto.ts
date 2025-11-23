@@ -1,34 +1,37 @@
 import type {
   AccessPolicyPopulateFields,
   AccessPolicy,
-  ResourceType,
+  ApResourceType,
+  ApScopeLevel,
 } from "./types";
 import type {
   AccessPolicy as BaseAccessPolicy,
-  ScopeLevel,
 } from "@haivivi/pal-sdk-ts-fetch";
 
-const ScopeLevelText: Record<ScopeLevel, string> = {
+const ScopeLevelText: Record<ApScopeLevel, string> = {
   USER_SCOPE: "域名",
   USER: "用户",
   VIRTUAL_DEVICE: "虚拟设备",
   DEVICE: "设备",
   DEVICE_SERIES_CODE: "设备系列",
   CHARACTER: "角色",
+  ALBUM: "专辑",
 };
 
-const ResourceTypeText: Record<ResourceType, string> = {
+const ResourceTypeText: Record<ApResourceType, string> = {
   CHARACTER: "角色",
   VOICE: "声音",
   CHAT_TOPIC: "聊天主题",
   CHARACTER_FIGURINE: "小塑像角色",
   PODCAST: "播客",
+  AUDIO_TRACK: "歌曲",
+  ALBUM: "专辑",
 };
 
-export const toScopeLevelText = (scopeLevel: ScopeLevel) =>
+export const toScopeLevelText = (scopeLevel: ApScopeLevel) =>
   ScopeLevelText[scopeLevel];
 
-export const toResourceTypeText = (resourceType: ResourceType) =>
+export const toResourceTypeText = (resourceType: ApResourceType) =>
   ResourceTypeText[resourceType];
 
 export function toAccessPolicy(
@@ -72,7 +75,7 @@ export function getScopeDisplay(policy: AccessPolicy): {
 } {
   // 为每个 scopeLevel 定义一个提取器
   const extractors: Partial<
-    Record<ScopeLevel, (p: AccessPolicy) => { name: string; id?: string }>
+    Record<ApScopeLevel, (p: AccessPolicy) => { name: string; id?: string }>
   > = {
     USER_SCOPE: (p) => ({
       name: (p.userScope?.name as string) ?? "",
@@ -115,7 +118,7 @@ export function getResourceDisplay(policy: AccessPolicy): {
 } {
   // 为每个 resourceType 定义一个提取器
   const extractors: Partial<
-    Record<ResourceType, (p: AccessPolicy) => { name: string }>
+    Record<ApResourceType, (p: AccessPolicy) => { name: string }>
   > = {
     VOICE: (p) => ({ name: (p.voice?.name as string) || "--" }),
     CHAT_TOPIC: (p) => ({ name: (p.chatTopic?.title as string) || "--" }),

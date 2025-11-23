@@ -1,9 +1,8 @@
 "use server";
 
-import type { ListTagsQuery } from "@/features/character";
+import type { ListCharacterWithAccessPolicyQuery, ListTagsQuery } from "@/features/character";
 import { listTags, listCharactersWithAccessPolicy } from "@/features/character";
 import type {
-  ListCharacterWithAccessPolicyQuery,
   ListChatTopicQuery,
 } from "@/features/chat-topics";
 import { listChatTopics } from "@/features/chat-topics";

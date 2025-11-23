@@ -16,6 +16,7 @@ export function toChatTopic(chatTopic: BaseChatTopic): ChatTopic {
     mediaAssets: chatTopic.mediaAssets,
     themeColor: chatTopic.themeColor,
     triggerCount: chatTopic.triggerCount,
+    chatTopicPrompts: chatTopic.chatTopicPrompts,
     labels: chatTopic.labels?.map(toLabel),
     id: chatTopic.id,
     createAt: chatTopic.createAt,

@@ -21,6 +21,7 @@ export enum ScopeLevel {
   DEVICE_SERIES_CODE = "DEVICE_SERIES_CODE",
   DEVICE = "DEVICE",
   CHARACTER = "CHARACTER",
+  ALBUM = "ALBUM",
 }
 
 export const ScopeLevelText = {
@@ -30,6 +31,7 @@ export const ScopeLevelText = {
   [ScopeLevel.DEVICE]: "设备",
   [ScopeLevel.DEVICE_SERIES_CODE]: "设备系列",
   [ScopeLevel.CHARACTER]: "角色",
+  [ScopeLevel.ALBUM]: "专辑",
 };
 
 // 角色/声音
@@ -39,6 +41,8 @@ export enum ResourceType {
   CHAT_TOPIC = "CHAT_TOPIC",
   CHARACTER_FIGURINE = "CHARACTER_FIGURINE",
   PODCAST = "PODCAST",
+  AUDIO_TRACK = "AUDIO_TRACK",
+  ALBUM = "ALBUM",
 }
 
 export const ResourceTypeText = {
@@ -47,6 +51,8 @@ export const ResourceTypeText = {
   [ResourceType.CHAT_TOPIC]: "聊天主题",
   [ResourceType.CHARACTER_FIGURINE]: "小塑像角色",
   [ResourceType.PODCAST]: "播客",
+  [ResourceType.AUDIO_TRACK]: "歌曲",
+  [ResourceType.ALBUM]: "专辑",
 };
 
 @Schema()

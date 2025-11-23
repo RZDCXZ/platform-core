@@ -6,171 +6,121 @@
  */
 
 import React from "react";
+import { z } from "zod";
 
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { useFormDialog, FormDialog } from "@/components/dialog/form-dialog";
+import { FormInput } from "@/components/forms/input";
 import type { CustomFileInputProps } from "@/components/uploader/types";
 import { getFileNameFromUrl } from "@/lib/file";
 
 /**
- * URL 输入组件
+ * URL 输入表单 schema
  */
-/**
- * 校验 URL 格式是否有效
- * @param url 待校验的 URL
- * @returns 校验结果对象，包含是否有效和错误消息
- */
-const validateUrl = (url: string): { isValid: boolean; error?: string } => {
-  if (!url.trim()) {
-    return { isValid: false, error: "请输入文件 URL" };
-  }
-
-  try {
-    const urlObj = new URL(url.trim());
-
-    // 检查协议是否为 http 或 https
-    if (!["http:", "https:"].includes(urlObj.protocol)) {
-      return { isValid: false, error: "URL 必须使用 http 或 https 协议" };
-    }
-
-    // 检查是否有主机名
-    if (!urlObj.hostname) {
-      return { isValid: false, error: "URL 格式无效，缺少主机名" };
-    }
-
-    return { isValid: true };
-  } catch (error) {
-    return { isValid: false, error: "URL 格式无效" };
-  }
-};
+const urlInputSchema = z.object({
+  url: z
+    .string()
+    .min(1, "请输入文件 URL")
+    .url("URL 格式无效")
+    .refine(
+      (url) => {
+        try {
+          const urlObj = new URL(url);
+          return ["http:", "https:"].includes(urlObj.protocol);
+        } catch {
+          return false;
+        }
+      },
+      { message: "URL 必须使用 http 或 https 协议" }
+    ),
+  name: z.string().optional(),
+});
 
 export const UrlInput: React.FC<CustomFileInputProps> = ({
-  onAddFiles,
+  onFilesChange,
+  currentFile,
   onClose,
+  mode,
 }) => {
-  const [url, setUrl] = React.useState("");
-  const [name, setName] = React.useState("");
-  const [isLoading, setIsLoading] = React.useState(false);
-  const [urlError, setUrlError] = React.useState<string>("");
+  // 判断是否为编辑模式
+  const isUpdateMode = mode === "update";
 
-  const handleSubmit = async () => {
-    // 校验 URL 格式
-    const validation = validateUrl(url);
-    if (!validation.isValid) {
-      setUrlError(validation.error || "URL 格式无效");
-      return;
-    }
+  // 使用 formDialog hook 管理表单状态
+  const { form, handleSubmit, isLoading, resetForm } = useFormDialog({
+    schema: urlInputSchema,
+    defaultValues: {
+      url: "",
+      name: "",
+    },
+    deps: [currentFile?.id], // 当文件变化时重置表单
+    async onSubmit(data, { close }) {
+      try {
+        // 如果没有提供名称，从 URL 中提取
+        const fileName = data.name?.trim() || getFileNameFromUrl(data.url.trim());
 
-    // 清除之前的错误
-    setUrlError("");
-    setIsLoading(true);
-
-    try {
-      // 如果没有提供名称，从 URL 中提取
-      const fileName = name.trim() || getFileNameFromUrl(url.trim());
-
-      // 添加文件到上传列表
-      onAddFiles([
-        {
-          url: url.trim(),
-          name: fileName,
-        },
-      ]);
-
-      onClose();
-    } catch (error) {
-      console.error("添加 URL 文件失败:", error);
-      setUrlError("添加文件失败，请检查 URL 是否正确");
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleUrlChange = (value: string) => {
-    setUrl(value);
-
-    // 实时校验 URL 格式
-    if (value.trim()) {
-      const validation = validateUrl(value);
-      if (!validation.isValid) {
-        setUrlError(validation.error || "URL 格式无效");
-      } else {
-        setUrlError("");
+        // 添加文件
+        onFilesChange([
+          {
+            url: data.url.trim(),
+            name: fileName,
+          },
+        ]);
+        close();
+        onClose();
+      } catch (error) {
+        console.error("处理 URL 文件失败:", error);
       }
-    } else {
-      setUrlError("");
-    }
+    },
+  });
 
+  // 监听 URL 变化，自动提取文件名
+  const urlValue = form.watch("url");
+  const nameValue = form.watch("name");
+
+  React.useEffect(() => {
     // 如果名称为空且 URL 有效，自动从 URL 提取文件名
-    if (!name.trim() && value.trim()) {
-      const validation = validateUrl(value);
-      if (validation.isValid) {
-        const extractedName = getFileNameFromUrl(value.trim());
+    if (!nameValue?.trim() && urlValue?.trim()) {
+      try {
+        // 简单的 URL 格式检查
+        new URL(urlValue.trim());
+        const extractedName = getFileNameFromUrl(urlValue.trim());
         if (extractedName) {
-          setName(extractedName);
+          form.setValue("name", extractedName);
         }
+      } catch {
+        // URL 格式无效，不处理
       }
     }
+  }, [urlValue, nameValue, form]);
+
+  const handleClose = () => {
+    resetForm();
+    onClose();
   };
 
   return (
-    <Dialog open onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>添加 URL 文件</DialogTitle>
-          <DialogDescription>
-            输入文件的 URL 地址，系统将自动添加到上传列表
-          </DialogDescription>
-        </DialogHeader>
+    <FormDialog
+      title={isUpdateMode ? "编辑文件信息" : "添加 URL 文件"}
+      open
+      onOpenChange={handleClose}
+      form={form}
+      isLoading={isLoading}
+      onSubmit={handleSubmit}
+      onReset={resetForm}
+    >
+      <FormInput
+        name="url"
+        label="文件 URL"
+        control={form.control}
+        placeholder="https://example.com/file.jpg"
+        type="url"
+      />
 
-        <div className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="file-url">文件 URL</Label>
-            <Input
-              id="file-url"
-              type="url"
-              placeholder="https://example.com/file.jpg"
-              value={url}
-              onChange={(e) => handleUrlChange(e.target.value)}
-              className={urlError ? "border-red-500" : ""}
-            />
-            {urlError && (
-              <p className="text-sm text-red-500">{urlError}</p>
-            )}
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="file-name">文件名称（可选）</Label>
-            <Input
-              id="file-name"
-              placeholder="自定义文件名称"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-          </div>
-        </div>
-
-        <DialogFooter>
-          <Button variant="outline" onClick={onClose} disabled={isLoading}>
-            取消
-          </Button>
-          <Button
-            onClick={handleSubmit}
-            disabled={!url.trim() || !!urlError || isLoading}
-          >
-            {isLoading ? "添加中..." : "确认"}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+      <FormInput
+        name="name"
+        label="文件名称（可选）"
+        control={form.control}
+        placeholder="自定义文件名称"
+      />
+    </FormDialog>
   );
 };

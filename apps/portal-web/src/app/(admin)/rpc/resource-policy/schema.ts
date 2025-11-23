@@ -9,6 +9,7 @@ const baseResourcePolicySchemaObject = {
       "CHARACTER",
       "DEVICE_SELLER",
       "DEVICE_MFR",
+      "DEVICE_GEN_RECORD",
     ],
     { errorMap: () => ({ message: "请选择资源类型" }) },
   ),

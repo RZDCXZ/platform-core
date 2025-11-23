@@ -46,6 +46,8 @@ export function useFieldValidator({
   );
 
   const validateAndUpdate = (value: unknown) => {
+    // 重置错误状态，确保每次输入都能触发新的校验
+    setError(null);
     setTouched(true);
     setDebouncedValue(value);
   };

@@ -110,7 +110,20 @@ export function isRiveType(file: File | string): boolean {
   return checkFileType(
     file,
     (mimeType) => mimeType === "application/rive",
-    (extension) => extension === "rive" || extension === "riv"
+    (extension) => extension === "rive" || extension === "riv",
+  );
+}
+
+/**
+ * 判断文件是否为 SVG 文件
+ * @param file 文件对象或 MIME 类型字符串或文件名
+ * @returns 是否为 SVG 文件
+ */
+export function isSvgFile(file: File | string): boolean {
+  return checkFileType(
+    file,
+    (mimeType) => mimeType === "image/svg+xml",
+    (extension) => extension === "svg",
   );
 }
 

@@ -7,17 +7,43 @@ import {
   TableAction,
   TableActions,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { SmartTagList } from "@/components/smart-tag-list";
 import { getRoleText } from "@/features/role";
 import type { User } from "@/features/user";
+import { useToast } from "@/hooks/use-toast";
 import { permissions, routes } from "@/lib/route";
 
-import { usePartnerProfile } from "./use-partner-profile";
+import { deleteUserById } from "./action";
 
 const columnHelper = createColumnHelper<User>();
 
 export const useUserColumns = () => {
-  const { showDeleteUserConfirmation } = usePartnerProfile();
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleDelete = async (user: User) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除用户 <b>{user.nickname}</b>。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await deleteUserById(user.id);
+          if (response.success) {
+            toaster.success("用户删除成功");
+          } else {
+            toaster.error(response.message || "用户删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
 
   return [
     columnHelper.accessor("nickname", {
@@ -48,6 +74,9 @@ export const useUserColumns = () => {
     columnHelper.display({
       id: "actions",
       header: "操作",
+      meta: {
+        fixed: "right",
+      },
       size: 120,
       cell: ({ row }) => {
         const actions: TableAction<User>[] = [
@@ -71,7 +100,7 @@ export const useUserColumns = () => {
             icon: Trash2,
             className: "text-error/70! hover:bg-error/20!",
             permissions: [permissions.partnerProfile.delete],
-            handler: (user) => showDeleteUserConfirmation(user.id),
+            handler: (user) => handleDelete(user),
           },
         ];
 

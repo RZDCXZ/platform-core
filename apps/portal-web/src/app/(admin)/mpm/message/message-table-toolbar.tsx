@@ -12,7 +12,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { type Message } from "@/features/message";
+import { type Message } from "@/features/push/message";
 import { permissions } from "@/lib/route";
 
 interface MessageTableToolbarProps {

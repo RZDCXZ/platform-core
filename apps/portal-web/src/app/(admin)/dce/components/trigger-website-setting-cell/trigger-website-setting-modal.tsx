@@ -2,7 +2,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Check, Loader2, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { getTriggerAction } from "@/app/(admin)/dce/action";
@@ -11,10 +11,13 @@ import {
   DescriptionContent,
   DescriptionItem,
 } from "@/components/description";
-import { FilePreview } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import { FormInput } from "@/components/forms/input";
 import { FormRadioGroup } from "@/components/forms/radio-group";
+import { FormUploader } from "@/components/forms/upload";
 import { Spin } from "@/components/loading";
+import { MediaAssetContent } from "@/components/reource-uploader/media-asset/media-asset-content";
+import { MediaAssetField } from "@/components/reource-uploader/media-asset/types";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -26,11 +29,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
-import { FormUploadWithResource } from "@/components/upload-with-resource";
-import {
-  MediaAssetsEdit,
-  MediaAssetsView,
-} from "@/components/upload-with-resource/media-assets-edit-cell";
+import { FileTypeAlias } from "@/components/uploader/types";
+import { MediaAssets } from "@/features";
 import { PresetLabelKey } from "@/features/resource-label";
 import {
   toTriggerWebsiteTypeLabel,
@@ -41,7 +41,6 @@ import {
 import { cn } from "@/lib/utils";
 
 import {
-  triggerMediaAssetsSchema,
   triggerWebsiteSettingsSchema,
   type TriggerWebsiteSettingsSchemaType,
 } from "./schema";
@@ -70,47 +69,45 @@ export function TriggerWebsiteSettingModal({
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
+  // 用于存储媒体资源数据
+  const [currentMediaAssets, setCurrentMediaAssets] = useState<Record<string, MediaAssets>>({});
+
   useEffect(() => {
     if (trigger && open) {
       setLoading(true);
       getTriggerAction(trigger.id).then((res) => {
-        setSetting(res.data?.websiteSettings);
+        const websiteSettings = res.data?.websiteSettings;
+        setSetting(websiteSettings);
+        // 初始化媒体资源数据
+        if (websiteSettings?.h200) {
+          setCurrentMediaAssets({
+            character: websiteSettings.h200.character || {},
+            signature: websiteSettings.h200.signature || {},
+          });
+        }
         setLoading(false);
       });
     }
   }, [trigger, open]);
 
-  const mediaAssets = [
+  // 准备 MediaAssetContent 所需的字段数据
+  const mediaAssetFields: MediaAssetField[] = useMemo(() => [
     {
       label: "头像",
-      field: "character",
-      mediaAssets: setting?.h200?.character || {},
-      presetLabelKeys: [PresetLabelKey.TRIGGER_H200_CHARACTER],
+      id: "character",
+      value: setting?.h200?.character || {},
       dir: uploadPaths.trigger.h200.mediaAsset.character(trigger?.id || ""),
+      presetLabelKeys: [PresetLabelKey.TRIGGER_H200_CHARACTER],
     },
     {
       label: "签名",
-      field: "signature",
-      mediaAssets: setting?.h200?.signature || {},
-      presetLabelKeys: [PresetLabelKey.TRIGGER_H200_SIGNATURE],
+      id: "signature",
+      value: setting?.h200?.signature || {},
       dir: uploadPaths.trigger.h200.mediaAsset.signature(trigger?.id || ""),
+      presetLabelKeys: [PresetLabelKey.TRIGGER_H200_SIGNATURE],
     },
-  ];
+  ], [setting?.h200?.character, setting?.h200?.signature, trigger?.id]);
 
-  const {
-    control: assetsControl,
-    setValue: setAssetsValue,
-    getValues: getAssetsValue,
-    reset: resetAssets,
-  } = useForm({
-    resolver: zodResolver(triggerMediaAssetsSchema),
-    defaultValues: {
-      character: setting?.h200?.character || {},
-      signature: setting?.h200?.signature || {},
-    },
-  });
-
-  const [formKey, setFormKey] = useState(0);
   const form = useForm<TriggerWebsiteSettingsSchemaType>({
     resolver: zodResolver(triggerWebsiteSettingsSchema),
     defaultValues: {
@@ -136,25 +133,25 @@ export function TriggerWebsiteSettingModal({
         },
         redirectTo: setting.redirectTo ?? "",
       });
-      resetAssets({
-        character: setting.h200?.character || {},
-        signature: setting.h200?.signature || {},
-      });
-      setFormKey((k) => k + 1);
     }
-  }, [setting, reset, resetAssets]);
+  }, [setting, reset]);
+
+  // 处理媒体资源更新
+  const handleMediaAssetsUpdate = useCallback((mediaAssets: Record<string, MediaAssets>) => {
+    setCurrentMediaAssets(mediaAssets);
+  }, []);
 
   const handleUpdate = handleSubmit(async (data) => {
     if (!trigger) return false;
 
     setSubmitting(true);
     try {
-      const assetsValues = getAssetsValue();
       const h200 =
         data.type === "H200" && data.h200
           ? {
               ...data.h200,
-              ...assetsValues,
+              character: currentMediaAssets.character || {},
+              signature: currentMediaAssets.signature || {},
               audioUrl: data.h200.audioUrl || undefined,
               buyLink: data.h200.buyLink || undefined,
             }
@@ -192,10 +189,10 @@ export function TriggerWebsiteSettingModal({
           </DescriptionItem>
           {setting.type === "H200" ? (
             <>
-              <MediaAssetsView mediaAssets={mediaAssets} />
+              <MediaAssetContent fields={mediaAssetFields} mode="view" />
               <DescriptionItem label="展示音频">
                 {setting.h200?.audioUrl ? (
-                  <FilePreview file={setting.h200.audioUrl} />
+                  <FileThumbnail fileUrl={setting.h200.audioUrl} />
                 ) : null}
               </DescriptionItem>
               <DescriptionItem label="购买链接">
@@ -222,13 +219,12 @@ export function TriggerWebsiteSettingModal({
         />
         {watch("type") === "H200" ? (
           <>
-            <MediaAssetsEdit
-              mediaAssets={mediaAssets}
-              control={assetsControl}
-              setValue={setAssetsValue}
-              dir={uploadPaths.common.resource}
+            <MediaAssetContent
+              fields={mediaAssetFields}
+              mode="edit"
+              onUpdate={handleMediaAssetsUpdate}
             />
-            <FormUploadWithResource
+            {/* <FormUploadWithResource
               accept="audio/*"
               key={`${formKey}-audio`}
               allowedResourceTypes={["audio"]}
@@ -243,6 +239,19 @@ export function TriggerWebsiteSettingModal({
               presetLabelKeys={[PresetLabelKey.TRIGGER_H200_AUDIO]}
               syncResource
               label="展示音频"
+            /> */}
+            <FormUploader
+              accept={FileTypeAlias.AUDIO}
+              control={control}
+              name="h200.audioUrl"
+              label="展示音频"
+              enableResourcePicker
+              syncResource
+              upload={{ uploadDir: uploadPaths.trigger.h200.audioUrl(trigger?.id || "") }}
+              resourcePickerConfig={{
+                presetLabelKeys: [PresetLabelKey.TRIGGER_H200_AUDIO],
+                allowedTypes: ["audio"],
+              }}
             />
             <FormInput
               label="购买链接"

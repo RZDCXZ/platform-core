@@ -4,15 +4,11 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import {
-  createTriggerAction,
-  deleteTriggerAction,
   listTriggersAction,
   updateTriggerAction,
 } from "@/app/(admin)/dce/character/action";
 import {
-  editTriggerInfoSchema,
   listTriggersQuerySchema,
-  type EditTriggerInfoSchemaType,
   type ListTriggersQuerySchemaType,
 } from "@/app/(admin)/dce/character/schema";
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
@@ -30,9 +26,22 @@ const useHook = ({ wwwEndpoint }: { wwwEndpoint: string }) => {
   const [triggers, setTriggers] = useState<Trigger[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const toaster = useToast();
-  const [showCreateModal, setShowCreateModal] = useState(false);
-  const [toBeDelete, setToBeDelete] = useState<Trigger>();
   const [exportVisible, setExportVisible] = useState(false);
+
+  const triggerOptions: { label: string; value: TriggerType }[] = [
+    {
+      label: "角色",
+      value: "CHARACTER",
+    },
+    {
+      label: "角色皮肤",
+      value: "CHARACTER_SKIN",
+    },
+    {
+      label: "角色织唛",
+      value: "CHARACTER_AD",
+    },
+  ];
 
   // 搜索表单
   const filterForm = useForm<ListTriggersQuerySchemaType>({
@@ -68,24 +77,6 @@ const useHook = ({ wwwEndpoint }: { wwwEndpoint: string }) => {
     void fetchTriggers(data);
   });
 
-  const triggerOptions: {
-    label: string;
-    value: Partial<TriggerType>;
-  }[] = [
-    {
-      label: "角色",
-      value: "CHARACTER",
-    },
-    {
-      label: "角色皮肤",
-      value: "CHARACTER_SKIN",
-    },
-    {
-      label: "角色织唛",
-      value: "CHARACTER_AD",
-    },
-  ];
-
   const handleUpdateTrigger = async ({
     rowIndex,
     columnId,
@@ -119,73 +110,6 @@ const useHook = ({ wwwEndpoint }: { wwwEndpoint: string }) => {
       toaster.error("更新失败，请重试");
     } finally {
       setIsLoading(false);
-    }
-  };
-
-  const createForm = useForm<EditTriggerInfoSchemaType>({
-    resolver: zodResolver(editTriggerInfoSchema),
-    defaultValues: {
-      description: "",
-      key: "",
-      type: "CHARACTER",
-    },
-  });
-
-  const {
-    handleSubmit: handleSubmitCreate,
-    reset: resetCreate,
-    setError: setErrorCreate,
-  } = createForm;
-
-  const handleCreateTrigger = handleSubmitCreate(async (data) => {
-    if (!character) return;
-    setIsLoading(true);
-    const response = await createTriggerAction({
-      ...data,
-      target: character.id,
-    });
-    if (response.success) {
-      toaster.success("触发器创建成功");
-      resetCreate();
-      setShowCreateModal(false);
-
-      setTriggers((pre) => [...pre, response.data!]);
-    } else if (response.errors) {
-      Object.entries(response.errors).forEach(([key, value]) => {
-        setErrorCreate(key as keyof EditTriggerInfoSchemaType, {
-          message: value,
-        });
-      });
-    } else {
-      toaster.error(response.message || "触发器创建失败");
-    }
-    setIsLoading(false);
-  });
-
-  const showDeleteConfirm = (id?: Trigger["id"]) => {
-    if (id) {
-      setToBeDelete(triggers.find(({ id: tid }) => tid === id));
-    } else {
-      setToBeDelete(undefined);
-    }
-  };
-
-  const handleDelete = async () => {
-    if (toBeDelete) {
-      try {
-        const response = await deleteTriggerAction(toBeDelete.id);
-        if (response.success) {
-          toaster.success("触发器删除成功");
-          setTriggers((pre) => pre.filter((t) => t.id !== toBeDelete.id));
-          showDeleteConfirm();
-        } else {
-          toaster.error(response.message || "触发器删除失败");
-        }
-      } catch {
-        toaster.error("删除失败，请重试");
-      } finally {
-        setIsLoading(false);
-      }
     }
   };
 
@@ -229,17 +153,9 @@ const useHook = ({ wwwEndpoint }: { wwwEndpoint: string }) => {
 
   return {
     triggers,
-    triggerOptions,
     handleUpdateTrigger,
-    handleCreateTrigger,
-    handleDelete,
     isLoading,
-    showDeleteConfirm,
-    createForm,
     handleUpdateWebsiteSettingInfo,
-    showCreateModal,
-    setShowCreateModal,
-    toBeDelete,
     handleExport,
     exportVisible,
     setExportVisible,
@@ -247,6 +163,8 @@ const useHook = ({ wwwEndpoint }: { wwwEndpoint: string }) => {
     handleSearch,
     resetSearch,
     wwwEndpoint,
+    triggerOptions,
+    setTriggers,
   };
 };
 

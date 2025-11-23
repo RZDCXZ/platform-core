@@ -4,7 +4,7 @@ import { msToParts } from "@repo/ts-utils/time";
 import dayjs from "dayjs";
 
 import { AudioCropper } from "@/components/audio-cropper";
-import { FilePreview, FileTypes } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import { type DigitalContentDraft } from "@/features/digital-content-draft";
 
 interface DcaDetailViewProps {
@@ -67,11 +67,7 @@ export function DcaDetailView({ data }: DcaDetailViewProps) {
         </div>
         <div className="text-foreground justify-center text-sm font-normal leading-tight">
           {audioMeta?.coverUrl ? (
-            <FilePreview
-              file={audioMeta.coverUrl}
-              fileType={FileTypes.IMAGE}
-              className="h-28 w-28 rounded"
-            />
+            <FileThumbnail fileUrl={audioMeta.coverUrl} size="lg" />
           ) : (
             "--"
           )}

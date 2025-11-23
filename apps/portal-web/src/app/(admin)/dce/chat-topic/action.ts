@@ -11,8 +11,7 @@ import {
   listAccessPolicies,
   CreateAccessPolicyDto,
 } from "@/features/access-policy";
-import type { ListTunedLlmQuery } from "@/features/character";
-import { listCharacters, listTunedLlm } from "@/features/character";
+import { listCharacters } from "@/features/character";
 import type {
   CreateChatTopicDto,
   UpdateChatTopicDto,
@@ -32,6 +31,7 @@ import {
   updateTrigger,
   type UpdateTriggerDto,
 } from "@/features/trigger";
+import { listTunedLlm, ListTunedLlmQuery } from "@/features/tuned-llm";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 

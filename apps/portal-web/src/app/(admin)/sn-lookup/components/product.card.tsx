@@ -9,7 +9,7 @@ import {
   DescriptionItem,
   DescriptionTitle,
 } from "@/components/description";
-import { FilePreview } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 
 import { ContentCard } from "./content.card";
 
@@ -43,10 +43,9 @@ function ProductCard({
             </DescriptionItem>
             <DescriptionItem label="图片">
               {product?.picture ? (
-                <FilePreview
+                <FileThumbnail
                   className="w-30 h-30"
-                  file={product.picture}
-                  thumbnailClassName="w-30 h-30"
+                  fileUrl={product.picture}
                 />
               ) : (
                 "--"

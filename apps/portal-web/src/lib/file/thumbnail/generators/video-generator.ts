@@ -43,8 +43,8 @@ export async function generateVideoThumbnail(
       };
 
       video.onloadeddata = () => {
-        // 使用自定义时间点或默认取1秒或1/4处的帧
-        const targetTime = seekTime ?? Math.min(1, video.duration / 4);
+        // 使用自定义时间点或固定0.3s处的帧
+        const targetTime = seekTime ?? 0.3;
         video.currentTime = targetTime;
       };
 

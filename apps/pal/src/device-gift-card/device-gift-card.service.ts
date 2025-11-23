@@ -11,6 +11,7 @@ import {
   CreateDeviceGiftCardDto,
 } from "./dto/create-device-gift-card.dto";
 import { ListDeviceGiftCardQuery } from "./dto/list-device-gift-card.dto";
+import { SuggestTagsDto } from "./dto/suggest-tags.dto";
 import { UpdateDeviceGiftCardDto } from "./dto/update-device-gift-card.dto";
 import { UpdateDgcByRedeemDto } from "./dto/update-dgc-by-redeem.dto";
 import {
@@ -179,5 +180,47 @@ export class DeviceGiftCardService {
       }
     }
     return null;
+  }
+
+  async countSuggestTags(_queryDto: SuggestTagsDto): Promise<number> {
+    const result = await this.deviceGiftCardModel
+      .aggregate([
+        // 只查询有 tags 的记录
+        { $match: { tags: { $exists: true, $ne: [] } } },
+        // 展开 tags 数组
+        { $unwind: "$tags" },
+        // 按 tag 分组
+        { $group: { _id: "$tags" } },
+        // 统计总数
+        { $count: "total" },
+      ])
+      .exec();
+
+    return result.length > 0 ? result[0].total : 0;
+  }
+
+  async suggestTags(queryDto: SuggestTagsDto): Promise<string[]> {
+    const result = await this.deviceGiftCardModel
+      .aggregate([
+        // 只查询有 tags 的记录
+        { $match: { tags: { $exists: true, $ne: [] } } },
+        // 展开 tags 数组
+        { $unwind: "$tags" },
+        // 按 tag 分组，获取最后使用时间
+        {
+          $group: {
+            _id: "$tags",
+            lastUsedAt: { $max: "$createAt" },
+          },
+        },
+        // 按最后使用时间倒序排列
+        { $sort: { lastUsedAt: -1 } },
+        // 条件性添加分页阶段
+        ...(queryDto._offset ? [{ $skip: queryDto._offset }] : []),
+        ...(queryDto._limit ? [{ $limit: queryDto._limit }] : []),
+      ])
+      .exec();
+
+    return result.map((item) => item._id);
   }
 }

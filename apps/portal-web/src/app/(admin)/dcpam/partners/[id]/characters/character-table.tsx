@@ -7,10 +7,8 @@ import { ControlledDataTable } from "@/components/data-table";
 import { BaseDialog } from "@/components/dialog";
 import { stringToSortingState } from "@/helpers/search";
 
-import { BatchShelfDialog } from "./batch-shelf-dialog";
 import { CharacterInfo } from "./character-info";
 import { CharacterToolbar } from "./character-toolbar";
-import { ShelfDialog } from "./shelf-dialog";
 
 function CharacterTable() {
   const {
@@ -24,8 +22,6 @@ function CharacterTable() {
     pageIndex,
     pageSize,
     total,
-    showShelfDialog,
-    showBatchShelfDialog,
   } = useCharacters();
 
   const characterColumns = useCharacterColumns();
@@ -57,10 +53,6 @@ function CharacterTable() {
       >
         <CharacterInfo character={characterInfo} isShowTunedLLM={true} />
       </BaseDialog>
-
-      <ShelfDialog open={showShelfDialog} />
-
-      <BatchShelfDialog open={showBatchShelfDialog} />
     </>
   );
 }

@@ -17,6 +17,7 @@ import { AchievementModule } from "./achievement";
 import { AchievementProgressModule } from "./achievement-progress/achievement-progress.module";
 import { AchievementTypeModule } from "./achievement-type";
 import { AiotClientModule } from "./aiot-client";
+import { AlbumModule } from "./album";
 import { AudioTrackModule } from "./audio-track";
 import { AuthModule } from "./auth";
 import { AuthClientModule } from "./auth-client";
@@ -47,6 +48,7 @@ import { MqttModule } from "./mqtt";
 import { OrderModule } from "./order";
 import { PaymentModule } from "./payment";
 import { PlanModule } from "./plan";
+import { PlaylistModule } from "./playlist";
 import { PodMemberModule } from "./pod-member";
 // eslint-disable-next-line import/order -- ignore next line
 import { PodModule } from "./pod/pod.module";
@@ -90,8 +92,8 @@ import { VoiceModule } from "./voice";
     AchievementProgressModule,
     AudioTrackModule,
     AuthModule,
-    AiotClientModule,
     AuthClientModule,
+    AiotClientModule,
     CharacterModule,
     PresetPromptModule,
     ConversationModule,
@@ -139,6 +141,8 @@ import { VoiceModule } from "./voice";
     PodMemberModule,
     LabelModule,
     HistoricalComplianceModule,
+    AlbumModule,
+    PlaylistModule,
   ],
   controllers: [HelloController],
   providers: [

@@ -1,6 +1,7 @@
 "use client";
 
 import { Download, Plus } from "lucide-react";
+import { useState } from "react";
 
 import { useChatTopic } from "@/app/(admin)/dce/chat-topic/use-chat-topic";
 import { useTrigger } from "@/app/(admin)/dce/chat-topic/use-trigger";
@@ -12,20 +13,15 @@ import dayjs from "@/dayjs-config";
 import { permissions } from "@/lib/route";
 
 import { CreateTriggerModal } from "./create-trigger";
-import { DeleteTriggerModal } from "./delete-trigger";
 import { getTriggerExportColumns } from "./trigger-column";
 import { TriggerEditTable } from "./trigger-edit-table";
 import TriggerSearchBar from "./trigger-search";
 
 export default function TriggerInfoDrawer() {
   const { openDrawer, setOpenDrawer, chatTopic } = useChatTopic();
-  const {
-    setShowCreateModal,
-    exportVisible,
-    setExportVisible,
-    handleExport,
-    wwwEndpoint,
-  } = useTrigger();
+  const [showCreateModal, setShowCreateModal] = useState(false);
+  const { exportVisible, setExportVisible, handleExport, wwwEndpoint } =
+    useTrigger();
 
   return (
     <>
@@ -67,8 +63,10 @@ export default function TriggerInfoDrawer() {
         </div>
         <TriggerEditTable />
       </BaseSheet>
-      <CreateTriggerModal />
-      <DeleteTriggerModal />
+      <CreateTriggerModal
+        open={showCreateModal}
+        onOpenChange={setShowCreateModal}
+      />
       {exportVisible ? (
         <ExportModal
           api={handleExport}

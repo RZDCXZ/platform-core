@@ -1,7 +1,7 @@
 "use client";
 
 import { DescriptionItem } from "@/components/description";
-import { FilePreview, FileTypes } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import {
   type AccessPolicy,
   toScopeLevelText,
@@ -74,10 +74,9 @@ export function AccessPolicyBasicInfo({ policy }: AccessPolicyBasicInfoProps) {
 
       <DescriptionItem label="缩略图">
         {policy.thumbnail ? (
-          <FilePreview
-            file={policy.thumbnail}
-            fileType={FileTypes.IMAGE}
-            className="h-30 w-30 rounded"
+          <FileThumbnail
+            fileUrl={policy.thumbnail}
+            className="w-30 h-30"
           />
         ) : (
           "--"

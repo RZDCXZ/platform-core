@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 
 import { type AccessPolicyListResult } from "@/features/access-policy";
-import { ShelfStatus } from "@/features/common/shelf";
 import { type VoiceWithAccessPolicy } from "@/features/voice";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
@@ -42,11 +41,6 @@ const useHook = ({
   const [sortList, setSortList] =
     useState<AccessPolicyListResult[]>(accessPolicies);
 
-  const [operationType, setOperationType] = useState<ShelfStatus>();
-
-  const [showShelfDialog, setShowShelfDialog] = useState(false);
-  const [showBatchShelfDialog, setShowBatchShelfDialog] = useState(false);
-  const [shelfVoice, setShelfVoice] = useState<VoiceWithAccessPolicy>();
   const [voiceDetail, setVoiceDetail] = useState<
     VoiceWithAccessPolicy | null
   >(null);
@@ -60,23 +54,6 @@ const useHook = ({
     setVoiceInfo(voice);
   };
 
-  const showAccessPolicyOperation = (voice?: VoiceWithAccessPolicy) => {
-    if (voice) {
-      setShelfVoice(voice);
-      const type = voice.accessPolicy ? ShelfStatus.UNLIST : ShelfStatus.LIST;
-      setOperationType(type);
-      setShowShelfDialog(true);
-    } else {
-      setShowShelfDialog(false);
-      setOperationType(undefined);
-    }
-  };
-
-  const showAllAccessPolicyOperation = (operation: ShelfStatus) => {
-    setOperationType(operation);
-    setShowBatchShelfDialog(true);
-  };
-
   const resetSortList = () => {
     setSortList(accessPolicies);
   };
@@ -85,11 +62,6 @@ const useHook = ({
     const ids = sortList.map((item) => item.id ?? "");
     await setDisplayOrder(ids, characterId);
     setShowSortVoiceModal(false);
-  };
-
-  const closeBatchOperation = () => {
-    setShowBatchShelfDialog(false);
-    setOperationType(undefined);
   };
 
   const searchList = useSearchList<SearchVoiceSchemaType>({
@@ -123,17 +95,6 @@ const useHook = ({
     voiceInfoRef,
     showVoiceInfo,
     voiceInfo,
-    operationType,
-    setOperationType,
-    showShelfDialog,
-    setShowShelfDialog,
-    shelfVoice,
-    setShelfVoice,
-    showBatchShelfDialog,
-    setShowBatchShelfDialog,
-    showAccessPolicyOperation,
-    showAllAccessPolicyOperation,
-    closeBatchOperation,
     sortList,
     setSortList,
     showSortVoiceModal,
@@ -143,7 +104,7 @@ const useHook = ({
     voiceDetail,
     showDetailDialog,
     showVoiceDetail,
-    hideVoiceDetail
+    hideVoiceDetail,
   };
 };
 

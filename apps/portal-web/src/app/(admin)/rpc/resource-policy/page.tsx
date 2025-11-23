@@ -10,7 +10,6 @@ import type { SearchParamsType } from "@/types/search";
 
 import { listResourcePolicyAction } from "./action";
 import { CreateResourcePolicyModal } from "./create-resource-policy";
-import { DeleteResourcePolicyModal } from "./delete-resource-policy";
 import { ResourcePolicySearch } from "./resource-policy-search";
 import { ResourcePolicyTable } from "./resource-policy-table";
 import { ResourcePolicyProvider } from "./use-resource-policy";
@@ -69,7 +68,9 @@ export default async function ResourcePolicyListPage(props: {
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
         sorting={
-          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
+          isArray(searchParams.sort)
+            ? searchParams.sort[0]
+            : searchParams.sort || "-updatedAt"
         }
         total={resourcePoliciesResp.data?.total || 0}
       >
@@ -77,7 +78,6 @@ export default async function ResourcePolicyListPage(props: {
           <ResourcePolicySearch />
           <ResourcePolicyTable />
           <CreateResourcePolicyModal />
-          <DeleteResourcePolicyModal />
         </div>
       </ResourcePolicyProvider>
     </div>

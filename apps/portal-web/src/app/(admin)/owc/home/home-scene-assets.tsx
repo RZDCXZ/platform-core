@@ -3,7 +3,7 @@ import clsx from "clsx";
 import React from "react";
 import { ControllerProps } from "react-hook-form";
 
-import { FormUpload } from "@/components/forms/upload";
+import { FormUploader } from "@/components/forms/upload/form-uploader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 import { HomePageSchemaType } from "./schema";
@@ -36,26 +36,32 @@ const ImageUploadGroup: React.FC<{
           {Array.from({ length: config.count }).map((_, i) => {
             const size = config.sizes[i];
             const align = config.aligns?.[i] ?? "";
-            const uploadClasses = clsx(size, "rounded");
 
             return (
               <div
                 key={`${config.namePrefix}-${i}`}
                 className={clsx(align, "overflow-hidden")}
               >
-                <FormUpload
+                <FormUploader
                   name={`${config.namePrefix}.${i}`}
                   control={control}
                   accept="image/*"
-                  mode="media"
-                  dir={config.dir}
-                  listType="media"
                   maxFiles={1}
-                  uploadInputClassName={uploadClasses}
-                  uploadItemPreviewClassName={uploadClasses}
-                  uploadItemClassName={uploadClasses}
-                  fileThumbnailClassName={uploadClasses}
-                  overlayClassName={uploadClasses}
+                  upload={{
+                    uploadDir: config.dir,
+                  }}
+                  layout={{
+                    selectorConfigs: {
+                      media: {
+                        className: clsx(size),
+                      },
+                    },
+                    listConfigs: {
+                      fileItemMedia: {
+                        className: clsx(size),
+                      },
+                    },
+                  }}
                 />
               </div>
             );

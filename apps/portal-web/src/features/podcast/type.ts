@@ -1,7 +1,8 @@
 import { Label } from "@/features/label";
 
 import { AccessPolicyListResult } from "../access-policy";
-import { TunedLLM } from "../character";
+import { MediaAssets } from "../common/media-asset";
+import { TunedLLM } from "../tuned-llm";
 
 export interface DateTimeRange {
   start: string;
@@ -34,19 +35,6 @@ export interface listPodcastQuery {
   virtualDeviceCount_gte?: number;
   virtualDeviceCount_lt?: number;
   virtualDeviceCount_lte?: number;
-}
-
-export interface Asset {
-  mimeType?: string;
-  url?: string;
-  settings?: string;
-}
-
-export interface MediaAssets {
-  image?: Asset;
-  mp4?: Asset;
-  riv?: Asset;
-  gif?: Asset;
 }
 
 export interface PodcastMediaAssets {

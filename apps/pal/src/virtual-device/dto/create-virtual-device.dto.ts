@@ -20,6 +20,8 @@ export class CreateVirtualDeviceDto extends OmitType(VirtualDeviceDoc, [
   "digitalId",
   "podId",
   "podcastId",
+  "playlistId",
+  "playbackSettings",
 ] as const) {
   /**
    * 预设提示词 ID 数组

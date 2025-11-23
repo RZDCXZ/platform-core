@@ -1,4 +1,6 @@
-import { Plan, PlanChannel } from "../plan/type";
+import { Order } from "../order";
+import { PlanChannel } from "../plan/type";
+import { Subscription } from "../subscription";
 
 export interface ListPaymentsQuery {
   _limit?: number;
@@ -25,46 +27,6 @@ export interface ListPaymentsQuery {
   uid?: string;
   userScope?: string;
 }
-
-export interface Subscription {
-  status: SubscriptionStatus;
-  channel: PlanChannel;
-  uid: string;
-  userScope?: string;
-  plan: Plan;
-  nextRenewAt?: Date;
-  renewCount?: number;
-  maximumRenewCount?: number;
-  paidTotal?: string;
-  description?: string;
-  externalId?: string;
-  id: string;
-  createAt?: Date;
-  updateAt?: Date;
-  createBy?: string;
-  updateBy?: string;
-}
-export type SubscriptionStatus = "CREATED" | "VALID" | "CANCELLED";
-
-export type OrderStatus = "CREATED" | "UNPAID" | "COMPLETED" | "CANCELLED";
-
-export interface Order {
-  channel: PlanChannel;
-  status: OrderStatus;
-  uid: string;
-  userScope?: string;
-  plan: Plan;
-  purchaseAt?: Date;
-  externalId?: string;
-  description?: string;
-  planId: string;
-  id: string;
-  createAt?: Date;
-  updateAt?: Date;
-  createBy?: string;
-  updateBy?: string;
-}
-
 export interface Payment {
   channel?: PlanChannel;
   uid: string;

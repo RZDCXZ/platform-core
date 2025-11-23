@@ -3,6 +3,7 @@ import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
 import { AiotClientModule } from "src/aiot-client";
+import { AuthClientModule } from "src/auth-client";
 import { CharacterModule } from "src/character";
 import { ChatTopicModule } from "src/chat-topic";
 import { JOB_COMPLIANCE_CHECK_VIRTUAL_DEVICE } from "src/config/constants";
@@ -10,6 +11,7 @@ import { DeviceLogModule } from "src/device-log";
 import { MqttModule } from "src/mqtt";
 import { OrderModule } from "src/order";
 import { PlanModule } from "src/plan";
+import { PlaylistSchema } from "src/playlist";
 import { RedisModule } from "src/redis";
 import { UserModule } from "src/user";
 
@@ -31,6 +33,10 @@ import { VirtualDeviceService } from "./virtual-device.service";
         name: VirtualDevice.name,
         schema: VirtualDeviceSchema,
       },
+      {
+        name: "Playlist",
+        schema: PlaylistSchema,
+      },
     ]),
     BullModule.registerQueue({
       name: JOB_COMPLIANCE_CHECK_VIRTUAL_DEVICE,
@@ -45,6 +51,7 @@ import { VirtualDeviceService } from "./virtual-device.service";
       },
     }),
     CharacterModule,
+    AuthClientModule,
     AiotClientModule,
     OrderModule,
     PlanModule,

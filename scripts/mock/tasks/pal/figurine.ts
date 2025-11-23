@@ -30,6 +30,7 @@ export const cookFigurines = async (count: number = 100) => {
       limit(async () => {
         const dto: CreateFigurineDto = {
           characterId: faker.helpers.arrayElement(characters),
+          name: faker.person.fullName(),
           figure: {
             image: {
               mimeType: "image/png",

@@ -6,7 +6,6 @@ import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
 
-import { DeleteConfirmationDialog } from "./delete-confirmation-dialog";
 import { useErpSyncColumns } from "./erp-sync-columns";
 import { ErpSyncTableToolbar } from "./erp-sync-table-toolbar";
 import { FileSelectionDialog } from "./file-selection-dialog";
@@ -57,8 +56,6 @@ export function ErpSyncTable() {
         open={filePickerVisible}
         onOpenChange={setFilePickerVisible}
       />
-
-      <DeleteConfirmationDialog />
     </>
   );
 }

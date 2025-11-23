@@ -2,8 +2,11 @@
  * 图片缩略图生成器
  */
 
-import { ImageThumbnailOptions, ThumbnailResult } from "@/lib/file/thumbnail/types";
-
+import {
+  ImageThumbnailOptions,
+  ThumbnailResult,
+} from "@/lib/file/thumbnail/types";
+import { isSvgFile } from "@/lib/file/types";
 /**
  * 生成图片缩略图
  * @param source - 图片源：File 对象或 URL 字符串
@@ -31,6 +34,11 @@ export async function generateImageThumbnail(
     } else {
       imageUrl = URL.createObjectURL(source);
       shouldCleanupUrl = true;
+    }
+
+    // SVG 文件直接返回原始 URL，不通过 canvas 处理
+    if (isSvgFile(source)) {
+      return { url: imageUrl };
     }
 
     // 创建图片对象

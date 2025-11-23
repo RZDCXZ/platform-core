@@ -11,34 +11,48 @@ import { getNameLimitClass, getObjectFitClass } from "@/components/file-viewer/u
 import { getFileTypeIcon } from "@/lib/file";
 import { cn } from "@/lib/utils";
 
+import { RiveThumbnail } from "./rive-thumbnail";
+
 interface ThumbnailContentProps {
   displayContent: DisplayContent;
   objectFit?: string;
   iconSize?: "sm" | "md" | "lg" | "xl";
-  showFileName?: boolean;
+  showFileName?: "hover" | "container" | "both" | "none";
   name?: string;
   nameLines?: number;
   type?: string;
   fileUrl?: string | File;
   thumbnailError?: string | null;
+  showErrorState?: boolean;
+  riveOptions?: {
+    autoplay?: boolean;
+    stateMachines?: string[];
+    onRiveError?: (error: string) => void;
+    onRiveLoaded?: () => void;
+  };
 }
 
 export const ThumbnailContent: React.FC<ThumbnailContentProps> = ({
   displayContent,
   objectFit = "cover",
-  iconSize = "lg",
-  showFileName = false,
+  iconSize = "md",
+  showFileName = "none",
   name,
   nameLines = 2,
   type,
   fileUrl,
   thumbnailError,
+  riveOptions,
+  showErrorState = false,
 }) => {
   const nameLimitClass = getNameLimitClass(nameLines);
   const objectFitClass = getObjectFitClass(objectFit);
 
+  // 判断是否应该在容器内显示文件名
+  const shouldShowFileName = (showFileName === "container" || showFileName === "both") && name;
+
   const renderFileName = () => {
-    if (!showFileName || !name) return null;
+    if (!shouldShowFileName) return null;
 
     return (
       <div
@@ -66,6 +80,21 @@ export const ThumbnailContent: React.FC<ThumbnailContentProps> = ({
         </>
       );
 
+    case "rive":
+      return (
+        <RiveThumbnail
+          fileUrl={fileUrl}
+          objectFit={objectFit as "contain" | "cover" | "fill" | "none" | "scale-down"}
+          iconSize={iconSize}
+          showErrorState={showErrorState}
+          autoplay={riveOptions?.autoplay ?? false}
+          stateMachines={riveOptions?.stateMachines ?? []}
+          onError={riveOptions?.onRiveError}
+          onLoaded={riveOptions?.onRiveLoaded}
+          renderFileName={renderFileName}
+        />
+      );
+
     case "loading":
       return (
         <div className="flex flex-col items-center justify-center p-2">
@@ -80,8 +109,8 @@ export const ThumbnailContent: React.FC<ThumbnailContentProps> = ({
 
     case "error":
       return (
-        <div className="flex flex-col items-center justify-center p-2">
-          <div className="mb-1" title={thumbnailError || "缩略图生成失败"}>
+        <div className="flex flex-col items-center justify-center p-2 gap-1">
+          <div title={thumbnailError || "缩略图生成失败"}>
             <AlertTriangle
               className={cn(ICON_SIZE_MAP[iconSize], "text-orange-500")}
             />
@@ -93,8 +122,8 @@ export const ThumbnailContent: React.FC<ThumbnailContentProps> = ({
     case "icon":
     default:
       return (
-        <div className="flex flex-col items-center justify-center p-2">
-          <div className="mb-1">
+        <div className="flex flex-col items-center justify-center p-2 gap-1">
+          <div>
             {getFileTypeIcon(
               type ||
                 name ||

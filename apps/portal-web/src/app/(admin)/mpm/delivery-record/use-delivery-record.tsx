@@ -1,6 +1,6 @@
 "use client";
 
-import type { DeliveryRecord } from "@/features/delivery-record";
+import type { DeliveryRecord } from "@/features/push/delivery-record";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 

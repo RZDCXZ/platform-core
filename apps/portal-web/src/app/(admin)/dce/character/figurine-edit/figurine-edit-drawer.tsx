@@ -1,22 +1,21 @@
 "use client";
 
 import { Plus } from "lucide-react";
+import { useState } from "react";
 
 import { useCharacter } from "@/app/(admin)/dce/character/use-character";
-import { useFigurine } from "@/app/(admin)/dce/character/use-figurine";
 import { PermissionGuard } from "@/components/permission-guard";
 import { BaseSheet } from "@/components/sheet";
 import { Button } from "@/components/ui/button";
 import { permissions } from "@/lib/route";
 
 import { CreateFigurineModal } from "./create-figurine";
-import { DeleteFigurineModal } from "./delete-figurine";
 import { FigurineEditTable } from "./figurine-edit-table";
 import FigurineSearchBar from "./figurine-search";
 
 export default function FigurineInfoDrawer() {
   const { openDrawer, setOpenDrawer, character } = useCharacter();
-  const { setShowCreateModal } = useFigurine();
+  const [showCreateModal, setShowCreateModal] = useState(false);
 
   return (
     <>
@@ -48,8 +47,10 @@ export default function FigurineInfoDrawer() {
         </div>
         <FigurineEditTable />
       </BaseSheet>
-      <CreateFigurineModal />
-      <DeleteFigurineModal />
+      <CreateFigurineModal
+        open={showCreateModal}
+        onOpenChange={setShowCreateModal}
+      />
     </>
   );
 }

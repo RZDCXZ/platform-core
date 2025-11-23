@@ -53,9 +53,9 @@ export const DEFAULT_MEDIA_SELECTOR_CONFIG: Required<
   size: "default" as const,
   width: "",
   height: "",
-  borderStyle: "dashed" as const,
+  borderStyle: "none" as const,
   borderRadius: "lg" as const,
-  background: "",
+  background: "gray" as const,
   className: "",
 };
 
@@ -67,6 +67,7 @@ export const DEFAULT_URL_INPUT_CONFIG = {
   label: "URL",
   icon: <Link className="h-4 w-4" />,
   component: UrlInput,
+  location: "both" as const,
 };
 
 /**
@@ -91,7 +92,6 @@ export const DEFAULT_FILE_LIST_MEDIA_CONFIG: Required<
 > & {
   emptyStateContent: React.ReactNode;
 } = {
-  columns: 4,
   gap: "md" as const,
   showEmptyState: false,
   emptyStateText: "暂无文件",
@@ -108,9 +108,9 @@ export const DEFAULT_FILE_ITEM_MEDIA_CONFIG: Required<
   size: "default" as const,
   width: "",
   height: "",
-  borderStyle: "dashed" as const,
+  borderStyle: "none" as const,
   borderRadius: "lg" as const,
-  background: "",
+  background: "gray" as const,
   className: "",
 };
 

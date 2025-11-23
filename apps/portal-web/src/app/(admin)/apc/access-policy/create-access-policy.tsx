@@ -5,7 +5,7 @@ import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { useFormDialog, FormDialog } from "@/components/dialog/form-dialog";
 import { FormInput } from "@/components/forms/input";
 import { FormNumberInput } from "@/components/forms/number-input";
-import { FormUpload } from "@/components/forms/upload";
+import { FormUploader } from "@/components/forms/upload";
 import {
   FormResourceSelect,
   FormScopeSelect,
@@ -175,26 +175,32 @@ export function CreateAccessPolicyModal() {
         placeholder="请输入"
         allowClear
       />
-      <FormUpload
+      <FormUploader
         className="mb-6"
         label="缩略图 (非必填)"
         accept="image/*"
         control={form.control}
-        dir={uploadPaths.accessPolicy.thumbnail(
-          isEditMode && currentPolicy?.id ? currentPolicy.id : undefined
-        )}
-        defaultFiles={
-          isEditMode && currentPolicy?.thumbnail
-            ? [currentPolicy.thumbnail]
-            : []
-        }
-        listType="media"
-        mode="media"
         name="thumbnail"
-        uploadInputClassName="w-[120px] h-[120px] rounded-lg"
-        uploadItemPreviewClassName="w-[120px] h-[120px] rounded-lg"
-        uploadItemClassName="w-[120px] h-[120px] rounded-lg"
-        fileThumbnailClassName="w-[120px] h-[120px] rounded-lg"
+        maxFiles={1}
+        upload={{
+          uploadDir: uploadPaths.accessPolicy.thumbnail(
+            isEditMode && currentPolicy?.id ? currentPolicy.id : undefined,
+          ),
+        }}
+        layout={{
+          selectorConfigs: {
+            media: {
+              width: "120px",
+              height: "120px",
+            },
+          },
+          listConfigs: {
+            fileItemMedia: {
+              width: "120px",
+              height: "120px",
+            },
+          },
+        }}
       />
     </FormDialog>
   );

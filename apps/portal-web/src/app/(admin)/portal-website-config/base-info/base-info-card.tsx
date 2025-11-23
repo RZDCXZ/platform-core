@@ -6,7 +6,7 @@ import {
   DescriptionContent,
   DescriptionItem,
 } from "@/components/description";
-import { FilePreview } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import { Card, CardContent } from "@/components/ui/card";
 import type { PortalBaseInfo } from "@/features/portal-website-config";
 
@@ -23,11 +23,10 @@ export function PortalBaseInfoCard({ baseInfo }: IPortalBaseInfoProps) {
         <Description>
           <DescriptionContent className="flex flex-col gap-6">
             <DescriptionItem key="1" label="logo">
-              <FilePreview
-                file={logoUrl}
-                className="h-[48px] w-[144px] rounded"
-                fileThumbnailClassName="object-contain"
-                filePreviewClassName="object-contain"
+              <FileThumbnail
+                fileUrl={logoUrl}
+                className="h-[48px] w-[144px]"
+                objectFit="contain"
               />
             </DescriptionItem>
             <DescriptionItem key="2" label="联系电话">

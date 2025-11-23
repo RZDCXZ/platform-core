@@ -4,7 +4,7 @@ import { FormDateRangePicker } from "@/components/forms/date-range-picker";
 import { FormInput } from "@/components/forms/input";
 import { searchFormInputClassName } from "@/components/forms/input/class";
 import { SearchForm } from "@/components/search-form";
-import { FormDeliveryRecordStatusSelect } from "@/features/delivery-record/react";
+import { FormDeliveryRecordStatusSelect } from "@/features/push/delivery-record";
 
 import { useDeliveryRecord } from "./use-delivery-record";
 

@@ -49,7 +49,7 @@ export const genHeaderCells = (columns: Record<string, any>[] = []) => {
           r: row,
         })
       ] = {
-        v: c.header,
+        v: c.meta?.exportHeader || c.header,
         t: "s",
       };
       if (c.children) {

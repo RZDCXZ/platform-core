@@ -2,7 +2,7 @@
 
 import { type Table } from "@tanstack/react-table";
 
-import { type DeviceSeries } from "@/features/device";
+import { DeviceSeries } from "@/features/device-series";
 
 interface SeriesTableToolbarProps {
   table?: Table<DeviceSeries>;

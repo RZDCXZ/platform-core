@@ -17,6 +17,7 @@ import { PalappAccessControlGuard } from "./access-control/access-control.guard"
 import { AchievementModule } from "./achievement";
 import { AchievementTypeModule } from "./achievement-type";
 import { AiotClientModule } from "./aiot-client";
+import { AlbumModule } from "./album";
 import { AuthModule } from "./auth";
 import { AuthClientModule } from "./auth-client";
 import { CharacterModule } from "./character";
@@ -98,7 +99,8 @@ import { VoiceModule } from "./voice";
     ChatTopicModule,
     UserFigurineTokenModule,
     PodcastModule,
-    InboxMessageModule
+    InboxMessageModule,
+    AlbumModule,
   ],
   controllers: [HelloController],
   providers: [

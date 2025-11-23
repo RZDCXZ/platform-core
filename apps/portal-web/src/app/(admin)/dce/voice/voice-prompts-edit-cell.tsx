@@ -77,9 +77,9 @@ export function VoicePromptsInfoEditCell({
         voicePrompts,
       });
       if (response.success) {
-        toaster.success("声音提示词列表更新成功");
+        toaster.success("声音列表更新成功");
       } else {
-        toaster.error(response.message || "声音提示词列表更新失败");
+        toaster.error(response.message || "声音列表更新失败");
       }
     } catch {
       toaster.error("更新失败，请重试");
@@ -141,7 +141,7 @@ export function VoicePromptsInfoEditCell({
         </div>
       )}
       renderView={() => <VoicePromptsInfoView voicePrompts={voicePrompts} />}
-      title="声音提示词"
+      title="交互提示词"
     />
   );
 }

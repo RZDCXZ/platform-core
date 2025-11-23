@@ -10,12 +10,12 @@
 "use client";
 
 import { AlertCircle, Loader2 } from "lucide-react";
-import React from "react";
+import React, { useMemo } from "react";
 
 import { usePreviewState } from "@/components/file-viewer/hooks/use-preview-state";
 import type { FilePreviewProps } from "@/components/file-viewer/types/preview";
 import { PreviewState } from "@/components/file-viewer/types/preview";
-import { getFileTypeIcon, isAudioType, isImageType, isPDFType, isRiveType, isTextType, isVideoType } from "@/lib/file";
+import { getFileTypeIcon, isAudioType, isImageType, isPDFType, isRiveType, isTextType, isVideoType, generateFilePreview } from "@/lib/file";
 import { cn } from "@/lib/utils";
 
 import { AudioPreviewComponent } from "./components/preview/audio-preview-component";
@@ -35,16 +35,27 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
   type = "",
   fileUrl,
   className,
-  background = "transparent"
+  background = "transparent",
+  previewConfig,
 }) => {
-  const { state, error, setSuccess, setError } = usePreviewState(PreviewState.LOADING);
+  const { state, error, setLoading, setSuccess, setError } = usePreviewState(PreviewState.LOADING);
 
-  // 确定要使用的文件源
-  const sourceToUse = fileUrl;
+  const previewToUse = useMemo(() => {
+    if (!fileUrl) {
+      return null;
+    }
+    if (fileUrl instanceof File) {
+      return fileUrl;
+    };
+    return generateFilePreview(fileUrl);
+  }, [fileUrl]);
 
   React.useEffect(() => {
+    // 当 fileUrl 或 type 改变时，先重置为加载状态
+    setLoading();
+
     // 检查是否有可用的文件源
-    if (!sourceToUse) {
+    if (!fileUrl) {
       setError("没有可用的文件源");
       return;
     }
@@ -64,7 +75,7 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
     }
 
     setSuccess();
-  }, [sourceToUse, type, fileUrl, setSuccess, setError]);
+  }, [type, fileUrl, setLoading, setSuccess, setError]);
 
   // 背景样式映射
   const backgroundClassName = {
@@ -125,7 +136,7 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
 
   // 渲染预览内容
   const renderPreviewContent = () => {
-    if (!sourceToUse) return null;
+    if (!previewToUse) return null;
 
     const fileSource = type || fileUrl || "";
     const isImage = isImageType(fileSource);
@@ -140,68 +151,80 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
     };
 
     // 图片预览
-    if (isImage && fileUrl) {
+    if (isImage && previewToUse) {
       return (
         <ImagePreviewComponent
-          src={sourceToUse}
+          src={previewToUse}
           alt={name || "Image Preview"}
           name={name}
           onError={handleError}
+          className={previewConfig?.image?.className}
+          {...(previewConfig?.image?.options)}
         />
       );
     }
 
     // 视频预览
-    if (isVideo && fileUrl) {
+    if (isVideo && previewToUse) {
       return (
         <VideoPreviewComponent
-          src={fileUrl}
+          src={previewToUse}
           name={name}
           onError={handleError}
+          className={previewConfig?.video?.className}
+          options={previewConfig?.video?.options}
         />
       );
     }
 
     // 音频预览
-    if (isAudio && fileUrl) {
+    if (isAudio && previewToUse) {
       return (
         <AudioPreviewComponent
-          src={fileUrl}
+          src={previewToUse}
           name={name}
           onError={handleError}
+          className={previewConfig?.audio?.className}
+          options={previewConfig?.audio?.options}
         />
       );
     }
 
     // PDF预览
-    if (isPDF && fileUrl) {
+    if (isPDF && previewToUse) {
       return (
         <PDFPreviewComponent
-          src={fileUrl}
+          src={previewToUse}
           name={name}
           onError={handleError}
+          className={previewConfig?.pdf?.className}
+          {...(previewConfig?.pdf?.options)}
         />
       );
     }
 
     // Rive 预览
-    if (isRive && fileUrl) {
+    if (isRive && previewToUse) {
       return (
         <RivePreviewComponent
-          src={fileUrl}
+          src={previewToUse}
           name={name}
           onError={handleError}
+          className={previewConfig?.rive?.className}
+          {...(previewConfig?.rive?.options)}
         />
       );
     }
 
     // 文本预览
-    if (isText && fileUrl) {
+    if (isText && previewToUse) {
       return (
         <TextPreviewComponent
-          src={fileUrl}
+          src={previewToUse}
           name={name}
           onError={handleError}
+          className={previewConfig?.text?.className}
+          {...(previewConfig?.text?.options || {})}
         />
       );
     }

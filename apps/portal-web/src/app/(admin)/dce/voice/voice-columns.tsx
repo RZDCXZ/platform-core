@@ -10,15 +10,20 @@ import {
   EditableCellCombobox,
   EditableCellInput,
   EditableCellTextarea,
+  EditableCellUploader,
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { EditableCellUploadWithResource } from "@/components/upload-with-resource/editable-cell-upload";
+import { FileTypeAlias } from "@/components/uploader/types";
 import { PresetLabelKey } from "@/features/resource-label";
 import type { Voice } from "@/features/voice";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
+import { deleteVoiceById } from "./action";
 import { editVoiceSchema } from "./schema";
 import { useVoice } from "./use-voice";
 import { VoicePromptsInfoEditCell } from "./voice-prompts-edit-cell";
@@ -29,7 +34,6 @@ export const useVoiceColumns = () => {
   const {
     currentTab,
     handleUpdateVoice,
-    showDeleteConfirm,
     handleShowShelfDrawer,
     ttsModelOptions,
     labelOptions,
@@ -38,6 +42,32 @@ export const useVoiceColumns = () => {
   const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.dce.edit],
   });
+
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleDelete = async (voiceToDelete: Voice) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除声音 <b>{voiceToDelete.name}</b>。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await deleteVoiceById(voiceToDelete.id);
+          if (response.success) {
+            toaster.success("声音删除成功");
+          } else {
+            toaster.error(response.message || "声音删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
 
   const columns = useMemo(
     () => [
@@ -96,29 +126,52 @@ export const useVoiceColumns = () => {
         header: "作者头像",
         meta: { tabs: ["base-info"] },
         cell: ({ row, table }) => (
-          <EditableCellUploadWithResource
-            allowedResourceTypes={["image", "gif"]}
-            presetLabelKeys={[PresetLabelKey.AUTHOR_AVATAR]}
-            syncResource
+          // <EditableCellUploadWithResource
+          //   allowedResourceTypes={["image", "gif"]}
+          //   presetLabelKeys={[PresetLabelKey.AUTHOR_AVATAR]}
+          //   syncResource
+          //   columnId="avatar"
+          //   editorProps={{
+          //     accept: "image/*",
+          //     defaultFiles: row.original.avatar ? [row.original.avatar] : [],
+          //     multiple: false,
+          //     maxFiles: 1,
+          //     dir: uploadPaths.voice.avatar(row.original.id),
+          //   }}
+          //   rowIndex={row.index}
+          //   schema={editVoiceSchema.shape.avatar}
+          //   table={table}
+          //   updateField={({ columnId, value }) =>
+          //     handleUpdateVoice(row.original.id, columnId, value)
+          //   }
+          //   uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
+          //   uploadItemClassName="w-11 h-11 rounded border-0"
+          //   uploadItemPreviewClassName="rounded"
+          //   iconClassName="size-3"
+          //   overlayClassName="rounded"
+          // />
+          <EditableCellUploader
             columnId="avatar"
-            editorProps={{
-              accept: "image/*",
-              defaultFiles: row.original.avatar ? [row.original.avatar] : [],
-              multiple: false,
-              maxFiles: 1,
-              dir: uploadPaths.voice.avatar(row.original.id),
-            }}
+            key={row.original.id}
             rowIndex={row.index}
             schema={editVoiceSchema.shape.avatar}
             table={table}
             updateField={({ columnId, value }) =>
               handleUpdateVoice(row.original.id, columnId, value)
             }
-            uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
-            uploadItemClassName="w-11 h-11 rounded border-0"
-            uploadItemPreviewClassName="rounded"
-            iconClassName="size-3"
-            overlayClassName="rounded"
+            editorProps={{
+              accept: [FileTypeAlias.IMAGE],
+              upload: {
+                uploadDir: uploadPaths.voice.avatar(row.original.id),
+              },
+              enableResourcePicker: true,
+              resourcePickerConfig: {
+                allowedTypes: ["image", "gif"],
+                presetLabelKeys: [PresetLabelKey.AUTHOR_AVATAR]
+              },
+              syncResource: true,
+            }}
+            value={row.original.avatar}
           />
         ),
       }),
@@ -202,31 +255,55 @@ export const useVoiceColumns = () => {
         header: "原语音",
         meta: { tabs: ["base-info"] },
         cell: ({ row, table }) => (
-          <EditableCellUploadWithResource
-            allowedResourceTypes={["audio"]}
-            presetLabelKeys={[PresetLabelKey.ORIGINAL_VOICE]}
-            syncResource
+          // <EditableCellUploadWithResource
+          //   allowedResourceTypes={["audio"]}
+          //   presetLabelKeys={[PresetLabelKey.ORIGINAL_VOICE]}
+          //   syncResource
+          //   columnId="originalVoice"
+          //   editorProps={{
+          //     accept: "audio/*",
+          //     defaultFiles: row.original.originalVoice
+          //       ? [row.original.originalVoice]
+          //       : [],
+          //     multiple: false,
+          //     maxFiles: 1,
+          //     dir: uploadPaths.voice.originalVoice(row.original.id),
+          //   }}
+          //   rowIndex={row.index}
+          //   schema={editVoiceSchema.shape.originalVoice}
+          //   table={table}
+          //   updateField={({ columnId, value }) =>
+          //     handleUpdateVoice(row.original.id, columnId, value)
+          //   }
+          //   uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
+          //   uploadItemClassName="w-11 h-11 rounded border-0"
+          //   uploadItemPreviewClassName="rounded"
+          //   iconClassName="size-3"
+          //   overlayClassName="rounded"
+          // />
+
+          <EditableCellUploader
             columnId="originalVoice"
-            editorProps={{
-              accept: "audio/*",
-              defaultFiles: row.original.originalVoice
-                ? [row.original.originalVoice]
-                : [],
-              multiple: false,
-              maxFiles: 1,
-              dir: uploadPaths.voice.originalVoice(row.original.id),
-            }}
+            key={row.original.id}
             rowIndex={row.index}
             schema={editVoiceSchema.shape.originalVoice}
             table={table}
             updateField={({ columnId, value }) =>
               handleUpdateVoice(row.original.id, columnId, value)
             }
-            uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
-            uploadItemClassName="w-11 h-11 rounded border-0"
-            uploadItemPreviewClassName="rounded"
-            iconClassName="size-3"
-            overlayClassName="rounded"
+            editorProps={{
+              accept: [FileTypeAlias.AUDIO],
+              upload: {
+                uploadDir: uploadPaths.voice.originalVoice(row.original.id),
+              },
+              enableResourcePicker: true,
+              resourcePickerConfig: {
+                allowedTypes: ["audio"],
+                presetLabelKeys: [PresetLabelKey.ORIGINAL_VOICE]
+              },
+              syncResource: true,
+            }}
+            value={row.original.originalVoice}
           />
         ),
       }),
@@ -305,6 +382,7 @@ export const useVoiceColumns = () => {
               maxFiles: 1,
               dir: uploadPaths.voice.showcaseAudio(row.original.id),
             }}
+            key={row.original.id}
             rowIndex={row.index}
             schema={editVoiceSchema.shape.showcaseAudio}
             table={table}
@@ -340,7 +418,7 @@ export const useVoiceColumns = () => {
 
       columnHelper.accessor("voicePrompts", {
         id: "voicePrompts",
-        header: "声音提示词",
+        header: "交互提示词",
         meta: { tabs: ["tech-info"] },
         cell: ({ row, table }) => (
           <VoicePromptsInfoEditCell
@@ -370,7 +448,7 @@ export const useVoiceColumns = () => {
               icon: Trash2,
               className: "text-error/70! hover:bg-error/5!",
               permissions: [permissions.dce.delete],
-              handler: (voice: Voice) => showDeleteConfirm(voice),
+              handler: () => handleDelete(row.original),
             },
           ];
           return <TableActions actions={actions} data={row.original} />;

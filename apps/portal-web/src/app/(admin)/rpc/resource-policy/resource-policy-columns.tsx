@@ -7,27 +7,81 @@ import {
   TableAction,
   TableActions,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import TextTruncate from "@/components/text-truncate/text-truncate";
 import dayjs from "@/dayjs-config";
 import {
   ResourcePolicy,
   toResourcePolicyResourceTypeText,
 } from "@/features/resource-policy";
+import { useToast } from "@/hooks/use-toast";
 
+import { deleteResourcePolicyAction, syncResourcePolicyAction } from "./action";
 import { useResourcePolicy } from "./use-resource-policy";
 
 const columnHelper = createColumnHelper<ResourcePolicy>();
 
 export const useResourcePolicyColumns = () => {
-  const {
-    handleDeleteResourcePolicy,
-    handleEditResourcePolicy,
-    canDelete,
-    canEdit,
-    canSync,
-    setShowSyncDialog,
-    setCurrentPolicy,
-  } = useResourcePolicy();
+  const { setShowEditModal, canDelete, canEdit, canSync, setCurrentPolicy } =
+    useResourcePolicy();
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleDelete = async (id: string, displayName: string) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除 <b>{displayName}</b>
+            。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await deleteResourcePolicyAction(id);
+          if (response.success) {
+            toaster.success("资源策略删除成功");
+          } else {
+            toaster.error(response.message || "资源策略删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
+
+  const handleSync = async (resourcePolicy: ResourcePolicy) => {
+    try {
+      const displayName = String(
+        resourcePolicy?.character?.name ||
+          resourcePolicy?.deviceSeries?.seriesName ||
+          resourcePolicy?.product?.name ||
+          resourcePolicy?.reseller?.name ||
+          resourcePolicy?.deviceSeller?.sellerName ||
+          resourcePolicy?.deviceMfr?.mfrName ||
+          "--",
+      );
+      await confirm({
+        title: "确认同步",
+        description: (
+          <div>
+            您即将同步资源策略 <b>{displayName}</b>。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const res = await syncResourcePolicyAction(resourcePolicy.id);
+          if (res?.success) {
+            toaster.success("同步成功");
+          } else {
+            toaster.error(res.message || "同步失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("同步失败，请重试");
+    }
+  };
   return [
     columnHelper.accessor("partner", {
       id: "partner",
@@ -117,7 +171,10 @@ export const useResourcePolicyColumns = () => {
                   type: "button",
                   label: "编辑",
                   icon: PenLine,
-                  handler: handleEditResourcePolicy,
+                  handler: (policy) => {
+                    setCurrentPolicy(policy);
+                    setShowEditModal(true);
+                  },
                 });
               canSync &&
                 actions.push({
@@ -125,8 +182,7 @@ export const useResourcePolicyColumns = () => {
                   label: "同步",
                   icon: RefreshCcw,
                   handler: () => {
-                    setCurrentPolicy(row.original);
-                    setShowSyncDialog(true);
+                    handleSync(row.original);
                   },
                 });
               canDelete &&
@@ -135,10 +191,7 @@ export const useResourcePolicyColumns = () => {
                   label: "删除",
                   icon: Trash2,
                   handler: () => {
-                    handleDeleteResourcePolicy(
-                      row.original.id,
-                      row.original.displayName,
-                    );
+                    handleDelete(row.original.id, row.original.displayName);
                   },
                   className: "text-error hover:text-error",
                 });

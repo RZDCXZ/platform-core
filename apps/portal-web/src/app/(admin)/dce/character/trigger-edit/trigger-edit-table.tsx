@@ -1,12 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 
+import { deleteTriggerAction } from "@/app/(admin)/dce/character/action";
 import { useTrigger } from "@/app/(admin)/dce/character/use-trigger";
 import { TriggerWebsiteSettingModal } from "@/app/(admin)/dce/components/trigger-website-setting-cell";
 import { ControlledDataTable } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { type Trigger } from "@/features/trigger";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
 import { getTriggerEditColumns } from "./trigger-column";
@@ -22,11 +25,43 @@ export function TriggerEditTable() {
 
   const {
     handleUpdateTrigger,
-    showDeleteConfirm,
     triggerOptions,
     triggers,
     handleUpdateWebsiteSettingInfo,
+    setTriggers,
   } = useTrigger();
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleDelete = useCallback(
+    async (triggerToDelete: Trigger) => {
+      try {
+        await confirm({
+          title: "确认删除",
+          description: (
+            <div>
+              您即将删除触发器 <b>{triggerToDelete.description}</b>
+              。您确定要继续吗？
+            </div>
+          ),
+          onConfirm: async () => {
+            const response = await deleteTriggerAction(triggerToDelete.id);
+            if (response.success) {
+              toaster.success("触发器删除成功");
+              setTriggers((pre) =>
+                pre.filter((t) => t.id !== triggerToDelete.id),
+              );
+            } else {
+              toaster.error(response.message || "触发器删除失败");
+            }
+          },
+        });
+      } catch {
+        toaster.error("删除失败，请重试");
+      }
+    },
+    [confirm, setTriggers, toaster],
+  );
 
   // 弹窗状态管理
   const [modalState, setModalState] = useState<{
@@ -68,17 +103,14 @@ export function TriggerEditTable() {
       getTriggerEditColumns({
         handleUpdate: handleUpdateTrigger,
         triggerOptions,
-        onDelete: showDeleteConfirm,
+        onDelete: (trigger: Trigger) => {
+          handleDelete(trigger);
+        },
         canDelete,
         onWebsiteSettingEdit: handleWebsiteSettingEdit,
         onWebsiteSettingView: handleWebsiteSettingView,
       }),
-    [
-      canDelete,
-      handleUpdateTrigger,
-      showDeleteConfirm,
-      triggerOptions,
-    ],
+    [canDelete, handleDelete, handleUpdateTrigger, triggerOptions],
   );
 
   return (

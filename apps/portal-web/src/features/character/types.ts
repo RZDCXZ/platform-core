@@ -1,8 +1,11 @@
 import { ShelfStatus } from "@/features/common/shelf";
 import { Label } from "@/features/label";
 
+import { Gender } from "../common/gender";
+import { MediaAssets } from "../common/media-asset";
+import { TunedLLM } from "../tuned-llm";
+
 import type {
-  Gender,
   Person,
   ScopeLevel,
   ResourceType,
@@ -20,33 +23,6 @@ interface Tag {
   updateAt?: Date;
   createBy?: string;
   updateBy?: string;
-}
-
-interface TunedLLM {
-  secrets: string;
-  name: string;
-  key: string;
-  llm: string;
-  driver: string;
-  parameter: string;
-  id: string;
-  createAt?: Date;
-  updateAt?: Date;
-  createBy?: string;
-  updateBy?: string;
-}
-
-export interface Asset {
-  mimeType?: string;
-  url?: string;
-  settings?: string;
-}
-
-export interface MediaAssets {
-  image?: Asset;
-  mp4?: Asset;
-  riv?: Asset;
-  gif?: Asset;
 }
 
 export interface CharacterMediaAssets {
@@ -83,6 +59,7 @@ interface Character {
   tunedLLM?: TunedLLM;
   tunedLLMBackup?: TunedLLM;
   voice?: Voice;
+  voiceBackup?: Voice;
   displayOrder?: number;
   series?: number[];
   keywords?: string;
@@ -156,6 +133,7 @@ interface CreateCharacterDto
   displayOrder?: number;
   labelIds?: string[];
   tunedLLMBackupId?: string | null;
+  voiceBackupId?: string | null;
 }
 
 interface UpdateCharacterDto extends Omit<CreateCharacterDto, "type" | "name"> {
@@ -174,36 +152,6 @@ interface ListTagsQuery {
   limit?: number;
   offset?: number;
   sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
-}
-
-interface ListTunedLlmQuery {
-  id?: string[];
-  name_like?: string;
-  llm?: string;
-  limit?: number;
-  offset?: number;
-  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
-}
-interface ListVoiceQuery {
-  limit?: number;
-  offset?: number;
-  sort?:
-    | "createAt"
-    | "-createAt"
-    | "updateAt"
-    | "-updateAt"
-    | "displayOrder"
-    | "-displayOrder";
-  displayOrder_gt?: number;
-  displayOrder_lt?: number;
-  id?: string[];
-  name?: string;
-  name_like?: string;
-  parameter_like?: string;
-  showcase_like?: string;
-  showcaseAudio_exists?: boolean;
-  ttsModelId?: string;
-  voicer?: string;
 }
 
 interface CharacterWithAccessPolicy extends Character {
@@ -248,18 +196,14 @@ export type {
   CharacterWithAccessPolicy,
   CharacterWithResourcePolicy,
   CreateCharacterDto,
-  Gender,
   ListCharacterByPolicyQuery,
   ListCharactersQuery,
   ListCharacterWithAccessPolicyQuery,
   ListCharacterWithResourcePolicyQuery,
   ListTagsQuery,
-  ListTunedLlmQuery,
-  ListVoiceQuery,
   Person,
   ResourceType,
   ScopeLevel,
   Tag,
-  TunedLLM,
   UpdateCharacterDto,
 };

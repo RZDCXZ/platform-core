@@ -6,6 +6,7 @@ import { FamilyMemberRelationship } from "@repo/shared-module/virtual-device/ent
 import { EpithetDoc } from "@repo/shared-module/virtual-device/entities/epithet.entity";
 import { JungTheoryDoc } from "@repo/shared-module/virtual-device/entities/jung-theory.entity";
 import { MITheoryDoc } from "@repo/shared-module/virtual-device/entities/mi-theory.entity";
+import { PlaybackSettingsDoc } from "@repo/shared-module/virtual-device/entities/playback-settings.entity";
 import { PrivacySettingsDoc } from "@repo/shared-module/virtual-device/entities/privacy-settings.entity";
 import { VdFamilyMemberDoc } from "@repo/shared-module/virtual-device/entities/vd-family-member.entity";
 import { VirtualDeviceBaseDoc } from "@repo/shared-module/virtual-device/entities/virtual-device.entity";
@@ -27,15 +28,16 @@ import { MongoEntity } from "src/mongo";
 import { PresetPrompt } from "src/preset-prompt";
 
 export {
-  VdFamilyMemberDoc,
-  ChildDoc,
-  MITheoryDoc,
-  JungTheoryDoc,
-  EpithetDoc,
-  PrivacySettingsDoc,
   ChatSettingsDoc,
-  VirtualDeviceBaseDoc,
+  ChildDoc,
+  EpithetDoc,
   FamilyMemberRelationship,
+  JungTheoryDoc,
+  MITheoryDoc,
+  PlaybackSettingsDoc,
+  PrivacySettingsDoc,
+  VdFamilyMemberDoc,
+  VirtualDeviceBaseDoc,
 };
 
 export const VdFamilyMemberSchema = helper(
@@ -64,6 +66,10 @@ export class PrivacySettings extends PrivacySettingsDoc {}
 
 export const ChatSettingsSchema = SchemaFactory.createForClass(ChatSettingsDoc);
 export class ChatSettings extends ChatSettingsDoc {}
+
+export const PlaybackSettingsSchema =
+  SchemaFactory.createForClass(PlaybackSettingsDoc);
+export class PlaybackSettings extends PlaybackSettingsDoc {}
 
 @Schema()
 export class VirtualDeviceDoc extends VirtualDeviceBaseDoc {
@@ -151,6 +157,16 @@ export class VirtualDeviceDoc extends VirtualDeviceBaseDoc {
   @Type(() => PrivacySettings)
   @Prop({ type: PrivacySettingsSchema })
   privacySettings?: PrivacySettings;
+
+  /**
+   * 播放设置
+   */
+  @IsOptional()
+  @IsDefined()
+  @ValidateNested()
+  @Type(() => PlaybackSettings)
+  @Prop({ type: PlaybackSettingsSchema })
+  playbackSettings?: PlaybackSettings;
 }
 
 export const VirtualDeviceSchema = helper(

@@ -1,5 +1,5 @@
-import { FilePreview } from "@/components/file-preview";
-import { MediaAssets } from "@/features/character/types";
+import { FileThumbnail } from "@/components/file-viewer";
+import { MediaAssets } from "@/features/common/media-asset";
 
 interface MediaAssetPreviewProps {
   assets?: MediaAssets;
@@ -11,7 +11,7 @@ export const MediaAssetPreview = ({ assets }: MediaAssetPreviewProps) => {
   return (
     <div className="flex items-center justify-start">
       {asset?.url ? (
-        <FilePreview file={asset.url} className="rounded" />
+        <FileThumbnail fileUrl={asset.url}/>
       ) : (
         <div className="text-foreground/35 flex size-[44px] items-center justify-start">
           无

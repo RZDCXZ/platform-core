@@ -3,13 +3,13 @@ import { Trash2 } from "lucide-react";
 
 import { editFigurineInfoSchema } from "@/app/(admin)/dce/character/schema";
 import { createColumnHelper, EditableCellInput } from "@/components/data-table";
+import { EditableCellMediaAsset } from "@/components/data-table/editable-cells/editable-cell-media-asset";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
 import { type Figurine } from "@/features/figurine";
 import { PresetLabelKey } from "@/features/resource-label";
 
@@ -26,7 +26,7 @@ export const getFigurineEditColumns = ({
     value?: unknown;
     data?: Record<string, unknown>;
   }) => void;
-  onDelete: (id: string) => void;
+  onDelete: (figurine: Figurine) => void;
   canDelete: boolean;
 }) => [
   columnHelper.accessor("name", {
@@ -49,48 +49,42 @@ export const getFigurineEditColumns = ({
     header: "小塑像内容",
     size: 100,
     cell: ({ row, table }) => {
-      const mediaAssets = [
+      const mediaAssetFields = [
         {
           label: "小塑像形象",
-          field: "figure",
-          mediaAssets: row.original.figure || {},
-          presetLabelKeys: [PresetLabelKey.FIGURINE_FORM],
+          id: "figure",
+          value: row.original.figure,
           dir: uploadPaths.figurine.mediaAsset.figure(row.original.id),
+          presetLabelKeys: [PresetLabelKey.FIGURINE_FORM],
         },
         {
           label: "封面",
-          field: "cover",
-          mediaAssets: row.original.cover || {},
-          presetLabelKeys: [PresetLabelKey.FIGURINE_COVER],
+          id: "cover",
+          value: row.original.cover,
           dir: uploadPaths.figurine.mediaAsset.cover(row.original.id),
+          presetLabelKeys: [PresetLabelKey.FIGURINE_COVER],
         },
         {
           label: "头像",
-          field: "avatar",
-          mediaAssets: row.original.avatar || {},
-          presetLabelKeys: [PresetLabelKey.FIGURINE_AVATAR],
+          id: "avatar",
+          value: row.original.avatar,
           dir: uploadPaths.figurine.mediaAsset.avatar(row.original.id),
+          presetLabelKeys: [PresetLabelKey.FIGURINE_AVATAR],
         },
       ];
 
       return (
-        <MediaAssetsEditCell
-          dir={uploadPaths.common.resource}
-          id={row.original.id}
-          mediaAssets={mediaAssets}
-          tilte="小塑像内容"
-          onUpdate={(data) => {
+        <EditableCellMediaAsset
+          value={mediaAssetFields}
+          canView={true}
+          title="小塑像内容"
+          table={table}
+          onUpdate={(mediaAsset) => {
             handleUpdate({
               rowIndex: row.index,
-              data: {
-                figure: data.mediaAssets?.figure,
-                cover: data.mediaAssets?.cover,
-                avatar: data.mediaAssets?.avatar,
-              },
+              data: mediaAsset,
             });
           }}
-          row={row}
-          table={table}
         />
       );
     },
@@ -113,7 +107,7 @@ export const getFigurineEditColumns = ({
                     data-cy="partner-delete-button"
                     onClick={(event) => {
                       event.stopPropagation();
-                      onDelete(row.original.id);
+                      onDelete(row.original);
                     }}
                     size="sm"
                   >

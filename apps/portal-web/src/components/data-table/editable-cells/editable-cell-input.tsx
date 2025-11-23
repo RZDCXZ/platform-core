@@ -23,6 +23,7 @@ interface EditableCellInputProps extends EditableCellProps {
   editorProps?: Pick<ControlledInputProps, "classNames">;
   onlyNumber?: boolean;
   fieldError?: string | null;
+  className?: string;
 }
 
 export function EditableCellInput({
@@ -37,10 +38,12 @@ export function EditableCellInput({
   onlyNumber = false,
   table,
   fieldError,
+  className,
 }: EditableCellInputProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
   const [displayError, setDisplayError] = useState<string | null>(null);
+  const [localFieldError, setLocalFieldError] = useState<string | null>(fieldError || null);
   const inputRef = useRef<HTMLInputElement>(null);
   const disableEdit = table.options.meta?.context.disableEdit;
 
@@ -83,13 +86,18 @@ export function EditableCellInput({
     }
   }, [isEditing]);
 
+  // 同步外部 fieldError 到本地状态
   useEffect(() => {
-    const _error = fieldError || error;
+    setLocalFieldError(fieldError || null);
+  }, [fieldError]);
+
+  useEffect(() => {
+    const _error = localFieldError || error;
     if (_error) {
       setIsEditing(true);
     }
     setDisplayError(_error || null);
-  }, [fieldError, error]);
+  }, [localFieldError, error]);
 
   const { classNames, ...rest } = editorProps || {};
 
@@ -133,6 +141,8 @@ export function EditableCellInput({
       }}
       onChange={(e) => {
         setValue(e.target.value);
+        // 用户输入时清除后端错误，确保前端校验可以正常工作
+        setLocalFieldError(null);
       }}
       value={value as ControlledInputProps["value"]}
       // eslint-disable-next-line jsx-a11y/no-autofocus -- 自动聚焦
@@ -146,7 +156,11 @@ export function EditableCellInput({
         inputComponent
       ) : (
         <div
-          className={`flex h-9 w-full items-center rounded-lg border-[0.5px] border-transparent px-3 py-1 ${!disableEdit && "hover:border-border hover:cursor-pointer"} truncate`}
+          className={cn(
+            "flex h-9 w-full items-center rounded-lg border-[0.5px] border-transparent px-3 py-1 truncate",
+            !disableEdit && "hover:border-border hover:cursor-pointer",
+            className
+          )}
           onClick={() => {
             reset();
             setIsEditing(true);

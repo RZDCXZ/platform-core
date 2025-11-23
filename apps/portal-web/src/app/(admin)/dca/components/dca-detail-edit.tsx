@@ -6,8 +6,9 @@ import { type UseFormReturn } from "react-hook-form";
 import { AudioCropper } from "@/components/audio-cropper";
 import { FormInput } from "@/components/forms/input";
 import { FormTextarea } from "@/components/forms/textarea";
-import { FormUpload } from "@/components/forms/upload";
+import { FormUploader } from "@/components/forms/upload";
 import { Form } from "@/components/ui/form";
+import { FileTypeAlias } from "@/components/uploader/types";
 import { type DigitalContentDraft } from "@/features/digital-content-draft";
 
 import { type EditFormData } from "./dca-detail-drawer-content";
@@ -24,7 +25,6 @@ export function DcaDetailEdit({
   handleRegionChange,
 }: DcaDetailEditProps) {
   const audioMeta = data.audioTrackMetadata;
-
   return (
     <div className="inline-flex w-1/2 flex-col items-start justify-start gap-6 self-stretch p-5">
       <Form {...editForm}>
@@ -59,23 +59,16 @@ export function DcaDetailEdit({
           />
 
           {/* 封面图 */}
-          <FormUpload
+          <FormUploader
             label="封面图"
-            accept="image/*"
+            accept={FileTypeAlias.IMAGE}
             control={editForm.control}
-            defaultFiles={audioMeta?.coverUrl ? [audioMeta.coverUrl] : []}
-            dir={
-              uploadPaths.digitalContentDraft.audioTrackMetadata.cover(
-                data.id
-              )
-            }
-            listType="media"
-            mode="media"
             name="audioTrackMetadata.coverUrl"
-            uploadInputClassName="w-[120px] h-[120px]"
-            uploadItemPreviewClassName="w-[120px] h-[120px]"
-            uploadItemClassName="w-[120px] h-[120px]"
-            fileThumbnailClassName="w-[120px] h-[120px]"
+            upload={{
+              uploadDir: uploadPaths.digitalContentDraft.audioTrackMetadata.cover(
+                data.id
+              ),
+            }}
           />
 
           {/* 作者 */}

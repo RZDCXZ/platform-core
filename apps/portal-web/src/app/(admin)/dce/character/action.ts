@@ -13,16 +13,15 @@ import {
 import type {
   CreateCharacterDto,
   ListTagsQuery,
-  ListTunedLlmQuery,
   UpdateCharacterDto,
 } from "@/features/character";
 import {
   characterSwitchTunedLlm,
   createCharacter,
   deleteCharacter,
+  getCharacterRaw,
   listCharacters,
   listTags,
-  listTunedLlm,
   updateCharacter,
 } from "@/features/character";
 import { listChatTopics } from "@/features/chat-topics";
@@ -46,6 +45,7 @@ import {
   type UpdateTriggerDto,
   type CreateTriggerDto,
 } from "@/features/trigger";
+import { listTunedLlm, ListTunedLlmQuery } from "@/features/tuned-llm";
 import { listVoices } from "@/features/voice";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
@@ -587,6 +587,22 @@ export const characterSwitchModelAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.dce.switch],
+    },
+  },
+);
+
+/**
+ * 获取角色完整数据（用于调试信息）
+ * @param id - 角色 ID
+ * @returns Promise 返回角色的原始数据库数据
+ */
+export const getCharacterDebugInfoAction = makeAction(
+  async (id: string) => {
+    return await getCharacterRaw(id);
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.view],
     },
   },
 );

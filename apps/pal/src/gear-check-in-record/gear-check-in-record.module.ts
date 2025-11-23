@@ -2,6 +2,7 @@ import { forwardRef, Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
 import { AiotClientModule } from "src/aiot-client";
+import { AuthClientModule } from "src/auth-client";
 import { DeviceLogModule } from "src/device-log";
 import { MembershipModule } from "src/membership";
 import { UserModule } from "src/user";
@@ -23,6 +24,7 @@ import { GearCheckInRecordService } from "./gear-check-in-record.service";
       },
     ]),
     VirtualDeviceModule,
+    AuthClientModule,
     AiotClientModule,
     UserModule,
     forwardRef(() => MembershipModule),

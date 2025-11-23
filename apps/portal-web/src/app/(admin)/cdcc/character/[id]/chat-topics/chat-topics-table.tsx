@@ -16,11 +16,9 @@ import {
 } from "@/components/ui/dialog";
 import { stringToSortingState } from "@/helpers/search";
 
-import { BatchShelfDialog } from "./batch-shelf-dialog";
 import { useChatTopicColumns } from "./chat-topics-columns";
 import { ChatTopicDetailDialog } from "./chat-topics-detail-dialog";
 import { ChatTopicToolbar } from "./chat-topics-toolbar";
-import { ShelfDialog } from "./shelf-dialog";
 import { SortList } from "./sort-list";
 import { useChatTopic } from "./use-chat-topics";
 
@@ -37,8 +35,6 @@ function ChatTopicTable() {
     pageSize,
     total,
     resetSortList,
-    showShelfDialog,
-    showBatchShelfDialog,
     chatTopicDetail,
     showDetailDialog,
     hideChatTopicDetail,
@@ -109,8 +105,6 @@ function ChatTopicTable() {
         </DialogContent>
       </Dialog>
 
-      <ShelfDialog open={showShelfDialog} />
-      <BatchShelfDialog open={showBatchShelfDialog} />
       <ChatTopicDetailDialog
         chatTopic={chatTopicDetail}
         open={showDetailDialog}

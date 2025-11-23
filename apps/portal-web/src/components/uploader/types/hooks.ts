@@ -34,8 +34,8 @@ export interface ExtendedUploadContextState {
   retryUpload: (id: string) => void;
   /** 获取文件信息 */
   getFileInfo: (id: string) => UploadFileInfo | undefined;
-  /** 添加 URL 文件（会触发 onUrlAdd 回调） */
-  addFile: (fileData: string | InitialFileInfo, replace?: boolean) => void;
+  /** 添加 URL 文件，可选择是否触发回调和是否更新现有文件 */
+  addFileAdvanced: (fileData: string | InitialFileInfo, update?: boolean, shouldCallback?: boolean) => UploadFileInfo;
   /** 显示文件选择器进行文件替换 */
   showFileUploadForReplace: (targetFileId: string) => void;
 }
@@ -68,6 +68,10 @@ export interface LayoutState {
   fileItemMediaConfig: Required<FileItemMediaConfig>;
   /** 自定义输入组件配置列表 */
   customInputs: CustomInputConfig[];
+  /** 用于选择器的自定义输入组件配置列表 */
+  selectorCustomInputs: CustomInputConfig[];
+  /** 用于文件项的自定义输入组件配置列表 */
+  itemCustomInputs: CustomInputConfig[];
 
   /** 是否显示选择器 */
   showSelector?: boolean;

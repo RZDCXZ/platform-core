@@ -10,6 +10,7 @@
  * - validation.ts 文件校验工具（类型校验、大小校验等）
  * - config.ts     配置转换工具（props转换等）
  * - icons.tsx     UI图标工具（状态图标、文件类型图标等）
+ * - md5.ts        MD5计算工具（文件哈希计算等）
  */
 
 // === 文件格式化工具 ===
@@ -29,12 +30,6 @@ export {
   convertAliasToAcceptString,
   normalizeAcceptType,
 } from "./types";
-
-// === 文件校验工具 ===
-export {
-  validateBuiltinRules,
-  validateFile,
-} from "./validation";
 
 // === 配置转换工具 ===
 export {
@@ -56,3 +51,17 @@ export type { NormalizedUploaderConfig } from "./config";
 export {
   getStatusIcon,
 } from "./icons";
+
+// === MD5 计算工具 ===
+export {
+  calculateFileMd5,
+  calculateMultipleFilesMd5,
+  verifyFileMd5,
+  checkFileExists,
+} from "./md5";
+
+export type {
+  Md5ProgressCallback,
+  Md5Options,
+  Md5Result,
+} from "./md5";

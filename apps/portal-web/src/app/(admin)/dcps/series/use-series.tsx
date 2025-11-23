@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import type { DeviceSeries } from "@/features/device";
+import { DeviceSeries } from "@/features/device-series";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list.tsx";
 

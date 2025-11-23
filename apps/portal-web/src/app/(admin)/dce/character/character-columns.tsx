@@ -16,13 +16,23 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
-import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
+import { EditableCellMediaAsset } from "@/components/data-table/editable-cells/editable-cell-media-asset";
+import { useConfirmDialog } from "@/components/dialog";
+import { MediaAssetField } from "@/components/reource-uploader/media-asset/types";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type { Character } from "@/features/character";
 import { genderOptions, typeOptions } from "@/features/character/dto";
 import { PresetLabelKey } from "@/features/resource-label";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
+import { deleteCharacterAction } from "./action";
 import { AuthorInfoEditCell } from "./author-edit-cell";
 import { editCharacterSchema } from "./schema";
 import { CharacterWithExpandInfo } from "./types";
@@ -35,7 +45,6 @@ export const useCharacterColumns = () => {
     currentTab,
     handleUpdateCharacter,
     handleUpdateCharacterWithAccessPolicy,
-    showDeleteConfirm,
     // handleShowShelfDrawer,
     tagOptions,
     labelOptions,
@@ -46,11 +55,39 @@ export const useCharacterColumns = () => {
     scopesOptions,
     setCharacter,
     setOpenDrawer,
+    setDebugCharacterId,
+    setShowDebugDialog,
   } = useCharacter();
 
   const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.dce.edit],
   });
+
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleDelete = async (characterToDelete: Character) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除角色 <b>{characterToDelete.name}</b>。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await deleteCharacterAction(characterToDelete.id);
+          if (response.success) {
+            toaster.success("角色删除成功");
+          } else {
+            toaster.error(response.message || "角色删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
 
   const columns = useMemo(
     () => [
@@ -92,7 +129,10 @@ export const useCharacterColumns = () => {
         header: "头像",
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
-          <MediaAssetPreview assets={row.original.mediaAssets?.avatar} />
+          <MediaAssetPreview
+            key={row.original.id}
+            assets={row.original.mediaAssets?.avatar}
+          />
         ),
       }),
       columnHelper.accessor("mediaAssets", {
@@ -101,6 +141,7 @@ export const useCharacterColumns = () => {
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
           <MediaAssetPreview
+            key={row.original.id}
             assets={row.original.mediaAssets?.advertiseAvatar}
           />
         ),
@@ -110,7 +151,10 @@ export const useCharacterColumns = () => {
         header: "肖像图",
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
-          <MediaAssetPreview assets={row.original.mediaAssets?.portrait} />
+          <MediaAssetPreview
+            key={row.original.id}
+            assets={row.original.mediaAssets?.portrait}
+          />
         ),
       }),
       columnHelper.accessor("mediaAssets", {
@@ -118,7 +162,10 @@ export const useCharacterColumns = () => {
         header: "背景",
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
-          <MediaAssetPreview assets={row.original.mediaAssets?.background} />
+          <MediaAssetPreview
+            key={row.original.id}
+            assets={row.original.mediaAssets?.background}
+          />
         ),
       }),
       ...(canEdit
@@ -128,11 +175,11 @@ export const useCharacterColumns = () => {
               header: "多媒体资源",
               meta: { tabs: ["base-info"] },
               cell: ({ row, table }) => {
-                const mediaAssets = [
+                const mediaAssets: MediaAssetField[] = [
                   {
                     label: "头像",
-                    field: "avatar",
-                    mediaAssets: row.original.mediaAssets?.avatar || {},
+                    id: "avatar",
+                    value: row.original.mediaAssets?.avatar || {},
                     presetLabelKeys: [PresetLabelKey.CHARACTER_AVATAR],
                     dir: uploadPaths.character.mediaAsset.avatar(
                       row.original.id,
@@ -140,9 +187,8 @@ export const useCharacterColumns = () => {
                   },
                   {
                     label: "广告头像",
-                    field: "advertiseAvatar",
-                    mediaAssets:
-                      row.original.mediaAssets?.advertiseAvatar || {},
+                    id: "advertiseAvatar",
+                    value: row.original.mediaAssets?.advertiseAvatar || {},
                     presetLabelKeys: [PresetLabelKey.CHARACTER_AD_AVATAR],
                     dir: uploadPaths.character.mediaAsset.advertiseAvatar(
                       row.original.id,
@@ -150,8 +196,8 @@ export const useCharacterColumns = () => {
                   },
                   {
                     label: "肖像图",
-                    field: "portrait",
-                    mediaAssets: row.original.mediaAssets?.portrait || {},
+                    id: "portrait",
+                    value: row.original.mediaAssets?.portrait || {},
                     presetLabelKeys: [PresetLabelKey.CHARACTER_PORTRAIT_PHOTO],
                     dir: uploadPaths.character.mediaAsset.portrait(
                       row.original.id,
@@ -159,8 +205,8 @@ export const useCharacterColumns = () => {
                   },
                   {
                     label: "背景",
-                    field: "background",
-                    mediaAssets: row.original.mediaAssets?.background || {},
+                    id: "background",
+                    value: row.original.mediaAssets?.background || {},
                     presetLabelKeys: [PresetLabelKey.CHARACTER_BACKGROUND],
                     dir: uploadPaths.character.mediaAsset.background(
                       row.original.id,
@@ -169,25 +215,23 @@ export const useCharacterColumns = () => {
                 ];
 
                 return (
-                  <MediaAssetsEditCell
-                    dir={uploadPaths.common.resource}
-                    mediaAssets={mediaAssets}
-                    id={row.original.id}
-                    row={row}
+                  <EditableCellMediaAsset
+                    value={mediaAssets}
                     table={table}
-                    hideView
+                    canView={false}
+                    title="多媒体资源"
                     onUpdate={(data) => {
                       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
                       const norm = (v: any) =>
                         v == null || v === "" ? null : v;
                       // 提取头像和肖像图URL，优先级：gif > image
                       const avatarUrl =
-                        data.mediaAssets?.avatar?.gif?.url ||
-                        data.mediaAssets?.avatar?.image?.url ||
+                        data.avatar?.gif?.url ||
+                        data.avatar?.image?.url ||
                         null;
                       const portraitUrl =
-                        data.mediaAssets?.portrait?.gif?.url ||
-                        data.mediaAssets?.portrait?.image?.url ||
+                        data.portrait?.gif?.url ||
+                        data.portrait?.image?.url ||
                         null;
 
                       // 原始url（从mediaAssets对象里提取）
@@ -202,7 +246,7 @@ export const useCharacterColumns = () => {
 
                       // 构建批量更新的数据对象
                       const updateData: Record<string, unknown> = {
-                        mediaAssets: data.mediaAssets,
+                        mediaAssets: data,
                       };
 
                       // 只有当值发生变化时才添加到更新数据中
@@ -548,6 +592,36 @@ export const useCharacterColumns = () => {
           />
         ),
       }),
+      columnHelper.accessor("voiceBackup", {
+        id: "voiceBackup",
+        header: "备用声音",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["tech-info"], inlineEditing: true },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="voiceBackupId"
+            dataFieldName="voiceBackup"
+            editorProps={{
+              options: voiceOptions,
+              allowClear: true,
+              classNames: "w-full w-[400px]! text-sm",
+              placeholder: "请选择备用声音",
+              searchAble: true,
+            }}
+            rowIndex={row.index}
+            schema={editCharacterSchema.shape.voiceBackupId}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateCharacter(row.original.id, columnId, value)
+            }
+            value={row.original.voiceBackup?.id}
+            valueTransformForTable={(value: unknown) =>
+              value ? { id: value } : null
+            }
+          />
+        ),
+      }),
       columnHelper.accessor("prompt", {
         id: "prompt",
         header: "提示词",
@@ -635,6 +709,47 @@ export const useCharacterColumns = () => {
             }
             value={row.original.tunedLLMBackup?.id}
           />
+        ),
+      }),
+      columnHelper.accessor("parameter", {
+        id: "parameter",
+        header: "拓展信息",
+        meta: { tabs: ["tech-info"] },
+        cell: ({ row, getValue, table }) => (
+          <EditableCellTextarea
+            columnId="parameter"
+            rowIndex={row.index}
+            schema={editCharacterSchema.shape.parameter}
+            title="拓展信息"
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateCharacter(row.original.id, columnId, value)
+            }
+            value={getValue()}
+            editorProps={{ className: "font-mono" }}
+          />
+        ),
+      }),
+      columnHelper.display({
+        id: "debug-info",
+        header: "调试信息",
+        meta: { tabs: ["tech-info"] },
+        cell: ({ row }) => (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setDebugCharacterId(row.original.id);
+                  setShowDebugDialog(true);
+                }}
+              >
+                <Eye className="h-4 w-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>查看</TooltipContent>
+          </Tooltip>
         ),
       }),
       columnHelper.accessor("triggerCount", {
@@ -831,7 +946,9 @@ export const useCharacterColumns = () => {
               icon: Trash2,
               className: "text-error/70! hover:bg-error/5!",
               permissions: [permissions.dce.delete],
-              handler: (character: Character) => showDeleteConfirm(character),
+              handler: () => {
+                handleDelete(row.original);
+              },
             },
           ];
           return <TableActions actions={actions} data={row.original} />;

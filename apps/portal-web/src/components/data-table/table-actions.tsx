@@ -70,13 +70,18 @@ export function TableActions<TData = unknown>({
   data,
   className,
 }: TableActionsProps<TData>) {
-  if (actions.length === 0) {
+  // 过滤掉需要隐藏的操作
+  const visibleActions = actions.filter(
+    (action) => !action.hidden || !action.hidden(data),
+  );
+
+  if (visibleActions.length === 0) {
     return null;
   }
 
   return (
     <div className={cn("inline-flex w-fit space-x-3", className)}>
-      {actions.map((action) => {
+      {visibleActions.map((action) => {
         if (action.permissions && action.permissions.length > 0) {
           return (
             <PermissionGuard

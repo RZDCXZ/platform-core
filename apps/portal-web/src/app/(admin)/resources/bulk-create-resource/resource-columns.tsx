@@ -1,7 +1,6 @@
 "use client";
 
 import { RotateCw, Trash2 } from "lucide-react";
-import { useState } from "react";
 
 import { createColumnHelper, EditableCellInput, TableAction, TableActions, UpdateFieldDto } from "@/components/data-table";
 import { FileThumbnail } from "@/components/file-viewer";
@@ -43,24 +42,24 @@ const columnHelper = createColumnHelper<ResourceWithCreationState>();
 export const useResourceCreationColumns = () => {
   const {
     retry,
+    setResourcesTobeCreate,
   } = useBulkCreateResource();
-  const [resourcesTobeCreate, setResourcesTobeCreate] = useState<
-    ResourceWithCreationState[]
-  >([]);
   const handleUpdateField = ({ rowIndex, columnId, value }: UpdateFieldDto) => {
-    const newList = [...resourcesTobeCreate];
-    const row = newList[rowIndex];
-    const column = columnId as keyof ResourceWithCreationState;
-    const newRow = {
-      ...row,
-      [column]: value,
-      errors: {
-        ...row.errors,
-        [column]: undefined,
-      },
-    };
-    newList[rowIndex] = newRow;
-    setResourcesTobeCreate(newList);
+    setResourcesTobeCreate((prevList) => {
+      const newList = [...prevList];
+      const row = newList[rowIndex];
+      const column = columnId as keyof ResourceWithCreationState;
+      const newRow = {
+        ...row,
+        [column]: value,
+        errors: {
+          ...row.errors,
+          [column]: undefined,
+        },
+      };
+      newList[rowIndex] = newRow;
+      return newList;
+    });
   };
   const handleRemove = (index: number) => {
     setResourcesTobeCreate((prevList) => {
@@ -75,7 +74,7 @@ export const useResourceCreationColumns = () => {
       meta: { inlineEditing: true },
       cell: ({ row }) => (
         <div className="flex items-center gap-3 pl-4">
-          <FileThumbnail fileUrl={row.original.file} type={row.original.contentType} objectFit="cover" />
+          <FileThumbnail fileUrl={row.original.file} type={row.original.contentType}/>
           {row.original.errors?.file ? (
             <div className="flex h-[56px] w-[56px] items-center justify-center text-sm font-normal leading-5 text-[#1E2328]">
               {row.original.errors.file}
@@ -145,6 +144,9 @@ export const useResourceCreationColumns = () => {
     columnHelper.display({
       id: "actions",
       header: "操作",
+      meta: {
+        fixed: "right",
+      },
       size: 76,
       cell: ({ row }) => {
         const actions: TableAction<ResourceWithCreationState>[] = [];

@@ -1,14 +1,15 @@
 "use client";
 
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { useRouter } from "next/navigation";
 import pLimit from "p-limit";
 import { useRef, useState } from "react";
 
 import { createAudioTrackAction } from "@/app/(admin)/mm/audio-track/action";
+import { uploadFileWithTus } from "@/components/uploader";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 import { routes } from "@/lib/route";
-import { uploadFileWithTus } from "@/lib/upload/tus-upload";
 
 import { AudioTrackCreationState, AudioTrackToBeCreated, BulkUploadStage } from "./types";
 
@@ -43,22 +44,47 @@ const useHook = ({ id: _id }: HookProp) => {
   };
 
   const handleCreateAudioTrack = async (index: number) => {
-
     const dto = audioTracksToBeCreated[index];
     updateState(index, AudioTrackCreationState.PROCESSING);
 
     try {
       // 使用 tus 上传音频文件
-      const uploadResult = await uploadFileWithTus({
-        file: dto.file,
-        dir: "portal/audio-tracks",
-        hashFile: true,
+      const uploadResult = await uploadFileWithTus(dto.file, {
+        uploadDir: uploadPaths.mm.url(),
       });
-      const fileUrl = uploadResult.url;
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 移除 file 和 state 字段
-      const { file, state: _state, ...createData } = dto;
-      createData.url = fileUrl;
+      const fileUrl = uploadResult.fileInfo.url;
+      if (!fileUrl) {
+        updateState(index, AudioTrackCreationState.FAILED);
+        return await Promise.reject(new Error("上传失败"));
+      }
 
+      // 如果有封面图，上传到 MinIO
+      let coverUrl: string | undefined;
+      if (dto.coverBlob) {
+        try {
+          // 从 Blob 类型中提取文件扩展名
+          const mimeType = dto.coverBlob.type;
+          const extension = mimeType.split("/")[1] || "jpg";
+          // 创建 File 对象以便上传
+          const coverFile = new File([dto.coverBlob], `cover.${extension}`, {
+            type: mimeType,
+          });
+          const coverUploadResult = await uploadFileWithTus(coverFile, {
+            uploadDir: uploadPaths.mm.cover(),
+          });
+          if (coverUploadResult.fileInfo.url) {
+            coverUrl = coverUploadResult.fileInfo.url;
+          }
+        } catch (coverError) {
+          // 封面图上传失败不应阻止整个流程，仅记录警告
+          console.warn("封面图上传失败:", coverError);
+        }
+      }
+
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 移除 file、coverBlob 和 state 字段
+      const { file, coverBlob, state: _state, ...createData } = dto;
+      createData.url = fileUrl;
+      createData.coverUrl = coverUrl; // 使用上传后的 MinIO URL
       const createResp = await createAudioTrackAction(createData);
       if (createResp.success) {
         updateState(index, AudioTrackCreationState.SUCCESS);

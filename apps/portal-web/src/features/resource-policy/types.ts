@@ -10,10 +10,11 @@ import type {
   CreateResourcePolicyDto,
   Partner,
   ResourcePolicyListResult,
-  ResourcePolicyResourceType,
-  ResourcePolicyScopeLevel,
   UpdateResourcePolicyDto,
 } from "@haivivi/portal-sdk-ts-fetch";
+
+type ResourcePolicyResourceType = "DEVICE_SERIES" | "PRODUCT" | "RESELLER" | "CHARACTER" | "DEVICE_SELLER" | "DEVICE_MFR" | "DEVICE_GEN_RECORD";
+type ResourcePolicyScopeLevel = "PARTNER";
 
 type ListResourcePolicyQuery = Partial<
   Pick<ResourcePolicy, "resource" | "resourceType">

@@ -81,6 +81,8 @@ export type AccessPolicyListResult = {
     voice?: Voice;
     chatTopic?: ChatTopic;
     podcast?: Podcast;
+    audioTrack?: AudioTrack;
+    album?: Album;
     id?: string;
     createAt?: Date;
     updateAt?: Date;
@@ -261,6 +263,13 @@ export type AchievementType = {
     updateBy?: string;
 };
 
+export type AddAlbumTrackDto = {
+    /**
+     * Audio track id
+     */
+    audioTrackId: string;
+};
+
 export type AggregateAchievementDto = {
     /**
      * The group by clause
@@ -272,6 +281,60 @@ export type AggregateAchievementDto = {
  * The group by clause
  */
 export type group = 'achievementType';
+
+export type Album = {
+    /**
+     * 专辑标题
+     */
+    title: string;
+    /**
+     * 专辑描述
+     */
+    description?: string;
+    /**
+     * 专辑相关资源配置，如封面、背景图
+     */
+    albumAssets?: (AlbumAssets);
+    /**
+     * 背景色，用于 APP 上 UI 展示颜色
+     */
+    bgColor?: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 标签
+     */
+    labels?: Array<Label>;
+};
+
+export type AlbumAssets = {
+    /**
+     * 封面
+     */
+    cover: (MediaAssets);
+    /**
+     * 背景
+     */
+    background?: (MediaAssets);
+};
 
 /**
  * 泡泡屋状态
@@ -294,26 +357,6 @@ export type Asset = {
 };
 
 export type AudioTrack = {
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
     /**
      * 歌曲标题
      */
@@ -358,6 +401,26 @@ export type AudioTrack = {
      * 标签
      */
     tags?: Array<(string)>;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
 };
 
 export type BindDeviceDto = {
@@ -915,6 +978,29 @@ export type CreateAchievementTypeDto = {
     displayOrder?: number;
 };
 
+export type CreateAlbumDto = {
+    /**
+     * 专辑标题
+     */
+    title: string;
+    /**
+     * 专辑描述
+     */
+    description?: string;
+    /**
+     * 专辑相关资源配置，如封面、背景图
+     */
+    albumAssets?: (AlbumAssets);
+    /**
+     * 背景色，用于 APP 上 UI 展示颜色
+     */
+    bgColor?: string;
+    /**
+     * 标签
+     */
+    labelIds?: Array<(string)>;
+};
+
 export type CreateAudioTrackDto = {
     /**
      * 歌曲标题
@@ -1074,7 +1160,7 @@ export type CreateCharacterDto = {
     /**
      * 备用声音资源Id
      */
-    voiceBackupId?: string;
+    voiceBackupId?: (string) | null;
     /**
      * labels
      */
@@ -1669,6 +1755,30 @@ export type CreatePlanDto = {
      * 启用首购优惠
      */
     enableFirsttimePrice?: boolean;
+};
+
+export type CreatePlaylistDto = {
+    /**
+     * 用户 ID
+     */
+    userId: string;
+    /**
+     * 当前播放进度（单位：秒）
+     */
+    playbackDuration: number;
+    playOrder?: PlayOrder;
+    /**
+     * 虚拟设备 ID
+     */
+    virtualDeviceId: string;
+    /**
+     * 专辑 ID
+     */
+    albumId: string;
+    /**
+     * 歌曲 ID
+     */
+    audioTrackId: string;
 };
 
 export type CreatePodcastDto = {
@@ -3654,6 +3764,59 @@ export type PlanPeriod = 'MONTH' | 'QUARTER' | 'YEAR';
  */
 export type PlanType = 'ONE_TIME' | 'SUBSCRIPTION';
 
+export type PlaybackSettings = {
+    /**
+     * 播放截止时间
+     */
+    stopPlayDeadline?: Date;
+};
+
+export type Playlist = {
+    /**
+     * 用户 ID
+     */
+    userId: string;
+    /**
+     * 当前播放进度（单位：秒）
+     */
+    playbackDuration: number;
+    playOrder?: PlayOrder;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 虚拟设备
+     */
+    virtualDevice: (VirtualDevice);
+    /**
+     * 专辑
+     */
+    album: (Album);
+    /**
+     * 歌曲
+     */
+    audioTrack?: (AudioTrack);
+};
+
+export type PlayOrder = 'LIST_REPEAT' | 'SINGLE_REPEAT' | 'SHUFFLE';
+
 export type Pod = {
     /**
      * 泡泡屋编号
@@ -4111,12 +4274,12 @@ export type ReportStatus = 'CREATED' | 'GENERATED' | 'SKIPPED' | 'RELEASED';
 /**
  * 资源类型
  */
-export type ResourceType = 'CHARACTER' | 'VOICE' | 'CHAT_TOPIC' | 'CHARACTER_FIGURINE' | 'PODCAST';
+export type ResourceType = 'CHARACTER' | 'VOICE' | 'CHAT_TOPIC' | 'CHARACTER_FIGURINE' | 'PODCAST' | 'AUDIO_TRACK' | 'ALBUM';
 
 /**
  * 范围层级
  */
-export type ScopeLevel = 'USER_SCOPE' | 'USER' | 'VIRTUAL_DEVICE' | 'DEVICE_SERIES_CODE' | 'DEVICE' | 'CHARACTER';
+export type ScopeLevel = 'USER_SCOPE' | 'USER' | 'VIRTUAL_DEVICE' | 'DEVICE_SERIES_CODE' | 'DEVICE' | 'CHARACTER' | 'ALBUM';
 
 export type SetOwnerDto = {
     /**
@@ -4504,6 +4667,29 @@ export type UpdateAchievementTypeDto = {
     displayOrder?: number;
 };
 
+export type UpdateAlbumDto = {
+    /**
+     * 专辑标题
+     */
+    title?: string;
+    /**
+     * 专辑描述
+     */
+    description?: string;
+    /**
+     * 专辑相关资源配置，如封面、背景图
+     */
+    albumAssets?: (AlbumAssets);
+    /**
+     * 背景色，用于 APP 上 UI 展示颜色
+     */
+    bgColor?: string;
+    /**
+     * 标签
+     */
+    labelIds?: Array<(string)>;
+};
+
 export type UpdateAudioTrackDto = {
     /**
      * 歌曲标题
@@ -4679,7 +4865,7 @@ export type UpdateCharacterDto = {
     /**
      * 备用声音资源Id
      */
-    voiceBackupId?: string;
+    voiceBackupId?: (string) | null;
     /**
      * labels
      */
@@ -5043,6 +5229,30 @@ export type UpdatePlanDto = {
      * 启用首购优惠
      */
     enableFirsttimePrice?: boolean;
+};
+
+export type UpdatePlaylistDto = {
+    /**
+     * 用户 ID
+     */
+    userId?: string;
+    /**
+     * 当前播放进度（单位：秒）
+     */
+    playbackDuration?: number;
+    playOrder?: PlayOrder;
+    /**
+     * 虚拟设备 ID
+     */
+    virtualDeviceId?: string;
+    /**
+     * 专辑 ID
+     */
+    albumId?: string;
+    /**
+     * 歌曲 ID
+     */
+    audioTrackId?: string;
 };
 
 export type UpdatePodcastDto = {
@@ -5809,6 +6019,10 @@ export type VirtualDevice = {
      */
     podcastId?: string;
     /**
+     * 播放列表 id
+     */
+    playlistId?: string;
+    /**
      * Entity id
      */
     id: string;
@@ -5860,12 +6074,16 @@ export type VirtualDevice = {
      * 隐私设置
      */
     privacySettings?: (PrivacySettings);
+    /**
+     * 播放设置
+     */
+    playbackSettings?: (PlaybackSettings);
 };
 
 /**
  * 虚拟设备聊天模式
  */
-export type VirtualDeviceChatMode = 'CHAT_TOPIC' | 'POD' | 'PODCAST';
+export type VirtualDeviceChatMode = 'CHAT_TOPIC' | 'POD' | 'PODCAST' | 'ALBUM';
 
 export type VirtualDeviceCountResult = {
     count: number;
@@ -5954,6 +6172,10 @@ export type VirtualDeviceWithChar = {
      */
     podcastId?: string;
     /**
+     * 播放列表 id
+     */
+    playlistId?: string;
+    /**
      * Entity id
      */
     id: string;
@@ -6006,6 +6228,10 @@ export type VirtualDeviceWithChar = {
      * 隐私设置
      */
     privacySettings?: (PrivacySettings);
+    /**
+     * 播放设置
+     */
+    playbackSettings?: (PlaybackSettings);
 };
 
 export type Voice = {
@@ -7487,7 +7713,7 @@ export type ListCharactersData = {
         /**
          * 备用声音资源Id
          */
-        voiceBackupId?: string;
+        voiceBackupId?: (string) | null;
         /**
          * 声音资源Id
          */
@@ -9163,6 +9389,27 @@ export type ListDeviceGiftCardsResponse = (Array<DeviceGiftCard>);
 
 export type ListDeviceGiftCardsError = unknown;
 
+export type SuggestDeviceGiftCardTagsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+    };
+};
+
+export type SuggestDeviceGiftCardTagsResponse = (Array<(string)>);
+
+export type SuggestDeviceGiftCardTagsError = unknown;
+
 export type GetDeviceGiftCardData = {
     path: {
         searchCriteria: string;
@@ -9193,6 +9440,27 @@ export type DeleteDeviceGiftCardData = {
 export type DeleteDeviceGiftCardResponse = (void);
 
 export type DeleteDeviceGiftCardError = unknown;
+
+export type SuggestGtmLabelsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+    };
+};
+
+export type SuggestGtmLabelsResponse = (Array<(string)>);
+
+export type SuggestGtmLabelsError = unknown;
 
 export type CreateCampaignData = {
     body: CreateCampaignDto;
@@ -11577,6 +11845,236 @@ export type RebuildAccessPoliciesFromUftResponse = (RebuildAccessPoliciesResult)
 
 export type RebuildAccessPoliciesFromUftError = unknown;
 
+export type CreateAlbumData = {
+    body: CreateAlbumDto;
+};
+
+export type CreateAlbumResponse = (Album);
+
+export type CreateAlbumError = unknown;
+
+export type ListAlbumsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 专辑描述
+         */
+        description?: string;
+        /**
+         * 描述 模糊查询
+         */
+        description_like?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 标签
+         */
+        labelIds?: Array<(string)>;
+        /**
+         * 专辑标题
+         */
+        title?: string;
+        /**
+         * 标题 模糊查询
+         */
+        title_like?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListAlbumsResponse = (Array<Album>);
+
+export type ListAlbumsError = unknown;
+
+export type GetAlbumData = {
+    path: {
+        albumId: string;
+    };
+};
+
+export type GetAlbumResponse = (Album);
+
+export type GetAlbumError = unknown;
+
+export type UpdateAlbumData = {
+    body: UpdateAlbumDto;
+    path: {
+        albumId: string;
+    };
+};
+
+export type UpdateAlbumResponse = (Album);
+
+export type UpdateAlbumError = unknown;
+
+export type DeleteAlbumData = {
+    path: {
+        albumId: string;
+    };
+};
+
+export type DeleteAlbumResponse = (void);
+
+export type DeleteAlbumError = unknown;
+
+export type ListAlbumTracksData = {
+    path: {
+        albumId: string;
+    };
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'displayOrder' | '-displayOrder';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 排序值大于
+         */
+        displayOrder_gt?: number;
+        /**
+         * 排序值大于等于
+         */
+        displayOrder_gte?: number;
+        /**
+         * 排序值小于
+         */
+        displayOrder_lt?: number;
+        /**
+         * 排序值小于等于
+         */
+        displayOrder_lte?: number;
+        /**
+         * filters数组的过滤条件，mongodb查询语句的json字符串
+         */
+        filters?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * title 模糊查询
+         */
+        title_like?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListAlbumTracksResponse = (Array<AudioTrack>);
+
+export type ListAlbumTracksError = unknown;
+
+export type AddAlbumTrackData = {
+    body: AddAlbumTrackDto;
+    path: {
+        albumId: string;
+    };
+};
+
+export type AddAlbumTrackResponse = (AudioTrack);
+
+export type AddAlbumTrackError = unknown;
+
+export type RemoveAlbumTrackData = {
+    path: {
+        albumId: string;
+        audioTrackId: string;
+    };
+};
+
+export type RemoveAlbumTrackResponse = (void);
+
+export type RemoveAlbumTrackError = unknown;
+
 export type CreateUserFigurineTokenData = {
     body: CreateUserFigurineTokenDto;
 };
@@ -12000,6 +12498,22 @@ export type ListFigurineCardData = {
          * 更新时间小于等于该时间
          */
         updateAt_lte?: Date;
+        /**
+         * 使用时间 大于该时间
+         */
+        useAt_gt?: Date;
+        /**
+         * 使用时间 大于等于该时间
+         */
+        useAt_gte?: Date;
+        /**
+         * 使用时间 小于该时间
+         */
+        useAt_lt?: Date;
+        /**
+         * 使用时间 小于等于该时间
+         */
+        useAt_lte?: Date;
         /**
          * 按使用者Id筛选
          */
@@ -12778,6 +13292,123 @@ export type DeleteLabelData = {
 export type DeleteLabelResponse = (void);
 
 export type DeleteLabelError = unknown;
+
+export type CreatePlaylistData = {
+    body: CreatePlaylistDto;
+};
+
+export type CreatePlaylistResponse = (Playlist);
+
+export type CreatePlaylistError = unknown;
+
+export type ListPlaylistsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 按albumId筛选
+         */
+        albumId?: Array<(string)>;
+        /**
+         * 按audioTrackId筛选
+         */
+        audioTrackId?: Array<(string)>;
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        playOrder?: PlayOrder;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+        /**
+         * 按userId筛选
+         */
+        userId?: Array<(string)>;
+        /**
+         * 按virtualDeviceId筛选
+         */
+        virtualDeviceId?: Array<(string)>;
+    };
+};
+
+export type ListPlaylistsResponse = (Array<Playlist>);
+
+export type ListPlaylistsError = unknown;
+
+export type GetPlaylistData = {
+    path: {
+        playlistId: string;
+    };
+};
+
+export type GetPlaylistResponse = (Playlist);
+
+export type GetPlaylistError = unknown;
+
+export type UpdatePlaylistData = {
+    body: UpdatePlaylistDto;
+    path: {
+        playlistId: string;
+    };
+};
+
+export type UpdatePlaylistResponse = (Playlist);
+
+export type UpdatePlaylistError = unknown;
+
+export type DeletePlaylistData = {
+    path: {
+        playlistId: string;
+    };
+};
+
+export type DeletePlaylistResponse = (void);
+
+export type DeletePlaylistError = unknown;
 
 export type CreateAchievementTypeResponseTransformer = (data: any) => Promise<CreateAchievementTypeResponse>;
 
@@ -14543,6 +15174,21 @@ export type ListAccessPolicyResponseTransformer = (data: any) => Promise<ListAcc
 
 export type AccessPolicyListResultModelResponseTransformer = (data: any) => AccessPolicyListResult;
 
+export type AlbumModelResponseTransformer = (data: any) => Album;
+
+export const AlbumModelResponseTransformer: AlbumModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    if (Array.isArray(data?.labels)) {
+        data.labels.forEach(LabelModelResponseTransformer);
+    }
+    return data;
+};
+
 export const AccessPolicyListResultModelResponseTransformer: AccessPolicyListResultModelResponseTransformer = data => {
     if (data?.character) {
         CharacterModelResponseTransformer(data.character);
@@ -14555,6 +15201,12 @@ export const AccessPolicyListResultModelResponseTransformer: AccessPolicyListRes
     }
     if (data?.podcast) {
         PodcastModelResponseTransformer(data.podcast);
+    }
+    if (data?.audioTrack) {
+        AudioTrackModelResponseTransformer(data.audioTrack);
+    }
+    if (data?.album) {
+        AlbumModelResponseTransformer(data.album);
     }
     if (data?.createAt) {
         data.createAt = new Date(data.createAt);
@@ -14583,6 +15235,45 @@ export type UpdateAccessPolicyResponseTransformer = (data: any) => Promise<Updat
 
 export const UpdateAccessPolicyResponseTransformer: UpdateAccessPolicyResponseTransformer = async (data) => {
     AccessPolicyModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateAlbumResponseTransformer = (data: any) => Promise<CreateAlbumResponse>;
+
+export const CreateAlbumResponseTransformer: CreateAlbumResponseTransformer = async (data) => {
+    AlbumModelResponseTransformer(data);
+    return data;
+};
+
+export type ListAlbumsResponseTransformer = (data: any) => Promise<ListAlbumsResponse>;
+
+export const ListAlbumsResponseTransformer: ListAlbumsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(AlbumModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetAlbumResponseTransformer = (data: any) => Promise<GetAlbumResponse>;
+
+export const GetAlbumResponseTransformer: GetAlbumResponseTransformer = async (data) => {
+    AlbumModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateAlbumResponseTransformer = (data: any) => Promise<UpdateAlbumResponse>;
+
+export const UpdateAlbumResponseTransformer: UpdateAlbumResponseTransformer = async (data) => {
+    AlbumModelResponseTransformer(data);
+    return data;
+};
+
+export type ListAlbumTracksResponseTransformer = (data: any) => Promise<ListAlbumTracksResponse>;
+
+export const ListAlbumTracksResponseTransformer: ListAlbumTracksResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(AudioTrackModelResponseTransformer);
+    }
     return data;
 };
 
@@ -14930,5 +15621,47 @@ export type UpdateLabelResponseTransformer = (data: any) => Promise<UpdateLabelR
 
 export const UpdateLabelResponseTransformer: UpdateLabelResponseTransformer = async (data) => {
     LabelModelResponseTransformer(data);
+    return data;
+};
+
+export type CreatePlaylistResponseTransformer = (data: any) => Promise<CreatePlaylistResponse>;
+
+export type PlaylistModelResponseTransformer = (data: any) => Playlist;
+
+export const PlaylistModelResponseTransformer: PlaylistModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreatePlaylistResponseTransformer: CreatePlaylistResponseTransformer = async (data) => {
+    PlaylistModelResponseTransformer(data);
+    return data;
+};
+
+export type ListPlaylistsResponseTransformer = (data: any) => Promise<ListPlaylistsResponse>;
+
+export const ListPlaylistsResponseTransformer: ListPlaylistsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(PlaylistModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetPlaylistResponseTransformer = (data: any) => Promise<GetPlaylistResponse>;
+
+export const GetPlaylistResponseTransformer: GetPlaylistResponseTransformer = async (data) => {
+    PlaylistModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdatePlaylistResponseTransformer = (data: any) => Promise<UpdatePlaylistResponse>;
+
+export const UpdatePlaylistResponseTransformer: UpdatePlaylistResponseTransformer = async (data) => {
+    PlaylistModelResponseTransformer(data);
     return data;
 };

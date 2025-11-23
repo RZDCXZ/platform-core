@@ -297,4 +297,17 @@ export class VirtualDeviceBaseDoc {
     required: false,
   })
   podcastId?: string;
+
+  /**
+   * 播放列表 id
+   */
+  @IsOptional()
+  @IsMongoId()
+  @Prop()
+  @ApiProperty({
+    type: String,
+    description: "播放列表 id",
+    required: false,
+  })
+  playlistId?: string;
 }

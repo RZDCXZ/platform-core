@@ -6,10 +6,11 @@ import { useRouter } from "next/navigation";
 
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
-import { FormUpload } from "@/components/forms/upload";
+import { FormUploader } from "@/components/forms/upload";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
+import { FileTypeAlias } from "@/components/uploader/types";
 
 import { useEditPartner } from "./use-edit-partner";
 
@@ -131,19 +132,28 @@ function EditPartner() {
               placeholder="企业联系方式"
               control={form.control}
             />
-            <FormUpload
+            <FormUploader
               label="营业执照"
-              accept="image/*"
+              accept={FileTypeAlias.IMAGE}
               control={form.control}
-              defaultFiles={partner.licensePic ? [partner.licensePic] : []}
-              dir={uploadPaths.partner.licensePic(partner.id)}
-              listType="media"
-              mode="media"
               name="licensePic"
-              uploadInputClassName="w-[246px] h-[174px] rounded-lg"
-              uploadItemPreviewClassName="w-[246px] h-[174px] rounded-lg"
-              uploadItemClassName="w-[246px] h-[174px] rounded-lg"
-              fileThumbnailClassName="w-[246px] h-[174px] rounded-lg"
+              upload={{
+                uploadDir: uploadPaths.partner.licensePic(partner.id),
+              }}
+              layout={{
+                selectorConfigs: {
+                  media: {
+                    className: "w-[246px] h-[174px]",
+                    borderRadius: "lg"
+                  }
+                },
+                listConfigs: {
+                  fileItemMedia: {
+                    className: "w-[246px] h-[174px]",
+                    borderRadius: "lg"
+                  }
+                }
+              }}
             />
           </CardContent>
         </Card>

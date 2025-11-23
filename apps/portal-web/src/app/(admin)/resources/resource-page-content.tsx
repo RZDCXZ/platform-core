@@ -1,6 +1,5 @@
 "use client";
 
-import { ResourceDeleteDialog } from "./resource-delete-dialog";
 import { ResourceDetailDialog } from "./resource-detail-dialog";
 import { ResourceEditDialog } from "./resource-edit-dialog";
 import { ResourceGrid } from "./resource-grid";
@@ -42,9 +41,6 @@ export function ResourcePageContent({ view }: ResourcePageContentProps) {
 
       {/* 资源编辑弹窗 */}
       <ResourceEditDialog />
-
-      {/* 资源删除弹窗 */}
-      <ResourceDeleteDialog />
     </>
   );
 }

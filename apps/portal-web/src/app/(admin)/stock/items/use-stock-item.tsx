@@ -5,10 +5,10 @@ import { useState } from "react";
 import { listStockItem } from "@/app/(admin)/stock/action";
 import type {
   Device,
-  DeviceMfr,
-  DeviceSeller,
-  DeviceSeries,
 } from "@/features/device";
+import { DeviceMfr } from "@/features/device-mfr";
+import { DeviceSeller } from "@/features/device-seller";
+import { DeviceSeries } from "@/features/device-series";
 import type { Reseller } from "@/features/reseller";
 import { sortingStateToString } from "@/helpers/search";
 import { createHookedContext } from "@/hooks/create-hooked-context";

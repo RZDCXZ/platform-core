@@ -42,13 +42,13 @@ function UserCard({
           title="用户信息"
         />
         {userInfo ? (
-          <DescriptionContent className="flex h-[600px] flex-col gap-6 p-5">
+          <DescriptionContent className="flex flex-col gap-6 p-5">
             <DescriptionItem label="注册时间">
               {user?.createAt
                 ? toFriendlyTimeFormat(user.createAt, {
-                  unit: "day",
-                  length: 30,
-                })
+                    unit: "day",
+                    length: 30,
+                  })
                 : "--"}
             </DescriptionItem>
             <DescriptionItem label="手机号">
@@ -131,6 +131,7 @@ function UserCard({
             <DescriptionItem label="实名制">
               {getVerificationStatus()}
             </DescriptionItem>
+            <DescriptionItem label="用户ID">{user?.id ?? "--"}</DescriptionItem>
           </DescriptionContent>
         ) : (
           <div className="text-foreground/60 gap-4.5 min-h-50 flex flex-col items-center justify-center">

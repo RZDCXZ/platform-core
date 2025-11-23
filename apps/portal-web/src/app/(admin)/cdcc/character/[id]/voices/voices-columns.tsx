@@ -5,21 +5,51 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
-import { FilePreview } from "@/components/file-preview";
+import { useConfirmDialog } from "@/components/dialog";
+import { FileThumbnail } from "@/components/file-viewer";
 import { Switch } from "@/components/ui/switch";
 import { type VoiceWithAccessPolicy } from "@/features/voice";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions, routes } from "@/lib/route";
 
+import { createAccessPolicyInVoice, deleteAccessPolicyInVoice } from "./action";
 import { useVoice } from "./use-voices";
 
 const columnHelper = createColumnHelper<VoiceWithAccessPolicy>();
 
 export const useVoiceColumns = () => {
-  const { showVoiceDetail, showAccessPolicyOperation } = useVoice();
+  const { showVoiceDetail, characterId, characterName } = useVoice();
   const { hasPermission: canPublish } = usePermission({
     requiredPermissions: [permissions.cdcc.publish],
   });
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleShelf = async (voice: VoiceWithAccessPolicy) => {
+    const isListed = !!voice.accessPolicy;
+    const operationName = isListed ? "下架" : "上架";
+    const description = isListed
+      ? `确认将 ${voice.name} 这个声音从角色 ${characterName} 下架吗?`
+      : `确认将 ${voice.name} 这个声音上架至角色 ${characterName} 吗?`;
+
+    await confirm({
+      title: `声音${operationName}确认`,
+      description,
+      onConfirm: async () => {
+        try {
+          if (isListed) {
+            await deleteAccessPolicyInVoice(voice, characterId);
+          } else {
+            await createAccessPolicyInVoice(voice, characterId);
+          }
+          toaster.success(`${operationName}成功`);
+        } catch (error) {
+          toaster.error(`${operationName}失败，请重试`);
+        }
+      },
+    });
+  };
 
   return [
     columnHelper.accessor("name", {
@@ -32,7 +62,7 @@ export const useVoiceColumns = () => {
       header: "演示音频",
       cell: ({ row }) =>
         row.original.showcaseAudio ? (
-          <FilePreview file={row.original.showcaseAudio} className="rounded" />
+          <FileThumbnail fileUrl={row.original.showcaseAudio}/>
         ) : null,
     }),
     columnHelper.accessor("voicer", {
@@ -71,7 +101,7 @@ export const useVoiceColumns = () => {
           checked={!!row.original.accessPolicy}
           onCheckedChange={() => {
             if (canPublish) {
-              showAccessPolicyOperation(row.original);
+              handleShelf(row.original);
             }
           }}
           disabled={!canPublish}

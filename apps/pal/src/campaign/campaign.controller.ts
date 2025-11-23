@@ -28,6 +28,7 @@ import { PlanService } from "src/plan";
 import { CampaignService } from "./campaign.service";
 import { CreateCampaignDto } from "./dto/create-campaign.dto";
 import { ListCampaignQuery } from "./dto/list-campaigns.dto";
+import { SuggestGtmLabelsDto } from "./dto/suggest-gtm-labels.dto";
 import { UpdateCampaignDto } from "./dto/update-campaign.dto";
 import { Campaign } from "./entities/campaign.entity";
 
@@ -39,6 +40,30 @@ export class CampaignController {
     private readonly campaignService: CampaignService,
     private readonly planService: PlanService,
   ) {}
+
+  /**
+   * Suggest GTM labels
+   */
+  @ApiOperation({ operationId: "suggestGtmLabels" })
+  @ApiOkResponse({
+    description: "Suggest GTM labels based on campaign history.",
+    type: [String],
+  })
+  @Get("@suggestGtmLabels")
+  async suggestGtmLabels(
+    @Query() queryDto: SuggestGtmLabelsDto,
+    @Res() res: Response,
+  ) {
+    const labels = await this.campaignService.suggestGtmLabels(queryDto);
+
+    if (queryDto._count) {
+      const totalCount =
+        await this.campaignService.countSuggestGtmLabels(queryDto);
+      res.set({ "X-Total-Count": totalCount.toString() }).json(labels);
+    } else {
+      res.json(labels);
+    }
+  }
 
   /**
    * Create campaign

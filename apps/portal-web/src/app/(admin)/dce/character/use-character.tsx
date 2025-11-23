@@ -5,11 +5,12 @@ import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { type CreateAccessPolicyDto } from "@/features/access-policy";
-import { type Character, type Tag, type TunedLLM } from "@/features/character";
+import { type Character, type Tag } from "@/features/character";
 import { ChatTopic } from "@/features/chat-topics";
 import { DeviceSeries } from "@/features/device-series";
 import type { Label } from "@/features/label";
 import { Namespace } from "@/features/namespace";
+import { TunedLLM } from "@/features/tuned-llm";
 import type { Voice } from "@/features/voice";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
@@ -59,11 +60,10 @@ const useHook = ({
   const currentTab = searchParams?.get("tab") || "base-info";
   const [character, setCharacter] = useState<Character | undefined>(undefined);
   const [openDrawer, setOpenDrawer] = useState<string | false>(false);
-  const [toBeDeleteCharacter, setToBeDeleteCharacter] = useState<
-    Character | undefined
-  >();
   const [showShelfDrawer, setShowShelfDrawer] = useState(false);
   const [shelfCharacter, setShelfCharacter] = useState<Character | undefined>();
+  const [debugCharacterId, setDebugCharacterId] = useState<string | null>(null);
+  const [showDebugDialog, setShowDebugDialog] = useState<boolean>(false);
 
   const toaster = useToast();
 
@@ -163,7 +163,7 @@ const useHook = ({
       const updatePayload =
         columnId === "_batch"
           ? (value as Record<string, unknown>)
-          : columnId === "tunedLLMBackupId" && value === ""
+          : (columnId === "tunedLLMBackupId" || columnId === "voiceBackupId") && value === ""
             ? { [columnId]: null }
             : { [columnId]: value };
       const response = await updateCharacterAction(characterId, updatePayload);
@@ -322,10 +322,6 @@ const useHook = ({
     }
   };
 
-  const showDeleteConfirm = (character?: Character) => {
-    setToBeDeleteCharacter(character);
-  };
-
   const handleShowShelfDrawer = (open: boolean, character?: Character) => {
     setShelfCharacter(character);
     setShowShelfDrawer(open);
@@ -348,14 +344,15 @@ const useHook = ({
     setOpenDrawer,
     currentTab,
     handleUpdateCharacter,
-    showDeleteConfirm,
     handleShowShelfDrawer,
-    toBeDeleteCharacter,
-    setToBeDeleteCharacter,
     showShelfDrawer,
     setShowShelfDrawer,
     shelfCharacter,
     handleUpdateCharacterWithAccessPolicy,
+    showDebugDialog,
+    debugCharacterId,
+    setDebugCharacterId,
+    setShowDebugDialog,
   };
 };
 

@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import { PageTitle } from "@/components/page-title";
-import { DeviceMfr, DeviceSeller } from "@/features/device";
 import { listDeviceGenRecords } from "@/features/device-gen-record";
+import { DeviceMfr } from "@/features/device-mfr";
+import { DeviceSeller } from "@/features/device-seller";
 import { DeviceSeries } from "@/features/device-series";
 import { Product } from "@/features/product";
 import {

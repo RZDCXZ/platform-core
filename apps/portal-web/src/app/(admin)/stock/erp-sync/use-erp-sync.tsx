@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-
 import { type ERPSyncRecord } from "@/features/erp-sync";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
@@ -31,27 +29,11 @@ const useHook = ({
     sorting,
   });
 
-  const [erpSyncRecordToBeDelete, setERPSyncRecordToBeDelete] =
-    useState<ERPSyncRecord>();
-
-  // 数据删除
-  const showDeleteErpSyncRecordConfirmation = (id?: ERPSyncRecord["id"]) => {
-    if (id) {
-      setERPSyncRecordToBeDelete(
-        erpSyncRecords.find(({ id: cId }) => cId === id),
-      );
-    } else {
-      setERPSyncRecordToBeDelete(undefined);
-    }
-  };
-
   return {
     ...searchList,
     erpSyncRecords,
     total,
     partnerId,
-    erpSyncRecordToBeDelete,
-    showDeleteErpSyncRecordConfirmation,
   };
 };
 

@@ -1,6 +1,7 @@
 import type { Character } from "@/features/character";
 
-export type Gender = "MALE" | "FEMALE" | "UNKNOWN";
+import { Gender } from "../common/gender";
+
 export interface Child {
   gender?: Gender;
   calcGender?: Gender;
@@ -59,6 +60,12 @@ export interface JungTheory {
   calculationState?: string;
 }
 
+export interface Epithet {
+  title?: string;
+  description?: string;
+  calculationState?: string;
+}
+
 export interface PresetPrompt {
   title: string;
   prompt: string;
@@ -91,6 +98,36 @@ export interface PrivacySettings {
   notLongTermSaveChatHistory?: boolean;
   notGenerateEpithet?: boolean;
   notCalculateScores?: boolean;
+}
+
+export interface VirtualDevice {
+  gender?: Gender;
+  uid: string;
+  userScope?: string;
+  avatar?: string;
+  bindAt?: Date;
+  characterId?: string;
+  child?: Child;
+  familyMembers?: VdFamilyMember[];
+  miTheory?: MITheory;
+  jungTheory?: JungTheory;
+  epithet?: Epithet;
+  name?: string;
+  presetPrompts: PresetPrompt[];
+  prompt?: string;
+  story?: string;
+  voiceId?: string;
+  gearId?: string;
+  deviceSn?: string;
+  lastUsedAt?: Date;
+  chatMilliSec?: number;
+  chatCount?: number;
+  chatTopicId?: string;
+  id: string;
+  createAt?: Date;
+  updateAt?: Date;
+  createBy?: string;
+  updateBy?: string;
 }
 
 export interface VirtualDeviceWithChar {

@@ -3,6 +3,7 @@
  */
 
 import { NAME_LINES_MAP } from "@/components/file-viewer/constants/thumbnail";
+import type { ButtonsLayoutConfig } from "@/components/file-viewer/types/thumbnail";
 import { cn } from "@/lib/utils";
 
 /**
@@ -39,15 +40,16 @@ export const getObjectFitClass = (objectFit: string = "cover"): string => {
  * 获取按钮布局类名
  */
 export const getButtonsLayoutClass = (
-  buttonsLayout: string = "horizontal",
+  buttonsLayout: ButtonsLayoutConfig = { layout: "horizontal" },
   buttonsCount: number = 0,
 ): string => {
   return cn(
     "flex gap-2 items-center",
-    buttonsLayout === "vertical"
+    buttonsLayout.layout === "vertical"
       ? "flex-col"
-      : buttonsLayout === "grid" && buttonsCount > 2
+      : buttonsLayout.layout === "grid" && buttonsCount > 2
         ? "grid grid-cols-2 gap-1"
         : "flex-row",
+    buttonsLayout.className,
   );
 };

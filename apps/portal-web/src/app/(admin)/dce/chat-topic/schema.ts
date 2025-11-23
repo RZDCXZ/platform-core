@@ -43,6 +43,14 @@ export const listTriggersQuerySchema = z.object({
   key: z.string().optional(),
 });
 
+export const editChatTopicPromptsInfoSchema = z.object({
+  chatTopicPrompts: z
+    .object({
+      hello: z.string(),
+    })
+    .optional(),
+});
+
 export type SearchDceChatTopicSchemaType = z.infer<
   typeof searchDceChatTopicSchema
 >;
@@ -52,4 +60,8 @@ export type EditTriggerInfoSchemaType = z.infer<typeof editTriggerInfoSchema>;
 
 export type ListTriggersQuerySchemaType = z.infer<
   typeof listTriggersQuerySchema
+>;
+
+export type EditChatTopicPromptsInfoSchemaType = z.infer<
+  typeof editChatTopicPromptsInfoSchema
 >;

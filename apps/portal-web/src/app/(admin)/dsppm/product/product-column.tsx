@@ -13,20 +13,23 @@ import {
   TableActions,
   UpdateFieldDto,
 } from "@/components/data-table";
-import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
+import { EditableCellMediaAsset } from "@/components/data-table/editable-cells/editable-cell-media-asset";
+import { useConfirmDialog } from "@/components/dialog";
+import { MediaAssetField } from "@/components/reource-uploader/media-asset/types";
 import { capabilitiesOptions, type Product } from "@/features/product";
 import { PresetLabelKey } from "@/features/resource-label";
 import { useToast } from "@/hooks/use-toast";
 
-import { updateProductAction } from "./action";
+import { deleteProductAction, updateProductAction } from "./action";
 import { editProductSchema } from "./schema";
 import { useProduct } from "./use-product";
 
 const columnHelper = createColumnHelper<Product>();
 
 export const useProductColumns = () => {
-  const { showDeleteConfirm, canDelete, products } = useProduct();
+  const { canDelete, products } = useProduct();
   const toaster = useToast();
+  const { confirm } = useConfirmDialog();
   const handleUpdateProduct = async ({
     rowIndex,
     columnId,
@@ -78,7 +81,7 @@ export const useProductColumns = () => {
       header: "聚焦头像",
       meta: { tabs: ["base-info"] },
       cell: ({ row }) => (
-        <MediaAssetPreview assets={row.original.media?.focusIcon} />
+        <MediaAssetPreview key={row.original.id} assets={row.original.media?.focusIcon} />
       ),
     }),
 
@@ -87,7 +90,7 @@ export const useProductColumns = () => {
       header: "图标",
       meta: { tabs: ["base-info"] },
       cell: ({ row }) => (
-        <MediaAssetPreview assets={row.original.media?.icon} />
+        <MediaAssetPreview key={row.original.id} assets={row.original.media?.icon} />
       ),
     }),
 
@@ -96,7 +99,7 @@ export const useProductColumns = () => {
       header: "灰色图标",
       meta: { tabs: ["base-info"] },
       cell: ({ row }) => (
-        <MediaAssetPreview assets={row.original.media?.greyIcon} />
+        <MediaAssetPreview key={row.original.id} assets={row.original.media?.greyIcon} />
       ),
     }),
 
@@ -105,7 +108,7 @@ export const useProductColumns = () => {
       header: "正面",
       meta: { tabs: ["base-info"] },
       cell: ({ row }) => (
-        <MediaAssetPreview assets={row.original.media?.portrait} />
+        <MediaAssetPreview key={row.original.id} assets={row.original.media?.portrait} />
       ),
     }),
 
@@ -114,7 +117,7 @@ export const useProductColumns = () => {
       header: "45°角",
       meta: { tabs: ["base-info"] },
       cell: ({ row }) => (
-        <MediaAssetPreview assets={row.original.media?.portraitAlt} />
+        <MediaAssetPreview key={row.original.id} assets={row.original.media?.portraitAlt} />
       ),
     }),
 
@@ -123,73 +126,70 @@ export const useProductColumns = () => {
       header: "配对",
       meta: { tabs: ["base-info"] },
       cell: ({ row }) => (
-        <MediaAssetPreview assets={row.original.media?.pairing} />
+        <MediaAssetPreview key={row.original.id} assets={row.original.media?.pairing} />
       ),
     }),
 
     columnHelper.accessor("media", {
       header: "多媒体资源",
       cell: ({ row, table }) => {
-        const mediaAssets = [
+        const mediaAssets: MediaAssetField[] = [
           {
             label: "聚焦图标",
-            field: "focusIcon",
-            mediaAssets: row.original.media?.focusIcon || {},
+            id: "focusIcon",
+            value: row.original.media?.focusIcon || {},
             presetLabelKeys: [PresetLabelKey.PRODUCT_FOCUS_ICON],
             dir: uploadPaths.product.mediaAsset.focusIcon(row.original.id),
           },
           {
             label: "图标",
-            field: "icon",
-            mediaAssets: row.original.media?.icon || {},
+            id: "icon",
+            value: row.original.media?.icon || {},
             presetLabelKeys: [PresetLabelKey.PRODUCT_ICON],
             dir: uploadPaths.product.mediaAsset.icon(row.original.id),
           },
           {
             label: "灰色图标",
-            field: "greyIcon",
-            mediaAssets: row.original.media?.greyIcon || {},
+            id: "greyIcon",
+            value: row.original.media?.greyIcon || {},
             presetLabelKeys: [PresetLabelKey.PRODUCT_GRAY_ICON],
             dir: uploadPaths.product.mediaAsset.greyIcon(row.original.id),
           },
           {
             label: "正面",
-            field: "portrait",
-            mediaAssets: row.original.media?.portrait || {},
+            id: "portrait",
+            value: row.original.media?.portrait || {},
             presetLabelKeys: [PresetLabelKey.PRODUCT_FRONT_VIEW],
             dir: uploadPaths.product.mediaAsset.portrait(row.original.id),
           },
           {
             label: "45°角",
-            field: "portraitAlt",
-            mediaAssets: row.original.media?.portraitAlt || {},
+            id: "portraitAlt",
+            value: row.original.media?.portraitAlt || {},
             dir: uploadPaths.product.mediaAsset.portraitAlt(row.original.id),
             presetLabelKeys: [PresetLabelKey.PRODUCT_ANGLE_VIEW],
           },
           {
             label: "配对",
-            field: "pairing",
-            mediaAssets: row.original.media?.pairing || {},
+            id: "pairing",
+            value: row.original.media?.pairing || {},
             presetLabelKeys: [PresetLabelKey.PRODUCT_PAIRING_VIDEO],
             dir: uploadPaths.product.mediaAsset.pairing(row.original.id),
           },
         ];
 
         return (
-          <MediaAssetsEditCell
-            columnId="media"
-            dir={uploadPaths.common.resource}
-            mediaAssets={mediaAssets}
-            id={row.original.id}
+          <EditableCellMediaAsset
+            value={mediaAssets}
+            table={table}
+            title="多媒体资源"
             onUpdate={(data) => {
               handleUpdateProduct({
                 rowIndex: row.index,
                 columnId: "media",
-                value: data.mediaAssets,
+                value: data,
               });
             }}
-            row={row}
-            table={table}
           />
         );
       },
@@ -322,8 +322,25 @@ export const useProductColumns = () => {
                   type: "button",
                   label: "删除",
                   icon: Trash2,
-                  handler: () => {
-                    showDeleteConfirm(row.original.id);
+                  handler: async () => {
+                    try {
+                      await confirm({
+                        title: "确认删除",
+                        description: `您即将删除产品 ${row.original.name}。您确定要继续吗？`,
+                        onConfirm: async () => {
+                          const response = await deleteProductAction(
+                            row.original.id,
+                          );
+                          if (response.success) {
+                            toaster.success("产品删除成功");
+                          } else {
+                            toaster.error(response.message || "产品删除失败");
+                          }
+                        },
+                      });
+                    } catch {
+                      toaster.error("删除失败，请重试");
+                    }
                   },
                   className: "text-error hover:text-error",
                 },

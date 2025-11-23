@@ -14,6 +14,7 @@ import { cookAccessPolicy } from "./pal/access-policy";
 import { cookAchievements } from "./pal/achievement";
 import { cookAchievementProgress } from "./pal/achievement-progress";
 import { cookAchievementTypes } from "./pal/achievement-type";
+import { cookAlbums } from "./pal/album";
 import { cookAudioTracks } from "./pal/audio-track";
 import { cookCampaigns } from "./pal/campaigns";
 import { cookCharacters } from "./pal/character/character";
@@ -26,6 +27,7 @@ import { cookStockExpert } from "./pal/character/stock-expert";
 import { cookChatTopics } from "./pal/chat-topics";
 import { cookDeviceAuth } from "./pal/device-auth";
 import { cookDeviceGiftCards } from "./pal/device-gift-card";
+import { cookDeviceGiftCardGenRecords } from "./pal/device-gift-card-gen-record";
 import { cookDeviceLogs } from "./pal/device-log";
 import { cookDeviceLogBackups } from "./pal/device-log-backup";
 import { cookFeedbacks } from "./pal/feedback";
@@ -37,9 +39,10 @@ import { cookLabels } from "./pal/label";
 import { cookOrders } from "./pal/order";
 import { cookPayments } from "./pal/payment";
 import { cookPlans } from "./pal/plan";
-import { cookPodcasts } from "./pal/podcast";
+import { cookPlaylists } from "./pal/playlist";
 import { cookPods } from "./pal/pod";
 import { cookPodMembers } from "./pal/pod-member";
+import { cookPodcasts } from "./pal/podcast";
 import { cookPresetPrompts } from "./pal/preset-prompt";
 import { cookReports } from "./pal/report";
 import { cookSubscriptions } from "./pal/subscription";
@@ -362,9 +365,24 @@ export const taskList: TaskType[] = [
     handle: cookDeviceGiftCards,
   },
   {
+    id: "init-dgcgenrecords",
+    name: "初始化设备礼品卡生成记录",
+    handle: cookDeviceGiftCardGenRecords,
+  },
+  {
     id: "init-hourly-aggregations",
     name: "初始化日活数据看板",
     handle: cookHourlyAgg,
+  },
+  {
+    id: "init-audio-tracks",
+    name: "初始化曲库",
+    handle: cookAudioTracks,
+  },
+  {
+    id: "init-album",
+    name: "初始化专辑",
+    handle: cookAlbums,
   },
   {
     id: "init-access-policy",
@@ -387,9 +405,9 @@ export const taskList: TaskType[] = [
     handle: cookDigitalContentDraft,
   },
   {
-    id: "init-audio-tracks",
-    name: "初始化曲库",
-    handle: cookAudioTracks,
+    id: "init-playlist",
+    name: "初始化播放列表",
+    handle: cookPlaylists,
   },
   {
     id: "init-portal-website-config",

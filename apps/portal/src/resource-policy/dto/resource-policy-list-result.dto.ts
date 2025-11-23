@@ -1,5 +1,6 @@
 import { Character } from "@haivivi/pal-sdk-ts-fetch";
 import {
+  DeviceGenRecord,
   DeviceMfr,
   DeviceSeller,
   DeviceSeries,
@@ -35,6 +36,10 @@ export class ResourcePolicyListResult extends ResourcePolicyDoc {
   @IsOptional()
   @ApiProperty()
   deviceMfr?: DeviceMfr;
+
+  @IsOptional()
+  @ApiProperty()
+  deviceGenRecord?: DeviceGenRecord;
 
   @IsOptional()
   @ApiProperty()

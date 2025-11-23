@@ -4,7 +4,7 @@ import { FormDateRangePicker } from "@/components/forms/date-range-picker";
 import { FormInput } from "@/components/forms/input";
 import { searchFormInputClassName } from "@/components/forms/input/class";
 import { SearchForm } from "@/components/search-form";
-import { FormMessageStatusSelect } from "@/features/message/react";
+import { FormMessageStatusSelect } from "@/features/push/message/react";
 
 import { useMessages } from "./use-message";
 

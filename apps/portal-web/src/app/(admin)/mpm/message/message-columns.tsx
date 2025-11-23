@@ -9,22 +9,25 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { SmartTagList } from "@/components/smart-tag-list";
 import {
   toMessageStatusText,
   getRecipientText,
   getChannelConfigTexts,
   type Message,
-} from "@/features/message";
+} from "@/features/push/message";
+import { useToast } from "@/hooks/use-toast";
 import { permissions, routes } from "@/lib/route";
 
-import { useMessages } from "./use-message";
+import { deleteMessageAction } from "./action";
 
 const columnHelper = createColumnHelper<Message>();
 
 export const useMessageColumns = () => {
-  const { showDeleteConfirm } = useMessages();
   const router = useRouter();
+  const toaster = useToast();
+  const { confirm } = useConfirmDialog();
 
   return [
     columnHelper.accessor("title", {
@@ -141,8 +144,23 @@ export const useMessageColumns = () => {
             icon: Trash2,
             className: "text-error/70! hover:bg-error/5!",
             permissions: [permissions.mpm.message.delete],
-            handler: () => {
-              showDeleteConfirm(message.id);
+            handler: async () => {
+              try {
+                await confirm({
+                  title: "确认删除",
+                  description: `您即将删除消息 ${message.title}。您确定要继续吗？`,
+                  onConfirm: async () => {
+                    const response = await deleteMessageAction(message.id);
+                    if (response.success) {
+                      toaster.success("消息删除成功");
+                    } else {
+                      toaster.error(response.message || "消息删除失败");
+                    }
+                  },
+                });
+              } catch {
+                toaster.error("删除失败，请重试");
+              }
             },
           });
         }

@@ -31,8 +31,6 @@ const useHook = ({
   resourceLabels = [],
   partnerId,
 }: HookProp) => {
-
-  const [toBeDelete, setToBeDelete] = useState<ResourceLabel>();
   const [showCreateModal, setShowCreateModal] = useState<boolean>(false);
   const [canDelete, setCanDelete] = useState<boolean>(false);
   const [canEdit, setCanEdit] = useState<boolean>(false);
@@ -64,14 +62,6 @@ const useHook = ({
     setCanEdit(editPermission);
   }, [user?.permissions]);
 
-  const showDeleteConfirm = (id?: ResourceLabel["id"]) => {
-    if (id) {
-      setToBeDelete(resourceLabels.find(({ id: pid }) => pid === id));
-    } else {
-      setToBeDelete(undefined);
-    }
-  };
-
   return {
     ...searchList,
     pageIndex,
@@ -79,13 +69,10 @@ const useHook = ({
     total,
     resourceLabels,
     canDelete,
-    toBeDelete,
-    showDeleteConfirm,
     canEdit,
     showCreateModal,
     setShowCreateModal,
-    setToBeDelete,
-    partnerId
+    partnerId,
   };
 };
 

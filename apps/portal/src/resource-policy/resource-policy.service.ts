@@ -1,10 +1,13 @@
 import { getCharacter, listCharacters } from "@haivivi/pal-sdk-ts-fetch";
 import {
+  DeviceGenRecord,
+  getDeviceGenRecord,
   getDeviceMfr,
   getDeviceSeller,
   getDeviceSeries,
   getProduct,
   getReseller,
+  listDeviceGenRecords,
   listDeviceMfrs,
   listDeviceSellers,
   listDeviceSeries,
@@ -314,6 +317,30 @@ export class ResourcePolicyService {
           filters,
         };
       }
+      case ResourcePolicyResourceType.DEVICE_GEN_RECORD: {
+        let deviceGenRecord: DeviceGenRecord;
+        try {
+          const deviceGenRecordRes = await getDeviceGenRecord({
+            path: { deviceGenRecordId: resourceId },
+          });
+          deviceGenRecord = deviceGenRecordRes.data;
+        } catch (error) {
+          throw new NotFoundException({
+            code: errCodes.DEVICE_GEN_RECORD_NOT_FOUND,
+            message: `DeviceGenRecord ${resourceId} not found.`,
+            details: [
+              {
+                field: "resource",
+                message: `DeviceGenRecord ${resourceId} not found.`,
+              },
+            ],
+          });
+        }
+        return {
+          resourceName: deviceGenRecord.mfrWeek,
+          filters: [],
+        };
+      }
       case ResourcePolicyResourceType.DEVICE_MFR: {
         let deviceMfr;
         try {
@@ -426,6 +453,7 @@ export class ResourcePolicyService {
       const resellerIds: string[] = [];
       const deviceSellerIds: string[] = [];
       const deviceMfrIds: string[] = [];
+      const deviceGenRecordIds: string[] = [];
 
       result.forEach((v) => {
         if (v.resourceType === ResourcePolicyResourceType.CHARACTER) {
@@ -444,6 +472,8 @@ export class ResourcePolicyService {
           deviceSellerIds.push(v.resource);
         } else if (v.resourceType === ResourcePolicyResourceType.DEVICE_MFR) {
           deviceMfrIds.push(v.resource);
+        } else if (v.resourceType === ResourcePolicyResourceType.DEVICE_GEN_RECORD) {
+          deviceGenRecordIds.push(v.resource);
         }
       });
 
@@ -454,6 +484,7 @@ export class ResourcePolicyService {
         resellers,
         deviceSellers,
         deviceMfrs,
+      deviceGenRecords
       ] = await Promise.all([
         characterIds.length > 0
           ? listCharacters({
@@ -515,6 +546,16 @@ export class ResourcePolicyService {
               response.response.status === HttpStatus.OK ? response.data : [],
             )
           : [],
+        deviceGenRecordIds.length > 0
+          ? listDeviceGenRecords({
+              query: {
+                id: deviceGenRecordIds,
+                _limit: deviceGenRecordIds.length,
+              },
+            }).then((response) =>
+              response.response.status === HttpStatus.OK ? response.data : [],
+            )
+          : [],
       ]);
 
       return result.map<ResourcePolicyListResult>((v) => {
@@ -544,6 +585,10 @@ export class ResourcePolicyService {
         } else if (v.resourceType === ResourcePolicyResourceType.DEVICE_MFR) {
           res.deviceMfr = deviceMfrs.find(
             (deviceMfr) => deviceMfr.id === v.resource,
+          );
+        } else if (v.resourceType === ResourcePolicyResourceType.DEVICE_GEN_RECORD) {
+          res.deviceGenRecord = deviceGenRecords.find(
+            (deviceGenRecord) => deviceGenRecord.id === v.resource,
           );
         }
         return res;

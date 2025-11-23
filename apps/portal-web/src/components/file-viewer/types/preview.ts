@@ -16,6 +16,21 @@ export enum PreviewState {
   ERROR = "error"
 }
 
+/** 预览组件配置项 */
+type PreviewItem = { options?: Record<string, unknown>; className?: string };
+
+/**
+ * 预览组件配置（按文件类型分组）
+ */
+export interface PreviewConfig {
+  video?: PreviewItem;
+  image?: PreviewItem;
+  pdf?: PreviewItem;
+  audio?: PreviewItem;
+  rive?: PreviewItem;
+  text?: PreviewItem;
+}
+
 /**
  * 统一的文件预览属性接口
  * Modal 和 Container 共享相同的参数接口
@@ -25,6 +40,8 @@ export interface FilePreviewProps extends ExtendedFileInfo {
   className?: string;
   /** 背景样式 */
   background?: "white" | "black" | "transparent" | "muted";
+  /** 预览组件配置（按类型分组，每个类型包含 options 和 className） */
+  previewConfig?: PreviewConfig;
 }
 
 /**

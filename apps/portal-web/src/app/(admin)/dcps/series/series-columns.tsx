@@ -7,7 +7,7 @@ import {
   TableAction,
   TableActions,
 } from "@/components/data-table";
-import type { DeviceSeries } from "@/features/device";
+import { DeviceSeries } from "@/features/device-series";
 import { routes } from "@/lib/route";
 
 import { useSeries } from "./use-series";

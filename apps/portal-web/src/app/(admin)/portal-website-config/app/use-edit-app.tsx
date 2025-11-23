@@ -17,10 +17,7 @@ interface HookProp {
 const useHook = ({ appList }: HookProp) => {
   const toaster = useToast();
   const [isLoading, setIsLoading] = useState(false);
-  const [toBeDelete, setToBeDelete] = useState<PortalApp>();
   const [showCreateModal, setShowCreateModal] = useState(false);
-  const [appInfo, setAppInfo] = useState<PortalApp>();
-  const [showInListModal, setShowInListModal] = useState(false);
   const [canEdit, setCanEdit] = useState<boolean>(false);
 
   const {
@@ -71,43 +68,13 @@ const useHook = ({ appList }: HookProp) => {
     }
   };
 
-  const showDeleteConfirmation = (id?: PortalApp["appId"]) => {
-    if (id) {
-      setToBeDelete(appList.find(({ appId }) => appId === id));
-    } else {
-      setToBeDelete(undefined);
-    }
-  };
-
-  const showAppInfo = (app: PortalApp) => {
-    setAppInfo(app);
-    setShowInListModal(true);
-  };
-  const handleShowInList = async () => {
-    if (appInfo) {
-      await handleUpdateField({
-        rowIndex: appList.findIndex((a) => a.appId === appInfo.appId),
-        columnId: "showInList",
-        value: !appInfo.showInList,
-      });
-      setShowInListModal(false);
-      setAppInfo(undefined);
-    }
-  };
   return {
     handleUpdateField,
-    showDeleteConfirmation,
-    toBeDelete,
     isLoading,
     appList,
     showCreateModal,
     setShowCreateModal,
     handleReorderField,
-    showInListModal,
-    setShowInListModal,
-    appInfo,
-    showAppInfo,
-    handleShowInList,
     canEdit,
   };
 };

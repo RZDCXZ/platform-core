@@ -8,7 +8,6 @@ export type {
   AcceptType,
   FileValidator,
   UploadFileInfo,
-  UploadResult,
   InitialFileInfo,
   FileValidationResult,
   UploadCallbacks,
@@ -30,7 +29,7 @@ export type {
   FileItemMediaConfig,
   ListConfigs,
   UploaderLayoutConfig,
-  AddFileCallback,
+  FileInputCallback,
   CustomFileInputProps,
   CustomInputConfig,
 } from "./config";

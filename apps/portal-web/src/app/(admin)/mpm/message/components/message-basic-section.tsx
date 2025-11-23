@@ -13,7 +13,7 @@ import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormDatePicker } from "@/components/forms/date-picker";
 import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
-import { recipientUiList, FormMessageTagSelect } from "@/features/message";
+import { recipientUiList, FormMessageTagSelect } from "@/features/push/message";
 
 import type { MessageBasicSchemaType } from "./schema";
 

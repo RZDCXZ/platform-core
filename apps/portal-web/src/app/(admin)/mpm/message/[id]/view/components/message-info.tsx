@@ -6,7 +6,7 @@ import {
   getRecipientText,
   toMessageStatusText,
   type Message,
-} from "@/features/message";
+} from "@/features/push/message";
 
 interface MessageInfoProps {
   message: Message;

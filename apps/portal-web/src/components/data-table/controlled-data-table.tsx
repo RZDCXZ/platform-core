@@ -64,6 +64,7 @@ declare module "@tanstack/react-table" {
     tabs?: string[];
     ellipsis?: boolean; // 是否启用文本省略，默认 false
     inlineEditing?: boolean; // 是否为行内编辑列，用于调整表头对齐
+    exportHeader?: string; // 导出时使用的表头名称
   }
 }
 

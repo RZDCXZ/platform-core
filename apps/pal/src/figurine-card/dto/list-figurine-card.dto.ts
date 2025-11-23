@@ -1,6 +1,8 @@
 import { ApiProperty, OmitType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsBooleanString,
+  IsDate,
   IsMongoId,
   IsOptional,
   IsString,
@@ -62,6 +64,38 @@ export class ListFigurineCardQuery extends OmitType(QueryDto, ["_sort"]) {
   @IsOptional()
   @IsBooleanString()
   "useBy_exists"?: boolean;
+
+  /**
+   * 使用时间 大于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  useAt_gte?: Date;
+
+  /**
+   * 使用时间 大于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  useAt_gt?: Date;
+
+  /**
+   * 使用时间 小于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  useAt_lt?: Date;
+
+  /**
+   * 使用时间 小于等于该时间
+   */
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  useAt_lte?: Date;
 
   /**
    * 排序参数

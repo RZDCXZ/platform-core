@@ -4,7 +4,7 @@ import { msToParts } from "@repo/ts-utils/time";
 import dayjs from "dayjs";
 
 import { AudioCropper } from "@/components/audio-cropper";
-import { FilePreview, FileTypes } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import { BaseSheet } from "@/components/sheet/base-sheet";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
@@ -51,10 +51,9 @@ export function AudioTrackDetailDrawer() {
             </div>
             <div className="text-foreground justify-center text-sm font-normal leading-tight">
               {selectedAudioTrack?.coverUrl ? (
-                <FilePreview
-                  file={selectedAudioTrack.coverUrl}
-                  fileType={FileTypes.IMAGE}
-                  className="h-28 w-28 rounded"
+                <FileThumbnail
+                  fileUrl={selectedAudioTrack.coverUrl}
+                  className="h-28 w-28"
                 />
               ) : (
                 "--"

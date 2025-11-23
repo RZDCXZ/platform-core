@@ -1,5 +1,6 @@
 import { listCharacters } from "@haivivi/pal-sdk-ts-fetch";
 import {
+  listDeviceGenRecords,
   listDeviceMfrs,
   listDeviceSellers,
   listDeviceSeries,
@@ -41,6 +42,9 @@ export class ResourcePolicyScheduleService {
 
     // 同步DEVICE_MFR类型的ResourcePolicy
     await this.syncDeviceMfrPolicies();
+
+    // 同步DEVICE_GEN_RECORD类型的ResourcePolicy
+    await this.syncDeviceGenRecordPolicies();
   }
 
   async syncCharacterResourcePolicies() {
@@ -519,6 +523,61 @@ export class ResourcePolicyScheduleService {
           filter: {
             resource: deviceMfrId,
             resourceType: ResourcePolicyResourceType.DEVICE_MFR,
+          },
+        },
+      });
+    }
+
+    ops.length && (await this.resourcePolicyModel.bulkWrite(ops));
+  }
+
+  async syncDeviceGenRecordPolicies() {
+    const batchSize = 1000;
+    const cursor = this.resourcePolicyModel
+      .find({ resourceType: ResourcePolicyResourceType.DEVICE_GEN_RECORD })
+      .cursor({ batchSize });
+
+    let batch: string[] = [];
+    for await (const { resource } of cursor) {
+      batch.push(resource);
+      if (batch.length >= batchSize) {
+        await this.batchDeviceGenRecordFilterData(batch);
+        batch = [];
+      }
+    }
+
+    if (batch.length > 0) {
+      await this.batchDeviceGenRecordFilterData(batch);
+    }
+  }
+
+  async batchDeviceGenRecordFilterData(deviceGenRecordIds: string[]) {
+    const deviceGenRecordResponse = await listDeviceGenRecords({
+      query: {
+        id: deviceGenRecordIds,
+        _limit: deviceGenRecordIds.length,
+      },
+    });
+
+    if (deviceGenRecordResponse.response.status !== HttpStatus.OK) {
+      return;
+    }
+
+    const deviceGenRecords = deviceGenRecordResponse.data;
+    const foundDeviceGenRecordIds = deviceGenRecords.map((dgr) => dgr.id);
+    const notFoundDeviceGenRecordIds = deviceGenRecordIds.filter(
+      (id) => !foundDeviceGenRecordIds.includes(id),
+    );
+
+    const ops: any[] = [];
+
+    // 删除找不到的资源策略
+    for (const deviceGenRecordId of notFoundDeviceGenRecordIds) {
+      ops.push({
+        deleteOne: {
+          filter: {
+            resource: deviceGenRecordId,
+            resourceType: ResourcePolicyResourceType.DEVICE_GEN_RECORD,
           },
         },
       });

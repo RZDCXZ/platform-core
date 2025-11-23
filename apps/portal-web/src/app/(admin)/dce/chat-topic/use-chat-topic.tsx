@@ -5,11 +5,12 @@ import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { type CreateAccessPolicyDto } from "@/features/access-policy";
-import { type TunedLLM, type Character } from "@/features/character";
+import { type Character } from "@/features/character";
 import type { ChatTopic } from "@/features/chat-topics";
 import { DeviceSeries } from "@/features/device-series";
 import type { Label } from "@/features/label";
 import { Namespace } from "@/features/namespace";
+import { TunedLLM } from "@/features/tuned-llm";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 import { useToast } from "@/hooks/use-toast";
@@ -55,9 +56,6 @@ const useHook = ({
   const currentTab = searchParams?.get("tab") || "base-info";
   const [chatTopic, setChatTopic] = useState<ChatTopic | undefined>(undefined);
   const [openDrawer, setOpenDrawer] = useState<boolean>(false);
-  const [toBeDeleteChatTopic, setToBeDeleteChatTopic] = useState<
-    ChatTopic | undefined
-  >();
 
   const toaster = useToast();
 
@@ -151,10 +149,6 @@ const useHook = ({
     } catch {
       toaster.error("更新失败，请重试");
     }
-  };
-
-  const showDeleteConfirm = (chatTopic?: ChatTopic) => {
-    setToBeDeleteChatTopic(chatTopic);
   };
 
   /**
@@ -295,9 +289,6 @@ const useHook = ({
     setOpenDrawer,
     currentTab,
     handleUpdateChatTopic,
-    showDeleteConfirm,
-    toBeDeleteChatTopic,
-    setToBeDeleteChatTopic,
     // 配置信息相关
     scopesOptions,
     deviceSeriesOptions,

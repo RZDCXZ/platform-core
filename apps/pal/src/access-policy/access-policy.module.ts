@@ -2,6 +2,8 @@ import { BullModule } from "@nestjs/bull";
 import { forwardRef, Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
+import { AlbumModule } from "src/album";
+import { AudioTrackModule } from "src/audio-track";
 import { AuthClientModule } from "src/auth-client";
 import { CharacterModule } from "src/character";
 import { ChatTopicModule } from "src/chat-topic";
@@ -36,16 +38,18 @@ import {
         schema: UserFigurineTokenSchema,
       },
     ]),
+    AuthClientModule,            // 先导入认证模块
     VoiceModule,
     CharacterModule,
-    VirtualDeviceModule,
+    VirtualDeviceModule,         // 依赖认证的模块在后面
     ChatTopicModule,
     PodcastModule,
+    AudioTrackModule,
+    forwardRef(() => AlbumModule),
     BullModule.registerQueue({
       name: CRON_ACCESS_POLICY_SYNC,
     }),
     forwardRef(() => UserFigurineTokenModule),
-    AuthClientModule,
   ],
   controllers: [AccessPolicyController],
   providers: [

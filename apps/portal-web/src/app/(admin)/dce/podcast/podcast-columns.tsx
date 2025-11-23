@@ -14,13 +14,17 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import { EditableCellMediaAsset } from "@/components/data-table/editable-cells/editable-cell-media-asset";
 import { EditableCellTimeRangePicker } from "@/components/data-table/editable-cells/editable-cell-time-range-picker";
-import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
+import { useConfirmDialog } from "@/components/dialog";
+import { MediaAssetField } from "@/components/reource-uploader/media-asset/types";
 import type { PodcastWithAccessPolicy } from "@/features/podcast";
 import { PresetLabelKey } from "@/features/resource-label";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
+import { deletePodcastAction } from "./action";
 import { editPodcastSchema, timeRangeSchema } from "./schema";
 import { PodcastWithExpandInfo } from "./types";
 import { usePodcast } from "./use-podcast";
@@ -32,7 +36,6 @@ export const usePodcastColumns = () => {
     currentTab,
     handleUpdate,
     handleUpdatePodcastWithAccessPolicy,
-    handleDeletePodcast,
     tunedLlmOptions,
     labelOptions,
     scopesOptions,
@@ -44,6 +47,32 @@ export const usePodcastColumns = () => {
     requiredPermissions: [permissions.dce.edit],
   });
 
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleDelete = async (podcast: PodcastWithAccessPolicy) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除播客 <b>{podcast.title}</b>。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await deletePodcastAction(podcast.id);
+          if (response.success) {
+            toaster.success("播客删除成功");
+          } else {
+            toaster.error(response.message || "播客删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
+
   const columns = useMemo(
     () => [
       columnHelper.accessor("title", {
@@ -52,11 +81,7 @@ export const usePodcastColumns = () => {
         maxSize: 480,
         meta: {
           fixed: "left",
-          tabs: [
-            "base-info",
-            "tech-info",
-            "config-info"
-          ],
+          tabs: ["base-info", "tech-info", "config-info"],
           inlineEditing: true,
         },
         cell: ({ cell, row, table }) => (
@@ -82,7 +107,7 @@ export const usePodcastColumns = () => {
         header: "封面",
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
-          <MediaAssetPreview assets={row.original.mediaAssets?.cover} />
+          <MediaAssetPreview key={row.original.id} assets={row.original.mediaAssets?.cover} />
         ),
       }),
       ...(canEdit
@@ -92,31 +117,29 @@ export const usePodcastColumns = () => {
               header: "多媒体资源",
               meta: { tabs: ["base-info"] },
               cell: ({ row, table }) => {
-                const mediaAssets = [
+                const mediaAssets: MediaAssetField[] = [
                   {
                     label: "封面",
-                    field: "cover",
-                    mediaAssets: row.original.mediaAssets?.cover || {},
+                    id: "cover",
+                    value: row.original.mediaAssets?.cover || {},
                     presetLabelKeys: [PresetLabelKey.PODCASTS_COVER],
                     dir: uploadPaths.podcast.mediaAssets.cover(row.original.id),
                   },
                 ];
 
                 return (
-                  <MediaAssetsEditCell
-                    dir={uploadPaths.common.resource}
-                    mediaAssets={mediaAssets}
-                    id={row.original.id}
-                    row={row}
+                  <EditableCellMediaAsset
+                    value={mediaAssets}
                     table={table}
-                    hideView
+                    canView={false}
+                    title="多媒体资源"
                     onUpdate={(data) => {
                       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
                       const norm = (v: any) =>
                         v == null || v === "" ? null : v;
                       const coverUrl =
-                        data.mediaAssets?.cover?.gif?.url ||
-                        data.mediaAssets?.cover?.image?.url ||
+                        data.cover?.gif?.url ||
+                        data.cover?.image?.url ||
                         null;
 
                       const oldCoverUrl =
@@ -125,7 +148,7 @@ export const usePodcastColumns = () => {
                         null;
 
                       const updateData: Record<string, unknown> = {
-                        mediaAssets: data.mediaAssets,
+                        mediaAssets: data,
                       };
 
                       if (norm(coverUrl) !== norm(oldCoverUrl)) {
@@ -371,8 +394,9 @@ export const usePodcastColumns = () => {
               icon: Trash2,
               className: "text-error/70! hover:bg-error/5!",
               permissions: [permissions.dce.delete],
-              handler: (podcast: PodcastWithAccessPolicy) =>
-                handleDeletePodcast(podcast),
+              handler: () => {
+                handleDelete(row.original);
+              },
             },
           ];
           return <TableActions actions={actions} data={row.original} />;
@@ -461,7 +485,7 @@ export const usePodcastColumns = () => {
       scopesOptions,
       deviceSeriesOptions,
       characterOptions,
-      canEdit
+      canEdit,
     ],
   );
 

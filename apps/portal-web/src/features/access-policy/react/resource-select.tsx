@@ -31,7 +31,7 @@ import { cn } from "@/lib/utils";
 
 import { getResourceDisplay } from "../dto";
 
-import type { AccessPolicy, ResourceType } from "../types";
+import type { AccessPolicy, ApResourceType } from "../types";
 
 type ResourceQuery = {
   limit?: number;
@@ -46,7 +46,7 @@ type ResourceResponse<T = unknown> = {
 };
 
 type ResourceConfigType = {
-  [K in ResourceType]?: {
+  [K in ApResourceType]?: {
     fetchFn: (query: ResourceQuery) => Promise<ResourceResponse>;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里无法确定类型
     transform: (item: any) => AsyncOption;
@@ -151,7 +151,7 @@ const resourceConfig: ResourceConfigType = {
   },
 };
 
-const resourceTypeOptions: { label: string; value: ResourceType }[] = [
+const resourceTypeOptions: { label: string; value: ApResourceType }[] = [
   { label: "角色", value: "CHARACTER" },
   { label: "声音", value: "VOICE" },
   { label: "聊天主题", value: "CHAT_TOPIC" },
@@ -163,7 +163,7 @@ const resourceTypeOptions: { label: string; value: ResourceType }[] = [
  * 使用异步选项 hook 加载 resource 数据
  */
 function useResourceAsyncOptions(
-  resourceType?: ResourceType,
+  resourceType?: ApResourceType,
   defaultOptions?: AsyncOption[],
 ) {
   const config = resourceType ? resourceConfig[resourceType] : undefined;
@@ -202,7 +202,7 @@ export function FormResourceSelect<T extends FieldValues>({
   policy,
 }: FormResourceSelectProps<T>) {
   const resourceType = useWatch({ control, name: resourceTypeField }) as
-    | ResourceType
+    | ApResourceType
     | undefined;
   const resourceValue = useWatch({ control, name: resourceField }) as
     | string

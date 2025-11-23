@@ -3,8 +3,6 @@ import { getMyInfo } from "@/features/auth";
 import { routes } from "@/lib/route";
 
 import { getwdt, listResellersInPartners } from "./action";
-import { CreateStoreDialog } from "./create-store-dialog";
-import { DeleteStoreDialog } from "./delete-store-dialog";
 import { StoreTable } from "./store-table";
 import { StoreProvider, type ListStore } from "./use-store";
 
@@ -49,7 +47,6 @@ export default async function WdtStorePage() {
           active: true,
         },
       ]}
-
     >
       <div className="flex h-[calc(100vh-160px)] flex-col gap-y-4 overflow-hidden">
         <StoreProvider
@@ -58,11 +55,8 @@ export default async function WdtStorePage() {
           storeList={storeList}
         >
           <StoreTable />
-          <DeleteStoreDialog />
-          <CreateStoreDialog />
         </StoreProvider>
       </div>
     </PageContainer>
   );
 }
-

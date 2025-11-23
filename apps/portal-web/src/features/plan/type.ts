@@ -31,3 +31,24 @@ export interface PlanChannelItem {
   channel: PlanChannel;
   config: string;
 }
+
+export interface ListPlansQuery {
+  count?: boolean;
+  limit?: number;
+  offset?: number;
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
+  channels?: Array<string>;
+  createAt_gt?: Date;
+  createAt_gte?: Date;
+  createAt_lt?: Date;
+  createAt_lte?: Date;
+  id?: Array<string>;
+  name?: string;
+  name_like?: string;
+  period?: PlanPeriod;
+  type?: PlanType;
+  updateAt_gt?: Date;
+  updateAt_gte?: Date;
+  updateAt_lt?: Date;
+  updateAt_lte?: Date;
+}

@@ -58,6 +58,7 @@ export interface ControlledDatePickerProps {
   "aria-invalid"?: boolean;
   extraTool?: React.ReactNode;
   onPopoverOpenChange?: (open: boolean) => void;
+  onConfirm?: (date: Date | null) => void;
 }
 
 export function ControlledDatePicker(props: ControlledDatePickerProps) {
@@ -77,6 +78,7 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
     "aria-invalid": ariaInvalid,
     extraTool,
     onPopoverOpenChange: externalOnPopoverOpenChange,
+    onConfirm,
   } = props;
 
   const [isOpen, setIsOpen] = React.useState(false);
@@ -125,6 +127,7 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
 
   const handleConfirm = () => {
     onChange?.(tempDate);
+    onConfirm?.(tempDate);
     setIsOpen(false);
   };
 
@@ -201,16 +204,18 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
           align="start"
         >
           <div className="flex flex-col">
-            <div className="flex">
-              <Calendar
-                mode="single"
-                selected={tempDate ?? undefined}
-                onSelect={handleDateSelect}
-                className={cn(classNames?.calendar, "bg-card pt-1.5! w-full")}
-                formatters={{
-                  formatMonthDropdown: (date) => chineseMonths[date.getMonth()],
-                  formatWeekdayName: (date) => chineseWeekdays[date.getDay()],
-                }}
+          <div className="flex">
+            <Calendar
+              mode="single"
+              selected={tempDate ?? undefined}
+              onSelect={handleDateSelect}
+              // Ensure calendar opens on the selected month when reopening
+              defaultMonth={(tempDate ?? value) ?? undefined}
+              className={cn(classNames?.calendar, "bg-card pt-1.5! w-full")}
+              formatters={{
+                formatMonthDropdown: (date) => chineseMonths[date.getMonth()],
+                formatWeekdayName: (date) => chineseWeekdays[date.getDay()],
+              }}
                 locale={zhCN}
                 disabled={[
                   ...(minDate ? [{ before: minDate }] : []),

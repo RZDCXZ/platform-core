@@ -1,0 +1,149 @@
+// 兑换卡管理模块
+
+export const rcmPermissions = {
+  campaign: {
+    view: "rcm:campaign:view",
+    create: "rcm:campaign:create",
+    edit: "rcm:campaign:edit",
+    delete: "rcm:campaign:delete",
+    export: "rcm:campaign:export",
+  },
+  deviceGiftCard: {
+    view: "rcm:deviceGiftCards:view",
+    create: "rcm:deviceGiftCards:create",
+    edit: "rcm:deviceGiftCards:edit",
+    delete: "rcm:deviceGiftCards:delete",
+    export: "rcm:deviceGiftCards:export",
+    redeem: "rcm:deviceGiftCards:redeem",
+  },
+  dgcGenRecord: {
+    view: "rcm:dgcGenRecord:view",
+    create: "rcm:dgcGenRecord:create",
+    export: "rcm:deviceGiftCards:export",
+  },
+  figurineCard: {
+    view: "rcm:figurineCard:view",
+    create: "rcm:figurineCard:create",
+    edit: "rcm:figurineCard:edit",
+    delete: "rcm:figurineCard:delete",
+    export: "rcm:figurineCard:export",
+    redeem: "rcm:figurineCard:redeem",
+  },
+  figurineCardGenRecord: {
+    view: "rcm:figurineCardGenRecord:view",
+    create: "rcm:figurineCardGenRecord:create",
+    export: "rcm:figurineCardGenRecord:export",
+  },
+};
+
+export const rcmPermissionRoles = {
+  [rcmPermissions.campaign.view]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+  [rcmPermissions.campaign.create]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.campaign.edit]: ["pt:hvv.rcm:admin", "pt:hvv.rcm:editor"],
+  [rcmPermissions.campaign.delete]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.campaign.export]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+  [rcmPermissions.deviceGiftCard.view]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+  [rcmPermissions.deviceGiftCard.create]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+  ],
+  [rcmPermissions.deviceGiftCard.edit]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+  ],
+  [rcmPermissions.deviceGiftCard.delete]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.deviceGiftCard.export]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+  [rcmPermissions.deviceGiftCard.redeem]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.dgcGenRecord.view]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+  [rcmPermissions.dgcGenRecord.create]: [
+    "pt:hvv.rcm:admin",
+  ],
+  [rcmPermissions.dgcGenRecord.export]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+  [rcmPermissions.figurineCard.view]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+  [rcmPermissions.figurineCard.create]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.figurineCard.edit]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+  ],
+  [rcmPermissions.figurineCard.delete]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.figurineCard.export]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+  [rcmPermissions.figurineCard.redeem]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.figurineCardGenRecord.view]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+  [rcmPermissions.figurineCardGenRecord.create]: [
+    "pt:hvv.rcm:admin",
+  ],
+  [rcmPermissions.figurineCardGenRecord.export]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+};
+
+export const rcmRoutes = {
+  index: {
+    path: "/rcm",
+    permissions: [
+      rcmPermissions.campaign.view,
+      rcmPermissions.deviceGiftCard.view,
+      rcmPermissions.dgcGenRecord.view,
+      rcmPermissions.figurineCard.view,
+      rcmPermissions.figurineCardGenRecord.view
+    ],
+  },
+  campaign: {
+    path: "/rcm/campaign",
+    permissions: [rcmPermissions.campaign.view],
+  },
+  deviceGiftCard: {
+    path: "/rcm/device-gift-card",
+    permissions: [rcmPermissions.deviceGiftCard.view],
+  },
+  dgcGenRecord: {
+    path: "/rcm/dgc-gen-record",
+    permissions: [rcmPermissions.dgcGenRecord.view],
+  },
+  figurineCard: {
+    path: "/rcm/figurine-card",
+    permissions: [rcmPermissions.figurineCard.view],
+  },
+  figurineCardGenRecord: {
+    path: "/rcm/figurine-card-gen-record",
+    permissions: [rcmPermissions.figurineCardGenRecord.view],
+  },
+};

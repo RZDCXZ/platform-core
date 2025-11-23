@@ -1,6 +1,10 @@
 import type { Reseller } from "@/features/reseller";
 import type { StockTxn, StockTxnOutboundType } from "@/features/stock";
 
+import { DeviceMfr } from "../device-mfr";
+import { DeviceSeller } from "../device-seller";
+import { DeviceSeries } from "../device-series";
+
 export type DeviceStatus =
   | "WAITING"
   | "SHIPPED"
@@ -17,34 +21,6 @@ export type DeviceAbnormalState =
   | "ACTIVED_BEFORE_SHIPPING"
   | "ACTIVED_AFTER_DESTRUCTION";
 export type DeviceStockStatus = "STOCK_OUT" | "IN_STOCK";
-export interface DeviceMfr {
-  mfrName: string;
-  mfrNo: number;
-  id: string;
-  createAt?: Date;
-  updateAt?: Date;
-  createBy?: string;
-  updateBy?: string;
-}
-export interface DeviceSeller {
-  sellerName: string;
-  sellerNo: number;
-  id: string;
-  createAt?: Date;
-  updateAt?: Date;
-  createBy?: string;
-  updateBy?: string;
-}
-export interface DeviceSeries {
-  seriesName: string;
-  seriesNo: number;
-  bu: string;
-  id: string;
-  createAt?: Date;
-  updateAt?: Date;
-  createBy?: string;
-  updateBy?: string;
-}
 
 export interface StockState {
   status: DeviceStockStatus;

@@ -1,6 +1,13 @@
 // 主要上传组件
 export { default as Uploader } from "./uploader";
 
+// TUS 独立上传客户端
+export {
+  TusUploadClient,
+  createTusUploadClient,
+  uploadFileWithTus,
+} from "./tus-client";
+
 // 选择器组件
 export { ButtonSelector } from "./components/selectors/button-selector";
 export { DragDropSelector } from "./components/selectors/drag-drop-selector";
@@ -36,12 +43,18 @@ export type {
   ListConfigs,
   UploadConfig,
   UploadFileInfo,
-  UploadResult,
   ExtendedUploadContextState,
   UploadContextOptions,
   UploaderProps,
   InitialFileInfo,
   UploadCallbacks,
-  AddFileCallback,
+  FileInputCallback,
   CustomFileInputProps,
+  CustomInputConfig,
 } from "./types";
+
+// TUS 客户端相关类型
+export type {
+  TusUploadOptions,
+  TusUploadResult,
+} from "./tus-client";

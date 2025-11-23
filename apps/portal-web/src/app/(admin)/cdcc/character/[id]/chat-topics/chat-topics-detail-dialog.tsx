@@ -9,7 +9,7 @@ import {
   DescriptionItem,
 } from "@/components/description";
 import { BaseDialog } from "@/components/dialog";
-import { FilePreview } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { ChatTopicWithAccessPolicy } from "@/features/chat-topics";
 import { useToast } from "@/hooks/use-toast";
@@ -61,15 +61,13 @@ function ChatTopicDetailDialog({
             </div>
           </DescriptionItem>
           <DescriptionItem label="聊天主题头像">
-            {chatTopic.avatarUrl && <FilePreview
-              file={chatTopic.avatarUrl}
-              className="bg-transparent rounded"
+            {chatTopic.avatarUrl && <FileThumbnail
+              fileUrl={chatTopic.avatarUrl}
             />}
           </DescriptionItem>
           <DescriptionItem label="聊天主题封面图">
-            {chatTopic.coverImageUrl && <FilePreview
-              file={chatTopic.coverImageUrl}
-              className="bg-transparent rounded"
+            {chatTopic.coverImageUrl && <FileThumbnail
+              fileUrl={chatTopic.coverImageUrl}
             />}
           </DescriptionItem>
         </DescriptionContent>

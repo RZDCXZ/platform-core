@@ -18,6 +18,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
+import { generateFilePreview } from "@/lib/file";
 import { cn, cropAudio } from "@/lib/utils";
 import "./audio-cropper.css";
 
@@ -115,7 +116,8 @@ export function AudioCropper({
     if (!containerRef.current || !url) return;
 
     try {
-      let audioUrl = url;
+      const previewUrl = generateFilePreview(url);
+      let audioUrl = previewUrl;
 
       // 如果是查看模式且有开始和结束时间，则使用裁剪后的音频
       if (!editable && endTime && endTime > startTime) {
@@ -125,12 +127,12 @@ export function AudioCropper({
         } else if (!isProcessingAudioRef.current) {
           try {
             isProcessingAudioRef.current = true;
-            const croppedUrl = await cropAudio(url, startTime, endTime);
+            const croppedUrl = await cropAudio(previewUrl, startTime, endTime);
             croppedAudioUrlRef.current = croppedUrl;
             audioUrl = croppedUrl;
           } catch (err) {
             console.error("音频裁剪失败:", err);
-            setError(`音频裁剪失败: ${err}`);
+            setError("音频裁剪失败");
             setIsLoading(false);
             return;
           } finally {
@@ -208,7 +210,8 @@ export function AudioCropper({
       wavesurfer.on("error", (err) => {
         // 忽略 AbortError 错误
         if (err.name === "AbortError") return;
-        setError(`音频加载失败: ${err}`);
+        setError("音频加载失败");
+        console.error("WaveSurfer 错误:", err);
         setIsLoading(false);
       });
 

@@ -12,7 +12,7 @@ import {
   type TableAction,
 } from "@/components/data-table";
 import { useConfirmDialog } from "@/components/dialog";
-import { FilePreview } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import { TextTruncate } from "@/components/text-truncate";
 import { type BomItem } from "@/features/material";
 import { useToast } from "@/hooks/use-toast";
@@ -74,7 +74,7 @@ export const useBomColumns = ({
       cell: ({ row }) => {
         const picture = row.original.material.picture;
         return picture ? (
-          <FilePreview file={picture} className="h-11 w-11 rounded" />
+          <FileThumbnail fileUrl={picture}/>
         ) : (
           <div className="bg-muted flex h-11 w-11 items-center justify-center rounded text-xs">
             暂无

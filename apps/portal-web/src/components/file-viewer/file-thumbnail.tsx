@@ -16,7 +16,6 @@ import React from "react";
 
 import { cn } from "@/lib/utils";
 
-import { FileNameOverlay } from "./components/thumbnail/file-name-overlay";
 import { HoverButtons } from "./components/thumbnail/hover-buttons";
 import { ThumbnailContent } from "./components/thumbnail/thumbnail-content";
 import {
@@ -30,7 +29,8 @@ import {
   useThumbnailGeneration,
   usePreview,
   useButtons,
-  useDisplayContent
+  useDisplayContent,
+  useRiveOptions
 } from "./hooks/thumbnail";
 
 import type { FileThumbnailProps } from "./types/thumbnail";
@@ -46,9 +46,9 @@ export const FileThumbnail: React.FC<FileThumbnailProps> = ({
   rounded = "default",
   className,
   objectFit = "cover",
-  showFileName = false,
+  showFileName = "none",
   nameLines = 2,
-  iconSize = "lg",
+  iconSize = "md",
   background = "muted",
   thumbnailOptions = DEFAULT_THUMBNAIL_OPTIONS,
   enableThumbnail = true,
@@ -56,7 +56,9 @@ export const FileThumbnail: React.FC<FileThumbnailProps> = ({
   enablePreview = true,
   previewTitle,
   buttons = [],
-  buttonsLayout = "horizontal",
+  buttonsLayout = { layout: "horizontal" },
+  buttonContainerClassName,
+  riveOptions,
   onThumbnailError,
   onThumbnailGenerated,
   onPreviewOpen,
@@ -69,6 +71,11 @@ export const FileThumbnail: React.FC<FileThumbnailProps> = ({
     thumbnailOptions,
     onThumbnailError,
     onThumbnailGenerated,
+  });
+
+  const enhancedRiveOptions = useRiveOptions({
+    riveOptions,
+    onThumbnailError,
   });
 
   const {
@@ -89,6 +96,7 @@ export const FileThumbnail: React.FC<FileThumbnailProps> = ({
     name,
     thumbnailState,
     showErrorState,
+    fileUrl,
   });
 
   // 计算容器样式
@@ -117,19 +125,17 @@ export const FileThumbnail: React.FC<FileThumbnailProps> = ({
           type={type}
           fileUrl={fileUrl}
           thumbnailError={thumbnailState.error}
-        />
-
-        {/* 文件名叠加层 - 仅在图片模式且启用文件名显示时显示 */}
-        <FileNameOverlay
-          name={name}
-          nameLines={nameLines}
-          show={displayContent.type === "image" && showFileName}
+          riveOptions={enhancedRiveOptions}
         />
 
         {/* 悬停操作按钮 */}
         <HoverButtons
           buttons={allButtons}
           buttonsLayout={buttonsLayout}
+          name={name}
+          showFileName={showFileName}
+          nameLines={nameLines}
+          buttonContainerClassName={buttonContainerClassName}
         />
       </div>
 

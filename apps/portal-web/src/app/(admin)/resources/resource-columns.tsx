@@ -8,23 +8,50 @@ import {
   TableAction,
   TableActions,
 } from "@/components/data-table";
-import { FilePreview } from "@/components/file-preview";
+import { useConfirmDialog } from "@/components/dialog";
+import { FileThumbnail } from "@/components/file-viewer";
 import { SmartTagList } from "@/components/smart-tag-list";
 import { TextTruncate } from "@/components/text-truncate";
 import type { Resource } from "@/features/resource";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
+import { deleteResourceById } from "./action";
 import { useResource } from "./use-resource";
 
 const columnHelper = createColumnHelper<Resource>();
 
 export const useResourceColumns = () => {
   const {
-    showDeleteResourceConfirmation,
     showResourceDetail,
     handleCopyResourceLink,
     showResourceEdit,
   } = useResource();
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleDelete = async (resource: Resource) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除资源 <b>{resource.name}</b>。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await deleteResourceById(resource.id);
+          if (response.success) {
+            toaster.success("资源删除成功");
+          } else {
+            toaster.error(response.message || "资源删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
   return [
     columnHelper.accessor("url", {
       header: "资源",
@@ -35,10 +62,10 @@ export const useResourceColumns = () => {
       cell: ({ row }) => (
         <div className="flex items-center gap-3">
           {row.original.url ? (
-            <FilePreview
-              className="flex-shrink-0 rounded"
-              file={row.original.url}
-              objectFit="cover"
+            <FileThumbnail
+              key={row.original.url}
+              className="flex-shrink-0"
+              fileUrl={row.original.url}
             />
           ) : null}
           <TextTruncate text={row.original.name} />
@@ -113,7 +140,7 @@ export const useResourceColumns = () => {
             icon: Trash2,
             permissions: [permissions.resource.delete],
             handler: () => {
-              showDeleteResourceConfirmation(row.original.id);
+              handleDelete(row.original);
             },
             className: "text-error hover:text-error",
           },

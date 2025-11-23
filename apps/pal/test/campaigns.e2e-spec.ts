@@ -108,7 +108,7 @@ describe("device gift card campaigns (e2e)", () => {
         gtmLabels: ["special-label1", "special-label2"],
         expireAt: dayjs().add(1, "day").toDate(),
         quantity: 100,
-        name: "test",
+        name: "test1",
         planId: plan.id,
       })
       .set("Authorization", `Bearer ${token}`)
@@ -122,7 +122,7 @@ describe("device gift card campaigns (e2e)", () => {
         gtmLabels: ["special-label3", "special-label4"],
         expireAt: dayjs().add(1, "day").toDate(),
         quantity: 100,
-        name: "test",
+        name: "test2",
         planId: plan.id,
       })
       .set("Authorization", `Bearer ${token}`)

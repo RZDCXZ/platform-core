@@ -15,8 +15,10 @@ import { GripVertical, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import invariant from "tiny-invariant";
 
+import { FormUploader } from "@/components/forms/upload";
 import { PermissionGuard } from "@/components/permission-guard";
-import { FormUploadWithResource } from "@/components/upload-with-resource/form-upload-with-resource";
+// import { FormUploadWithResource } from "@/components/upload-with-resource/form-upload-with-resource";
+import { FileTypeAlias } from "@/components/uploader/types";
 import { PresetLabelKey } from "@/features/resource-label";
 import { permissions } from "@/lib/route";
 
@@ -175,7 +177,7 @@ export function AdInputItem({
           <GripVertical size={20} />
         </div>
         <div>
-          <FormUploadWithResource
+          {/* <FormUploadWithResource
             accept="image/*"
             control={control}
             defaultFiles={field.image ? [field.image] : []}
@@ -189,6 +191,30 @@ export function AdInputItem({
             uploadInputClassName="w-[480px] h-[150px] rounded bg-[#1E23281A] border-0 "
             uploadItemClassName="w-[480px] h-[150px] rounded border-0"
             uploadItemPreviewClassName="rounded"
+          /> */}
+          <FormUploader
+            accept={FileTypeAlias.IMAGE}
+            control={control}
+            name={`items.${index}.image`}
+            layout={{
+              listConfigs: {
+                fileItemMedia: {
+                  className: "w-[480px] h-[150px]",
+                  borderStyle: "none",
+                },
+              },
+              selectorConfigs: {
+                media: {
+                  className: "w-[480px] h-[150px]",
+                  borderStyle: "none",
+                }
+              }
+            }}
+            syncResource
+            upload={{ uploadDir: uploadPaths.portalWebsiteConfig.ad.image }}
+            resourcePickerConfig={{
+              presetLabelKeys: [PresetLabelKey.PORTAL_AD_IMAGE],
+            }}
           />
         </div>
         <PermissionGuard

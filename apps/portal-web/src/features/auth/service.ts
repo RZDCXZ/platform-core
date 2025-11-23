@@ -14,7 +14,6 @@ import type {
   UpdatePasswordDto,
   UpdateProfileDto,
 } from "./types";
-import type { CreateUserDto, User } from "@haivivi/auth-sdk-ts-fetch";
 
 export async function login(req: LoginDto): Promise<SessionWithToken> {
   const res = await auth.login({
@@ -83,15 +82,4 @@ export async function updateMyInfo(dto: UpdateProfileDto): Promise<MyInfo> {
     },
   });
   return toMyInfo(res.data);
-}
-
-export async function createUser(dto: CreateUserDto): Promise<User> {
-  const { data: user } = await auth.createUser({
-    body: dto,
-  });
-  return user;
-}
-
-export async function deleteUser(userId: string): Promise<void> {
-  await auth.deleteUser({ path: { userId } });
 }

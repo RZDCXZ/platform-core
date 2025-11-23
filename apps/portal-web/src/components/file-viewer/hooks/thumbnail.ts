@@ -12,6 +12,7 @@ import type {
   CustomButtonConfig,
   FileThumbnailProps,
 } from "@/components/file-viewer/types/thumbnail";
+import { generateFilePreview, isRiveType } from "@/lib/file";
 import { generateThumbnail } from "@/lib/file/thumbnail";
 
 /**
@@ -38,8 +39,13 @@ export const useThumbnailGeneration = ({
   });
 
   const getFileSource = useCallback(() => {
-    if (fileUrl) return fileUrl;
-    return null;
+    if (!fileUrl) {
+      return null;
+    }
+    if (fileUrl instanceof File) {
+      return fileUrl;
+    };
+    return generateFilePreview(fileUrl);
   }, [fileUrl]);
 
   const generateFileThumbnail = useCallback(async () => {
@@ -187,13 +193,15 @@ export const useDisplayContent = ({
   name,
   thumbnailState,
   showErrorState,
+  fileUrl,
 }: {
   name?: string;
   thumbnailState: ThumbnailState;
   showErrorState?: boolean;
+  fileUrl?: string | File;
 }): DisplayContent => {
   return useMemo(() => {
-    // 优先级判断：生成的缩略图 > 加载状态 > 错误状态(如果启用) > 默认图标
+    // 优先级判断：生成的缩略图 > 加载状态 > 错误状态(如果启用) > Rive 类型 > 默认图标
 
     if (thumbnailState.url) {
       return {
@@ -211,6 +219,43 @@ export const useDisplayContent = ({
       return { type: "error" };
     }
 
+    if (fileUrl && isRiveType(fileUrl)) {
+      return { type: "rive" };
+    }
+
     return { type: "icon" };
-  }, [name, thumbnailState, showErrorState]);
+  }, [name, thumbnailState, showErrorState, fileUrl]);
+};
+
+/**
+ * Rive 配置管理 hook
+ */
+export const useRiveOptions = ({
+  riveOptions,
+  onThumbnailError,
+}: {
+  riveOptions?: FileThumbnailProps["riveOptions"];
+  onThumbnailError?: (error: string) => void;
+}) => {
+  const handleRiveError = useCallback(
+    (error: string) => {
+      // 将 Rive 错误也通过主要的错误回调传递
+      onThumbnailError?.(error);
+      riveOptions?.onRiveError?.(error);
+    },
+    [onThumbnailError, riveOptions]
+  );
+
+  const handleRiveLoaded = useCallback(() => {
+    riveOptions?.onRiveLoaded?.();
+  }, [riveOptions]);
+
+  return useMemo(
+    () => ({
+      ...riveOptions,
+      onRiveError: handleRiveError,
+      onRiveLoaded: handleRiveLoaded,
+    }),
+    [riveOptions, handleRiveError, handleRiveLoaded]
+  );
 };

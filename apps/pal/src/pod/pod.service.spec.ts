@@ -5,6 +5,7 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
+import { Playlist, PlaylistSchema } from "src/playlist";
 import {
   ApprovalStatus,
   MemberRole,
@@ -13,6 +14,7 @@ import {
   PodMemberSchema,
 } from "src/pod-member/entities/pod-member.entity";
 
+import { CharacterService } from "../character";
 import { settings } from "../config";
 import { OrderService } from "../order";
 import { PlanService } from "../plan";
@@ -28,13 +30,12 @@ import { ListPodQuery } from "./dto/list-pod.dto";
 import { UpdatePodDto } from "./dto/update-pod.dto";
 import { Pod, PodSchema, PodType } from "./entities/pod.entity";
 import { PodService } from "./pod.service";
-import { CharacterService } from "../character";
 
 const mockCharacterService = {
   get: jest.fn().mockResolvedValue({
     id: new ObjectId().toString(),
     avatar: "https://picsum.photos/200",
-    name: "Test Character"
+    name: "Test Character",
   }),
 };
 
@@ -59,6 +60,7 @@ describe("PodService", () => {
   let virtualDeviceModel: Model<VirtualDevice>;
   let presetPromptModel: Model<PresetPrompt>;
   let PodMemberModel: Model<PodMember>;
+  let playlistModel: Model<Playlist>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -77,6 +79,10 @@ describe("PodService", () => {
     PodMemberModel = mongoConnection.model<PodMember>(
       PodMember.name,
       PodMemberSchema,
+    );
+    playlistModel = mongoConnection.model<Playlist>(
+      Playlist.name,
+      PlaylistSchema,
     );
 
     const module: TestingModule = await Test.createTestingModule({
@@ -120,6 +126,10 @@ describe("PodService", () => {
         {
           provide: CharacterService,
           useValue: mockCharacterService,
+        },
+        {
+          provide: getModelToken(Playlist.name),
+          useValue: playlistModel,
         },
       ],
     }).compile();

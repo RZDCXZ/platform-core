@@ -15,12 +15,17 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
-import { MediaAssetsEditCell } from "@/components/upload-with-resource/media-assets-edit-cell";
+import { EditableCellMediaAsset } from "@/components/data-table/editable-cells/editable-cell-media-asset";
+import { useConfirmDialog } from "@/components/dialog";
+import { MediaAssetField } from "@/components/reource-uploader/media-asset/types";
 import type { ChatTopic } from "@/features/chat-topics";
 import { PresetLabelKey } from "@/features/resource-label";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
+import { deleteChatTopicsAction } from "./action";
+import { ChatTopicPromptsInfoEditCell } from "./chat-topic-prompts-edit-cell";
 import { editChatTopicSchema } from "./schema";
 import { useChatTopic } from "./use-chat-topic";
 
@@ -33,7 +38,6 @@ export const useChatTopicColumns = () => {
     currentTab,
     handleUpdateChatTopic,
     handleUpdateChatTopicWithAccessPolicy,
-    showDeleteConfirm,
     tunedLlmOptions,
     labelOptions,
     scopesOptions,
@@ -46,6 +50,33 @@ export const useChatTopicColumns = () => {
   const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.dce.edit],
   });
+
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleDelete = async (chatTopicToDelete: ChatTopic) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除聊天主题 <b>{chatTopicToDelete.title}</b>
+            。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await deleteChatTopicsAction(chatTopicToDelete.id);
+          if (response.success) {
+            toaster.success("聊天主题删除成功");
+          } else {
+            toaster.error(response.message || "聊天主题删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
 
   const columns = useMemo(
     () => [
@@ -104,7 +135,10 @@ export const useChatTopicColumns = () => {
         header: "头像",
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
-          <MediaAssetPreview assets={row.original.mediaAssets?.avatar} />
+          <MediaAssetPreview
+            key={row.original.id}
+            assets={row.original.mediaAssets?.avatar}
+          />
         ),
       }),
       columnHelper.accessor("mediaAssets", {
@@ -113,6 +147,7 @@ export const useChatTopicColumns = () => {
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
           <MediaAssetPreview
+            key={row.original.id}
             assets={row.original.mediaAssets?.advertiseAvatar}
           />
         ),
@@ -122,7 +157,10 @@ export const useChatTopicColumns = () => {
         header: "封面图",
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
-          <MediaAssetPreview assets={row.original.mediaAssets?.cover} />
+          <MediaAssetPreview
+            key={row.original.id}
+            assets={row.original.mediaAssets?.cover}
+          />
         ),
       }),
       ...(canEdit
@@ -132,11 +170,11 @@ export const useChatTopicColumns = () => {
               header: "多媒体资源",
               meta: { tabs: ["base-info"] },
               cell: ({ row, table }) => {
-                const mediaAssets = [
+                const mediaAssets: MediaAssetField[] = [
                   {
                     label: "头像",
-                    field: "avatar",
-                    mediaAssets: row.original.mediaAssets?.avatar || {},
+                    id: "avatar",
+                    value: row.original.mediaAssets?.avatar || {},
                     presetLabelKeys: [PresetLabelKey.CHAT_TOPIC_AVATAR],
                     dir: uploadPaths.chatTopic.mediaAsset.avatar(
                       row.original.id,
@@ -144,9 +182,8 @@ export const useChatTopicColumns = () => {
                   },
                   {
                     label: "广告头像",
-                    field: "advertiseAvatar",
-                    mediaAssets:
-                      row.original.mediaAssets?.advertiseAvatar || {},
+                    id: "advertiseAvatar",
+                    value: row.original.mediaAssets?.advertiseAvatar || {},
                     presetLabelKeys: [PresetLabelKey.CHAT_TOPIC_AD_AVATAR],
                     dir: uploadPaths.chatTopic.mediaAsset.advertiseAvatar(
                       row.original.id,
@@ -154,8 +191,8 @@ export const useChatTopicColumns = () => {
                   },
                   {
                     label: "封面图",
-                    field: "cover",
-                    mediaAssets: row.original.mediaAssets?.cover || {},
+                    id: "cover",
+                    value: row.original.mediaAssets?.cover || {},
                     presetLabelKeys: [PresetLabelKey.CHAT_TOPIC_COVER],
                     dir: uploadPaths.chatTopic.mediaAsset.cover(
                       row.original.id,
@@ -164,25 +201,23 @@ export const useChatTopicColumns = () => {
                 ];
 
                 return (
-                  <MediaAssetsEditCell
-                    dir={uploadPaths.common.resource}
-                    mediaAssets={mediaAssets}
-                    id={row.original.id}
-                    row={row}
+                  <EditableCellMediaAsset
+                    value={mediaAssets}
                     table={table}
-                    hideView
+                    canView={false}
+                    title="多媒体资源"
                     onUpdate={(data) => {
                       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
                       const norm = (v: any) =>
                         v == null || v === "" ? null : v;
                       // 提取头像和封面图URL，优先级：gif > image
                       const avatarUrl =
-                        data.mediaAssets?.avatar?.gif?.url ||
-                        data.mediaAssets?.avatar?.image?.url ||
+                        data.avatar?.gif?.url ||
+                        data.avatar?.image?.url ||
                         null;
                       const coverUrl =
-                        data.mediaAssets?.cover?.gif?.url ||
-                        data.mediaAssets?.cover?.image?.url ||
+                        data.cover?.gif?.url ||
+                        data.cover?.image?.url ||
                         null;
 
                       // 原始url（从mediaAssets对象里提取）
@@ -197,7 +232,7 @@ export const useChatTopicColumns = () => {
 
                       // 构建批量更新的数据对象
                       const updateData: Record<string, unknown> = {
-                        mediaAssets: data.mediaAssets,
+                        mediaAssets: data,
                       };
 
                       // 只有当值发生变化时才添加到更新数据中
@@ -389,6 +424,19 @@ export const useChatTopicColumns = () => {
           />
         ),
       }),
+      columnHelper.accessor("chatTopicPrompts", {
+        id: "chatTopicPrompts",
+        header: "交互提示词",
+        meta: { tabs: ["tech-info"] },
+        cell: ({ row, table }) => (
+          <ChatTopicPromptsInfoEditCell
+            chatTopicPrompts={row.original.chatTopicPrompts}
+            id={row.original.id}
+            row={row}
+            table={table}
+          />
+        ),
+      }),
       columnHelper.accessor("triggerCount", {
         id: "trigger-count",
         header: "触发器总数",
@@ -532,7 +580,7 @@ export const useChatTopicColumns = () => {
               icon: Trash2,
               className: "text-error/70! hover:bg-error/5!",
               permissions: [permissions.dce.delete],
-              handler: (chatTopic: ChatTopic) => showDeleteConfirm(chatTopic),
+              handler: () => handleDelete(row.original),
             },
           ];
           return <TableActions actions={actions} data={row.original} />;

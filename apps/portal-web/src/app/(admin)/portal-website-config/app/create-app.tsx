@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
 import { FileTypeAlias } from "@/components/uploader/types";
+import { PresetLabelKey } from "@/features";
 import { useToast } from "@/hooks/use-toast";
 
 import { portalAppEditSchema, PortalAppEditSchemaType } from "./schema";
@@ -98,22 +99,12 @@ export function CreateAppModal() {
                   }}
                   name="icon"
                   enableResourcePicker
+                  syncResource
                   resourcePickerConfig={{
-                    allowedTypes: ["image"],
+                    allowedTypes: ["image", "gif"],
+                    presetLabelKeys: [PresetLabelKey.PORTAL_APP_ICON]
                   }}
                 />
-                {/*
-                <FormUploadWithResource
-                  accept="image/*"
-                  allowedResourceTypes={["image"]}
-                  control={form.control}
-                  dir={uploadPaths.portalWebsiteConfig.app.icon}
-                  listType="media"
-                  mode="media"
-                  name="icon"
-                  label="APP 图标"
-                  uploadItemClassName="size-24"
-                /> */}
                 <FormInput
                   name="name"
                   placeholder="请输入"

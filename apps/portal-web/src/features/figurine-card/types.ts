@@ -1,3 +1,4 @@
+import { Asset } from "../common/media-asset";
 import { Figurine } from "../figurine/types";
 
 export type FigurineCard = {
@@ -12,6 +13,8 @@ export type FigurineCard = {
   updateAt?: Date;
   createBy?: string;
   updateBy?: string;
+  figurineAsset?: Asset | null;
+  characterAvatarAsset?: Asset | null;
 };
 
 export type ListFigurinesCardQuery = {
@@ -32,6 +35,10 @@ export type ListFigurinesCardQuery = {
   updateAt_gte?: Date;
   updateAt_lt?: Date;
   updateAt_lte?: Date;
+  useAt_gt?: Date;
+  useAt_gte?: Date;
+  useAt_lt?: Date;
+  useAt_lte?: Date;
   useBy?: string;
   useBy_exists?: boolean;
 };
@@ -39,4 +46,20 @@ export interface GetFigurineCardData {
   path: {
     searchCriteria: string;
   };
+}
+
+export type RedeemFigurineCardDto = {
+  uId: string;
+};
+
+export type RedeemFigurineCardData = {
+  body: RedeemFigurineCardDto;
+  path: {
+    searchCriteria: string;
+  };
+};
+
+export interface CreateFigurineCardDto {
+  figurineId: string;
+  code: string;
 }

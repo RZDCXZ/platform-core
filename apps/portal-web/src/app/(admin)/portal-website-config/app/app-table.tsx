@@ -10,8 +10,6 @@ import { permissions } from "@/lib/route";
 
 import { usePortalAppEditColumns } from "./columns";
 import { CreateAppModal } from "./create-app";
-import { DeleteAppModal } from "./delete-app";
-import { ShowAppListModal } from "./show-app-dialog";
 import { useEditPortalAppList } from "./use-edit-app";
 
 export function EditPortalAppList() {
@@ -55,9 +53,7 @@ export function EditPortalAppList() {
           />
         </div>
       </NakedCard>
-      <DeleteAppModal />
       <CreateAppModal />
-      <ShowAppListModal />
     </>
   );
 }

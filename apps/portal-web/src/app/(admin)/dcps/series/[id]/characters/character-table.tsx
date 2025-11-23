@@ -3,8 +3,6 @@
 import { Check, X } from "lucide-react";
 
 import { CharacterInfo } from "@/app/(admin)/dcpam/partners/[id]/characters/character-info";
-import { BatchShelfDialog } from "@/app/(admin)/dcps/series/[id]/characters/batch-shelf-dialog.tsx";
-import { ShelfDialog } from "@/app/(admin)/dcps/series/[id]/characters/shelf-dialog.tsx";
 import { SortList } from "@/app/(admin)/dcps/series/[id]/characters/sort-list";
 import { NakedCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
@@ -40,9 +38,6 @@ function CharacterTableInSeries() {
     showSortCharacterModal,
     handleSetDisplayOrder,
     resetSortList,
-    // 批量处理相关
-    showShelfDialog,
-    showBatchShelfDialog,
   } = useCharactersInSeries();
 
   const characterColumns = useCharacterColumnsInSeries();
@@ -113,10 +108,6 @@ function CharacterTableInSeries() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-
-      <ShelfDialog open={showShelfDialog} />
-
-      <BatchShelfDialog open={showBatchShelfDialog} />
     </>
   );
 }

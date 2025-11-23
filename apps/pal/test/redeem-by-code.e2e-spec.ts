@@ -86,7 +86,7 @@ describe("redeem by code (e2e)", () => {
     });
     const campaign = await campaignService.create({
       gtmLabels: ["App store"],
-      name: "redeem by code",
+      name: `redeem by code ${faker.string.alphanumeric(6)}`,
       expireAt: campaignExpireAt ?? expireAt,
       planId: plan.id,
       quantity: 5,

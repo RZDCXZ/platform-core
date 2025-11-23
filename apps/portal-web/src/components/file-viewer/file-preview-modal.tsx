@@ -54,7 +54,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-h-[90vh] max-w-[90vw] min-w-[512px] min-h-[512px] flex flex-col">
+      <DialogContent className="max-h-[90vh] max-w-[90vw] flex flex-col">
         <DialogHeader>
           {typeof fileUrl === "string" ? (
             <DialogTitle className="flex items-center gap-2">

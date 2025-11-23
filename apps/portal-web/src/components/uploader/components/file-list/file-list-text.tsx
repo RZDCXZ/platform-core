@@ -44,6 +44,10 @@ export const FileListText: React.FC<FileListTextProps> = ({
     className: configClassName,
   } = fileListTextConfig;
 
+  if (!files.length && !showEmptyState) {
+    return null;
+  }
+
   return (
     <div className={cn("space-y-2", configClassName, className)}>
       {/* 文件项列表 */}

@@ -2,7 +2,6 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import {
@@ -14,10 +13,12 @@ import {
   DescriptionContent,
   DescriptionItem,
 } from "@/components/description";
-import { FilePreview } from "@/components/file-preview";
+import { FileThumbnail } from "@/components/file-viewer";
 import { FormInput } from "@/components/forms/input";
+import { FormUploader } from "@/components/forms/upload";
 import { Form } from "@/components/ui/form";
-import { FormUploadWithResource } from "@/components/upload-with-resource";
+// import { FormUploadWithResource } from "@/components/upload-with-resource";
+import { FileTypeAlias } from "@/components/uploader/types";
 import type { Character } from "@/features/character";
 import { PresetLabelKey } from "@/features/resource-label";
 import { useToast } from "@/hooks/use-toast";
@@ -42,10 +43,9 @@ export function AuthorInfoView({
         </DescriptionItem>
         <DescriptionItem key="2" label="创作者头像">
           {designer?.avatar ? (
-            <FilePreview
-              file={designer.avatar}
-              className="h-[64px] w-[64px]"
-              fileThumbnailClassName="![width:auto] ![height:auto] object-contain！"
+            <FileThumbnail
+              fileUrl={designer.avatar}
+              size="md"
             />
           ) : (
             "--"
@@ -56,10 +56,9 @@ export function AuthorInfoView({
         </DescriptionItem>
         <DescriptionItem key="4" label="动画作者头像">
           {animator?.avatar ? (
-            <FilePreview
-              file={animator.avatar}
-              className="h-[64px] w-[64px]"
-              fileThumbnailClassName="![width:auto] ![height:auto] object-contain！"
+            <FileThumbnail
+              fileUrl={animator.avatar}
+              size="md"
             />
           ) : (
             "--"
@@ -83,7 +82,7 @@ export function AuthorInfoEditCell({
   row?: { index: number };
   table?: TableType;
 }) {
-  const [formKey, setFormKey] = useState(0);
+  // const [formKey, setFormKey] = useState(0);
   const form = useForm<EditCharacterAuthorInfoSchemaType>({
     resolver: zodResolver(editCharacterAuthorInfoSchema),
     defaultValues: {
@@ -143,7 +142,11 @@ export function AuthorInfoEditCell({
   // 每次编辑时重置表单并刷新key
   const handleEdit = () => {
     reset();
-    setFormKey((k) => k + 1);
+    // setFormKey((k) => k + 1);
+    form.setValue("designer.name", designer?.name || "");
+    form.setValue("designer.avatar", designer?.avatar || "");
+    form.setValue("animator.name", animator?.name || "");
+    form.setValue("animator.avatar", animator?.avatar || "");
   };
   return (
     <EditableCellCustomForm
@@ -162,7 +165,7 @@ export function AuthorInfoEditCell({
               control={form.control}
               placeholder="创作者"
             />
-            <FormUploadWithResource
+            {/* <FormUploadWithResource
               accept="image/*"
               key={`${formKey}-designer`} // 强制重置
               allowedResourceTypes={["image", "gif"]} // 允许的资源类型
@@ -175,6 +178,19 @@ export function AuthorInfoEditCell({
               presetLabelKeys={[PresetLabelKey.AUTHOR_AVATAR]}
               syncResource
               label="创作者头像"
+            /> */}
+            <FormUploader
+              accept={FileTypeAlias.IMAGE}
+              name="designer.avatar"
+              control={control}
+              label="创作者头像"
+              enableResourcePicker
+              syncResource
+              upload={{ uploadDir: uploadPaths.character.designer.avatar(id) }}
+              resourcePickerConfig={{
+                presetLabelKeys: [PresetLabelKey.AUTHOR_AVATAR],
+                allowedTypes: ["image", "gif"],
+              }}
             />
             <FormInput
               label="动画作者"
@@ -182,7 +198,7 @@ export function AuthorInfoEditCell({
               control={form.control}
               placeholder="动画作者"
             />
-            <FormUploadWithResource
+            {/* <FormUploadWithResource
               accept="image/*"
               key={`${formKey}-animator`} // 强制重置
               allowedResourceTypes={["image", "gif"]} // 允许的资源类型
@@ -195,6 +211,19 @@ export function AuthorInfoEditCell({
               presetLabelKeys={[PresetLabelKey.AUTHOR_AVATAR]}
               syncResource
               label="动画作者头像"
+            /> */}
+            <FormUploader
+              accept={FileTypeAlias.IMAGE}
+              name="animator.avatar"
+              control={control}
+              label="动画作者头像"
+              enableResourcePicker
+              syncResource
+              upload={{ uploadDir: uploadPaths.character.animator.avatar(id) }}
+              resourcePickerConfig={{
+                presetLabelKeys: [PresetLabelKey.AUTHOR_AVATAR],
+                allowedTypes: ["image", "gif"],
+              }}
             />
           </Form>
         </div>

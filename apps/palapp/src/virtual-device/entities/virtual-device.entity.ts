@@ -1,11 +1,12 @@
 import {
-  Child as ChildType,
   ChatSettings as ChatSettingsType,
+  Child as ChildType,
   Epithet as EpithetType,
   FamilyMemberRelationship as FamilyMemberRelationshipType,
   Gender as GenderType,
-  MITheory as MITheoryType,
   JungTheory as JungTheoryType,
+  MITheory as MITheoryType,
+  PlaybackSettings as PlaybackSettingsType,
   PrivacySettings as PrivacySettingsType,
   VdFamilyMember as VdFamilyMemberType,
   VirtualDevice as VirtualDeviceType,
@@ -19,6 +20,7 @@ import { FamilyMemberRelationship as FamilyMemberRelationshipEnum } from "@repo/
 import { EpithetDoc } from "@repo/shared-module/virtual-device/entities/epithet.entity";
 import { JungTheoryDoc } from "@repo/shared-module/virtual-device/entities/jung-theory.entity";
 import { MITheoryDoc } from "@repo/shared-module/virtual-device/entities/mi-theory.entity";
+import { PlaybackSettingsDoc } from "@repo/shared-module/virtual-device/entities/playback-settings.entity";
 import { PrivacySettingsDoc } from "@repo/shared-module/virtual-device/entities/privacy-settings.entity";
 import { VdFamilyMemberDoc as PalAppVdFamilyMemberDoc } from "@repo/shared-module/virtual-device/entities/vd-family-member.entity";
 import { VirtualDeviceBaseDoc } from "@repo/shared-module/virtual-device/entities/virtual-device.entity";
@@ -212,9 +214,16 @@ export class PalAppChatSettings extends ChatSettingsDoc {
     palAppChatSettings.autoUpdateSpeakerInfo =
       chatSettings.autoUpdateSpeakerInfo;
     palAppChatSettings.babblingMode = chatSettings.babblingMode;
-    palAppChatSettings.useDoubaoRealtime =
-      chatSettings.useDoubaoRealtime;
+    palAppChatSettings.useDoubaoRealtime = chatSettings.useDoubaoRealtime;
     return removeUndefinedProperties(palAppChatSettings);
+  }
+}
+
+export class PalAppPlaybackSettings extends PlaybackSettingsDoc {
+  static transToInstance(playbackSettings: PlaybackSettingsType) {
+    const palAppPlaybackSettings = new PalAppPlaybackSettings();
+    palAppPlaybackSettings.stopPlayDeadline = playbackSettings.stopPlayDeadline;
+    return removeUndefinedProperties(palAppPlaybackSettings);
   }
 }
 
@@ -315,6 +324,15 @@ export class PalAppVirtualDeviceDoc extends OmitType(VirtualDeviceBaseDoc, [
   @ValidateNested()
   @Type(() => PalAppPrivacySettings)
   privacySettings?: PalAppPrivacySettings;
+
+  /**
+   * 播放设置
+   */
+  @IsOptional()
+  @IsDefined()
+  @ValidateNested()
+  @Type(() => PalAppPlaybackSettings)
+  playbackSettings?: PalAppPlaybackSettings;
 }
 
 export class PalAppVirtualDevice extends IntersectionType(
@@ -377,6 +395,10 @@ export class PalAppVirtualDevice extends IntersectionType(
       : undefined;
     palappVD.podId = vd.podId ?? null;
     palappVD.podcastId = vd.podcastId ?? null;
+    palappVD.playlistId = vd.playlistId ?? null;
+    palappVD.playbackSettings = vd.playbackSettings
+      ? PalAppPlaybackSettings.transToInstance(vd.playbackSettings)
+      : undefined;
     return removeUndefinedProperties(palappVD);
   }
 }

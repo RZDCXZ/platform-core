@@ -1,0 +1,248 @@
+"use client";
+
+import { ymdhms } from "@repo/ts-utils/time";
+import { Eye, Ticket, Trash2 } from "lucide-react";
+import { useState } from "react";
+
+import {
+  createColumnHelper,
+  EditableCellCombobox,
+  EditableCellDatePicker,
+  EditableCellInput,
+  TableActions,
+  type TableAction,
+  type UpdateFieldDto,
+} from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
+import { DeviceGiftCard } from "@/features/device-gift-card/type";
+import { useToast } from "@/hooks/use-toast";
+import { permissions } from "@/lib/route";
+
+import {
+  deleteDeviceGiftCardAction,
+  updateDeviceGiftCardAction,
+} from "./action";
+import { editDeviceGiftCardSchema } from "./schema";
+import { useDeviceGiftCard } from "./use-device-gift-card";
+
+const columnHelper = createColumnHelper<DeviceGiftCard>();
+
+export const useDeviceGiftCardColumns = () => {
+  const {
+    showDeviceGiftCardDetail,
+    showDeviceGiftCardRedeem,
+    campaignOptions,
+    tagOptions,
+    deviceGiftCards,
+  } = useDeviceGiftCard();
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
+  const handleDelete = async (deviceGiftCard: DeviceGiftCard) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: `您即将删除设备礼品卡 ${deviceGiftCard.code}。您确定要继续吗？`,
+        onConfirm: async () => {
+          const response = await deleteDeviceGiftCardAction(deviceGiftCard.id);
+          if (response.success) {
+            toaster.success("设备礼品卡删除成功");
+          } else {
+            toaster.error(response.message || "设备礼品卡删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
+
+  const handleUpdate = async ({
+    rowIndex,
+    columnId,
+    value,
+  }: UpdateFieldDto) => {
+    const deviceGiftCard = deviceGiftCards[rowIndex];
+    // 清除当前字段的错误
+    setFieldErrors((prev) => {
+      const newErrors = { ...prev };
+      delete newErrors[`${rowIndex}-${columnId}`];
+      return newErrors;
+    });
+    try {
+      const response = await updateDeviceGiftCardAction(deviceGiftCard.id, {
+        [columnId]: value,
+      });
+      if (response.success) {
+        toaster.success("设备礼品卡列表更新成功");
+      } else {
+        if (response.errors) {
+          // 设置字段特定的错误
+          const fieldKey = `${rowIndex}-${columnId}`;
+          const fieldError = response.errors[columnId];
+          if (fieldError) {
+            setFieldErrors((prev) => ({
+              ...prev,
+              [fieldKey]: fieldError,
+            }));
+          } else {
+            toaster.error(response.message || "设备礼品卡列表更新失败");
+          }
+        } else {
+          toaster.error(response.message || "设备礼品卡列表更新失败");
+        }
+      }
+    } catch {
+      toaster.error("更新失败，请重试");
+    }
+  };
+
+  return [
+    columnHelper.accessor("code", {
+      id: "code",
+      header: "code",
+      meta: { inlineEditing: true },
+      maxSize: 200,
+      size: 200,
+      cell: ({ cell, row, table }) => (
+        <EditableCellInput
+          columnId="code"
+          rowIndex={row.index}
+          schema={editDeviceGiftCardSchema.shape.code}
+          table={table}
+          updateField={handleUpdate}
+          value={cell.getValue()}
+          fieldError={fieldErrors[`${row.index}-code`]}
+          className="font-mono"
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content font-mono",
+            },
+          }}
+        />
+      ),
+    }),
+    columnHelper.accessor((row) => row.campaign.name || "--", {
+      id: "campaignId",
+      header: "促销名",
+      meta: { inlineEditing: true },
+      maxSize: 480,
+      cell: ({ row, table }) => (
+        <EditableCellCombobox
+          columnId="campaignId"
+          rowIndex={row.index}
+          schema={editDeviceGiftCardSchema.shape.campaignId}
+          table={table}
+          updateField={handleUpdate}
+          value={row.original.campaign.id}
+          editorProps={{
+            options: campaignOptions,
+            searchAble: true,
+            placeholder: "请选择促销",
+          }}
+        />
+      ),
+    }),
+    columnHelper.accessor(
+      (row) => (row.expireAt ? ymdhms(row.expireAt) : ""),
+      {
+        id: "expireAt",
+        header: "兑换截止时间",
+        meta: { inlineEditing: true },
+        size: 210,
+        cell: ({ cell, row, table }) => (
+          <EditableCellDatePicker
+            columnId="expireAt"
+            rowIndex={row.index}
+            schema={editDeviceGiftCardSchema.shape.expireAt}
+            table={table}
+            updateField={handleUpdate}
+            value={cell.getValue()}
+            editorProps={{
+              allowClear: false,
+              placeholder: "请选择时间",
+              showTime: true,
+            }}
+          />
+        ),
+      },
+    ),
+    columnHelper.accessor((row) => row.tags?.join(", ") || "", {
+      id: "tags",
+      header: "标签",
+      size: 480,
+      meta: { inlineEditing: true },
+      cell: ({ row, table }) => {
+        const selectedValues = row.original.tags || [];
+        return (
+          <EditableCellCombobox
+            columnId="tags"
+            editorProps={{
+              options: tagOptions,
+              classNames: "w-full text-sm",
+              multiple: true,
+              allowClear: true,
+              placeholder: "请选择或创建标签",
+              searchAble: true,
+              createAble: true,
+            }}
+            dataFieldName="tags"
+            rowIndex={row.index}
+            schema={editDeviceGiftCardSchema.shape.tags}
+            table={table}
+            updateField={handleUpdate}
+            value={selectedValues}
+          />
+        );
+      },
+    }),
+    columnHelper.accessor("sn", {
+      header: "使用设备 SN",
+      cell: ({ cell }) => cell.getValue() || "--",
+    }),
+    columnHelper.accessor((row) => (row.useAt ? ymdhms(row.useAt) : ""), {
+      id: "useAt",
+      header: "使用时间",
+      enableSorting: true,
+      cell: ({ cell }) => {
+        const time = cell.getValue();
+        return time ? ymdhms(time) : "--";
+      },
+    }),
+    columnHelper.display({
+      id: "actions",
+      header: "操作",
+      meta: { fixed: "right", tabs: ["base-info"] },
+      cell: ({ row }) => {
+        const actions: TableAction<DeviceGiftCard>[] = [
+          {
+            type: "button",
+            label: "兑换",
+            icon: Ticket,
+            permissions: [permissions.rcm.deviceGiftCard.redeem],
+            hidden: (data) => !!data.sn,
+            handler: (data) => showDeviceGiftCardRedeem(data),
+          },
+          {
+            type: "button",
+            label: "详细信息",
+            icon: Eye,
+            permissions: [permissions.rcm.deviceGiftCard.view],
+            handler: showDeviceGiftCardDetail,
+          },
+          {
+            type: "button",
+            label: "删除",
+            icon: Trash2,
+            className: "text-error/70! hover:bg-error/5!",
+            permissions: [permissions.rcm.deviceGiftCard.delete],
+            hidden: (data) => !!data.sn,
+            handler: handleDelete,
+          },
+        ];
+        return <TableActions actions={actions} data={row.original} />;
+      },
+    }),
+  ];
+};

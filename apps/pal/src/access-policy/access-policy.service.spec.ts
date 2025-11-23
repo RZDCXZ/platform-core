@@ -6,6 +6,8 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
+import { Album, AlbumSchema, AlbumService } from "src/album";
+import { AudioTrack, AudioTrackSchema, AudioTrackService } from "src/audio-track";
 import {
   Character,
   CharacterSchema,
@@ -23,6 +25,7 @@ import {
 import { Label, LabelSchema } from "src/label/entities/label.entity";
 import { Order, OrderDocument, OrderSchema, OrderService } from "src/order";
 import { Plan, PlanSchema, PlanService } from "src/plan";
+import { Playlist, PlaylistSchema } from "src/playlist";
 import { Podcast, PodcastSchema, PodcastService } from "src/podcast";
 import { PresetPrompt, PresetPromptSchema } from "src/preset-prompt";
 import { Tag, TagSchema, TagService } from "src/tag";
@@ -126,6 +129,9 @@ describe("AccessPolicyService", () => {
   let labelModel: Model<Label>;
   let triggerModel: Model<Trigger>;
   let figurineModel: Model<Figurine>;
+  let playlistModel: Model<Playlist>;
+  let audioTrackModel: Model<AudioTrack>;
+  let AlbumModule: Model<Album>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -174,6 +180,13 @@ describe("AccessPolicyService", () => {
       Figurine.name,
       FigurineSchema,
     );
+
+    playlistModel = mongoConnection.model<Playlist>(
+      Playlist.name,
+      PlaylistSchema,
+    );
+    audioTrackModel = mongoConnection.model<AudioTrack>(AudioTrack.name, AudioTrackSchema);
+    AlbumModule = mongoConnection.model<Album>(Album.name, AlbumSchema);
 
     const module: TestingModule = await Test.createTestingModule({
       imports: [EventEmitterModule.forRoot()],
@@ -247,6 +260,20 @@ describe("AccessPolicyService", () => {
         {
           provide: getModelToken(Figurine.name),
           useValue: figurineModel,
+        },
+        {
+          provide: getModelToken(Playlist.name),
+          useValue: playlistModel,
+        },
+        AudioTrackService,
+        {
+          provide: getModelToken(AudioTrack.name),
+          useValue: audioTrackModel,
+        },
+        AlbumService,
+        {
+          provide: getModelToken(Album.name),
+          useValue: AlbumModule,
         },
       ],
     }).compile();
