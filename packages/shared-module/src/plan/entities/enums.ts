@@ -64,4 +64,9 @@ export enum PlanChannel {
    * 设备首次绑定
    */
   DEVICE_FIRST_BIND = "DEVICE_FIRST_BIND",
+
+  /**
+   * 通用礼品卡促销
+   */
+  GIFT_CARD = "GIFT_CARD",
 }

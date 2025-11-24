@@ -57,6 +57,7 @@ export class SubscriptionService {
       case PlanChannel.TEST:
       case PlanChannel.DEVICE_FIRST_BIND:
       case PlanChannel.DEVICE_GIFT_CARD:
+      case PlanChannel.GIFT_CARD:
         // 这些渠道的订单，不需要创建外部支付订单（如微信订单）因此直接设置为有效状态
         createdSubscription.status = SubscriptionStatus.VALID;
         break;

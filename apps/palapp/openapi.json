@@ -1,5 +1,5 @@
 {
-  "hash": "c9e062eae3dfd8e845580227b301bcacfa256cedd17fac71ee38604bad112f4a",
+  "hash": "545b43752ca3768914ef33cf1af1415188e78b17c72a37a0ab226ff9350e7084",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -10192,7 +10192,8 @@
           "TEST",
           "DISCOUNT_ORDER_TICKET",
           "DEVICE_GIFT_CARD",
-          "DEVICE_FIRST_BIND"
+          "DEVICE_FIRST_BIND",
+          "GIFT_CARD"
         ]
       },
       "PalAppPlanChannelItem": {

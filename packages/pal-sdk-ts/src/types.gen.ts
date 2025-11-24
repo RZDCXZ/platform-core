@@ -1511,6 +1511,20 @@ export type CreateGearCheckInRecordDto = {
     checkInIp?: string;
 };
 
+export type CreateGeneralCampaignDto = {
+    quantity: number;
+    planId: string;
+    gtmLabels?: Array<(string)>;
+    /**
+     * 促销名
+     */
+    name: string;
+    /**
+     * 促销过期时间
+     */
+    expireAt: Date;
+};
+
 export type CreateHourlyAggregationDto = {
     type: HourlyAggregationType;
     startTime: Date;
@@ -2973,6 +2987,42 @@ export type GearCheckInType = 'DAILY_FIRST_CHAT' | 'DAILY_CHAT_30MIN';
  */
 export type Gender = 'MALE' | 'FEMALE' | 'UNKNOWN';
 
+export type GeneralCampaign = {
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    gtmLabels?: Array<(string)>;
+    /**
+     * 促销名
+     */
+    name: string;
+    /**
+     * 促销过期时间
+     */
+    expireAt: Date;
+    /**
+     * free plan
+     */
+    freePlan: (FreePlanDoc);
+};
+
 export type GenerateDeviceLogBackupsDto = {
     start?: Date;
     end?: Date;
@@ -3744,7 +3794,7 @@ export type Plan = {
 /**
  * 支付渠道
  */
-export type PlanChannel = 'APP_STORE' | 'WECHAT' | 'ALIPAY' | 'TEST' | 'DISCOUNT_ORDER_TICKET' | 'DEVICE_GIFT_CARD' | 'DEVICE_FIRST_BIND';
+export type PlanChannel = 'APP_STORE' | 'WECHAT' | 'ALIPAY' | 'TEST' | 'DISCOUNT_ORDER_TICKET' | 'DEVICE_GIFT_CARD' | 'DEVICE_FIRST_BIND' | 'GIFT_CARD';
 
 export type PlanChannelItem = {
     channel: PlanChannel;
@@ -4996,6 +5046,20 @@ export type UpdateFigurineDto = {
      * 小塑像名称
      */
     name?: string;
+};
+
+export type UpdateGeneralCampaignDto = {
+    gtmLabels?: Array<(string)>;
+    /**
+     * 促销名
+     */
+    name?: string;
+    /**
+     * 促销过期时间
+     */
+    expireAt?: Date;
+    quantity?: number;
+    planId?: string;
 };
 
 export type UpdateInvitationDto = {
@@ -13410,6 +13474,140 @@ export type DeletePlaylistResponse = (void);
 
 export type DeletePlaylistError = unknown;
 
+export type SuggestGeneralCampaignGtmLabelsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+    };
+};
+
+export type SuggestGeneralCampaignGtmLabelsResponse = (Array<(string)>);
+
+export type SuggestGeneralCampaignGtmLabelsError = unknown;
+
+export type CreateGeneralCampaignData = {
+    body: CreateGeneralCampaignDto;
+};
+
+export type CreateGeneralCampaignResponse = (GeneralCampaign);
+
+export type CreateGeneralCampaignError = unknown;
+
+export type ListGeneralCampaignData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'expireAt' | '-expireAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * plan id
+         */
+        'freePlan.id'?: string;
+        gtmLabels?: Array<(string)>;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 促销名
+         */
+        name?: string;
+        /**
+         * 名称 模糊查询
+         */
+        name_like?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListGeneralCampaignResponse = (Array<GeneralCampaign>);
+
+export type ListGeneralCampaignError = unknown;
+
+export type GetGeneralCampaignData = {
+    path: {
+        generalCampaignId: string;
+    };
+};
+
+export type GetGeneralCampaignResponse = (GeneralCampaign);
+
+export type GetGeneralCampaignError = unknown;
+
+export type UpdateGeneralCampaignData = {
+    body: UpdateGeneralCampaignDto;
+    path: {
+        generalCampaignId: string;
+    };
+};
+
+export type UpdateGeneralCampaignResponse = (GeneralCampaign);
+
+export type UpdateGeneralCampaignError = unknown;
+
+export type DeleteGeneralCampaignData = {
+    path: {
+        generalCampaignId: string;
+    };
+};
+
+export type DeleteGeneralCampaignResponse = (void);
+
+export type DeleteGeneralCampaignError = unknown;
+
 export type CreateAchievementTypeResponseTransformer = (data: any) => Promise<CreateAchievementTypeResponse>;
 
 export type AchievementTypeModelResponseTransformer = (data: any) => AchievementType;
@@ -15663,5 +15861,50 @@ export type UpdatePlaylistResponseTransformer = (data: any) => Promise<UpdatePla
 
 export const UpdatePlaylistResponseTransformer: UpdatePlaylistResponseTransformer = async (data) => {
     PlaylistModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateGeneralCampaignResponseTransformer = (data: any) => Promise<CreateGeneralCampaignResponse>;
+
+export type GeneralCampaignModelResponseTransformer = (data: any) => GeneralCampaign;
+
+export const GeneralCampaignModelResponseTransformer: GeneralCampaignModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.expireAt) {
+        data.expireAt = new Date(data.expireAt);
+    }
+    return data;
+};
+
+export const CreateGeneralCampaignResponseTransformer: CreateGeneralCampaignResponseTransformer = async (data) => {
+    GeneralCampaignModelResponseTransformer(data);
+    return data;
+};
+
+export type ListGeneralCampaignResponseTransformer = (data: any) => Promise<ListGeneralCampaignResponse>;
+
+export const ListGeneralCampaignResponseTransformer: ListGeneralCampaignResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(GeneralCampaignModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetGeneralCampaignResponseTransformer = (data: any) => Promise<GetGeneralCampaignResponse>;
+
+export const GetGeneralCampaignResponseTransformer: GetGeneralCampaignResponseTransformer = async (data) => {
+    GeneralCampaignModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateGeneralCampaignResponseTransformer = (data: any) => Promise<UpdateGeneralCampaignResponse>;
+
+export const UpdateGeneralCampaignResponseTransformer: UpdateGeneralCampaignResponseTransformer = async (data) => {
+    GeneralCampaignModelResponseTransformer(data);
     return data;
 };

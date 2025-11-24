@@ -19,6 +19,7 @@ const cookChannels = (): PlanChannelItem[] => {
     "DISCOUNT_ORDER_TICKET",
     "DEVICE_GIFT_CARD",
     "DEVICE_FIRST_BIND",
+    "GIFT_CARD",
   ].filter((c) => c !== "DEVICE_FIRST_BIND");
 
   return faker.helpers.arrayElements(channels, random(1, 3)).map((item) => ({

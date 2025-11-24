@@ -22,7 +22,8 @@ export type PlanChannel =
   | "TEST"
   | "DISCOUNT_ORDER_TICKET"
   | "DEVICE_GIFT_CARD"
-  | "DEVICE_FIRST_BIND";
+  | "DEVICE_FIRST_BIND"
+  | "GIFT_CARD";
 
 export type PlanPeriod = "MONTH" | "QUARTER" | "YEAR";
 export type PlanType = "ONE_TIME" | "SUBSCRIPTION";

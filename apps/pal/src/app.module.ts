@@ -39,6 +39,7 @@ import { FigurineModule } from "./figurine";
 import { FigurineCardModule } from "./figurine-card";
 import { FigurineCardGenRecordModule } from "./figurine-card-gen-record";
 import { GearCheckInRecordModule } from "./gear-check-in-record/gear-check-in-record.module";
+import { GeneralCampaignModule } from "./general-campaign";
 import { HelloController } from "./hello.controller";
 import { InboxMessageModule } from "./inbox-message";
 import { InvitationModule } from "./invitation";
@@ -143,6 +144,7 @@ import { VoiceModule } from "./voice";
     HistoricalComplianceModule,
     AlbumModule,
     PlaylistModule,
+    GeneralCampaignModule,
   ],
   controllers: [HelloController],
   providers: [

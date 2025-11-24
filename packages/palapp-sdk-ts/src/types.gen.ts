@@ -2764,7 +2764,7 @@ export type Person = {
 /**
  * 支付渠道
  */
-export type PlanChannel = 'APP_STORE' | 'WECHAT' | 'ALIPAY' | 'TEST' | 'DISCOUNT_ORDER_TICKET' | 'DEVICE_GIFT_CARD' | 'DEVICE_FIRST_BIND';
+export type PlanChannel = 'APP_STORE' | 'WECHAT' | 'ALIPAY' | 'TEST' | 'DISCOUNT_ORDER_TICKET' | 'DEVICE_GIFT_CARD' | 'DEVICE_FIRST_BIND' | 'GIFT_CARD';
 
 /**
  * 时长
