@@ -13,7 +13,7 @@ import {
   IsString,
 } from "class-validator";
 
-import { QueryDto } from "src/common";
+import { QueryDtoWithSoftDelete } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
 import { UpdateDeviceGiftCardDto } from "./update-device-gift-card.dto";
@@ -28,7 +28,7 @@ export class ListDeviceGiftCardQuery extends IntersectionType(
     "genRecordId",
     "userScope",
   ] as const),
-  OmitType(QueryDto, ["_sort"]),
+  OmitType(QueryDtoWithSoftDelete, ["_sort"]),
 ) {
   /**
    * 促销Id

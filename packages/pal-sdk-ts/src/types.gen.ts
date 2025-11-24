@@ -2341,6 +2341,14 @@ export type DeviceGiftCard = {
      */
     updateBy?: string;
     /**
+     * Entity deleted at when
+     */
+    deleteAt?: Date;
+    /**
+     * Entity deleted by who
+     */
+    deleteBy?: string;
+    /**
      * 促销
      */
     campaign: (Campaign);
@@ -2870,6 +2878,14 @@ export type FigurineCard = {
      * Entity updated by who
      */
     updateBy?: string;
+    /**
+     * Entity deleted at when
+     */
+    deleteAt?: Date;
+    /**
+     * Entity deleted by who
+     */
+    deleteBy?: string;
     /**
      * figurine ID
      */
@@ -9363,6 +9379,22 @@ export type ListDeviceGiftCardsData = {
          */
         createAt_lte?: Date;
         /**
+         * 删除时间大于该时间
+         */
+        deleteAt_gt?: Date;
+        /**
+         * 删除时间大于等于该时间
+         */
+        deleteAt_gte?: Date;
+        /**
+         * 删除时间小于该时间
+         */
+        deleteAt_lt?: Date;
+        /**
+         * 删除时间小于等于该时间
+         */
+        deleteAt_lte?: Date;
+        /**
          * 促销有效期 大于该时间
          */
         expireAt_gt?: Date;
@@ -9386,6 +9418,10 @@ export type ListDeviceGiftCardsData = {
          * 按id筛选
          */
         id?: Array<(string)>;
+        /**
+         * 是否只包含已删除的数据
+         */
+        onlyDeleted?: boolean;
         /**
          * 订单 ID
          */
@@ -9446,6 +9482,10 @@ export type ListDeviceGiftCardsData = {
          * 虚拟设备 ID
          */
         virtualDeviceId?: string;
+        /**
+         * 是否包含已删除的数据
+         */
+        withDeleted?: boolean;
     };
 };
 
@@ -9504,6 +9544,18 @@ export type DeleteDeviceGiftCardData = {
 export type DeleteDeviceGiftCardResponse = (void);
 
 export type DeleteDeviceGiftCardError = unknown;
+
+export type RestoreDeviceGiftCardData = {
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type RestoreDeviceGiftCardResponse = (DeviceGiftCard | {
+    [key: string]: unknown;
+});
+
+export type RestoreDeviceGiftCardError = unknown;
 
 export type SuggestGtmLabelsData = {
     query?: {
@@ -12535,6 +12587,22 @@ export type ListFigurineCardData = {
          */
         createAt_lte?: Date;
         /**
+         * 删除时间大于该时间
+         */
+        deleteAt_gt?: Date;
+        /**
+         * 删除时间大于等于该时间
+         */
+        deleteAt_gte?: Date;
+        /**
+         * 删除时间小于该时间
+         */
+        deleteAt_lt?: Date;
+        /**
+         * 删除时间小于等于该时间
+         */
+        deleteAt_lte?: Date;
+        /**
          * 按figurineId筛选
          */
         figurineId?: string;
@@ -12546,6 +12614,10 @@ export type ListFigurineCardData = {
          * 按id筛选
          */
         id?: Array<(string)>;
+        /**
+         * 是否只包含已删除的数据
+         */
+        onlyDeleted?: boolean;
         /**
          * 更新时间大于该时间
          */
@@ -12586,6 +12658,10 @@ export type ListFigurineCardData = {
          * 按是否兑换筛选
          */
         useBy_exists?: boolean;
+        /**
+         * 是否包含已删除的数据
+         */
+        withDeleted?: boolean;
     };
 };
 
@@ -12623,6 +12699,18 @@ export type RedeemFigurineCardData = {
 export type RedeemFigurineCardResponse = (FigurineCard);
 
 export type RedeemFigurineCardError = unknown;
+
+export type RestoreFigurineCardData = {
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type RestoreFigurineCardResponse = (FigurineCard | {
+    [key: string]: unknown;
+});
+
+export type RestoreFigurineCardError = unknown;
 
 export type CreateTriggerData = {
     body: CreateTriggerDto;
@@ -14547,6 +14635,9 @@ export const DeviceGiftCardModelResponseTransformer: DeviceGiftCardModelResponse
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
     }
+    if (data?.deleteAt) {
+        data.deleteAt = new Date(data.deleteAt);
+    }
     if (data?.expireAt) {
         data.expireAt = new Date(data.expireAt);
     }
@@ -15584,6 +15675,9 @@ export const FigurineCardModelResponseTransformer: FigurineCardModelResponseTran
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.deleteAt) {
+        data.deleteAt = new Date(data.deleteAt);
     }
     return data;
 };

@@ -1,5 +1,5 @@
 {
-  "hash": "555c6e46043a9ca94640b4dac7333f427eb744fe4b569ba8df2f2e4d5885e01c",
+  "hash": "087a56d10e519b7483f599b00e030f8c0fecdf8123c23f4af8d055e67449dc8a",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -9046,6 +9046,64 @@
             }
           },
           {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否只包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "deleteAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -9417,6 +9475,53 @@
         "responses": {
           "204": {
             "description": "No content."
+          }
+        },
+        "tags": [
+          "device-gift-cards"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/device-gift-cards/{searchCriteria}/@restore": {
+      "post": {
+        "operationId": "restoreDeviceGiftCard",
+        "summary": "",
+        "description": "restore DeviceGiftCard",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Restore deviceGiftCard.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceGiftCard"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -18975,6 +19080,64 @@
             }
           },
           {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否只包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "deleteAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -19206,6 +19369,53 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FigurineCard"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "figurineCards"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/figurine-cards/{searchCriteria}/@restore": {
+      "post": {
+        "operationId": "restoreFigurineCard",
+        "summary": "",
+        "description": "restore figurineCard",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Restore figurineCard.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FigurineCard"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
                 }
               }
             }
@@ -27427,6 +27637,15 @@
             "type": "string",
             "description": "Entity updated by who"
           },
+          "deleteAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity deleted at when"
+          },
+          "deleteBy": {
+            "type": "string",
+            "description": "Entity deleted by who"
+          },
           "campaign": {
             "description": "促销",
             "allOf": [
@@ -30695,6 +30914,15 @@
           "updateBy": {
             "type": "string",
             "description": "Entity updated by who"
+          },
+          "deleteAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity deleted at when"
+          },
+          "deleteBy": {
+            "type": "string",
+            "description": "Entity deleted by who"
           },
           "figurine": {
             "description": "figurine ID",

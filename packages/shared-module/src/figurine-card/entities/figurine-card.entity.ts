@@ -9,9 +9,9 @@ import {
   IsString,
 } from "class-validator";
 
-import { MongoBaseDoc } from "../../common/mongo/mongo.entity";
+import { MongoBaseDocWithSoftDelete } from "../../common/mongo/mongo.entity";
 
-export class FigurineCardBaseDoc extends MongoBaseDoc {
+export class FigurineCardBaseDoc extends MongoBaseDocWithSoftDelete {
   /**
   * code 唯一键
   */
