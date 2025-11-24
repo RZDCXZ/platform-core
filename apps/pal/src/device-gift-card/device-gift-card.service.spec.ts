@@ -239,7 +239,7 @@ describe("DeviceGiftCardService", () => {
       expect(deviceGiftCard).toHaveLength(3);
     });
 
-    it("should list deviceGiftCard exclude deleted by default (no-op)", async () => {
+    it("should list deviceGiftCard exclude deleted by default", async () => {
       const deviceGiftCard1 = await deviceGiftCardService.create(
         {
           ...mockDeviceGiftCard(),
@@ -271,12 +271,12 @@ describe("DeviceGiftCardService", () => {
       });
 
       deviceGiftCards = await deviceGiftCardService.list({});
-      expect(deviceGiftCards).toHaveLength(3);
+      expect(deviceGiftCards).toHaveLength(2);
       deviceGiftCards = await deviceGiftCardService.list({ withDeleted: true });
       expect(deviceGiftCards).toHaveLength(3);
     });
 
-    it("should list deviceGiftCard only deleted (empty because no delete fields)", async () => {
+    it("should list only deleted deviceGiftCard records", async () => {
       const deviceGiftCard1 = await deviceGiftCardService.create(
         {
           ...mockDeviceGiftCard(),
@@ -308,9 +308,9 @@ describe("DeviceGiftCardService", () => {
       });
 
       deviceGiftCards = await deviceGiftCardService.list({});
-      expect(deviceGiftCards).toHaveLength(3);
+      expect(deviceGiftCards).toHaveLength(2);
       deviceGiftCards = await deviceGiftCardService.list({ onlyDeleted: true });
-      expect(deviceGiftCards).toHaveLength(0);
+      expect(deviceGiftCards).toHaveLength(1);
     });
   });
 
@@ -342,7 +342,7 @@ describe("DeviceGiftCardService", () => {
       expect(count).toBe(3);
     });
 
-    it("should count deviceGiftCard exclude deleted by default (no-op)", async () => {
+    it("should count deviceGiftCard exclude deleted by default", async () => {
       const deviceGiftCard1 = await deviceGiftCardService.create(
         {
           ...mockDeviceGiftCard(),
@@ -374,7 +374,7 @@ describe("DeviceGiftCardService", () => {
       });
 
       count = await deviceGiftCardService.count({});
-      expect(count).toBe(3);
+      expect(count).toBe(2);
       const countWithDeleted = await deviceGiftCardService.count({
         withDeleted: true,
       });
@@ -383,7 +383,7 @@ describe("DeviceGiftCardService", () => {
       const countOnlyDeleted = await deviceGiftCardService.count({
         onlyDeleted: true,
       });
-      expect(countOnlyDeleted).toBe(0);
+      expect(countOnlyDeleted).toBe(1);
     });
   });
 
@@ -473,7 +473,7 @@ describe("DeviceGiftCardService", () => {
   });
 
   describe("deleteDeviceGiftCard", () => {
-    it("should call delete but delete fields remain undefined", async () => {
+    it("should call delete and persist delete fields", async () => {
       const toBeCreated = mockDeviceGiftCard();
       const expireAt = new Date();
       const deviceGiftCard = await deviceGiftCardService.create(
@@ -493,13 +493,13 @@ describe("DeviceGiftCardService", () => {
 
       const found = await deviceGiftCardModel.findById(deviceGiftCard.id);
       expect(found).toBeDefined();
-      expect(found?.deleteAt).toBeUndefined();
-      expect(found?.deleteBy).toBeUndefined();
+      expect(found?.deleteAt).toBeInstanceOf(Date);
+      expect(typeof found?.deleteBy).toBe("string");
     });
   });
 
   describe("deleteDeviceGiftCardByIdOrCode", () => {
-    it("should call deleteByIdOrCode by id but delete fields remain undefined", async () => {
+    it("should call deleteByIdOrCode by id and persist delete fields", async () => {
       const toBeCreated = mockDeviceGiftCard();
       const expireAt = new Date();
       const deviceGiftCard = await deviceGiftCardService.create(
@@ -519,11 +519,11 @@ describe("DeviceGiftCardService", () => {
 
       const found = await deviceGiftCardModel.findById(deviceGiftCard.id);
       expect(found).toBeDefined();
-      expect(found?.deleteAt).toBeUndefined();
-      expect(found?.deleteBy).toBeUndefined();
+      expect(found?.deleteAt).toBeInstanceOf(Date);
+      expect(typeof found?.deleteBy).toBe("string");
     });
 
-    it("should call deleteByIdOrCode by code but delete fields remain undefined", async () => {
+    it("should call deleteByIdOrCode by code and persist delete fields", async () => {
       const toBeCreated = mockDeviceGiftCard();
       const expireAt = new Date();
       const deviceGiftCard = await deviceGiftCardService.create(
@@ -545,8 +545,8 @@ describe("DeviceGiftCardService", () => {
         code: deviceGiftCard.code,
       });
       expect(found).toBeDefined();
-      expect(found?.deleteAt).toBeUndefined();
-      expect(found?.deleteBy).toBeUndefined();
+      expect(found?.deleteAt).toBeInstanceOf(Date);
+      expect(typeof found?.deleteBy).toBe("string");
     });
 
     it("should return null for invalid searchCriteria during delete", async () => {
@@ -563,7 +563,7 @@ describe("DeviceGiftCardService", () => {
   });
 
   describe("restoreDeviceGiftCardByIdOrCode", () => {
-    it("should throw when trying to restore a deviceGiftCard by id", async () => {
+    it("should restore a deleted deviceGiftCard by id", async () => {
       const toBeCreated = mockDeviceGiftCard();
       const expireAt = new Date();
       const deviceGiftCard = await deviceGiftCardService.create(
@@ -575,12 +575,16 @@ describe("DeviceGiftCardService", () => {
         deleteBy: new ObjectId().toString(),
       });
 
-      await expect(
-        deviceGiftCardService.restoreByIdOrCode(deviceGiftCard.id),
-      ).rejects.toThrow(PreconditionFailedException);
+      const restored = await deviceGiftCardService.restoreByIdOrCode(
+        deviceGiftCard.id,
+      );
+      expect(restored).toBeDefined();
+      const found = await deviceGiftCardModel.findById(deviceGiftCard.id);
+      expect(found?.deleteAt).toBeUndefined();
+      expect(found?.deleteBy).toBeUndefined();
     });
 
-    it("should throw when trying to restore a deviceGiftCard by code", async () => {
+    it("should restore a deleted deviceGiftCard by code", async () => {
       const toBeCreated = mockDeviceGiftCard();
       const expireAt = new Date();
       const deviceGiftCard = await deviceGiftCardService.create(
@@ -595,9 +599,13 @@ describe("DeviceGiftCardService", () => {
         },
       );
 
-      await expect(
-        deviceGiftCardService.restoreByIdOrCode(`code:${deviceGiftCard.code}`),
-      ).rejects.toThrow(PreconditionFailedException);
+      const restored = await deviceGiftCardService.restoreByIdOrCode(
+        `code:${deviceGiftCard.code}`,
+      );
+      expect(restored).toBeDefined();
+      const found = await deviceGiftCardModel.findById(deviceGiftCard.id);
+      expect(found?.deleteAt).toBeUndefined();
+      expect(found?.deleteBy).toBeUndefined();
     });
 
     it("should throw PreconditionFailedException when deviceGiftCard is not deleted", async () => {
