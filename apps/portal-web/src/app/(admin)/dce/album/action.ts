@@ -1,9 +1,17 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
+
 import { listAccessPolicies } from "@/features/access-policy";
-import { Album, ListAlbumQuery, listAlbums } from "@/features/album";
+import {
+  Album,
+  ListAlbumQuery,
+  listAlbums,
+  UpdateAlbumDto,
+  updateAlbum,
+} from "@/features/album";
 import { makeAction } from "@/lib/action";
-import { permissions } from "@/lib/route";
+import { permissions, routes } from "@/lib/route";
 
 export const listAllAlbums = makeAction(
   async ({ limit = 10, offset = 0, ...rest }: ListAlbumQuery) => {
@@ -36,4 +44,17 @@ export const listAllAlbums = makeAction(
     };
   },
   { permission: { requiredPermissions: [permissions.dce.view] } },
+);
+
+export const updateAlbumAction = makeAction(
+  async (id: string, dto: UpdateAlbumDto) => {
+    const updated = await updateAlbum(id, dto);
+    revalidatePath(routes.apps.dce.album.index.path, "layout");
+    return updated;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.edit],
+    },
+  },
 );

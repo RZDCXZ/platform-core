@@ -24,7 +24,7 @@ export interface AlbumMediaAssets {
   /**
    * 封面
    */
-  cover?: MediaAssets;
+  cover: MediaAssets;
   /**
    * 背景
    */

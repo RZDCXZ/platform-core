@@ -31,7 +31,7 @@ export enum PresetLabelKey {
   CHAT_TOPIC_AVATAR = "ChatTopicAvatar",
   CHAT_TOPIC_COVER = "ChatTopicCover",
   PODCASTS_COVER = "PodcastsCover",
-  ALBUMS_COVER = "AlbumsCover",
+  ALBUM_COVER = "AlbumCover",
   // Product related labels
   PRODUCT_FOCUS_ICON = "ProductFocusIcon",
   PRODUCT_ICON = "ProductIcon",
@@ -235,7 +235,7 @@ export const presetLabels: {
   // Album related labels
   {
     name: "专辑封面图",
-    key: PresetLabelKey.ALBUMS_COVER,
+    key: PresetLabelKey.ALBUM_COVER,
     description: "专辑封面图",
     color: "#8c8c8c",
   },

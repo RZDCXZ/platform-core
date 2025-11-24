@@ -2,7 +2,7 @@
 
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Trash2 } from "lucide-react";
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 
 import { MediaAssetPreview } from "@/app/(admin)/dce/components/media-asset-preview";
 import {
@@ -17,20 +17,38 @@ import { MediaAssetField } from "@/components/reource-uploader/media-asset/types
 import type { Album } from "@/features/album";
 import { PresetLabelKey } from "@/features/resource-label";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
+import { updateAlbumAction } from "./action";
 import { editAlbumSchema } from "./schema";
 import { useAlbum } from "./use-album";
 
 const columnHelper = createColumnHelper<Album>();
 
 export const useAlbumColumns = () => {
-  const {
-    currentTab,
-  } = useAlbum();
+  const { currentTab } = useAlbum();
+  const toaster = useToast();
   const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.dce.edit],
   });
+
+  const handleUpdateAlbum = useCallback(async (
+    albumId: string,
+    columnId: string,
+    value: unknown,
+  ) => {
+    try {
+      const response = await updateAlbumAction(albumId, { [columnId]: value });
+      if (response.success) {
+        toaster.success("专辑更新成功");
+      } else {
+        toaster.error(response.message || "专辑更新失败");
+      }
+    } catch {
+      toaster.error("更新失败，请重试");
+    }
+  }, [toaster]);
   const columns = useMemo(
     () => [
       columnHelper.accessor("title", {
@@ -48,7 +66,9 @@ export const useAlbumColumns = () => {
             rowIndex={row.index}
             schema={editAlbumSchema.shape.title}
             table={table}
-            updateField={() => { }}
+            updateField={({ columnId, value }) =>
+              handleUpdateAlbum(row.original.id, columnId, value)
+            }
             editorProps={{
               classNames: {
                 input: "field-sizing-content",
@@ -78,8 +98,8 @@ export const useAlbumColumns = () => {
                 label: "封面",
                 id: "cover",
                 value: row.original.albumAssets?.cover || {},
-                presetLabelKeys: [PresetLabelKey.PODCASTS_COVER],
-                dir: uploadPaths.podcast.mediaAssets.cover(row.original.id),
+                presetLabelKeys: [PresetLabelKey.ALBUM_COVER],
+                dir: uploadPaths.album.mediaAssets.cover(row.original.id),
               },
             ];
 
@@ -89,7 +109,9 @@ export const useAlbumColumns = () => {
                 table={table}
                 canView={false}
                 title="多媒体资源"
-                onUpdate={() => { }}
+                onUpdate={(data) => {
+                  handleUpdateAlbum(row.original.id, "albumAssets", data);
+                }}
               />
             );
           },
@@ -104,9 +126,11 @@ export const useAlbumColumns = () => {
             columnId="description"
             rowIndex={row.index}
             schema={editAlbumSchema.shape.description}
-            title="专辑简介"
+            title="专辑介绍"
             table={table}
-            updateField={() => { }}
+            updateField={({ columnId, value }) =>
+              handleUpdateAlbum(row.original.id, columnId, value)
+            }
             value={getValue()}
           />
         ),
@@ -130,7 +154,7 @@ export const useAlbumColumns = () => {
         },
       }),
     ],
-    [canEdit],
+    [canEdit, handleUpdateAlbum],
   );
 
   const columnVisibility = useMemo(() => {

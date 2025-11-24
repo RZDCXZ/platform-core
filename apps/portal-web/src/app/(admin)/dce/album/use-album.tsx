@@ -37,6 +37,7 @@ const useHook = ({
     sorting,
     currentTab,
   });
+
   return {
     ...searchList,
     total,
