@@ -127,7 +127,7 @@ export const useDeviceGiftCardColumns = () => {
       id: "campaignId",
       header: "促销名",
       meta: { inlineEditing: true },
-      maxSize: 480,
+      size: 400,
       cell: ({ row, table }) => (
         <EditableCellCombobox
           columnId="campaignId"
