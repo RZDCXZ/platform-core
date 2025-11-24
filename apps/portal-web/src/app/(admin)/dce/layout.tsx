@@ -1,4 +1,4 @@
-import { AudioLines, Bird, MessageCircleMore, Podcast } from "lucide-react";
+import { AudioLines, Bird, Disc3, MessageCircleMore, Podcast } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
@@ -42,6 +42,13 @@ const menuItems: IMenuItem[] = [
     permissions: routes.apps.dce.podcast.index.permissions,
     url: routes.apps.dce.podcast.index.path,
     icon: <Podcast size={16} />,
+  },
+  {
+    key: "dce-album",
+    label: "专辑编辑",
+    permissions: routes.apps.dce.album.index.permissions,
+    url: routes.apps.dce.album.index.path,
+    icon: <Disc3 size={16} />,
   },
 ];
 
