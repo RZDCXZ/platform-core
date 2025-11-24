@@ -13,6 +13,7 @@ import {
   type ControlledComboboxProps,
 } from "@/components/forms/combobox/controlled-combobox";
 import { SmartTagList } from "@/components/smart-tag-list";
+import { TextTruncate } from "@/components/text-truncate";
 import { cn } from "@/lib/utils";
 
 import { useFieldValidator } from "./use-field-validator";
@@ -199,12 +200,11 @@ export function EditableCellCombobox({
     displayContent = comboboxProps.renderValue && selectedOption ? (
       comboboxProps.renderValue(selectedOption.value)
     ) : (
-      <span
-        className="truncate"
-        style={{ color: selectedOption?.color || undefined }}
-      >
-        {label}
-      </span>
+        <TextTruncate
+          className={cn(selectedOption?.color && `text-[${selectedOption.color}]`)}
+          text={label}
+          lines={1}
+        />
     );
   }
 
