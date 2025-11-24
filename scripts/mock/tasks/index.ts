@@ -35,6 +35,7 @@ import { cookFigurines } from "./pal/figurine";
 import { cookFigurineCards } from "./pal/figurine-card";
 import { cookFigurineCardGenRecords } from "./pal/figurine-card-gen-record";
 import { cookGeneralCampaigns } from "./pal/general-campaigns";
+import { cookGiftCards } from "./pal/gift-card";
 import { cookHourlyAgg } from "./pal/hourly-aggregations";
 import { cookLabels } from "./pal/label";
 import { cookOrders } from "./pal/order";
@@ -369,6 +370,11 @@ export const taskList: TaskType[] = [
     id: "init-dgcs",
     name: "初始化设备礼品卡",
     handle: cookDeviceGiftCards,
+  },
+  {
+    id: "init-gift-cards",
+    name: "初始化通用礼品卡",
+    handle: cookGiftCards,
   },
   {
     id: "init-dgcgenrecords",

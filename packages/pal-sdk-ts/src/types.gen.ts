@@ -1525,6 +1525,37 @@ export type CreateGeneralCampaignDto = {
     expireAt: Date;
 };
 
+export type CreateGiftCardDto = {
+    /**
+     * 是否启用
+     */
+    isActive: boolean;
+    /**
+     * 促销Id
+     */
+    generalCampaignId: string;
+    /**
+     * 卡号
+     */
+    code: string;
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
+    /**
+     * 销售渠道 ID
+     */
+    deviceSellerId: string;
+    /**
+     * 制造商 ID
+     */
+    deviceMfrId: string;
+    /**
+     * 批次
+     */
+    week: string;
+};
+
 export type CreateHourlyAggregationDto = {
     type: HourlyAggregationType;
     startTime: Date;
@@ -3049,6 +3080,93 @@ export type GetMembershipByUserDto = {
      * 用户 Id
      */
     uid: string;
+};
+
+export type GiftCard = {
+    /**
+     * 是否启用
+     */
+    isActive: boolean;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * Entity deleted at when
+     */
+    deleteAt?: Date;
+    /**
+     * Entity deleted by who
+     */
+    deleteBy?: string;
+    /**
+     * 通用礼品卡促销
+     */
+    generalCampaign: (GeneralCampaign);
+    /**
+     * 销售渠道 ID
+     */
+    deviceSellerId: string;
+    /**
+     * 制造商 ID
+     */
+    deviceMfrId: string;
+    /**
+     * 批次
+     */
+    week: string;
+    /**
+     * 卡号
+     */
+    code: string;
+    /**
+     * 促销有效期
+     */
+    expireAt: Date;
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
+    /**
+     * 使用时间
+     */
+    useAt?: Date;
+    /**
+     * 用户 ID
+     */
+    uid?: string;
+    /**
+     * 用户 scope
+     */
+    userScope?: string;
+    /**
+     * 订单
+     */
+    orders?: Array<Order>;
+    /**
+     * 批量生成 Id
+     */
+    genRecordId?: string;
+    /**
+     * 订阅 ID
+     */
+    subscription?: (Subscription);
 };
 
 export type H201TriggerWebsite = {
@@ -5076,6 +5194,41 @@ export type UpdateGeneralCampaignDto = {
     expireAt?: Date;
     quantity?: number;
     planId?: string;
+};
+
+export type UpdateGiftCardDto = {
+    /**
+     * 是否启用
+     */
+    isActive?: boolean;
+    /**
+     * 促销Id
+     */
+    generalCampaignId?: string;
+    /**
+     * 促销有效期
+     */
+    expireAt?: Date;
+    /**
+     * 卡号
+     */
+    code?: string;
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
+    /**
+     * 销售渠道 ID
+     */
+    deviceSellerId?: string;
+    /**
+     * 制造商 ID
+     */
+    deviceMfrId?: string;
+    /**
+     * 批次
+     */
+    week?: string;
 };
 
 export type UpdateInvitationDto = {
@@ -13696,6 +13849,215 @@ export type DeleteGeneralCampaignResponse = (void);
 
 export type DeleteGeneralCampaignError = unknown;
 
+export type CreateGiftCardData = {
+    body: CreateGiftCardDto;
+};
+
+export type CreateGiftCardResponse = (GiftCard);
+
+export type CreateGiftCardError = unknown;
+
+export type ListGiftCardsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 卡号
+         */
+        code?: string;
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 制造商 ID
+         */
+        deviceMfrId?: string;
+        /**
+         * 销售渠道 ID
+         */
+        deviceSellerId?: string;
+        /**
+         * 促销有效期 大于该时间
+         */
+        expireAt_gt?: Date;
+        /**
+         * 促销有效期 大于等于该时间
+         */
+        expireAt_gte?: Date;
+        /**
+         * 促销有效期 小于该时间
+         */
+        expireAt_lt?: Date;
+        /**
+         * 促销有效期 小于等于该时间
+         */
+        expireAt_lte?: Date;
+        /**
+         * 促销Id
+         */
+        generalCampaignId?: string;
+        /**
+         * 批量生成 Id
+         */
+        genRecordId?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 是否启用
+         */
+        isActive?: boolean;
+        /**
+         * 订单 ID
+         */
+        orderId?: string;
+        /**
+         * 标签
+         */
+        tags?: Array<(string)>;
+        /**
+         * 用户 ID
+         */
+        uid?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+        /**
+         * 使用时间 大于该时间
+         */
+        useAt_gt?: Date;
+        /**
+         * 使用时间 大于等于该时间
+         */
+        useAt_gte?: Date;
+        /**
+         * 使用时间 小于该时间
+         */
+        useAt_lt?: Date;
+        /**
+         * 使用时间 小于等于该时间
+         */
+        useAt_lte?: Date;
+        /**
+         * 用户 scope
+         */
+        userScope?: string;
+        /**
+         * 批次
+         */
+        week?: string;
+    };
+};
+
+export type ListGiftCardsResponse = (Array<GiftCard>);
+
+export type ListGiftCardsError = unknown;
+
+export type SuggestGiftCardTagsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+    };
+};
+
+export type SuggestGiftCardTagsResponse = (Array<(string)>);
+
+export type SuggestGiftCardTagsError = unknown;
+
+export type GetGiftCardData = {
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type GetGiftCardResponse = (GiftCard);
+
+export type GetGiftCardError = unknown;
+
+export type UpdateGiftCardData = {
+    body: UpdateGiftCardDto;
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type UpdateGiftCardResponse = (GiftCard);
+
+export type UpdateGiftCardError = unknown;
+
+export type DeleteGiftCardData = {
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type DeleteGiftCardResponse = (void);
+
+export type DeleteGiftCardError = unknown;
+
+export type RestoreGiftCardData = {
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type RestoreGiftCardResponse = (GiftCard | {
+    [key: string]: unknown;
+});
+
+export type RestoreGiftCardError = unknown;
+
 export type CreateAchievementTypeResponseTransformer = (data: any) => Promise<CreateAchievementTypeResponse>;
 
 export type AchievementTypeModelResponseTransformer = (data: any) => AchievementType;
@@ -16000,5 +16362,59 @@ export type UpdateGeneralCampaignResponseTransformer = (data: any) => Promise<Up
 
 export const UpdateGeneralCampaignResponseTransformer: UpdateGeneralCampaignResponseTransformer = async (data) => {
     GeneralCampaignModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateGiftCardResponseTransformer = (data: any) => Promise<CreateGiftCardResponse>;
+
+export type GiftCardModelResponseTransformer = (data: any) => GiftCard;
+
+export const GiftCardModelResponseTransformer: GiftCardModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.deleteAt) {
+        data.deleteAt = new Date(data.deleteAt);
+    }
+    if (data?.expireAt) {
+        data.expireAt = new Date(data.expireAt);
+    }
+    if (data?.useAt) {
+        data.useAt = new Date(data.useAt);
+    }
+    if (Array.isArray(data?.orders)) {
+        data.orders.forEach(OrderModelResponseTransformer);
+    }
+    return data;
+};
+
+export const CreateGiftCardResponseTransformer: CreateGiftCardResponseTransformer = async (data) => {
+    GiftCardModelResponseTransformer(data);
+    return data;
+};
+
+export type ListGiftCardsResponseTransformer = (data: any) => Promise<ListGiftCardsResponse>;
+
+export const ListGiftCardsResponseTransformer: ListGiftCardsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(GiftCardModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetGiftCardResponseTransformer = (data: any) => Promise<GetGiftCardResponse>;
+
+export const GetGiftCardResponseTransformer: GetGiftCardResponseTransformer = async (data) => {
+    GiftCardModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateGiftCardResponseTransformer = (data: any) => Promise<UpdateGiftCardResponse>;
+
+export const UpdateGiftCardResponseTransformer: UpdateGiftCardResponseTransformer = async (data) => {
+    GiftCardModelResponseTransformer(data);
     return data;
 };
