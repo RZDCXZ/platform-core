@@ -95,7 +95,8 @@ export const useStockItemColumns = () => {
         enableSorting: true,
       },
     ),
-    columnHelper.accessor("activateIp", {
+    columnHelper.accessor((row) => row.gear?.firstSeenIp, {
+      id: "activateIp",
       header: "激活 IP",
     }),
     columnHelper.accessor((row) => row.salesOrderNo?.join(","), {

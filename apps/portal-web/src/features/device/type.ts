@@ -1,3 +1,4 @@
+import type { Gear } from "@/features/gear";
 import type { Reseller } from "@/features/reseller";
 import type { StockTxn, StockTxnOutboundType } from "@/features/stock";
 
@@ -54,6 +55,7 @@ export interface Device {
   stockState?: StockState;
   statusUpdateAt?: Date;
   salesOrderNo?: string[];
+  gear?: Gear;
   id: string;
   createAt?: Date;
   updateAt?: Date;
