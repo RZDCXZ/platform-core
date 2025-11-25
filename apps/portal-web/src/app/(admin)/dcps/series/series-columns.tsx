@@ -45,7 +45,7 @@ export const useSeriesColumns = () => {
 
           {
             type: "button",
-            label: "详细信息",
+            label: "查看",
             icon: Eye,
             permissions: routes.apps.dcps.series.show.permission,
             handler: showDeviceSeriesDetail,

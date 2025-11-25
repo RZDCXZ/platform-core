@@ -105,7 +105,7 @@ export const useAudioTrackColumns = () => {
         const actions: TableAction<AudioTrack>[] = [
           {
             type: "button",
-            label: "详情",
+            label: "查看",
             icon: Eye,
             handler: (data) => setSelectedAudioTrack(data),
           },

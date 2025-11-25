@@ -144,30 +144,27 @@ export const useDeviceGiftCardColumns = () => {
         />
       ),
     }),
-    columnHelper.accessor(
-      (row) => (row.expireAt ? ymdhms(row.expireAt) : ""),
-      {
-        id: "expireAt",
-        header: "兑换截止时间",
-        meta: { inlineEditing: true },
-        size: 210,
-        cell: ({ cell, row, table }) => (
-          <EditableCellDatePicker
-            columnId="expireAt"
-            rowIndex={row.index}
-            schema={editDeviceGiftCardSchema.shape.expireAt}
-            table={table}
-            updateField={handleUpdate}
-            value={cell.getValue()}
-            editorProps={{
-              allowClear: false,
-              placeholder: "请选择时间",
-              showTime: true,
-            }}
-          />
-        ),
-      },
-    ),
+    columnHelper.accessor((row) => (row.expireAt ? ymdhms(row.expireAt) : ""), {
+      id: "expireAt",
+      header: "兑换截止时间",
+      meta: { inlineEditing: true },
+      size: 210,
+      cell: ({ cell, row, table }) => (
+        <EditableCellDatePicker
+          columnId="expireAt"
+          rowIndex={row.index}
+          schema={editDeviceGiftCardSchema.shape.expireAt}
+          table={table}
+          updateField={handleUpdate}
+          value={cell.getValue()}
+          editorProps={{
+            allowClear: false,
+            placeholder: "请选择时间",
+            showTime: true,
+          }}
+        />
+      ),
+    }),
     columnHelper.accessor((row) => row.tags?.join(", ") || "", {
       id: "tags",
       header: "标签",
@@ -226,7 +223,7 @@ export const useDeviceGiftCardColumns = () => {
           },
           {
             type: "button",
-            label: "详细信息",
+            label: "查看",
             icon: Eye,
             permissions: [permissions.rcm.deviceGiftCard.view],
             handler: showDeviceGiftCardDetail,

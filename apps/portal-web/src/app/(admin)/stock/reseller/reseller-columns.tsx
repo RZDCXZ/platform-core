@@ -121,7 +121,7 @@ export const useResellerColumns = () => {
         const actions: TableAction<Reseller>[] = [
           {
             type: "button",
-            label: "详细信息",
+            label: "查看",
             icon: Eye,
             handler: () => showResellerDetail(row.original),
             permissions: routes.apps.stock.reseller.show.permissions,

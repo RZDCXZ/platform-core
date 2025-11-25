@@ -72,9 +72,7 @@ export const useChatTopicColumns = () => {
       header: "聊天主题头像",
       cell: ({ row }) =>
         row.original.avatarUrl ? (
-          <FileThumbnail
-            fileUrl={row.original.avatarUrl}
-          />
+          <FileThumbnail fileUrl={row.original.avatarUrl} />
         ) : null,
     }),
     columnHelper.accessor("coverImageUrl", {
@@ -98,7 +96,7 @@ export const useChatTopicColumns = () => {
         const actions: TableAction<ChatTopicWithAccessPolicy>[] = [
           {
             type: "button",
-            label: "详细信息",
+            label: "查看",
             icon: Eye,
             permissions: routes.apps.cdcc.chatTopics.permissions,
             handler: showChatTopicDetail,

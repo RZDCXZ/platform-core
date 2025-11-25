@@ -109,9 +109,7 @@ export const useMessageColumns = () => {
                   routes.apps.mpm.message.appPushEdit.path(message.id),
                 );
               } else if (firstChannelType === "INBOX") {
-                router.push(
-                  routes.apps.mpm.message.inboxEdit.path(message.id),
-                );
+                router.push(routes.apps.mpm.message.inboxEdit.path(message.id));
               }
             },
           });
@@ -119,7 +117,7 @@ export const useMessageColumns = () => {
 
         actions.push({
           type: "button",
-          label: "详细信息",
+          label: "查看",
           icon: Eye,
           permissions: [permissions.mpm.message.view],
           handler: () => {
@@ -129,9 +127,7 @@ export const useMessageColumns = () => {
                 routes.apps.mpm.message.appPushDetail.path(message.id),
               );
             } else if (firstChannelType === "INBOX") {
-              router.push(
-                routes.apps.mpm.message.inboxDetail.path(message.id),
-              );
+              router.push(routes.apps.mpm.message.inboxDetail.path(message.id));
             }
           },
         });
