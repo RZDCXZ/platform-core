@@ -34,6 +34,13 @@ export const rcmPermissions = {
     create: "rcm:figurineCardGenRecord:create",
     export: "rcm:figurineCardGenRecord:export",
   },
+  generalCampaign: {
+    view: "rcm:generalCampaign:view",
+    create: "rcm:generalCampaign:create",
+    edit: "rcm:generalCampaign:edit",
+    delete: "rcm:generalCampaign:delete",
+    export: "rcm:generalCampaign:export",
+  },
 };
 
 export const rcmPermissionRoles = {
@@ -75,9 +82,7 @@ export const rcmPermissionRoles = {
     "pt:hvv.rcm:editor",
     "pt:hvv.rcm:viewer",
   ],
-  [rcmPermissions.dgcGenRecord.create]: [
-    "pt:hvv.rcm:admin",
-  ],
+  [rcmPermissions.dgcGenRecord.create]: ["pt:hvv.rcm:admin"],
   [rcmPermissions.dgcGenRecord.export]: [
     "pt:hvv.rcm:admin",
     "pt:hvv.rcm:editor",
@@ -89,10 +94,7 @@ export const rcmPermissionRoles = {
     "pt:hvv.rcm:viewer",
   ],
   [rcmPermissions.figurineCard.create]: ["pt:hvv.rcm:admin"],
-  [rcmPermissions.figurineCard.edit]: [
-    "pt:hvv.rcm:admin",
-    "pt:hvv.rcm:editor",
-  ],
+  [rcmPermissions.figurineCard.edit]: ["pt:hvv.rcm:admin", "pt:hvv.rcm:editor"],
   [rcmPermissions.figurineCard.delete]: ["pt:hvv.rcm:admin"],
   [rcmPermissions.figurineCard.export]: [
     "pt:hvv.rcm:admin",
@@ -105,10 +107,24 @@ export const rcmPermissionRoles = {
     "pt:hvv.rcm:editor",
     "pt:hvv.rcm:viewer",
   ],
-  [rcmPermissions.figurineCardGenRecord.create]: [
-    "pt:hvv.rcm:admin",
-  ],
+  [rcmPermissions.figurineCardGenRecord.create]: ["pt:hvv.rcm:admin"],
   [rcmPermissions.figurineCardGenRecord.export]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+  [rcmPermissions.generalCampaign.view]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+  [rcmPermissions.generalCampaign.create]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.generalCampaign.edit]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+  ],
+  [rcmPermissions.generalCampaign.delete]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.generalCampaign.export]: [
     "pt:hvv.rcm:admin",
     "pt:hvv.rcm:editor",
     "pt:hvv.rcm:viewer",
@@ -123,7 +139,7 @@ export const rcmRoutes = {
       rcmPermissions.deviceGiftCard.view,
       rcmPermissions.dgcGenRecord.view,
       rcmPermissions.figurineCard.view,
-      rcmPermissions.figurineCardGenRecord.view
+      rcmPermissions.figurineCardGenRecord.view,
     ],
   },
   campaign: {
@@ -145,5 +161,9 @@ export const rcmRoutes = {
   figurineCardGenRecord: {
     path: "/rcm/figurine-card-gen-record",
     permissions: [rcmPermissions.figurineCardGenRecord.view],
+  },
+  generalCampaign: {
+    path: "/rcm/general-campaign",
+    permissions: [rcmPermissions.generalCampaign.view],
   },
 };

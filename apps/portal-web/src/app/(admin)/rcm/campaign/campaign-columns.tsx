@@ -18,7 +18,11 @@ import { usePermission } from "@/hooks/use-permission";
 import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
-import { deleteCampaignAction, listDeviceGiftCardByCampaignId, updateCampaignAction } from "./action";
+import {
+  deleteCampaignAction,
+  listDeviceGiftCardByCampaignId,
+  updateCampaignAction,
+} from "./action";
 import { editCampaignSchema } from "./schema";
 import { useCampaign } from "./use-campaign";
 
@@ -66,11 +70,8 @@ export const useCampaignColumns = () => {
     [confirm, toaster],
   );
 
-    const handleUpdate = useCallback(async (
-      campaignId: string,
-      columnId: string,
-      value: unknown,
-    ) => {
+  const handleUpdate = useCallback(
+    async (campaignId: string, columnId: string, value: unknown) => {
       try {
         const response = await updateCampaignAction(campaignId, {
           [columnId]: value,
@@ -83,7 +84,9 @@ export const useCampaignColumns = () => {
       } catch {
         toaster.error("更新失败，请重试");
       }
-    }, [toaster]);
+    },
+    [toaster],
+  );
 
   const columns = useMemo(
     () => [
@@ -179,6 +182,7 @@ export const useCampaignColumns = () => {
       columnHelper.accessor((row) => row.freePlan.quantity, {
         id: "quantity",
         header: "数量",
+        size: 120,
         meta: { inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellInput
@@ -190,6 +194,7 @@ export const useCampaignColumns = () => {
               handleUpdate(row.original.id, columnId, Number(value))
             }
             value={row.original.freePlan.quantity}
+            editorProps={{ classNames: { wrapper: "w-[120px]" } }}
             onlyNumber
           />
         ),
