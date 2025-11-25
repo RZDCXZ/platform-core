@@ -7,6 +7,7 @@ export interface ProductMediaAssets {
   portrait?: MediaAssets;
   portraitAlt?: MediaAssets;
   pairing?: MediaAssets;
+  description?: MediaAssets;
 }
 
 export interface Product {

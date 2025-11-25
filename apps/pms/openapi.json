@@ -1,5 +1,5 @@
 {
-  "hash": "aa2139ee809fd37c2342b07152d436bb86be31235ff9a249a0d78f10ee58249c",
+  "hash": "aae1c0608221e5f1f719b88e14e3024de221da7d6db03ced021fc0dec443a4f4",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -11274,6 +11274,14 @@
           },
           "pairing": {
             "description": "配对",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MediaAssets"
+              }
+            ]
+          },
+          "description": {
+            "description": "产品说明",
             "allOf": [
               {
                 "$ref": "#/components/schemas/MediaAssets"

@@ -39,6 +39,7 @@ export enum PresetLabelKey {
   PRODUCT_FRONT_VIEW = "ProductFrontView",
   PRODUCT_ANGLE_VIEW = "ProductAngleView",
   PRODUCT_PAIRING_VIDEO = "ProductPairingVideo",
+  PRODUCT_DESCRIPTION = "ProductDescription",
   // Character related labels
   CHARACTER_AD_AVATAR = "CharacterAdAvatar",
   CHARACTER_BACKGROUND = "CharacterBackground",
@@ -58,7 +59,6 @@ export enum PresetLabelKey {
   FIGURINE_COVER = "FigurineCover",
   FIGURINE_AVATAR = "FigurineAvatar",
 }
-
 export const presetLabels: {
   key: PresetLabelKey;
   name: string;
@@ -154,6 +154,12 @@ export const presetLabels: {
     name: "产品配对视频",
     key: PresetLabelKey.PRODUCT_PAIRING_VIDEO,
     description: "产品配对视频",
+    color: "#8c8c8c",
+  },
+  {
+    name: "产品说明",
+    key: PresetLabelKey.PRODUCT_DESCRIPTION,
+    description: "产品说明多媒体资源",
     color: "#8c8c8c",
   },
   // Character related labels

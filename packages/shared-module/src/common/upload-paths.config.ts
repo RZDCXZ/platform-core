@@ -188,6 +188,7 @@ export const uploadPaths = {
       portrait: (id?: string): string => createPathFromTemplate("/prd/${id}/ma/pt", { id }),
       portraitAlt: (id?: string): string => createPathFromTemplate("/prd/${id}/ma/palt", { id }),
       pairing: (id?: string): string => createPathFromTemplate("/prd/${id}/ma/pair", { id }),
+      description: (id?: string): string => createPathFromTemplate("/prd/${id}/ma/desc", { id }),
     }
   },
   /**
