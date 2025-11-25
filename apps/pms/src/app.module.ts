@@ -30,6 +30,7 @@ import { LeadsModule } from "./leads";
 import { MarkdownContentModule } from "./markdown-content";
 import { MaterialModule } from "./material/material.module";
 import { MIITLicenseModule } from "./miit-license";
+import { MongoIndexModule } from "./mongo-index";
 import { PortalClientModule } from "./portal-client";
 import { ProductModule } from "./product/product.module";
 import { RedisModule } from "./redis";
@@ -85,6 +86,7 @@ import { WebsiteContentModule } from "./website-content";
     DataAggregationModule,
     PortalClientModule,
     SupplierModule,
+    MongoIndexModule,
   ],
   controllers: [HelloController],
   providers: [

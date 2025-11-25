@@ -23,6 +23,7 @@ import { EmailModule } from "./email";
 import { HelloController } from "./hello.controller";
 import { InitModule } from "./init";
 import { MeModule } from "./me";
+import { MongoIndexModule } from "./mongo-index";
 import { NamespaceModule } from "./namespace";
 import { PushClientModule } from "./push-client";
 import { RedisModule } from "./redis";
@@ -68,6 +69,7 @@ import { UserModule } from "./user";
     InitModule,
     MeModule,
     PushClientModule,
+    MongoIndexModule,
   ],
   controllers: [HelloController],
   providers: [

@@ -22,6 +22,7 @@ import { DeviceModule } from "./device/device.module";
 import { HelloController } from "./hello.controller";
 import { LoadMessageMiddleware } from "./message/message-load.middleware";
 import { MessageModule } from "./message/message.module";
+import { MongoIndexModule } from "./mongo-index";
 import { LoadProjectMiddleware } from "./project/project-load.middleware";
 import { ProjectModule } from "./project/project.module";
 import { LoadProviderMiddleware } from "./provider/provider-load.middleware";
@@ -67,6 +68,7 @@ import { SMSTemplateModule } from "./sms-template/sms-template.module";
     MessageModule,
     DeliveryRecordModule,
     DeviceModule,
+    MongoIndexModule,
   ],
   controllers: [HelloController],
   providers: [
