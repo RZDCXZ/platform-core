@@ -60,6 +60,7 @@ export const useResourcePolicyColumns = () => {
           resourcePolicy?.reseller?.name ||
           resourcePolicy?.deviceSeller?.sellerName ||
           resourcePolicy?.deviceMfr?.mfrName ||
+          resourcePolicy?.deviceGenRecord?.mfrWeek ||
           "--",
       );
       await confirm({
@@ -121,6 +122,7 @@ export const useResourcePolicyColumns = () => {
           reseller,
           deviceSeller,
           deviceMfr,
+          deviceGenRecord,
         } = row.original;
         const resourceName = String(
           character?.name ||
@@ -129,6 +131,7 @@ export const useResourcePolicyColumns = () => {
             reseller?.name ||
             deviceSeller?.sellerName ||
             deviceMfr?.mfrName ||
+            deviceGenRecord?.mfrWeek ||
             "--",
         );
         const resourceId = resource ? `(${resource})` : "--";

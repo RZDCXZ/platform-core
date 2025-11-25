@@ -7,6 +7,7 @@ import {
   listDeviceSeries,
   listProducts,
   listReseller,
+  listDeviceGenRecords,
 } from "@haivivi/pms-sdk-ts-fetch";
 import {
   createResourcePolicy,
@@ -29,6 +30,7 @@ const resourcePolicyResourceTypeUiList = [
   { value: "CHARACTER", text: "角色" },
   { value: "DEVICE_SELLER", text: "销售渠道" },
   { value: "DEVICE_MFR", text: "制造商" },
+  { value: "DEVICE_GEN_RECORD", text: "生产批次" },
 ];
 
 const toResourcePolicyResourceTypeText = (
@@ -49,6 +51,9 @@ export const cookResourcePolicy = async (count: number = 100) => {
   const { data: partners } = await listPartner({
     query: { _limit: 100 },
   });
+  const deviceGenRecords = (
+    await listDeviceGenRecords({ query: { _limit: 100 } })
+  ).data;
 
   const uniqueKeys = new Set<string>();
   const resourcePolicyDtos: CreateResourcePolicyDto[] = [];
@@ -67,6 +72,7 @@ export const cookResourcePolicy = async (count: number = 100) => {
         "CHARACTER",
         "DEVICE_SELLER",
         "DEVICE_MFR",
+        "DEVICE_GEN_RECORD",
       ],
     );
     if (resourceType === "CHARACTER") {
@@ -81,6 +87,8 @@ export const cookResourcePolicy = async (count: number = 100) => {
       resource = faker.helpers.arrayElement(deviceSellers).id;
     } else if (resourceType === "DEVICE_MFR") {
       resource = faker.helpers.arrayElement(deviceMfrs).id;
+    } else if (resourceType === "DEVICE_GEN_RECORD") {
+      resource = faker.helpers.arrayElement(deviceGenRecords).id;
     }
 
     let scope: string | undefined;

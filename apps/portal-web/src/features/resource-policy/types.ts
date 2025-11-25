@@ -5,6 +5,7 @@ import type {
   Reseller,
   DeviceSeller,
   DeviceMfr,
+  DeviceGenRecord,
 } from "@haivivi/pms-sdk-ts-fetch";
 import type {
   CreateResourcePolicyDto,
@@ -13,7 +14,14 @@ import type {
   UpdateResourcePolicyDto,
 } from "@haivivi/portal-sdk-ts-fetch";
 
-type ResourcePolicyResourceType = "DEVICE_SERIES" | "PRODUCT" | "RESELLER" | "CHARACTER" | "DEVICE_SELLER" | "DEVICE_MFR" | "DEVICE_GEN_RECORD";
+type ResourcePolicyResourceType =
+  | "DEVICE_SERIES"
+  | "PRODUCT"
+  | "RESELLER"
+  | "CHARACTER"
+  | "DEVICE_SELLER"
+  | "DEVICE_MFR"
+  | "DEVICE_GEN_RECORD";
 type ResourcePolicyScopeLevel = "PARTNER";
 
 type ListResourcePolicyQuery = Partial<
@@ -51,6 +59,7 @@ export interface ResourcePolicyPopulateFields {
   reseller?: Reseller | PopulateObject;
   deviceSeller?: DeviceSeller | PopulateObject;
   deviceMfr?: DeviceMfr | PopulateObject;
+  deviceGenRecord?: DeviceGenRecord | PopulateObject;
 }
 
 interface ResourcePolicy extends ResourcePolicyPopulateFields {

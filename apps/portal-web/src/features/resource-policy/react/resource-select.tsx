@@ -23,6 +23,8 @@ import {
 } from "@/components/ui/form";
 import { listCharacters } from "@/features/character/service";
 import { type Character } from "@/features/character/types";
+import { listDeviceGenRecords } from "@/features/device-gen-record/service";
+import { DeviceGenRecord } from "@/features/device-gen-record/types";
 import { listDeviceMfrs } from "@/features/device-mfr/service";
 import { type DeviceMfr } from "@/features/device-mfr/types";
 import { listDeviceSellers } from "@/features/device-seller/service";
@@ -67,7 +69,7 @@ type ResourceTypeOption = {
   label: string;
 };
 
-const resourceConfig: Omit<Partial<ResourceConfigType>, "DEVICE_GEN_RECORD"> = {
+const resourceConfig: Partial<ResourceConfigType> = {
   DEVICE_SERIES: {
     fetchFn: listDeviceSeries,
     transform: (item: DeviceSeries) => ({
@@ -110,6 +112,13 @@ const resourceConfig: Omit<Partial<ResourceConfigType>, "DEVICE_GEN_RECORD"> = {
       name: item.mfrName,
     }),
   },
+  DEVICE_GEN_RECORD: {
+    fetchFn: listDeviceGenRecords,
+    transform: (item: DeviceGenRecord) => ({
+      id: item.id,
+      name: item.mfrWeek,
+    }),
+  },
 };
 
 const resourceTypeOptions: ResourceTypeOption[] = [
@@ -119,6 +128,7 @@ const resourceTypeOptions: ResourceTypeOption[] = [
   { value: "CHARACTER", label: "角色" },
   { value: "DEVICE_SELLER", label: "销售渠道" },
   { value: "DEVICE_MFR", label: "制造商" },
+  { value: "DEVICE_GEN_RECORD", label: "生产批次" },
 ];
 
 interface ResourceSelectValue {
@@ -133,7 +143,7 @@ interface ResourceSelectProps
 }
 
 // Custom hook for fetching resource options
-function useResourceOptions(resourceType?: Omit<ResourcePolicyResourceType, "DEVICE_GEN_RECORD">) {
+function useResourceOptions(resourceType?: ResourcePolicyResourceType) {
   const [resources, setResources] = useState<ResourceOption[]>([]);
   const [loading, setLoading] = useState(false);
   const toast = useToast();
@@ -143,11 +153,11 @@ function useResourceOptions(resourceType?: Omit<ResourcePolicyResourceType, "DEV
       setResources([]);
       return;
     }
-
     const fetchResources = async () => {
       setLoading(true);
       try {
-        const config = resourceConfig[resourceType as keyof typeof resourceConfig];
+        const config =
+          resourceConfig[resourceType as keyof typeof resourceConfig];
         if (!config) {
           throw new Error(`Unsupported resource type: ${resourceType}`);
         }
@@ -175,7 +185,7 @@ function useResourceOptions(resourceType?: Omit<ResourcePolicyResourceType, "DEV
 
 // 资源下拉框组件
 interface ResourceDropdownProps {
-  resourceType?:  Omit<ResourcePolicyResourceType, "DEVICE_GEN_RECORD">;
+  resourceType?: ResourcePolicyResourceType;
   value?: string;
   onChange?: (value: string) => void;
 }
@@ -306,16 +316,19 @@ export function FormResourceSelect<T extends FieldValues>({
   });
 
   return (
-    <FormItem className="w-full gap-0 ">
+    <FormItem className="w-full gap-0">
       {label ? (
         <FormLabel className="text-foreground/60 text-sm font-normal">
           {label}
         </FormLabel>
       ) : null}
       <FormControl>
-        <div className={cn("flex w-full min-w-0 flex-row items-center gap-2",
-          containerClassName,
-        )}>
+        <div
+          className={cn(
+            "flex w-full min-w-0 flex-row items-center gap-2",
+            containerClassName,
+          )}
+        >
           <FormField
             name={resourceTypeField}
             control={control}
