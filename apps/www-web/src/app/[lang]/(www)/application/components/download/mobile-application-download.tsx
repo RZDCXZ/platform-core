@@ -93,7 +93,7 @@ export function ApplicationDownloadMobile({
         <div className="h-4 shrink-0" />
         {lang === LANGUAGES.EN ? (
           <div className="text-nowrap text-center text-sm leading-5">
-            <p>Through the Haivivi Pal app,</p>
+            <p>Through the Haivivi app,</p>
             <p>Users can switch roles</p>
             <p>to give the doll a variety of personalities;</p>
             <p>users can also view reports to stay updated</p>
@@ -101,7 +101,7 @@ export function ApplicationDownloadMobile({
           </div>
         ) : (
           <div className="text-nowrap text-center text-base font-normal leading-6">
-            <p>通过 Haivivi Pal 应用程序</p>
+            <p>通过 Haivivi 应用程序</p>
             <p>用户可以通过切换角色，赋予玩偶百变性格；</p>
             <p>支持个性化自定义角色，输入对话预期，让体验更有趣；</p>
             <p>查看对话日志，随时了解对话主题及情绪变化。</p>
