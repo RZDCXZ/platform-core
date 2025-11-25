@@ -1,13 +1,17 @@
 "use client";
 
+import { useCallback, useState } from "react";
+
 import { ControlledDataTable } from "@/components/data-table";
 import { Card, CardContent } from "@/components/ui/card";
+import type { Album } from "@/features/album";
 import { stringToSortingState } from "@/helpers/search";
 import { usePermission } from "@/hooks/use-permission";
 import { permissions } from "@/lib/route";
 
 import { useAlbumColumns } from "./album-columns";
 import { AlbumTableToolbar } from "./album-table-toolbar";
+import { AudioTrackView } from "./components/audio-track-view";
 import { useAlbum } from "./use-album";
 
 export function AlbumTable() {
@@ -26,7 +30,20 @@ export function AlbumTable() {
     total,
   } = useAlbum();
 
-  const { columns, columnVisibility } = useAlbumColumns();
+  // 弹窗状态管理
+  const [viewingAlbum, setViewingAlbum] = useState<Album | null>(null);
+
+  const handleAudioTrackView = useCallback((album: Album) => {
+    setViewingAlbum(album);
+  }, []);
+
+  const handleAudioTrackClose = useCallback(() => {
+    setViewingAlbum(null);
+  }, []);
+
+  const { columns, columnVisibility } = useAlbumColumns({
+    onAudioTrackView: handleAudioTrackView,
+  });
 
   return (
     <>
@@ -51,6 +68,17 @@ export function AlbumTable() {
           </div>
         </CardContent>
       </Card>
+      {viewingAlbum && (
+        <AudioTrackView
+          open={!!viewingAlbum}
+          onOpenChange={(open) => {
+            if (!open) {
+              handleAudioTrackClose();
+            }
+          }}
+          albumId={viewingAlbum.id}
+        />
+      )}
     </>
   );
 }

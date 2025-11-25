@@ -2,6 +2,8 @@
 
 import { pal } from "src/lib/sdk";
 
+import { toAudioTrack } from "@/features/audio-track";
+import type { AudioTrack } from "@/features/audio-track/type";
 import { IResponsePaginated } from "@/types/actions";
 
 import { toAlbum } from "./dto";
@@ -38,4 +40,15 @@ export async function updateAlbum(
     body: dto,
   });
   return toAlbum(res.data);
+}
+
+export async function listAlbumTracks(
+  albumId: string,
+  query?: { _limit?: number; _offset?: number; _count?: boolean },
+): Promise<AudioTrack[]> {
+  const res = await pal.listAlbumTracks({
+    path: { albumId },
+    query,
+  });
+  return res.data.map(toAudioTrack);
 }

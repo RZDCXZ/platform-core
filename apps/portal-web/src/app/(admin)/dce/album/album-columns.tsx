@@ -12,6 +12,7 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import { EditableCellCustomContent } from "@/components/data-table/editable-cells/editable-cell-custom-content";
 import { EditableCellMediaAsset } from "@/components/data-table/editable-cells/editable-cell-media-asset";
 import { MediaAssetField } from "@/components/reource-uploader/media-asset/types";
 import type { Album } from "@/features/album";
@@ -26,7 +27,11 @@ import { useAlbum } from "./use-album";
 
 const columnHelper = createColumnHelper<Album>();
 
-export const useAlbumColumns = () => {
+export const useAlbumColumns = ({
+  onAudioTrackView,
+}: {
+  onAudioTrackView: (album: Album) => void;
+}) => {
   const { currentTab } = useAlbum();
   const toaster = useToast();
   const { hasPermission: canEdit } = usePermission({
@@ -136,6 +141,18 @@ export const useAlbumColumns = () => {
         ),
       }),
       columnHelper.display({
+        id: "audio-track",
+        header: "歌单管理",
+        meta: { tabs: ["base-info"] },
+        cell: ({ row, table }) => (
+          <EditableCellCustomContent
+            table={table}
+            hideEdit={true}
+            onView={() => onAudioTrackView(row.original)}
+          />
+        ),
+      }),
+      columnHelper.display({
         id: "actions",
         header: "操作",
         meta: { fixed: "right", tabs: ["base-info"] },
@@ -154,7 +171,7 @@ export const useAlbumColumns = () => {
         },
       }),
     ],
-    [canEdit, handleUpdateAlbum],
+    [canEdit, handleUpdateAlbum, onAudioTrackView],
   );
 
   const columnVisibility = useMemo(() => {
