@@ -3,6 +3,7 @@ import { pal, auth, aiot, pms } from "@/lib/sdk";
 import type { IResponsePaginated } from "@/types/actions";
 
 import { toAccessPolicy } from "./dto";
+import { Album } from "../album";
 import { Character } from "../character";
 import { DeviceSeries } from "../device-series";
 import { Gear } from "../gear";
@@ -54,6 +55,7 @@ export async function listAccessPolicies(
   let virtualDevices: VirtualDeviceWithChar[] = [];
   let deviceSeries: DeviceSeries[] = [];
   let scopeCharacters: Character[] = [];
+  let scopeAlbums: Album[] = [];
 
   if (scopePopulate) {
     // 提取不同 scopeLevel 的 scope ID
@@ -96,6 +98,13 @@ export async function listAccessPolicies(
       new Set(
         res.data
           .filter((policy) => policy.scopeLevel === "CHARACTER")
+          .map((policy) => policy.scope),
+      ),
+    );
+    const scopeAlbumIds = Array.from(
+      new Set(
+        res.data
+          .filter((policy) => policy.scopeLevel === "ALBUM")
           .map((policy) => policy.scope),
       ),
     );
@@ -161,6 +170,16 @@ export async function listAccessPolicies(
       });
       scopeCharacters = scopeCharacterRes.data;
     }
+
+    if (scopeAlbumIds.length > 0) {
+      const scopeAlbumsRes = await pal.listAlbums({
+        query: {
+          id: scopeAlbumIds,
+          _limit: scopeAlbumIds.length,
+        },
+      });
+      scopeAlbums = scopeAlbumsRes.data;
+    }
   }
   // 3. 填充各种范围信息到访问策略数据中
   const result = res.data.map((policy) => ({
@@ -191,6 +210,10 @@ export async function listAccessPolicies(
     scopeCharacter:
       scopePopulate && policy.scopeLevel === "CHARACTER"
         ? scopeCharacters.find((c) => c.id === policy.scope)
+        : undefined,
+    scopeAlbum:
+      scopePopulate && policy.scopeLevel === "ALBUM"
+        ? scopeAlbums.find((album) => album.id === policy.scope)
         : undefined,
   }));
 

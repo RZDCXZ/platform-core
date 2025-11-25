@@ -20,6 +20,8 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { settings } from "@/config/settings";
+import { Album } from "@/features/album";
+import { listAlbums } from "@/features/album/service";
 import { Character } from "@/features/character";
 import { listCharacters } from "@/features/character/service";
 import { DeviceSeries } from "@/features/device-series";
@@ -47,6 +49,7 @@ const scopeLevelOptions: { label: string; value: ApScopeLevel }[] = [
   { label: "设备", value: "DEVICE" },
   { label: "设备系列", value: "DEVICE_SERIES_CODE" },
   { label: "角色", value: "CHARACTER" },
+  { label: "专辑", value: "ALBUM" },
 ];
 
 type ScopeQuery = {
@@ -188,6 +191,24 @@ const scopeConfig: ScopeConfigType = {
     transform: (s: Namespace) => ({
       value: s.ns,
       label: `${s.name ?? s.ns ?? "域名"} (${s.id})`,
+    }),
+  },
+  ALBUM: {
+    fetchFn: async (q) => {
+      const { search, ...rest } = q;
+      const query: Record<string, unknown> = { ...rest };
+      if (search) {
+        if (isMongoId(search)) {
+          query.id = [search.trim()];
+        } else {
+          query.title_like = search;
+        }
+      }
+      return listAlbums(query);
+    },
+    transform: (album: Album) => ({
+      value: album.id,
+      label: `${album.title} (${album.id})`,
     }),
   },
 };

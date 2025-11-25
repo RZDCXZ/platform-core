@@ -18,6 +18,10 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { Album } from "@/features/album";
+import { listAlbums } from "@/features/album/service";
+import { AudioTrack } from "@/features/audio-track";
+import { listAudioTrack } from "@/features/audio-track/service";
 import { Character } from "@/features/character";
 import { listCharacters } from "@/features/character/service";
 import { ChatTopic } from "@/features/chat-topics";
@@ -149,6 +153,42 @@ const resourceConfig: ResourceConfigType = {
       label: `${item.title} (${item.id})`,
     }),
   },
+  ALBUM: {
+    fetchFn: async (q) => {
+      const { search, ...rest } = q;
+      const query: Record<string, unknown> = { ...rest };
+      if (search) {
+        if (isMongoId(search)) {
+          query.id = [search.trim()];
+        } else {
+          query.title_like = search;
+        }
+      }
+      return listAlbums(query);
+    },
+    transform: (item: Album) => ({
+      value: item.id,
+      label: `${item.title} (${item.id})`,
+    }),
+  },
+  AUDIO_TRACK: {
+    fetchFn: async (q) => {
+      const { search, ...rest } = q;
+      const query: Record<string, unknown> = { ...rest };
+      if (search) {
+        if (isMongoId(search)) {
+          query.id = [search.trim()];
+        } else {
+          query.title_like = search;
+        }
+      }
+      return listAudioTrack(query);
+    },
+    transform: (item: AudioTrack) => ({
+      value: item.id,
+      label: `${item.title} (${item.id})`,
+    }),
+  },
 };
 
 const resourceTypeOptions: { label: string; value: ApResourceType }[] = [
@@ -157,6 +197,8 @@ const resourceTypeOptions: { label: string; value: ApResourceType }[] = [
   { label: "聊天主题", value: "CHAT_TOPIC" },
   { label: "小塑像角色", value: "CHARACTER_FIGURINE" },
   { label: "播客", value: "PODCAST" },
+  { label: "专辑", value: "ALBUM" },
+  { label: "歌曲", value: "AUDIO_TRACK" },
 ];
 
 /**

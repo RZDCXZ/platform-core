@@ -1,3 +1,5 @@
+import { Album } from "../album";
+import { AudioTrack } from "../audio-track";
 import { Character } from "../character";
 import { ChatTopic } from "../chat-topics";
 import { DeviceSeries } from "../device-series";
@@ -63,6 +65,9 @@ export interface AccessPolicyPopulateFields {
   chatTopic?: ChatTopic;
   podcast?: Podcast;
   character?: Character;
+  album?: Album;
+  audioTrack?: AudioTrack;
+  scopeAlbum?: Album;
 }
 interface AccessPolicy extends AccessPolicyPopulateFields {
   scopeLevel: ApScopeLevel;
