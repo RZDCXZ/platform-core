@@ -119,7 +119,6 @@ GearSchema.index(
     userScope: 1,
   },
   {
-    unique: false,
     partialFilterExpression: { userScope: { $exists: true } },
   },
 );

@@ -25,6 +25,7 @@ import { DigitalContentDraftModule } from "./digital-content-draft";
 import { ERPSyncRecordModule } from "./erp-sync-record";
 import { HelloController } from "./hello.controller";
 import { LicenseImportRecordModule } from "./license-import-record";
+import { MongoIndexModule } from "./mongo-index";
 import { PartnerModule } from "./partner";
 import { PortalSettingsModule } from "./portal-settings";
 import { ResourceModule } from "./resource";
@@ -68,6 +69,7 @@ import { ResourcePolicyModule } from "./resource-policy";
     ERPSyncRecordModule,
     DigitalContentDraftModule,
     LicenseImportRecordModule,
+    MongoIndexModule,
   ],
   controllers: [HelloController],
   providers: [

@@ -33,6 +33,10 @@ export const settings = env({
   mongo: {
     url: "mongodb://localhost:27017/haivivi-local",
     testBaseUrl: "mongodb://localhost:27017",
+    indexSync: {
+      enabled: true,
+      failOnError: false,
+    },
   },
   memcached: {
     url: "localhost:11211",

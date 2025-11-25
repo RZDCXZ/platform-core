@@ -20,6 +20,7 @@ import { settings } from "src/config";
 import { CounterModule } from "src/counter";
 import { GearModule } from "src/gear";
 import { HelloController } from "src/hello.controller";
+import { MongoIndexModule } from "src/mongo-index";
 import { ProjectModule } from "src/project";
 import { RedisModule } from "src/redis";
 
@@ -48,6 +49,7 @@ import { RedisModule } from "src/redis";
     GearModule,
     ProjectModule,
     CounterModule,
+    MongoIndexModule,
   ],
   controllers: [HelloController],
   providers: [
