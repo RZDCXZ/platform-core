@@ -9,6 +9,7 @@ import {
   createColumnHelper,
   EditableCellInput,
   EditableCellTextarea,
+  EditableCellCombobox,
   TableActions,
   type TableAction,
 } from "@/components/data-table";
@@ -23,16 +24,17 @@ import { permissions } from "@/lib/route";
 
 import { updateAlbumAction } from "./action";
 import { editAlbumSchema } from "./schema";
+import { AlbumWithExpandInfo } from "./types";
 import { useAlbum } from "./use-album";
 
-const columnHelper = createColumnHelper<Album>();
+const columnHelper = createColumnHelper<AlbumWithExpandInfo>();
 
 export const useAlbumColumns = ({
   onAudioTrackView,
 }: {
   onAudioTrackView: (album: Album) => void;
 }) => {
-  const { currentTab } = useAlbum();
+  const { currentTab, scopesOptions, deviceSeriesOptions, characterOptions } = useAlbum();
   const toaster = useToast();
   const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.dce.edit],
@@ -62,7 +64,7 @@ export const useAlbumColumns = ({
         maxSize: 480,
         meta: {
           fixed: "left",
-          tabs: ["base-info"],
+          tabs: ["base-info", "config-info"],
           inlineEditing: true,
         },
         cell: ({ cell, row, table }) => (
@@ -170,8 +172,111 @@ export const useAlbumColumns = ({
           return <TableActions actions={actions} data={row.original} />;
         },
       }),
+      // 配置信息相关列
+      columnHelper.accessor("shelfToScopes", {
+        id: "shelfToScopes",
+        header: "已上架于 APP",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["config-info"], inlineEditing: true },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="shelfToScopes"
+            editorProps={{
+              options: scopesOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择 APP",
+              searchAble: true,
+            }}
+            dataFieldName="shelfToScopes"
+            rowIndex={row.index}
+            schema={editAlbumSchema.shape.shelfToScopes}
+            table={table}
+            updateField={() => { }}
+            value={row.original.shelfToScopes?.map((item) => item.value) || []}
+            valueTransformForTable={(val: unknown) => {
+              if (Array.isArray(val)) {
+                return val.map((val: unknown) => ({
+                  value: val,
+                }));
+              }
+              return val;
+            }}
+            canEdit={false}
+          />
+        ),
+      }),
+      columnHelper.accessor("shelfToDeviceSeries", {
+        id: "shelfToDeviceSeries",
+        header: "已上架于设备系列",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["config-info"], inlineEditing: true },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="shelfToDeviceSeries"
+            editorProps={{
+              options: deviceSeriesOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择设备系列",
+              searchAble: true,
+            }}
+            dataFieldName="shelfToDeviceSeries"
+            rowIndex={row.index}
+            schema={editAlbumSchema.shape.shelfToDeviceSeries}
+            table={table}
+            updateField={() => { }}
+            value={row.original.shelfToDeviceSeries?.map((item) => item.value) || []}
+            valueTransformForTable={(val: unknown) => {
+              if (Array.isArray(val)) {
+                return val.map((val: unknown) => ({
+                  value: val,
+                }));
+              }
+              return val;
+            }}
+            canEdit={false}
+          />
+        ),
+      }),
+      columnHelper.accessor("shelfToCharacters", {
+        id: "shelfToCharacters",
+        header: "已上架于角色",
+        minSize: 400,
+        maxSize: 400,
+        meta: { tabs: ["config-info"], inlineEditing: true },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="shelfToCharacters"
+            editorProps={{
+              options: characterOptions,
+              classNames: "w-full",
+              multiple: true,
+              placeholder: "请选择角色",
+              searchAble: true,
+            }}
+            dataFieldName="shelfToCharacters"
+            rowIndex={row.index}
+            schema={editAlbumSchema.shape.shelfToCharacters}
+            table={table}
+            updateField={() => { }}
+            value={row.original.shelfToCharacters?.map((item) => item.value) || []}
+            valueTransformForTable={(val: unknown) => {
+              if (Array.isArray(val)) {
+                return val.map((val: unknown) => ({
+                  value: val,
+                }));
+              }
+              return val;
+            }}
+            canEdit={false}
+          />
+        ),
+      }),
     ],
-    [canEdit, handleUpdateAlbum, onAudioTrackView],
+    [canEdit, handleUpdateAlbum, scopesOptions, deviceSeriesOptions, characterOptions, onAudioTrackView],
   );
 
   const columnVisibility = useMemo(() => {

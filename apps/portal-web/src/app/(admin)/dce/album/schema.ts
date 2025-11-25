@@ -7,7 +7,9 @@ export const searchAlbumSchema = z.object({
 export const editAlbumSchema = z.object({
   title: z.string().min(1, "专辑名称不能为空"),
   description: z.string().optional(),
+  shelfToScopes: z.array(z.string()).optional(),
+  shelfToDeviceSeries: z.array(z.string()).optional(),
+  shelfToCharacters: z.array(z.string()).optional(),
 });
 
 export type SearchAlbumSchemaType = z.infer<typeof searchAlbumSchema>;
-

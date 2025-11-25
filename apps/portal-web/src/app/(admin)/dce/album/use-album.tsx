@@ -1,19 +1,26 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { useMemo } from "react";
 
-import { Album } from "@/features/album";
+import { Character } from "@/features/character";
+import { DeviceSeries } from "@/features/device-series";
+import { Namespace } from "@/features/namespace";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 
 import { searchAlbumSchema, type SearchAlbumSchemaType } from "./schema";
+import { AlbumWithExpandInfo } from "./types";
 
 interface HookProp {
   pageSize: number;
   pageIndex: number;
   sorting?: string;
   total: number;
-  albums: Album[];
+  albums: AlbumWithExpandInfo[];
+  scopes?: Namespace[];
+  deviceSeries?: DeviceSeries[];
+  characters?: Character[];
 }
 
 const useHook = ({
@@ -22,6 +29,9 @@ const useHook = ({
   sorting,
   total,
   albums,
+  scopes = [],
+  deviceSeries = [],
+  characters = [],
 }: HookProp) => {
   const searchParams = useSearchParams();
   const currentTab = searchParams?.get("tab") || "base-info";
@@ -38,11 +48,41 @@ const useHook = ({
     currentTab,
   });
 
+  const scopesOptions = useMemo(
+    () =>
+      scopes.map((item) => ({
+        label: item.name,
+        value: item.key,
+      })),
+    [scopes],
+  );
+
+  const deviceSeriesOptions = useMemo(
+    () =>
+      deviceSeries.map((item) => ({
+        label: item.seriesName,
+        value: String(item.seriesNo),
+      })),
+    [deviceSeries],
+  );
+
+  const characterOptions = useMemo(
+    () =>
+      characters.map((item) => ({
+        label: item.name,
+        value: item.id,
+      })),
+    [characters],
+  );
+
   return {
     ...searchList,
     total,
     albums,
     currentTab,
+    scopesOptions,
+    deviceSeriesOptions,
+    characterOptions,
   };
 };
 

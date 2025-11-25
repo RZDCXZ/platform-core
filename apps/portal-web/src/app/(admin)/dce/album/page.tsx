@@ -3,6 +3,9 @@ import { type Metadata } from "next";
 
 import { PageTitle } from "@/components/page-title";
 import { ListAlbumQuery } from "@/features/album";
+import { listCharacters } from "@/features/character";
+import { listDeviceSeries } from "@/features/device-series";
+import { listScopes } from "@/features/namespace";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { type SearchParamsType } from "@/types/search";
@@ -34,7 +37,11 @@ export default async function AlbumPage(props: {
 }) {
   const searchParams = await props.searchParams;
   const albumRes = await listAllAlbums(toQuery(searchParams));
-
+  const scopes = (await listScopes({ limit: 1000, count: false })).result ?? [];
+  const deviceSeries = (
+    await listDeviceSeries({ limit: 1000, count: false })
+  ).result ?? [];
+  const characters = (await listCharacters({ limit: 1000 })).result ?? [];
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
       <PageTitle
@@ -62,6 +69,9 @@ export default async function AlbumPage(props: {
             : searchParams.sort
         }
         total={albumRes.data?.total || 0}
+        scopes={scopes}
+        deviceSeries={deviceSeries}
+        characters={characters}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
           <AlbumSearchBar />
