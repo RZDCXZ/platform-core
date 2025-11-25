@@ -63,7 +63,7 @@ export class GiftCardDoc extends MongoBaseDocWithSoftDelete {
     default: true,
   })
   @Prop({ default: true })
-  isActive?: boolean = true;
+  isActive?: boolean;
 
   /**
    * 批次

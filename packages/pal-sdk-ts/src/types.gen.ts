@@ -1525,6 +1525,33 @@ export type CreateGeneralCampaignDto = {
     expireAt: Date;
 };
 
+export type CreateGicGenRecordDto = {
+    /**
+     * 促销Id
+     */
+    generalCampaignId: string;
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
+    /**
+     * 生成数量
+     */
+    quantity: number;
+    /**
+     * 批次
+     */
+    week: string;
+    /**
+     * 制造商 ID
+     */
+    deviceMfrId: string;
+    /**
+     * 销售渠道 ID
+     */
+    deviceSellerId: string;
+};
+
 export type CreateGiftCardDto = {
     /**
      * 是否启用
@@ -3081,6 +3108,59 @@ export type GetMembershipByUserDto = {
      */
     uid: string;
 };
+
+export type GicGenRecord = {
+    status?: GicGenRecordStatus;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 促销
+     */
+    generalCampaign: (GeneralCampaign);
+    /**
+     * 销售渠道 ID
+     */
+    deviceSellerId: string;
+    /**
+     * 制造商 ID
+     */
+    deviceMfrId: string;
+    /**
+     * 批次
+     */
+    week: string;
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
+    /**
+     * 生成数量
+     */
+    quantity: number;
+};
+
+/**
+ * 生成状态
+ */
+export type GicGenRecordStatus = 'DOING' | 'DONE' | 'ERROR';
 
 export type GiftCard = {
     /**
@@ -5194,6 +5274,40 @@ export type UpdateGeneralCampaignDto = {
     expireAt?: Date;
     quantity?: number;
     planId?: string;
+};
+
+export type UpdateGicGenRecordDto = {
+    /**
+     * 促销Id
+     */
+    generalCampaignId?: string;
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
+    /**
+     * 生成数量
+     */
+    quantity?: number;
+    /**
+     * 批次
+     */
+    week?: string;
+    /**
+     * 制造商 ID
+     */
+    deviceMfrId?: string;
+    /**
+     * 销售渠道 ID
+     */
+    deviceSellerId?: string;
+};
+
+export type UpdateGicStatusDto = {
+    /**
+     * 启用状态
+     */
+    isActive: boolean;
 };
 
 export type UpdateGiftCardDto = {
@@ -14058,6 +14172,141 @@ export type RestoreGiftCardResponse = (GiftCard | {
 
 export type RestoreGiftCardError = unknown;
 
+export type CreateGicGenRecordData = {
+    body: CreateGicGenRecordDto;
+};
+
+export type CreateGicGenRecordResponse = (GicGenRecord);
+
+export type CreateGicGenRecordError = unknown;
+
+export type ListGicGenRecordsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 制造商 ID
+         */
+        deviceMfrId?: string;
+        /**
+         * 销售渠道 ID
+         */
+        deviceSellerId?: string;
+        /**
+         * 促销Id
+         */
+        generalCampaignId?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 生成状态
+         */
+        status?: GicGenRecordStatus;
+        /**
+         * 标签
+         */
+        tags?: Array<(string)>;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+        /**
+         * 批次
+         */
+        week?: string;
+    };
+};
+
+export type ListGicGenRecordsResponse = (Array<GicGenRecord>);
+
+export type ListGicGenRecordsError = unknown;
+
+export type GetGicGenRecordData = {
+    path: {
+        gicGenRecordId: string;
+    };
+};
+
+export type GetGicGenRecordResponse = (GicGenRecord);
+
+export type GetGicGenRecordError = unknown;
+
+export type UpdateGicGenRecordData = {
+    body: UpdateGicGenRecordDto;
+    path: {
+        gicGenRecordId: string;
+    };
+};
+
+export type UpdateGicGenRecordResponse = (GicGenRecord);
+
+export type UpdateGicGenRecordError = unknown;
+
+export type DeleteGicGenRecordData = {
+    path: {
+        gicGenRecordId: string;
+    };
+};
+
+export type DeleteGicGenRecordResponse = (void);
+
+export type DeleteGicGenRecordError = unknown;
+
+export type UpdateGicStatusData = {
+    body: UpdateGicStatusDto;
+    path: {
+        gicGenRecordId: string;
+    };
+};
+
+export type UpdateGicStatusResponse = (void);
+
+export type UpdateGicStatusError = unknown;
+
 export type CreateAchievementTypeResponseTransformer = (data: any) => Promise<CreateAchievementTypeResponse>;
 
 export type AchievementTypeModelResponseTransformer = (data: any) => AchievementType;
@@ -16416,5 +16665,47 @@ export type UpdateGiftCardResponseTransformer = (data: any) => Promise<UpdateGif
 
 export const UpdateGiftCardResponseTransformer: UpdateGiftCardResponseTransformer = async (data) => {
     GiftCardModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateGicGenRecordResponseTransformer = (data: any) => Promise<CreateGicGenRecordResponse>;
+
+export type GicGenRecordModelResponseTransformer = (data: any) => GicGenRecord;
+
+export const GicGenRecordModelResponseTransformer: GicGenRecordModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateGicGenRecordResponseTransformer: CreateGicGenRecordResponseTransformer = async (data) => {
+    GicGenRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type ListGicGenRecordsResponseTransformer = (data: any) => Promise<ListGicGenRecordsResponse>;
+
+export const ListGicGenRecordsResponseTransformer: ListGicGenRecordsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(GicGenRecordModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetGicGenRecordResponseTransformer = (data: any) => Promise<GetGicGenRecordResponse>;
+
+export const GetGicGenRecordResponseTransformer: GetGicGenRecordResponseTransformer = async (data) => {
+    GicGenRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateGicGenRecordResponseTransformer = (data: any) => Promise<UpdateGicGenRecordResponse>;
+
+export const UpdateGicGenRecordResponseTransformer: UpdateGicGenRecordResponseTransformer = async (data) => {
+    GicGenRecordModelResponseTransformer(data);
     return data;
 };

@@ -6,9 +6,11 @@ import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
-import { UserService } from "src/user";
 
-import { CreateGiftCardDto } from "./dto/create-gift-card.dto";
+import {
+  CreateGiftCardByGenDto,
+  CreateGiftCardDto,
+} from "./dto/create-gift-card.dto";
 import { ListGiftCardQuery } from "./dto/list-gift-card.dto";
 import { SuggestGiftCardTagsDto } from "./dto/suggest-tags.dto";
 import { UpdateGiftCardDto } from "./dto/update-gift-card.dto";
@@ -27,7 +29,6 @@ export class GiftCardService {
   constructor(
     @InjectModel(GiftCard.name)
     private readonly giftCardModel: Model<GiftCardDocument>,
-    private readonly userService: UserService,
   ) {}
 
   create(createDto: CreateGiftCardDto, expireAt: Date) {
@@ -35,6 +36,11 @@ export class GiftCardService {
       ...createDto,
       expireAt,
     });
+    return created.save();
+  }
+
+  createByGen(createDto: CreateGiftCardByGenDto) {
+    const created = new this.giftCardModel(createDto);
     return created.save();
   }
 

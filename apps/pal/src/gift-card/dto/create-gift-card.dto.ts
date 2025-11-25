@@ -1,4 +1,4 @@
-import { ApiProperty, PickType } from "@nestjs/swagger";
+import { ApiProperty, IntersectionType, PickType } from "@nestjs/swagger";
 import { Expose } from "class-transformer";
 import { IsMongoId, IsNotEmpty } from "class-validator";
 
@@ -21,3 +21,8 @@ export class CreateGiftCardDto extends PickType(GiftCardDoc, [
   @ApiProperty({ name: "generalCampaignId" })
   generalCampaign: string;
 }
+
+export class CreateGiftCardByGenDto extends IntersectionType(
+  CreateGiftCardDto,
+  PickType(GiftCardDoc, ["genRecordId", "expireAt"] as const),
+) {}

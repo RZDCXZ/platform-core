@@ -40,23 +40,34 @@ export const ACTION_PUBLISH_MSG_FOLLOW_UP = "action-publish-msg-follow-up";
 export const JOB_DGC_GEN_RECORD = "pal-job-dgc-gen-record";
 export const ACTION_DGC_GEN_RECORD = "action-dgc-gen-record";
 
+export const JOB_GIC_GEN_RECORD = "pal-job-gic-gen-record";
+export const ACTION_GIC_GEN_RECORD = "action-gic-gen-record";
+
 export const JOB_FIGURINE_CARD_GEN_RECORD = "pal-job-figurine-card-gen-record";
 export const ACTION_FIGURINE_CARD_GEN_RECORD =
   "action-figurine-card-gen-record";
 
 // Content Security Check Job Constants
-export const JOB_COMPLIANCE_CHECK_VIRTUAL_DEVICE = "pal-job-compliance-check-virtual-device";
-export const ACTION_COMPLIANCE_CHECK_VIRTUAL_DEVICE = "action-compliance-check-virtual-device";
+export const JOB_COMPLIANCE_CHECK_VIRTUAL_DEVICE =
+  "pal-job-compliance-check-virtual-device";
+export const ACTION_COMPLIANCE_CHECK_VIRTUAL_DEVICE =
+  "action-compliance-check-virtual-device";
 
 export const JOB_COMPLIANCE_CHECK_POD = "pal-job-compliance-check-pod";
 export const ACTION_COMPLIANCE_CHECK_POD = "action-compliance-check-pod";
 
-export const JOB_COMPLIANCE_CHECK_POD_MEMBER = "pal-job-compliance-check-pod-member";
-export const ACTION_COMPLIANCE_CHECK_POD_MEMBER = "action-compliance-check-pod-member";
+export const JOB_COMPLIANCE_CHECK_POD_MEMBER =
+  "pal-job-compliance-check-pod-member";
+export const ACTION_COMPLIANCE_CHECK_POD_MEMBER =
+  "action-compliance-check-pod-member";
 
-export const JOB_COMPLIANCE_CHECK_DEVICE_LOG = "pal-job-compliance-check-device-log";
-export const ACTION_COMPLIANCE_CHECK_DEVICE_LOG = "action-compliance-check-device-log";
+export const JOB_COMPLIANCE_CHECK_DEVICE_LOG =
+  "pal-job-compliance-check-device-log";
+export const ACTION_COMPLIANCE_CHECK_DEVICE_LOG =
+  "action-compliance-check-device-log";
 
 // Historical Data Compliance Check Job Constants
-export const JOB_HISTORICAL_COMPLIANCE_CHECK = "pal-job-historical-compliance-check";
-export const ACTION_HISTORICAL_COMPLIANCE_CHECK = "action-historical-compliance-check";
+export const JOB_HISTORICAL_COMPLIANCE_CHECK =
+  "pal-job-historical-compliance-check";
+export const ACTION_HISTORICAL_COMPLIANCE_CHECK =
+  "action-historical-compliance-check";
