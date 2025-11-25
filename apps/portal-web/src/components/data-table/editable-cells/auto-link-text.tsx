@@ -1,7 +1,7 @@
 "use client";
 
 import { Autolinker } from "autolinker";
-import DOMPurify from "isomorphic-dompurify";
+import DOMPurify from "dompurify";
 interface AutoLinkTextProps {
   text: string;
 }
@@ -15,11 +15,9 @@ export function AutoLinkText({ text }: AutoLinkTextProps) {
   return (
     <span
       dangerouslySetInnerHTML={{
-        __html: DOMPurify.sanitize(html,
-          {
-            ADD_ATTR: ["target", "rel"],
-          }
-        ),
+        __html: DOMPurify.sanitize(html, {
+          ADD_ATTR: ["target", "rel"],
+        }),
       }}
     />
   );
