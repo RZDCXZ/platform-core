@@ -13,6 +13,9 @@ import {
   listAlbums,
   UpdateAlbumDto,
   updateAlbum,
+  CreateAlbumDto,
+  createAlbum,
+  deleteAlbum,
 } from "@/features/album";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
@@ -152,6 +155,31 @@ export const deleteAccessPolicyAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.dce.edit],
+    },
+  },
+);
+
+export const createAlbumAction = makeAction(
+  async (dto: CreateAlbumDto) => {
+    const created = await createAlbum(dto);
+    revalidatePath(routes.apps.dce.album.index.path, "layout");
+    return created;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.create],
+    },
+  },
+);
+
+export const deleteAlbumAction = makeAction(
+  async (id: string) => {
+    await deleteAlbum(id);
+    revalidatePath(routes.apps.dce.album.index.path, "layout");
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.delete],
     },
   },
 );

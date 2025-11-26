@@ -8,7 +8,7 @@ import { IResponsePaginated } from "@/types/actions";
 
 import { toAlbum } from "./dto";
 
-import type { ListAlbumQuery, Album, UpdateAlbumDto } from "./type";
+import type { ListAlbumQuery, Album, UpdateAlbumDto, CreateAlbumDto } from "./type";
 
 export async function listAlbums(
   query: ListAlbumQuery = {},
@@ -40,6 +40,22 @@ export async function updateAlbum(
     body: dto,
   });
   return toAlbum(res.data);
+}
+
+export async function createAlbum(dto: CreateAlbumDto): Promise<Album> {
+  const res = await pal.createAlbum({
+    body: dto,
+  });
+  return toAlbum(res.data);
+}
+
+export async function deleteAlbum(id: string): Promise<void> {
+  const res = await pal.deleteAlbum({
+    path: {
+      albumId: id,
+    },
+  });
+  return res.data;
 }
 
 export async function listAlbumTracks(

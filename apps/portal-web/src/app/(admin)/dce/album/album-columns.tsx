@@ -15,6 +15,7 @@ import {
 } from "@/components/data-table";
 import { EditableCellCustomContent } from "@/components/data-table/editable-cells/editable-cell-custom-content";
 import { EditableCellMediaAsset } from "@/components/data-table/editable-cells/editable-cell-media-asset";
+import { useConfirmDialog } from "@/components/dialog";
 import { MediaAssetField } from "@/components/reource-uploader/media-asset/types";
 import type { Album } from "@/features/album";
 import { PresetLabelKey } from "@/features/resource-label";
@@ -22,7 +23,7 @@ import { usePermission } from "@/hooks/use-permission";
 import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
-import { updateAlbumAction } from "./action";
+import { updateAlbumAction, deleteAlbumAction } from "./action";
 import { editAlbumSchema } from "./schema";
 import { AlbumWithExpandInfo } from "./types";
 import { useAlbum } from "./use-album";
@@ -45,6 +46,11 @@ export const useAlbumColumns = ({
   const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.dce.edit],
   });
+  // 检查删除权限
+  const { hasPermission: canDelete } = usePermission({
+    requiredPermissions: [permissions.dce.delete],
+  });
+  const { confirm } = useConfirmDialog();
 
   const handleUpdateAlbum = useCallback(async (
     albumId: string,
@@ -62,6 +68,30 @@ export const useAlbumColumns = ({
       toaster.error("更新失败，请重试");
     }
   }, [toaster]);
+
+  const handleDelete = useCallback(async (albumToDelete: Album) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除专辑 <b>{albumToDelete.title}</b>
+            。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await deleteAlbumAction(albumToDelete.id);
+          if (response.success) {
+            toaster.success("专辑删除成功");
+          } else {
+            toaster.error(response.message || "专辑删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  }, [confirm, toaster]);
   const columns = useMemo(
     () => [
       columnHelper.accessor("title", {
@@ -160,7 +190,7 @@ export const useAlbumColumns = ({
           />
         ),
       }),
-      columnHelper.display({
+      ...(canDelete ? [columnHelper.display({
         id: "actions",
         header: "操作",
         meta: { fixed: "right", tabs: ["base-info"] },
@@ -172,12 +202,12 @@ export const useAlbumColumns = ({
               icon: Trash2,
               className: "text-error/70! hover:bg-error/5!",
               permissions: [permissions.dce.delete],
-              handler: () => { },
+              handler: () => handleDelete(row.original),
             },
           ];
           return <TableActions actions={actions} data={row.original} />;
         },
-      }),
+      }),] : []),
       // 配置信息相关列
       columnHelper.accessor("shelfToScopes", {
         id: "shelfToScopes",
@@ -306,6 +336,8 @@ export const useAlbumColumns = ({
     ],
     [
       canEdit,
+      canDelete,
+      handleDelete,
       handleUpdateAlbum,
       handleUpdateAlbumWithAccessPolicy,
       scopesOptions,
