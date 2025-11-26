@@ -2,7 +2,7 @@
 
 import { ymdhms } from "@repo/ts-utils/time";
 import { Trash2 } from "lucide-react";
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 
 import {
   createColumnHelper,
@@ -12,11 +12,16 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
-import { type Campaign } from "@/features/campaign";
-import { GeneralCampaign } from "@/features/general-campaign";
+import { useConfirmDialog } from "@/components/dialog";
+import { type GeneralCampaign } from "@/features/general-campaign";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
+import {
+  deleteGeneralCampaignAction,
+  listGiftCardByGeneralCampaignId,
+} from "./action";
 import { editGeneralCampaignSchema } from "./schema";
 import { useGeneralCampaign } from "./use-general-campaign";
 
@@ -24,11 +29,49 @@ const columnHelper = createColumnHelper<GeneralCampaign>();
 
 export const useGeneralCampaignColumns = () => {
   const { planOptions, gtmLabelOptions } = useGeneralCampaign();
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
 
   // 检查删除权限
   const { hasPermission: canDelete } = usePermission({
     requiredPermissions: [permissions.rcm.generalCampaign.delete],
   });
+
+  const handleDelete = useCallback(
+    async (generalCampaign: GeneralCampaign) => {
+      await confirm({
+        title: "确认删除",
+        description: `您即将删除促销 ${generalCampaign.name}。`,
+        onConfirm: async () => {
+          try {
+            // 检查是否可以删除
+            const gc = await listGiftCardByGeneralCampaignId(
+              generalCampaign.id,
+            );
+            const canDelete = gc.data?.result.length === 0;
+
+            if (!canDelete) {
+              toaster.error("促销下已有通用礼品卡，不可删除");
+              return;
+            }
+
+            // 执行删除
+            const response = await deleteGeneralCampaignAction(
+              generalCampaign.id,
+            );
+            if (response.success) {
+              toaster.success("促销删除成功");
+            } else {
+              toaster.error(response.message || "促销删除失败");
+            }
+          } catch {
+            toaster.error("删除失败，请重试");
+          }
+        },
+      });
+    },
+    [confirm, toaster],
+  );
 
   const columns = useMemo(
     () => [
@@ -172,13 +215,13 @@ export const useGeneralCampaignColumns = () => {
                 fixed: "right",
               },
               cell: ({ row }) => {
-                const actions: TableAction<Campaign>[] = [
+                const actions: TableAction<GeneralCampaign>[] = [
                   {
                     type: "button",
                     label: "删除",
                     icon: Trash2,
                     permissions: [permissions.rcm.generalCampaign.delete],
-                    handler: () => {},
+                    handler: handleDelete,
                     className: "text-error hover:text-error",
                   },
                 ];
@@ -188,7 +231,7 @@ export const useGeneralCampaignColumns = () => {
           ]
         : []),
     ],
-    [gtmLabelOptions, planOptions, canDelete],
+    [canDelete, gtmLabelOptions, planOptions, handleDelete],
   );
 
   return columns;

@@ -35,3 +35,7 @@ export async function suggestGeneralCampaignGtmLabels(): Promise<string[]> {
   });
   return res.data;
 }
+
+export async function deleteGeneralCampaign(generalCampaignId: string): Promise<void> {
+  await pal.deleteGeneralCampaign({ path: { generalCampaignId } });
+}
