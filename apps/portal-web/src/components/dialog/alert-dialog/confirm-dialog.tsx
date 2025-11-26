@@ -85,7 +85,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         </AlertDialogHeader>
         <AlertDialogDescription
           asChild={typeof description !== "string"}
-          className="text-foreground/100 p-5"
+          className="text-foreground/100 break-words p-5"
         >
           {description}
         </AlertDialogDescription>
