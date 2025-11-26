@@ -14,7 +14,6 @@ import {
   UpsertPortalAppListDto,
   UpsertPortalBaseInfoDto,
   UpsertPortalMenuDto,
-  UpsertPortalPushConfigDto,
 } from "./dto/upsert.dto";
 import { PortalAd, PortalAdSchema } from "./entities/ad.entity";
 import { PortalAppLisSchema, PortalAppList } from "./entities/app.entity";
@@ -28,10 +27,6 @@ import {
   PortalSettingsKey,
   PortalSettingsSchema,
 } from "./entities/portal-settings.entity";
-import {
-  PortalPushConfig,
-  PortalPushConfigSchema,
-} from "./entities/push-config.entity";
 import { PortalSettingsService } from "./portal-settings.service";
 
 const mockPortalBaseInfo = (): UpsertPortalBaseInfoDto => ({
@@ -95,10 +90,6 @@ const mockPortalAppList = (): UpsertPortalAppListDto => ({
   ],
 });
 
-const mockPortalPush = (): UpsertPortalPushConfigDto => ({
-  projectId: faker.database.mongodbObjectId(),
-});
-
 const mongoUrl = `${settings.mongo.testBaseUrl}/haivivi-portal-portal-settings-test`;
 
 describe("PortalSettingsService", () => {
@@ -142,11 +133,6 @@ describe("PortalSettingsService", () => {
                 name: PortalAppList.name,
                 schema: PortalAppLisSchema,
                 value: PortalSettingsKey.APP_LIST,
-              },
-              {
-                name: PortalPushConfig.name,
-                schema: PortalPushConfigSchema,
-                value: PortalSettingsKey.PUSH_CONFIG,
               },
             ],
           },
@@ -288,29 +274,6 @@ describe("PortalSettingsService", () => {
       await portalSettingsService.upsertAppList(dto);
       const upserted = await portalSettingsService.getAppList();
       expect(upserted?.items[0]).toMatchObject(dto.items[0]);
-    });
-  });
-
-  describe("getPushConfig", () => {
-    it("should get push config", async () => {
-      const dto = mockPortalPush();
-      await portalSettingsService.upsertPushConfig(dto);
-      const find = await portalSettingsService.getPushConfig();
-      expect(find?.projectId).toEqual(dto.projectId);
-    });
-  });
-
-  describe("upsertPushConfig", () => {
-    it("should upsert push config", async () => {
-      const dto = mockPortalPush();
-      await portalSettingsService.upsertPushConfig(dto);
-      const origin = await portalSettingsService.getPushConfig();
-      expect(origin?.projectId).toEqual(dto.projectId);
-
-      const newDto = mockPortalPush();
-      await portalSettingsService.upsertPushConfig(newDto);
-      const upserted = await portalSettingsService.getPushConfig();
-      expect(upserted?.projectId).toEqual(newDto.projectId);
     });
   });
 });

@@ -1,5 +1,5 @@
 {
-  "hash": "7eb7840129663bb4f1367d71fc57fd79475c49722e93ea3db0ed22d2fe62ebf6",
+  "hash": "281f838f5115fd3b9a871fa34fec21df5be18441eb373b29c55ffd03934a3300",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -266,70 +266,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PortalAppList"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "portal-settings"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/portal/v1/portal-settings/push-config": {
-      "get": {
-        "operationId": "getPortalPushConfig",
-        "summary": "",
-        "description": "get push",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "The portal push config.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PortalPushConfig"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "portal-settings"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
-      "put": {
-        "operationId": "upsertPortalPushConfig",
-        "summary": "",
-        "description": "Upsert push",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpsertPortalPushConfigDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The portal push config upserted.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PortalPushConfig"
                 }
               }
             }
@@ -3418,53 +3354,6 @@
         },
         "required": [
           "items"
-        ]
-      },
-      "PortalPushConfig": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
-          "projectId": {
-            "type": "string",
-            "description": "项目 ID"
-          }
-        },
-        "required": [
-          "id",
-          "projectId"
-        ]
-      },
-      "UpsertPortalPushConfigDto": {
-        "type": "object",
-        "properties": {
-          "projectId": {
-            "type": "string",
-            "description": "项目 ID"
-          }
-        },
-        "required": [
-          "projectId"
         ]
       },
       "Acl": {

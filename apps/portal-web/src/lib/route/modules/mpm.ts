@@ -1,5 +1,4 @@
 // 消息与推送管理模块
-
 export const mpmPermissions = {
   message: {
     view: "mpm:message:view",
@@ -40,6 +39,14 @@ export const mpmRoutes = {
     },
     create: {
       path: "/mpm/message/create",
+      permissions: [mpmPermissions.message.create],
+    },
+    createAppPush: {
+      path: "/mpm/message/create/app-push",
+      permissions: [mpmPermissions.message.create],
+    },
+    createInbox: {
+      path: "/mpm/message/create/inbox",
       permissions: [mpmPermissions.message.create],
     },
     edit: {

@@ -3,7 +3,9 @@
 import { maskPhoneNumber } from "@repo/ts-utils/phone";
 import { ymdhms } from "@repo/ts-utils/time";
 import { Eye } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 
+import { withKey } from "@/app/(admin)/mpm/utils";
 import {
   createColumnHelper,
   TableActions,
@@ -18,6 +20,8 @@ import { permissions, routes } from "@/lib/route";
 const columnHelper = createColumnHelper<DeliveryRecord>();
 
 export const useDeliveryRecordColumns = () => {
+  const searchParams = useSearchParams();
+  const key = searchParams.get("key");
   return [
     columnHelper.accessor("message.title", {
       header: "消息标题",
@@ -101,7 +105,10 @@ export const useDeliveryRecordColumns = () => {
             label: "查看",
             icon: Eye,
             permissions: [permissions.mpm.deliveryRecord.view],
-            href: routes.apps.mpm.deliveryRecord.detail.path(row.original.id),
+            href: withKey(
+              routes.apps.mpm.deliveryRecord.detail.path(row.original.id),
+              key,
+            ),
           },
         ];
 

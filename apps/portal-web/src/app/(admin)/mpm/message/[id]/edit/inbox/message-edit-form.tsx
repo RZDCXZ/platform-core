@@ -13,19 +13,26 @@ import {
 import { MessageActions } from "@/app/(admin)/mpm/message/components/message-actions";
 import { MessageBasicSection } from "@/app/(admin)/mpm/message/components/message-basic-section";
 import { MessageFormLayout } from "@/app/(admin)/mpm/message/components/message-form-layout";
+import { withKey } from "@/app/(admin)/mpm/utils";
 import { Form } from "@/components/ui/form";
-import { toRecipient, Message, toRecipientValue } from "@/features/push/message";
+import {
+  toRecipient,
+  Message,
+  toRecipientValue,
+} from "@/features/push/message";
 import { useToast } from "@/hooks/use-toast";
 import { routes } from "@/lib/route";
 
 interface InboxMessageEditFormProps {
   message: Message;
   projectId?: string;
+  projectKey?: string;
 }
 
 export function InboxMessageEditForm({
   message,
   projectId,
+  projectKey,
 }: InboxMessageEditFormProps) {
   const router = useRouter();
   const toaster = useToast();
@@ -80,7 +87,9 @@ export function InboxMessageEditForm({
 
     if (result.success) {
       toaster.success("应用内消息更新成功");
-      router.push(routes.apps.mpm.message.index.path);
+      router.push(
+        withKey(routes.apps.mpm.message.index.path, projectKey),
+      );
     } else {
       if (result.errors && Object.keys(result.errors).length > 0) {
         Object.entries(result.errors).forEach(([key, message]) => {

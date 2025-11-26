@@ -13,6 +13,7 @@ import {
 import { MessageActions } from "@/app/(admin)/mpm/message/components/message-actions";
 import { MessageBasicSection } from "@/app/(admin)/mpm/message/components/message-basic-section";
 import { MessageFormLayout } from "@/app/(admin)/mpm/message/components/message-form-layout";
+import { withKey } from "@/app/(admin)/mpm/utils";
 import { Form } from "@/components/ui/form";
 import { CreateMessageDto, toRecipient } from "@/features/push/message";
 import { useToast } from "@/hooks/use-toast";
@@ -20,6 +21,7 @@ import { routes } from "@/lib/route";
 
 interface InboxMessageFormProps {
   projectId?: string;
+  projectKey?: string;
 }
 
 type CreateInboxMessageFormData = Omit<
@@ -32,7 +34,10 @@ type CreateInboxMessageFormData = Omit<
   expiresAt?: Date | null;
 };
 
-export function InboxMessageForm({ projectId }: InboxMessageFormProps) {
+export function InboxMessageForm({
+  projectId,
+  projectKey,
+}: InboxMessageFormProps) {
   const router = useRouter();
   const toaster = useToast();
 
@@ -86,7 +91,9 @@ export function InboxMessageForm({ projectId }: InboxMessageFormProps) {
     });
     if (result.success) {
       toaster.success("应用内消息创建成功");
-      router.push(routes.apps.mpm.message.index.path);
+      router.push(
+        withKey(routes.apps.mpm.message.index.path, projectKey),
+      );
     } else {
       if (result.errors && Object.keys(result.errors).length > 0) {
         Object.entries(result.errors).forEach(([key, message]) => {

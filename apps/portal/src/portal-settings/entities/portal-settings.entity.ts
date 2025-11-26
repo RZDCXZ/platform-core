@@ -11,7 +11,6 @@ export enum PortalSettingsKey {
   MENU = "MENU",
   AD = "AD",
   APP_LIST = "APP_LIST",
-  PUSH_CONFIG = "PUSH_CONFIG",
 }
 
 export const ListQueryKey = {
@@ -19,7 +18,6 @@ export const ListQueryKey = {
   menu: PortalSettingsKey.MENU,
   ad: PortalSettingsKey.AD,
   "app-list": PortalSettingsKey.APP_LIST,
-  "push-config": PortalSettingsKey.PUSH_CONFIG,
 };
 
 @Schema({

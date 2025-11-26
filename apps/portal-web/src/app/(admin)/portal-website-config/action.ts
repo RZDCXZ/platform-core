@@ -12,14 +12,11 @@ import {
   getPortalAppList,
   getPortalBaseInfo,
   getPortalMenu,
-  getPortalPushConfig,
   upsertPortalAd,
   upsertPortalAppList,
   upsertPortalBaseInfo,
   upsertPortalMenu,
-  upsertPortalPushConfig,
 } from "@/features/portal-website-config";
-import { getPushProject } from "@/features/push/project";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
@@ -101,37 +98,6 @@ export const upsertAppList = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.portalWebsiteConfig.edit],
-    },
-  },
-);
-
-export const upsertPushConfig = makeAction(async (projectId: string) => {
-  const res = await upsertPortalPushConfig({ projectId });
-  revalidatePath(routes.apps.portalWebsiteConfig.push.index.path);
-  return res;
-});
-
-export const getPushProjectId = makeAction(
-  async () => {
-    const pushConfig = await getPortalPushConfig();
-    return pushConfig?.projectId;
-  },
-  {
-    permission: {
-      requiredPermissions: [permissions.portalWebsiteConfig.edit],
-    },
-  },
-);
-
-export const getPushProjectAction = makeAction(
-  async () => {
-    const pushConfig = await getPortalPushConfig();
-    if (!pushConfig) return undefined;
-    return await getPushProject(pushConfig.projectId);
-  },
-  {
-    permission: {
-      requiredPermissions: [permissions.portalWebsiteConfig.view],
     },
   },
 );

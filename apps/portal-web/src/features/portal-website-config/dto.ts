@@ -4,7 +4,6 @@ import {
   PortalBaseInfo,
   PortalMenu,
   PortalMenuItem,
-  PortalPushConfig,
 } from "./types";
 
 import type {
@@ -13,7 +12,6 @@ import type {
   PortalBaseInfo as BasePortalBaseInfo,
   PortalMenu as BasePortalMenu,
   PortalMenuItem as BasePortalMenuItem,
-  PortalPushConfig as BasePortalPushConfig,
 } from "@haivivi/portal-sdk-ts-fetch";
 
 /**
@@ -87,23 +85,5 @@ export function toPortalApp(app: BasePortalApp): PortalApp {
     runParams: app.runParams,
     appPermId: app.appPermId,
     showInList: app.showInList,
-  };
-}
-
-/**
- * 转换 portal push config
- * @param app - 后端 push config
- * @returns 前端 push config
- */
-export function toPortalPushConfig(
-  config: BasePortalPushConfig,
-): PortalPushConfig {
-  return {
-    id: config.id,
-    projectId: config.projectId,
-    createAt: config.createAt,
-    updateAt: config.updateAt,
-    createBy: config.createBy,
-    updateBy: config.updateBy,
   };
 }

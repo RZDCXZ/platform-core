@@ -2,25 +2,17 @@
 
 import { portal } from "src/lib/sdk";
 
-import {
-  toPortalAd,
-  toPortalApp,
-  toPortalBaseInfo,
-  toPortalMenu,
-  toPortalPushConfig,
-} from "./dto";
+import { toPortalAd, toPortalApp, toPortalBaseInfo, toPortalMenu } from "./dto";
 
 import type {
   PortalAd,
   PortalApp,
   PortalBaseInfo,
   PortalMenu,
-  PortalPushConfig,
   UpsertPortalAdDto,
   UpsertPortalAppListDto,
   UpsertPortalBaseInfoDto,
   UpsertPortalMenuDto,
-  UpsertPortalPushConfigDto,
 } from "./types";
 
 /**
@@ -117,26 +109,4 @@ export async function upsertPortalAppList(
 ): Promise<PortalApp[]> {
   const res = await portal.upsertPortalAppList({ body: dto });
   return res.data.items.map(toPortalApp);
-}
-
-/**
- * 获取消息所属项目
- * @returns push config
- */
-export async function getPortalPushConfig(): Promise<PortalPushConfig | null> {
-  try {
-    const res = await portal.getPortalPushConfig();
-    return toPortalPushConfig(res.data);
-  } catch {
-    return null;
-  }
-}
-
-/**
- * 修改消息所属项目
- * @returns push config
- */
-export async function upsertPortalPushConfig(dto: UpsertPortalPushConfigDto) {
-  const res = await portal.upsertPortalPushConfig({ body: dto });
-  return toPortalPushConfig(res.data);
 }
