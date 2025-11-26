@@ -242,6 +242,7 @@ export class ProjectService {
         client: gear.id,
         expireAt: new Date("2099-12-31"),
         acl,
+        tokenExpiresIn: "1d",
       },
     });
     return sessionRes.data;
