@@ -1,10 +1,18 @@
+import dayjs from "dayjs";
 import { Download, Plus } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
+import { ExportModal } from "@/components/xlsx-export-modal";
 import { type Campaign } from "@/features/campaign";
+import { listGeneralCampaigns } from "@/features/general-campaign";
 import { permissions } from "@/lib/route";
+import { SearchParamsType } from "@/types/search";
 
+import { useGeneralCampaignColumns } from "./general-campaign-columns";
+import { toQuery } from "./helper";
 import { useGeneralCampaign } from "./use-general-campaign";
 
 import type { Table } from "@tanstack/react-table";
@@ -18,6 +26,9 @@ export function GeneralCampaignTableToolbar({
   pagination,
 }: GeneralCampaignTableToolbarProps) {
   const { generalCampaigns } = useGeneralCampaign();
+  const [showExportDialog, setShowExportDialog] = useState<boolean>(false);
+  const searchParams = useSearchParams();
+  const columns = useGeneralCampaignColumns();
   return (
     <>
       <div className="bg-card border-border-table flex items-center justify-between border-b-[0.5px] p-4">
@@ -44,7 +55,7 @@ export function GeneralCampaignTableToolbar({
               variant="outline"
               size="sm"
               disabled={generalCampaigns.length === 0}
-              onClick={() => {}}
+              onClick={() => setShowExportDialog(true)}
             >
               <Download size={16} />
               <span>导出</span>
@@ -53,6 +64,20 @@ export function GeneralCampaignTableToolbar({
         </div>
         {pagination}
       </div>
+      {showExportDialog && (
+        <ExportModal
+          api={listGeneralCampaigns}
+          args={toQuery(
+            Object.fromEntries(
+              searchParams?.entries() || [],
+            ) as SearchParamsType,
+          )}
+          columns={columns}
+          filename={`通用礼品卡促销${dayjs().format("YYYY-MM-DD")}.xlsx`}
+          onClose={() => setShowExportDialog(false)}
+          title="通用礼品卡促销导出"
+        />
+      )}
     </>
   );
 }
