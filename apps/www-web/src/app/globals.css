@@ -23,6 +23,28 @@
     word-spacing: 0.05em;
     line-height: 1.4;
   }
+
+  /* 移动端专用显示类 - 替代 sm:hidden */
+  .mobile-only {
+    display: block;
+  }
+
+  @media (min-width: 430px) {
+    .mobile-only {
+      display: none;
+    }
+  }
+
+  /* 桌面端专用显示类 */
+  .desktop-only {
+    display: none;
+  }
+
+  @media (min-width: 430px) {
+    .desktop-only {
+      display: block;
+    }
+  }
   /* devanagari */
   @font-face {
     font-family: "Poppins";
