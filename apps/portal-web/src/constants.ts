@@ -129,3 +129,11 @@ export const deviceGiftCardErrCodes: Record<string, string> = {
   USER_NOT_FOUND_U_ID: "用户不存在，请检查后重新输入",
   DUPLICATE_CODE: "code已存在，请重新输入",
 };
+
+export const deviceGenRecordErrCodes: Record<string, string> = {
+  PARTNER_MISMATCH:
+    "设备系列、制造商和销售渠道不属于同一合作伙伴",
+  DEVICE_SERIES_NOT_FOUND: "设备系列不存在",
+  DEVICE_MANUFACTURE_NOT_FOUND: "制造商不存在",
+  DEVICE_SELLER_NOT_FOUND: "销售渠道不存在",
+};

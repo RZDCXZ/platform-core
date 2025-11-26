@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
+import { deviceGenRecordErrCodes } from "@/constants";
 import dayjs from "@/dayjs-config";
 import { getMyInfo } from "@/features/auth";
 import { createDeviceGenRecord } from "@/features/device-gen-record";
@@ -33,5 +34,8 @@ export const createProductionPlan = makeAction(
 
     revalidatePath(routes.apps.dlm.production.index.path);
     return created;
+  },
+  {
+    customErrorCodes: deviceGenRecordErrCodes,
   },
 );

@@ -120,6 +120,7 @@ export class DeviceGenRecordService {
           `DEVICE_MFR:${mfrId}`,
           `DEVICE_SELLER:${sellerId}`,
         ],
+        _limit: 1000, // 确保获取所有匹配的资源策略
       },
     });
     const resourcePolicies = res.data;
