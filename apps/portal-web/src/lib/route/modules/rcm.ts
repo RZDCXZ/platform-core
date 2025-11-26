@@ -41,6 +41,13 @@ export const rcmPermissions = {
     delete: "rcm:generalCampaign:delete",
     export: "rcm:generalCampaign:export",
   },
+  giftCard: {
+    view: "rcm:giftCards:view",
+    create: "rcm:giftCards:create",
+    edit: "rcm:giftCards:edit",
+    delete: "rcm:giftCards:delete",
+    export: "rcm:giftCards:export",
+  },
 };
 
 export const rcmPermissionRoles = {
@@ -129,6 +136,19 @@ export const rcmPermissionRoles = {
     "pt:hvv.rcm:editor",
     "pt:hvv.rcm:viewer",
   ],
+  [rcmPermissions.giftCard.view]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+  [rcmPermissions.giftCard.create]: ["pt:hvv.rcm:admin", "pt:hvv.rcm:editor"],
+  [rcmPermissions.giftCard.edit]: ["pt:hvv.rcm:admin", "pt:hvv.rcm:editor"],
+  [rcmPermissions.giftCard.delete]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.giftCard.export]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
 };
 
 export const rcmRoutes = {
@@ -165,5 +185,9 @@ export const rcmRoutes = {
   generalCampaign: {
     path: "/rcm/general-campaign",
     permissions: [rcmPermissions.generalCampaign.view],
+  },
+  giftCard: {
+    path: "/rcm/gift-card",
+    permissions: [rcmPermissions.giftCard.view],
   },
 };

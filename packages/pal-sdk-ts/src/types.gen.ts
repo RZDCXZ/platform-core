@@ -14010,13 +14010,29 @@ export type ListGiftCardsData = {
          */
         createAt_lte?: Date;
         /**
-         * 制造商 ID
+         * 删除时间大于该时间
          */
-        deviceMfrId?: string;
+        deleteAt_gt?: Date;
         /**
-         * 销售渠道 ID
+         * 删除时间大于等于该时间
          */
-        deviceSellerId?: string;
+        deleteAt_gte?: Date;
+        /**
+         * 删除时间小于该时间
+         */
+        deleteAt_lt?: Date;
+        /**
+         * 删除时间小于等于该时间
+         */
+        deleteAt_lte?: Date;
+        /**
+         * 按 deviceMfrId 筛选
+         */
+        deviceMfrId?: Array<(string)>;
+        /**
+         * 按 deviceSellerId 筛选
+         */
+        deviceSellerId?: Array<(string)>;
         /**
          * 促销有效期 大于该时间
          */
@@ -14049,6 +14065,10 @@ export type ListGiftCardsData = {
          * 是否启用
          */
         isActive?: boolean;
+        /**
+         * 是否只包含已删除的数据
+         */
+        onlyDeleted?: boolean;
         /**
          * 订单 ID
          */
@@ -14101,6 +14121,10 @@ export type ListGiftCardsData = {
          * 批次
          */
         week?: string;
+        /**
+         * 是否包含已删除的数据
+         */
+        withDeleted?: boolean;
     };
 };
 

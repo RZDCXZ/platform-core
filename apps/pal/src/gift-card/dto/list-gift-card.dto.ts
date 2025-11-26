@@ -7,7 +7,7 @@ import {
 import { Type } from "class-transformer";
 import { IsDate, IsMongoId, IsOptional, IsString } from "class-validator";
 
-import { QueryDto } from "src/common";
+import { QueryDtoWithSoftDelete } from "src/common";
 import { GiftCardDoc } from "src/gift-card/entities/gift-card.entity";
 import { getSortParams } from "src/lib/sort";
 
@@ -15,9 +15,13 @@ import { UpdateGiftCardDto } from "./update-gift-card.dto";
 
 const sortParams = getSortParams(GiftCardDoc);
 export class ListGiftCardQuery extends IntersectionType(
-  OmitType(UpdateGiftCardDto, ["expireAt"] as const),
+  OmitType(UpdateGiftCardDto, [
+    "expireAt",
+    "deviceMfrId",
+    "deviceSellerId",
+  ] as const),
   PickType(GiftCardDoc, ["uid", "genRecordId", "userScope"] as const),
-  OmitType(QueryDto, ["_sort"]),
+  OmitType(QueryDtoWithSoftDelete, ["_sort"]),
 ) {
   /**
    * 促销有效期 大于等于该时间
@@ -97,4 +101,18 @@ export class ListGiftCardQuery extends IntersectionType(
   @IsString()
   @ApiProperty({ enum: sortParams })
   _sort?: (typeof sortParams)[number];
+
+  /**
+   * 按 deviceMfrId 筛选
+   */
+  @IsOptional()
+  @IsMongoId({ each: true })
+  deviceMfrId?: string[];
+
+  /**
+   * 按 deviceSellerId 筛选
+   */
+  @IsOptional()
+  @IsMongoId({ each: true })
+  deviceSellerId?: string[];
 }

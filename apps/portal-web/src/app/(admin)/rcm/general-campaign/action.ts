@@ -12,8 +12,8 @@ export const listGiftCardByGeneralCampaignId = makeAction(
   async (generalCampaignId: string) => {
     const res = await listGiftCards({
       generalCampaignId,
-      _limit: 1,
-      _count: false,
+      limit: 1,
+      count: false,
     });
     return res;
   },

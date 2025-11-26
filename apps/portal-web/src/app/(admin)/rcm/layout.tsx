@@ -55,6 +55,13 @@ const menuItems: IMenuItem[] = [
     permissions: routes.apps.rcm.generalCampaign.permissions,
     icon: <MenuSquare size={16} />,
   },
+  {
+    key: "rcm-gift-card",
+    label: "通用礼品卡管理",
+    url: routes.apps.rcm.giftCard.path,
+    permissions: routes.apps.rcm.giftCard.permissions,
+    icon: <MenuSquare size={16} />,
+  },
 ];
 
 interface AppLayoutLayoutProps {

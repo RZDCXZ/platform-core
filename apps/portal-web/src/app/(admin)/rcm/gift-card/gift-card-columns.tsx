@@ -1,0 +1,225 @@
+"use client";
+
+import { ymdhms } from "@repo/ts-utils/time";
+import { Eye, Ticket, Trash2 } from "lucide-react";
+
+import {
+  createColumnHelper,
+  EditableCellCombobox,
+  EditableCellDatePicker,
+  EditableCellInput,
+  TableActions,
+  type TableAction,
+} from "@/components/data-table";
+import { Switch } from "@/components/ui/switch";
+import { GiftCard } from "@/features/gift-card";
+import { permissions } from "@/lib/route";
+
+import { editGiftCardSchema } from "./schema";
+import { useGiftCard } from "./use-gift-card";
+
+const columnHelper = createColumnHelper<GiftCard>();
+
+export const useGiftCardColumns = () => {
+  const {
+    showGiftCardDetail,
+    generalCampaignOptions,
+    tagOptions,
+    mfrOptions,
+    sellerOptions,
+  } = useGiftCard();
+
+  const handleDelete = async () => {};
+
+  const handleUpdate = async () => {};
+
+  return [
+    columnHelper.accessor("code", {
+      id: "code",
+      header: "code",
+      meta: { inlineEditing: true, fixed: "left" },
+      maxSize: 200,
+      size: 200,
+      cell: ({ cell, row, table }) => (
+        <EditableCellInput
+          columnId="code"
+          rowIndex={row.index}
+          schema={editGiftCardSchema.shape.code}
+          table={table}
+          updateField={handleUpdate}
+          value={cell.getValue()}
+          className="font-mono"
+          editorProps={{
+            classNames: {
+              input: "field-sizing-content font-mono",
+            },
+          }}
+        />
+      ),
+    }),
+    columnHelper.accessor((row) => row.generalCampaign.name || "--", {
+      id: "generalCampaignId",
+      header: "促销名",
+      meta: { inlineEditing: true },
+      size: 400,
+      cell: ({ row, table }) => (
+        <EditableCellCombobox
+          columnId="generalCampaignId"
+          rowIndex={row.index}
+          schema={editGiftCardSchema.shape.generalCampaignId}
+          table={table}
+          updateField={handleUpdate}
+          value={row.original.generalCampaign.id}
+          editorProps={{
+            options: generalCampaignOptions,
+            searchAble: true,
+            placeholder: "请选择促销",
+          }}
+        />
+      ),
+    }),
+    columnHelper.accessor((row) => row.week, {
+      id: "week",
+      header: "生产批次",
+    }),
+    columnHelper.accessor((row) => (row.expireAt ? ymdhms(row.expireAt) : ""), {
+      id: "expireAt",
+      header: "兑换截止时间",
+      meta: { inlineEditing: true },
+      size: 210,
+      cell: ({ cell, row, table }) => (
+        <EditableCellDatePicker
+          columnId="expireAt"
+          rowIndex={row.index}
+          schema={editGiftCardSchema.shape.expireAt}
+          table={table}
+          updateField={handleUpdate}
+          value={cell.getValue()}
+          editorProps={{
+            allowClear: false,
+            placeholder: "请选择时间",
+            showTime: true,
+          }}
+        />
+      ),
+    }),
+    columnHelper.accessor((row) => row.tags?.join(", ") || "", {
+      id: "tags",
+      header: "标签",
+      size: 480,
+      meta: { inlineEditing: true },
+      cell: ({ row, table }) => {
+        const selectedValues = row.original.tags || [];
+        return (
+          <EditableCellCombobox
+            columnId="tags"
+            editorProps={{
+              options: tagOptions,
+              classNames: "w-full text-sm",
+              multiple: true,
+              allowClear: true,
+              placeholder: "请选择或创建标签",
+              searchAble: true,
+              createAble: true,
+            }}
+            dataFieldName="tags"
+            rowIndex={row.index}
+            schema={editGiftCardSchema.shape.tags}
+            table={table}
+            updateField={handleUpdate}
+            value={selectedValues}
+          />
+        );
+      },
+    }),
+    columnHelper.accessor((row) => row.deviceSellerId || "--", {
+      id: "deviceSellerId",
+      header: "销售渠道",
+      meta: { inlineEditing: true },
+      size: 400,
+      cell: ({ row, table }) => (
+        <EditableCellCombobox
+          columnId="deviceSellerId"
+          rowIndex={row.index}
+          schema={editGiftCardSchema.shape.deviceSellerId}
+          table={table}
+          updateField={handleUpdate}
+          value={row.original.deviceSellerId}
+          editorProps={{
+            options: sellerOptions,
+            searchAble: true,
+            placeholder: "请选择销售渠道",
+          }}
+        />
+      ),
+    }),
+    columnHelper.accessor((row) => row.deviceMfrId || "--", {
+      id: "deviceMfrId",
+      header: "制造商",
+      meta: { inlineEditing: true },
+      size: 400,
+      cell: ({ row, table }) => (
+        <EditableCellCombobox
+          columnId="deviceMfrId"
+          rowIndex={row.index}
+          schema={editGiftCardSchema.shape.deviceMfrId}
+          table={table}
+          updateField={handleUpdate}
+          value={row.original.deviceMfrId}
+          editorProps={{
+            options: mfrOptions,
+            searchAble: true,
+            placeholder: "请选择制造商",
+          }}
+        />
+      ),
+    }),
+    columnHelper.accessor((row) => (row.useAt ? ymdhms(row.useAt) : ""), {
+      id: "useAt",
+      header: "使用时间",
+      enableSorting: true,
+      cell: ({ cell }) => {
+        const time = cell.getValue();
+        return time ? ymdhms(time) : "--";
+      },
+    }),
+    columnHelper.accessor((row) => row.isActive, {
+      id: "isActive",
+      header: "禁用",
+      cell: () => (
+        <Switch className="data-[state=unchecked]:border-foreground/40 [&>span]:data-[state=unchecked]:bg-foreground/40! data-[state=unchecked]:bg-foreground/10 cursor-pointer p-1 data-[state=checked]:border-[rgb(210,30,30)] data-[state=checked]:bg-[rgba(210,30,30,0.1)] [&>span]:size-3 [&>span]:data-[state=checked]:bg-[rgba(213,30,30,1)]" />
+      ),
+    }),
+    columnHelper.display({
+      id: "actions",
+      header: "操作",
+      meta: { fixed: "right", tabs: ["base-info"] },
+      cell: ({ row }) => {
+        const actions: TableAction<GiftCard>[] = [
+          {
+            type: "button",
+            label: "兑换",
+            icon: Ticket,
+            handler: () => {},
+          },
+          {
+            type: "button",
+            label: "查看",
+            icon: Eye,
+            permissions: [permissions.rcm.giftCard.view],
+            handler: showGiftCardDetail,
+          },
+          {
+            type: "button",
+            label: "删除",
+            icon: Trash2,
+            className: "text-error/70! hover:bg-error/5!",
+            permissions: [permissions.rcm.giftCard.delete],
+            handler: handleDelete,
+          },
+        ];
+        return <TableActions actions={actions} data={row.original} />;
+      },
+    }),
+  ];
+};

@@ -1,5 +1,5 @@
 {
-  "hash": "6e3c702b10e421b0b344d2a6b4fe6e5a2f49205a3cac6e6d6e9ba013760fece2",
+  "hash": "e3dad58c6fb3ecb151ed607560b3ca53aadee350026a4a381e98dec2acb0f77c",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -22671,6 +22671,64 @@
             }
           },
           {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否只包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "deleteAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
             "name": "_sort",
             "required": false,
             "in": "query",
@@ -22775,6 +22833,30 @@
             }
           },
           {
+            "name": "deviceMfrId",
+            "required": false,
+            "in": "query",
+            "description": "按 deviceMfrId 筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "deviceSellerId",
+            "required": false,
+            "in": "query",
+            "description": "按 deviceSellerId 筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "code",
             "required": false,
             "in": "query",
@@ -22793,24 +22875,6 @@
               "items": {
                 "type": "string"
               }
-            }
-          },
-          {
-            "name": "deviceSellerId",
-            "required": false,
-            "in": "query",
-            "description": "销售渠道 ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "deviceMfrId",
-            "required": false,
-            "in": "query",
-            "description": "制造商 ID",
-            "schema": {
-              "type": "string"
             }
           },
           {

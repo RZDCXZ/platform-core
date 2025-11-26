@@ -5,26 +5,41 @@ import type { IResponsePaginated } from "@/types/actions";
 
 import { toGiftCard } from "./dto";
 
-import type {
-  ListGiftCardsQuery,
-  GiftCard,
-} from "./type";
+import type { GiftCard, ListGiftCardsQuery } from "./type";
 
 export async function listGiftCards(
   query: ListGiftCardsQuery = {},
 ): Promise<IResponsePaginated<GiftCard>> {
-  const { _limit = 10, _offset = 0, _sort, ...filter } = query;
+  const { limit = 10, offset = 0, sort, count, ...filter } = query;
   const res = await pal.listGiftCards({
     query: {
-      _limit,
-      _offset,
-      _sort,
+      _limit: limit,
+      _offset: offset,
+      _sort: sort,
+      _count: count,
       ...filter,
     },
   });
-  const _total = res.response.headers.get("x-total-count");
+
+  const result = res.data.map(toGiftCard);
+  const total = Number(res.response.headers.get("x-total-count") ?? 0);
   return {
-    result: res.data.map(toGiftCard),
-    total: _total !== null ? Number(_total) : 0,
+    result,
+    total,
   };
+}
+
+export async function getGiftCard(searchCriteria: string): Promise<GiftCard> {
+  const res = await pal.getGiftCard({ path: { searchCriteria } });
+  return toGiftCard(res.data);
+}
+
+export async function suggestGiftCardTags(): Promise<string[]> {
+  const res = await pal.suggestGiftCardTags({
+    query: {
+      _limit: 1000,
+      _count: false,
+    },
+  });
+  return res.data;
 }
