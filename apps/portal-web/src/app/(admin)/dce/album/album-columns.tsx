@@ -34,7 +34,13 @@ export const useAlbumColumns = ({
 }: {
   onAudioTrackView: (album: Album) => void;
 }) => {
-  const { currentTab, scopesOptions, deviceSeriesOptions, characterOptions } = useAlbum();
+  const {
+    currentTab,
+    scopesOptions,
+    deviceSeriesOptions,
+    characterOptions,
+    handleUpdateAlbumWithAccessPolicy,
+  } = useAlbum();
   const toaster = useToast();
   const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.dce.edit],
@@ -193,7 +199,13 @@ export const useAlbumColumns = ({
             rowIndex={row.index}
             schema={editAlbumSchema.shape.shelfToScopes}
             table={table}
-            updateField={() => { }}
+            updateField={({ columnId, value }) =>
+              handleUpdateAlbumWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
             value={row.original.shelfToScopes?.map((item) => item.value) || []}
             valueTransformForTable={(val: unknown) => {
               if (Array.isArray(val)) {
@@ -203,7 +215,7 @@ export const useAlbumColumns = ({
               }
               return val;
             }}
-            canEdit={false}
+            canEdit={row.original.canShelf}
           />
         ),
       }),
@@ -227,8 +239,16 @@ export const useAlbumColumns = ({
             rowIndex={row.index}
             schema={editAlbumSchema.shape.shelfToDeviceSeries}
             table={table}
-            updateField={() => { }}
-            value={row.original.shelfToDeviceSeries?.map((item) => item.value) || []}
+            updateField={({ columnId, value }) =>
+              handleUpdateAlbumWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
+            value={
+              row.original.shelfToDeviceSeries?.map((item) => item.value) || []
+            }
             valueTransformForTable={(val: unknown) => {
               if (Array.isArray(val)) {
                 return val.map((val: unknown) => ({
@@ -237,7 +257,7 @@ export const useAlbumColumns = ({
               }
               return val;
             }}
-            canEdit={false}
+            canEdit={row.original.canShelf}
           />
         ),
       }),
@@ -261,8 +281,16 @@ export const useAlbumColumns = ({
             rowIndex={row.index}
             schema={editAlbumSchema.shape.shelfToCharacters}
             table={table}
-            updateField={() => { }}
-            value={row.original.shelfToCharacters?.map((item) => item.value) || []}
+            updateField={({ columnId, value }) =>
+              handleUpdateAlbumWithAccessPolicy(
+                row.original.id,
+                columnId,
+                value,
+              )
+            }
+            value={
+              row.original.shelfToCharacters?.map((item) => item.value) || []
+            }
             valueTransformForTable={(val: unknown) => {
               if (Array.isArray(val)) {
                 return val.map((val: unknown) => ({
@@ -271,12 +299,20 @@ export const useAlbumColumns = ({
               }
               return val;
             }}
-            canEdit={false}
+            canEdit={row.original.canShelf}
           />
         ),
       }),
     ],
-    [canEdit, handleUpdateAlbum, scopesOptions, deviceSeriesOptions, characterOptions, onAudioTrackView],
+    [
+      canEdit,
+      handleUpdateAlbum,
+      handleUpdateAlbumWithAccessPolicy,
+      scopesOptions,
+      deviceSeriesOptions,
+      characterOptions,
+      onAudioTrackView,
+    ],
   );
 
   const columnVisibility = useMemo(() => {

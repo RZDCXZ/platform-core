@@ -9,5 +9,6 @@ export interface AlbumWithExpandInfo extends Album {
   shelfToScopes: ShelfItem[];
   shelfToDeviceSeries: ShelfItem[];
   shelfToCharacters: ShelfItem[];
+  canShelf: boolean;
 }
 

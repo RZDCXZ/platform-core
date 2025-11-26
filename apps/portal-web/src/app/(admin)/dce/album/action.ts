@@ -2,7 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 
-import { listAccessPolicies } from "@/features/access-policy";
+import {
+  createAccessPolicy,
+  CreateAccessPolicyDto,
+  deleteAccessPolicy,
+  listAccessPolicies,
+} from "@/features/access-policy";
 import {
   ListAlbumQuery,
   listAlbums,
@@ -78,11 +83,16 @@ export const listAllAlbums = makeAction(
         DEVICE_SERIES_CODE: [],
         CHARACTER: [],
       };
+      const cover = album.albumAssets?.cover;
+      const hasMediaAssets =
+        !!cover && !!(cover.gif || cover.image || cover.mp4 || cover.riv);
+      const canShelf = !!album.title && hasMediaAssets;
       const albumData: AlbumWithExpandInfo = {
         ...album,
         shelfToScopes: policies.USER_SCOPE,
         shelfToDeviceSeries: policies.DEVICE_SERIES_CODE,
         shelfToCharacters: policies.CHARACTER,
+        canShelf,
       };
       total++;
       if (filtered.length < limit && total > offset) {
@@ -102,6 +112,42 @@ export const updateAlbumAction = makeAction(
     const updated = await updateAlbum(id, dto);
     revalidatePath(routes.apps.dce.album.index.path, "layout");
     return updated;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.edit],
+    },
+  },
+);
+
+/**
+ * 创建访问策略
+ * @param dto - 创建访问策略所需的参数
+ * @returns Promise 返回创建的访问策略
+ */
+export const createAccessPolicyAction = makeAction(
+  async (dto: CreateAccessPolicyDto) => {
+    const created = await createAccessPolicy(dto);
+    revalidatePath(routes.apps.dce.album.index.path, "layout");
+    return created;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.edit],
+    },
+  },
+);
+
+/**
+ * 删除访问策略
+ * @param id - 访问策略 ID
+ * @returns Promise 返回删除操作结果
+ */
+export const deleteAccessPolicyAction = makeAction(
+  async (id: string) => {
+    await deleteAccessPolicy(id);
+    revalidatePath(routes.apps.dce.album.index.path, "layout");
+    return { success: true };
   },
   {
     permission: {
