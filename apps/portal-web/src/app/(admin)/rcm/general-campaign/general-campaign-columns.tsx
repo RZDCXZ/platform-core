@@ -21,6 +21,7 @@ import { permissions } from "@/lib/route";
 import {
   deleteGeneralCampaignAction,
   listGiftCardByGeneralCampaignId,
+  updateGeneralCampaignAction,
 } from "./action";
 import { editGeneralCampaignSchema } from "./schema";
 import { useGeneralCampaign } from "./use-general-campaign";
@@ -36,6 +37,24 @@ export const useGeneralCampaignColumns = () => {
   const { hasPermission: canDelete } = usePermission({
     requiredPermissions: [permissions.rcm.generalCampaign.delete],
   });
+
+  const handleUpdate = useCallback(
+    async (generalCampaignId: string, columnId: string, value: unknown) => {
+      try {
+        const response = await updateGeneralCampaignAction(generalCampaignId, {
+          [columnId]: value,
+        });
+        if (response.success) {
+          toaster.success("促销更新成功");
+        } else {
+          toaster.error(response.message || "促销更新失败");
+        }
+      } catch {
+        toaster.error("更新失败，请重试");
+      }
+    },
+    [toaster],
+  );
 
   const handleDelete = useCallback(
     async (generalCampaign: GeneralCampaign) => {
@@ -87,7 +106,9 @@ export const useGeneralCampaignColumns = () => {
             rowIndex={row.index}
             schema={editGeneralCampaignSchema.shape.name}
             table={table}
-            updateField={() => {}}
+            updateField={({ columnId, value }) =>
+              handleUpdate(row.original.id, columnId, value)
+            }
             value={cell.getValue()}
             editorProps={{
               classNames: {
@@ -111,7 +132,9 @@ export const useGeneralCampaignColumns = () => {
               rowIndex={row.index}
               schema={editGeneralCampaignSchema.shape.gtmLabels}
               table={table}
-              updateField={() => {}}
+              updateField={({ columnId, value }) =>
+                handleUpdate(row.original.id, columnId, value)
+              }
               value={row.original.gtmLabels || []}
               editorProps={{
                 options: gtmLabelOptions,
@@ -144,7 +167,9 @@ export const useGeneralCampaignColumns = () => {
                 rowIndex={row.index}
                 schema={editGeneralCampaignSchema.shape.planId}
                 table={table}
-                updateField={() => {}}
+                updateField={({ columnId, value }) =>
+                  handleUpdate(row.original.id, columnId, value)
+                }
                 value={row.original.freePlan.id}
                 editorProps={{
                   options: planOptions,
@@ -169,7 +194,9 @@ export const useGeneralCampaignColumns = () => {
             rowIndex={row.index}
             schema={editGeneralCampaignSchema.shape.quantity}
             table={table}
-            updateField={() => {}}
+            updateField={({ columnId, value }) =>
+              handleUpdate(row.original.id, columnId, Number(value))
+            }
             value={row.original.freePlan.quantity}
             editorProps={{ classNames: { wrapper: "w-[120px]" } }}
             onlyNumber
@@ -192,7 +219,9 @@ export const useGeneralCampaignColumns = () => {
               rowIndex={row.index}
               schema={editGeneralCampaignSchema.shape.expireAt}
               table={table}
-              updateField={() => {}}
+              updateField={({ columnId, value }) =>
+                handleUpdate(row.original.id, columnId, value)
+              }
               value={cell.getValue()}
               editorProps={{
                 allowClear: false,
@@ -231,7 +260,7 @@ export const useGeneralCampaignColumns = () => {
           ]
         : []),
     ],
-    [canDelete, gtmLabelOptions, planOptions, handleDelete],
+    [canDelete, gtmLabelOptions, planOptions, handleDelete, handleUpdate],
   );
 
   return columns;

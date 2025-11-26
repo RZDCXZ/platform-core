@@ -119,6 +119,10 @@ export const campaignErrCodes: Record<string, string> = {
   DUPLICATE_NAME: "促销名不可重复",
 };
 
+export const generalCampaignErrCodes: Record<string, string> = {
+  DUPLICATE_NAME: "促销名不可重复",
+};
+
 export const deviceGiftCardErrCodes: Record<string, string> = {
   DEVICE_GIFT_CARD_NOT_FOUND_CODE: "设备礼品卡不存在",
   DEVICE_GIFT_CARD_EXPIRED_CODE: "礼品卡/促销已过期",
@@ -131,13 +135,8 @@ export const deviceGiftCardErrCodes: Record<string, string> = {
 };
 
 export const deviceGenRecordErrCodes: Record<string, string> = {
-  PARTNER_MISMATCH:
-    "设备系列、制造商和销售渠道不属于同一合作伙伴",
+  PARTNER_MISMATCH: "设备系列、制造商和销售渠道不属于同一合作伙伴",
   DEVICE_SERIES_NOT_FOUND: "设备系列不存在",
   DEVICE_MANUFACTURE_NOT_FOUND: "制造商不存在",
   DEVICE_SELLER_NOT_FOUND: "销售渠道不存在",
-};
-
-export const generalCampaignErrCodes: Record<string, string> = {
-  DUPLICATE_NAME: "促销名不可重复",
 };

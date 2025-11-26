@@ -3,7 +3,13 @@
 import { revalidatePath } from "next/cache";
 
 import { generalCampaignErrCodes } from "@/constants";
-import { createGeneralCampaign, CreateGeneralCampaignDto, deleteGeneralCampaign } from "@/features/general-campaign";
+import {
+  createGeneralCampaign,
+  CreateGeneralCampaignDto,
+  deleteGeneralCampaign,
+  updateGeneralCampaign,
+  UpdateGeneralCampaignDto,
+} from "@/features/general-campaign";
 import { listGiftCards } from "@/features/gift-card";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
@@ -45,6 +51,20 @@ export const createGeneralCampaignAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.rcm.generalCampaign.create],
+    },
+    customErrorCodes: generalCampaignErrCodes,
+  },
+);
+
+export const updateGeneralCampaignAction = makeAction(
+  async (generalCampaignId: string, dto: UpdateGeneralCampaignDto) => {
+    const updated = await updateGeneralCampaign(generalCampaignId, dto);
+    revalidatePath(routes.apps.rcm.generalCampaign.path, "layout");
+    return updated;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.rcm.generalCampaign.edit],
     },
     customErrorCodes: generalCampaignErrCodes,
   },

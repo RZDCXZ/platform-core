@@ -47,3 +47,11 @@ export interface CreateGeneralCampaignDto {
   planId: string;
   quantity: number;
 }
+
+export interface UpdateGeneralCampaignDto {
+  name?: string;
+  gtmLabels?: Array<string>;
+  planId?: string;
+  quantity?: number;
+  expireAt?: Date;
+}
