@@ -11,6 +11,7 @@ import { listGeneralCampaigns } from "@/features/general-campaign";
 import { permissions } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
 
+import { CreateGeneralCampaignModal } from "./create-general-campaign";
 import { useGeneralCampaignColumns } from "./general-campaign-columns";
 import { toQuery } from "./helper";
 import { useGeneralCampaign } from "./use-general-campaign";
@@ -27,6 +28,8 @@ export function GeneralCampaignTableToolbar({
 }: GeneralCampaignTableToolbarProps) {
   const { generalCampaigns } = useGeneralCampaign();
   const [showExportDialog, setShowExportDialog] = useState<boolean>(false);
+  // 创建模态框状态
+  const [showCreateModal, setShowCreateModal] = useState(false);
   const searchParams = useSearchParams();
   const columns = useGeneralCampaignColumns();
   return (
@@ -40,7 +43,9 @@ export function GeneralCampaignTableToolbar({
               className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
               variant="outline"
               size="sm"
-              onClick={() => {}}
+              onClick={() => {
+                setShowCreateModal(true);
+              }}
             >
               <Plus size={16} />
               <span>新建促销</span>
@@ -78,6 +83,11 @@ export function GeneralCampaignTableToolbar({
           title="通用礼品卡促销导出"
         />
       )}
+
+      <CreateGeneralCampaignModal
+        open={showCreateModal}
+        onOpenChange={setShowCreateModal}
+      />
     </>
   );
 }

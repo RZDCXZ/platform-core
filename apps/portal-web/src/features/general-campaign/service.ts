@@ -4,7 +4,7 @@ import { pal } from "@/lib/sdk";
 import type { IResponsePaginated } from "@/types/actions";
 
 import { toGeneralCampaign } from "./dto";
-import { GeneralCampaign, ListGeneralCampaignQuery } from "./type";
+import { CreateGeneralCampaignDto, GeneralCampaign, ListGeneralCampaignQuery } from "./type";
 
 export async function listGeneralCampaigns(
   query: ListGeneralCampaignQuery = {},
@@ -38,4 +38,11 @@ export async function suggestGeneralCampaignGtmLabels(): Promise<string[]> {
 
 export async function deleteGeneralCampaign(generalCampaignId: string): Promise<void> {
   await pal.deleteGeneralCampaign({ path: { generalCampaignId } });
+}
+
+export async function createGeneralCampaign(
+  dto: CreateGeneralCampaignDto,
+): Promise<GeneralCampaign> {
+  const res = await pal.createGeneralCampaign({ body: dto });
+  return toGeneralCampaign(res.data);
 }

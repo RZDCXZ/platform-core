@@ -40,3 +40,10 @@ export interface GeneralCampaign {
   expireAt: Date;
   freePlan: GeneralCampaignFreePlanDoc;
 }
+
+export interface CreateGeneralCampaignDto {
+  name: string;
+  expireAt: Date;
+  planId: string;
+  quantity: number;
+}
