@@ -48,7 +48,7 @@ export function HeroMobile({ hero }: HeroMobileProps) {
 
   const renderMobile = (item: SlideItem) => (
     <div
-      className="custom-em animate__animated animate__fadeInUp relative block h-screen w-full overflow-hidden bg-cover bg-center bg-no-repeat sm:hidden"
+      className="custom-em animate__animated animate__fadeInUp relative block h-screen w-full overflow-hidden bg-cover bg-center bg-no-repeat mobile-only"
       style={{
         animationDelay: "500ms",
         backgroundImage: `url(${item.background})`,
