@@ -28,7 +28,6 @@ export function ResellerTableToolbar({
       <PermissionGuard requiredPermissions={[permissions.reseller.create]}>
         <div className="inline-flex items-center gap-3">
           <Button
-            className="hidden md:flex"
             variant="outline"
             size="sm"
             onClick={() => setShowCreateModal(true)}
