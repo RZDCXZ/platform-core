@@ -47,6 +47,7 @@ export const rcmPermissions = {
     edit: "rcm:giftCards:edit",
     delete: "rcm:giftCards:delete",
     export: "rcm:giftCards:export",
+    disable: "rcm:giftCards:disable",
   },
 };
 
@@ -149,6 +150,7 @@ export const rcmPermissionRoles = {
     "pt:hvv.rcm:editor",
     "pt:hvv.rcm:viewer",
   ],
+  [rcmPermissions.giftCard.disable]: ["pt:hvv.rcm:admin"],
 };
 
 export const rcmRoutes = {

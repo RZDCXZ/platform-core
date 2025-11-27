@@ -44,23 +44,21 @@ export async function suggestGiftCardTags(): Promise<string[]> {
   return res.data;
 }
 
-export async function updateGiftCard(
-  id: string,
-  data: UpdateGiftCardDto,
-): Promise<GiftCard> {
-  const res = await pal.updateGiftCard({
-    path: {
-      searchCriteria: id,
-    },
-    body: data,
-  });
-  return toGiftCard(res.data);
-}
-
 export async function deleteGiftCard(id: string): Promise<void> {
   await pal.deleteGiftCard({
     path: {
       searchCriteria: id,
     },
   });
+}
+
+export async function updateGiftCard(
+  searchCriteria: string,
+  dto: UpdateGiftCardDto,
+): Promise<GiftCard> {
+  const res = await pal.updateGiftCard({
+    path: { searchCriteria },
+    body: dto,
+  });
+  return toGiftCard(res.data);
 }

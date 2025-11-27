@@ -2,7 +2,7 @@
 
 import { ymdhms } from "@repo/ts-utils/time";
 import { Eye, Ticket, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
 import {
   createColumnHelper,
@@ -14,8 +14,15 @@ import {
   type UpdateFieldDto,
 } from "@/components/data-table";
 import { useConfirmDialog } from "@/components/dialog";
+import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { GiftCard } from "@/features/gift-card";
+import { usePermission } from "@/hooks/use-permission";
 import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
@@ -39,6 +46,9 @@ export const useGiftCardColumns = () => {
   const { confirm } = useConfirmDialog();
   const toaster = useToast();
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const { hasPermission: canDisable } = usePermission({
+    requiredPermissions: [permissions.rcm.giftCard.disable],
+  });
 
   const handleDelete = async (giftCard: GiftCard) => {
     try {
@@ -102,6 +112,24 @@ export const useGiftCardColumns = () => {
       toaster.error("更新失败，请重试");
     }
   };
+
+  const handleToggleActive = useCallback(
+    async (giftCardId: string, isActive: boolean) => {
+      try {
+        const response = await updateGiftCardAction(giftCardId, {
+          isActive,
+        });
+        if (response.success) {
+          toaster.success(isActive ? "已解除禁用" : "已禁用");
+        } else {
+          toaster.error(response.message || "操作失败");
+        }
+      } catch {
+        toaster.error("操作失败，请重试");
+      }
+    },
+    [toaster],
+  );
 
   return [
     columnHelper.accessor("code", {
@@ -274,22 +302,69 @@ export const useGiftCardColumns = () => {
     columnHelper.accessor((row) => (row.isActive ? "否" : "是"), {
       id: "isActive",
       header: "禁用",
-      cell: () => (
-        <Switch className="data-[state=unchecked]:border-foreground/40 [&>span]:data-[state=unchecked]:bg-foreground/40! data-[state=unchecked]:bg-foreground/10 cursor-pointer p-1 data-[state=checked]:border-[rgb(210,30,30)] data-[state=checked]:bg-[rgba(210,30,30,0.1)] [&>span]:size-3 [&>span]:data-[state=checked]:bg-[rgba(213,30,30,1)]" />
-      ),
+      cell: ({ row }) => {
+        // 已兑换的礼品卡不显示开关
+        if (row.original.useAt) {
+          return null;
+        }
+
+        // 无禁用权限，显示文字
+        if (!canDisable) {
+          return row.original.isActive ? "否" : "是";
+        }
+
+        return (
+          <Switch
+            checked={!row.original.isActive} // 反转：checked=true 表示禁用（红色）
+            onCheckedChange={(checked) => {
+              handleToggleActive(row.original.id, !checked);
+            }}
+            className="data-[state=unchecked]:border-foreground/40 [&>span]:data-[state=unchecked]:bg-foreground/40! data-[state=unchecked]:bg-foreground/10 cursor-pointer p-1 data-[state=checked]:border-[rgb(210,30,30)] data-[state=checked]:bg-[rgba(210,30,30,0.1)] [&>span]:size-3 [&>span]:data-[state=checked]:bg-[rgba(213,30,30,1)]"
+          />
+        );
+      },
     }),
     columnHelper.display({
       id: "actions",
       header: "操作",
       meta: { fixed: "right", tabs: ["base-info"] },
       cell: ({ row }) => {
-        const actions: TableAction<GiftCard>[] = [
-          {
+        const actions: TableAction<GiftCard>[] = [];
+
+        // 只有未兑换的礼品卡才显示兑换按钮
+        if (!row.original.useAt) {
+          const isDisabled = !row.original.isActive;
+
+          actions.push({
             type: "button",
             label: "兑换",
             icon: Ticket,
             handler: () => {},
-          },
+            renderAction: isDisabled
+              ? () => (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <span className="inline-flex">
+                        <Button
+                          aria-label="兑换"
+                          variant="ghost"
+                          size="sm"
+                          disabled
+                          className="!h-4 cursor-not-allowed !p-0 opacity-50"
+                        >
+                          <Ticket size={16} />
+                        </Button>
+                      </span>
+                    </TooltipTrigger>
+                    <TooltipContent>已被禁用，不可兑换</TooltipContent>
+                  </Tooltip>
+                )
+              : undefined,
+          });
+        }
+
+        // 查看、删除按钮
+        actions.push(
           {
             type: "button",
             label: "查看",
@@ -306,7 +381,8 @@ export const useGiftCardColumns = () => {
             hidden: (data) => !!data.useAt,
             handler: handleDelete,
           },
-        ];
+        );
+
         return <TableActions actions={actions} data={row.original} />;
       },
     }),

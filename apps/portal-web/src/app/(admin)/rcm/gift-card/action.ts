@@ -27,7 +27,7 @@ export const deleteGiftCardAction = makeAction(
 export const updateGiftCardAction = makeAction(
   async (id: string, data: UpdateGiftCardDto) => {
     const res = await updateGiftCard(id, data);
-    revalidatePath(routes.apps.rcm.giftCard.path);
+    revalidatePath(routes.apps.rcm.giftCard.path, "layout");
     return res;
   },
   {
