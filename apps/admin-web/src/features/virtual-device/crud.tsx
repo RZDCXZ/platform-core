@@ -1,7 +1,7 @@
-import { ListVirtualDevicesRequest } from '@haivivi/pal-sdk-ts';
+import { ListVirtualDevicesRequest } from "@haivivi/pal-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { pal } from "src/services";
 
 /**
  * 获取虚拟设备列表
@@ -19,7 +19,7 @@ export const useVirtualDevicesList = (req: ListVirtualDevicesRequest = {}) => {
  * @returns
  */
 export const useVirtualDevice = (id: string) => {
-  const [state, getVirtualDevice] = useQuery(pal.getVirtualDevice, { virtualDeviceId: id });
+  const [state, getVirtualDevice] = useQuery(pal.getVirtualDevice, { searchCriteria: id });
   return [state, getVirtualDevice] as const;
 };
 

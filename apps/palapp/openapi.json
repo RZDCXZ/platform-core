@@ -1,5 +1,5 @@
 {
-  "hash": "545b43752ca3768914ef33cf1af1415188e78b17c72a37a0ab226ff9350e7084",
+  "hash": "9a0be6f0b80bd14c8be184922546af597f538f2128d2a47b8359916913cd4c06",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -4216,6 +4216,44 @@
         "responses": {
           "200": {
             "description": "The code has been redeemed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppRedeemByCodeResult"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/memberships/@redeemByGicCode": {
+      "post": {
+        "operationId": "redeemByGicCode",
+        "summary": "",
+        "description": "Redeem general gift card",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateGicByRedeem"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The gift card has been redeemed successfully",
             "content": {
               "application/json": {
                 "schema": {
@@ -10666,6 +10704,18 @@
         "required": [
           "campaigId",
           "campaigName"
+        ]
+      },
+      "UpdateGicByRedeem": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "礼品卡代码"
+          }
+        },
+        "required": [
+          "code"
         ]
       },
       "UserCheckInRecordType": {

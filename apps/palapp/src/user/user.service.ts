@@ -11,6 +11,7 @@ import {
   ListPaymentsData,
   listUserCheckInRecords,
   redeemMembershipByCode,
+  redeemMembershipByGicCode,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { ForbiddenException, Injectable } from "@nestjs/common";
 import { splitShortTimeSpan } from "@repo/ts-utils/time";
@@ -23,6 +24,7 @@ import { PalAppListPaymentQuery } from "./dto/list-payment.dto";
 import { PalAppListPointBalanceChangeQuery } from "./dto/list-point-balance-change.dto";
 import { ListPalAppUserCheckInRecordQuery } from "./dto/list-user-check-in-record.dto";
 import { UpdateDgcByRedeem } from "./dto/update-dgc-by-redeem.dto";
+import { UpdateGicByRedeem } from "./dto/update-gic-by-redeem.dto";
 import { PalAppMembership } from "./entities/membership.entity";
 import { PalAppOnlyToken } from "./entities/only-token.entity";
 import { PalAppPayment } from "./entities/payment.entity";
@@ -232,6 +234,23 @@ export class UserService {
     return {
       campaigId: result.data.campaign.id,
       campaigName: result.data.campaign.name,
+    };
+  }
+
+  async redeemByGicCode(
+    uid: string,
+    updateGicByRedeem: UpdateGicByRedeem,
+  ): Promise<PalAppRedeemByCodeResult> {
+    const { code } = updateGicByRedeem;
+    const result = await redeemMembershipByGicCode({
+      body: {
+        uid,
+        code,
+      },
+    });
+    return {
+      campaigId: result.data.generalCampaign.id,
+      campaigName: result.data.generalCampaign.name,
     };
   }
 

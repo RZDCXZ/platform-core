@@ -13,6 +13,7 @@ import {
 } from "src/general-campaign";
 import { GiftCard, GiftCardSchema, GiftCardService } from "src/gift-card";
 import { Order, OrderSchema } from "src/order";
+import { UserService } from "src/user";
 
 import { CreateGicGenRecordDto } from "./dto/create-gic-gen-record.dto";
 import {
@@ -82,6 +83,7 @@ describe("GicGenRecordService", () => {
           useValue: giftCardModel,
         },
         { provide: getModelToken(Order.name), useValue: orderModel },
+        UserService,
       ],
     }).compile();
 

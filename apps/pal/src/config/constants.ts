@@ -21,6 +21,7 @@ export const EXTERNAL_TEST = "TEST";
 export const EXTERNAL_DISCOUNT_ORDER_TICKET = "DISCOUNT_ORDER_TICKET";
 export const EXTERNAL_DEVICE_FIRST_BIND = "DEVICE_FIRST_BIND";
 export const EXTERNAL_DEVICE_GIFT_CARD = "DEVICE_GIFT_CARD";
+export const EXTERNAL_GIFT_CARD = "GIFT_CARD";
 
 export const CRON_ACCESS_POLICY_SYNC = "pal-cron-access-policy-sync";
 export const ACTION_ACCESS_POLICY_SYNC = "action-access-policy-sync";

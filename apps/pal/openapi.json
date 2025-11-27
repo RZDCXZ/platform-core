@@ -1,5 +1,5 @@
 {
-  "hash": "830466b30bb053a3b83a98fb79f39a36eab081ff7c269d9e50b5db84ac0f7ac3",
+  "hash": "580a2dafa3739151a3e28d7be877f9465122d74d3791d94e2c12b46eb5f4a316",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -8382,6 +8382,43 @@
         ]
       }
     },
+    "/pal/v1/memberships/@redeemByGicCode": {
+      "post": {
+        "operationId": "redeemMembershipByGicCode",
+        "summary": "",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedeemByGicCodeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Gift card redeemed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RedeemByGicCodeResult"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "memberships"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/pal/v1/memberships/{membershipId}/@addPoint": {
       "post": {
         "operationId": "membershipAddPoint",
@@ -9939,6 +9976,1085 @@
         },
         "tags": [
           "campaigns"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/gift-cards": {
+      "post": {
+        "operationId": "createGiftCard",
+        "summary": "",
+        "description": "Create gift card",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateGiftCardDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The gift card has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GiftCard"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "gift-cards"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listGiftCards",
+        "summary": "",
+        "description": "List gift cards",
+        "parameters": [
+          {
+            "name": "generalCampaignId",
+            "required": false,
+            "in": "query",
+            "description": "促销Id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "withDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "onlyDeleted",
+            "required": false,
+            "in": "query",
+            "description": "是否只包含已删除的数据",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "deleteAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "删除时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "expireAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "促销有效期 大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "expireAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "促销有效期 大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "expireAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "促销有效期 小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "expireAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "促销有效期 小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "useAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "使用时间 大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "useAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "使用时间 大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "useAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "使用时间 小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "useAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "使用时间 小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "orderId",
+            "required": false,
+            "in": "query",
+            "description": "订单 ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "deviceMfrId",
+            "required": false,
+            "in": "query",
+            "description": "按 deviceMfrId 筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "deviceSellerId",
+            "required": false,
+            "in": "query",
+            "description": "按 deviceSellerId 筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "isActive",
+            "required": false,
+            "in": "query",
+            "description": "启用状态",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "code",
+            "required": false,
+            "in": "query",
+            "description": "卡号",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tags",
+            "required": false,
+            "in": "query",
+            "description": "标签",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "week",
+            "required": false,
+            "in": "query",
+            "description": "批次",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "uid",
+            "required": false,
+            "in": "query",
+            "description": "用户 ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "genRecordId",
+            "required": false,
+            "in": "query",
+            "description": "批量生成 Id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userScope",
+            "required": false,
+            "in": "query",
+            "description": "用户 scope",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of gift cards.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GiftCard"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "gift-cards"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/gift-cards/@suggestTags": {
+      "get": {
+        "operationId": "suggestGiftCardTags",
+        "summary": "",
+        "description": "Get suggested tags",
+        "parameters": [
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get suggested tags list.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "gift-cards"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/gift-cards/{searchCriteria}": {
+      "get": {
+        "operationId": "getGiftCard",
+        "summary": "",
+        "description": "Find gift card by id or code",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The gift card with expected id or code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GiftCard"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "gift-cards"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateGiftCard",
+        "summary": "",
+        "description": "Update gift card",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateGiftCardDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The gift card updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GiftCard"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "gift-cards"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteGiftCard",
+        "summary": "",
+        "description": "Delete gift card",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "gift-cards"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/gift-cards/{searchCriteria}/@restore": {
+      "post": {
+        "operationId": "restoreGiftCard",
+        "summary": "",
+        "description": "Restore gift card",
+        "parameters": [
+          {
+            "name": "searchCriteria",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Restore gift card.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GiftCard"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "gift-cards"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/general-campaigns/@suggestGtmLabels": {
+      "get": {
+        "operationId": "suggestGeneralCampaignGtmLabels",
+        "summary": "",
+        "description": "Suggest GTM labels",
+        "parameters": [
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Suggest GTM labels based on campaign history.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "general-campaigns"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/general-campaigns": {
+      "post": {
+        "operationId": "createGeneralCampaign",
+        "summary": "",
+        "description": "Create general campaign",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateGeneralCampaignDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The general campaign has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneralCampaign"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "general-campaigns"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listGeneralCampaign",
+        "summary": "",
+        "description": "List general campaigns",
+        "parameters": [
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt",
+                "expireAt",
+                "-expireAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "freePlan.id",
+            "required": false,
+            "in": "query",
+            "description": "plan id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "gtmLabels",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "促销名",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of general campaign.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GeneralCampaign"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "general-campaigns"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/general-campaigns/{generalCampaignId}": {
+      "get": {
+        "operationId": "getGeneralCampaign",
+        "summary": "",
+        "description": "Find general campaign by id",
+        "parameters": [
+          {
+            "name": "generalCampaignId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The general campaign with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneralCampaign"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "general-campaigns"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateGeneralCampaign",
+        "summary": "",
+        "description": "Update general campaign",
+        "parameters": [
+          {
+            "name": "generalCampaignId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateGeneralCampaignDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The general campaign updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneralCampaign"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "general-campaigns"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteGeneralCampaign",
+        "summary": "",
+        "description": "Delete general campaign",
+        "parameters": [
+          {
+            "name": "generalCampaignId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "general-campaigns"
         ],
         "security": [
           {
@@ -22076,1085 +23192,6 @@
         ]
       }
     },
-    "/pal/v1/general-campaigns/@suggestGtmLabels": {
-      "get": {
-        "operationId": "suggestGeneralCampaignGtmLabels",
-        "summary": "",
-        "description": "Suggest GTM labels",
-        "parameters": [
-          {
-            "name": "_limit",
-            "required": false,
-            "in": "query",
-            "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_count",
-            "required": false,
-            "in": "query",
-            "description": "是否查询总数",
-            "schema": {
-              "default": true,
-              "type": "boolean"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Suggest GTM labels based on campaign history.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "general-campaigns"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/general-campaigns": {
-      "post": {
-        "operationId": "createGeneralCampaign",
-        "summary": "",
-        "description": "Create general campaign",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateGeneralCampaignDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "The general campaign has been successfully created.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GeneralCampaign"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "general-campaigns"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
-      "get": {
-        "operationId": "listGeneralCampaign",
-        "summary": "",
-        "description": "List general campaigns",
-        "parameters": [
-          {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "按id筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "_limit",
-            "required": false,
-            "in": "query",
-            "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_count",
-            "required": false,
-            "in": "query",
-            "description": "是否查询总数",
-            "schema": {
-              "default": true,
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "createAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "创建时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt",
-                "expireAt",
-                "-expireAt"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "name_like",
-            "required": false,
-            "in": "query",
-            "description": "名称 模糊查询",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "freePlan.id",
-            "required": false,
-            "in": "query",
-            "description": "plan id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "gtmLabels",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "name",
-            "required": false,
-            "in": "query",
-            "description": "促销名",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A paged array of general campaign.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/GeneralCampaign"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "general-campaigns"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/general-campaigns/{generalCampaignId}": {
-      "get": {
-        "operationId": "getGeneralCampaign",
-        "summary": "",
-        "description": "Find general campaign by id",
-        "parameters": [
-          {
-            "name": "generalCampaignId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The general campaign with expected id.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GeneralCampaign"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "general-campaigns"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
-      "patch": {
-        "operationId": "updateGeneralCampaign",
-        "summary": "",
-        "description": "Update general campaign",
-        "parameters": [
-          {
-            "name": "generalCampaignId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateGeneralCampaignDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The general campaign updated.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GeneralCampaign"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "general-campaigns"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
-      "delete": {
-        "operationId": "deleteGeneralCampaign",
-        "summary": "",
-        "description": "Delete general campaign",
-        "parameters": [
-          {
-            "name": "generalCampaignId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "No content."
-          }
-        },
-        "tags": [
-          "general-campaigns"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/gift-cards": {
-      "post": {
-        "operationId": "createGiftCard",
-        "summary": "",
-        "description": "Create gift card",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateGiftCardDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "The gift card has been successfully created.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GiftCard"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "gift-cards"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
-      "get": {
-        "operationId": "listGiftCards",
-        "summary": "",
-        "description": "List gift cards",
-        "parameters": [
-          {
-            "name": "generalCampaignId",
-            "required": false,
-            "in": "query",
-            "description": "促销Id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "按id筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "_limit",
-            "required": false,
-            "in": "query",
-            "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_count",
-            "required": false,
-            "in": "query",
-            "description": "是否查询总数",
-            "schema": {
-              "default": true,
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "createAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "创建时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "withDeleted",
-            "required": false,
-            "in": "query",
-            "description": "是否包含已删除的数据",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "onlyDeleted",
-            "required": false,
-            "in": "query",
-            "description": "是否只包含已删除的数据",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "deleteAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "删除时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "deleteAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "删除时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "deleteAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "删除时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "deleteAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "删除时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "expireAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "促销有效期 大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "expireAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "促销有效期 大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "expireAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "促销有效期 小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "expireAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "促销有效期 小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "useAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "使用时间 大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "useAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "使用时间 大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "useAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "使用时间 小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "useAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "使用时间 小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "orderId",
-            "required": false,
-            "in": "query",
-            "description": "订单 ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "deviceMfrId",
-            "required": false,
-            "in": "query",
-            "description": "按 deviceMfrId 筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "deviceSellerId",
-            "required": false,
-            "in": "query",
-            "description": "按 deviceSellerId 筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "isActive",
-            "required": false,
-            "in": "query",
-            "description": "启用状态",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "code",
-            "required": false,
-            "in": "query",
-            "description": "卡号",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "tags",
-            "required": false,
-            "in": "query",
-            "description": "标签",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "week",
-            "required": false,
-            "in": "query",
-            "description": "批次",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "uid",
-            "required": false,
-            "in": "query",
-            "description": "用户 ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "genRecordId",
-            "required": false,
-            "in": "query",
-            "description": "批量生成 Id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "userScope",
-            "required": false,
-            "in": "query",
-            "description": "用户 scope",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A paged array of gift cards.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/GiftCard"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "gift-cards"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/gift-cards/@suggestTags": {
-      "get": {
-        "operationId": "suggestGiftCardTags",
-        "summary": "",
-        "description": "Get suggested tags",
-        "parameters": [
-          {
-            "name": "_limit",
-            "required": false,
-            "in": "query",
-            "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_count",
-            "required": false,
-            "in": "query",
-            "description": "是否查询总数",
-            "schema": {
-              "default": true,
-              "type": "boolean"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Get suggested tags list.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "gift-cards"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/gift-cards/{searchCriteria}": {
-      "get": {
-        "operationId": "getGiftCard",
-        "summary": "",
-        "description": "Find gift card by id or code",
-        "parameters": [
-          {
-            "name": "searchCriteria",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The gift card with expected id or code.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GiftCard"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "gift-cards"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
-      "patch": {
-        "operationId": "updateGiftCard",
-        "summary": "",
-        "description": "Update gift card",
-        "parameters": [
-          {
-            "name": "searchCriteria",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateGiftCardDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The gift card updated.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GiftCard"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "gift-cards"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
-      "delete": {
-        "operationId": "deleteGiftCard",
-        "summary": "",
-        "description": "Delete gift card",
-        "parameters": [
-          {
-            "name": "searchCriteria",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "No content."
-          }
-        },
-        "tags": [
-          "gift-cards"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/gift-cards/{searchCriteria}/@restore": {
-      "post": {
-        "operationId": "restoreGiftCard",
-        "summary": "",
-        "description": "Restore gift card",
-        "parameters": [
-          {
-            "name": "searchCriteria",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Restore gift card.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GiftCard"
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "gift-cards"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
     "/pal/v1/gic-gen-records": {
       "post": {
         "operationId": "createGicGenRecord",
@@ -28451,6 +28488,95 @@
           "campaign"
         ]
       },
+      "RedeemByGicCodeDto": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "用户 ID"
+          },
+          "code": {
+            "type": "string",
+            "description": "礼品卡代码"
+          }
+        },
+        "required": [
+          "uid",
+          "code"
+        ]
+      },
+      "GeneralCampaign": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "gtmLabels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string",
+            "description": "促销名"
+          },
+          "expireAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "促销过期时间"
+          },
+          "freePlan": {
+            "description": "free plan",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FreePlanDoc"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "expireAt",
+          "freePlan"
+        ]
+      },
+      "RedeemByGicCodeResult": {
+        "type": "object",
+        "properties": {
+          "generalCampaign": {
+            "description": "促销",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GeneralCampaign"
+              }
+            ]
+          }
+        },
+        "required": [
+          "generalCampaign"
+        ]
+      },
       "PointUpdateType": {
         "type": "string",
         "description": "类型",
@@ -28853,6 +28979,270 @@
         ]
       },
       "UpdateCampaignDto": {
+        "type": "object",
+        "properties": {
+          "gtmLabels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string",
+            "description": "促销名"
+          },
+          "expireAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "促销过期时间"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "planId": {
+            "type": "string"
+          }
+        }
+      },
+      "CreateGiftCardDto": {
+        "type": "object",
+        "properties": {
+          "isActive": {
+            "type": "boolean",
+            "description": "是否启用",
+            "default": true
+          },
+          "generalCampaignId": {
+            "type": "string",
+            "description": "促销Id"
+          },
+          "code": {
+            "type": "string",
+            "description": "卡号"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "deviceSellerId": {
+            "type": "string",
+            "description": "销售渠道 ID"
+          },
+          "deviceMfrId": {
+            "type": "string",
+            "description": "制造商 ID"
+          },
+          "week": {
+            "type": "string",
+            "description": "批次"
+          }
+        },
+        "required": [
+          "isActive",
+          "generalCampaignId",
+          "code",
+          "deviceSellerId",
+          "deviceMfrId",
+          "week"
+        ]
+      },
+      "GiftCard": {
+        "type": "object",
+        "properties": {
+          "isActive": {
+            "type": "boolean",
+            "description": "是否启用",
+            "default": true
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "deleteAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity deleted at when"
+          },
+          "deleteBy": {
+            "type": "string",
+            "description": "Entity deleted by who"
+          },
+          "generalCampaign": {
+            "description": "通用礼品卡促销",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GeneralCampaign"
+              }
+            ]
+          },
+          "deviceSellerId": {
+            "type": "string",
+            "description": "销售渠道 ID"
+          },
+          "deviceMfrId": {
+            "type": "string",
+            "description": "制造商 ID"
+          },
+          "week": {
+            "type": "string",
+            "description": "批次"
+          },
+          "code": {
+            "type": "string",
+            "description": "卡号"
+          },
+          "expireAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "促销有效期"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "useAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "使用时间"
+          },
+          "uid": {
+            "type": "string",
+            "description": "用户 ID"
+          },
+          "userScope": {
+            "type": "string",
+            "description": "用户 scope"
+          },
+          "orders": {
+            "description": "订单",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Order"
+            }
+          },
+          "genRecordId": {
+            "type": "string",
+            "description": "批量生成 Id"
+          },
+          "subscription": {
+            "description": "订阅 ID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Subscription"
+              }
+            ]
+          }
+        },
+        "required": [
+          "isActive",
+          "id",
+          "generalCampaign",
+          "deviceSellerId",
+          "deviceMfrId",
+          "week",
+          "code",
+          "expireAt"
+        ]
+      },
+      "UpdateGiftCardDto": {
+        "type": "object",
+        "properties": {
+          "isActive": {
+            "type": "boolean",
+            "description": "是否启用",
+            "default": true
+          },
+          "generalCampaignId": {
+            "type": "string",
+            "description": "促销Id"
+          },
+          "expireAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "促销有效期"
+          },
+          "code": {
+            "type": "string",
+            "description": "卡号"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "deviceSellerId": {
+            "type": "string",
+            "description": "销售渠道 ID"
+          },
+          "deviceMfrId": {
+            "type": "string",
+            "description": "制造商 ID"
+          },
+          "week": {
+            "type": "string",
+            "description": "批次"
+          }
+        }
+      },
+      "CreateGeneralCampaignDto": {
+        "type": "object",
+        "properties": {
+          "quantity": {
+            "type": "number"
+          },
+          "planId": {
+            "type": "string"
+          },
+          "gtmLabels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string",
+            "description": "促销名"
+          },
+          "expireAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "促销过期时间"
+          }
+        },
+        "required": [
+          "quantity",
+          "planId",
+          "name",
+          "expireAt"
+        ]
+      },
+      "UpdateGeneralCampaignDto": {
         "type": "object",
         "properties": {
           "gtmLabels": {
@@ -33067,326 +33457,6 @@
           "audioTrackId": {
             "type": "string",
             "description": "歌曲 ID"
-          }
-        }
-      },
-      "CreateGeneralCampaignDto": {
-        "type": "object",
-        "properties": {
-          "quantity": {
-            "type": "number"
-          },
-          "planId": {
-            "type": "string"
-          },
-          "gtmLabels": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "name": {
-            "type": "string",
-            "description": "促销名"
-          },
-          "expireAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "促销过期时间"
-          }
-        },
-        "required": [
-          "quantity",
-          "planId",
-          "name",
-          "expireAt"
-        ]
-      },
-      "GeneralCampaign": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
-          "gtmLabels": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "name": {
-            "type": "string",
-            "description": "促销名"
-          },
-          "expireAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "促销过期时间"
-          },
-          "freePlan": {
-            "description": "free plan",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/FreePlanDoc"
-              }
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "expireAt",
-          "freePlan"
-        ]
-      },
-      "UpdateGeneralCampaignDto": {
-        "type": "object",
-        "properties": {
-          "gtmLabels": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "name": {
-            "type": "string",
-            "description": "促销名"
-          },
-          "expireAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "促销过期时间"
-          },
-          "quantity": {
-            "type": "number"
-          },
-          "planId": {
-            "type": "string"
-          }
-        }
-      },
-      "CreateGiftCardDto": {
-        "type": "object",
-        "properties": {
-          "isActive": {
-            "type": "boolean",
-            "description": "是否启用",
-            "default": true
-          },
-          "generalCampaignId": {
-            "type": "string",
-            "description": "促销Id"
-          },
-          "code": {
-            "type": "string",
-            "description": "卡号"
-          },
-          "tags": {
-            "description": "标签",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "deviceSellerId": {
-            "type": "string",
-            "description": "销售渠道 ID"
-          },
-          "deviceMfrId": {
-            "type": "string",
-            "description": "制造商 ID"
-          },
-          "week": {
-            "type": "string",
-            "description": "批次"
-          }
-        },
-        "required": [
-          "isActive",
-          "generalCampaignId",
-          "code",
-          "deviceSellerId",
-          "deviceMfrId",
-          "week"
-        ]
-      },
-      "GiftCard": {
-        "type": "object",
-        "properties": {
-          "isActive": {
-            "type": "boolean",
-            "description": "是否启用",
-            "default": true
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
-          "deleteAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity deleted at when"
-          },
-          "deleteBy": {
-            "type": "string",
-            "description": "Entity deleted by who"
-          },
-          "generalCampaign": {
-            "description": "通用礼品卡促销",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/GeneralCampaign"
-              }
-            ]
-          },
-          "deviceSellerId": {
-            "type": "string",
-            "description": "销售渠道 ID"
-          },
-          "deviceMfrId": {
-            "type": "string",
-            "description": "制造商 ID"
-          },
-          "week": {
-            "type": "string",
-            "description": "批次"
-          },
-          "code": {
-            "type": "string",
-            "description": "卡号"
-          },
-          "expireAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "促销有效期"
-          },
-          "tags": {
-            "description": "标签",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "useAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "使用时间"
-          },
-          "uid": {
-            "type": "string",
-            "description": "用户 ID"
-          },
-          "userScope": {
-            "type": "string",
-            "description": "用户 scope"
-          },
-          "orders": {
-            "description": "订单",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Order"
-            }
-          },
-          "genRecordId": {
-            "type": "string",
-            "description": "批量生成 Id"
-          },
-          "subscription": {
-            "description": "订阅 ID",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Subscription"
-              }
-            ]
-          }
-        },
-        "required": [
-          "isActive",
-          "id",
-          "generalCampaign",
-          "deviceSellerId",
-          "deviceMfrId",
-          "week",
-          "code",
-          "expireAt"
-        ]
-      },
-      "UpdateGiftCardDto": {
-        "type": "object",
-        "properties": {
-          "isActive": {
-            "type": "boolean",
-            "description": "是否启用",
-            "default": true
-          },
-          "generalCampaignId": {
-            "type": "string",
-            "description": "促销Id"
-          },
-          "expireAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "促销有效期"
-          },
-          "code": {
-            "type": "string",
-            "description": "卡号"
-          },
-          "tags": {
-            "description": "标签",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "deviceSellerId": {
-            "type": "string",
-            "description": "销售渠道 ID"
-          },
-          "deviceMfrId": {
-            "type": "string",
-            "description": "制造商 ID"
-          },
-          "week": {
-            "type": "string",
-            "description": "批次"
           }
         }
       },

@@ -6,6 +6,7 @@ import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { UserService } from "src/user";
 
 import {
   CreateGiftCardByGenDto,
@@ -13,6 +14,7 @@ import {
 } from "./dto/create-gift-card.dto";
 import { ListGiftCardQuery } from "./dto/list-gift-card.dto";
 import { SuggestGiftCardTagsDto } from "./dto/suggest-tags.dto";
+import { UpdateGicByRedeemDto } from "./dto/update-gic-by-redeem.dto";
 import { UpdateGiftCardDto } from "./dto/update-gift-card.dto";
 import { GiftCard, GiftCardDocument } from "./entities/gift-card.entity";
 
@@ -24,11 +26,21 @@ const changeListDto = (obj: ListGiftCardQuery) => {
   };
 };
 
+const changeUpdateGicByRedeemDto = (obj: UpdateGicByRedeemDto) => {
+  const { orderIds, subscriptionId, ...rest } = obj;
+  return {
+    ...rest,
+    ...(orderIds && { orders: orderIds }),
+    ...(subscriptionId && { subscription: subscriptionId }),
+  };
+};
+
 @Injectable()
 export class GiftCardService {
   constructor(
     @InjectModel(GiftCard.name)
     private readonly giftCardModel: Model<GiftCardDocument>,
+    private readonly userService: UserService,
   ) {}
 
   create(createDto: CreateGiftCardDto, expireAt: Date) {
@@ -200,5 +212,28 @@ export class GiftCardService {
       .exec();
 
     return result.map((item) => item._id);
+  }
+
+  async updateByRedeem(
+    id: string,
+    updateGicByRedeem: UpdateGicByRedeemDto,
+  ): Promise<GiftCardDocument> {
+    try {
+      if (updateGicByRedeem.uid) {
+        const user = await this.userService.get(updateGicByRedeem.uid);
+        updateGicByRedeem["userScope"] = user.scope;
+      }
+    } catch (error) {
+      console.error(
+        "Error retrieving user scope during gift card update by redeem:",
+        error,
+      );
+    }
+
+    return this.giftCardModel
+      .findByIdAndUpdate(id, changeUpdateGicByRedeemDto(updateGicByRedeem), {
+        new: true,
+      })
+      .exec();
   }
 }

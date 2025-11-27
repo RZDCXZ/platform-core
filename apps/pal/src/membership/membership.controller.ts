@@ -29,7 +29,10 @@ import { Response } from "express";
 import { times } from "lodash";
 
 import { errCodes } from "src/common";
-import { EXTERNAL_DEVICE_GIFT_CARD } from "src/config/constants";
+import {
+  EXTERNAL_DEVICE_GIFT_CARD,
+  EXTERNAL_GIFT_CARD,
+} from "src/config/constants";
 import { DeviceGiftCardService } from "src/device-gift-card";
 import { UpdateDgcByRedeemDto } from "src/device-gift-card/dto/update-dgc-by-redeem.dto";
 import { DeviceLogType } from "src/device-log";
@@ -37,6 +40,8 @@ import { DeviceLogInterceptor } from "src/device-log/device-log.interceptor";
 import { CreateDeviceLogUserPointUpdatedDto } from "src/device-log/dto/create-device-log-user-point-updated.dto";
 import { UserPointUpdateType } from "src/device-log/entities/payload-user-point-updated.entity";
 import { GearCheckInRecordService } from "src/gear-check-in-record/gear-check-in-record.service";
+import { GiftCardService } from "src/gift-card";
+import { UpdateGicByRedeemDto } from "src/gift-card/dto/update-gic-by-redeem.dto";
 import { LogRecord, setDeviceLogContext } from "src/lib/log";
 import { OrderService } from "src/order";
 import { PlanChannel, PlanService, PlanType } from "src/plan";
@@ -50,10 +55,12 @@ import {
 } from "./dto/create-membership.dto";
 import { ListMembershipQuery } from "./dto/list-membership.dto";
 import { RedeemByCodeDto } from "./dto/redeem-by-code.dto";
+import { RedeemByGicCodeDto } from "./dto/redeem-by-gic-code.dto";
 import { UpdateMembershipDto } from "./dto/update-membership.dto";
 import { UpdatePointDto } from "./dto/update-point.dto";
 import { Membership } from "./entities/membership.entity";
 import { RedeemByCodeResult } from "./entities/redeem-by-code.entity";
+import { RedeemByGicCodeResult } from "./entities/redeem-by-gic-code.entity";
 import { MembershipService } from "./membership.service";
 
 @ApiTags("memberships")
@@ -64,6 +71,7 @@ export class MembershipController {
   constructor(
     private readonly membershipService: MembershipService,
     private readonly deviceGiftCardService: DeviceGiftCardService,
+    private readonly giftCardService: GiftCardService,
     private readonly virtualDeviceService: VirtualDeviceService,
     private readonly orderService: OrderService,
     private readonly planService: PlanService,
@@ -356,6 +364,147 @@ export class MembershipController {
 
     return {
       campaign: deviceGiftCard.campaign,
+    };
+  }
+
+  @ApiOperation({ operationId: "redeemMembershipByGicCode" })
+  @ApiOkResponse({
+    description: "Gift card redeemed successfully",
+    type: RedeemByGicCodeResult,
+  })
+  @HttpCode(HttpStatus.OK)
+  @Post("@redeemByGicCode")
+  async redeemByGicCode(
+    @Body() redeemByGicCodeDto: RedeemByGicCodeDto,
+  ): Promise<RedeemByGicCodeResult> {
+    const { uid, code } = redeemByGicCodeDto;
+
+    // 1. 查询礼品卡
+    const giftCard = await this.giftCardService.getByIdOrCode(`code:${code}`);
+    if (!giftCard) {
+      throw new PreconditionFailedException({
+        code: errCodes.GIFT_CARD_NOT_FOUND,
+        message: "Gift card not found.",
+        details: [
+          {
+            field: "code",
+            message: `The gift card with code ${code} was not found.`,
+          },
+        ],
+      });
+    }
+
+    // 2. 验证激活状态
+    if (!giftCard.isActive) {
+      throw new PreconditionFailedException({
+        code: errCodes.GIFT_CARD_INACTIVE,
+        message: "Gift card is inactive.",
+        details: [
+          {
+            field: "code",
+            message: `The gift card with code ${code} is not active.`,
+          },
+        ],
+      });
+    }
+
+    // 3. 验证过期时间
+    if (
+      giftCard.expireAt.getTime() <= Date.now() ||
+      (giftCard.generalCampaign &&
+        giftCard.generalCampaign.expireAt.getTime() <= Date.now())
+    ) {
+      throw new PreconditionFailedException({
+        code: errCodes.GIFT_CARD_EXPIRED,
+        message: "Gift card has expired.",
+        details: [
+          {
+            field: "code",
+            message: `The gift card with code ${code} has expired.`,
+          },
+        ],
+      });
+    }
+
+    // 4. 验证是否已使用
+    if (giftCard.useAt) {
+      throw new PreconditionFailedException({
+        code: errCodes.GIFT_CARD_ALREADY_USED,
+        message: "Gift card has been used.",
+        details: [
+          {
+            field: "code",
+            message: `The gift card with code ${code} has been used.`,
+          },
+        ],
+      });
+    }
+
+    // 5. 获取 Plan
+    const planId = giftCard.generalCampaign?.freePlan.id;
+    const plan = await this.planService.get(planId);
+    if (!plan) {
+      throw new PreconditionFailedException({
+        code: errCodes.PLAN_NOT_FOUND,
+        message: "Plan not found.",
+        details: [
+          {
+            field: "planId",
+            message: `The plan with id ${planId} was not found.`,
+          },
+        ],
+      });
+    }
+
+    // 6. 根据 Plan 类型创建订单或订阅
+    if (plan.type === PlanType.ONE_TIME) {
+      const orderIds: string[] = [];
+      await Promise.all(
+        times(giftCard.generalCampaign.freePlan.quantity, async (num) => {
+          const externalId = `${EXTERNAL_GIFT_CARD}/${giftCard.id}/${num}`;
+          const order = await this.orderService.create(
+            {
+              planId: giftCard.generalCampaign.freePlan.id,
+              uid,
+              channel: PlanChannel.GIFT_CARD,
+              externalId,
+              description: `用户使用了通用礼品卡${giftCard.code}`,
+            },
+            giftCard.generalCampaign.gtmLabels,
+          );
+          orderIds.push(order.id);
+        }),
+      );
+
+      await this.giftCardService.updateByRedeem(giftCard.id, {
+        uid,
+        useAt: new Date(),
+        orderIds,
+      } as UpdateGicByRedeemDto);
+    }
+
+    if (plan.type === PlanType.SUBSCRIPTION) {
+      const subscription = await this.subscriptionService.create(
+        {
+          planId: plan.id,
+          uid,
+          channel: PlanChannel.GIFT_CARD,
+          externalId: `${EXTERNAL_GIFT_CARD}/${giftCard.id}`,
+          maximumRenewCount: giftCard.generalCampaign.freePlan.quantity,
+          description: `用户使用了通用礼品卡${giftCard.code}`,
+        },
+        giftCard.generalCampaign.gtmLabels,
+      );
+
+      await this.giftCardService.updateByRedeem(giftCard.id, {
+        subscriptionId: subscription.id,
+        uid,
+        useAt: new Date(),
+      });
+    }
+
+    return {
+      generalCampaign: giftCard.generalCampaign,
     };
   }
 

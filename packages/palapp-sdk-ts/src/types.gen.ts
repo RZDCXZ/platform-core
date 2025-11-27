@@ -2860,6 +2860,13 @@ export type UpdateDgcByRedeem = {
     code: string;
 };
 
+export type UpdateGicByRedeem = {
+    /**
+     * 礼品卡代码
+     */
+    code: string;
+};
+
 export type UploadFile = {
     /**
      * 描述
@@ -4291,6 +4298,14 @@ export type RedeemByCodeData = {
 export type RedeemByCodeResponse = (PalAppRedeemByCodeResult);
 
 export type RedeemByCodeError = unknown;
+
+export type RedeemByGicCodeData = {
+    body: UpdateGicByRedeem;
+};
+
+export type RedeemByGicCodeResponse = (PalAppRedeemByCodeResult);
+
+export type RedeemByGicCodeError = unknown;
 
 export type AppCheckInResponse = (PalAppUserCheckInRecord);
 
