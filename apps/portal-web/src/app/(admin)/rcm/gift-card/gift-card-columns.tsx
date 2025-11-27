@@ -30,6 +30,8 @@ export const useGiftCardColumns = () => {
     tagOptions,
     mfrOptions,
     sellerOptions,
+    mfrs,
+    sellers,
   } = useGiftCard();
   const { confirm } = useConfirmDialog();
   const toaster = useToast();
@@ -158,7 +160,10 @@ export const useGiftCardColumns = () => {
         );
       },
     }),
-    columnHelper.accessor((row) => row.deviceSellerId || "--", {
+    columnHelper.accessor((row) => {
+      if (!row.deviceSellerId) return "--";
+      return sellers.find((item) => item.id === row.deviceSellerId)?.sellerName || "--";
+    }, {
       id: "deviceSellerId",
       header: "销售渠道",
       meta: { inlineEditing: true },
@@ -179,7 +184,10 @@ export const useGiftCardColumns = () => {
         />
       ),
     }),
-    columnHelper.accessor((row) => row.deviceMfrId || "--", {
+    columnHelper.accessor((row) => {
+      if (!row.deviceMfrId) return "--";
+      return mfrs.find((item) => item.id === row.deviceMfrId)?.mfrName || "--";
+    }, {
       id: "deviceMfrId",
       header: "制造商",
       meta: { inlineEditing: true },
@@ -209,7 +217,7 @@ export const useGiftCardColumns = () => {
         return time ? ymdhms(time) : "--";
       },
     }),
-    columnHelper.accessor((row) => row.isActive, {
+    columnHelper.accessor((row) => (row.isActive ? "否" : "是"), {
       id: "isActive",
       header: "禁用",
       cell: () => (
