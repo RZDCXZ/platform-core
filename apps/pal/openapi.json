@@ -1,5 +1,5 @@
 {
-  "hash": "e3dad58c6fb3ecb151ed607560b3ca53aadee350026a4a381e98dec2acb0f77c",
+  "hash": "91aafc1254697d446e489e9543f69c871c085366376826eca5a1264c75ca0bde",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -22532,16 +22532,6 @@
         "description": "List gift cards",
         "parameters": [
           {
-            "name": "isActive",
-            "required": false,
-            "in": "query",
-            "description": "是否启用",
-            "schema": {
-              "default": true,
-              "type": "boolean"
-            }
-          },
-          {
             "name": "generalCampaignId",
             "required": false,
             "in": "query",
@@ -22741,6 +22731,16 @@
                 "-updateAt"
               ],
               "type": "string"
+            }
+          },
+          {
+            "name": "isActive",
+            "required": true,
+            "in": "query",
+            "description": "是否启用",
+            "schema": {
+              "default": true,
+              "type": "boolean"
             }
           },
           {

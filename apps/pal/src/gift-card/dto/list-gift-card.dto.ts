@@ -5,7 +5,7 @@ import {
   PickType,
 } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import { IsDate, IsMongoId, IsOptional, IsString } from "class-validator";
+import { IsBooleanString, IsDate, IsMongoId, IsOptional, IsString } from "class-validator";
 
 import { QueryDtoWithSoftDelete } from "src/common";
 import { GiftCardDoc } from "src/gift-card/entities/gift-card.entity";
@@ -19,6 +19,7 @@ export class ListGiftCardQuery extends IntersectionType(
     "expireAt",
     "deviceMfrId",
     "deviceSellerId",
+    "isActive",
   ] as const),
   PickType(GiftCardDoc, ["uid", "genRecordId", "userScope"] as const),
   OmitType(QueryDtoWithSoftDelete, ["_sort"]),
@@ -115,4 +116,17 @@ export class ListGiftCardQuery extends IntersectionType(
   @IsOptional()
   @IsMongoId({ each: true })
   deviceSellerId?: string[];
+
+  /**
+   * 启用状态
+   */
+  @IsOptional()
+  @IsBooleanString()
+  @ApiProperty({
+    type: Boolean,
+    description: "是否启用",
+    required: true,
+    default: true,
+  })
+  isActive?: boolean;
 }
