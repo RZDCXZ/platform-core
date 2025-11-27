@@ -43,7 +43,11 @@ export const useDeviceGiftCardColumns = () => {
     try {
       await confirm({
         title: "确认删除",
-        description: `您即将删除设备礼品卡 ${deviceGiftCard.code}。您确定要继续吗？`,
+        description: (
+          <div>
+            您即将删除设备礼品卡 <b>{deviceGiftCard.code}</b>。您确定要继续吗？
+          </div>
+        ),
         onConfirm: async () => {
           const response = await deleteDeviceGiftCardAction(deviceGiftCard.id);
           if (response.success) {

@@ -11,10 +11,13 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { Switch } from "@/components/ui/switch";
 import { GiftCard } from "@/features/gift-card";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
+import { deleteGiftCardAction } from "./action";
 import { editGiftCardSchema } from "./schema";
 import { useGiftCard } from "./use-gift-card";
 
@@ -28,8 +31,31 @@ export const useGiftCardColumns = () => {
     mfrOptions,
     sellerOptions,
   } = useGiftCard();
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
 
-  const handleDelete = async () => {};
+  const handleDelete = async (giftCard: GiftCard) => {
+    try {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除通用礼品卡 <b>{giftCard.code}</b>。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          const response = await deleteGiftCardAction(giftCard.id);
+          if (response.success) {
+            toaster.success("通用礼品卡删除成功");
+          } else {
+            toaster.error(response.message || "通用礼品卡删除失败");
+          }
+        },
+      });
+    } catch {
+      toaster.error("删除失败，请重试");
+    }
+  };
 
   const handleUpdate = async () => {};
 
@@ -215,6 +241,7 @@ export const useGiftCardColumns = () => {
             icon: Trash2,
             className: "text-error/70! hover:bg-error/5!",
             permissions: [permissions.rcm.giftCard.delete],
+            hidden: (data) => !!data.useAt,
             handler: handleDelete,
           },
         ];

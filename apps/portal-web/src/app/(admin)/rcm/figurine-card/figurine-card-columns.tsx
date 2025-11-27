@@ -27,7 +27,11 @@ export const useFigurineCardColumns = () => {
     try {
       await confirm({
         title: "确认删除",
-        description: `您即将删除 F 卡 ${figurineCard.code}。您确定要继续吗？`,
+        description: (
+          <div>
+            您即将删除 F 卡 <b>{figurineCard.code}</b>。您确定要继续吗？
+          </div>
+        ),
         onConfirm: async () => {
           const response = await deleteFigurineCardAction(figurineCard.id);
           if (response.success) {

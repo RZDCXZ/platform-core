@@ -43,3 +43,11 @@ export async function suggestGiftCardTags(): Promise<string[]> {
   });
   return res.data;
 }
+
+export async function deleteGiftCard(id: string): Promise<void> {
+  await pal.deleteGiftCard({
+    path: {
+      searchCriteria: id,
+    },
+  });
+}

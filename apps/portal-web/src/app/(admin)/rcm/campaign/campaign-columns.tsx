@@ -42,7 +42,11 @@ export const useCampaignColumns = () => {
     async (campaign: Campaign) => {
       await confirm({
         title: "确认删除",
-        description: `您即将删除促销 ${campaign.name}。`,
+        description: (
+          <div>
+            您即将删除促销 <b>{campaign.name}</b>。您确定要继续吗？
+          </div>
+        ),
         onConfirm: async () => {
           try {
             // 检查是否可以删除

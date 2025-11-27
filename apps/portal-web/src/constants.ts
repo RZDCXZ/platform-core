@@ -140,3 +140,7 @@ export const deviceGenRecordErrCodes: Record<string, string> = {
   DEVICE_MANUFACTURE_NOT_FOUND: "制造商不存在",
   DEVICE_SELLER_NOT_FOUND: "销售渠道不存在",
 };
+
+export const giftCardErrCodes: Record<string, string> = {
+  GIFT_CARD_NOT_FOUND: "通用礼品卡不存在",
+};
