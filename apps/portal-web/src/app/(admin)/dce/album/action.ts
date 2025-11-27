@@ -16,6 +16,8 @@ import {
   CreateAlbumDto,
   createAlbum,
   deleteAlbum,
+  addAlbumTrack,
+  removeAlbumTrack,
 } from "@/features/album";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
@@ -180,6 +182,34 @@ export const deleteAlbumAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.dce.delete],
+    },
+  },
+);
+
+// 添加专辑歌曲
+export const addAlbumTrackAction = makeAction(
+  async (albumId: string, audioTrackId: string) => {
+    const result = await addAlbumTrack(albumId, audioTrackId);
+    revalidatePath(routes.apps.dce.album.index.path, "layout");
+    return { success: true, data: result };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.edit],
+    },
+  },
+);
+
+// 删除专辑歌曲
+export const removeAlbumTrackAction = makeAction(
+  async (albumId: string, audioTrackId: string) => {
+    await removeAlbumTrack(albumId, audioTrackId);
+    revalidatePath(routes.apps.dce.album.index.path, "layout");
+    return { success: true };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.edit],
     },
   },
 );

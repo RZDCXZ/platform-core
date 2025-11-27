@@ -11,6 +11,7 @@ import { permissions } from "@/lib/route";
 
 import { useAlbumColumns } from "./album-columns";
 import { AlbumTableToolbar } from "./album-table-toolbar";
+import { AudioTrackEditor } from "./components/audio-track-editor";
 import { AudioTrackView } from "./components/audio-track-view";
 import { useAlbum } from "./use-album";
 
@@ -31,18 +32,23 @@ export function AlbumTable() {
   } = useAlbum();
 
   // 弹窗状态管理
-  const [viewingAlbum, setViewingAlbum] = useState<Album | null>(null);
+  const [albumAction, setAlbumAction] = useState<{ album: Album; mode: "view" | "edit" } | null>(null);
 
-  const handleAudioTrackView = useCallback((album: Album) => {
-    setViewingAlbum(album);
+  const handleCloseAlbumAction = useCallback(() => {
+    setAlbumAction(null);
   }, []);
 
-  const handleAudioTrackClose = useCallback(() => {
-    setViewingAlbum(null);
+  const handleAudioTrackView = useCallback((album: Album) => {
+    setAlbumAction({ album, mode: "view" });
+  }, []);
+
+  const handleAudioTrackEdit = useCallback((album: Album) => {
+    setAlbumAction({ album, mode: "edit" });
   }, []);
 
   const { columns, columnVisibility } = useAlbumColumns({
     onAudioTrackView: handleAudioTrackView,
+    onAudioTrackEdit: handleAudioTrackEdit,
   });
 
   return (
@@ -68,15 +74,27 @@ export function AlbumTable() {
           </div>
         </CardContent>
       </Card>
-      {viewingAlbum && (
+      {albumAction?.mode === "view" && (
         <AudioTrackView
-          open={!!viewingAlbum}
+          open={!!albumAction}
           onOpenChange={(open) => {
             if (!open) {
-              handleAudioTrackClose();
+              handleCloseAlbumAction();
             }
           }}
-          albumId={viewingAlbum.id}
+          albumId={albumAction.album.id}
+        />
+      )}
+      {albumAction?.mode === "edit" && (
+        <AudioTrackEditor
+          open={!!albumAction}
+          onOpenChange={(open) => {
+            if (!open) {
+              handleCloseAlbumAction();
+            }
+          }}
+          albumId={albumAction.album.id}
+          albumTitle={albumAction.album.title}
         />
       )}
     </>

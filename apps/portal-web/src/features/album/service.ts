@@ -68,3 +68,23 @@ export async function listAlbumTracks(
   });
   return res.data.map(toAudioTrack);
 }
+
+export async function addAlbumTrack(
+  albumId: string,
+  audioTrackId: string,
+): Promise<AudioTrack> {
+  const res = await pal.addAlbumTrack({
+    path: { albumId },
+    body: { audioTrackId },
+  });
+  return toAudioTrack(res.data);
+}
+
+export async function removeAlbumTrack(
+  albumId: string,
+  audioTrackId: string,
+): Promise<void> {
+  await pal.removeAlbumTrack({
+    path: { albumId, audioTrackId },
+  });
+}

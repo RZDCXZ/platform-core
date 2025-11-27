@@ -32,8 +32,10 @@ const columnHelper = createColumnHelper<AlbumWithExpandInfo>();
 
 export const useAlbumColumns = ({
   onAudioTrackView,
+  onAudioTrackEdit,
 }: {
   onAudioTrackView: (album: Album) => void;
+  onAudioTrackEdit: (album: Album) => void;
 }) => {
   const {
     currentTab,
@@ -185,8 +187,8 @@ export const useAlbumColumns = ({
         cell: ({ row, table }) => (
           <EditableCellCustomContent
             table={table}
-            hideEdit={true}
             onView={() => onAudioTrackView(row.original)}
+            onEdit={() => onAudioTrackEdit(row.original)}
           />
         ),
       }),
@@ -344,6 +346,7 @@ export const useAlbumColumns = ({
       deviceSeriesOptions,
       characterOptions,
       onAudioTrackView,
+      onAudioTrackEdit,
     ],
   );
 

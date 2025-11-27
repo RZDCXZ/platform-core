@@ -65,7 +65,13 @@ export function InlineAudioPlayer({ src }: InlineAudioPlayerProps) {
       sound.off("pause", handleStop);
       sound.off("stop", handleStop);
       sound.off("end", handleStop);
-      if (currentPlayingSound === sound) currentPlayingSound = null;
+      // 组件卸载时，如果正在播放则暂停
+      if (currentPlayingSound === sound) {
+        if (sound.playing()) {
+          sound.pause();
+        }
+        currentPlayingSound = null;
+      }
     };
   }, [sound]);
 
