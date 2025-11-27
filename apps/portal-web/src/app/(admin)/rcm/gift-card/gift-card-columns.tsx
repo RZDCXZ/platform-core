@@ -2,6 +2,7 @@
 
 import { ymdhms } from "@repo/ts-utils/time";
 import { Eye, Ticket, Trash2 } from "lucide-react";
+import { useState } from "react";
 
 import {
   createColumnHelper,
@@ -10,6 +11,7 @@ import {
   EditableCellInput,
   TableActions,
   type TableAction,
+  type UpdateFieldDto,
 } from "@/components/data-table";
 import { useConfirmDialog } from "@/components/dialog";
 import { Switch } from "@/components/ui/switch";
@@ -17,7 +19,7 @@ import { GiftCard } from "@/features/gift-card";
 import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
-import { deleteGiftCardAction } from "./action";
+import { deleteGiftCardAction, updateGiftCardAction } from "./action";
 import { editGiftCardSchema } from "./schema";
 import { useGiftCard } from "./use-gift-card";
 
@@ -32,9 +34,11 @@ export const useGiftCardColumns = () => {
     sellerOptions,
     mfrs,
     sellers,
+    giftCards,
   } = useGiftCard();
   const { confirm } = useConfirmDialog();
   const toaster = useToast();
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   const handleDelete = async (giftCard: GiftCard) => {
     try {
@@ -59,7 +63,45 @@ export const useGiftCardColumns = () => {
     }
   };
 
-  const handleUpdate = async () => {};
+  const handleUpdate = async ({
+    rowIndex,
+    columnId,
+    value,
+  }: UpdateFieldDto) => {
+    const giftCard = giftCards[rowIndex];
+    // 清除当前字段的错误
+    setFieldErrors((prev) => {
+      const newErrors = { ...prev };
+      delete newErrors[`${rowIndex}-${columnId}`];
+      return newErrors;
+    });
+    try {
+      const response = await updateGiftCardAction(giftCard.id, {
+        [columnId]: value,
+      });
+      if (response.success) {
+        toaster.success("通用礼品卡更新成功");
+      } else {
+        if (response.errors) {
+          // 设置字段特定的错误
+          const fieldKey = `${rowIndex}-${columnId}`;
+          const fieldError = response.errors[columnId];
+          if (fieldError) {
+            setFieldErrors((prev) => ({
+              ...prev,
+              [fieldKey]: fieldError,
+            }));
+          } else {
+            toaster.error(response.message || "通用礼品卡更新失败");
+          }
+        } else {
+          toaster.error(response.message || "通用礼品卡更新失败");
+        }
+      }
+    } catch {
+      toaster.error("更新失败，请重试");
+    }
+  };
 
   return [
     columnHelper.accessor("code", {
@@ -76,6 +118,7 @@ export const useGiftCardColumns = () => {
           table={table}
           updateField={handleUpdate}
           value={cell.getValue()}
+          fieldError={fieldErrors[`${row.index}-code`]}
           className="font-mono"
           editorProps={{
             classNames: {
@@ -160,54 +203,65 @@ export const useGiftCardColumns = () => {
         );
       },
     }),
-    columnHelper.accessor((row) => {
-      if (!row.deviceSellerId) return "--";
-      return sellers.find((item) => item.id === row.deviceSellerId)?.sellerName || "--";
-    }, {
-      id: "deviceSellerId",
-      header: "销售渠道",
-      meta: { inlineEditing: true },
-      size: 400,
-      cell: ({ row, table }) => (
-        <EditableCellCombobox
-          columnId="deviceSellerId"
-          rowIndex={row.index}
-          schema={editGiftCardSchema.shape.deviceSellerId}
-          table={table}
-          updateField={handleUpdate}
-          value={row.original.deviceSellerId}
-          editorProps={{
-            options: sellerOptions,
-            searchAble: true,
-            placeholder: "请选择销售渠道",
-          }}
-        />
-      ),
-    }),
-    columnHelper.accessor((row) => {
-      if (!row.deviceMfrId) return "--";
-      return mfrs.find((item) => item.id === row.deviceMfrId)?.mfrName || "--";
-    }, {
-      id: "deviceMfrId",
-      header: "制造商",
-      meta: { inlineEditing: true },
-      size: 400,
-      cell: ({ row, table }) => (
-        <EditableCellCombobox
-          columnId="deviceMfrId"
-          rowIndex={row.index}
-          schema={editGiftCardSchema.shape.deviceMfrId}
-          table={table}
-          updateField={handleUpdate}
-          value={row.original.deviceMfrId}
-          editorProps={{
-            options: mfrOptions,
-            searchAble: true,
-            placeholder: "请选择制造商",
-          }}
-        />
-      ),
-    }),
+    columnHelper.accessor(
+      (row) => {
+        if (!row.deviceSellerId) return "--";
+        return (
+          sellers.find((item) => item.id === row.deviceSellerId)?.sellerName ||
+          "--"
+        );
+      },
+      {
+        id: "deviceSellerId",
+        header: "销售渠道",
+        meta: { inlineEditing: true },
+        size: 400,
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="deviceSellerId"
+            rowIndex={row.index}
+            schema={editGiftCardSchema.shape.deviceSellerId}
+            table={table}
+            updateField={handleUpdate}
+            value={row.original.deviceSellerId}
+            editorProps={{
+              options: sellerOptions,
+              searchAble: true,
+              placeholder: "请选择销售渠道",
+            }}
+          />
+        ),
+      },
+    ),
+    columnHelper.accessor(
+      (row) => {
+        if (!row.deviceMfrId) return "--";
+        return (
+          mfrs.find((item) => item.id === row.deviceMfrId)?.mfrName || "--"
+        );
+      },
+      {
+        id: "deviceMfrId",
+        header: "制造商",
+        meta: { inlineEditing: true },
+        size: 400,
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="deviceMfrId"
+            rowIndex={row.index}
+            schema={editGiftCardSchema.shape.deviceMfrId}
+            table={table}
+            updateField={handleUpdate}
+            value={row.original.deviceMfrId}
+            editorProps={{
+              options: mfrOptions,
+              searchAble: true,
+              placeholder: "请选择制造商",
+            }}
+          />
+        ),
+      },
+    ),
     columnHelper.accessor((row) => (row.useAt ? ymdhms(row.useAt) : ""), {
       id: "useAt",
       header: "使用时间",

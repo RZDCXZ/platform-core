@@ -5,7 +5,7 @@ import type { IResponsePaginated } from "@/types/actions";
 
 import { toGiftCard } from "./dto";
 
-import type { GiftCard, ListGiftCardsQuery } from "./type";
+import type { GiftCard, ListGiftCardsQuery, UpdateGiftCardDto } from "./type";
 
 export async function listGiftCards(
   query: ListGiftCardsQuery = {},
@@ -42,6 +42,19 @@ export async function suggestGiftCardTags(): Promise<string[]> {
     },
   });
   return res.data;
+}
+
+export async function updateGiftCard(
+  id: string,
+  data: UpdateGiftCardDto,
+): Promise<GiftCard> {
+  const res = await pal.updateGiftCard({
+    path: {
+      searchCriteria: id,
+    },
+    body: data,
+  });
+  return toGiftCard(res.data);
 }
 
 export async function deleteGiftCard(id: string): Promise<void> {

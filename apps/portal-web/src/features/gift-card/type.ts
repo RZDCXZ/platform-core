@@ -66,3 +66,13 @@ export interface GiftCard {
   genRecordId?: string;
   subscription?: Subscription;
 }
+
+export interface UpdateGiftCardDto {
+  isActive?: boolean;
+  generalCampaignId?: string;
+  expireAt?: Date;
+  code?: string;
+  tags?: Array<string>;
+  deviceSellerId?: string;
+  deviceMfrId?: string;
+}

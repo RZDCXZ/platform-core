@@ -4,7 +4,7 @@ export const searchGiftCardSchema = z.object({
   code: z
     .string()
     .optional()
-    .refine((val) => !val || /^DGC[3-9A-Y]{12}$/.test(val), {
+    .refine((val) => !val || /^GIC[3-9A-Y]{12}$/.test(val), {
       message: "请输入有效的 Code",
     }),
   generalCampaignId: z.string().optional(),
@@ -32,8 +32,8 @@ export const editGiftCardSchema = z.object({
     .string()
     .min(1, "请输入code")
     .regex(
-      /^DGC[3-9A-Y]{12}$/,
-      '请输入"DGC"开头，"3456789ABCDEFGHJKMNPQRSTUVWXY"范围内的12位组合',
+      /^GIC[3-9A-Y]{12}$/,
+      '请输入"GIC"开头，"3456789ABCDEFGHJKMNPQRSTUVWXY"范围内的12位组合',
     ),
   generalCampaignId: z.string().optional(),
   expireAt: z.date().nullable().optional(),

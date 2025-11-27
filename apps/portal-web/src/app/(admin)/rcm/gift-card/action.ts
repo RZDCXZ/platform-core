@@ -3,7 +3,11 @@
 import { revalidatePath } from "next/cache";
 
 import { giftCardErrCodes } from "@/constants";
-import { deleteGiftCard } from "@/features/gift-card/service";
+import {
+  deleteGiftCard,
+  updateGiftCard,
+  type UpdateGiftCardDto,
+} from "@/features/gift-card";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
@@ -15,6 +19,20 @@ export const deleteGiftCardAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.rcm.giftCard.delete],
+    },
+    customErrorCodes: giftCardErrCodes,
+  },
+);
+
+export const updateGiftCardAction = makeAction(
+  async (id: string, data: UpdateGiftCardDto) => {
+    const res = await updateGiftCard(id, data);
+    revalidatePath(routes.apps.rcm.giftCard.path);
+    return res;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.rcm.giftCard.edit],
     },
     customErrorCodes: giftCardErrCodes,
   },

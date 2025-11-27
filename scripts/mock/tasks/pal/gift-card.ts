@@ -32,7 +32,7 @@ export const cookGiftCards = async (count: number = 100) => {
   const randomDtos: CreateGiftCardDto[] = range(count).map((_) => {
     return {
       generalCampaignId: faker.helpers.arrayElement(campaigns).id,
-      code: faker.helpers.fromRegExp("DGC[3-9A-Y]{12}"),
+      code: faker.helpers.fromRegExp("GIC[3-9A-Y]{12}"),
       tags: faker.helpers.arrayElements(["标签1", "标签2", "标签3", "标签4"]),
       deviceSellerId: faker.helpers.arrayElement(sellers).id,
       deviceMfrId: faker.helpers.arrayElement(mfrs).id,
