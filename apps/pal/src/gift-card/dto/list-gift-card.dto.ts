@@ -122,11 +122,5 @@ export class ListGiftCardQuery extends IntersectionType(
    */
   @IsOptional()
   @IsBooleanString()
-  @ApiProperty({
-    type: Boolean,
-    description: "是否启用",
-    required: true,
-    default: true,
-  })
   isActive?: boolean;
 }

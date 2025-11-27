@@ -13972,7 +13972,7 @@ export type CreateGiftCardResponse = (GiftCard);
 export type CreateGiftCardError = unknown;
 
 export type ListGiftCardsData = {
-    query: {
+    query?: {
         /**
          * 是否查询总数
          */
@@ -14062,9 +14062,9 @@ export type ListGiftCardsData = {
          */
         id?: Array<(string)>;
         /**
-         * 是否启用
+         * 启用状态
          */
-        isActive: boolean;
+        isActive?: boolean;
         /**
          * 是否只包含已删除的数据
          */

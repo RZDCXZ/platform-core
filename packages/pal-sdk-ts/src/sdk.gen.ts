@@ -3206,7 +3206,7 @@ export const createGiftCard = <ThrowOnError extends boolean = true>(options: Opt
 /**
  * List gift cards
  */
-export const listGiftCards = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<ListGiftCardsData, ThrowOnError>) => {
+export const listGiftCards = <ThrowOnError extends boolean = true>(options?: OptionsLegacyParser<ListGiftCardsData, ThrowOnError>) => {
     return (options?.client ?? client).get<ListGiftCardsResponse, ListGiftCardsError, ThrowOnError>({
         ...options,
         url: '/pal/v1/gift-cards',

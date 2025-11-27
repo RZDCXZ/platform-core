@@ -1,5 +1,5 @@
 {
-  "hash": "91aafc1254697d446e489e9543f69c871c085366376826eca5a1264c75ca0bde",
+  "hash": "830466b30bb053a3b83a98fb79f39a36eab081ff7c269d9e50b5db84ac0f7ac3",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -22734,16 +22734,6 @@
             }
           },
           {
-            "name": "isActive",
-            "required": true,
-            "in": "query",
-            "description": "是否启用",
-            "schema": {
-              "default": true,
-              "type": "boolean"
-            }
-          },
-          {
             "name": "expireAt_gte",
             "required": false,
             "in": "query",
@@ -22854,6 +22844,15 @@
               "items": {
                 "type": "string"
               }
+            }
+          },
+          {
+            "name": "isActive",
+            "required": false,
+            "in": "query",
+            "description": "启用状态",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
