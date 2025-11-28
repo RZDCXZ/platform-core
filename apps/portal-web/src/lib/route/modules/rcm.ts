@@ -76,10 +76,7 @@ export const rcmPermissionRoles = {
     "pt:hvv.rcm:editor",
     "pt:hvv.rcm:viewer",
   ],
-  [rcmPermissions.deviceGiftCard.create]: [
-    "pt:hvv.rcm:admin",
-    "pt:hvv.rcm:editor",
-  ],
+  [rcmPermissions.deviceGiftCard.create]: ["pt:hvv.rcm:admin"],
   [rcmPermissions.deviceGiftCard.edit]: [
     "pt:hvv.rcm:admin",
     "pt:hvv.rcm:editor",
