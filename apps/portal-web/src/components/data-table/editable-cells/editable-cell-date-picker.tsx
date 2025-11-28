@@ -41,6 +41,7 @@ export function EditableCellDatePicker({
   editorProps,
   error: initialError,
   table,
+  disableEdit: disableEditProp,
 }: EditableCellDatePickerProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState<Date | null>(
@@ -49,7 +50,7 @@ export function EditableCellDatePicker({
   const [displayError, setDisplayError] = useState<string | null>(null);
   const [popoverOpen, setPopoverOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const disableEdit = table.options.meta?.context.disableEdit;
+  const disableEdit = disableEditProp || table.options.meta?.context.disableEdit;
 
   const { validateAndUpdate, error, reset } = useFieldValidator({
     schema,

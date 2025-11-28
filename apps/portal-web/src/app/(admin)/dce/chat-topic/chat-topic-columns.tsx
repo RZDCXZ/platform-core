@@ -216,9 +216,7 @@ export const useChatTopicColumns = () => {
                         data.avatar?.image?.url ||
                         null;
                       const coverUrl =
-                        data.cover?.gif?.url ||
-                        data.cover?.image?.url ||
-                        null;
+                        data.cover?.gif?.url || data.cover?.image?.url || null;
 
                       // 原始url（从mediaAssets对象里提取）
                       const oldAvatarUrl =
@@ -480,7 +478,7 @@ export const useChatTopicColumns = () => {
               }
               return val;
             }}
-            canEdit={row.original.canShelf}
+            disableEdit={!row.original.canShelf}
           />
         ),
       }),
@@ -522,7 +520,7 @@ export const useChatTopicColumns = () => {
               }
               return val;
             }}
-            canEdit={row.original.canShelf}
+            disableEdit={!row.original.canShelf}
           />
         ),
       }),
@@ -564,7 +562,7 @@ export const useChatTopicColumns = () => {
               }
               return val;
             }}
-            canEdit={row.original.canShelf}
+            disableEdit={!row.original.canShelf}
           />
         ),
       }),

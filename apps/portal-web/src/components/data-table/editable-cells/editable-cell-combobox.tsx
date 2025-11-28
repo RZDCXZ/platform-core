@@ -58,7 +58,6 @@ interface EditableCellComboboxProps
   dataFieldName?: string;
   // 转换表格中对应的值
   valueTransformForTable?: (value: unknown) => unknown;
-  canEdit?: boolean;
 }
 
 export function EditableCellCombobox({
@@ -76,11 +75,11 @@ export function EditableCellCombobox({
   valueTransformForTable,
   // cva 变体 props
   state: _state = "default",
-  canEdit = true,
+  disableEdit: disableEditProp,
 }: EditableCellComboboxProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
-  const disableEdit = table.options.meta?.context.disableEdit || !canEdit;
+  const disableEdit = disableEditProp || table.options.meta?.context.disableEdit;
   const containerRef = useRef<HTMLDivElement>(null);
   const [popoverOpened, setPopoverOpened] = useState(false);
 
@@ -197,15 +196,18 @@ export function EditableCellCombobox({
   } else {
     const selectedOption = comboboxProps.options.find((v) => v.value === value);
     const label = selectedOption?.label ?? (value as string);
-    displayContent = comboboxProps.renderValue && selectedOption ? (
-      comboboxProps.renderValue(selectedOption.value)
-    ) : (
+    displayContent =
+      comboboxProps.renderValue && selectedOption ? (
+        comboboxProps.renderValue(selectedOption.value)
+      ) : (
         <TextTruncate
-          className={cn(selectedOption?.color && `text-[${selectedOption.color}]`)}
+          className={cn(
+            selectedOption?.color && `text-[${selectedOption.color}]`,
+          )}
           text={label}
           lines={1}
         />
-    );
+      );
   }
 
   return (

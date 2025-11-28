@@ -114,6 +114,7 @@ export const useDeviceGiftCardColumns = () => {
           updateField={handleUpdate}
           value={cell.getValue()}
           fieldError={fieldErrors[`${row.index}-code`]}
+          disableEdit={!!row.original.sn}
           className="font-mono"
           editorProps={{
             classNames: {
@@ -136,6 +137,7 @@ export const useDeviceGiftCardColumns = () => {
           table={table}
           updateField={handleUpdate}
           value={row.original.campaign.id}
+          disableEdit={!!row.original.sn}
           editorProps={{
             options: campaignOptions,
             searchAble: true,
@@ -144,30 +146,28 @@ export const useDeviceGiftCardColumns = () => {
         />
       ),
     }),
-    columnHelper.accessor(
-      (row) => (row.expireAt ? ymdhms(row.expireAt) : ""),
-      {
-        id: "expireAt",
-        header: "兑换截止时间",
-        meta: { inlineEditing: true },
-        size: 210,
-        cell: ({ cell, row, table }) => (
-          <EditableCellDatePicker
-            columnId="expireAt"
-            rowIndex={row.index}
-            schema={editDeviceGiftCardSchema.shape.expireAt}
-            table={table}
-            updateField={handleUpdate}
-            value={cell.getValue()}
-            editorProps={{
-              allowClear: false,
-              placeholder: "请选择时间",
-              showTime: true,
-            }}
-          />
-        ),
-      },
-    ),
+    columnHelper.accessor((row) => (row.expireAt ? ymdhms(row.expireAt) : ""), {
+      id: "expireAt",
+      header: "兑换截止时间",
+      meta: { inlineEditing: true },
+      size: 210,
+      cell: ({ cell, row, table }) => (
+        <EditableCellDatePicker
+          columnId="expireAt"
+          rowIndex={row.index}
+          schema={editDeviceGiftCardSchema.shape.expireAt}
+          table={table}
+          updateField={handleUpdate}
+          value={cell.getValue()}
+          disableEdit={!!row.original.sn}
+          editorProps={{
+            allowClear: false,
+            placeholder: "请选择时间",
+            showTime: true,
+          }}
+        />
+      ),
+    }),
     columnHelper.accessor((row) => row.tags?.join(", ") || "", {
       id: "tags",
       header: "标签",
@@ -189,6 +189,7 @@ export const useDeviceGiftCardColumns = () => {
             }}
             dataFieldName="tags"
             rowIndex={row.index}
+            disableEdit={!!row.original.sn}
             schema={editDeviceGiftCardSchema.shape.tags}
             table={table}
             updateField={handleUpdate}

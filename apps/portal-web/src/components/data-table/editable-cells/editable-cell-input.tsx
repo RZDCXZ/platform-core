@@ -39,13 +39,14 @@ export function EditableCellInput({
   table,
   fieldError,
   className,
+  disableEdit: disableEditProp,
 }: EditableCellInputProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
   const [displayError, setDisplayError] = useState<string | null>(null);
   const [localFieldError, setLocalFieldError] = useState<string | null>(fieldError || null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const disableEdit = table.options.meta?.context.disableEdit;
+  const disableEdit = disableEditProp || table.options.meta?.context.disableEdit;
 
   const { validateAndUpdate, error, reset } = useFieldValidator({
     schema,
@@ -157,9 +158,9 @@ export function EditableCellInput({
       ) : (
         <div
           className={cn(
-            "flex h-9 w-full items-center rounded-lg border-[0.5px] border-transparent px-3 py-1 truncate",
+            "flex h-9 w-full items-center truncate rounded-lg border-[0.5px] border-transparent px-3 py-1",
             !disableEdit && "hover:border-border hover:cursor-pointer",
-            className
+            className,
           )}
           onClick={() => {
             reset();

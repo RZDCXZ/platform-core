@@ -107,7 +107,10 @@ export const usePodcastColumns = () => {
         header: "封面",
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
-          <MediaAssetPreview key={row.original.id} assets={row.original.mediaAssets?.cover} />
+          <MediaAssetPreview
+            key={row.original.id}
+            assets={row.original.mediaAssets?.cover}
+          />
         ),
       }),
       ...(canEdit
@@ -138,9 +141,7 @@ export const usePodcastColumns = () => {
                       const norm = (v: any) =>
                         v == null || v === "" ? null : v;
                       const coverUrl =
-                        data.cover?.gif?.url ||
-                        data.cover?.image?.url ||
-                        null;
+                        data.cover?.gif?.url || data.cover?.image?.url || null;
 
                       const oldCoverUrl =
                         row.original.mediaAssets?.cover?.gif?.url ||
@@ -294,7 +295,7 @@ export const usePodcastColumns = () => {
               }
               return val;
             }}
-            canEdit={row.original.canShelf}
+            disableEdit={!row.original.canShelf}
           />
         ),
       }),
@@ -336,7 +337,7 @@ export const usePodcastColumns = () => {
               }
               return val;
             }}
-            canEdit={row.original.canShelf}
+            disableEdit={!row.original.canShelf}
           />
         ),
       }),
@@ -378,7 +379,7 @@ export const usePodcastColumns = () => {
               }
               return val;
             }}
-            canEdit={row.original.canShelf}
+            disableEdit={!row.original.canShelf}
           />
         ),
       }),

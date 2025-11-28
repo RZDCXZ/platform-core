@@ -800,7 +800,7 @@ export const useCharacterColumns = () => {
               }
               return val;
             }}
-            canEdit={row.original.canShelf}
+            disableEdit={!row.original.canShelf}
           />
         ),
       }),
@@ -842,7 +842,7 @@ export const useCharacterColumns = () => {
               }
               return val;
             }}
-            canEdit={row.original.canShelf}
+            disableEdit={!row.original.canShelf}
           />
         ),
       }),
