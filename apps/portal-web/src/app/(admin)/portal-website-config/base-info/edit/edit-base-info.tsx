@@ -13,7 +13,6 @@ import { FormUploader } from "@/components/forms/upload";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
-// import { FormUploadWithResource } from "@/components/upload-with-resource/form-upload-with-resource";
 import { FileTypeAlias } from "@/components/uploader/types";
 import { PortalBaseInfo } from "@/features/portal-website-config";
 import { PresetLabelKey } from "@/features/resource-label";
@@ -65,25 +64,6 @@ export function EditPortalBaseInfo({ baseInfo }: HookProp) {
       <form onSubmit={onSubmit}>
         <Card className="w-[360px] rounded border-[0.5px] p-5">
           <CardContent className="flex flex-col gap-6 p-0">
-            {/* <FormUploadWithResource
-              label="Logo (建议尺寸240x80像素)"
-              accept="image/*"
-              control={form.control}
-              defaultFiles={baseInfo?.logo ? [baseInfo.logo] : []}
-              dir={uploadPaths.portalWebsiteConfig.basicInfo.logo}
-              listType="media"
-              mode="media"
-              name="logo"
-              syncResource
-              presetLabelKeys={[PresetLabelKey.PORTAL_LOGO]}
-              showResourceSelect={false}
-              className="mb-[-20px]"
-              uploadInputClassName="w-[320px] h-[106px] rounded bg-[#1E23281A] border-0"
-              uploadItemClassName="w-[320px] h-[106px] rounded border-0"
-              fileThumbnailClassName="object-contain"
-              filePreviewClassName="object-contain"
-              uploadItemPreviewClassName="rounded"
-            /> */}
             <FormUploader
               accept={FileTypeAlias.IMAGE}
               control={form.control}

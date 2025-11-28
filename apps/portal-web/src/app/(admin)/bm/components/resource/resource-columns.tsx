@@ -10,23 +10,12 @@ import {
   type TableAction,
 } from "@/components/data-table";
 import { useConfirmDialog } from "@/components/dialog";
-import { MIME_TYPE_MAP } from "@/components/file-upload/constants";
 import { FileThumbnail } from "@/components/file-viewer";
 import dayjs from "@/dayjs-config";
 import type { MaterialResource } from "@/features/material/type";
 import { useToast } from "@/hooks/use-toast";
+import { getMimeTypeFromFilename } from "@/lib/file";
 import { permissions } from "@/lib/route";
-
-// 从 URL 获取 MIME 类型
-const getMimeTypeFromUrl = (url: string): string => {
-  try {
-    const urlObj = new URL(url);
-    const ext = urlObj.pathname.split(".").pop()?.toLowerCase() || "";
-    return MIME_TYPE_MAP[ext] || MIME_TYPE_MAP.default;
-  } catch {
-    return MIME_TYPE_MAP.default;
-  }
-};
 
 const columnHelper = createColumnHelper<MaterialResource>();
 
@@ -89,7 +78,7 @@ export const useResourceColumns = ({
       id: "format",
       header: "格式",
       cell: ({ row }) => {
-        const mimeType = getMimeTypeFromUrl(row.original.url);
+        const mimeType = getMimeTypeFromFilename(row.original.url);
         return <div>{mimeType}</div>;
       },
     }),

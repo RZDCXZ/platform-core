@@ -224,22 +224,6 @@ export function TriggerWebsiteSettingModal({
               mode="edit"
               onUpdate={handleMediaAssetsUpdate}
             />
-            {/* <FormUploadWithResource
-              accept="audio/*"
-              key={`${formKey}-audio`}
-              allowedResourceTypes={["audio"]}
-              control={control}
-              defaultFiles={
-                setting?.h200?.audioUrl ? [setting.h200.audioUrl] : []
-              }
-              dir={uploadPaths.trigger.h200.audioUrl(trigger?.id || "")}
-              listType="media"
-              mode="media"
-              name="h200.audioUrl"
-              presetLabelKeys={[PresetLabelKey.TRIGGER_H200_AUDIO]}
-              syncResource
-              label="展示音频"
-            /> */}
             <FormUploader
               accept={FileTypeAlias.AUDIO}
               control={control}

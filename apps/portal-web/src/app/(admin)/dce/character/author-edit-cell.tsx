@@ -17,7 +17,6 @@ import { FileThumbnail } from "@/components/file-viewer";
 import { FormInput } from "@/components/forms/input";
 import { FormUploader } from "@/components/forms/upload";
 import { Form } from "@/components/ui/form";
-// import { FormUploadWithResource } from "@/components/upload-with-resource";
 import { FileTypeAlias } from "@/components/uploader/types";
 import type { Character } from "@/features/character";
 import { PresetLabelKey } from "@/features/resource-label";
@@ -165,20 +164,6 @@ export function AuthorInfoEditCell({
               control={form.control}
               placeholder="创作者"
             />
-            {/* <FormUploadWithResource
-              accept="image/*"
-              key={`${formKey}-designer`} // 强制重置
-              allowedResourceTypes={["image", "gif"]} // 允许的资源类型
-              control={control}
-              defaultFiles={designer?.avatar ? [designer.avatar] : []}
-              dir={uploadPaths.character.designer.avatar(id)}
-              listType="media"
-              mode="media"
-              name="designer.avatar"
-              presetLabelKeys={[PresetLabelKey.AUTHOR_AVATAR]}
-              syncResource
-              label="创作者头像"
-            /> */}
             <FormUploader
               accept={FileTypeAlias.IMAGE}
               name="designer.avatar"
@@ -198,20 +183,6 @@ export function AuthorInfoEditCell({
               control={form.control}
               placeholder="动画作者"
             />
-            {/* <FormUploadWithResource
-              accept="image/*"
-              key={`${formKey}-animator`} // 强制重置
-              allowedResourceTypes={["image", "gif"]} // 允许的资源类型
-              control={control}
-              defaultFiles={animator?.avatar ? [animator.avatar] : []}
-              dir={uploadPaths.character.animator.avatar(id)}
-              listType="media"
-              mode="media"
-              name="animator.avatar"
-              presetLabelKeys={[PresetLabelKey.AUTHOR_AVATAR]}
-              syncResource
-              label="动画作者头像"
-            /> */}
             <FormUploader
               accept={FileTypeAlias.IMAGE}
               name="animator.avatar"

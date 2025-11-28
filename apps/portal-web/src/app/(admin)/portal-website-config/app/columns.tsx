@@ -102,28 +102,6 @@ export const usePortalAppEditColumns = () => {
     columnHelper.accessor("icon", {
       header: "APP 图标",
       cell: ({ row, table }) => (
-        // <EditableCellUploadWithResource
-        //   allowedResourceTypes={["image", "gif"]}
-        //   presetLabelKeys={[PresetLabelKey.PORTAL_APP_ICON]}
-        //   syncResource
-        //   columnId="icon"
-        //   editorProps={{
-        //     accept: "image/*",
-        //     defaultFiles: getValue() ? [getValue()] : [],
-        //     multiple: false,
-        //     maxFiles: 1,
-        //     dir: uploadPaths.portalWebsiteConfig.app.icon,
-        //   }}
-        //   rowIndex={row.index}
-        //   schema={portalAppEditSchema.shape.icon}
-        //   table={table}
-        //   updateField={handleUpdateField}
-        //   uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
-        //   uploadItemClassName="w-11 h-11 rounded border-0"
-        //   uploadItemPreviewClassName="rounded"
-        //   iconClassName="size-3"
-        //   overlayClassName="rounded"
-        // />
         <EditableCellUploader
           key={row.original.appId}
           columnId="icon"
