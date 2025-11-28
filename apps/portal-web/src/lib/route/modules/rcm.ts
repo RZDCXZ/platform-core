@@ -53,7 +53,7 @@ export const rcmPermissions = {
   gicGenRecord: {
     view: "rcm:gicGenRecord:view",
     create: "rcm:gicGenRecord:create",
-    edit: "rcm:gicGenRecord:edit",
+    disable: "rcm:gicGenRecord:disable",
     export: "rcm:gicGenRecord:export",
   },
 };
@@ -162,7 +162,7 @@ export const rcmPermissionRoles = {
     "pt:hvv.rcm:viewer",
   ],
   [rcmPermissions.gicGenRecord.create]: ["pt:hvv.rcm:admin"],
-  [rcmPermissions.gicGenRecord.edit]: ["pt:hvv.rcm:admin", "pt:hvv.rcm:editor"],
+  [rcmPermissions.gicGenRecord.disable]: ["pt:hvv.rcm:admin"],
   [rcmPermissions.gicGenRecord.export]: [
     "pt:hvv.rcm:admin",
     "pt:hvv.rcm:editor",

@@ -37,3 +37,7 @@ export interface GicGenRecord {
   tags?: Array<string>;
   quantity: number;
 }
+
+export interface UpdateGicStatusDto {
+  isActive: boolean;
+}

@@ -5,7 +5,11 @@ import type { IResponsePaginated } from "@/types/actions";
 
 import { toGicGenRecord } from "./dto";
 
-import type { GicGenRecord, ListGicGenRecordsQuery } from "./type";
+import type {
+  GicGenRecord,
+  ListGicGenRecordsQuery,
+  UpdateGicStatusDto,
+} from "./type";
 
 export async function listGicGenRecords(
   query: ListGicGenRecordsQuery = {},
@@ -24,4 +28,14 @@ export async function listGicGenRecords(
     result: res.data.map(toGicGenRecord),
     total: _total !== null ? Number(_total) : 0,
   };
+}
+
+export async function updateGicStatus(
+  gicGenRecordId: string,
+  dto: UpdateGicStatusDto,
+): Promise<void> {
+  await pal.updateGicStatus({
+    path: { gicGenRecordId },
+    body: dto,
+  });
 }

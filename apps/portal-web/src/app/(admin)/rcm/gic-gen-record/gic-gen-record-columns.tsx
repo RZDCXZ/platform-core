@@ -2,16 +2,26 @@
 
 import { ymdhms } from "@repo/ts-utils/time";
 import { FileSpreadsheet, Lock, Unlock } from "lucide-react";
+import { useCallback } from "react";
 
 import {
   createColumnHelper,
   TableAction,
   TableActions,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { GicGenRecord } from "@/features/gic-gen-record";
 import { GiftCard } from "@/features/gift-card";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
+import { updateGicStatusAction } from "./action";
 import { GicGenRecordWithExpandInfo } from "./types";
 import { useGicGenRecord } from "./use-gic-gen-record";
 
@@ -20,11 +30,39 @@ const exportColumnHelper = createColumnHelper<GiftCard>();
 
 export const useGicGenRecordColumns = () => {
   const { mfrOptions, sellerOptions, setExportData, setExportVisible } = useGicGenRecord();
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
 
   const handleDownload = (record: GicGenRecord) => {
     setExportData({ id: record.id, createAt: record.createAt?.toISOString() || "" });
     setExportVisible(true);
   };
+
+  const handleBatchToggleStatus = useCallback(
+    async (record: GicGenRecord, isActive: boolean) => {
+      const actionText = isActive ? "解禁" : "禁用";
+      const confirmMessage = isActive
+        ? "是否要解除对这批通用礼品卡的禁用？"
+        : "是否要禁用这批通用礼品卡？";
+      await confirm({
+        title: `确认批量${actionText}`,
+        description: <div>{confirmMessage}</div>,
+        onConfirm: async () => {
+          try {
+            const response = await updateGicStatusAction(record.id, { isActive });
+            if (response.success) {
+              toaster.success(`批量${actionText}成功`);
+            } else {
+              toaster.error(response.message || `批量${actionText}失败`);
+            }
+          } catch {
+            toaster.error(`批量${actionText}失败，请重试`);
+          }
+        },
+      });
+    },
+    [confirm, toaster],
+  );
 
   return [
     columnHelper.accessor("generalCampaign.name", {
@@ -80,6 +118,8 @@ export const useGicGenRecordColumns = () => {
       },
       header: "操作",
       cell: ({ row }) => {
+        const disabledCount = row.original.disabledCount ?? 0;
+
         const actions: TableAction<GicGenRecord>[] = [
           {
             type: "button",
@@ -92,15 +132,35 @@ export const useGicGenRecordColumns = () => {
             type: "button",
             label: "批量解禁",
             icon: Unlock,
-            permissions: [permissions.rcm.gicGenRecord.edit],
-            handler: () => { },
+            permissions: [permissions.rcm.gicGenRecord.disable],
+            handler: (record: GicGenRecord) => handleBatchToggleStatus(record, true),
+            renderAction: disabledCount === 0
+              ? () => (
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <span className="inline-flex">
+                      <Button
+                        aria-label="批量解禁"
+                        variant="ghost"
+                        size="sm"
+                        disabled
+                        className="!h-4 cursor-not-allowed !p-0 opacity-50"
+                      >
+                        <Unlock size={16} />
+                      </Button>
+                    </span>
+                  </TooltipTrigger>
+                  <TooltipContent>均处于解禁状态</TooltipContent>
+                </Tooltip>
+              )
+              : undefined,
           },
           {
             type: "button",
             label: "批量禁用",
             icon: Lock,
-            permissions: [permissions.rcm.gicGenRecord.edit],
-            handler: () => { },
+            permissions: [permissions.rcm.gicGenRecord.disable],
+            handler: (record: GicGenRecord) => handleBatchToggleStatus(record, false),
           },
         ];
 

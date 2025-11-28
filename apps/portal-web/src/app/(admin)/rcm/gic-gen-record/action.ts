@@ -1,10 +1,16 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
+
 import {
   listGicGenRecords,
   ListGicGenRecordsQuery,
+  updateGicStatus,
+  UpdateGicStatusDto,
 } from "@/features/gic-gen-record";
 import { listGiftCards } from "@/features/gift-card";
+import { makeAction } from "@/lib/action";
+import { permissions, routes } from "@/lib/route";
 import type { IResponsePaginated } from "@/types/actions";
 
 import { GicGenRecordWithExpandInfo } from "./types";
@@ -47,3 +53,16 @@ export async function listGicGenRecordsAction(
     total: gicGenRecordsResp.total || 0,
   };
 }
+
+export const updateGicStatusAction = makeAction(
+  async (gicGenRecordId: string, data: UpdateGicStatusDto) => {
+    const res = await updateGicStatus(gicGenRecordId, data);
+    revalidatePath(routes.apps.rcm.gicGenRecord.path, "layout");
+    return res;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.rcm.gicGenRecord.disable],
+    },
+  },
+);
