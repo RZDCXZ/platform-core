@@ -118,6 +118,7 @@ export const useDeviceGiftCardColumns = () => {
           updateField={handleUpdate}
           value={cell.getValue()}
           fieldError={fieldErrors[`${row.index}-code`]}
+          disableEdit={!!row.original.sn}
           className="font-mono"
           editorProps={{
             classNames: {
@@ -140,6 +141,7 @@ export const useDeviceGiftCardColumns = () => {
           table={table}
           updateField={handleUpdate}
           value={row.original.campaign.id}
+          disableEdit={!!row.original.sn}
           editorProps={{
             options: campaignOptions,
             searchAble: true,
@@ -161,6 +163,7 @@ export const useDeviceGiftCardColumns = () => {
           table={table}
           updateField={handleUpdate}
           value={cell.getValue()}
+          disableEdit={!!row.original.sn}
           editorProps={{
             allowClear: false,
             placeholder: "请选择时间",
@@ -190,6 +193,7 @@ export const useDeviceGiftCardColumns = () => {
             }}
             dataFieldName="tags"
             rowIndex={row.index}
+            disableEdit={!!row.original.sn}
             schema={editDeviceGiftCardSchema.shape.tags}
             table={table}
             updateField={handleUpdate}

@@ -196,15 +196,18 @@ export function EditableCellCombobox({
   } else {
     const selectedOption = comboboxProps.options.find((v) => v.value === value);
     const label = selectedOption?.label ?? (value as string);
-    displayContent = comboboxProps.renderValue && selectedOption ? (
-      comboboxProps.renderValue(selectedOption.value)
-    ) : (
+    displayContent =
+      comboboxProps.renderValue && selectedOption ? (
+        comboboxProps.renderValue(selectedOption.value)
+      ) : (
         <TextTruncate
-          className={cn(selectedOption?.color && `text-[${selectedOption.color}]`)}
+          className={cn(
+            selectedOption?.color && `text-[${selectedOption.color}]`,
+          )}
           text={label}
           lines={1}
         />
-    );
+      );
   }
 
   return (
