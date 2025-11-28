@@ -48,6 +48,7 @@ export const rcmPermissions = {
     delete: "rcm:giftCards:delete",
     export: "rcm:giftCards:export",
     disable: "rcm:giftCards:disable",
+    redeem: "rcm:giftCards:redeem",
   },
   gicGenRecord: {
     view: "rcm:gicGenRecord:view",
@@ -154,6 +155,7 @@ export const rcmPermissionRoles = {
     "pt:hvv.rcm:viewer",
   ],
   [rcmPermissions.giftCard.disable]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.giftCard.redeem]: ["pt:hvv.rcm:admin"],
   [rcmPermissions.gicGenRecord.view]: [
     "pt:hvv.rcm:admin",
     "pt:hvv.rcm:editor",

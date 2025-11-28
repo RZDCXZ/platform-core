@@ -247,7 +247,7 @@ export const useAlbumColumns = ({
               }
               return val;
             }}
-            canEdit={row.original.canShelf}
+            disableEdit={!row.original.canShelf}
           />
         ),
       }),
@@ -289,7 +289,7 @@ export const useAlbumColumns = ({
               }
               return val;
             }}
-            canEdit={row.original.canShelf}
+            disableEdit={!row.original.canShelf}
           />
         ),
       }),
@@ -331,7 +331,7 @@ export const useAlbumColumns = ({
               }
               return val;
             }}
-            canEdit={row.original.canShelf}
+            disableEdit={!row.original.canShelf}
           />
         ),
       }),

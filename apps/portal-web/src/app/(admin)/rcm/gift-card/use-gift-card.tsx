@@ -35,6 +35,7 @@ const useHook = ({
 }: HookProp) => {
   const [giftCard, setGiftCard] = useState<GiftCard | null>(null);
   const [showDetailDialog, setShowDetailDialog] = useState(false);
+  const [showRedeemDialog, setShowRedeemDialog] = useState(false);
 
   const searchList = useSearchList<SearchGiftCardSchemaType>({
     defaultValues: {
@@ -66,6 +67,14 @@ const useHook = ({
   const hideGiftCardDetail = () => {
     setGiftCard(null);
     setShowDetailDialog(false);
+  };
+
+  const showGiftCardRedeem = (giftCard: GiftCard) => {
+    setGiftCard(giftCard);
+    setShowRedeemDialog(true);
+  };
+  const hideGiftCardRedeem = () => {
+    setShowRedeemDialog(false);
   };
 
   const generalCampaignOptions = useMemo(
@@ -112,6 +121,9 @@ const useHook = ({
     showDetailDialog,
     showGiftCardDetail,
     hideGiftCardDetail,
+    showRedeemDialog,
+    showGiftCardRedeem,
+    hideGiftCardRedeem,
     giftCard,
     generalCampaignOptions,
     tagOptions,

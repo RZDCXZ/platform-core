@@ -58,7 +58,6 @@ interface EditableCellComboboxProps
   dataFieldName?: string;
   // 转换表格中对应的值
   valueTransformForTable?: (value: unknown) => unknown;
-  canEdit?: boolean;
 }
 
 export function EditableCellCombobox({
@@ -76,11 +75,11 @@ export function EditableCellCombobox({
   valueTransformForTable,
   // cva 变体 props
   state: _state = "default",
-  canEdit = true,
+  disableEdit: disableEditProp,
 }: EditableCellComboboxProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
-  const disableEdit = table.options.meta?.context.disableEdit || !canEdit;
+  const disableEdit = disableEditProp || table.options.meta?.context.disableEdit;
   const containerRef = useRef<HTMLDivElement>(null);
   const [popoverOpened, setPopoverOpened] = useState(false);
 

@@ -1,3 +1,4 @@
+import { getUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
   BadRequestException,
   Body,
@@ -440,7 +441,23 @@ export class MembershipController {
       });
     }
 
-    // 5. 获取 Plan
+    // 5. 验证用户是否存在
+    try {
+      await getUser({ path: { userId: uid } });
+    } catch {
+      throw new NotFoundException({
+        code: errCodes.USER_NOT_FOUND,
+        message: `User ${uid} not found.`,
+        details: [
+          {
+            field: "uid",
+            message: `User ${uid} not found.`,
+          },
+        ],
+      });
+    }
+
+    // 6. 获取 Plan
     const planId = giftCard.generalCampaign?.freePlan.id;
     const plan = await this.planService.get(planId);
     if (!plan) {
@@ -456,7 +473,7 @@ export class MembershipController {
       });
     }
 
-    // 6. 根据 Plan 类型创建订单或订阅
+    // 7. 根据 Plan 类型创建订单或订阅
     if (plan.type === PlanType.ONE_TIME) {
       const orderIds: string[] = [];
       await Promise.all(

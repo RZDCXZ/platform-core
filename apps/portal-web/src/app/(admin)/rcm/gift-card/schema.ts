@@ -1,3 +1,4 @@
+import { isMongoId } from "class-validator";
 import { z } from "zod";
 
 export const searchGiftCardSchema = z.object({
@@ -76,3 +77,14 @@ export const createGiftCardSchema = z.object({
 });
 
 export type CreateGiftCardSchemaType = z.infer<typeof createGiftCardSchema>;
+
+export const redeemGiftCardSchema = z.object({
+  uid: z
+    .string()
+    .min(1, "请输入兑换用户ID")
+    .refine((val) => isMongoId(val), {
+      message: "请输入有效的用户ID",
+    }),
+});
+
+export type RedeemGiftCardSchemaType = z.infer<typeof redeemGiftCardSchema>;

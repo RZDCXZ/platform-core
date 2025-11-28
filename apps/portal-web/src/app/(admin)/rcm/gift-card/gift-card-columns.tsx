@@ -35,6 +35,7 @@ const columnHelper = createColumnHelper<GiftCard>();
 export const useGiftCardColumns = () => {
   const {
     showGiftCardDetail,
+    showGiftCardRedeem,
     generalCampaignOptions,
     tagOptions,
     mfrOptions,
@@ -148,6 +149,7 @@ export const useGiftCardColumns = () => {
           value={cell.getValue()}
           fieldError={fieldErrors[`${row.index}-code`]}
           className="font-mono"
+          disableEdit={!!row.original.useAt}
           editorProps={{
             classNames: {
               input: "field-sizing-content font-mono",
@@ -169,6 +171,7 @@ export const useGiftCardColumns = () => {
           table={table}
           updateField={handleUpdate}
           value={row.original.generalCampaign.id}
+          disableEdit={!!row.original.useAt}
           editorProps={{
             options: generalCampaignOptions,
             searchAble: true,
@@ -194,6 +197,7 @@ export const useGiftCardColumns = () => {
           table={table}
           updateField={handleUpdate}
           value={cell.getValue()}
+          disableEdit={!!row.original.useAt}
           editorProps={{
             allowClear: false,
             placeholder: "请选择时间",
@@ -227,6 +231,7 @@ export const useGiftCardColumns = () => {
             table={table}
             updateField={handleUpdate}
             value={selectedValues}
+            disableEdit={!!row.original.useAt}
           />
         );
       },
@@ -252,6 +257,7 @@ export const useGiftCardColumns = () => {
             table={table}
             updateField={handleUpdate}
             value={row.original.deviceSellerId}
+            disableEdit={!!row.original.useAt}
             editorProps={{
               options: sellerOptions,
               searchAble: true,
@@ -281,6 +287,7 @@ export const useGiftCardColumns = () => {
             table={table}
             updateField={handleUpdate}
             value={row.original.deviceMfrId}
+            disableEdit={!!row.original.useAt}
             editorProps={{
               options: mfrOptions,
               searchAble: true,
@@ -339,7 +346,8 @@ export const useGiftCardColumns = () => {
             type: "button",
             label: "兑换",
             icon: Ticket,
-            handler: () => {},
+            permissions: [permissions.rcm.giftCard.redeem],
+            handler: (data) => showGiftCardRedeem(data),
             renderAction: isDisabled
               ? () => (
                   <Tooltip>

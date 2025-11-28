@@ -294,7 +294,7 @@ export const usePodcastColumns = () => {
               }
               return val;
             }}
-            canEdit={row.original.canShelf}
+            disableEdit={!row.original.canShelf}
           />
         ),
       }),
@@ -336,7 +336,7 @@ export const usePodcastColumns = () => {
               }
               return val;
             }}
-            canEdit={row.original.canShelf}
+            disableEdit={!row.original.canShelf}
           />
         ),
       }),
@@ -378,7 +378,7 @@ export const usePodcastColumns = () => {
               }
               return val;
             }}
-            canEdit={row.original.canShelf}
+            disableEdit={!row.original.canShelf}
           />
         ),
       }),

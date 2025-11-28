@@ -480,7 +480,7 @@ export const useChatTopicColumns = () => {
               }
               return val;
             }}
-            canEdit={row.original.canShelf}
+            disableEdit={!row.original.canShelf}
           />
         ),
       }),
@@ -522,7 +522,7 @@ export const useChatTopicColumns = () => {
               }
               return val;
             }}
-            canEdit={row.original.canShelf}
+            disableEdit={!row.original.canShelf}
           />
         ),
       }),
@@ -564,7 +564,7 @@ export const useChatTopicColumns = () => {
               }
               return val;
             }}
-            canEdit={row.original.canShelf}
+            disableEdit={!row.original.canShelf}
           />
         ),
       }),

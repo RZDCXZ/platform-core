@@ -9,6 +9,7 @@ import { permissions } from "@/lib/route";
 import { useGiftCardColumns } from "./gift-card-columns";
 import { GiftCardDetailDialog } from "./gift-card-detail-dialog";
 import { GiftCardTableToolbar } from "./gift-card-table-toolbar";
+import { RedeemGiftCardDialog } from "./redeem-gift-card-dialog";
 import { useGiftCard } from "./use-gift-card";
 
 export function GiftCardTable() {
@@ -63,6 +64,7 @@ export function GiftCardTable() {
           }
         }}
       />
+      <RedeemGiftCardDialog />
     </>
   );
 }

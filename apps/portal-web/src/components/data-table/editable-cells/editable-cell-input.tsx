@@ -39,13 +39,14 @@ export function EditableCellInput({
   table,
   fieldError,
   className,
+  disableEdit: disableEditProp,
 }: EditableCellInputProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
   const [displayError, setDisplayError] = useState<string | null>(null);
   const [localFieldError, setLocalFieldError] = useState<string | null>(fieldError || null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const disableEdit = table.options.meta?.context.disableEdit;
+  const disableEdit = disableEditProp || table.options.meta?.context.disableEdit;
 
   const { validateAndUpdate, error, reset } = useFieldValidator({
     schema,

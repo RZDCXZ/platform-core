@@ -19,6 +19,7 @@ export interface EditableCellProps {
   updateField: (props: UpdateFieldDto) => void;
   valueTransForm?: ValueTransform;
   table: TableType;
+  disableEdit?: boolean;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The table component is generic and can accept any data type

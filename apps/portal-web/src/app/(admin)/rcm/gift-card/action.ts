@@ -10,6 +10,7 @@ import {
   type CreateGiftCardDto,
   type UpdateGiftCardDto,
 } from "@/features/gift-card";
+import { redeemMembershipByGicCode } from "@/features/memberships";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
@@ -72,6 +73,23 @@ export const createGiftCardAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.rcm.giftCard.create],
+    },
+    customErrorCodes: giftCardErrCodes,
+  },
+);
+
+export const redeemGiftCardAction = makeAction(
+  async (data: { uid: string; code: string }) => {
+    const res = await redeemMembershipByGicCode({
+      uid: data.uid,
+      code: data.code,
+    });
+    revalidatePath(routes.apps.rcm.giftCard.path);
+    return res;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.rcm.giftCard.redeem],
     },
     customErrorCodes: giftCardErrCodes,
   },

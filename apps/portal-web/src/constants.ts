@@ -146,7 +146,7 @@ export const giftCardErrCodes: Record<string, string> = {
   GIFT_CARD_NOT_FOUND_CODE: "通用礼品卡不存在",
   GIFT_CARD_EXPIRED_CODE: "礼品卡/促销已过期",
   GIFT_CARD_ALREADY_USED_CODE: "该礼品卡已兑换过，不可重复兑换",
-  USER_NOT_FOUND_U_ID: "用户不存在，请检查后重新输入",
+  USER_NOT_FOUND_UID: "用户不存在，请检查后重新输入",
   DUPLICATE_CODE: "code已存在，请重新输入",
   GENERAL_CAMPAIGN_NOT_FOUND: "通用促销不存在",
   DEVICE_SELLER_NOT_FOUND: "销售渠道不存在",
