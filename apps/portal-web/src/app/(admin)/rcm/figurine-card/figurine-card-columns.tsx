@@ -131,7 +131,7 @@ export const useFigurineCardColumns = () => {
           {
             type: "button",
             label: "删除",
-            className: "text-error/70!",
+            className: "text-error/70! hover:bg-error/5!",
             icon: Trash2,
             permissions: [permissions.rcm.figurineCard.delete],
             hidden: (data) => !!data.useBy,

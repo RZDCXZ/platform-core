@@ -358,7 +358,7 @@ export const useProductColumns = () => {
                       toaster.error("删除失败，请重试");
                     }
                   },
-                  className: "text-error hover:text-error",
+                  className: "text-error/70! hover:bg-error/5!",
                 },
               ];
               return <TableActions actions={actions} data={row.original} />;

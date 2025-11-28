@@ -114,7 +114,7 @@ export const useAudioTrackColumns = () => {
             label: "删除",
             icon: Trash2,
             permissions: [permissions.mm.audioTrack.delete],
-            className: "text-error/70!",
+            className: "text-error/70! hover:bg-error/5!",
             handler: async () => {
               try {
                 await confirm({

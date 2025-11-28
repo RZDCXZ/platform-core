@@ -135,7 +135,7 @@ export const useBomColumns = ({
                   type: "button",
                   label: "删除",
                   icon: Trash2,
-                  className: "text-error/70!",
+                  className: "text-error/70! hover:bg-error/5!",
                   permissions: [permissions.bm.material.edit],
                   handler: handleDelete,
                 },

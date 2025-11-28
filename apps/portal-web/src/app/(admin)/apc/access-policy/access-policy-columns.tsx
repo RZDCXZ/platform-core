@@ -180,7 +180,7 @@ export const useAccessPolicyColumns = () => {
             handler: () => {
               handleDelete(row.original.id, row.original.displayName);
             },
-            className: "text-error hover:text-error",
+            className: "text-error/70! hover:bg-error/5!",
           });
 
         return <TableActions actions={actions} data={row.original} />;

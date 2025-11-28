@@ -86,7 +86,7 @@ export const usePartnerColumns = () => {
             handler: () => {
               handleDelete(row.original);
             },
-            className: "text-error hover:text-error",
+            className: "text-error/70! hover:bg-error/5!",
           },
         ];
         return <TableActions actions={actions} data={row.original} />;

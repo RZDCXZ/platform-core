@@ -158,7 +158,7 @@ export const useResourceCreationColumns = () => {
             handler: () => {
               handleRemove(row.index);
             },
-            className: "text-error hover:text-error",
+            className: "text-error/70! hover:bg-error/5!",
           });
         }
         if (row.original.state === ResourceCreationState.FAILED) {

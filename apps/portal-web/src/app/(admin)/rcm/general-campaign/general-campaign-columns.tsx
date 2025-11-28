@@ -255,7 +255,7 @@ export const useGeneralCampaignColumns = () => {
                     icon: Trash2,
                     permissions: [permissions.rcm.generalCampaign.delete],
                     handler: handleDelete,
-                    className: "text-error hover:text-error",
+                    className: "text-error/70! hover:bg-error/5!",
                   },
                 ];
                 return <TableActions actions={actions} data={row.original} />;
