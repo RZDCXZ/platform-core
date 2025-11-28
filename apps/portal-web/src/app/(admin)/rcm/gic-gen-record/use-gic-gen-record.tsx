@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 import { DeviceMfr, DeviceSeller } from "@/features";
 import { createHookedContext } from "@/hooks/create-hooked-context";
@@ -31,6 +31,12 @@ const useHook = ({
   mfrs,
   sellers,
 }: HookProp) => {
+  const [exportVisible, setExportVisible] = useState(false);
+  const [exportData, setExportData] = useState<{
+    id: string;
+    createAt: string;
+  } | null>(null);
+
   const searchList = useSearchList<SearchGicGenRecordSchemaType>({
     defaultValues: {
       generalCampaignId: "",
@@ -72,6 +78,10 @@ const useHook = ({
     gicGenRecords,
     mfrOptions,
     sellerOptions,
+    exportVisible,
+    setExportVisible,
+    exportData,
+    setExportData,
   };
 };
 
