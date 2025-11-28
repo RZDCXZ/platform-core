@@ -4,12 +4,16 @@ import { revalidatePath } from "next/cache";
 
 import { giftCardErrCodes } from "@/constants";
 import {
+  createGiftCard,
   deleteGiftCard,
   updateGiftCard,
+  type CreateGiftCardDto,
   type UpdateGiftCardDto,
 } from "@/features/gift-card";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
+
+import type { CreateGiftCardSchemaType } from "./schema";
 
 export const deleteGiftCardAction = makeAction(
   async (id: string) => {
@@ -33,6 +37,41 @@ export const updateGiftCardAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.rcm.giftCard.edit],
+    },
+    customErrorCodes: giftCardErrCodes,
+  },
+);
+
+export const createGiftCardAction = makeAction(
+  async (data: CreateGiftCardSchemaType) => {
+    // 1. 组合批次字段: year + week => YYYYWW (补零)
+    const week = `${data.year}${String(data.week).padStart(2, "0")}`;
+
+    // 2. 拼接GIC前缀
+    const codeWithPrefix = `GIC${data.code}`;
+
+    // 3. 构造DTO
+    const dto: CreateGiftCardDto = {
+      isActive: data.isActive,
+      generalCampaignId: data.generalCampaignId,
+      code: codeWithPrefix,
+      tags: data.tags,
+      deviceSellerId: data.deviceSellerId,
+      deviceMfrId: data.deviceMfrId,
+      week: week,
+    };
+
+    // 4. 调用service创建礼品卡
+    const res = await createGiftCard(dto);
+
+    // 5. 重新验证页面缓存
+    revalidatePath(routes.apps.rcm.giftCard.path);
+
+    return res;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.rcm.giftCard.create],
     },
     customErrorCodes: giftCardErrCodes,
   },

@@ -12,6 +12,7 @@ import { listGiftCards } from "@/features/gift-card";
 import { permissions } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
 
+import { CreateGiftCardDialog } from "./create-gift-card-dialog";
 import { useGiftCardColumns } from "./gift-card-columns";
 import { toQuery } from "./helper";
 import { useGiftCard } from "./use-gift-card";
@@ -22,6 +23,7 @@ export function GiftCardTableToolbar({
   pagination?: React.ReactNode;
 }) {
   const { giftCards, mfrs, sellers } = useGiftCard();
+  const [showCreateDialog, setShowCreateDialog] = useState<boolean>(false);
   const [showExportDialog, setShowExportDialog] = useState<boolean>(false);
   const searchParams = useSearchParams();
   const columns = useGiftCardColumns();
@@ -36,7 +38,7 @@ export function GiftCardTableToolbar({
             <Button
               className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
               variant="outline"
-              onClick={() => {}}
+              onClick={() => setShowCreateDialog(true)}
             >
               <Plus size={16} />
               新建礼品卡
@@ -58,6 +60,11 @@ export function GiftCardTableToolbar({
           </PermissionGuard>
         </div>
         <div className="ml-auto">{pagination}</div>
+
+        <CreateGiftCardDialog
+          open={showCreateDialog}
+          onOpenChange={setShowCreateDialog}
+        />
       </div>
 
       {showExportDialog && (

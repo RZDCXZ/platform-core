@@ -42,7 +42,7 @@ export function FormNumberInput<T extends FieldValues>({
     <FormField
       name={name}
       control={control}
-      render={({ field }) => (
+      render={({ field, fieldState }) => (
         <FormItem>
           {label ? (
             <div className="flex items-center gap-1.5">
@@ -68,7 +68,11 @@ export function FormNumberInput<T extends FieldValues>({
             {field.disabled ? (
               <div>{field.value || "--"}</div>
             ) : (
-              <NumberInput {...numberInputProps} {...field} />
+              <NumberInput
+                {...numberInputProps}
+                {...field}
+                aria-invalid={!!fieldState.error}
+              />
             )}
           </FormControl>
           {description ? (

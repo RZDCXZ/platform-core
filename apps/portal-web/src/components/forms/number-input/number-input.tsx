@@ -27,6 +27,7 @@ export type NumberInputProps = Omit<
   ref?: React.Ref<HTMLInputElement>;
   startIcon?: React.ReactNode;
   endIcon?: React.ReactNode;
+  "aria-invalid"?: boolean; // 添加错误状态支持
 };
 
 // 格式化数字，处理精度
@@ -47,10 +48,11 @@ export function NumberInput({
   onBlur,
   startIcon,
   endIcon,
+  "aria-invalid": ariaInvalid,
   ...props
 }: NumberInputProps) {
   const [internalValue, setInternalValue] = useState<number | null>(
-    value !== undefined ? value : (defaultValue ?? null),
+    value !== undefined ? value : defaultValue ?? null,
   );
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -115,8 +117,9 @@ export function NumberInput({
   return (
     <div
       className={cn(
-        "flex h-9 items-center rounded-lg border-[0.5px] bg-transparent px-3 py-2 text-sm",
+        "flex h-9 items-center rounded-lg border-[0.5px] bg-transparent py-2 text-sm",
         disabled && "cursor-not-allowed opacity-50",
+        ariaInvalid && "border-destructive", // 添加错误样式
         classNames?.wrapper,
       )}
       ref={containerRef}
@@ -125,7 +128,7 @@ export function NumberInput({
       <Input
         {...props}
         className={cn(
-          "outline-hidden placeholder:text-placeholder! flex-1 border-0 p-0 shadow-none focus-visible:ring-0",
+          "outline-hidden placeholder:text-placeholder! flex-1 border-0 px-3 shadow-none focus-visible:ring-0",
           classNames?.input,
         )}
         disabled={disabled}

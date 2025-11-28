@@ -43,6 +43,16 @@ export interface ListGiftCardsQuery {
   deleteAt_lte?: Date;
 }
 
+export interface CreateGiftCardDto {
+  isActive: boolean;
+  generalCampaignId: string;
+  code: string;
+  tags?: Array<string>;
+  deviceSellerId: string;
+  deviceMfrId: string;
+  week: string;
+}
+
 export interface GiftCard {
   isActive: boolean;
   id: string;
