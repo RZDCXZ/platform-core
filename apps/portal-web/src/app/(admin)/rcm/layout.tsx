@@ -62,6 +62,13 @@ const menuItems: IMenuItem[] = [
     permissions: routes.apps.rcm.giftCard.permissions,
     icon: <MenuSquare size={16} />,
   },
+  {
+    key: "rcm-gic-gen-record",
+    label: "通用礼品卡生成记录",
+    url: routes.apps.rcm.gicGenRecord.path,
+    permissions: routes.apps.rcm.gicGenRecord.permissions,
+    icon: <MenuSquare size={16} />,
+  },
 ];
 
 interface AppLayoutLayoutProps {

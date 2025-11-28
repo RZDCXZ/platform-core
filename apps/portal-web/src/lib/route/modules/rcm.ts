@@ -49,6 +49,12 @@ export const rcmPermissions = {
     export: "rcm:giftCards:export",
     disable: "rcm:giftCards:disable",
   },
+  gicGenRecord: {
+    view: "rcm:gicGenRecord:view",
+    create: "rcm:gicGenRecord:create",
+    edit: "rcm:gicGenRecord:edit",
+    export: "rcm:gicGenRecord:export",
+  },
 };
 
 export const rcmPermissionRoles = {
@@ -151,6 +157,18 @@ export const rcmPermissionRoles = {
     "pt:hvv.rcm:viewer",
   ],
   [rcmPermissions.giftCard.disable]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.gicGenRecord.view]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+  [rcmPermissions.gicGenRecord.create]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.gicGenRecord.edit]: ["pt:hvv.rcm:admin", "pt:hvv.rcm:editor"],
+  [rcmPermissions.gicGenRecord.export]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
 };
 
 export const rcmRoutes = {
@@ -191,5 +209,9 @@ export const rcmRoutes = {
   giftCard: {
     path: "/rcm/gift-card",
     permissions: [rcmPermissions.giftCard.view],
+  },
+  gicGenRecord: {
+    path: "/rcm/gic-gen-record",
+    permissions: [rcmPermissions.gicGenRecord.view],
   },
 };
