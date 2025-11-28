@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import {
+  createGicGenRecord,
   listGicGenRecords,
   ListGicGenRecordsQuery,
   updateGicStatus,
@@ -13,6 +14,7 @@ import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 import type { IResponsePaginated } from "@/types/actions";
 
+import { CreateGicGenRecordSchemaType } from "./schema";
 import { GicGenRecordWithExpandInfo } from "./types";
 
 export async function listGicGenRecordsAction(
@@ -56,13 +58,28 @@ export async function listGicGenRecordsAction(
 
 export const updateGicStatusAction = makeAction(
   async (gicGenRecordId: string, data: UpdateGicStatusDto) => {
-    const res = await updateGicStatus(gicGenRecordId, data);
+    await updateGicStatus(gicGenRecordId, data);
     revalidatePath(routes.apps.rcm.gicGenRecord.path, "layout");
-    return res;
   },
   {
     permission: {
       requiredPermissions: [permissions.rcm.gicGenRecord.disable],
+    },
+  },
+);
+
+export const createGicGenRecordAction = makeAction(
+  async (data: CreateGicGenRecordSchemaType) => {
+    const { year, week: weekNo, ...rest } = data;
+    const week = `${year}${String(weekNo).padStart(2, "0")}`;
+
+    const res = await createGicGenRecord({ ...rest, week });
+    revalidatePath(routes.apps.rcm.gicGenRecord.path);
+    return res;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.rcm.gicGenRecord.create],
     },
   },
 );

@@ -41,3 +41,11 @@ export interface GicGenRecord {
 export interface UpdateGicStatusDto {
   isActive: boolean;
 }
+export type CreateGicGenRecordDto = {
+  generalCampaignId: string;
+  tags?: Array<string>;
+  quantity: number;
+  week: string;
+  deviceMfrId: string;
+  deviceSellerId: string;
+};

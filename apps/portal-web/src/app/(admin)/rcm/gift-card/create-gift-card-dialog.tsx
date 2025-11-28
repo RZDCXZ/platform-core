@@ -96,11 +96,11 @@ export function CreateGiftCardDialog({
       />
 
       {/* 批次输入 - 两个独立的数字框 */}
-      <div className="grid grid-cols-2 gap-2 items-start">
+      <div className="grid grid-cols-2 items-start gap-2">
         <FormNumberInput
           name="year"
           label="批次"
-          labelTooltip="生产年份必须介于2025到2040之间。生产周数必须介于1到52之间。"
+          labelTooltip="生产年份必须介于2025到2040之间。生产周数必须介于1到53之间。"
           control={form.control}
           placeholder="年份"
         />

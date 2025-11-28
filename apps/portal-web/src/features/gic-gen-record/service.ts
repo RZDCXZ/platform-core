@@ -6,6 +6,7 @@ import type { IResponsePaginated } from "@/types/actions";
 import { toGicGenRecord } from "./dto";
 
 import type {
+  CreateGicGenRecordDto,
   GicGenRecord,
   ListGicGenRecordsQuery,
   UpdateGicStatusDto,
@@ -38,4 +39,13 @@ export async function updateGicStatus(
     path: { gicGenRecordId },
     body: dto,
   });
+}
+
+export async function createGicGenRecord(
+  data: CreateGicGenRecordDto,
+): Promise<GicGenRecord> {
+  const res = await pal.createGicGenRecord({
+    body: data,
+  });
+  return toGicGenRecord(res.data);
 }

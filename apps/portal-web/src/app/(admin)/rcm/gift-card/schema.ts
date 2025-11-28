@@ -68,8 +68,8 @@ export const createGiftCardSchema = z.object({
   week: z
     .number({ required_error: "请输入周数" })
     .int("周数必须是整数")
-    .min(1, "周数必须介于1到52之间")
-    .max(52, "周数必须介于1到52之间"),
+    .min(1, "周数必须介于1到53之间")
+    .max(53, "周数必须介于1到53之间"),
 
   deviceSellerId: z.string().min(1, "请选择销售渠道"),
   deviceMfrId: z.string().min(1, "请选择制造商"),

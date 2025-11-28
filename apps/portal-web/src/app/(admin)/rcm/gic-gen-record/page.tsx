@@ -37,13 +37,19 @@ const toQuery = (searchParams: SearchParamsType): ListGicGenRecordsQuery => {
   });
   const timeParams = parseTimeRange(searchParams);
   const restParams = Object.fromEntries(
-    Object.entries(searchParams).filter(([key]) => !/(\.start|\.end)$/.test(key)),
+    Object.entries(searchParams).filter(
+      ([key]) => !/(\.start|\.end)$/.test(key),
+    ),
   );
+  const { sort } = restParams;
   return {
     ...restParams,
     ...timeParams,
     offset,
     limit: limit ?? 20,
+    sort: sort
+      ? ((isArray(sort) ? sort[0] : sort) as ListGicGenRecordsQuery["sort"])
+      : "-createAt",
   };
 };
 
@@ -77,7 +83,9 @@ export default async function GicGenRecordPage(props: {
     .map((item) => item.deviceSeller)
     .filter(Boolean) as unknown as DeviceSeller[];
 
-  const gicGenRecordsResp = await listGicGenRecordsAction(toQuery(searchParams));
+  const gicGenRecordsResp = await listGicGenRecordsAction(
+    toQuery(searchParams),
+  );
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
@@ -112,4 +120,3 @@ export default async function GicGenRecordPage(props: {
     </div>
   );
 }
-
