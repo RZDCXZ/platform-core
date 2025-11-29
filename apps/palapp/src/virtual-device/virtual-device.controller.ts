@@ -28,6 +28,7 @@ import { has } from "lodash";
 
 import { errCodes } from "src/common";
 
+import { VirtualDevicePermissionCheck } from "./decorators/virtual-device-permission-check.decorator";
 import { PalAppAcceptInviteVdFamilyMemberDto } from "./dto/accept-invite-family-member.dto";
 import { PalAppCreateVirtualDeviceDto } from "./dto/create-virtual-device.dto";
 import { PalAppListConversationQuery } from "./dto/list-conversation.dto";
@@ -64,6 +65,7 @@ export class VirtualDeviceController {
     description: "The virtualDevice has been successfully created.",
     type: PalAppVirtualDevice,
   })
+  @VirtualDevicePermissionCheck()
   @Post()
   create(
     @Request() req: RequestWithPassport,
@@ -80,17 +82,18 @@ export class VirtualDeviceController {
     description: "A paged array of virtualDevices.",
     type: [PalAppVirtualDevice],
   })
+  @VirtualDevicePermissionCheck()
   @Get()
   async list(
     @Request() req: RequestWithPassport,
     @Query() query: PalAppListVirtualDeviceQuery,
-    @Res() res: Response,
+    @Res({ passthrough: true }) res: Response,
   ) {
     const { count, list } = await this.virtualDeviceService.list(
       req.user.subject,
       query,
     );
-    res.set({ "X-Total-Count": count.toString() }).json(list);
+    res.set("X-Total-Count", count.toString());
     return list;
   }
 
@@ -102,6 +105,7 @@ export class VirtualDeviceController {
     description: "The virtualDevice with expected id.",
     type: PalAppVirtualDevice,
   })
+  @VirtualDevicePermissionCheck()
   @Get(":virtualDeviceId")
   async get(
     @Request() req: RequestWithPassport,
@@ -119,6 +123,7 @@ export class VirtualDeviceController {
     description: "The virtualDevice updated.",
     type: PalAppVirtualDevice,
   })
+  @VirtualDevicePermissionCheck()
   @Patch(":virtualDeviceId")
   async update(
     @Request() req: RequestWithPassport,
@@ -148,6 +153,7 @@ export class VirtualDeviceController {
     description: "The virtualDevice chat mode changed.",
     type: PalAppVirtualDevice,
   })
+  @VirtualDevicePermissionCheck()
   @Post(":virtualDeviceId/@changeChatMode")
   @HttpCode(200)
   async changeChatMode(
@@ -170,6 +176,7 @@ export class VirtualDeviceController {
     description: "The virtualDevice chat type changed.",
     type: PalAppVirtualDevice,
   })
+  @VirtualDevicePermissionCheck()
   @Post(":virtualDeviceId/@changeChatType")
   @HttpCode(200)
   async changeChatType(
@@ -480,12 +487,13 @@ export class VirtualDeviceController {
     description: "A paged array of reports.",
     type: [PalAppReport],
   })
+  @VirtualDevicePermissionCheck({ dataPath: "virtualDevice" })
   @Get(":virtualDeviceId/reports")
   async listReports(
     @Request() req: RequestWithPassport,
     @Param("virtualDeviceId") virtualDeviceId: string,
     @Query() query: PalAppListReportQuery,
-    @Res() res: Response,
+    @Res({ passthrough: true }) res: Response,
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canView(req.user.subject, virtualDevice);
@@ -495,9 +503,7 @@ export class VirtualDeviceController {
       query,
     );
     if (query._count) {
-      res.set({ "X-Total-Count": count.toString() }).json(list);
-    } else {
-      res.json(list);
+      res.set({ "X-Total-Count": count.toString() });
     }
     return list;
   }
@@ -510,6 +516,7 @@ export class VirtualDeviceController {
     description: "The report with expected id.",
     type: PalAppReport,
   })
+  @VirtualDevicePermissionCheck({ dataPath: "virtualDevice" })
   @Get(":virtualDeviceId/reports/:reportId")
   async getReport(
     @Request() req: RequestWithPassport,
@@ -546,11 +553,12 @@ export class VirtualDeviceController {
     description: "A paged array of achievement progress.",
     type: [PalAppAchievementProgress],
   })
+  @VirtualDevicePermissionCheck({ dataPath: "virtualDevice" })
   @Get(":virtualDeviceId/achievements")
   async listAchievementProgress(
     @Request() req: RequestWithPassport,
     @Param("virtualDeviceId") virtualDeviceId: string,
-    @Res() res: Response,
+    @Res({ passthrough: true }) res: Response,
   ) {
     const virtualDevice = await this.virtualDeviceService.get(virtualDeviceId);
     this.virtualDeviceService.canView(req.user.subject, virtualDevice);
@@ -560,7 +568,7 @@ export class VirtualDeviceController {
         req.user.subject,
       );
 
-    res.set({ "X-Total-Count": count.toString() }).json(list);
+    res.set({ "X-Total-Count": count.toString() });
 
     return list;
   }
@@ -573,6 +581,7 @@ export class VirtualDeviceController {
     description: "The achievement progress with expected id.",
     type: PalAppAchievementProgress,
   })
+  @VirtualDevicePermissionCheck({ dataPath: "virtualDevice" })
   @Get(":virtualDeviceId/achievements/:achievementProgressId")
   async getAchievementProgress(
     @Request() req: RequestWithPassport,
@@ -715,6 +724,7 @@ export class VirtualDeviceController {
     description: "The playlist with expected id.",
     type: PalAppPlaylist,
   })
+  @VirtualDevicePermissionCheck({ dataPath: "virtualDevice" })
   @Get(":virtualDeviceId/playlist")
   async getPlaylist(
     @Request() req: RequestWithPassport,
@@ -726,7 +736,7 @@ export class VirtualDeviceController {
       return null;
     }
     const playlist =
-      await this.virtualDeviceService.getPlaylist(
+      await this.virtualDeviceService.getVdPlaylist(
         virtualDevice.playlistId,
       );
     return playlist;
@@ -740,6 +750,7 @@ export class VirtualDeviceController {
     description: "The playlist has been updated.",
     type: PalAppPlaylist,
   })
+  @VirtualDevicePermissionCheck({ dataPath: "virtualDevice" })
   @Patch(":virtualDeviceId/playlist/@updateSetting")
   async updatePlaylistSetting(
     @Request() req: RequestWithPassport,

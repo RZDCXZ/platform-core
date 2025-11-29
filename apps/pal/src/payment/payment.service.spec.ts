@@ -13,6 +13,7 @@ import {
   DeviceGiftCardSchema,
   DeviceGiftCardService,
 } from "src/device-gift-card";
+import { DeviceLogService } from "src/device-log";
 import { OrderCreatedEvent, SubscriptionCreatedRenewedEvent } from "src/events";
 import { dayjs } from "src/lib/dayjs";
 import { Membership, MembershipService } from "src/membership";
@@ -149,6 +150,12 @@ describe("PaymentService", () => {
           useValue: dgcModel,
         },
         UserService,
+        {
+          provide: DeviceLogService,
+          useValue: {
+            listByTimeline: jest.fn(),
+          },
+        },
         EventEmitter2,
       ],
     }).compile();

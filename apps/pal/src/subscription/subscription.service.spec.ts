@@ -13,6 +13,7 @@ import {
   DeviceGiftCardSchema,
   DeviceGiftCardService,
 } from "src/device-gift-card";
+import { DeviceLogService } from "src/device-log";
 import { dayjs } from "src/lib/dayjs";
 import {
   Membership,
@@ -164,6 +165,12 @@ describe("SubscriptionService", () => {
           },
         },
         UserService,
+        {
+          provide: DeviceLogService,
+          useValue: {
+            listByTimeline: jest.fn(),
+          },
+        },
         EventEmitter2,
       ],
     }).compile();

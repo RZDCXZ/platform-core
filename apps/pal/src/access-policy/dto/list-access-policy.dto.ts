@@ -41,6 +41,13 @@ export class ListAccessPolicyQuery extends IntersectionType(
   scopes?: string[];
 
   /**
+   * resources 查询，每个元素格式为 resourceType:resource
+   */
+  @IsOptional()
+  @IsString({ each: true })
+  resources?: string[];
+
+  /**
    * 排序值大于
    */
   @IsOptional()

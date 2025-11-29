@@ -2991,6 +2991,17 @@ export type FigurineCardGenRecord = {
  */
 export type FigurineCardGenRecordStatus = 'DOING' | 'DONE' | 'ERROR';
 
+export type FixGearEventsPointsDto = {
+    /**
+     * 开始时间
+     */
+    start: Date;
+    /**
+     * 结束时间
+     */
+    end: Date;
+};
+
 export type FreePlanDoc = {
     id: string;
     /**
@@ -9481,6 +9492,17 @@ export type MembershipSubtractPointResponse = (Membership);
 
 export type MembershipSubtractPointError = unknown;
 
+export type FixGearEventsPointsData = {
+    body: FixGearEventsPointsDto;
+    path: {
+        membershipId: string;
+    };
+};
+
+export type FixGearEventsPointsResponse = (Membership);
+
+export type FixGearEventsPointsError = unknown;
+
 export type CreateSubscriptionData = {
     body: CreateSubscriptionDto;
 };
@@ -12538,6 +12560,10 @@ export type ListAccessPolicyData = {
          */
         resource?: string;
         /**
+         * resources 查询，每个元素格式为 resourceType:resource
+         */
+        resources?: Array<(string)>;
+        /**
          * 资源类型
          */
         resourceType?: ResourceType;
@@ -12802,6 +12828,10 @@ export type ListAlbumTracksData = {
          * 按id筛选
          */
         id?: Array<(string)>;
+        /**
+         * resources 查询，每个元素格式为 resourceType:resource
+         */
+        resources?: Array<(string)>;
         /**
          * title 模糊查询
          */
@@ -15236,6 +15266,13 @@ export const MembershipAddPointResponseTransformer: MembershipAddPointResponseTr
 export type MembershipSubtractPointResponseTransformer = (data: any) => Promise<MembershipSubtractPointResponse>;
 
 export const MembershipSubtractPointResponseTransformer: MembershipSubtractPointResponseTransformer = async (data) => {
+    MembershipModelResponseTransformer(data);
+    return data;
+};
+
+export type FixGearEventsPointsResponseTransformer = (data: any) => Promise<FixGearEventsPointsResponse>;
+
+export const FixGearEventsPointsResponseTransformer: FixGearEventsPointsResponseTransformer = async (data) => {
     MembershipModelResponseTransformer(data);
     return data;
 };

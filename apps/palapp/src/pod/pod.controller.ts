@@ -22,6 +22,8 @@ import {
 } from "@nestjs/swagger";
 import { Response } from "express";
 
+import { VirtualDevicePermissionCheck } from "src/virtual-device/decorators/virtual-device-permission-check.decorator";
+
 import { PalAppCreatePodDto } from "./dto/create-pod.dto";
 import { PalAppInvitePodDto } from "./dto/invite-pod.dto";
 import { PalAppListPodMembersQuery } from "./dto/list-pod-members.dto";
@@ -49,6 +51,7 @@ export class PodController {
     description: "The pod has been successfully created.",
     type: PalAppPod,
   })
+  @VirtualDevicePermissionCheck({ dataPath: ["owner", "me.virtualDevice", "me.inviter"] })
   @Post("pods")
   create(
     @Param("virtualDeviceId") virtualDeviceId: string,
@@ -65,17 +68,18 @@ export class PodController {
     description: "The pods have been successfully retrieved.",
     type: [PalAppPod],
   })
+  @VirtualDevicePermissionCheck({ dataPath: ["owner", "me.virtualDevice", "me.inviter"] })
   @Get("pods")
   async list(
     @Param("virtualDeviceId") virtualDeviceId: string,
     @Query() query: PalAppListPodsQuery,
-    @Res() res: Response,
+    @Res({ passthrough: true }) res: Response,
   ) {
     const { count, list } = await this.podService.listPods(
       virtualDeviceId,
       query,
     );
-    res.set({ "X-Total-Count": count.toString() }).json(list);
+    res.set({ "X-Total-Count": count.toString() });
     return list;
   }
 
@@ -87,6 +91,7 @@ export class PodController {
     description: "The pod has been successfully retrieved.",
     type: PalAppPod,
   })
+  @VirtualDevicePermissionCheck({ dataPath: ["owner", "me.virtualDevice", "me.inviter"] })
   @Get("pods/:searchCriteria")
   getDetail(
     @Param("virtualDeviceId") virtualDeviceId: string,
@@ -103,19 +108,20 @@ export class PodController {
     description: "The pod members have been successfully retrieved.",
     type: [PalAppPodMember],
   })
+  @VirtualDevicePermissionCheck({ dataPath: ["virtualDevice", "inviter"] })
   @Get("pods/:searchCriteria/members")
   async listMembers(
     @Param("virtualDeviceId") virtualDeviceId: string,
     @Param("searchCriteria") searchCriteria: string,
     @Query() query: PalAppListPodMembersQuery,
-    @Res() res: Response,
+    @Res({ passthrough: true }) res: Response,
   ) {
     const { count, list } = await this.podService.listPodMembers(
       virtualDeviceId,
       searchCriteria,
       query,
     );
-    res.set({ "X-Total-Count": count.toString() }).json(list);
+    res.set({ "X-Total-Count": count.toString() });
     return list;
   }
 
@@ -127,6 +133,7 @@ export class PodController {
     description: "The pod member has been successfully retrieved.",
     type: PalAppPodMember,
   })
+  @VirtualDevicePermissionCheck({ dataPath: ["virtualDevice", "inviter"] })
   @Get("pods/:searchCriteria/members/:memberId")
   getMember(
     @Param("virtualDeviceId") virtualDeviceId: string,
@@ -148,6 +155,7 @@ export class PodController {
     description: "The pod has been successfully updated.",
     type: PalAppPod,
   })
+  @VirtualDevicePermissionCheck({ dataPath: ["owner", "me.virtualDevice", "me.inviter"] })
   @Patch("pods/:searchCriteria")
   update(
     @Param("virtualDeviceId") virtualDeviceId: string,
@@ -189,6 +197,7 @@ export class PodController {
     description: "The new owner is already the current owner.",
   })
   @HttpCode(HttpStatus.OK)
+  @VirtualDevicePermissionCheck({ dataPath: ["owner", "me.virtualDevice", "me.inviter"] })
   @Post("pods/:searchCriteria/@setOwner")
   async setOwner(
     @Param("virtualDeviceId") virtualDeviceId: string,
@@ -216,6 +225,7 @@ export class PodController {
     description: "The virtual device has successfully joined the pod.",
     type: PalAppPodMember,
   })
+  @VirtualDevicePermissionCheck({ dataPath: ["virtualDevice", "inviter"] })
   @HttpCode(HttpStatus.OK)
   @Post("pods/:searchCriteria/@join")
   join(
@@ -267,6 +277,7 @@ export class PodController {
   })
   @HttpCode(HttpStatus.OK)
   @Post("pods/:searchCriteria/@alias")
+  @VirtualDevicePermissionCheck({ dataPath: ["virtualDevice", "inviter"] })
   updateMemberAlias(
     @Param("virtualDeviceId") virtualDeviceId: string,
     @Param("searchCriteria") searchCriteria: string,
@@ -288,6 +299,7 @@ export class PodController {
     type: PalAppPodMember,
   })
   @HttpCode(HttpStatus.OK)
+  @VirtualDevicePermissionCheck({ dataPath: ["virtualDevice", "inviter"] })
   @Post("pods/:searchCriteria/members/:memberId/@accept")
   acceptJoin(
     @Param("virtualDeviceId") virtualDeviceId: string,
@@ -310,6 +322,7 @@ export class PodController {
     type: PalAppPodMember,
   })
   @HttpCode(HttpStatus.OK)
+  @VirtualDevicePermissionCheck({ dataPath: ["virtualDevice", "inviter"] })
   @Post("pods/:searchCriteria/members/:memberId/@reject")
   rejectJoin(
     @Param("virtualDeviceId") virtualDeviceId: string,
@@ -332,6 +345,7 @@ export class PodController {
     type: PalAppPodMember,
   })
   @HttpCode(HttpStatus.OK)
+  @VirtualDevicePermissionCheck({ dataPath: ["virtualDevice", "inviter"] })
   @Post("pods/:searchCriteria/@inviteByDigitalId")
   invite(
     @Param("virtualDeviceId") virtualDeviceId: string,
@@ -353,6 +367,7 @@ export class PodController {
     description: "The recent invited members have been successfully retrieved.",
     type: [PalAppPodMember],
   })
+  @VirtualDevicePermissionCheck({ dataPath: ["virtualDevice", "inviter"] })
   @Get("pods/:searchCriteria/@recentInviteList")
   recentInviteList(
     @Param("virtualDeviceId") virtualDeviceId: string,
@@ -373,6 +388,7 @@ export class PodController {
     type: PalAppPodMember,
   })
   @HttpCode(HttpStatus.OK)
+  @VirtualDevicePermissionCheck({ dataPath: ["virtualDevice", "inviter"] })
   @Post("pods/:searchCriteria/@accept")
   acceptInvite(
     @Param("virtualDeviceId") virtualDeviceId: string,
@@ -390,6 +406,7 @@ export class PodController {
     type: PalAppPodMember,
   })
   @HttpCode(HttpStatus.OK)
+  @VirtualDevicePermissionCheck({ dataPath: ["virtualDevice", "inviter"] })
   @Post("pods/:searchCriteria/@reject")
   rejectInvite(
     @Param("virtualDeviceId") virtualDeviceId: string,
