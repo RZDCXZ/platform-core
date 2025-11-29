@@ -139,26 +139,26 @@ export class VirtualDeviceService {
       },
     } as ListVirtualDevicesData);
 
-    const list = uniqBy([...ownerVds.data, ...memberVds.data], "id").map(
-      (vd) => {
-        const { uid: ownerId, familyMembers } = vd;
-        if (ownerId === uid) {
+    const rawList = uniqBy([...ownerVds.data, ...memberVds.data], "id");
+
+    const list = rawList.map((vd) => {
+      const { uid: ownerId, familyMembers } = vd;
+      if (ownerId === uid) {
+        return {
+          ...PalAppVirtualDevice.transToInstance(vd),
+          permissions: PalAppVdRolePermission[ResourceRole.OWNER],
+        };
+      } else {
+        const member = familyMembers.find((m) => m.uid === uid);
+        if (member) {
           return {
             ...PalAppVirtualDevice.transToInstance(vd),
-            permissions: PalAppVdRolePermission[ResourceRole.OWNER],
+            permissions: PalAppVdRolePermission[ResourceRole.FAMILY_MEMBER],
           };
-        } else {
-          const member = familyMembers.find((m) => m.uid === uid);
-          if (member) {
-            return {
-              ...PalAppVirtualDevice.transToInstance(vd),
-              permissions: PalAppVdRolePermission[ResourceRole.FAMILY_MEMBER],
-            };
-          }
         }
-        return PalAppVirtualDevice.transToInstance(vd);
-      },
-    );
+      }
+      return PalAppVirtualDevice.transToInstance(vd);
+    });
 
     const count = list.length;
 
@@ -803,22 +803,6 @@ export class VirtualDeviceService {
     return { list };
   }
 
-  async listByCharacterId(
-    characterId: string,
-  ): Promise<ListVirtualDeviceResult> {
-    const res = await listVirtualDevices({
-      query: {
-        characterId,
-      },
-    });
-    const list = res.data.map((v) => PalAppVirtualDevice.transToInstance(v));
-    const count = Number(res.response.headers.get("x-total-count"));
-    return {
-      list,
-      count,
-    };
-  }
-
   /**
    * get device log
    * @param virtualDeviceId
@@ -979,7 +963,7 @@ export class VirtualDeviceService {
    * @param playlistId
    * @returns [PalAppPlaylist]
    */
-  async getPlaylist(playlistId: string): Promise<PalAppPlaylist> {
+  async getVdPlaylist(playlistId: string): Promise<PalAppPlaylist> {
     const res = await getPlaylist({
       path: {
         playlistId,
@@ -1002,4 +986,5 @@ export class VirtualDeviceService {
     });
     return PalAppPlaylist.transToInstance(res.data);
   }
+
 }

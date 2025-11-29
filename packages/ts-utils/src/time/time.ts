@@ -195,3 +195,20 @@ export function timeStringToMinutes(timeStr: string): number {
   if (isNaN(hours) || isNaN(minutes)) return 0;
   return hours * 60 + minutes;
 }
+
+/**
+ * 根据开始和结束时间，计算中间的每天日期数组
+ * @param start 开始时间
+ * @param end 结束时间
+ * @returns 日期数组
+ */
+export function getDatesBetween(start: Date, end: Date): Date[] {
+  const dates: Date[] = [];
+  let current = dayjs(start).startOf("day");
+  const last = dayjs(end).startOf("day");
+  while (current.isBefore(last) || current.isSame(last)) {
+    dates.push(current.toDate());
+    current = current.add(1, "day");
+  }
+  return dates;
+}

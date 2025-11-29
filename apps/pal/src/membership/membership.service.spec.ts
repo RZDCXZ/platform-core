@@ -14,6 +14,8 @@ import {
   DeviceGiftCardSchema,
   DeviceGiftCardService,
 } from "src/device-gift-card";
+import { DeviceLogService, DeviceLogType } from "src/device-log";
+import { UserPointUpdateType } from "src/device-log/entities/payload-user-point-updated.entity";
 import { MembershipRenewedEvent } from "src/events";
 import { dayjs } from "src/lib/dayjs";
 import { Order, OrderSchema, OrderService, OrderStatus } from "src/order";
@@ -35,6 +37,7 @@ import {
 import { UserService } from "src/user";
 
 import { CreateMembershipDto } from "./dto/create-membership.dto";
+import { FixGearEventsPointsDto } from "./dto/fix-gear-events-points.dto";
 import { Membership, MembershipSchema } from "./entities/membership.entity";
 import { MembershipService } from "./membership.service";
 
@@ -58,6 +61,7 @@ describe("MembershipService", () => {
   let paymentService: PaymentService;
   let subscriptionService: SubscriptionService;
   let planService: PlanService;
+  let deviceLogService: DeviceLogService;
 
   let mongoConnection: Connection;
   let membershipModel: Model<Membership>;
@@ -134,6 +138,12 @@ describe("MembershipService", () => {
           useValue: campaignModel,
         },
         UserService,
+        {
+          provide: DeviceLogService,
+          useValue: {
+            listByTimeline: jest.fn(),
+          },
+        },
         EventEmitter2,
       ],
     }).compile();
@@ -143,6 +153,7 @@ describe("MembershipService", () => {
     paymentService = module.get<PaymentService>(PaymentService);
     subscriptionService = module.get<SubscriptionService>(SubscriptionService);
     planService = module.get<PlanService>(PlanService);
+    deviceLogService = module.get<DeviceLogService>(DeviceLogService);
     (getUser as jest.Mock).mockResolvedValue({
       data: {
         id: "6711f5e3e7868fc9830285f5",
@@ -494,6 +505,248 @@ describe("MembershipService", () => {
         amount: 50,
       });
       expect(result.pointBalance).toBe(50);
+    });
+  });
+
+  describe("fixGearEventsPoints", () => {
+    let mockListByTimeline: jest.Mock;
+    const testUid = "6711f5e3e7868fc9830285f5";
+
+    beforeEach(() => {
+      mockListByTimeline = deviceLogService.listByTimeline as jest.Mock;
+      mockListByTimeline.mockReset();
+    });
+
+    const mockFixGearEventsPointsDto = (
+      uid: string = testUid,
+      daysAgo: number = 7,
+    ): FixGearEventsPointsDto => ({
+      start: dayjs().subtract(daysAgo, "day").toDate(),
+      end: dayjs().subtract(1, "day").toDate(),
+    });
+
+    it("should be defined", () => {
+      expect(membershipService.fixGearEventsPoints).toBeDefined();
+    });
+
+    it("should create membership if not exists and return it when same day", async () => {
+      // 创建会员
+      const membership = await membershipService.create(mockMembership([], testUid));
+
+      const dto: FixGearEventsPointsDto = {
+        start: dayjs().toDate(),
+        end: dayjs().toDate(), // 同一天，会产生一个 day
+      };
+
+      const result = await membershipService.fixGearEventsPoints(membership.id, dto);
+
+      expect(result).toBeDefined();
+      expect(result.uid).toBe(testUid);
+      // 同一天也会进行检查，所以会调用查询方法
+    });
+
+    it("should not add points when there are no AIOT logs", async () => {
+      // 创建会员
+      const membership = await membershipService.create(mockMembership([], testUid));
+      const initialBalance = membership.pointBalance;
+
+      const dto = mockFixGearEventsPointsDto();
+
+      // Mock: 没有 AIOT 日志
+      mockListByTimeline.mockResolvedValue([]);
+
+      const result = await membershipService.fixGearEventsPoints(membership.id, dto);
+
+      expect(result.pointBalance).toBe(initialBalance);
+      expect(mockListByTimeline).toHaveBeenCalled();
+    });
+
+    it("should add points when AIOT logs exist but no gear check-in points", async () => {
+      // 创建会员
+      const membership = await membershipService.create(mockMembership([], testUid));
+      const initialBalance = membership.pointBalance;
+
+      const dto = mockFixGearEventsPointsDto(testUid, 2); // 测试 2 天
+
+      // 设置 mock - 每次调用返回不同的结果
+      let callCount = 0;
+      mockListByTimeline.mockImplementation(() => {
+        callCount++;
+        // 前两次调用是查询 AIOT 日志 - 都返回有日志
+        if (callCount <= 2) {
+          return Promise.resolve([
+            {
+              createAt: new Date(),
+              type: DeviceLogType.AIOT_INPUT_MESSAGE,
+            },
+          ]);
+        }
+        // 后两次调用是查询积分日志 - 都返回没有积分日志
+        return Promise.resolve([]);
+      });
+
+      const result = await membershipService.fixGearEventsPoints(membership.id, dto);
+
+      // 应该添加 2 天的积分
+      const expectedPoints = initialBalance + settings.checkInPoint * 2;
+      expect(result.pointBalance).toBe(expectedPoints);
+    });
+
+    it("should not add points when gear check-in points already exist", async () => {
+      // 创建会员
+      const membership = await membershipService.create(mockMembership([], testUid));
+      const initialBalance = membership.pointBalance;
+
+      const dto = mockFixGearEventsPointsDto(testUid, 1); // 测试 1 天
+
+      // 设置 mock
+      let callCount = 0;
+      mockListByTimeline.mockImplementation(() => {
+        callCount++;
+        // 第一次调用是查询 AIOT 日志 - 返回有日志
+        if (callCount === 1) {
+          return Promise.resolve([
+            {
+              createAt: new Date(),
+              type: DeviceLogType.AIOT_INPUT_MESSAGE,
+            },
+          ]);
+        }
+        // 第二次调用是查询积分日志 - 返回已经有设备打卡积分
+        return Promise.resolve([
+          {
+            createAt: new Date(),
+            type: DeviceLogType.USER_POINT_ADDED,
+            payload: JSON.stringify({
+              type: UserPointUpdateType.GEAR_CHECK_IN,
+              userId: testUid,
+              amount: settings.checkInPoint,
+            }),
+          },
+        ]);
+      });
+
+      const result = await membershipService.fixGearEventsPoints(membership.id, dto);
+
+      // 不应该添加积分，因为已经有设备打卡积分
+      expect(result.pointBalance).toBe(initialBalance);
+    });
+
+    it("should handle partial days with mixed scenarios", async () => {
+      // 创建会员
+      const membership = await membershipService.create(mockMembership([], testUid));
+      const initialBalance = membership.pointBalance;
+
+      const dto = mockFixGearEventsPointsDto(testUid, 3); // 测试 3 天
+
+      // Mock 复杂场景的实现
+      let callCount = 0;
+      mockListByTimeline.mockImplementation(() => {
+        callCount++;
+        // 前3次调用是查询 AIOT 日志
+        if (callCount === 1) return Promise.resolve([{ type: DeviceLogType.AIOT_INPUT_MESSAGE }]); // 第1天有AIOT
+        if (callCount === 2) return Promise.resolve([]); // 第2天无AIOT
+        if (callCount === 3) return Promise.resolve([{ type: DeviceLogType.AIOT_INPUT_MESSAGE }]); // 第3天有AIOT
+        // 后3次调用是查询积分日志
+        if (callCount === 4) return Promise.resolve([]); // 第1天无积分日志
+        if (callCount === 5) return Promise.resolve([]); // 第2天无积分日志
+        if (callCount === 6) {
+          return Promise.resolve([
+            {
+              payload: JSON.stringify({
+                type: UserPointUpdateType.GEAR_CHECK_IN,
+              }),
+            },
+          ]); // 第3天有积分日志
+        }
+        return Promise.resolve([]);
+      });
+
+      const result = await membershipService.fixGearEventsPoints(membership.id, dto);
+
+      // 只有第1天应该加积分
+      const expectedPoints = initialBalance + settings.checkInPoint;
+      expect(result.pointBalance).toBe(expectedPoints);
+    });
+
+    it("should handle errors gracefully and still return membership", async () => {
+      // 创建会员
+      const membership = await membershipService.create(mockMembership([], testUid));
+      const initialBalance = membership.pointBalance;
+
+      const dto = mockFixGearEventsPointsDto();
+
+      // Mock 数据库错误
+      mockListByTimeline.mockRejectedValue(new Error("Database error"));
+
+      // 由于错误处理在子方法中，主方法不会抛出错误
+      // 但会打印 console.warn，不是 console.error
+      const consoleWarnSpy = jest.spyOn(console, "warn").mockImplementation();
+
+      const result = await membershipService.fixGearEventsPoints(membership.id, dto);
+
+      // 应该返回会员，即使出错
+      expect(result).toBeDefined();
+      expect(result.uid).toBe(testUid);
+      // 重要：出错时不应该添加积分，保持原有积分余额
+      expect(result.pointBalance).toBe(initialBalance);
+      expect(consoleWarnSpy).toHaveBeenCalled();
+
+      consoleWarnSpy.mockRestore();
+    });
+
+    it("should handle invalid JSON payload gracefully", async () => {
+      // 创建会员
+      const membership = await membershipService.create(mockMembership([], testUid));
+      const initialBalance = membership.pointBalance;
+
+      const dto = mockFixGearEventsPointsDto(testUid, 1);
+
+      // 使用简单的 mock 设置
+      mockListByTimeline
+        .mockResolvedValueOnce([{
+          createAt: new Date(),
+          type: DeviceLogType.AIOT_INPUT_MESSAGE
+        }]) // 第一次调用：查询 AIOT 日志，返回有日志
+        .mockResolvedValueOnce([
+          {
+            createAt: new Date(),
+            type: DeviceLogType.USER_POINT_ADDED,
+            payload: "invalid json", // 无效的 JSON
+          },
+        ]); // 第二次调用：查询积分日志，返回无效 JSON
+
+      const result = await membershipService.fixGearEventsPoints(membership.id, dto);
+
+      // 应该当作没有设备打卡积分，添加积分
+      const expectedPoints = initialBalance + settings.checkInPoint;
+      expect(result.pointBalance).toBe(expectedPoints);
+    });
+
+    it("should not add points when point logs query fails", async () => {
+      // 创建会员
+      const membership = await membershipService.create(mockMembership([], testUid));
+      const initialBalance = membership.pointBalance;
+
+      const dto = mockFixGearEventsPointsDto(testUid, 1);
+
+      // AIOT 日志查询成功，积分日志查询失败
+      mockListByTimeline
+        .mockResolvedValueOnce([{
+          createAt: new Date(),
+          type: DeviceLogType.AIOT_INPUT_MESSAGE
+        }]) // 第一次调用：查询 AIOT 日志，返回有日志
+        .mockRejectedValueOnce(new Error("Point logs query failed")); // 第二次调用：查询积分日志失败
+
+      const consoleWarnSpy = jest.spyOn(console, "warn").mockImplementation();
+
+      const result = await membershipService.fixGearEventsPoints(membership.id, dto);
+
+      // 积分查询失败时，应该保守处理，不添加积分
+      expect(result.pointBalance).toBe(initialBalance);
+      expect(consoleWarnSpy).toHaveBeenCalled();
+
+      consoleWarnSpy.mockRestore();
     });
   });
 });

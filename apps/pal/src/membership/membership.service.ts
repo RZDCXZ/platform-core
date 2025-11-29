@@ -1,10 +1,17 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, NotFoundException } from "@nestjs/common";
 import { OnEvent } from "@nestjs/event-emitter";
 import { InjectModel } from "@nestjs/mongoose";
+import { getDatesBetween } from "@repo/ts-utils/time";
 import { Model } from "mongoose";
 import { customAlphabet } from "nanoid";
 
+import { errCodes } from "src/common";
 import { settings } from "src/config";
+import { DeviceLogService, DeviceLogType } from "src/device-log";
+import {
+  DeviceLogPayloadUserPointUpdated,
+  UserPointUpdateType,
+} from "src/device-log/entities/payload-user-point-updated.entity";
 import { MembershipRenewedEvent } from "src/events";
 import { MEMBERSHIP_RENEWED } from "src/events/constants";
 import { dayjs } from "src/lib/dayjs";
@@ -17,6 +24,7 @@ import { UserService } from "src/user";
 import { PalUser } from "src/user/entities/user.entity";
 
 import { CreateMembershipDto } from "./dto/create-membership.dto";
+import { FixGearEventsPointsDto } from "./dto/fix-gear-events-points.dto";
 import { ListMembershipQuery } from "./dto/list-membership.dto";
 import { UpdateMembershipDto } from "./dto/update-membership.dto";
 import { UpdatePointDto } from "./dto/update-point.dto";
@@ -31,6 +39,7 @@ export class MembershipService {
     private readonly paymentService: PaymentService,
     private readonly subscriptionService: SubscriptionService,
     private readonly userService: UserService,
+    private readonly deviceLogService: DeviceLogService,
   ) {}
 
   async generatePalId(
@@ -426,5 +435,197 @@ export class MembershipService {
         { new: true },
       )
       .exec();
+  }
+
+  async fixGearEventsPoints(membershipId: string, dto: FixGearEventsPointsDto) {
+    const { start, end } = dto;
+    // 首先获取会员
+    const membership = await this.get(membershipId);
+    if (!membership) {
+      throw new NotFoundException({
+        code: errCodes.MEMBERSHIP_NOT_FOUND,
+        message: `Membership ${membershipId} not found.`,
+        details: [
+          {
+            field: "membershipId",
+            message: `Membership ${membershipId} not found.`,
+          },
+        ],
+      });
+    }
+
+    try {
+      const days = getDatesBetween(start, end);
+      if (days.length === 0) {
+        return membership;
+      }
+
+      // 并行查询优化：使用控制并发的查询方法
+      // 每个子方法内部已经实现了并发控制，避免数据库压力
+      const [aiotLogsMap, pointLogsMap] = await Promise.all([
+        this.getAiotLogsGroupedByDay(membership.uid, days),
+        this.getPointLogsGroupedByDay(membership.uid, days),
+      ]);
+
+      // 计算需要添加的总积分
+      const pointsToAdd = this.calculatePointsToAdd(
+        days,
+        aiotLogsMap,
+        pointLogsMap,
+      );
+
+      // 批量添加所有积分
+      if (pointsToAdd > 0) {
+        return await this.addPoint(membership.id, {
+          amount: pointsToAdd,
+        });
+      }
+
+      return membership;
+    } catch (error) {
+      // 记录错误但不抛出异常，避免中断流程
+      // 重要：出错时不添加积分，避免因错误导致用户获得不应该得到的积分
+      console.error(`Error fixing gear events points for membership ${membershipId}:`, error);
+      // 仍然返回会员资格以维持API契约
+      return membership;
+    }
+  }
+
+  /**
+   * 获取按天分组的AIOT日志用于优化（针对大量日志优化）
+   * 使用存在性查询而非加载具体数据
+   */
+  private async getAiotLogsGroupedByDay(
+    uid: string,
+    days: Date[],
+  ): Promise<Map<string, boolean>> {
+    const logsMap = new Map<string, boolean>();
+
+    // 使用并发查询提高效率，但控制并发数量避免数据库压力
+    const concurrency = 5; // 最多5个并发查询
+    const chunks: Date[][] = [];
+    for (let i = 0; i < days.length; i += concurrency) {
+      chunks.push(days.slice(i, i + concurrency));
+    }
+
+    for (const chunk of chunks) {
+      const promises = chunk.map(async (day) => {
+        const dayKey = dayjs(day).format("YYYY-MM-DD");
+        const dayStart = dayjs(day).startOf("day").toDate();
+        const dayEnd = dayjs(day).endOf("day").toDate();
+
+        try {
+          // 只查询是否存在，使用 limit: 1 来提高查询效率
+          const aiotLogs = await this.deviceLogService.listByTimeline({
+            userIds: [uid],
+            type: [
+              DeviceLogType.AIOT_INPUT_MESSAGE,
+              DeviceLogType.AITO_OUTPUT_MESSAGE,
+              DeviceLogType.AITO_INPUT_COMMAND,
+              DeviceLogType.AITO_OUTPUT_COMMAND,
+            ],
+            createAt_gte: dayStart,
+            createAt_lte: dayEnd,
+            _limit: 1, // 只需要知道是否存在，不需要获取所有记录
+          });
+
+          return { dayKey, hasLogs: aiotLogs.length > 0 };
+        } catch (error) {
+          console.warn(`Failed to query AIOT logs for day ${dayKey}:`, error);
+          return { dayKey, hasLogs: false };
+        }
+      });
+
+      const results = await Promise.all(promises);
+      results.forEach(({ dayKey, hasLogs }) => {
+        logsMap.set(dayKey, hasLogs);
+      });
+    }
+
+    return logsMap;
+  }
+
+  /**
+   * 获取按天分组的积分日志用于优化（针对大量日志优化）
+   * 使用并发查询提高效率
+   */
+  private async getPointLogsGroupedByDay(
+    uid: string,
+    days: Date[],
+  ): Promise<Map<string, boolean>> {
+    const gearCheckInMap = new Map<string, boolean>();
+
+    // 使用并发查询，积分日志通常较少，可以稍微提高并发数
+    const concurrency = 8;
+    const chunks: Date[][] = [];
+    for (let i = 0; i < days.length; i += concurrency) {
+      chunks.push(days.slice(i, i + concurrency));
+    }
+
+    for (const chunk of chunks) {
+      const promises = chunk.map(async (day) => {
+        const dayKey = dayjs(day).format("YYYY-MM-DD");
+        const dayStart = dayjs(day).startOf("day").toDate();
+        const dayEnd = dayjs(day).endOf("day").toDate();
+
+        try {
+          const pointLogs = await this.deviceLogService.listByTimeline({
+            userIds: [uid],
+            type: [DeviceLogType.USER_POINT_ADDED],
+            createAt_gte: dayStart,
+            createAt_lte: dayEnd,
+            _limit: 10, // 理论上每天最多几个积分记录
+          });
+
+          // 检查当天是否有设备打卡积分日志
+          const hasGearCheckIn = pointLogs.some((log) => {
+            try {
+              const payload: DeviceLogPayloadUserPointUpdated = JSON.parse(
+                log.payload,
+              );
+              return payload?.type === UserPointUpdateType.GEAR_CHECK_IN;
+            } catch {
+              return false; // JSON 解析失败，当作没有设备打卡积分
+            }
+          });
+
+          return { dayKey, hasGearCheckIn };
+        } catch (error) {
+          console.warn(`Failed to query point logs for day ${dayKey}:`, error);
+          return { dayKey, hasGearCheckIn: true }; // 查询失败时保守处理，认为已有积分，避免误加积分
+        }
+      });
+
+      const results = await Promise.all(promises);
+      results.forEach(({ dayKey, hasGearCheckIn }) => {
+        gearCheckInMap.set(dayKey, hasGearCheckIn);
+      });
+    }
+
+    return gearCheckInMap;
+  }
+
+  /**
+   * 基于每日分析计算需要添加的总积分
+   */
+  private calculatePointsToAdd(
+    days: Date[],
+    aiotLogsMap: Map<string, boolean>,
+    pointLogsMap: Map<string, boolean>,
+  ): number {
+    let totalPoints = 0;
+
+    for (const day of days) {
+      const dayKey = dayjs(day).format("YYYY-MM-DD");
+      const hasAiotLogs = aiotLogsMap.get(dayKey) || false;
+      const hasGearCheckInPoints = pointLogsMap.get(dayKey) || false;
+
+      // 如果当天有AIOT日志但没有设备打卡积分，则添加积分
+      if (hasAiotLogs && !hasGearCheckInPoints) {
+        totalPoints += settings.checkInPoint;
+      }
+    }
+
+    return totalPoints;
   }
 }

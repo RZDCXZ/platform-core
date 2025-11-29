@@ -73,8 +73,28 @@ const buildScopesQuery = (scopes: string[]) => {
   return { $or: orConditions };
 };
 
+const buildResourcesQuery = (resources: string[]) => {
+  if (!resources) return {};
+  let resourceArray = resources;
+  if (typeof resources === "string") {
+    resourceArray = [resources as string];
+  }
+  const orConditions = [];
+  resourceArray.forEach((v) => {
+    const [resourceType, resource] = v.split(":");
+    if (resourceType && resource) {
+      orConditions.push({ $and: [{ resourceType }, { resource }] });
+    } else if (resource && !resourceType) {
+      orConditions.push({ resource });
+    } else if (!resource && resourceType) {
+      orConditions.push({ resourceType });
+    }
+  });
+  return { $or: orConditions };
+};
+
 const changeListQueryDto = (query: ListAccessPolicyQuery) => {
-  const { populate, filters, scopes, ...restQuery } = query;
+  const { populate, filters, scopes, resources, ...restQuery } = query;
   const {
     limit = 10,
     sort,
@@ -83,6 +103,7 @@ const changeListQueryDto = (query: ListAccessPolicyQuery) => {
   } = buildMongooseQuery(restQuery);
   const filtersCondition = buildFiltersQuery(filters);
   const scopesCondition = buildScopesQuery(scopes);
+  const resourcesCondition = buildResourcesQuery(resources);
   return {
     limit,
     sort,
@@ -92,6 +113,7 @@ const changeListQueryDto = (query: ListAccessPolicyQuery) => {
       ...filter,
       ...filtersCondition,
       ...scopesCondition,
+      ...resourcesCondition,
     },
   };
 };

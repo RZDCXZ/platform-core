@@ -11,6 +11,7 @@ import { connect, Connection, Model } from "mongoose";
 import { Campaign, CampaignSchema } from "src/campaign";
 import { settings } from "src/config";
 import { DeviceGiftCard, DeviceGiftCardSchema } from "src/device-gift-card";
+import { DeviceLogService } from "src/device-log";
 import {
   Membership,
   MembershipSchema,
@@ -154,6 +155,12 @@ describe("GearCheckInRecordService", () => {
           useValue: campaignModel,
         },
         EventEmitter2,
+        {
+          provide: DeviceLogService,
+          useValue: {
+            listByTimeline: jest.fn(),
+          },
+        },
         {
           provide: "AIOT_CLIENT",
           useValue: {},

@@ -48,6 +48,7 @@ import {
   CreateMembershipDto,
   GetMembershipByUserDto,
 } from "./dto/create-membership.dto";
+import { FixGearEventsPointsDto } from "./dto/fix-gear-events-points.dto";
 import { ListMembershipQuery } from "./dto/list-membership.dto";
 import { RedeemByCodeDto } from "./dto/redeem-by-code.dto";
 import { UpdateMembershipDto } from "./dto/update-membership.dto";
@@ -538,5 +539,22 @@ export class MembershipController {
     res.json(data);
 
     return data;
+  }
+
+  /**
+   * Fix gear events points for a user
+   */
+  @ApiOperation({ operationId: "fixGearEventsPoints" })
+  @ApiOkResponse({
+    description: "Gear events points have been fixed for the user",
+    type: Membership,
+  })
+  @HttpCode(HttpStatus.OK)
+  @Post(":membershipId/@fixGearEventsPoints")
+  async fixGearEventsPoints(
+    @Param("membershipId") membershipId: string,
+    @Body() dto: FixGearEventsPointsDto
+  ) {
+    return await this.membershipService.fixGearEventsPoints(membershipId, dto);
   }
 }

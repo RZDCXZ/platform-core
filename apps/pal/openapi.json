@@ -1,5 +1,5 @@
 {
-  "hash": "d28910c0e8be212b8a10beec637b39370df2efcbc1b289b5fc25b04f74f179dc",
+  "hash": "f0e2e6361ec888066c5271a91ca940298e05f2444c5426ef879bf1b592256180",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -8476,6 +8476,53 @@
         ]
       }
     },
+    "/pal/v1/memberships/{membershipId}/@fixGearEventsPoints": {
+      "post": {
+        "operationId": "fixGearEventsPoints",
+        "summary": "",
+        "description": "Fix gear events points for a user",
+        "parameters": [
+          {
+            "name": "membershipId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FixGearEventsPointsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Gear events points have been fixed for the user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Membership"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "memberships"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/pal/v1/subscriptions": {
       "post": {
         "operationId": "createSubscription",
@@ -16778,6 +16825,18 @@
             }
           },
           {
+            "name": "resources",
+            "required": false,
+            "in": "query",
+            "description": "resources 查询，每个元素格式为 resourceType:resource",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "displayOrder_gt",
             "required": false,
             "in": "query",
@@ -17573,6 +17632,18 @@
             "description": "filters数组的过滤条件，mongodb查询语句的json字符串",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "resources",
+            "required": false,
+            "in": "query",
+            "description": "resources 查询，每个元素格式为 resourceType:resource",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           {
@@ -26782,6 +26853,25 @@
         "required": [
           "type",
           "amount"
+        ]
+      },
+      "FixGearEventsPointsDto": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "format": "date-time",
+            "type": "string",
+            "description": "开始时间"
+          },
+          "end": {
+            "format": "date-time",
+            "type": "string",
+            "description": "结束时间"
+          }
+        },
+        "required": [
+          "start",
+          "end"
         ]
       },
       "CreateSubscriptionDto": {
