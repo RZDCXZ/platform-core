@@ -14265,13 +14265,13 @@ export type ListGicGenRecordsData = {
          */
         createAt_lte?: Date;
         /**
-         * 制造商 ID
+         * 按 deviceMfrId 筛选
          */
-        deviceMfrId?: string;
+        deviceMfrId?: Array<(string)>;
         /**
-         * 销售渠道 ID
+         * 按 deviceSellerId 筛选
          */
-        deviceSellerId?: string;
+        deviceSellerId?: Array<(string)>;
         /**
          * 促销Id
          */

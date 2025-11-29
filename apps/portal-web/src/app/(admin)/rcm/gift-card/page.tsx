@@ -11,7 +11,11 @@ import {
   ResourcePolicyResourceType,
 } from "@/features";
 import { listGeneralCampaigns } from "@/features/general-campaign";
-import { listGiftCards, suggestGiftCardTags } from "@/features/gift-card";
+import {
+  GiftCard,
+  listGiftCards,
+  suggestGiftCardTags,
+} from "@/features/gift-card";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
 
@@ -40,6 +44,15 @@ export default async function Page(props: {
   }
   const searchParams = await props.searchParams;
 
+  const generalCampaignResp = await listGeneralCampaigns({
+    limit: 1000,
+    count: false,
+  });
+  const tagResp = await suggestGiftCardTags();
+
+  let giftCards: GiftCard[];
+  let total: number;
+
   const [mfrRes, sellerRes] = await Promise.all(
     resourceTypes.map(async (type) => {
       return (
@@ -56,22 +69,27 @@ export default async function Page(props: {
   const mfrs = mfrRes
     .map((item) => item.deviceMfr)
     .filter(Boolean) as unknown as DeviceMfr[];
-  const mfrIds = mfrs.map((item) => item.id);
 
   const sellers = sellerRes
     .map((item) => item.deviceSeller)
     .filter(Boolean) as unknown as DeviceSeller[];
-  const sellerIds = sellers.map((item) => item.id);
 
-  const giftCardsResp = await listGiftCards(
-    toQuery(searchParams, { deviceMfrIds: mfrIds, deviceSellerIds: sellerIds }),
-  );
+  if (!mfrs.length || !sellers.length) {
+    giftCards = [];
+    total = 0;
+  } else {
+    const mfrIds = mfrs.map((item) => item.id);
+    const sellerIds = sellers.map((item) => item.id);
 
-  const generalCampaignResp = await listGeneralCampaigns({
-    limit: 1000,
-    count: false,
-  });
-  const tagResp = await suggestGiftCardTags();
+    const giftCardsResp = await listGiftCards(
+      toQuery(searchParams, {
+        deviceMfrIds: mfrIds,
+        deviceSellerIds: sellerIds,
+      }),
+    );
+    giftCards = giftCardsResp.result;
+    total = giftCardsResp.total;
+  }
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
@@ -90,13 +108,13 @@ export default async function Page(props: {
       <GiftCardProvider
         generalCampaigns={generalCampaignResp.result ?? []}
         tags={tagResp || []}
-        giftCards={giftCardsResp.result ?? []}
+        giftCards={giftCards}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={
           isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
-        total={giftCardsResp.total || 0}
+        total={total}
         mfrs={mfrs}
         sellers={sellers}
       >

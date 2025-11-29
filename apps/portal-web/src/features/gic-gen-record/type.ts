@@ -4,8 +4,8 @@ export type GicGenRecordStatus = "DOING" | "DONE" | "ERROR";
 export interface ListGicGenRecordsQuery {
   generalCampaignId?: string;
   week?: string;
-  deviceSellerId?: string;
-  deviceMfrId?: string;
+  deviceSellerId?: string[];
+  deviceMfrId?: string[];
   sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
   limit?: number;
   offset?: number;

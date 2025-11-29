@@ -5,7 +5,7 @@ import {
   PickType,
 } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import { IsDate, IsOptional, IsString } from "class-validator";
+import { IsDate, IsMongoId, IsOptional, IsString } from "class-validator";
 
 import { QueryDto } from "src/common";
 import { GicGenRecordDoc } from "src/gic-gen-record/entities/gic-gen-record.entity";
@@ -15,13 +15,7 @@ import { UpdateGicGenRecordDto } from "./update-gic-gen-record.dto";
 
 const sortParams = getSortParams(GicGenRecordDoc);
 export class ListGicGenRecordQuery extends IntersectionType(
-  PickType(UpdateGicGenRecordDto, [
-    "generalCampaign",
-    "tags",
-    "deviceMfrId",
-    "deviceSellerId",
-    "week",
-  ] as const),
+  PickType(UpdateGicGenRecordDto, ["generalCampaign", "tags", "week"] as const),
   PickType(GicGenRecordDoc, ["status"] as const),
   OmitType(QueryDto, ["_sort"]),
 ) {
@@ -64,4 +58,18 @@ export class ListGicGenRecordQuery extends IntersectionType(
   @IsString()
   @ApiProperty({ enum: sortParams })
   "_sort"?: (typeof sortParams)[number];
+
+  /**
+   * 按 deviceMfrId 筛选
+   */
+  @IsOptional()
+  @IsMongoId({ each: true })
+  deviceMfrId?: string[];
+
+  /**
+   * 按 deviceSellerId 筛选
+   */
+  @IsOptional()
+  @IsMongoId({ each: true })
+  deviceSellerId?: string[];
 }

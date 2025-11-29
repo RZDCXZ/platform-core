@@ -1,5 +1,5 @@
 {
-  "hash": "580a2dafa3739151a3e28d7be877f9465122d74d3791d94e2c12b46eb5f4a316",
+  "hash": "92c55fb9ac7e1c9d90520f4a412f0d1248f73e271c264b811569421544914c7b",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -23388,6 +23388,30 @@
             }
           },
           {
+            "name": "deviceMfrId",
+            "required": false,
+            "in": "query",
+            "description": "按 deviceMfrId 筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "deviceSellerId",
+            "required": false,
+            "in": "query",
+            "description": "按 deviceSellerId 筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
             "name": "tags",
             "required": false,
             "in": "query",
@@ -23397,24 +23421,6 @@
               "items": {
                 "type": "string"
               }
-            }
-          },
-          {
-            "name": "deviceMfrId",
-            "required": false,
-            "in": "query",
-            "description": "制造商 ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "deviceSellerId",
-            "required": false,
-            "in": "query",
-            "description": "销售渠道 ID",
-            "schema": {
-              "type": "string"
             }
           },
           {

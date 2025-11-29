@@ -18,6 +18,7 @@ import { SearchParamsType } from "@/types/search";
 import { listGicGenRecordsAction } from "./action";
 import { GicGenRecordSearchBar } from "./gic-gen-record-search";
 import { GicGenRecordTable } from "./gic-gen-record-table";
+import { GicGenRecordWithExpandInfo } from "./types";
 import { GicGenRecordProvider } from "./use-gic-gen-record";
 
 import type { Metadata } from "next";
@@ -31,15 +32,21 @@ const resourceTypes: ResourcePolicyResourceType[] = [
   "DEVICE_SELLER",
 ];
 
-const toQuery = (searchParams: SearchParamsType): ListGicGenRecordsQuery => {
+const toQuery = (
+  searchParams: SearchParamsType,
+  defaults: {
+    deviceSellerIds: string[];
+    deviceMfrIds: string[];
+  },
+): ListGicGenRecordsQuery => {
   const { limit, offset } = parsePaginationParams({
     ...searchParams,
   });
+  const { deviceSellerId, deviceMfrId, ...rest } = searchParams;
+  const { deviceMfrIds, deviceSellerIds } = defaults;
   const timeParams = parseTimeRange(searchParams);
   const restParams = Object.fromEntries(
-    Object.entries(searchParams).filter(
-      ([key]) => !/(\.start|\.end)$/.test(key),
-    ),
+    Object.entries(rest).filter(([key]) => !/(\.start|\.end)$/.test(key)),
   );
   const { sort } = restParams;
   return {
@@ -50,6 +57,16 @@ const toQuery = (searchParams: SearchParamsType): ListGicGenRecordsQuery => {
     sort: sort
       ? ((isArray(sort) ? sort[0] : sort) as ListGicGenRecordsQuery["sort"])
       : "-createAt",
+    deviceMfrId: deviceMfrId
+      ? isArray(deviceMfrId)
+        ? deviceMfrId
+        : [deviceMfrId]
+      : deviceMfrIds,
+    deviceSellerId: deviceSellerId
+      ? isArray(deviceSellerId)
+        ? deviceSellerId
+        : [deviceSellerId]
+      : deviceSellerIds,
   };
 };
 
@@ -61,6 +78,9 @@ export default async function GicGenRecordPage(props: {
     return notFound();
   }
   const searchParams = await props.searchParams;
+
+  let gicGenRecords: GicGenRecordWithExpandInfo[];
+  let total: number;
 
   const [mfrRes, sellerRes] = await Promise.all(
     resourceTypes.map(async (type) => {
@@ -83,9 +103,21 @@ export default async function GicGenRecordPage(props: {
     .map((item) => item.deviceSeller)
     .filter(Boolean) as unknown as DeviceSeller[];
 
-  const gicGenRecordsResp = await listGicGenRecordsAction(
-    toQuery(searchParams),
-  );
+  if (!mfrs.length || !sellers.length) {
+    gicGenRecords = [];
+    total = 0;
+  } else {
+    const mfrIds = mfrs.map((item) => item.id);
+    const sellerIds = sellers.map((item) => item.id);
+    const gicGenRecordsResp = await listGicGenRecordsAction(
+      toQuery(searchParams, {
+        deviceMfrIds: mfrIds,
+        deviceSellerIds: sellerIds,
+      }),
+    );
+    gicGenRecords = gicGenRecordsResp.result;
+    total = gicGenRecordsResp.total;
+  }
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
@@ -102,13 +134,13 @@ export default async function GicGenRecordPage(props: {
         ]}
       />
       <GicGenRecordProvider
-        gicGenRecords={gicGenRecordsResp.result || []}
+        gicGenRecords={gicGenRecords}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={
           isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
-        total={gicGenRecordsResp.total || 0}
+        total={total}
         mfrs={mfrs}
         sellers={sellers}
       >
