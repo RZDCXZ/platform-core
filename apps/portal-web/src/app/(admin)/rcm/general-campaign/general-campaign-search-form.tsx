@@ -9,7 +9,8 @@ import { FormGCGtmLabelsSelect } from "@/features/general-campaign/react";
 import { useGeneralCampaign } from "./use-general-campaign";
 
 export function GeneralCampaignSearchForm() {
-  const { filterForm, reset, handleSearch, planOptions } = useGeneralCampaign();
+  const { filterForm, reset, handleSearch, planOptions, labels } =
+    useGeneralCampaign();
 
   const columns = [
     {
@@ -51,6 +52,7 @@ export function GeneralCampaignSearchForm() {
           placeholder="请选择"
           classNames="border-0 p-0 text-xs"
           createAble={false}
+          suggestedLabels={labels}
         />
       ),
     },

@@ -66,6 +66,7 @@ const useHook = ({
     total,
     gtmLabelOptions,
     planOptions,
+    labels,
   };
 };
 

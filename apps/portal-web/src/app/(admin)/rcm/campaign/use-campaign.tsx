@@ -68,6 +68,7 @@ const useHook = ({
     showCreateModal,
     setShowCreateModal,
     planOptions,
+    labels,
   };
 };
 

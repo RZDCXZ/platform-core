@@ -24,43 +24,45 @@ import { suggestGeneralCampaignGtmLabels } from "../service";
 
 type GCGtmLabelsSelectProps = Omit<ControlledComboboxProps, "options"> & {
   createAble?: boolean;
+  suggestedLabels?: string[];
 };
 
 export function GCGtmLabelsSelect({
   value,
   createAble = true,
+  suggestedLabels: externalLabels,
   placeholder = createAble ? "请输入，用回车来创建标签" : "请选择",
   ...comboboxProps
 }: GCGtmLabelsSelectProps) {
-  const [suggestedLabels, setSuggestedLabels] = useState<string[]>([]);
+  const [internalLabels, setInternalLabels] = useState<string[]>([]);
 
   useEffect(() => {
+    if (externalLabels) return;
     const fetchLabels = async () => {
       try {
         const result = await suggestGeneralCampaignGtmLabels();
-        setSuggestedLabels(result);
+        setInternalLabels(result);
       } catch (error) {
         console.error("Failed to fetch suggested GTM labels:", error);
-        setSuggestedLabels([]);
+        setInternalLabels([]);
       }
     };
 
     fetchLabels();
-  }, []);
+  }, [externalLabels]);
 
   const options = useMemo(() => {
+    const baseLabels = externalLabels ?? internalLabels;
     const currentLabels = (Array.isArray(value) ? value : value ? [value] : [])
       .map(String)
-      .filter((value) => !suggestedLabels.includes(value));
-    const allLabels = Array.from(
-      new Set([...currentLabels, ...suggestedLabels]),
-    );
+      .filter((value) => !baseLabels.includes(value));
+    const allLabels = Array.from(new Set([...currentLabels, ...baseLabels]));
 
     return allLabels.map((label) => ({
       label: label,
       value: label,
     }));
-  }, [suggestedLabels, value]);
+  }, [internalLabels, externalLabels, value]);
 
   return (
     <ControlledCombobox
