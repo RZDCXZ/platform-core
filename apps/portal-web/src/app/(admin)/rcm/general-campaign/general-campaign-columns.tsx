@@ -231,7 +231,6 @@ export const useGeneralCampaignColumns = () => {
                 allowClear: false,
                 placeholder: "请选择时间",
                 showTime: true,
-                showIcon: !table.options.meta?.context.disableEdit,
               }}
             />
           ),

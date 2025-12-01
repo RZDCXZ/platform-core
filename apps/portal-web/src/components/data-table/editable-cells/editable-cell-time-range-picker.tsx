@@ -178,7 +178,7 @@ export function EditableCellTimeRangePicker({
             )}
             <span className="flex-1 truncate text-sm">{value.end || ""}</span>
           </div>
-          {(value.start || value.end) && (
+          {!disableEdit && (value.start || value.end) && (
             <Clock9 className="text-muted-foreground h-4 w-4 flex-shrink-0" />
           )}
         </div>

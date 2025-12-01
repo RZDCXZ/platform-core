@@ -50,7 +50,8 @@ export function EditableCellDatePicker({
   const [displayError, setDisplayError] = useState<string | null>(null);
   const [popoverOpen, setPopoverOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const disableEdit = disableEditProp || table.options.meta?.context.disableEdit;
+  const disableEdit =
+    disableEditProp || table.options.meta?.context.disableEdit;
 
   const { validateAndUpdate, error, reset } = useFieldValidator({
     schema,
@@ -190,7 +191,7 @@ export function EditableCellDatePicker({
           <span className="truncate text-sm">
             {formatDisplayValue(value) || "--"}
           </span>
-          {(editorProps?.showIcon ?? true) && value && (
+          {!disableEdit && (editorProps?.showIcon ?? true) && value && (
             <Calendar className="size-4 opacity-60" />
           )}
         </div>
