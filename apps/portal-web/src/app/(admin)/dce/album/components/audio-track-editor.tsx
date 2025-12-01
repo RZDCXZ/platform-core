@@ -259,10 +259,34 @@ export function AudioTrackEditor({
 
       setLoading(true);
       try {
-        await Promise.all(
+        const results = await Promise.allSettled(
           Array.from(selectedSet).map((trackId) => action(albumId, trackId)),
         );
-        toaster.success(successMessage);
+        // 判断每个操作是否成功
+        const isSuccess = (result: PromiseSettledResult<unknown>) => {
+          if (result.status === "rejected") return false;
+          const response = result.value as { success?: boolean };
+          return response?.success === true;
+        };
+
+        const successResults = results.filter(isSuccess);
+        const failResults = results.filter((r) => !isSuccess(r));
+        const successCount = successResults.length;
+        const failCount = failResults.length;
+
+        // 显示结果提示
+        if (failCount === 0) {
+          toaster.success(successMessage);
+        } else if (successCount === 0) {
+          toaster.error(errorMessage);
+        } else {
+          const partialMessage =
+            operationType === "add"
+              ? `歌曲部分添加成功：${successCount}个成功；${failCount}个失败`
+              : "";
+          toaster.error(partialMessage);
+        }
+
         setSelectedSet(new Set());
         await loadAlbumTracks();
         await loadAllTracks();
