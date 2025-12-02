@@ -20,6 +20,13 @@ export class ListResourcePolicyQuery extends IntersectionType(
   OmitType(QueryDto, ["_sort"]),
 ) {
   /**
+   * title 精确查询
+   */
+  @IsOptional()
+  @IsString()
+  title?: string;
+
+  /**
    * title 模糊查询
    */
   @IsOptional()
@@ -93,4 +100,12 @@ export class ListResourcePolicyQuery extends IntersectionType(
   @Transform(({ value }) => value === "true")
   @IsBoolean()
   populate?: boolean;
+
+  /**
+   * MongoDB原生查询对象的JSON字符串，支持复杂查询如$and、$or、$in等
+   * @example '{"$and":[{"filters":{"$in":["mfrId:xxx","mfrId:yyy"]}},{"filters":{"$in":["seriesId:zzz"]}}]}'
+   */
+  @IsOptional()
+  @IsString()
+  mongoQuery?: string;
 }

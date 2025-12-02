@@ -1568,6 +1568,10 @@ export type ListResourcePolicyData = {
          */
         id?: Array<(string)>;
         /**
+         * MongoDB原生查询对象的JSON字符串，支持复杂查询如$and、$or、$in等
+         */
+        mongoQuery?: string;
+        /**
          * 是否对resource进行populate
          */
         populate?: boolean;
@@ -1587,6 +1591,10 @@ export type ListResourcePolicyData = {
          * scopes查询，每个元素格式为scopeLevel:scope
          */
         scopes?: Array<(string)>;
+        /**
+         * title 精确查询
+         */
+        title?: string;
         /**
          * title 模糊查询
          */

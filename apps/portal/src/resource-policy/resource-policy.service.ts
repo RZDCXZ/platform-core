@@ -81,8 +81,18 @@ const buildResourcesQuery = (resources?: string[]) => {
   return { $or: orConditions };
 };
 
+const buildMongoQuery = (mongoQuery?: string) => {
+  if (!mongoQuery) return {};
+  try {
+    return JSON.parse(mongoQuery);
+  } catch (e) {
+    return {};
+  }
+};
+
 const changeListQueryDto = (query: ListResourcePolicyQuery) => {
-  const { populate, filters, scopes, resources, ...restQuery } = query;
+  const { populate, filters, scopes, resources, mongoQuery, ...restQuery } =
+    query;
   const {
     limit = 10,
     sort,
@@ -92,6 +102,7 @@ const changeListQueryDto = (query: ListResourcePolicyQuery) => {
   const filtersCondition = buildFiltersQuery(filters);
   const scopesCondition = buildScopesQuery(scopes);
   const resourcesCondition = buildResourcesQuery(resources);
+  const mongoQueryCondition = buildMongoQuery(mongoQuery);
   const conditions: any[] = [];
 
   // 添加基础过滤条件
@@ -110,6 +121,11 @@ const changeListQueryDto = (query: ListResourcePolicyQuery) => {
   // 添加 resource 条件
   if (Object.keys(resourcesCondition).length > 0) {
     conditions.push(resourcesCondition);
+  }
+
+  // 添加 MongoDB 原生查询条件
+  if (Object.keys(mongoQueryCondition).length > 0) {
+    conditions.push(mongoQueryCondition);
   }
 
   return {
@@ -336,9 +352,22 @@ export class ResourcePolicyService {
             ],
           });
         }
+        const filters: string[] = [];
+        if (deviceGenRecord.mfr?.id) {
+          filters.push(`mfrId:${deviceGenRecord.mfr.id}`);
+        }
+        if (deviceGenRecord.series?.id) {
+          filters.push(`seriesId:${deviceGenRecord.series.id}`);
+        }
+        if (deviceGenRecord.seller?.id) {
+          filters.push(`sellerId:${deviceGenRecord.seller.id}`);
+        }
+        if (deviceGenRecord.sku) {
+          filters.push(`sku:${deviceGenRecord.sku}`);
+        }
         return {
           resourceName: deviceGenRecord.mfrWeek,
-          filters: [],
+          filters,
         };
       }
       case ResourcePolicyResourceType.DEVICE_MFR: {
@@ -472,7 +501,9 @@ export class ResourcePolicyService {
           deviceSellerIds.push(v.resource);
         } else if (v.resourceType === ResourcePolicyResourceType.DEVICE_MFR) {
           deviceMfrIds.push(v.resource);
-        } else if (v.resourceType === ResourcePolicyResourceType.DEVICE_GEN_RECORD) {
+        } else if (
+          v.resourceType === ResourcePolicyResourceType.DEVICE_GEN_RECORD
+        ) {
           deviceGenRecordIds.push(v.resource);
         }
       });
@@ -484,7 +515,7 @@ export class ResourcePolicyService {
         resellers,
         deviceSellers,
         deviceMfrs,
-      deviceGenRecords
+        deviceGenRecords,
       ] = await Promise.all([
         characterIds.length > 0
           ? listCharacters({
@@ -586,7 +617,9 @@ export class ResourcePolicyService {
           res.deviceMfr = deviceMfrs.find(
             (deviceMfr) => deviceMfr.id === v.resource,
           );
-        } else if (v.resourceType === ResourcePolicyResourceType.DEVICE_GEN_RECORD) {
+        } else if (
+          v.resourceType === ResourcePolicyResourceType.DEVICE_GEN_RECORD
+        ) {
           res.deviceGenRecord = deviceGenRecords.find(
             (deviceGenRecord) => deviceGenRecord.id === v.resource,
           );

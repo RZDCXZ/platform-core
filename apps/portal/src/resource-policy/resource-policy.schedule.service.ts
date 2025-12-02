@@ -571,6 +571,38 @@ export class ResourcePolicyScheduleService {
 
     const ops: any[] = [];
 
+    // 更新找到的资源
+    for (const deviceGenRecord of deviceGenRecords) {
+      const filters: string[] = [];
+      if (deviceGenRecord.mfr?.id) {
+        filters.push(`mfrId:${deviceGenRecord.mfr.id}`);
+      }
+      if (deviceGenRecord.series?.id) {
+        filters.push(`seriesId:${deviceGenRecord.series.id}`);
+      }
+      if (deviceGenRecord.seller?.id) {
+        filters.push(`sellerId:${deviceGenRecord.seller.id}`);
+      }
+      if (deviceGenRecord.sku) {
+        filters.push(`sku:${deviceGenRecord.sku}`);
+      }
+
+      ops.push({
+        updateOne: {
+          filter: {
+            resource: deviceGenRecord.id,
+            resourceType: ResourcePolicyResourceType.DEVICE_GEN_RECORD,
+          },
+          update: {
+            $set: {
+              filters,
+              title: deviceGenRecord.mfrWeek,
+            },
+          },
+        },
+      });
+    }
+
     // 删除找不到的资源策略
     for (const deviceGenRecordId of notFoundDeviceGenRecordIds) {
       ops.push({

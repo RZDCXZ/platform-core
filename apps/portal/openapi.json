@@ -1,5 +1,5 @@
 {
-  "hash": "281f838f5115fd3b9a871fa34fec21df5be18441eb373b29c55ffd03934a3300",
+  "hash": "884a64b32d2f40db659e5c8b20a014bbba25e1a6ce526307a8a5a9fa2d9d9868",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -1592,6 +1592,15 @@
             }
           },
           {
+            "name": "title",
+            "required": false,
+            "in": "query",
+            "description": "title 精确查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "title_like",
             "required": false,
             "in": "query",
@@ -1676,6 +1685,16 @@
             "description": "是否对resource进行populate",
             "schema": {
               "type": "boolean"
+            }
+          },
+          {
+            "name": "mongoQuery",
+            "required": false,
+            "in": "query",
+            "description": "MongoDB原生查询对象的JSON字符串，支持复杂查询如$and、$or、$in等",
+            "example": "\"{\"$and\":[{\"filters\":{\"$in\":[\"mfrId:xxx\",\"mfrId:yyy\"]}},{\"filters\":{\"$in\":[\"seriesId:zzz\"]}}]}\"",
+            "schema": {
+              "type": "string"
             }
           },
           {
