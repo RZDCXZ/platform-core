@@ -229,6 +229,10 @@
   color: rgba(30, 35, 40, 0.4);
 }
 
+.dark *::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
 /* 骨架屏 shimmer 动画 */
 @keyframes shimmer {
   0% {
