@@ -113,14 +113,21 @@ export const figurineCardErrCodes: Record<string, string> = {
   FIGURINE_CARD_CODE_INVALID_CODE: "F卡code格式错误",
   FIGURINE_CARD_NOT_FOUND_SEARCH_CRITERIA: "F卡code不存在",
   USER_NOT_FOUND_U_ID: "用户不存在，请检查后重新输入",
+  FIGURINE_NOT_FOUND_FIGURINE_ID: "未找到该小塑像",
+};
+
+export const generalFigurineCardErrCodes: Record<string, string> = {
+  FIGURINE_NOT_FOUND_FIGURINE_ID: "未找到该小塑像",
 };
 
 export const campaignErrCodes: Record<string, string> = {
   DUPLICATE_NAME: "促销名不可重复",
+  PLAN_NOT_FOUND: "未找到该套餐",
 };
 
 export const generalCampaignErrCodes: Record<string, string> = {
   DUPLICATE_NAME: "促销名不可重复",
+  PLAN_NOT_FOUND: "未找到该套餐",
 };
 
 export const deviceGiftCardErrCodes: Record<string, string> = {
@@ -132,6 +139,7 @@ export const deviceGiftCardErrCodes: Record<string, string> = {
   PLAN_NOT_FOUND_PLAN_ID: "套餐不存在",
   USER_NOT_FOUND_U_ID: "用户不存在，请检查后重新输入",
   DUPLICATE_CODE: "code已存在，请重新输入",
+  CAMPAIGN_NOT_FOUND_CAMPAIGN_ID: "促销活动不存在",
 };
 
 export const deviceGenRecordErrCodes: Record<string, string> = {
@@ -151,4 +159,5 @@ export const giftCardErrCodes: Record<string, string> = {
   GENERAL_CAMPAIGN_NOT_FOUND: "通用促销不存在",
   DEVICE_SELLER_NOT_FOUND: "销售渠道不存在",
   DEVICE_MFR_NOT_FOUND: "制造商不存在",
+  GIFT_CARD_INACTIVE_CODE: "该礼品卡已被禁用",
 };
