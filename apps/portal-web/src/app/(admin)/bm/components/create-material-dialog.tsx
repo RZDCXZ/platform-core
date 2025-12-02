@@ -2,21 +2,24 @@
 
 import { useEffect } from "react";
 
-import { createMaterialAction, suggestCodeAction } from "@/app/(admin)/bm/action";
+import {
+  createMaterialAction,
+  suggestCodeAction,
+} from "@/app/(admin)/bm/action";
 import { useMaterial } from "@/app/(admin)/bm/context";
-import { createMaterialSchema, CreateMaterialSchemaType } from "@/app/(admin)/bm/schema";
+import {
+  createMaterialSchema,
+  CreateMaterialSchemaType,
+} from "@/app/(admin)/bm/schema";
 import { useFormDialog, FormDialog } from "@/components/dialog/form-dialog";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
-import { FormDatePicker } from "@/components/forms/date-picker";
 import { FormInput } from "@/components/forms/input";
+import { FormWeekPicker } from "@/components/forms/week-picker";
 import dayjs from "@/dayjs-config";
 import { materialTypeTreeOptions } from "@/features/material/dto";
 
 export function CreateMaterialDialog() {
-  const {
-    createDialogOpen,
-    setCreateDialogOpen,
-  } = useMaterial();
+  const { createDialogOpen, setCreateDialogOpen } = useMaterial();
 
   const { form, handleSubmit, isLoading, resetForm } = useFormDialog({
     schema: createMaterialSchema,
@@ -45,7 +48,9 @@ export function CreateMaterialDialog() {
       }
       if (response.errors) {
         Object.entries(response.errors).forEach(([key, value]) => {
-          setError(key as keyof CreateMaterialSchemaType, { message: String(value) });
+          setError(key as keyof CreateMaterialSchemaType, {
+            message: String(value),
+          });
         });
       } else {
         toast.error(response.message || "物料创建失败");
@@ -54,7 +59,6 @@ export function CreateMaterialDialog() {
   });
 
   const watchedType = form.watch("type");
-  const watchedWeek = form.watch("week");
 
   useEffect(() => {
     const fetchSuggestedCode = async () => {
@@ -111,41 +115,37 @@ export function CreateMaterialDialog() {
       onSubmit={handleSubmit}
       onReset={resetForm}
     >
-        <FormInput
-          label="物料名称"
-          name="name"
-          placeholder="请输入"
-          control={form.control}
-        />
-        <FormCombobox
-          label="分类"
-          name="type"
-          placeholder="请选择"
-          control={form.control}
-          options={materialTypeTreeOptions}
-          treeMode
-        />
-        <FormInput
-          label="物料号"
-          name="code"
-          placeholder="请输入"
-          prefix={`${form.watch("type") ?? "选择分类"} -`}
-          control={form.control}
-        />
-        <FormDatePicker
-          label="周次日期"
-          placeholder="请选择"
-          name={"week"}
-          control={form.control}
-          allowClear={true}
-          showTime={false}
-          minDate={dayjs("2024-01-01").toDate()}
-          rightComponent={
-            <div className="text-sm text-muted-foreground min-w-[80px]">
-              周次: {watchedWeek ? `${dayjs(watchedWeek).diff("2023-12-31", "weeks")}周` : ""}
-            </div>
-          }
-        />
+      <FormInput
+        label="物料名称"
+        name="name"
+        placeholder="请输入"
+        control={form.control}
+      />
+      <FormCombobox
+        label="分类"
+        name="type"
+        placeholder="请选择"
+        control={form.control}
+        options={materialTypeTreeOptions}
+        treeMode
+      />
+      <FormInput
+        label="物料号"
+        name="code"
+        placeholder="请输入"
+        prefix={`${form.watch("type") ?? "选择分类"} -`}
+        control={form.control}
+      />
+      <FormWeekPicker
+        label="周次日期"
+        placeholder="请选择"
+        name="week"
+        control={form.control}
+        allowClear={true}
+        baseDate={dayjs("2024-01-01").toDate()}
+        minDate={dayjs("2024-01-01").toDate()}
+        tooltipContent="自动计算所选日期至2024年1月1日的周次"
+      />
     </FormDialog>
   );
 }

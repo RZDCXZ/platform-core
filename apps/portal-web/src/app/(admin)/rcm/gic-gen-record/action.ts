@@ -11,6 +11,7 @@ import {
 } from "@/features/gic-gen-record";
 import { listGiftCards } from "@/features/gift-card";
 import { makeAction } from "@/lib/action";
+import { convertDateToBatch } from "@/lib/date";
 import { permissions, routes } from "@/lib/route";
 import type { IResponsePaginated } from "@/types/actions";
 
@@ -70,8 +71,9 @@ export const updateGicStatusAction = makeAction(
 
 export const createGicGenRecordAction = makeAction(
   async (data: CreateGicGenRecordSchemaType) => {
-    const { year, week: weekNo, ...rest } = data;
-    const week = `${year}${String(weekNo).padStart(2, "0")}`;
+    const { batchDate, ...rest } = data;
+    // 将日期转换为批次 YYYYWW
+    const week = convertDateToBatch(batchDate);
 
     const res = await createGicGenRecord({ ...rest, week });
     revalidatePath(routes.apps.rcm.gicGenRecord.path);

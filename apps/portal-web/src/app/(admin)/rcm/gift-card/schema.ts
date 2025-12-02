@@ -59,17 +59,10 @@ export const createGiftCardSchema = z.object({
 
   tags: z.array(z.string()).optional(),
 
-  year: z
-    .number({ required_error: "请输入年份" })
-    .int("年份必须是整数")
-    .min(2025, "年份必须介于2025到2040之间")
-    .max(2040, "年份必须介于2025到2040之间"),
-
-  week: z
-    .number({ required_error: "请输入周数" })
-    .int("周数必须是整数")
-    .min(1, "周数必须介于1到53之间")
-    .max(53, "周数必须介于1到53之间"),
+  batchDate: z.date({
+    required_error: "请选择批次日期",
+    invalid_type_error: "请选择有效的日期",
+  }),
 
   deviceSellerId: z.string().min(1, "请选择销售渠道"),
   deviceMfrId: z.string().min(1, "请选择制造商"),

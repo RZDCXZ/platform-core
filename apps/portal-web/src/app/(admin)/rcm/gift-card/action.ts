@@ -12,6 +12,7 @@ import {
 } from "@/features/gift-card";
 import { redeemMembershipByGicCode } from "@/features/memberships";
 import { makeAction } from "@/lib/action";
+import { convertDateToBatch } from "@/lib/date";
 import { permissions, routes } from "@/lib/route";
 
 import type { CreateGiftCardSchemaType } from "./schema";
@@ -45,8 +46,9 @@ export const updateGiftCardAction = makeAction(
 
 export const createGiftCardAction = makeAction(
   async (data: CreateGiftCardSchemaType) => {
-    // 1. 组合批次字段: year + week => YYYYWW (补零)
-    const week = `${data.year}${String(data.week).padStart(2, "0")}`;
+    // 1. 将日期转换为批次 YYYYWW
+    const batch = convertDateToBatch(data.batchDate);
+    const week = batch; // 批次号即为 week 字段
 
     // 2. 拼接GIC前缀
     const codeWithPrefix = `GIC${data.code}`;

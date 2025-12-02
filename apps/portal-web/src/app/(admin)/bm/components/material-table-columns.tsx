@@ -181,7 +181,7 @@ export const useMaterialColumns = () => {
             }}
             value={row.original.picture}
           />
-        )
+        ),
       }),
       columnHelper.accessor((row) => row.type, {
         id: "type",
@@ -259,7 +259,7 @@ export const useMaterialColumns = () => {
           const date = cell.getValue();
           if (!date) return <div className="text-muted-foreground">-</div>;
           const formatted = dayjs(date).format("YYYY-MM-DD");
-          const weekNum = dayjs(date).diff("2023-12-31", "weeks");
+          const weekNum = dayjs(date).diff("2024-01-01", "weeks") + 1;
           return <div>{`${formatted} ${weekNum}周`}</div>;
         },
       }),

@@ -4,8 +4,8 @@ import { Check, X } from "lucide-react";
 import { UseFormReturn } from "react-hook-form";
 
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
-import { FormDatePicker } from "@/components/forms/date-picker";
 import { FormInput } from "@/components/forms/input";
+import { FormWeekPicker } from "@/components/forms/week-picker";
 import { Button } from "@/components/ui/button";
 import { DialogBody, DialogFooter } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
@@ -63,10 +63,7 @@ export function DialogFormStep({
                 label="销售渠道"
               />
 
-              <FormDatePicker
-                classNames={{
-                  wrapper: "h-9 text-sm!",
-                }}
+              <FormWeekPicker
                 control={form.control}
                 name="selectedDate"
                 label="创建批次"
@@ -74,6 +71,11 @@ export function DialogFormStep({
                 allowClear={false}
                 minDate={dayjs().startOf("year").toDate()}
                 maxDate={dayjs().add(15, "year").endOf("year").toDate()}
+                weekFormat={(date, weeks) => {
+                  const year = date.getFullYear();
+                  const batch = `${year}${String(weeks).padStart(2, "0")}`;
+                  return `批次: ${batch}`;
+                }}
               />
 
               <FormCombobox

@@ -3,7 +3,8 @@
 import { FormDialog, useFormDialog } from "@/components/dialog/form-dialog";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
-import { FormNumberInput } from "@/components/forms/number-input";
+import { FormWeekPicker } from "@/components/forms/week-picker";
+import dayjs from "@/dayjs-config";
 import { FormGeneralCampaignSelect } from "@/features/general-campaign/react/campaign-select";
 import { FormGiftCardTagSelect } from "@/features/gift-card/react";
 
@@ -28,8 +29,7 @@ export function CreateGiftCardDialog({
       generalCampaignId: "",
       code: "",
       tags: [],
-      year: undefined,
-      week: undefined,
+      batchDate: undefined,
       deviceSellerId: "",
       deviceMfrId: "",
       isActive: true,
@@ -95,22 +95,20 @@ export function CreateGiftCardDialog({
         tags={tags}
       />
 
-      {/* 批次输入 - 两个独立的数字框 */}
-      <div className="grid grid-cols-2 items-start gap-2">
-        <FormNumberInput
-          name="year"
-          label="批次"
-          labelTooltip="生产年份必须介于2025到2040之间。生产周数必须介于1到53之间。"
-          control={form.control}
-          placeholder="年份"
-        />
-        <FormNumberInput
-          name="week"
-          label="&nbsp;"
-          control={form.control}
-          placeholder="周数"
-        />
-      </div>
+      {/* 批次选择 */}
+      <FormWeekPicker
+        name="batchDate"
+        label="批次"
+        control={form.control}
+        placeholder="请选择日期"
+        minDate={dayjs().startOf("year").toDate()}
+        maxDate={dayjs().add(15, "year").endOf("year").toDate()}
+        weekFormat={(date, weeks) => {
+          const year = date.getFullYear();
+          const batch = `${year}${String(weeks).padStart(2, "0")}`;
+          return `批次: ${batch}`;
+        }}
+      />
 
       {/* 销售渠道选择 */}
       <FormCombobox
