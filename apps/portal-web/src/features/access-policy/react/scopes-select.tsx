@@ -5,7 +5,6 @@ import {
   type Control,
   type FieldValues,
   type Path,
-  PathValue,
   type UseFormSetValue,
   useWatch,
 } from "react-hook-form";
@@ -235,112 +234,11 @@ function useScopeAsyncOptions(
   });
 }
 
-interface FormScopesSelectProps<T extends FieldValues> {
-  control: Control<T>;
-  scopesField: Path<T>;
-  setValue: UseFormSetValue<T>;
-  containerClassName?: string;
-  label?: string;
-  /** 编辑时的 AccessPolicy 对象，用于提取已选中值的 label */
-  policy?: AccessPolicy;
-}
-
-export function FormScopesSelect<T extends FieldValues>({
-  control,
-  scopesField,
-  setValue,
-  containerClassName,
-  label,
-  policy,
-}: FormScopesSelectProps<T>) {
-  const scopes = useWatch({
-    control,
-    name: scopesField,
-  }) as string[] | string | undefined;
-
-  const current = Array.isArray(scopes) ? scopes[0] : scopes;
-  const [rawLevel, rawValue] = current?.includes(":")
-    ? current.split(":", 2)
-    : [current, undefined];
-  const isValidScopeLevel = scopeLevelOptions.some((o) => o.value === rawLevel);
-
-  // 从 policy 中提取初始选项（只有类型匹配时才使用）
-  const defaultOptions: AsyncOption[] =
-    policy && rawValue && policy.scopeLevel === rawLevel
-      ? [
-          {
-            value: rawValue,
-            label: (() => {
-              const display = getScopeDisplay(policy);
-              return `${display.name} ${display.idText}`;
-            })(),
-          },
-        ]
-      : [];
-
-  const asyncOptions = useScopeAsyncOptions(
-    isValidScopeLevel ? (rawLevel as ApScopeLevel) : undefined,
-    defaultOptions,
-  );
-
-  const handleScopeLevelChange = (value?: ApScopeLevel) => {
-    setValue(scopesField, (value ? [value] : []) as PathValue<T, Path<T>>);
-  };
-
-  const handleScopeChange = (val?: string) => {
-    if (!rawLevel) return;
-    setValue(
-      scopesField,
-      (val ? [`${rawLevel}:${val}`] : [rawLevel]) as PathValue<T, Path<T>>,
-    );
-  };
-
-  return (
-    <FormItem className="w-full gap-0">
-      {label ? (
-        <FormLabel className="text-foreground/60 mb-2 text-sm font-normal">
-          {label}
-        </FormLabel>
-      ) : null}
-      <FormControl>
-        <div
-          className={cn(
-            "flex w-full min-w-0 flex-row items-center gap-2",
-            containerClassName,
-          )}
-        >
-          <ControlledCombobox
-            options={scopeLevelOptions}
-            value={isValidScopeLevel ? rawLevel : undefined}
-            onChange={(value) => handleScopeLevelChange(value as ApScopeLevel)}
-            placeholder="范围类型"
-            allowClear
-            classNames="w-20 border-0 p-0 text-xs"
-            popoverClassName="min-w-24"
-          />
-
-          <div className="bg-separator mt-[1px] h-4 w-[0.5px]" />
-
-          <AsyncCombobox
-            asyncOptions={asyncOptions}
-            value={rawValue}
-            onChange={(value) => handleScopeChange(value as string)}
-            placeholder="请选择范围"
-            allowClear
-            classNames="flex-1 min-w-0 border-0 p-0"
-            disabled={!isValidScopeLevel || !rawLevel}
-          />
-        </div>
-      </FormControl>
-    </FormItem>
-  );
-}
-
 interface FormScopeSelectProps<T extends FieldValues> {
   control: Control<T>;
   scopeLevelField: Path<T>;
   scopeField: Path<T>;
-  setValue: UseFormSetValue<T>;
+  setValue?: UseFormSetValue<T>;
   containerClassName?: string;
   label?: string;
   /** 编辑时的 AccessPolicy 对象，用于提取已选中值的 label */
