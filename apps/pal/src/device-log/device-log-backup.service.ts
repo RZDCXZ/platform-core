@@ -98,6 +98,7 @@ export class DeviceLogBackupService {
       achievementTypeIds: [dto.achievementTypeIds],
       achievementProgressIds: [dto.achievementProgressIds],
       deviceSeries: [dto.deviceSeries],
+      userFigurineTokenIds: [dto.userFigurineTokenIds],
       size: deviceLogs.length,
       key,
       timeRange,
@@ -202,6 +203,10 @@ export class DeviceLogBackupService {
     return this.deviceLogBackupModel.findById(id).exec();
   }
 
+  getByKey(key: string): Promise<DeviceLogBackupDocument> {
+    return this.deviceLogBackupModel.findOne({ key }).exec();
+  }
+
   delete(id: string) {
     return this.deviceLogBackupModel.findByIdAndDelete(id).exec();
   }
@@ -212,55 +217,19 @@ export class DeviceLogBackupService {
       .exec();
   }
 
-  async findDeviceLogByBuckup(
-    buckup: DeviceLogBackup,
-  ): Promise<DeviceLogDocument[]> {
-    const {
-      source,
-      type,
-      userId,
-      userScope,
-      userIds,
-      virtualDeviceIds,
-      gearIds,
-      characterIds,
-      chatTopicIds,
-      achievementIds,
-      achievementTypeIds,
-      achievementProgressIds,
-      deviceSeries,
-      timeRange,
-    } = buckup;
-
-    return await this.deviceLogModel.find({
-      source,
-      type,
-      userId,
-      userScope,
-      userIds,
-      virtualDeviceIds,
-      gearIds,
-      characterIds,
-      chatTopicIds,
-      achievementIds,
-      achievementTypeIds,
-      achievementProgressIds,
-      deviceSeries,
-      createAt: {
-        $gte: timeRange.start,
-        $lte: timeRange.end,
-      },
-    });
-  }
-
   async saveToDisk(
     deviceLogBackupId: string,
   ): Promise<DeviceLogBackupDocument> {
     const deviceLogBackup =
       await this.deviceLogBackupModel.findById(deviceLogBackupId);
-    const { key, status } = deviceLogBackup;
+    const { key, status, logIds } = deviceLogBackup;
+    if (!logIds || logIds.length === 0) {
+      throw new BadRequestException("No logIds found in deviceLogBackup.");
+    }
 
-    const deviceLogs = await this.findDeviceLogByBuckup(deviceLogBackup);
+    const deviceLogs = await this.deviceLogModel.find({
+      _id: { $in: logIds },
+    }).exec();
 
     if (status === DeviceLogBackupStatus.CLOSE) {
       deviceLogs.length &&

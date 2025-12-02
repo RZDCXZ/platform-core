@@ -190,3 +190,85 @@ export class VirtualDeviceModule {}
 - 当播放列表 API 调用失败时，会跳过该播放列表的权限检查
 - 当权限检查 API 失败时，会记录错误日志但保持原有字段值
 - 确保即使权限检查失败，也不会影响正常业务流程
+
+## 功能开关设置
+
+拦截器提供了灵活的配置选项，位于 `src/config/settings.ts` 中：
+
+```typescript
+export const settings = createConfig({
+  // ... other config
+  virtualDeviceCheck: {
+    enabled: false,          // 是否启用虚拟设备权限检查
+    useCache: true,          // 是否使用 Redis 缓存
+    cacheTtl: 300,          // 缓存过期时间（秒），默认 5 分钟
+    cacheKeys: {
+      character: "PALAPP:ACP:CHARACTER:",         // 权限缓存键前缀
+      playlistAlbum: "PALAPP:PLAYLIST_ALBUM:",    // 播放列表专辑缓存键前缀
+    }
+  }
+});
+```
+
+### 配置项说明
+
+| 配置项 | 类型 | 默认值 | 说明 |
+|--------|------|--------|------|
+| `enabled` | boolean | false | 是否启用权限检查功能，关闭时拦截器不会执行任何处理 |
+| `useCache` | boolean | true | 是否使用 Redis 缓存权限数据和播放列表数据 |
+| `cacheTtl` | number | 300 | 缓存过期时间（秒），建议 5-10 分钟 |
+| `cacheKeys.character` | string | "PALAPP:ACP:CHARACTER:" | 角色权限缓存键前缀 |
+| `cacheKeys.playlistAlbum` | string | "PALAPP:PLAYLIST_ALBUM:" | 播放列表专辑映射缓存键前缀 |
+
+## 缓存设计
+
+为了提高性能，拦截器实现了两层缓存机制：
+
+### 1. 权限缓存
+
+**缓存键格式**: `PALAPP:ACP:CHARACTER:{characterId}`
+
+**缓存内容**: 角色的所有权限资源列表（JSON 数组）
+
+**示例**:
+```json
+[
+  "VOICE:voice123",
+  "PODCAST:podcast456", 
+  "CHAT_TOPIC:topic789",
+  "ALBUM:album101"
+]
+```
+
+**优势**:
+- 避免重复查询 `listAccessPolicy` API
+- 支持批量权限检查时的高效过滤
+- 按角色缓存，命中率高
+
+### 2. 播放列表专辑映射缓存
+
+**缓存键格式**: `PALAPP:PLAYLIST_ALBUM:{playlistId}`
+
+**缓存内容**: 播放列表对应的专辑 ID（字符串）
+
+**示例**: `album101`
+
+**优势**:
+- 避免重复调用 `getPlaylist` 或 `listPlaylists` API
+- 支持播放列表权限检查的快速映射
+- 减少网络请求，提高响应速度
+
+### 3. 缓存流程图
+
+```mermaid
+graph TD
+    A[权限检查请求] --> B{缓存启用?}
+    B -->|否| E[直接调用 API]
+    B -->|是| C[尝试从缓存获取]
+    C --> D{缓存命中?}
+    D -->|是| F[使用缓存数据]
+    D -->|否| E[直接调用 API]
+    E --> G[异步设置缓存]
+    G --> H[返回结果]
+    F --> H
+```

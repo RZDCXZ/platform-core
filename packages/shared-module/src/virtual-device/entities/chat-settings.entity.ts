@@ -164,4 +164,44 @@ export class ChatSettingsDoc {
     required: false,
   })
   useDoubaoRealtime?: boolean;
+
+  /**
+   * 自定义唤醒词
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  @ApiProperty({
+    type: String,
+    description: "自定义唤醒词",
+    required: false,
+  })
+  customWakeUpWords?: string;
+
+  /**
+   * 自定义休眠词
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  @ApiProperty({
+    type: String,
+    description: "自定义休眠词",
+    required: false,
+  })
+  customSleepWords?: string;
+
+  /**
+   * 调节摇晃开机灵敏度
+   */
+  @IsOptional()
+  @IsNumber()
+  @Type(() => Number)
+  @Prop()
+  @ApiProperty({
+    type: Number,
+    description: "调节摇晃开机灵敏度",
+    required: false,
+  })
+  shakeSensitivityLevel?: number;
 }

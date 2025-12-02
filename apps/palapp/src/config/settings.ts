@@ -118,4 +118,13 @@ export const settings = env({
       }
     }
   },
+  virtualDeviceCheck: {
+    enabled: false,
+    useCache: true,
+    cacheTtl: 300, // 5 minutes
+    cacheKeys: {
+      character: "PALAPP:ACP:CHARACTER:", // 权限缓存键前缀
+      playlistAlbum: "PALAPP:PLAYLIST_ALBUM:", // 播放列表专辑缓存键前缀
+    }
+  }
 });

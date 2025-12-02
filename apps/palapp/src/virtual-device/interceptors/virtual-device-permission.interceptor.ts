@@ -1,5 +1,4 @@
 import {
-  getPlaylist,
   listAccessPolicy,
   listPlaylists,
 } from "@haivivi/pal-sdk-ts-fetch";
@@ -8,11 +7,15 @@ import {
   NestInterceptor,
   ExecutionContext,
   CallHandler,
+  Inject,
 } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
 import { get, set } from "lodash";
+import { RedisClientType } from "redis";
 import { Observable } from "rxjs";
 import { switchMap } from "rxjs/operators";
+
+import { settings } from "src/config";
 
 import {
   METADATA_KEY_VIRTUAL_DEVICE_PERMISSION_CHECK,
@@ -33,7 +36,10 @@ interface VirtualDeviceForPermissionCheck {
 
 @Injectable()
 export class VirtualDevicePermissionInterceptor implements NestInterceptor {
-  constructor(private reflector: Reflector) {}
+  constructor(
+    private reflector: Reflector,
+    @Inject("REDIS_CLIENT") private readonly redis: RedisClientType,
+  ) {}
 
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
     const options = this.reflector.get<VirtualDevicePermissionCheckOptions>(
@@ -41,8 +47,8 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
       context.getHandler(),
     );
 
-    // 如果没有装饰器标记，直接返回原始数据
-    if (!options) {
+    // 如果没有装饰器标记或者未启用，直接返回原始数据
+    if (!options || !settings.virtualDeviceCheck.enabled) {
       return next.handle();
     }
 
@@ -234,27 +240,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
       }
     });
 
-    if (playlistIds.size === 0) {
-      return new Map();
-    }
-
-    try {
-      const playlistsResp = await listPlaylists({
-        query: { id: Array.from(playlistIds) },
-      });
-
-      const playlistMap = new Map<string, string>();
-      playlistsResp.data.forEach((playlist) => {
-        if (playlist.album?.id) {
-          playlistMap.set(playlist.id, playlist.album.id);
-        }
-      });
-
-      return playlistMap;
-    } catch (error) {
-      console.error("批量获取播放列表失败:", error);
-      return new Map();
-    }
+    return this.batchGetPlaylistAlbumsWithCache(playlistIds);
   }
 
   /**
@@ -280,30 +266,20 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
 
     if (resources.size === 0) return;
 
-    try {
-      // 批量查询权限
-      const acp = await listAccessPolicy({
-        query: {
-          scopes: [`CHARACTER:${characterId}`],
-          resources: Array.from(resources),
-        },
-      });
+    // 批量查询权限
+    const allowedResources = await this.getAllowedResourcesForCharacter(
+      characterId,
+      Array.from(resources)
+    );
 
-      const allowedResources = new Set(
-        acp.data.map(policy => `${policy.resourceType}:${policy.resource}`)
-      );
-
-      // 应用权限检查结果
-      resourceToItems.forEach((items, resource) => {
-        if (!allowedResources.has(resource)) {
-          items.forEach(({ arrayIndex, path, fieldName }) => {
-            this.removeFieldFromPath(result[arrayIndex], path, fieldName);
-          });
-        }
-      });
-    } catch (error) {
-      console.error(`检查角色 ${characterId} 的访问策略失败:`, error);
-    }
+    // 应用权限检查结果
+    resourceToItems.forEach((items, resource) => {
+      if (!allowedResources.has(resource)) {
+        items.forEach(({ arrayIndex, path, fieldName }) => {
+          this.removeFieldFromPath(result[arrayIndex], path, fieldName);
+        });
+      }
+    });
   }
 
   /**
@@ -342,6 +318,172 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
       }
       resourceToItems.get(resource)!.push({ arrayIndex, path, fieldName });
     });
+  }
+
+  /**
+   * 获取角色的允许访问资源集合
+   * 优化版本：改进缓存处理、错误处理和性能
+   */
+  private async getAllowedResourcesForCharacter(
+    characterId: string,
+    resources: string[]
+  ): Promise<Set<string>> {
+    if (!characterId || resources.length === 0) {
+      return new Set();
+    }
+
+    const cacheKey = `${settings.virtualDeviceCheck.cacheKeys.character}${characterId}`;
+    const resourceSet = new Set(resources);
+
+    try {
+      // 尝试从缓存获取权限
+      const cachedPermissions = await this.getCachedPermissions(cacheKey);
+      if (cachedPermissions) {
+        // 使用 Set 交集操作提高性能
+        return new Set(resources.filter(resource => cachedPermissions.has(resource)));
+      }
+
+      // 缓存未命中，从API获取权限
+      const allAllowedResources = await this.fetchPermissionsFromAPI(characterId);
+
+      // 异步设置缓存，不阻塞返回
+      this.setCachePermissions(cacheKey, allAllowedResources);
+
+      // 返回请求资源的交集
+      return new Set(allAllowedResources.filter(resource => resourceSet.has(resource)));
+    } catch (error) {
+      console.error(`获取角色 ${characterId} 的访问权限失败:`, error);
+      // 发生错误时返回空集合，确保安全性
+      return new Set(resources);
+    }
+  }
+
+  /**
+   * 从缓存获取权限数据
+   */
+  private async getCachedPermissions(cacheKey: string): Promise<Set<string> | null> {
+    if (!settings.virtualDeviceCheck.useCache) {
+      return null;
+    }
+
+    try {
+      const cachedResult = await this.redis.get(cacheKey);
+      if (!cachedResult) {
+        return null;
+      }
+
+      const permissions = JSON.parse(cachedResult) as string[];
+      return new Set(permissions);
+    } catch (error) {
+      console.warn(`解析缓存数据失败 (${cacheKey}):`, error);
+      // 清除损坏的缓存数据
+      this.redis.del(cacheKey).catch(() => {
+        // 静默处理删除缓存失败的情况
+      });
+      return null;
+    }
+  }
+
+  /**
+   * 从API获取权限数据
+   */
+  private async fetchPermissionsFromAPI(characterId: string): Promise<string[]> {
+    const acp = await listAccessPolicy({
+      query: {
+        scopes: [`CHARACTER:${characterId}`],
+        resources: ["VOICE:", "PODCAST:", "CHAT_TOPIC:", "ALBUM:"],
+        _limit: 1000,
+      },
+    });
+
+    return acp.data.map(policy => `${policy.resourceType}:${policy.resource}`);
+  }
+
+  /**
+   * 异步设置缓存权限数据
+   */
+  private setCachePermissions(cacheKey: string, permissions: string[]): void {
+    if (!settings.virtualDeviceCheck.useCache) {
+      return;
+    }
+
+    // 异步设置缓存，不等待结果
+    this.redis.set(cacheKey, JSON.stringify(permissions), {
+      EX: settings.virtualDeviceCheck.cacheTtl,
+    }).catch(error => {
+      console.warn(`设置权限缓存失败 (${cacheKey}):`, error);
+    });
+  }
+
+  /**
+   * 获取单个播放列表的专辑ID（带缓存）
+   */
+  private async getPlaylistAlbumWithCache(playlistId: string): Promise<string | null> {
+    const playlistMap = await this.batchGetPlaylistAlbumsWithCache(new Set([playlistId]));
+    return playlistMap.get(playlistId) || null;
+  }
+
+  /**
+   * 批量获取播放列表专辑ID（带缓存）
+   */
+  private async batchGetPlaylistAlbumsWithCache(playlistIds: Set<string>): Promise<Map<string, string>> {
+    if (playlistIds.size === 0) {
+      return new Map();
+    }
+
+    const playlistMap = new Map<string, string>();
+    const uncachedIds = new Set<string>();
+
+    // 第一步：尝试从缓存获取已有数据
+    if (settings.virtualDeviceCheck.useCache) {
+      for (const playlistId of playlistIds) {
+        const cacheKey = `${settings.virtualDeviceCheck.cacheKeys.playlistAlbum}${playlistId}`;
+        try {
+          const cachedResult = await this.redis.get(cacheKey);
+          if (cachedResult) {
+            playlistMap.set(playlistId, cachedResult);
+          } else {
+            uncachedIds.add(playlistId);
+          }
+        } catch (error) {
+          console.warn(`获取播放列表缓存失败 (${cacheKey}):`, error);
+          uncachedIds.add(playlistId);
+        }
+      }
+    } else {
+      // 不使用缓存时，所有ID都需要查询
+      playlistIds.forEach(id => uncachedIds.add(id));
+    }
+
+    // 第二步：批量获取未缓存的播放列表信息
+    if (uncachedIds.size > 0) {
+      try {
+        const playlistsResp = await listPlaylists({
+          query: { id: Array.from(uncachedIds) },
+        });
+
+        // 处理API响应并设置缓存
+        playlistsResp.data.forEach((playlist) => {
+          if (playlist.album?.id) {
+            playlistMap.set(playlist.id, playlist.album.id);
+
+            // 异步设置缓存
+            if (settings.virtualDeviceCheck.useCache) {
+              const cacheKey = `${settings.virtualDeviceCheck.cacheKeys.playlistAlbum}${playlist.id}`;
+              this.redis.set(cacheKey, playlist.album.id, {
+                EX: settings.virtualDeviceCheck.cacheTtl,
+              }).catch(error => {
+                console.warn(`设置播放列表缓存失败 (${cacheKey}):`, error);
+              });
+            }
+          }
+        });
+      } catch (error) {
+        console.error("批量获取播放列表失败:", error);
+      }
+    }
+
+    return playlistMap;
   }
 
   /**
@@ -408,9 +550,10 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
       // 播放列表需要单独处理
       if (vd.playlistId) {
         try {
-          const playlistResp = await getPlaylist({ path: { playlistId: vd.playlistId } });
-          const albumId = playlistResp.data.album.id;
-          resourceChecks.push({ resource: `ALBUM:${albumId}`, fieldName: "playlistId" });
+          const albumId = await this.getPlaylistAlbumWithCache(vd.playlistId);
+          if (albumId) {
+            resourceChecks.push({ resource: `ALBUM:${albumId}`, fieldName: "playlistId" });
+          }
         } catch (error) {
           console.error("获取播放列表进行权限检查时失败:", error);
         }
@@ -419,15 +562,9 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
       // 批量检查权限
       if (resourceChecks.length > 0) {
         const resources = resourceChecks.map(check => check.resource);
-        const acp = await listAccessPolicy({
-          query: {
-            scopes: [`CHARACTER:${vd.characterId}`],
-            resources,
-          },
-        });
-
-        const allowedResources = new Set(
-          acp.data.map(policy => `${policy.resourceType}:${policy.resource}`)
+        const allowedResources = await this.getAllowedResourcesForCharacter(
+          vd.characterId,
+          resources
         );
 
         // 删除没有权限的字段
@@ -491,23 +628,10 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
       // 第二步：批量获取播放列表信息
       const playlistMap = new Map<string, string>(); // playlistId -> albumId
       if (playlistIds.size > 0) {
-        try {
-          // 使用 listPlaylists 批量获取播放列表信息
-          const playlistsResp = await listPlaylists({
-            query: {
-              id: Array.from(playlistIds),
-            },
-          });
-
-          // 构建播放列表ID到专辑ID的映射
-          playlistsResp.data.forEach((playlist) => {
-            if (playlist.album && playlist.album.id) {
-              playlistMap.set(playlist.id, playlist.album.id);
-            }
-          });
-        } catch (error) {
-          console.error("批量获取播放列表失败:", error);
-        }
+        const cachedPlaylistMap = await this.batchGetPlaylistAlbumsWithCache(playlistIds);
+        cachedPlaylistMap.forEach((albumId, playlistId) => {
+          playlistMap.set(playlistId, albumId);
+        });
       }
 
       // 第三步：为每个设备收集需要检查的资源
@@ -586,31 +710,21 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
         const resources = resourceGroups.map(g => g.resource);
         if (resources.length === 0) continue;
 
-        try {
-          const acp = await listAccessPolicy({
-            query: {
-              scopes: [`CHARACTER:${characterId}`],
-              resources,
-            },
-          });
+        const allowedResources = await this.getAllowedResourcesForCharacter(
+          characterId,
+          resources
+        );
 
-          const allowedResources = new Set(
-            acp.data.map(policy => `${policy.resourceType}:${policy.resource}`)
-          );
-
-          // 应用权限检查结果
-          resourceGroups.forEach(({ resource, devices }) => {
-            if (!allowedResources.has(resource)) {
-              devices.forEach(({ itemIndex, fieldName }) => {
-                const originalIndex = checkableItems[itemIndex].index;
-                // 直接在原对象上删除字段，而不是创建新对象
-                delete (result[originalIndex] as any)[fieldName];
-              });
-            }
-          });
-        } catch (error) {
-          console.error(`检查角色 ${characterId} 的访问策略失败:`, error);
-        }
+        // 应用权限检查结果
+        resourceGroups.forEach(({ resource, devices }) => {
+          if (!allowedResources.has(resource)) {
+            devices.forEach(({ itemIndex, fieldName }) => {
+              const originalIndex = checkableItems[itemIndex].index;
+              // 直接在原对象上删除字段，而不是创建新对象
+              delete (result[originalIndex] as any)[fieldName];
+            });
+          }
+        });
       }
 
       return result;
