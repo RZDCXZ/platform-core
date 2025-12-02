@@ -797,6 +797,18 @@ export type PalAppChatSettings = {
      * 是否使用豆包端到端加速部分回复
      */
     useDoubaoRealtime?: boolean;
+    /**
+     * 自定义唤醒词
+     */
+    customWakeUpWords?: string;
+    /**
+     * 自定义休眠词
+     */
+    customSleepWords?: string;
+    /**
+     * 调节摇晃开机灵敏度
+     */
+    shakeSensitivityLevel?: number;
 };
 
 export type PalAppChatTopic = {

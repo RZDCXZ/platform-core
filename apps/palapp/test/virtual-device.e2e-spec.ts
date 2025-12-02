@@ -37,6 +37,7 @@ import request from "supertest";
 import { AuthModule } from "src/auth";
 import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
+import { settings } from "src/config";
 import { PodModule } from "src/pod";
 import { PalAppUser } from "src/user/entities/user.entity";
 import { VirtualDeviceModule } from "src/virtual-device";
@@ -160,6 +161,11 @@ describe("虚拟设备 E2E 测试", () => {
   });
 
   describe("基本 CRUD 操作", () => {
+    // 禁用字段权限检查
+    beforeAll(() => {
+      settings.virtualDeviceCheck.enabled = false;
+    });
+
     it("应该处理完整的虚拟设备生命周期", async () => {
       // 创建虚拟设备
       const createPayload = {
@@ -299,6 +305,12 @@ describe("虚拟设备 E2E 测试", () => {
 
     beforeEach(async () => {
       testResources = await createTestResources();
+    });
+
+    // 开启字段权限检查，但关闭缓存
+    beforeAll(() => {
+      settings.virtualDeviceCheck.useCache = false;
+      settings.virtualDeviceCheck.enabled = true;
     });
 
     it("应该在没有访问策略时隐藏字段", async () => {
@@ -654,6 +666,165 @@ describe("虚拟设备 E2E 测试", () => {
       expect(memberFromApi2[0].virtualDevice).toBeDefined();
       expect(memberFromApi2[0].virtualDevice.id).toBe(virtualDevice.id);
       expect(memberFromApi2[0].virtualDevice.voiceId).toBeUndefined();
+    });
+  });
+
+  describe("权限缓存功能", () => {
+    let testResources: {
+      voice: any;
+      character: any;
+      virtualDevice: any;
+    };
+    let redisClient: any;
+
+    const getVirtualDevice = async (virtualDeviceId: string) => {
+      const response = await httpClient.get(`/virtual-devices/${virtualDeviceId}`).expect(200);
+      return response.body;
+    };
+
+    const createTestResources = async () => {
+      const [voiceResp, characterResp] = await Promise.all([
+        createVoice({ body: { name: "Cache Test Voice" } }),
+        createCharacter({ body: { name: "Cache Test Character", type: CharacterType.IP } })
+      ]);
+
+      const resources = {
+        voice: voiceResp.data,
+        character: characterResp.data,
+      };
+
+      // 创建包含资源 ID 的虚拟设备（只包含 characterId 和 voiceId，与参考测试一致）
+      const createResp = await httpClient
+        .post("/virtual-devices", {
+          uid: user.id,
+          characterId: resources.character.id,
+          voiceId: resources.voice.id,
+        })
+        .expect(201);
+
+      return {
+        ...resources,
+        virtualDevice: createResp.body,
+      };
+    };
+
+    beforeEach(async () => {
+      testResources = await createTestResources();
+      // 获取Redis客户端
+      redisClient = app.get("REDIS_CLIENT");
+    });
+
+    afterEach(async () => {
+      // 清理缓存
+      if (redisClient) {
+        const cacheKey = `vd_permissions:${testResources.character.id}`;
+        await redisClient.del(cacheKey);
+      }
+    });
+
+    // 启用字段权限检查和缓存
+    beforeAll(() => {
+      settings.virtualDeviceCheck.enabled = true;
+      settings.virtualDeviceCheck.useCache = true;
+    });
+
+    it("应该在无缓存时正常工作", async () => {
+      // 确保缓存为空
+      const cacheKey = `${settings.virtualDeviceCheck.cacheKeys.character}${testResources.character.id}`;
+      await redisClient.del(cacheKey);
+
+      // 获取虚拟设备 - 应该调用API（没有权限策略）
+      const device = await getVirtualDevice(testResources.virtualDevice.id);
+
+      // 没有访问策略时，voiceId 字段应该被隐藏
+      expect(device.voiceId).toBeUndefined();
+      expect(device.characterId).toBe(testResources.character.id);
+    });
+
+    it("应该在有缓存时使用缓存数据", async () => {
+      // 手动设置缓存
+      const cacheKey = `${settings.virtualDeviceCheck.cacheKeys.character}${testResources.character.id}`;
+      const cachedPermissions = [
+        `VOICE:${testResources.voice.id}`,
+      ];
+      await redisClient.set(cacheKey, JSON.stringify(cachedPermissions));
+
+      // 获取虚拟设备 - 应该使用缓存
+      const device = await getVirtualDevice(testResources.virtualDevice.id);
+
+      // 缓存中有权限的字段应该显示
+      expect(device.voiceId).toBe(testResources.voice.id);
+      expect(device.characterId).toBe(testResources.character.id);
+    });
+
+    it("应该在缓存为空数组时隐藏所有字段", async () => {
+      // 设置空的权限缓存
+      const cacheKey = `${settings.virtualDeviceCheck.cacheKeys.character}${testResources.character.id}`;
+      await redisClient.set(cacheKey, JSON.stringify([]));
+
+      // 获取虚拟设备
+      const device = await getVirtualDevice(testResources.virtualDevice.id);
+
+      // 没有权限时，voiceId 字段应该被隐藏
+      expect(device.voiceId).toBeUndefined();
+      expect(device.characterId).toBe(testResources.character.id);
+    });
+
+    it("应该在缓存数据格式错误时回退到API调用", async () => {
+      // 设置格式错误的缓存数据
+      const cacheKey = `${settings.virtualDeviceCheck.cacheKeys.character}${testResources.character.id}`;
+      await redisClient.set(cacheKey, "invalid-json");
+
+      // 创建一个权限策略，以便API调用有数据返回
+      const voiceAcp = await createAccessPolicyHelper(testResources.character.id, "VOICE", testResources.voice.id);
+
+      // 获取虚拟设备 - 缓存解析失败后，权限系统会调用 API 查询
+      const device = await getVirtualDevice(testResources.virtualDevice.id);
+
+      // 由于缓存解析失败，权限系统权限系统会调用 API 查询，所以字段展示
+      expect(device.voiceId).toBe(testResources.voice.id);
+      expect(device.characterId).toBe(testResources.character.id);
+
+      // 清理访问策略
+      await deleteAccessPolicy({ path: { accessPolicyId: voiceAcp.data.id } });
+    });
+
+    it("应该在批量查询时正确使用缓存", async () => {
+      // 创建另一个角色和虚拟设备
+      const characterResp2 = await createCharacter({
+        body: { name: "Cache Test Character 2", type: CharacterType.IP }
+      });
+      const voiceResp2 = await createVoice({ body: { name: "Cache Test Voice 2" } });
+
+      const createResp2 = await httpClient
+        .post("/virtual-devices", {
+          uid: user.id,
+          characterId: characterResp2.data.id,
+          voiceId: voiceResp2.data.id,
+        })
+        .expect(201);
+
+      // 为第一个角色设置缓存
+      const cacheKey1 = `${settings.virtualDeviceCheck.cacheKeys.character}${testResources.character.id}`;
+      await redisClient.set(cacheKey1, JSON.stringify([`VOICE:${testResources.voice.id}`]));
+
+      // 为第二个角色设置缓存
+      const cacheKey2 = `${settings.virtualDeviceCheck.cacheKeys.character}${characterResp2.data.id}`;
+      await redisClient.set(cacheKey2, JSON.stringify([`VOICE:${voiceResp2.data.id}`]));
+
+      // 获取虚拟设备列表
+      const listResp = await httpClient.get(`/virtual-devices?uid=${user.id}`).expect(200);
+      const devices = listResp.body;
+
+      // 查找测试设备
+      const device1 = devices.find((d: any) => d.id === testResources.virtualDevice.id);
+      const device2 = devices.find((d: any) => d.id === createResp2.body.id);
+
+      // 验证缓存是否正确应用
+      expect(device1.voiceId).toBe(testResources.voice.id);
+      expect(device1.characterId).toBe(testResources.character.id);
+      expect(device2.voiceId).toBe(voiceResp2.data.id);
+      expect(device2.characterId).toBe(characterResp2.data.id);
     });
   });
 });

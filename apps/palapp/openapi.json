@@ -1,5 +1,5 @@
 {
-  "hash": "c9e062eae3dfd8e845580227b301bcacfa256cedd17fac71ee38604bad112f4a",
+  "hash": "ee64f5ac63d3b3a47651ac7f23ccbfedd2219b1c06027691a16e36e9e70fb75a",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -8489,6 +8489,18 @@
           "useDoubaoRealtime": {
             "type": "boolean",
             "description": "是否使用豆包端到端加速部分回复"
+          },
+          "customWakeUpWords": {
+            "type": "string",
+            "description": "自定义唤醒词"
+          },
+          "customSleepWords": {
+            "type": "string",
+            "description": "自定义休眠词"
+          },
+          "shakeSensitivityLevel": {
+            "type": "number",
+            "description": "调节摇晃开机灵敏度"
           }
         }
       },

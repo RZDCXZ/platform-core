@@ -1,6 +1,7 @@
 import { MiddlewareConsumer, Module, NestModule } from "@nestjs/common";
 import { APP_INTERCEPTOR } from "@nestjs/core";
 
+import { RedisModule } from "src/redis/redis.module";
 import { VirtualDeviceModule } from "src/virtual-device";
 import { VirtualDevicePermissionInterceptor } from "src/virtual-device/interceptors/virtual-device-permission.interceptor";
 
@@ -10,7 +11,7 @@ import { PodController } from "./pod.controller";
 import { PodService } from "./pod.service";
 
 @Module({
-  imports: [VirtualDeviceModule],
+  imports: [VirtualDeviceModule, RedisModule],
   controllers: [PodController],
   providers: [
     PodService,
