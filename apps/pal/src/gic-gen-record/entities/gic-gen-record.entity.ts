@@ -101,6 +101,12 @@ export class GicGenRecordDoc {
   })
   @Prop({ default: GicGenRecordStatus.DOING })
   status?: string;
+
+  /**
+   * 禁用数量
+   */
+  @Prop({ default: 0 })
+  inactiveCount?: number;
 }
 
 export const GicGenRecordSchema = helper(

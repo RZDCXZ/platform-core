@@ -1,5 +1,5 @@
 import { BullModule } from "@nestjs/bull";
-import { Module } from "@nestjs/common";
+import { forwardRef, Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
 import { JOB_GIC_GEN_RECORD } from "src/config/constants";
@@ -30,7 +30,7 @@ import { GicGenRecordService } from "./gic-gen-record.service";
       name: JOB_GIC_GEN_RECORD,
     }),
     GeneralCampaignModule,
-    GiftCardModule,
+    forwardRef(() => GiftCardModule),
   ],
   controllers: [GicGenRecordController],
   providers: [GicGenRecordService, GicGenRecordProcessor],

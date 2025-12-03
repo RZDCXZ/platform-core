@@ -11,6 +11,7 @@ import {
   GeneralCampaignSchema,
   GeneralCampaignService,
 } from "src/general-campaign";
+import { GicGenRecordService } from "src/gic-gen-record";
 import { Order, OrderSchema } from "src/order";
 import { UserService } from "src/user";
 
@@ -71,6 +72,12 @@ describe("GiftCardService", () => {
           useValue: orderModel,
         },
         UserService,
+        {
+          provide: GicGenRecordService,
+          useValue: {
+            syncInactiveCount: jest.fn(),
+          },
+        },
       ],
     }).compile();
 

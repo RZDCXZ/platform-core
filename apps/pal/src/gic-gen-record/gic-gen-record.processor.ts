@@ -1,4 +1,5 @@
 import { Process, Processor } from "@nestjs/bull";
+import { forwardRef, Inject } from "@nestjs/common";
 import { Job } from "bull";
 
 import { JobResult } from "src/common/job-result";
@@ -37,6 +38,7 @@ export class GicGenRecordProcessor {
   constructor(
     private readonly gicGenRecordService: GicGenRecordService,
     private readonly generalCampaignService: GeneralCampaignService,
+    @Inject(forwardRef(() => GiftCardService))
     private readonly giftCardService: GiftCardService,
   ) {}
 

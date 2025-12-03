@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 
 import { DeviceMfr, DeviceSeller } from "@/features";
+import { GicGenRecord } from "@/features/gic-gen-record";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 
@@ -10,10 +11,9 @@ import {
   searchGicGenRecordSchema,
   SearchGicGenRecordSchemaType,
 } from "./schema";
-import { GicGenRecordWithExpandInfo } from "./types";
 
 interface HookProp {
-  gicGenRecords: GicGenRecordWithExpandInfo[];
+  gicGenRecords: GicGenRecord[];
   pageSize: number;
   pageIndex: number;
   sorting?: string;
@@ -87,4 +87,3 @@ const useHook = ({
 
 const [useGicGenRecord, GicGenRecordProvider] = createHookedContext(useHook);
 export { GicGenRecordProvider, useGicGenRecord };
-

@@ -22,19 +22,22 @@ import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
 import { updateGicStatusAction } from "./action";
-import { GicGenRecordWithExpandInfo } from "./types";
 import { useGicGenRecord } from "./use-gic-gen-record";
 
-const columnHelper = createColumnHelper<GicGenRecordWithExpandInfo>();
+const columnHelper = createColumnHelper<GicGenRecord>();
 const exportColumnHelper = createColumnHelper<GiftCard>();
 
 export const useGicGenRecordColumns = () => {
-  const { mfrOptions, sellerOptions, setExportData, setExportVisible } = useGicGenRecord();
+  const { mfrOptions, sellerOptions, setExportData, setExportVisible } =
+    useGicGenRecord();
   const { confirm } = useConfirmDialog();
   const toaster = useToast();
 
   const handleDownload = (record: GicGenRecord) => {
-    setExportData({ id: record.id, createAt: record.createAt?.toISOString() || "" });
+    setExportData({
+      id: record.id,
+      createAt: record.createAt?.toISOString() || "",
+    });
     setExportVisible(true);
   };
 
@@ -49,7 +52,9 @@ export const useGicGenRecordColumns = () => {
         description: <div>{confirmMessage}</div>,
         onConfirm: async () => {
           try {
-            const response = await updateGicStatusAction(record.id, { isActive });
+            const response = await updateGicStatusAction(record.id, {
+              isActive,
+            });
             if (response.success) {
               toaster.success(`批量${actionText}成功`);
             } else {
@@ -74,8 +79,8 @@ export const useGicGenRecordColumns = () => {
     }),
     columnHelper.accessor(
       (row) => {
-        const disabledCount = row.disabledCount ?? 0;
-        return `${row.quantity}/${disabledCount}`;
+        const inactiveCount = row.inactiveCount ?? 0;
+        return `${row.quantity}/${inactiveCount}`;
       },
       {
         id: "quantity",
@@ -93,7 +98,9 @@ export const useGicGenRecordColumns = () => {
     }),
     columnHelper.accessor(
       (row) => {
-        const seller = sellerOptions.find((item) => item.value === row.deviceSellerId);
+        const seller = sellerOptions.find(
+          (item) => item.value === row.deviceSellerId,
+        );
         return seller?.label || "--";
       },
       {
@@ -118,7 +125,7 @@ export const useGicGenRecordColumns = () => {
       },
       header: "操作",
       cell: ({ row }) => {
-        const disabledCount = row.original.disabledCount ?? 0;
+        const inactiveCount = row.original.inactiveCount ?? 0;
 
         const actions: TableAction<GicGenRecord>[] = [
           {
@@ -133,34 +140,37 @@ export const useGicGenRecordColumns = () => {
             label: "批量解禁",
             icon: Unlock,
             permissions: [permissions.rcm.gicGenRecord.disable],
-            handler: (record: GicGenRecord) => handleBatchToggleStatus(record, true),
-            renderAction: disabledCount === 0
-              ? () => (
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <span className="inline-flex">
-                      <Button
-                        aria-label="批量解禁"
-                        variant="ghost"
-                        size="sm"
-                        disabled
-                        className="!h-4 cursor-not-allowed !p-0 opacity-50"
-                      >
-                        <Unlock size={16} />
-                      </Button>
-                    </span>
-                  </TooltipTrigger>
-                  <TooltipContent>均处于解禁状态</TooltipContent>
-                </Tooltip>
-              )
-              : undefined,
+            handler: (record: GicGenRecord) =>
+              handleBatchToggleStatus(record, true),
+            renderAction:
+              inactiveCount === 0
+                ? () => (
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <span className="inline-flex">
+                          <Button
+                            aria-label="批量解禁"
+                            variant="ghost"
+                            size="sm"
+                            disabled
+                            className="!h-4 cursor-not-allowed !p-0 opacity-50"
+                          >
+                            <Unlock size={16} />
+                          </Button>
+                        </span>
+                      </TooltipTrigger>
+                      <TooltipContent>均处于解禁状态</TooltipContent>
+                    </Tooltip>
+                  )
+                : undefined,
           },
           {
             type: "button",
             label: "批量禁用",
             icon: Lock,
             permissions: [permissions.rcm.gicGenRecord.disable],
-            handler: (record: GicGenRecord) => handleBatchToggleStatus(record, false),
+            handler: (record: GicGenRecord) =>
+              handleBatchToggleStatus(record, false),
           },
         ];
 
@@ -206,7 +216,9 @@ export const useGicGenRecordExportColumns = () => {
     ),
     columnHelper.accessor(
       (row) => {
-        const seller = sellerOptions.find((item) => item.value === row.deviceSellerId);
+        const seller = sellerOptions.find(
+          (item) => item.value === row.deviceSellerId,
+        );
         return seller?.label || "--";
       },
       {
@@ -219,4 +231,3 @@ export const useGicGenRecordExportColumns = () => {
     }),
   ];
 };
-

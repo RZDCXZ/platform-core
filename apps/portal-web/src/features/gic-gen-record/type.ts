@@ -36,6 +36,7 @@ export interface GicGenRecord {
   week: string;
   tags?: Array<string>;
   quantity: number;
+  inactiveCount?: number;
 }
 
 export interface UpdateGicStatusDto {

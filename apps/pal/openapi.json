@@ -1,5 +1,5 @@
 {
-  "hash": "611b2eaf90e1b1f9da34da19560a368bf34473d0a79074f55e3beef1a7d6fe1c",
+  "hash": "0d4fee93d70504a0c95236660b376b2af21abe5294b2b2dbc1fd1bedb30c9c3e",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -11102,6 +11102,422 @@
         },
         "tags": [
           "general-campaigns"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/gic-gen-records": {
+      "post": {
+        "operationId": "createGicGenRecord",
+        "summary": "",
+        "description": "Create gic generation record",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateGicGenRecordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The gic generation record has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GicGenRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "gic-gen-records"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listGicGenRecords",
+        "summary": "",
+        "description": "List gic generation records",
+        "parameters": [
+          {
+            "name": "generalCampaignId",
+            "required": false,
+            "in": "query",
+            "description": "促销Id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "生成状态",
+            "schema": {
+              "$ref": "#/components/schemas/GicGenRecordStatus"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "deviceMfrId",
+            "required": false,
+            "in": "query",
+            "description": "按 deviceMfrId 筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "deviceSellerId",
+            "required": false,
+            "in": "query",
+            "description": "按 deviceSellerId 筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "tags",
+            "required": false,
+            "in": "query",
+            "description": "标签",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "week",
+            "required": false,
+            "in": "query",
+            "description": "批次",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of gic generation records.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GicGenRecord"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "gic-gen-records"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/gic-gen-records/{gicGenRecordId}": {
+      "get": {
+        "operationId": "getGicGenRecord",
+        "summary": "",
+        "description": "Find gic generation record by id",
+        "parameters": [
+          {
+            "name": "gicGenRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The gic generation record with the expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GicGenRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "gic-gen-records"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateGicGenRecord",
+        "summary": "",
+        "description": "Update gic generation record",
+        "parameters": [
+          {
+            "name": "gicGenRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateGicGenRecordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The gic generation record updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GicGenRecord"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "gic-gen-records"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteGicGenRecord",
+        "summary": "",
+        "description": "Delete gic generation record",
+        "parameters": [
+          {
+            "name": "gicGenRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The gic generation record has been successfully deleted."
+          }
+        },
+        "tags": [
+          "gic-gen-records"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/gic-gen-records/{gicGenRecordId}/@updateGicStatus": {
+      "post": {
+        "operationId": "updateGicStatus",
+        "summary": "",
+        "description": "Update gift card status",
+        "parameters": [
+          {
+            "name": "gicGenRecordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateGicStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Batch update gift card status with expected gic generation record ID."
+          }
+        },
+        "tags": [
+          "gic-gen-records"
         ],
         "security": [
           {
@@ -23262,422 +23678,6 @@
           }
         ]
       }
-    },
-    "/pal/v1/gic-gen-records": {
-      "post": {
-        "operationId": "createGicGenRecord",
-        "summary": "",
-        "description": "Create gic generation record",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateGicGenRecordDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "The gic generation record has been successfully created.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GicGenRecord"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "gic-gen-records"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
-      "get": {
-        "operationId": "listGicGenRecords",
-        "summary": "",
-        "description": "List gic generation records",
-        "parameters": [
-          {
-            "name": "generalCampaignId",
-            "required": false,
-            "in": "query",
-            "description": "促销Id",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "status",
-            "required": false,
-            "in": "query",
-            "description": "生成状态",
-            "schema": {
-              "$ref": "#/components/schemas/GicGenRecordStatus"
-            }
-          },
-          {
-            "name": "id",
-            "required": false,
-            "in": "query",
-            "description": "按id筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "_limit",
-            "required": false,
-            "in": "query",
-            "description": "分页大小",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_offset",
-            "required": false,
-            "in": "query",
-            "description": "分页偏移",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "_count",
-            "required": false,
-            "in": "query",
-            "description": "是否查询总数",
-            "schema": {
-              "default": true,
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "createAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "创建时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "createAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "创建时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_gt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间大于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lt",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateAt_lte",
-            "required": false,
-            "in": "query",
-            "description": "更新时间小于等于该时间",
-            "schema": {
-              "format": "date-time",
-              "type": "string"
-            }
-          },
-          {
-            "name": "_sort",
-            "required": false,
-            "in": "query",
-            "description": "排序参数",
-            "schema": {
-              "enum": [
-                "createAt",
-                "-createAt",
-                "updateAt",
-                "-updateAt"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "deviceMfrId",
-            "required": false,
-            "in": "query",
-            "description": "按 deviceMfrId 筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "deviceSellerId",
-            "required": false,
-            "in": "query",
-            "description": "按 deviceSellerId 筛选",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "tags",
-            "required": false,
-            "in": "query",
-            "description": "标签",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "week",
-            "required": false,
-            "in": "query",
-            "description": "批次",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A paged array of gic generation records.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/GicGenRecord"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "gic-gen-records"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/gic-gen-records/{gicGenRecordId}": {
-      "get": {
-        "operationId": "getGicGenRecord",
-        "summary": "",
-        "description": "Find gic generation record by id",
-        "parameters": [
-          {
-            "name": "gicGenRecordId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The gic generation record with the expected id.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GicGenRecord"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "gic-gen-records"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
-      "patch": {
-        "operationId": "updateGicGenRecord",
-        "summary": "",
-        "description": "Update gic generation record",
-        "parameters": [
-          {
-            "name": "gicGenRecordId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateGicGenRecordDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The gic generation record updated.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GicGenRecord"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "gic-gen-records"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
-      "delete": {
-        "operationId": "deleteGicGenRecord",
-        "summary": "",
-        "description": "Delete gic generation record",
-        "parameters": [
-          {
-            "name": "gicGenRecordId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "The gic generation record has been successfully deleted."
-          }
-        },
-        "tags": [
-          "gic-gen-records"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/pal/v1/gic-gen-records/{gicGenRecordId}/@updateGicStatus": {
-      "post": {
-        "operationId": "updateGicStatus",
-        "summary": "",
-        "description": "Update gift card status",
-        "parameters": [
-          {
-            "name": "gicGenRecordId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateGicStatusDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "204": {
-            "description": "Batch update gift card status with expected gic generation record ID."
-          }
-        },
-        "tags": [
-          "gic-gen-records"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
     }
   },
   "info": {
@@ -24371,18 +24371,6 @@
           "useDoubaoRealtime": {
             "type": "boolean",
             "description": "是否使用豆包端到端加速部分回复"
-          },
-          "customWakeUpWords": {
-            "type": "string",
-            "description": "自定义唤醒词"
-          },
-          "customSleepWords": {
-            "type": "string",
-            "description": "自定义休眠词"
-          },
-          "shakeSensitivityLevel": {
-            "type": "number",
-            "description": "调节摇晃开机灵敏度"
           }
         }
       },
@@ -29376,6 +29364,171 @@
           }
         }
       },
+      "CreateGicGenRecordDto": {
+        "type": "object",
+        "properties": {
+          "generalCampaignId": {
+            "type": "string",
+            "description": "促销Id"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "quantity": {
+            "type": "number",
+            "description": "生成数量"
+          },
+          "week": {
+            "type": "string",
+            "description": "批次"
+          },
+          "deviceMfrId": {
+            "type": "string",
+            "description": "制造商 ID"
+          },
+          "deviceSellerId": {
+            "type": "string",
+            "description": "销售渠道 ID"
+          }
+        },
+        "required": [
+          "generalCampaignId",
+          "quantity",
+          "week",
+          "deviceMfrId",
+          "deviceSellerId"
+        ]
+      },
+      "GicGenRecordStatus": {
+        "type": "string",
+        "description": "生成状态",
+        "enum": [
+          "DOING",
+          "DONE",
+          "ERROR"
+        ]
+      },
+      "GicGenRecord": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/GicGenRecordStatus"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          },
+          "generalCampaign": {
+            "description": "促销",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GeneralCampaign"
+              }
+            ]
+          },
+          "deviceSellerId": {
+            "type": "string",
+            "description": "销售渠道 ID"
+          },
+          "deviceMfrId": {
+            "type": "string",
+            "description": "制造商 ID"
+          },
+          "week": {
+            "type": "string",
+            "description": "批次"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "quantity": {
+            "type": "number",
+            "description": "生成数量"
+          },
+          "inactiveCount": {
+            "type": "number",
+            "description": "禁用数量"
+          }
+        },
+        "required": [
+          "id",
+          "generalCampaign",
+          "deviceSellerId",
+          "deviceMfrId",
+          "week",
+          "quantity"
+        ]
+      },
+      "UpdateGicGenRecordDto": {
+        "type": "object",
+        "properties": {
+          "generalCampaignId": {
+            "type": "string",
+            "description": "促销Id"
+          },
+          "tags": {
+            "description": "标签",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "quantity": {
+            "type": "number",
+            "description": "生成数量"
+          },
+          "week": {
+            "type": "string",
+            "description": "批次"
+          },
+          "deviceMfrId": {
+            "type": "string",
+            "description": "制造商 ID"
+          },
+          "deviceSellerId": {
+            "type": "string",
+            "description": "销售渠道 ID"
+          }
+        }
+      },
+      "UpdateGicStatusDto": {
+        "type": "object",
+        "properties": {
+          "isActive": {
+            "type": "boolean",
+            "description": "启用状态"
+          }
+        },
+        "required": [
+          "isActive"
+        ]
+      },
       "CreatePaymentDto": {
         "type": "object",
         "properties": {
@@ -33567,167 +33720,6 @@
             "description": "歌曲 ID"
           }
         }
-      },
-      "CreateGicGenRecordDto": {
-        "type": "object",
-        "properties": {
-          "generalCampaignId": {
-            "type": "string",
-            "description": "促销Id"
-          },
-          "tags": {
-            "description": "标签",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "quantity": {
-            "type": "number",
-            "description": "生成数量"
-          },
-          "week": {
-            "type": "string",
-            "description": "批次"
-          },
-          "deviceMfrId": {
-            "type": "string",
-            "description": "制造商 ID"
-          },
-          "deviceSellerId": {
-            "type": "string",
-            "description": "销售渠道 ID"
-          }
-        },
-        "required": [
-          "generalCampaignId",
-          "quantity",
-          "week",
-          "deviceMfrId",
-          "deviceSellerId"
-        ]
-      },
-      "GicGenRecordStatus": {
-        "type": "string",
-        "description": "生成状态",
-        "enum": [
-          "DOING",
-          "DONE",
-          "ERROR"
-        ]
-      },
-      "GicGenRecord": {
-        "type": "object",
-        "properties": {
-          "status": {
-            "$ref": "#/components/schemas/GicGenRecordStatus"
-          },
-          "id": {
-            "type": "string",
-            "description": "Entity id"
-          },
-          "createAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity created at when"
-          },
-          "updateAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Entity updated at when"
-          },
-          "createBy": {
-            "type": "string",
-            "description": "Entity created by who"
-          },
-          "updateBy": {
-            "type": "string",
-            "description": "Entity updated by who"
-          },
-          "generalCampaign": {
-            "description": "促销",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/GeneralCampaign"
-              }
-            ]
-          },
-          "deviceSellerId": {
-            "type": "string",
-            "description": "销售渠道 ID"
-          },
-          "deviceMfrId": {
-            "type": "string",
-            "description": "制造商 ID"
-          },
-          "week": {
-            "type": "string",
-            "description": "批次"
-          },
-          "tags": {
-            "description": "标签",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "quantity": {
-            "type": "number",
-            "description": "生成数量"
-          }
-        },
-        "required": [
-          "id",
-          "generalCampaign",
-          "deviceSellerId",
-          "deviceMfrId",
-          "week",
-          "quantity"
-        ]
-      },
-      "UpdateGicGenRecordDto": {
-        "type": "object",
-        "properties": {
-          "generalCampaignId": {
-            "type": "string",
-            "description": "促销Id"
-          },
-          "tags": {
-            "description": "标签",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "quantity": {
-            "type": "number",
-            "description": "生成数量"
-          },
-          "week": {
-            "type": "string",
-            "description": "批次"
-          },
-          "deviceMfrId": {
-            "type": "string",
-            "description": "制造商 ID"
-          },
-          "deviceSellerId": {
-            "type": "string",
-            "description": "销售渠道 ID"
-          }
-        }
-      },
-      "UpdateGicStatusDto": {
-        "type": "object",
-        "properties": {
-          "isActive": {
-            "type": "boolean",
-            "description": "启用状态"
-          }
-        },
-        "required": [
-          "isActive"
-        ]
       }
     }
   }

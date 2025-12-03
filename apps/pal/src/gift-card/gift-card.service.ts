@@ -1,10 +1,16 @@
-import { Injectable, PreconditionFailedException } from "@nestjs/common";
+import {
+  forwardRef,
+  Inject,
+  Injectable,
+  PreconditionFailedException,
+} from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { BaseDeleteDto } from "@repo/shared-module/common/mongo/mongo.dto";
 import { isMongoId } from "class-validator";
 import { Model } from "mongoose";
 
 import { errCodes } from "src/common";
+import { GicGenRecordService } from "src/gic-gen-record";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { UserService } from "src/user";
 
@@ -41,6 +47,8 @@ export class GiftCardService {
     @InjectModel(GiftCard.name)
     private readonly giftCardModel: Model<GiftCardDocument>,
     private readonly userService: UserService,
+    @Inject(forwardRef(() => GicGenRecordService))
+    private readonly gicGenRecordService: GicGenRecordService,
   ) {}
 
   create(createDto: CreateGiftCardDto, expireAt: Date) {
@@ -94,8 +102,10 @@ export class GiftCardService {
     searchCriteria: string,
     updateDto: UpdateGiftCardDto,
   ): Promise<GiftCardDocument> {
+    let updated: GiftCardDocument | null = null;
+
     if (isMongoId(searchCriteria)) {
-      return this.giftCardModel
+      updated = await this.giftCardModel
         .findByIdAndUpdate(searchCriteria, updateDto, { new: true })
         .exec();
     } else {
@@ -103,12 +113,18 @@ export class GiftCardService {
       if (parts.length === 2) {
         const [prop, value] = parts;
         const query = { [prop as string]: value };
-        return this.giftCardModel
+        updated = await this.giftCardModel
           .findOneAndUpdate(query, updateDto, { new: true })
           .exec();
       }
     }
-    return null;
+
+    // 如果更新了 isActive 且有 genRecordId，同步更新禁用计数
+    if (updateDto.isActive !== undefined && updated?.genRecordId) {
+      await this.gicGenRecordService.syncInactiveCount(updated.genRecordId);
+    }
+
+    return updated;
   }
 
   async deleteByIdOrCode(searchCriteria: string, deleteDto: BaseDeleteDto) {

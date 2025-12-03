@@ -15,5 +15,6 @@ export function toGicGenRecord(gicGenRecord: BaseGicGenRecord): GicGenRecord {
     updateAt: gicGenRecord.updateAt,
     createBy: gicGenRecord.createBy,
     updateBy: gicGenRecord.updateBy,
+    inactiveCount: gicGenRecord.inactiveCount,
   };
 }

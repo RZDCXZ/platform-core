@@ -67,5 +67,19 @@ export class GicGenRecordService {
 
   async updateGicStatus(id: string, dto: UpdateGicStatusDto) {
     await this.giftCardModel.updateMany({ genRecordId: id }, { $set: dto });
+    await this.syncInactiveCount(id);
+  }
+
+  /**
+   * 同步更新禁用数量
+   */
+  async syncInactiveCount(genRecordId: string) {
+    const inactiveCount = await this.giftCardModel.countDocuments({
+      genRecordId,
+      isActive: false,
+    });
+    await this.gicGenRecordModel.findByIdAndUpdate(genRecordId, {
+      inactiveCount,
+    });
   }
 }

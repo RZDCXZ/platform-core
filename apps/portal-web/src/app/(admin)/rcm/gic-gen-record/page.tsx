@@ -10,7 +10,10 @@ import {
   listResourcePolicy,
   ResourcePolicyResourceType,
 } from "@/features";
-import { ListGicGenRecordsQuery } from "@/features/gic-gen-record";
+import {
+  type GicGenRecord,
+  ListGicGenRecordsQuery,
+} from "@/features/gic-gen-record";
 import { parsePaginationParams, parseTimeRange } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
@@ -18,7 +21,6 @@ import { SearchParamsType } from "@/types/search";
 import { listGicGenRecordsAction } from "./action";
 import { GicGenRecordSearchBar } from "./gic-gen-record-search";
 import { GicGenRecordTable } from "./gic-gen-record-table";
-import { GicGenRecordWithExpandInfo } from "./types";
 import { GicGenRecordProvider } from "./use-gic-gen-record";
 
 import type { Metadata } from "next";
@@ -79,7 +81,7 @@ export default async function GicGenRecordPage(props: {
   }
   const searchParams = await props.searchParams;
 
-  let gicGenRecords: GicGenRecordWithExpandInfo[];
+  let gicGenRecords: GicGenRecord[];
   let total: number;
 
   const [mfrRes, sellerRes] = await Promise.all(

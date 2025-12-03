@@ -4,55 +4,25 @@ import { revalidatePath } from "next/cache";
 
 import {
   createGicGenRecord,
+  GicGenRecord,
   listGicGenRecords,
   ListGicGenRecordsQuery,
   updateGicStatus,
   UpdateGicStatusDto,
 } from "@/features/gic-gen-record";
-import { listGiftCards } from "@/features/gift-card";
 import { makeAction } from "@/lib/action";
 import { convertDateToBatch } from "@/lib/date";
 import { permissions, routes } from "@/lib/route";
 import type { IResponsePaginated } from "@/types/actions";
 
 import { CreateGicGenRecordSchemaType } from "./schema";
-import { GicGenRecordWithExpandInfo } from "./types";
 
 export async function listGicGenRecordsAction(
   query: ListGicGenRecordsQuery,
-): Promise<IResponsePaginated<GicGenRecordWithExpandInfo>> {
+): Promise<IResponsePaginated<GicGenRecord>> {
   const gicGenRecordsResp = await listGicGenRecords(query);
-
-  // 批量查询每个生成记录的禁用数量
-  const records = gicGenRecordsResp.result || [];
-  const recordsWithDisabledCount = await Promise.all(
-    records.map(async (record): Promise<GicGenRecordWithExpandInfo> => {
-      if (!record.id) {
-        return {
-          ...record,
-          disabledCount: 0,
-        };
-      }
-      try {
-        const giftCardsRes = await listGiftCards({
-          genRecordId: record.id,
-          isActive: false,
-        });
-        return {
-          ...record,
-          disabledCount: giftCardsRes.total || 0,
-        };
-      } catch (error) {
-        console.error(error);
-        return {
-          ...record,
-          disabledCount: 0,
-        };
-      }
-    }),
-  );
   return {
-    result: recordsWithDisabledCount,
+    result: gicGenRecordsResp.result || [],
     total: gicGenRecordsResp.total || 0,
   };
 }
