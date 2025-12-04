@@ -56,6 +56,9 @@ export const settings = env({
   json: {
     limit: "200kb",
   },
+  log: {
+    level: "verbose,debug,log,warn,error",
+  },
   roles:
     "biz:user,biz:bubblepal-user,sys:root,sys:service,sys:pal-admin,sys:palgear-admin,sys:pms-admin," +
     "biz:bubblepal-csr,biz:work-report-admin,biz:work-report-viewer,biz:www-editor," +
@@ -83,5 +86,5 @@ export const settings = env({
     "pt:hvv.apc:admin,pt:hvv.apc:editor,pt:hvv.apc:viewer," +
     "pt:hvv.bm:admin,pt:hvv.bm:editor,pt:hvv.bm:viewer," +
     "pt:hvv.cf:admin,pt:hvv.cf:editor,pt:hvv.cf:viewer," +
-    "pt:hvv.rcm:admin,pt:hvv.rcm:editor,pt:hvv.rcm:viewer"
+    "pt:hvv.rcm:admin,pt:hvv.rcm:editor,pt:hvv.rcm:viewer",
 });
