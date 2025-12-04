@@ -9,6 +9,7 @@ import type {
   ExtendedUploadContextState,
   UploadContextOptions,
   UploadFileInfo,
+  InitialFileInfo,
 } from "@/components/uploader/types";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 
@@ -120,6 +121,20 @@ const useHook = (
     [uploady]
   );
 
+  // 包装 addFileAdvanced，添加文件格式校验
+  const addFileAdvanced = useCallback(
+    (fileData: string | InitialFileInfo, update = false) => {
+      const validateResult = fileValidator.validateBuiltin(fileData);
+      if (!validateResult.valid) {
+        const error = new Error(validateResult.error || "文件格式不支持");
+        error.name = "ValidationError";
+        throw error;
+      }
+      return fileManager.addFileAdvanced(fileData, update);
+    },
+    [fileManager, fileValidator]
+  );
+
   return {
     files: fileManager.files,
     uploading,
@@ -127,7 +142,7 @@ const useHook = (
     removeFile: fileManager.removeFile,
     retryUpload,
     getFileInfo: fileManager.getFileInfo,
-    addFileAdvanced: fileManager.addFileAdvanced,
+    addFileAdvanced: addFileAdvanced,
     showFileUploadForReplace,
   };
 };

@@ -26,7 +26,6 @@ export {
 
   // 文件类型处理函数
   checkFileTypeMatch,
-  checkFileMatchesAlias,
   convertAliasToAcceptString,
   normalizeAcceptType,
 } from "./types";

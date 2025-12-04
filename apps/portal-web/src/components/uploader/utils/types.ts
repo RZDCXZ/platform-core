@@ -5,7 +5,16 @@
  * 包含完整的文件类型映射表和类型判断辅助函数。
  */
 
-import { FileTypeAlias, AcceptType } from "@/components/uploader/types";
+import {
+  FileTypeAlias,
+  AcceptType,
+  InitialFileInfo,
+} from "@/components/uploader/types";
+import {
+  getFileNameFromUrl,
+  getMimeTypeFromFilename,
+  EXTENSION_TO_MIME_MAP,
+} from "@/lib/file";
 
 /**
  * 文件类型别名到 MIME 类型数组的映射
@@ -86,35 +95,42 @@ export const FILE_TYPE_ALIAS_TO_ACCEPT_MAP: Record<FileTypeAlias, string> = {
  * @param acceptType accept 类型字符串
  * @returns 是否匹配
  */
-export function checkFileTypeMatch(file: File, acceptType: string): boolean {
+export function checkFileTypeMatch(file: File | string | InitialFileInfo, acceptType: string): boolean {
+  let fileType = "";
+  let fileName = "";
+  if (file instanceof File) {
+    fileType = file.type;
+    fileName = file.name;
+  } else if (file instanceof Object) {
+    fileType = file.type || "";
+    fileName = file.name || "";
+  } else if (typeof file === "string") {
+    fileName = getFileNameFromUrl(file);
+    fileType = getMimeTypeFromFilename(fileName);
+  }
+
   // 通配符匹配（如 image/*）
   if (acceptType.endsWith("/*")) {
     const baseType = acceptType.slice(0, -2);
-    return file.type.startsWith(baseType);
+    return fileType.startsWith(baseType);
   }
 
   // 扩展名匹配（如 .jpg）
   if (acceptType.startsWith(".")) {
     const extension = acceptType.slice(1).toLowerCase();
-    return file.name.toLowerCase().endsWith(`.${extension}`);
+    if (fileName.toLowerCase().endsWith(`.${extension}`)) {
+      return true;
+    }
+    // 2. 检查 fileType（MIME 类型）是否对应该扩展名
+    const expectedMimeType = EXTENSION_TO_MIME_MAP[extension];
+    if (expectedMimeType && fileType === expectedMimeType) {
+      return true;
+    }
+    return false;
   }
 
   // 精确 MIME 类型匹配
-  return file.type === acceptType;
-}
-
-/**
- * 检查文件是否匹配文件类型别名
- * @param file 文件对象
- * @param alias 文件类型别名
- * @returns 是否匹配
- */
-export function checkFileMatchesAlias(
-  file: File,
-  alias: FileTypeAlias
-): boolean {
-  const aliasTypes = FILE_TYPE_ALIAS_MAP[alias];
-  return aliasTypes.some(type => checkFileTypeMatch(file, type));
+  return fileType === acceptType;
 }
 
 /**
