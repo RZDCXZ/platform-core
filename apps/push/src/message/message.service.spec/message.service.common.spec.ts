@@ -516,7 +516,10 @@ describe("MessageService - Common", () => {
       const result = await messageService.suggestTags(queryDto);
 
       // 期望结果：tag1最新(hour1), tag2、tag3其次(hour2)
-      expect(result).toEqual(["tag1", "tag2", "tag3"]);
+      // tag2 和 tag3 有相同的 lastUsedAt，所以顺序可能不稳定
+      expect(result).toHaveLength(3);
+      expect(result[0]).toBe("tag1"); // tag1 应该在第一位
+      expect(result.slice(1)).toEqual(expect.arrayContaining(["tag2", "tag3"]));
     });
 
     it("should filter by project and not return tags from other projects", async () => {

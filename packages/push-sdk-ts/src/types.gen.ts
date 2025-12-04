@@ -231,6 +231,10 @@ export type CreateMessageDto = {
      */
     tags?: Array<(string)>;
     /**
+     * 数字内容
+     */
+    digitalContents?: Array<MessageDigitalContent>;
+    /**
      * 收件人id集合，为空时给项目下所有的收件人发送消息
      */
     recipient?: Array<(string)>;
@@ -707,6 +711,10 @@ export type Message = {
      */
     tags?: Array<(string)>;
     /**
+     * 数字内容
+     */
+    digitalContents?: Array<MessageDigitalContent>;
+    /**
      * 收件人id集合，为空时给项目下所有的收件人发送消息
      */
     recipient?: Array<(string)>;
@@ -727,6 +735,19 @@ export type Message = {
      */
     jobId?: string;
 };
+
+export type MessageDigitalContent = {
+    type: MessageDigitalContentType;
+    /**
+     * 资源 ID
+     */
+    resource: string;
+};
+
+/**
+ * 资源类型
+ */
+export type MessageDigitalContentType = 'CHARACTOR' | 'CHAT_TOPIC';
 
 /**
  * 消息状态
@@ -1294,6 +1315,10 @@ export type UpdateMessageDto = {
      * 标签
      */
     tags?: Array<(string)>;
+    /**
+     * 数字内容
+     */
+    digitalContents?: Array<MessageDigitalContent>;
     /**
      * 收件人id集合，为空时给项目下所有的收件人发送消息
      */

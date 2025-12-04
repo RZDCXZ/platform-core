@@ -1,5 +1,5 @@
 {
-  "hash": "3ef196146243acb232fe5aa6951830003695b23d4a0859dca6432ab017ed45b7",
+  "hash": "6557be1cd91e8e0d256ad301edcccf39ba0efd9fbe9053b025a4a2147e24faae",
   "openapi": "3.0.0",
   "paths": {
     "/push/v1/hello": {
@@ -5997,6 +5997,30 @@
           "title"
         ]
       },
+      "MessageDigitalContentType": {
+        "type": "string",
+        "description": "资源类型",
+        "enum": [
+          "CHARACTOR",
+          "CHAT_TOPIC"
+        ]
+      },
+      "MessageDigitalContent": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/MessageDigitalContentType"
+          },
+          "resource": {
+            "type": "string",
+            "description": "资源 ID"
+          }
+        },
+        "required": [
+          "type",
+          "resource"
+        ]
+      },
       "CreateMessageDto": {
         "type": "object",
         "properties": {
@@ -6053,6 +6077,13 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "digitalContents": {
+            "description": "数字内容",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MessageDigitalContent"
             }
           },
           "recipient": {
@@ -6198,6 +6229,13 @@
               "type": "string"
             }
           },
+          "digitalContents": {
+            "description": "数字内容",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MessageDigitalContent"
+            }
+          },
           "recipient": {
             "description": "收件人id集合，为空时给项目下所有的收件人发送消息",
             "type": "array",
@@ -6294,6 +6332,13 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "digitalContents": {
+            "description": "数字内容",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MessageDigitalContent"
             }
           },
           "recipient": {
