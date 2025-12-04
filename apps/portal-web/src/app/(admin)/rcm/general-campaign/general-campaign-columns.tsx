@@ -103,7 +103,6 @@ export const useGeneralCampaignColumns = () => {
         id: "name",
         header: "促销名",
         meta: { fixed: "left", inlineEditing: true },
-        maxSize: 480,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="name"

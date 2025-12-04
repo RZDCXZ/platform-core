@@ -62,9 +62,9 @@ export function EditableCellTimeRangePicker({
       updateField(
         valueTransForm
           ? {
-              ...props,
-              value: valueTransForm(props.value),
-            }
+            ...props,
+            value: valueTransForm(props.value),
+          }
           : props,
       );
     },

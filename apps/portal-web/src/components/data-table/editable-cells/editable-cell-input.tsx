@@ -24,6 +24,7 @@ interface EditableCellInputProps extends EditableCellProps {
   onlyNumber?: boolean;
   fieldError?: string | null;
   className?: string;
+  maxWidth?: number;
 }
 
 export function EditableCellInput({
@@ -40,6 +41,7 @@ export function EditableCellInput({
   fieldError,
   className,
   disableEdit: disableEditProp,
+  maxWidth = 480,
 }: EditableCellInputProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
@@ -103,52 +105,56 @@ export function EditableCellInput({
   const { classNames, ...rest } = editorProps || {};
 
   const inputComponent = onlyNumber ? (
-    <NumberInput
-      {...rest}
-      classNames={{
-        wrapper: cn("w-full", classNames?.wrapper),
-        input: cn("", classNames?.input),
-      }}
-      onBlur={() => {
-        validateAndUpdate(value);
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") {
+    <div style={{ maxWidth: `${maxWidth}px` }}>
+      <NumberInput
+        {...rest}
+        classNames={{
+          wrapper: cn("w-full", classNames?.wrapper),
+          input: cn("", classNames?.input),
+        }}
+        onBlur={() => {
           validateAndUpdate(value);
-        }
-      }}
-      onChange={(val) => {
-        setValue(Number(val));
-      }}
-      ref={inputRef}
-      value={Number(value) as NumberInputProps["value"]}
-      // eslint-disable-next-line jsx-a11y/no-autofocus -- 自动聚焦
-      autoFocus
-    />
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            validateAndUpdate(value);
+          }
+        }}
+        onChange={(val) => {
+          setValue(Number(val));
+        }}
+        ref={inputRef}
+        value={Number(value) as NumberInputProps["value"]}
+        // eslint-disable-next-line jsx-a11y/no-autofocus -- 自动聚焦
+        autoFocus
+      />
+    </div>
   ) : (
-    <ControlledInput
-      {...rest}
-      classNames={{
-        wrapper: cn("w-full", classNames?.wrapper),
-        input: cn("", classNames?.input),
-      }}
-      onBlur={(e) => {
-        validateAndUpdate(e.target.value);
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") {
-          validateAndUpdate((e.target as HTMLInputElement).value);
-        }
-      }}
-      onChange={(e) => {
-        setValue(e.target.value);
-        // 用户输入时清除后端错误，确保前端校验可以正常工作
-        setLocalFieldError(null);
-      }}
-      value={value as ControlledInputProps["value"]}
-      // eslint-disable-next-line jsx-a11y/no-autofocus -- 自动聚焦
-      autoFocus
-    />
+    <div style={{ maxWidth: `${maxWidth}px` }}>
+      <ControlledInput
+        {...rest}
+        classNames={{
+          wrapper: cn("w-full", classNames?.wrapper),
+          input: cn("", classNames?.input),
+        }}
+        onBlur={(e) => {
+          validateAndUpdate(e.target.value);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            validateAndUpdate((e.target as HTMLInputElement).value);
+          }
+        }}
+        onChange={(e) => {
+          setValue(e.target.value);
+          // 用户输入时清除后端错误，确保前端校验可以正常工作
+          setLocalFieldError(null);
+        }}
+        value={value as ControlledInputProps["value"]}
+        // eslint-disable-next-line jsx-a11y/no-autofocus -- 自动聚焦
+        autoFocus
+      />
+    </div>
   );
 
   return (
@@ -162,6 +168,7 @@ export function EditableCellInput({
             !disableEdit && "hover:border-border hover:cursor-pointer",
             className,
           )}
+          style={{ maxWidth: `${maxWidth}px` }}
           onClick={() => {
             reset();
             setIsEditing(true);

@@ -31,7 +31,6 @@ export const useLabelColumns = () => {
       columnHelper.accessor("name", {
         id: "name",
         header: "Label名",
-        maxSize: 184,
         meta: { inlineEditing: true },
         cell: ({ cell, row, table }) => (
           <EditableCellInput
@@ -43,6 +42,7 @@ export const useLabelColumns = () => {
               handleUpdateLabel(row.original.id, columnId, value)
             }
             value={cell.getValue()}
+            maxWidth={184}
             editorProps={{
               classNames: {
                 input: "field-sizing-content",
@@ -56,7 +56,6 @@ export const useLabelColumns = () => {
         id: "description",
         header: "描述",
         meta: { inlineEditing: true },
-        maxSize: 190,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="description"
@@ -67,6 +66,7 @@ export const useLabelColumns = () => {
               handleUpdateLabel(row.original.id, columnId, value)
             }
             value={cell.getValue() || ""}
+            maxWidth={190}
             editorProps={{
               classNames: {
                 input: "field-sizing-content",

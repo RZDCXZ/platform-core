@@ -78,7 +78,6 @@ export const usePodcastColumns = () => {
       columnHelper.accessor("title", {
         id: "title",
         header: "播客标题",
-        maxSize: 480,
         meta: {
           fixed: "left",
           tabs: ["base-info", "tech-info", "config-info"],
@@ -221,6 +220,7 @@ export const usePodcastColumns = () => {
       columnHelper.accessor("settings", {
         id: "open-time",
         header: "开放时间",
+        size: 210,
         meta: { tabs: ["base-info"], inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellTimeRangePicker

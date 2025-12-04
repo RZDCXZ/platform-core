@@ -99,7 +99,6 @@ export const useAlbumColumns = ({
       columnHelper.accessor("title", {
         id: "title",
         header: "专辑名称",
-        maxSize: 480,
         meta: {
           fixed: "left",
           tabs: ["base-info", "config-info"],

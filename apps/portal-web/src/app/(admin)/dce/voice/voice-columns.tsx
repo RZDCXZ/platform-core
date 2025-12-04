@@ -78,7 +78,6 @@ export const useVoiceColumns = () => {
           tabs: ["base-info", "tech-info"],
           inlineEditing: true,
         },
-        maxSize: 480,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="name"
@@ -101,7 +100,6 @@ export const useVoiceColumns = () => {
         id: "voicer",
         header: "声音作者",
         meta: { tabs: ["base-info"], inlineEditing: true },
-        maxSize: 480,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="voicer"

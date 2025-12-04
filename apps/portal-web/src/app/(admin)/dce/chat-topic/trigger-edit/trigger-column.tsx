@@ -33,7 +33,6 @@ export const getTriggerEditColumns = ({
 }) => [
   columnHelper.accessor("name", {
     header: "触发器名称",
-    maxSize: 320,
     meta: { fixed: "left", inlineEditing: true },
     cell: ({ cell, row, table }) => (
       <EditableCellInput
@@ -43,6 +42,7 @@ export const getTriggerEditColumns = ({
         table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
+        maxWidth={320}
         editorProps={{
           classNames: {
             input: "field-sizing-content",
@@ -76,7 +76,6 @@ export const getTriggerEditColumns = ({
   }),
   columnHelper.accessor("key", {
     header: "*唯一 KEY",
-    maxSize: 320,
     meta: { inlineEditing: true },
     cell: ({ cell, row, table }) => (
       <EditableCellInput
@@ -86,6 +85,7 @@ export const getTriggerEditColumns = ({
         table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
+        maxWidth={320}
         editorProps={{
           classNames: {
             input: "field-sizing-content",
@@ -96,7 +96,6 @@ export const getTriggerEditColumns = ({
   }),
   columnHelper.accessor("description", {
     header: "触发器描述",
-    maxSize: 320,
     meta: { inlineEditing: true },
     cell: ({ cell, row, table }) => (
       <EditableCellInput
@@ -106,6 +105,7 @@ export const getTriggerEditColumns = ({
         table={table}
         updateField={handleUpdate}
         value={cell.getValue()}
+        maxWidth={320}
         editorProps={{
           classNames: {
             input: "field-sizing-content",

@@ -84,7 +84,6 @@ export const useStoreColumns = () => {
   return [
     columnHelper.accessor("name", {
       header: "店铺名",
-      maxSize: 480,
       meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput

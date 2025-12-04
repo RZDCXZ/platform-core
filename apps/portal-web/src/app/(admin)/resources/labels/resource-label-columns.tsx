@@ -116,7 +116,6 @@ export const useResourceLabelColumns = () => {
     }),
     columnHelper.accessor("name", {
       header: "标签名",
-      maxSize: 480,
       meta: { inlineEditing: true },
       cell: ({ row, table }) => (
         <EditableCellInput
@@ -156,7 +155,6 @@ export const useResourceLabelColumns = () => {
     }),
     columnHelper.accessor("description", {
       header: "标签描述",
-      maxSize: 480,
       meta: { inlineEditing: true },
       cell: ({ row, table }) => (
         <EditableCellInput

@@ -52,7 +52,6 @@ export const useResellerColumns = () => {
   return [
     columnHelper.accessor("name", {
       header: "经销商名",
-      maxSize: 480,
       meta: {
         fixed: "left",
         inlineEditing: true,
@@ -77,7 +76,6 @@ export const useResellerColumns = () => {
     }),
     columnHelper.accessor("description", {
       header: "描述",
-      maxSize: 480,
       meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput

@@ -107,8 +107,6 @@ export const useDeviceGiftCardColumns = () => {
       id: "code",
       header: "code",
       meta: { inlineEditing: true },
-      maxSize: 200,
-      size: 200,
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="code"
@@ -120,6 +118,7 @@ export const useDeviceGiftCardColumns = () => {
           fieldError={fieldErrors[`${row.index}-code`]}
           disableEdit={!!row.original.sn}
           className="font-mono"
+          maxWidth={200}
           editorProps={{
             classNames: {
               input: "field-sizing-content font-mono",
@@ -175,7 +174,7 @@ export const useDeviceGiftCardColumns = () => {
     columnHelper.accessor((row) => row.tags?.join(", ") || "", {
       id: "tags",
       header: "标签",
-      size: 480,
+      size: 400,
       meta: { inlineEditing: true },
       cell: ({ row, table }) => {
         const selectedValues = row.original.tags || [];

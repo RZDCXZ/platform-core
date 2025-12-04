@@ -50,7 +50,6 @@ export const useProductColumns = () => {
   return [
     columnHelper.accessor("name", {
       header: "产品名",
-      maxSize: 480,
       meta: {
         fixed: "left",
         inlineEditing: true,

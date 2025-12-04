@@ -105,7 +105,6 @@ export const useCharacterColumns = () => {
           ],
           inlineEditing: true,
         },
-        maxSize: 480,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="name"
@@ -319,7 +318,6 @@ export const useCharacterColumns = () => {
         id: "age",
         header: "角色年龄",
         meta: { tabs: ["base-info"], inlineEditing: true },
-        maxSize: 480,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="age"
@@ -343,7 +341,6 @@ export const useCharacterColumns = () => {
         id: "gender-string",
         header: "自定义性别",
         meta: { tabs: ["base-info"], inlineEditing: true },
-        maxSize: 120,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="genderString"
@@ -365,7 +362,6 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("ageString", {
         id: "age-string",
         header: "自定义年龄",
-        maxSize: 120,
         meta: { tabs: ["base-info"], inlineEditing: true },
         cell: ({ cell, row, table }) => (
           <EditableCellInput
@@ -443,7 +439,6 @@ export const useCharacterColumns = () => {
       columnHelper.accessor("keywords", {
         id: "keywords",
         header: "搜索关键字",
-        maxSize: 480,
         meta: { tabs: ["base-info"], inlineEditing: true },
         cell: ({ cell, row, table }) => (
           <EditableCellInput
