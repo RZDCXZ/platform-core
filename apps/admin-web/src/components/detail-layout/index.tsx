@@ -1,13 +1,13 @@
-import { DownOutlined } from '@ant-design/icons';
-import type { MenuProps } from 'antd';
-import { Avatar, Button, Descriptions, Dropdown, Popconfirm, Space, Typography } from 'antd';
-import { ItemType } from 'antd/es/menu/interface';
-import { isEmpty } from 'lodash';
-import React, { ReactNode, type JSX } from 'react';
-import { Outlet, useNavigate } from 'react-router-dom';
-import styled, { CSSProperties } from 'styled-components';
+import { DownOutlined } from "@ant-design/icons";
+import type { MenuProps } from "antd";
+import { Avatar, Button, Descriptions, Dropdown, Popconfirm, Space, Typography } from "antd";
+import { ItemType } from "antd/es/menu/interface";
+import { isEmpty } from "lodash";
+import React, { ReactNode, type JSX } from "react";
+import { Outlet, useNavigate } from "react-router-dom";
+import styled, { CSSProperties } from "styled-components";
 
-import { Nav } from '../nav';
+import { Nav } from "../nav";
 
 export interface LinkProps {
   url?: string;
@@ -48,13 +48,13 @@ interface DetailLayoutProps {
 }
 
 export const DeleteOperator = ({ func, disabled = false, isDeleted = false }: DeleteOperatorProps) => (
-  <Popconfirm title={isDeleted ? '是否确认恢复删除' : '是否确认删除'} onConfirm={func} okText="确定" cancelText="取消">
+  <Popconfirm title={isDeleted ? "是否确认恢复删除" : "是否确认删除"} onConfirm={func} okText="确定" cancelText="取消">
     <a
-      style={disabled ? { color: '#bfbfbf' } : { color: 'red' }}
+      style={disabled ? { color: "#bfbfbf" } : { color: "red" }}
       rel="noopener noreferrer"
       onClick={(e) => e.stopPropagation()}
     >
-      {isDeleted ? '恢复删除' : '删除'}
+      {isDeleted ? "恢复删除" : "删除"}
     </a>
   </Popconfirm>
 );
@@ -83,8 +83,8 @@ const DetailLayout: React.FC<DetailLayoutProps> = (props) => {
 
     return (
       <Descriptions
-        labelStyle={{ color: 'rgba(0,0,0,0.45)', marginRight: 4 }}
-        contentStyle={{ color: 'rgba(0,0,0,0.88)' }}
+        labelStyle={{ color: "rgba(0,0,0,0.45)", marginRight: 4 }}
+        contentStyle={{ color: "rgba(0,0,0,0.88)" }}
         size="small"
       >
         {time?.createAt && <Descriptions.Item label="创建时间">{time?.createAt}</Descriptions.Item>}
@@ -95,7 +95,7 @@ const DetailLayout: React.FC<DetailLayoutProps> = (props) => {
   };
 
   const renderLinks = () => {
-    const items: MenuProps['items'] = links?.map((link, index) => ({
+    const items: MenuProps["items"] = links?.map((link, index) => ({
       key: index,
       label: (
         <a
@@ -114,7 +114,7 @@ const DetailLayout: React.FC<DetailLayoutProps> = (props) => {
       <Dropdown menu={{ items }}>
         <Button>
           <Space>
-            {linkTitle || '链接'}
+            {linkTitle || "链接"}
             <DownOutlined />
           </Space>
         </Button>
@@ -123,7 +123,7 @@ const DetailLayout: React.FC<DetailLayoutProps> = (props) => {
   };
 
   const renderOperatorss = () => {
-    const items: MenuProps['items'] = operators?.map((operator, index) => ({
+    const items: MenuProps["items"] = operators?.map((operator, index) => ({
       key: index,
       label: operator.customOp ? (
         operator.customOp
@@ -144,7 +144,7 @@ const DetailLayout: React.FC<DetailLayoutProps> = (props) => {
       <Dropdown menu={{ items }}>
         <Button type="primary">
           <Space>
-            {operatorTitle || '操作'}
+            {operatorTitle || "操作"}
             <DownOutlined />
           </Space>
         </Button>
@@ -155,12 +155,12 @@ const DetailLayout: React.FC<DetailLayoutProps> = (props) => {
   return (
     <>
       <HeaderNavBox>
-        <div className="header-box" style={style}>
+        <div className="header-box" style={style as React.CSSProperties}>
           <Space align="start">
             {icon && (
               <Avatar
                 style={{
-                  backgroundColor: '#01bafb',
+                  backgroundColor: "#01bafb",
                   marginRight: 4,
                 }}
                 size={28}
@@ -175,7 +175,7 @@ const DetailLayout: React.FC<DetailLayoutProps> = (props) => {
                 }}
               >
                 {title.label}
-                {title.label && title.content && ': '}
+                {title.label && title.content && ": "}
                 {title.content}
               </Typography.Text>
               {renderDescription()}
@@ -192,7 +192,7 @@ const DetailLayout: React.FC<DetailLayoutProps> = (props) => {
           <Nav
             mode="horizontal"
             items={menuItems}
-            style={{ border: 'none', marginLeft: -16 }}
+            style={{ border: "none", marginLeft: -16 }}
             navreplace={props.menuNavReplace}
           />
         )}
