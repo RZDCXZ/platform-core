@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import type { DigitalContentInfo } from "@/features/push/message";
+
 // Schema for MessageBasicSection component fields
 export const messageBasicSchema = z.object({
   publish: z.boolean(),
@@ -76,3 +78,33 @@ export const validateBasicMessage = (
     }
   }
 };
+
+export const createDigitalContentSchema = z.object({
+  type: z.enum(["CHARACTOR", "CHAT_TOPIC"], {
+    errorMap: () => ({ message: "请选择数字内容类型" }),
+  }),
+  resource: z.string().min(1, "请选择数字内容"),
+});
+
+export const createCreateDigitalContentSchema = (
+  digitalContentInfos: DigitalContentInfo[] = [],
+) => {
+  return createDigitalContentSchema.superRefine((data, ctx) => {
+    // 检查是否与现有数字内容重复
+    const isDuplicate = digitalContentInfos.some(
+      (item) => item.type === data.type && item.resource === data.resource,
+    );
+
+    if (isDuplicate) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "该数字内容已存在",
+        path: ["resource"],
+      });
+    }
+  });
+};
+
+export type CreateDigitalContentSchemaType = z.infer<
+  typeof createDigitalContentSchema
+>;

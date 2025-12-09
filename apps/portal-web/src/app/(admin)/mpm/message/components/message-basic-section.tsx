@@ -9,11 +9,14 @@ import {
   useFormContext,
 } from "react-hook-form";
 
+import { CreateDigitalContentDialog } from "@/app/(admin)/mpm/message/components/create-digital-content-dialog";
 import { DigitalContentList } from "@/app/(admin)/mpm/message/components/digital-content-list";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormDatePicker } from "@/components/forms/date-picker";
 import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
+import { getCharacter } from "@/features/character/service";
+import { getChatTopic } from "@/features/chat-topics/service";
 import {
   recipientUiList,
   FormMessageTagSelect,
@@ -48,6 +51,7 @@ export function MessageBasicSection<
   const [digitalContentInfos, setDigitalContentInfos] = useState<DigitalContentInfo[]>(
     initialDigitalContentInfos || [],
   );
+  const [showCreateDigitalContentDialog, setShowCreateDigitalContentDialog] = useState(false);
 
   // 更新表单字段
   const updateFormDigitalContents = useCallback(
@@ -62,6 +66,34 @@ export function MessageBasicSection<
       });
     },
     [setValue],
+  );
+
+  // 创建数字内容
+  const handleCreateDigitalContent = useCallback(
+    async (data: { type: "CHARACTOR" | "CHAT_TOPIC"; resource: string }) => {
+      try {
+        const newInfo: DigitalContentInfo = {
+          type: data.type,
+          resource: data.resource,
+        };
+
+        // 获取详细信息
+        if (data.type === "CHARACTOR") {
+          newInfo.character = await getCharacter(data.resource);
+        } else if (data.type === "CHAT_TOPIC") {
+          newInfo.chatTopic = await getChatTopic(data.resource);
+        }
+
+        setDigitalContentInfos((prev) => {
+          const newInfos = [...prev, newInfo];
+          updateFormDigitalContents(newInfos);
+          return newInfos;
+        });
+      } catch (error) {
+        console.error(error);
+      }
+    },
+    [updateFormDigitalContents],
   );
 
   // 删除单个数字内容
@@ -194,7 +226,7 @@ export function MessageBasicSection<
           variant="outline"
           size="sm"
           className="w-fit gap-1.5 rounded bg-transparent"
-          onClick={() => { }}
+          onClick={() => setShowCreateDigitalContentDialog(true)}
         >
           <Plus className="size-4" />
           <span className="text-foreground text-xs font-medium">
@@ -202,6 +234,12 @@ export function MessageBasicSection<
           </span>
         </Button>
       </div>
+      <CreateDigitalContentDialog
+        open={showCreateDigitalContentDialog}
+        onOpenChange={setShowCreateDigitalContentDialog}
+        onConfirm={handleCreateDigitalContent}
+        digitalContentInfos={digitalContentInfos}
+      />
     </>
   );
 }
