@@ -164,7 +164,8 @@ export function EditableCellInput({
       ) : (
         <div
           className={cn(
-            "flex h-9 w-full items-center truncate rounded-lg border-[0.5px] border-transparent px-3 py-1",
+            "flex h-9 w-full items-center truncate rounded-lg border-[0.5px] border-transparent py-1",
+            onlyNumber ? "pl-3 pr-[29px]" : "px-3",
             !disableEdit && "hover:border-border hover:cursor-pointer",
             className,
           )}

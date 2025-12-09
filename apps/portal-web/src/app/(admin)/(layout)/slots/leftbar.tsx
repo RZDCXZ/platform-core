@@ -48,7 +48,7 @@ function Leftbar({ children, darkLogo, lightLogo }: LeftbarProps) {
 
   return (
     <Sidebar className="border-r-[0.5px]! border-[#2222220D]">
-      <SidebarHeader className="p-2!">
+      <SidebarHeader className="px-6">
         <Link
           className="flex h-12 items-center justify-start p-2 pl-0"
           href={routes.home.index.path}
@@ -56,8 +56,8 @@ function Leftbar({ children, darkLogo, lightLogo }: LeftbarProps) {
           <Logo
             darkLogo={darkLogo}
             lightLogo={lightLogo}
-            size={32}
-            className="w-24"
+            size={30}
+            className="w-[90px]"
           />
         </Link>
       </SidebarHeader>

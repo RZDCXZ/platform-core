@@ -1,7 +1,7 @@
 import { getBaseInfo, getPartnerByScope } from "@/app/action";
 import defaultAvatar from "@/assets/images/avatars/default-avatar.png";
 import darkLogo from "@/assets/images/logo/logo-blue.png";
-import lightLogo from "@/assets/images/logo/logo-light.png";
+import lightLogo from "@/assets/images/logo/logo.svg";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { ApplicationContextProvider } from "@/contexts/application";
 import { TopbarContextProvider } from "@/contexts/topbar";
