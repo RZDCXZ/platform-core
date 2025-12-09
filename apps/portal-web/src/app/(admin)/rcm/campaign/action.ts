@@ -27,8 +27,8 @@ export const listDeviceGiftCardByCampaignId = makeAction(
   async (campaignId: string) => {
     const res = await listDeviceGiftCards({
       campaignId,
-      _limit: 1,
-      _count: false,
+      limit: 1,
+      count: false,
     });
     return res;
   },
