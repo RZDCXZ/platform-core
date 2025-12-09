@@ -5,6 +5,7 @@ export const searchProductionSchema = z.object({
   sellerId: z.string().optional(),
   seriesId: z.string().optional(),
   sku: z.string().optional(),
+  title: z.string().optional(),
 });
 
 export type SearchProductionSchemaType = z.infer<typeof searchProductionSchema>;

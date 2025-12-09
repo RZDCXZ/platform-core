@@ -1,6 +1,8 @@
 "use client";
 
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
+import { FormInput } from "@/components/forms/input";
+import { searchFormInputClassName } from "@/components/forms/input/class";
 import { SearchForm } from "@/components/search-form";
 
 import { useProduction } from "./use-production";
@@ -69,6 +71,20 @@ function ProductionSearchBar() {
           placeholder="请选择"
           allowClear
           classNames="border-0 p-0 text-xs"
+        />
+      ),
+    },
+    {
+      label: "生产批次",
+      name: "title",
+      renderComponent: (
+        <FormInput
+          control={filterForm.control}
+          id="title"
+          name="title"
+          placeholder="请输入"
+          allowClear
+          classNames={searchFormInputClassName}
         />
       ),
     },

@@ -6,7 +6,7 @@ import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import { PageTitle } from "@/components/page-title";
 import {
   DeviceGenRecord,
-  listDeviceGenRecords,
+  toDeviceGenRecord,
 } from "@/features/device-gen-record";
 import { DeviceMfr } from "@/features/device-mfr";
 import { DeviceSeller } from "@/features/device-seller";
@@ -88,11 +88,13 @@ export default async function ProductPage(props: {
     const seriesIds = series.map((item) => item.id);
     const skus = products.map((item) => item.sku);
 
-    const deviceGenRecordsRes = await listDeviceGenRecords(
-      toQuery(searchParams, { mfrIds, sellerIds, seriesIds, skus }),
+    const resourcePoliciesRes = await listResourcePolicy(
+      toQuery(partner.id, searchParams, { mfrIds, sellerIds, seriesIds, skus }),
     );
-    const { result, total: _total } = deviceGenRecordsRes;
-    deviceGenRecords = result;
+    const { result, total: _total } = resourcePoliciesRes;
+    deviceGenRecords = result.map((item) =>
+      toDeviceGenRecord(item.deviceGenRecord as unknown as DeviceGenRecord),
+    );
     total = _total;
   }
 

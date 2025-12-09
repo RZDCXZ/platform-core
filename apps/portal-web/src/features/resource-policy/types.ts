@@ -1,11 +1,11 @@
 import type { Character } from "@haivivi/pal-sdk-ts-fetch";
 import type {
+  DeviceGenRecord,
+  DeviceMfr,
+  DeviceSeller,
   DeviceSeries,
   Product,
   Reseller,
-  DeviceSeller,
-  DeviceMfr,
-  DeviceGenRecord,
 } from "@haivivi/pms-sdk-ts-fetch";
 import type {
   CreateResourcePolicyDto,
@@ -30,6 +30,7 @@ type ListResourcePolicyQuery = Partial<
   limit?: number;
   offset?: number;
   title_like?: string;
+  title?: string;
   sort?:
     | "createAt"
     | "-createAt"
@@ -46,6 +47,7 @@ type ListResourcePolicyQuery = Partial<
   populate?: boolean;
   scopePopulate?: boolean;
   filters?: string;
+  mongoQuery?: string;
 };
 
 // 定义通用对象类型，表示从 SDK 返回的类型
