@@ -1,0 +1,153 @@
+import { Repeat } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+
+import { BatchCheckbox, BatchCheckboxItem } from "@/components/batch-executor";
+import { Character } from "@/features/character/types";
+import { useToast } from "@/hooks/use-toast";
+
+import {
+  characterSwitchVoiceAction,
+  listAllCharacters,
+} from "./action";
+
+interface CharacterSwitchVoiceProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+export function CharacterSwitchVoice({
+  open,
+  onOpenChange,
+}: CharacterSwitchVoiceProps) {
+  const toaster = useToast();
+
+  const [loading, setLoading] = useState(false);
+  const [allCharacters, setAllCharacters] = useState<Character[]>([]);
+  const [items, setItems] = useState<BatchCheckboxItem[]>([]);
+
+  /**
+   * 将角色数组转换为BatchCheckboxItem数组
+   */
+  const mapCharactersToItems = useCallback(
+    (characters: Character[]): BatchCheckboxItem[] => {
+      return characters.map((character) => ({
+        label: (
+          <>
+            {character.name}
+            {":"}
+            <span className="text-foreground/35">
+              {character.voice?.name ? character.voice.name : "--"}
+            </span>{" "}
+            <Repeat size={16} />
+            <span className="text-foreground/35">
+              {character.voiceBackup?.name ? (
+                <> {character.voiceBackup.name}</>
+              ) : (
+                <> --</>
+              )}
+            </span>
+          </>
+        ),
+        value: character.id,
+      }));
+    },
+    [],
+  );
+
+  /**
+   * 获取所有角色列表
+   */
+  const fetchAllItems = useCallback(async (): Promise<void> => {
+    setLoading(true);
+    try {
+      const characterData = await listAllCharacters({
+        limit: 1000,
+        sort: "-createAt",
+      });
+      //去除没有声音或者备用声音的角色
+      const characters: Character[] = (characterData.data?.result || []).filter(
+        (character) => Boolean(character.voice && character.voiceBackup),
+      );
+
+      setAllCharacters(characters);
+      setItems(mapCharactersToItems(characters));
+    } catch (error) {
+      console.error("获取 角色 列表失败", error);
+    }
+    setLoading(false);
+  }, [mapCharactersToItems]);
+
+  /**
+   * 执行切换声音操作
+   * @param item 执行项
+   * @param checkedOptions 当前选中的选项列表
+   * @returns
+   */
+  const handleExecute = async (
+    item: BatchCheckboxItem,
+    index: number,
+    checkedOptions: string[],
+  ) => {
+    if (checkedOptions.includes(item.value)) {
+      await characterSwitchVoiceAction(item.value);
+    }
+  };
+
+  /**
+   * 处理搜索操作
+   * @param keywords 搜索关键词
+   */
+  const handleSearch = useCallback(
+    (keywords: string) => {
+      if (!keywords.trim()) {
+        // 如果关键词为空,显示全部数据
+        setItems(mapCharactersToItems(allCharacters));
+        return;
+      }
+
+      // 本地过滤:在角色名称、当前声音名称中搜索
+      const filtered = allCharacters.filter((character) => {
+        const nameMatch = character.name
+          ?.toLowerCase()
+          .includes(keywords.toLowerCase());
+        const voiceMatch = character.voice?.name
+          ?.toLowerCase()
+          .includes(keywords.toLowerCase());
+
+        return nameMatch || voiceMatch;
+      });
+
+      setItems(mapCharactersToItems(filtered));
+    },
+    [allCharacters, mapCharactersToItems],
+  );
+
+  /**
+   * 初次加载时，获取数据
+   */
+  useEffect(() => {
+    if (open) {
+      fetchAllItems();
+    }
+  }, [fetchAllItems, open]);
+
+  return (
+    <BatchCheckbox
+      open={open}
+      onCancel={() => {
+        onOpenChange(false);
+      }}
+      onCompleted={() => {
+        toaster.success("切换声音成功");
+        onOpenChange(false);
+      }}
+      title="选择角色以切换声音"
+      placeholder="请输入角色名/当前声音名"
+      items={items}
+      execute={handleExecute}
+      loading={loading}
+      onSearch={handleSearch}
+      canCheckAll={true}
+    />
+  );
+}
