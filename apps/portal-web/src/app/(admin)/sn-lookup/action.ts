@@ -183,7 +183,7 @@ export const getAllCardInfo = makeAction(
     const deviceGiftCard = (
       await listDeviceGiftCards({
         sn,
-        _limit: 1000,
+        limit: 1000,
       }).catch(() => ({}) as IResponsePaginated<DeviceGiftCard>)
     ).result;
 
@@ -511,7 +511,7 @@ export const getAccountCardsInfo = makeAction(
     const deviceGiftCard = (
       await listDeviceGiftCards({
         uid: user.id,
-        _limit: 1000,
+        limit: 1000,
       }).catch(() => ({}) as IResponsePaginated<DeviceGiftCard>)
     ).result;
 
