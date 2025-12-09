@@ -61,9 +61,9 @@ export function DgcGenRecordTable() {
           api={listDeviceGiftCards}
           args={{ genRecordId: exportData.id }}
           columns={exportColumns}
-          filename={`BubblePal设备礼品卡${dayjs(exportData.createAt).format("YYYY-MM-DD")}.xlsx`}
+          filename={`设备礼品卡批量生成${dayjs(exportData.createAt).format("YYYY-MM-DD")}.xlsx`}
           onClose={handleCloseExport}
-          title="BubblePal设备礼品卡导出"
+          title="设备礼品卡批量生成导出"
         />
       )}
     </>

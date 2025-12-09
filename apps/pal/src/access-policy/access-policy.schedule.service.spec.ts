@@ -246,6 +246,14 @@ describe("AccessPolicyScheduleService", () => {
           provide: getModelToken(Album.name),
           useValue: albumModule,
         },
+        {
+          provide: "REDIS_CLIENT",
+          useValue: {
+            set: jest.fn(),
+            get: jest.fn(),
+            del: jest.fn(),
+          },
+        },
       ],
     }).compile();
 

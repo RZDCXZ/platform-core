@@ -143,4 +143,11 @@ export const settings = env({
   deviceLogBackup: {
     maxRetryCount: 5, // 设备日志备份最大重试次数
   },
+  accessPolicyCache: {
+    enabled: false,
+    cacheKeys: {
+      character: "ACP:CHARACTER:", // 权限缓存键前缀
+      playlistAlbum: "PLAYLIST_ALBUM:", // 播放列表专辑缓存键前缀
+    }
+  }
 });

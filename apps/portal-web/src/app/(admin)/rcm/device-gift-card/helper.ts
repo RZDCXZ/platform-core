@@ -12,9 +12,9 @@ export const toQuery = (searchParams: SearchParamsType): ListDeviceGiftCardsQuer
   );
   return {
     ...searchParams,
-    _offset: offset,
-    _limit: limit,
-    _sort: "-createAt",
+    offset: offset,
+    limit: limit,
+    sort: "-createAt",
     ...timeParams,
     ...restParams,
   };

@@ -9,6 +9,7 @@ import { CharacterModule } from "src/character";
 import { ChatTopicModule } from "src/chat-topic";
 import { CRON_ACCESS_POLICY_SYNC } from "src/config/constants";
 import { PodcastModule } from "src/podcast";
+import { RedisModule } from "src/redis";
 import {
   UserFigurineToken,
   UserFigurineTokenModule,
@@ -50,6 +51,7 @@ import {
       name: CRON_ACCESS_POLICY_SYNC,
     }),
     forwardRef(() => UserFigurineTokenModule),
+    RedisModule,
   ],
   controllers: [AccessPolicyController],
   providers: [

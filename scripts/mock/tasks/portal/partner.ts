@@ -35,6 +35,7 @@ export const cookPartner = async (count: number = 100) => {
       loginEmailDomain: "haivivi.cn",
       acl: {
         roles,
+        namespaces: ["haivivi.cn"],
       },
     },
     {
@@ -43,6 +44,7 @@ export const cookPartner = async (count: number = 100) => {
       loginEmailDomain: "amber.com",
       acl: {
         roles,
+        namespaces: ["amber"],
       },
     },
     {
@@ -51,6 +53,7 @@ export const cookPartner = async (count: number = 100) => {
       loginEmailDomain: "tylor.com",
       acl: {
         roles,
+        namespaces: ["tylor"],
       },
     },
     {
@@ -59,6 +62,7 @@ export const cookPartner = async (count: number = 100) => {
       loginEmailDomain: "ashods.com",
       acl: {
         roles,
+        namespaces: ["ashods"],
       },
     },
     {
@@ -67,6 +71,7 @@ export const cookPartner = async (count: number = 100) => {
       loginEmailDomain: "why.com",
       acl: {
         roles,
+        namespaces: ["why"],
       },
     },
     {
@@ -75,6 +80,7 @@ export const cookPartner = async (count: number = 100) => {
       loginEmailDomain: "zhaohong.com",
       acl: {
         roles,
+        namespaces: ["zhaohong"],
       },
     },
     {
@@ -83,6 +89,7 @@ export const cookPartner = async (count: number = 100) => {
       loginEmailDomain: "johnyin415.com",
       acl: {
         roles,
+        namespaces: ["johnyin415"],
       },
     },
     {
@@ -91,6 +98,7 @@ export const cookPartner = async (count: number = 100) => {
       loginEmailDomain: "orenna.com",
       acl: {
         roles,
+        namespaces: ["orenna"],
       },
     },
     {
@@ -99,6 +107,7 @@ export const cookPartner = async (count: number = 100) => {
       loginEmailDomain: "yxr.com",
       acl: {
         roles,
+        namespaces: ["yxr"],
       },
     },
   ];

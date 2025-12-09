@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
+import { RedisModule } from "src/redis";
 import { UserModule } from "src/user";
 
 import { Playlist, PlaylistSchema } from "./entities/playlist.entity";
@@ -16,6 +17,7 @@ import { PlaylistService } from "./playlist.service";
       },
     ]),
     UserModule,
+    RedisModule,
   ],
   controllers: [PlaylistController],
   providers: [PlaylistService],

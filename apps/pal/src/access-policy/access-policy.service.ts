@@ -10,6 +10,7 @@ import {
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { isObjectIdOrHexString, Model } from "mongoose";
+import { RedisClientType } from "redis";
 
 import { AlbumService } from "src/album";
 import { AudioTrackService } from "src/audio-track";
@@ -139,6 +140,7 @@ export class AccessPolicyService {
     private readonly audioTrackService: AudioTrackService,
     @Inject(forwardRef(() => AlbumService))
     private readonly albumService: AlbumService,
+    @Inject("REDIS_CLIENT") private readonly redisClient: RedisClientType
   ) {}
 
   async checkScope(scope: string, scopeLevel: ScopeLevel) {
@@ -497,6 +499,22 @@ export class AccessPolicyService {
     return result;
   }
 
+  private async setAccessPolicyCache(accessPolicy: AccessPolicyDocument) {
+    const isSupportedScopeLevel = accessPolicy.scopeLevel === ScopeLevel.CHARACTER;
+    const supportedResourceTypes = [
+      ResourceType.ALBUM,
+      ResourceType.CHAT_TOPIC,
+      ResourceType.PODCAST,
+      ResourceType.VOICE,
+    ];
+    const isSupportedResourceType = supportedResourceTypes.includes(accessPolicy.resourceType);
+
+    if (settings.accessPolicyCache.enabled && isSupportedScopeLevel && isSupportedResourceType) {
+      const cacheKey = `${settings.accessPolicyCache.cacheKeys.character}${accessPolicy.scope}`;
+      await this.redisClient.del(cacheKey);
+    }
+  }
+
   async create(createDto: CreateAccessPolicyDto): Promise<AccessPolicyResult> {
     const [resourceInfo] = await Promise.all([
       this.checkResource(createDto.resourceType, createDto.resource),
@@ -523,6 +541,7 @@ export class AccessPolicyService {
     });
 
     const savedAccessPolicy = await createdAccessPolicy.save();
+    await this.setAccessPolicyCache(savedAccessPolicy);
     return this.buildAccessPolicyResult(
       savedAccessPolicy,
       resourceInfo.resource,
@@ -677,8 +696,7 @@ export class AccessPolicyService {
     if (updateDto.title === "") {
       updateDto.title = resourceName;
     }
-
-    return this.accessPolicyModel
+    const updatedAccessPolicy = await this.accessPolicyModel
       .findByIdAndUpdate(
         id,
         {
@@ -688,6 +706,8 @@ export class AccessPolicyService {
         { new: true },
       )
       .exec();
+    await this.setAccessPolicyCache(updatedAccessPolicy);
+    return updatedAccessPolicy;
   }
 
   delete(id: string) {
@@ -707,7 +727,7 @@ export class AccessPolicyService {
     resourceType: ResourceType,
     resource: string,
   ): Promise<void> {
-    await this.accessPolicyModel
+    const deleted = await this.accessPolicyModel
       .deleteOne({
         scopeLevel,
         scope,
@@ -715,6 +735,15 @@ export class AccessPolicyService {
         resource,
       })
       .exec();
+    if (deleted.deletedCount > 0) {
+      const dummyAccessPolicy = new this.accessPolicyModel({
+        scopeLevel,
+        scope,
+        resourceType,
+        resource,
+      });
+      await this.setAccessPolicyCache(dummyAccessPolicy);
+    }
   }
 
   async sync(id: string) {

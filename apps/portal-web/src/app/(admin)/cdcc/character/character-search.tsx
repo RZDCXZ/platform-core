@@ -33,20 +33,6 @@ function CharacterSearchBar() {
       ),
     },
     {
-      label: "角色 ID",
-      name: "id",
-      renderComponent: (
-        <FormInput
-          control={filterForm.control}
-          id="id"
-          name="id"
-          placeholder="角色 ID"
-          allowClear
-          classNames={searchFormInputClassName}
-        />
-      ),
-    },
-    {
       label: "角色系列",
       name: "series",
       renderComponent: (
@@ -55,6 +41,48 @@ function CharacterSearchBar() {
           id="series"
           name="series"
           placeholder="角色系列"
+          allowClear
+          classNames={searchFormInputClassName}
+        />
+      ),
+    },
+    {
+      label: "角色标签",
+      name: "tags",
+      renderComponent: (
+        <FormTagSelect
+          control={filterForm.control}
+          multiple
+          searchAble
+          name="tagIds"
+          placeholder="标签"
+          allowClear
+          classNames="border-0 p-0 text-xs"
+        />
+      ),
+    },
+    {
+      label: "创作者名称",
+      name: "designerName",
+      renderComponent: (
+        <FormInput
+          control={filterForm.control}
+          name="designerName"
+          placeholder="创作者名称"
+          allowClear
+          classNames={searchFormInputClassName}
+        />
+      ),
+    },
+    {
+      label: "角色 ID",
+      name: "id",
+      renderComponent: (
+        <FormInput
+          control={filterForm.control}
+          id="id"
+          name="id"
+          placeholder="角色 ID"
           allowClear
           classNames={searchFormInputClassName}
         />
@@ -84,34 +112,6 @@ function CharacterSearchBar() {
           placeholder="角色性别"
           allowClear
           classNames="border-0 p-0 text-xs"
-        />
-      ),
-    },
-    {
-      label: "角色标签",
-      name: "tags",
-      renderComponent: (
-        <FormTagSelect
-          control={filterForm.control}
-          multiple
-          searchAble
-          name="tagIds"
-          placeholder="标签"
-          allowClear
-          classNames="border-0 p-0 text-xs"
-        />
-      ),
-    },
-    {
-      label: "创作者名称",
-      name: "designerName",
-      renderComponent: (
-        <FormInput
-          control={filterForm.control}
-          name="designerName"
-          placeholder="创作者名称"
-          allowClear
-          classNames={searchFormInputClassName}
         />
       ),
     },

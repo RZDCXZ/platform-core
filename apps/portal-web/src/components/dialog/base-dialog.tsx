@@ -29,7 +29,7 @@ interface BaseDialogProps {
   /**
    * 对话框标题
    */
-  title: string;
+  title: string | ReactNode;
   /**
    * 对话框内容
    */

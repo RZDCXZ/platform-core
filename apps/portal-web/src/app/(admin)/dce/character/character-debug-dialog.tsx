@@ -1,9 +1,12 @@
 "use client";
 
-import { Loader2, PackageOpen } from "lucide-react";
+import { copyToClipboard } from "@repo/ts-utils/copy";
+import { Copy, PackageOpen } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { BaseDialog } from "@/components/dialog/base-dialog";
+import { Spin } from "@/components/loading";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { Character } from "@/features/character";
 import { useToast } from "@/hooks/use-toast";
 
@@ -53,28 +56,47 @@ export function CharacterDebugDialog() {
     <BaseDialog
       open={showDebugDialog}
       onOpenChange={handleOpenChange}
-      title="调试信息"
+      title={
+        <div className="flex items-center gap-2">
+          <div>调试信息</div>
+          { character && (
+            <Tooltip>
+              <TooltipTrigger>
+                <Copy
+                  className="text-[#2962FF] cursor-pointer"
+                  onClick={() => {
+                      copyToClipboard(
+                        JSON.stringify(character, null, 2),
+                      );
+                      toaster.success("复制成功");
+                  }}
+                  size={14}
+                />
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>复制</p>
+              </TooltipContent>
+            </Tooltip>
+          )}
+        </div>
+      }
       classNames={{
         title: "text-lg",
         content: "w-[800px] !max-w-none",
       }}
     >
-      {loading ? (
-        <div className="text-foreground/60 gap-4.5 min-h-50 flex flex-col items-center justify-center">
-          <Loader2 size={24} className="animate-spin" />
-          <span>加载中...</span>
-        </div>
-      ) : character ? (
-        <pre className="whitespace-pre-wrap break-words font-mono">
-          {JSON.stringify(character, null, 2)}
-        </pre>
-      ) : (
-        <div className="text-foreground/60 gap-4.5 min-h-50 flex flex-col items-center justify-center">
-          <PackageOpen size={24} />
-          暂无数据
-        </div>
-      )}
-
+      <Spin spinning={loading}>
+        {character ? (
+          <pre className="whitespace-pre-wrap break-words font-mono">
+            {JSON.stringify(character, null, 2)}
+          </pre>
+        ) : (
+          <div className="text-foreground/60 gap-4.5 min-h-50 flex flex-col items-center justify-center">
+            <PackageOpen size={24} />
+            暂无数据
+          </div>
+        )}
+      </Spin>
     </BaseDialog>
   );
 }
