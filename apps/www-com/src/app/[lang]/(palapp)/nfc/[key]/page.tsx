@@ -26,7 +26,7 @@ export default async function NFCPage(props: NFCPageProps) {
 
   const res = await getTrigger(key);
   if (!res?.data.websiteSettings) {
-    return redirect("/");
+    return redirect("/application");
   }
   const {
     websiteSettings: { h201, redirectTo, type },
@@ -36,11 +36,11 @@ export default async function NFCPage(props: NFCPageProps) {
     if (redirectTo) {
       return redirect(redirectTo);
     }
-    return redirect("/");
+    return redirect("/application");
   }
 
   if (!h201) {
-    return redirect("/");
+    return redirect("/application");
   }
 
   const { buyLink, character, signature, audioUrl } = h201;
@@ -76,7 +76,7 @@ export default async function NFCPage(props: NFCPageProps) {
       <AudioProvider>
         <div className="flex h-full w-full min-w-[320px] flex-col items-center gap-10 overflow-y-auto">
           <NFCHeader />
-          <div className="[@media(min-aspect-ratio:430/816)]:pb-32 pt-18 pb-38 flex w-full flex-1 items-center justify-center">
+          <div className="pt-18 pb-38 flex w-full flex-1 items-center justify-center [@media(min-aspect-ratio:430/816)]:pb-32">
             <NFCContent
               character={character}
               signature={signature}
