@@ -38,20 +38,6 @@ function CharacterSearchBar() {
       ),
     },
     {
-      label: "角色性别",
-      name: "gender",
-      renderComponent: (
-        <FormCombobox
-          control={filterForm.control}
-          name="gender"
-          options={genderOptions}
-          placeholder="请选择"
-          allowClear
-          classNames="border-0 p-0 text-xs"
-        />
-      ),
-    },
-    {
       label: "标签",
       name: "tagIds",
       renderComponent: (
@@ -68,16 +54,17 @@ function CharacterSearchBar() {
       ),
     },
     {
-      label: "声音资源",
-      name: "voiceId",
+      label: "Label",
+      name: "labelIds",
       renderComponent: (
         <FormCombobox
           control={filterForm.control}
-          name="voiceId"
-          options={voiceOptions}
-          placeholder="请选择"
-          allowClear
+          name="labelIds"
+          options={labelOptions}
+          multiple
           searchAble
+          placeholder="请选择 Label"
+          allowClear
           classNames="border-0 p-0 text-xs"
         />
       ),
@@ -98,16 +85,29 @@ function CharacterSearchBar() {
       ),
     },
     {
-      label: "Label",
-      name: "labelIds",
+      label: "声音资源",
+      name: "voiceId",
       renderComponent: (
         <FormCombobox
           control={filterForm.control}
-          name="labelIds"
-          options={labelOptions}
-          multiple
+          name="voiceId"
+          options={voiceOptions}
+          placeholder="请选择"
+          allowClear
           searchAble
-          placeholder="请选择 Label"
+          classNames="border-0 p-0 text-xs"
+        />
+      ),
+    },
+    {
+      label: "角色性别",
+      name: "gender",
+      renderComponent: (
+        <FormCombobox
+          control={filterForm.control}
+          name="gender"
+          options={genderOptions}
+          placeholder="请选择"
           allowClear
           classNames="border-0 p-0 text-xs"
         />
