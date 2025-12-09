@@ -49,7 +49,7 @@ function CharacterCard({
               {virtualDeviceWithChar.child?.name ? "有" : "--"}
             </DescriptionItem>
             <DescriptionItem label="声音">
-              {virtualDeviceWithChar.character?.voice?.voicer || "--"}
+              {virtualDeviceWithChar.character?.voice?.name || "--"}
             </DescriptionItem>
             <DescriptionItem label="预设提示词">
               { }
