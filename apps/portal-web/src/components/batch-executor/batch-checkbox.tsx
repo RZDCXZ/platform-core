@@ -5,7 +5,7 @@ import { Check, Loader2, Search, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { ControlledInput } from "@/components/forms/input";
-import { Loading } from "@/components/loading";
+import { Spin } from "@/components/loading";
 import { BaseSheet } from "@/components/sheet";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -169,7 +169,7 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
       title={title}
       contentClassName="pb-0"
     >
-      <div className="flex h-full flex-col text-sm">
+      <Spin spinning={loading || processing} className="flex h-full flex-col text-sm">
         <div className="mt-5 px-4">
           <ControlledInput
             onChange={handleChange}
@@ -211,9 +211,6 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
         )}
 
         <div className="relative mb-5 h-full grow overflow-y-auto px-4 pt-6">
-          {(loading || processing) && (
-            <Loading className="bg-background/60 absolute inset-0 z-50 flex items-center justify-center" />
-          )}
           {multiple ? (
             <div className="flex flex-col gap-6">
               {items.map((item) => (
@@ -338,7 +335,7 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
             </Button>
           </div>
         </SheetFooter>
-      </div>
+      </Spin>
     </BaseSheet>
   );
 }

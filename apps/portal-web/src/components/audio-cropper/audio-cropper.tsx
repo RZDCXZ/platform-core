@@ -10,7 +10,7 @@ import Regions, {
   type Region,
 } from "wavesurfer.js/dist/plugins/regions.esm.js";
 
-import { Loading } from "@/components/loading";
+import { Spin } from "@/components/loading";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -314,12 +314,10 @@ export function AudioCropper({
   };
 
   return (
-    <div className={cn("w-full text-center", className)}>
+    <Spin spinning={isLoading} className={cn("w-full text-center", className)}>
       <div className="flex w-full items-center">
         <div className="relative min-w-0 flex-1">
-          {isLoading ? (
-            <Loading />
-          ) : error ? (
+          {error ? (
             <div className="text-sm text-red-500">{error}</div>
           ) : null}
           <div
@@ -371,6 +369,6 @@ export function AudioCropper({
           </Button>
         ) : null}
       </div>
-    </div>
+    </Spin>
   );
 }
