@@ -38,22 +38,6 @@ function CharacterSearchBar() {
       ),
     },
     {
-      label: "标签",
-      name: "tagIds",
-      renderComponent: (
-        <FormCombobox
-          control={filterForm.control}
-          multiple
-          name="tagIds"
-          options={tagOptions}
-          searchAble
-          placeholder="请选择"
-          allowClear
-          classNames="border-0 p-0 text-xs"
-        />
-      ),
-    },
-    {
       label: "Label",
       name: "labelIds",
       renderComponent: (
@@ -95,6 +79,22 @@ function CharacterSearchBar() {
           placeholder="请选择"
           allowClear
           searchAble
+          classNames="border-0 p-0 text-xs"
+        />
+      ),
+    },
+    {
+      label: "标签",
+      name: "tagIds",
+      renderComponent: (
+        <FormCombobox
+          control={filterForm.control}
+          multiple
+          name="tagIds"
+          options={tagOptions}
+          searchAble
+          placeholder="请选择"
+          allowClear
           classNames="border-0 p-0 text-xs"
         />
       ),
