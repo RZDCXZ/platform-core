@@ -270,3 +270,12 @@ export async function characterSwitchTunedLlm(id: string): Promise<void> {
   });
   return res.data;
 }
+
+export async function characterSwitchVoice(id: string): Promise<void> {
+  const res = await pal.switchVoice({
+    path: {
+      characterId: id,
+    },
+  });
+  return res.data;
+}

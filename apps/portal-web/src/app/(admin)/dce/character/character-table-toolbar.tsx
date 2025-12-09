@@ -12,6 +12,7 @@ import { type Character } from "@/features/character";
 import { permissions } from "@/lib/route";
 
 import { CharacterSwitchTunedLLM } from "./character-switch-tunedllm";
+import { CharacterSwitchVoice } from "./character-switch-voice.tsx";
 import { CharacterTab } from "./character-tab";
 import { CreateCharacterModal } from "./create-character";
 interface CharacterTableToolbarProps {
@@ -25,7 +26,8 @@ export function CharacterTableToolbar({
   const router = useRouter();
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showLabelDialog, setShowLabelDialog] = useState(false);
-  const [showSwitchDrawer, setShowSwitchDrawer] = useState(false);
+  const [showSwitchModelDrawer, setShowSwitchModelDrawer] = useState(false);
+  const [showSwitchVoiceDrawer, setShowSwitchVoiceDrawer] = useState(false);
 
   const handleLabelDialogChange = (open: boolean) => {
     setShowLabelDialog(open);
@@ -64,12 +66,24 @@ export function CharacterTableToolbar({
           <Button
             className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
             onClick={() => {
-              setShowSwitchDrawer(true);
+              setShowSwitchModelDrawer(true);
             }}
             variant="outline"
           >
             <Repeat size={16} />
             切换模型
+          </Button>
+        </PermissionGuard>
+        <PermissionGuard requiredPermissions={[permissions.dce.switch]}>
+          <Button
+            className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+            onClick={() => {
+              setShowSwitchVoiceDrawer(true);
+            }}
+            variant="outline"
+          >
+            <Repeat size={16} />
+            切换声音
           </Button>
         </PermissionGuard>
         <div className="ml-auto">{pagination}</div>
@@ -88,8 +102,13 @@ export function CharacterTableToolbar({
       />
 
       <CharacterSwitchTunedLLM
-        open={showSwitchDrawer}
-        onOpenChange={setShowSwitchDrawer}
+        open={showSwitchModelDrawer}
+        onOpenChange={setShowSwitchModelDrawer}
+      />
+
+      <CharacterSwitchVoice
+        open={showSwitchVoiceDrawer}
+        onOpenChange={setShowSwitchVoiceDrawer}
       />
     </div>
   );

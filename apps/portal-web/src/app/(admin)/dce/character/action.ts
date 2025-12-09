@@ -17,6 +17,7 @@ import type {
 } from "@/features/character";
 import {
   characterSwitchTunedLlm,
+  characterSwitchVoice,
   createCharacter,
   deleteCharacter,
   getCharacterRaw,
@@ -603,6 +604,24 @@ export const getCharacterDebugInfoAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.dce.view],
+    },
+  },
+);
+
+/**
+ * 角色切换声音
+ * @param id
+ * @returns Promise 结果
+ */
+export const characterSwitchVoiceAction = makeAction(
+  async (id: string) => {
+    await characterSwitchVoice(id);
+    revalidatePath(routes.apps.dce.character.index.path);
+    return { success: true };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dce.switch],
     },
   },
 );
