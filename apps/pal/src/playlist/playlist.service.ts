@@ -1,7 +1,9 @@
-import { Injectable } from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
+import { RedisClientType } from "redis";
 
+import { settings } from "src/config";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { UserService } from "src/user";
 
@@ -16,7 +18,15 @@ export class PlaylistService {
     @InjectModel(Playlist.name)
     private readonly playlistModel: Model<PlaylistDocument>,
     private readonly userService: UserService,
+    @Inject("REDIS_CLIENT") private readonly redisClient: RedisClientType
   ) {}
+
+  private async setAccessPolicyCache(playlist: PlaylistDocument) {
+    if (settings.accessPolicyCache.enabled) {
+      const cacheKey = `${settings.accessPolicyCache.cacheKeys.playlistAlbum}${playlist.id}`;
+      await this.redisClient.set(cacheKey, playlist.album.id);
+    }
+  }
 
   async create(createDto: CreatePlaylistDto) {
     try {
@@ -27,9 +37,10 @@ export class PlaylistService {
         error,
       );
     }
-    const created = new this.playlistModel(createDto);
-
-    return created.save();
+    const toBeCreated = new this.playlistModel(createDto);
+    const created = await toBeCreated.save();
+    await this.setAccessPolicyCache(created);
+    return created;
   }
 
   count(query: ListPlaylistQuery): Promise<number> {
@@ -63,12 +74,20 @@ export class PlaylistService {
         error,
       );
     }
-    return this.playlistModel
+    const updated = await this.playlistModel
       .findByIdAndUpdate(id, updateDto, { new: true })
       .exec();
+    if (updated) {
+      await this.setAccessPolicyCache(updated);
+    }
+    return updated;
   }
 
-  delete(id: string) {
-    return this.playlistModel.findByIdAndDelete(id).exec();
+  async delete(id: string) {
+    const deleted = await this.playlistModel.findByIdAndDelete(id).exec();
+    if (deleted) {
+      await this.setAccessPolicyCache(deleted);
+    }
+    return deleted;
   }
 }

@@ -79,6 +79,10 @@ describe("PlaylistService", () => {
           provide: getModelToken(Playlist.name),
           useValue: playlistModel,
         },
+        {
+          provide: "REDIS_CLIENT",
+          useValue: {},
+        },
         AlbumService,
         {
           provide: getModelToken(Album.name),

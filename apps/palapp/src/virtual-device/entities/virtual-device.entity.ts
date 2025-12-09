@@ -215,6 +215,9 @@ export class PalAppChatSettings extends ChatSettingsDoc {
       chatSettings.autoUpdateSpeakerInfo;
     palAppChatSettings.babblingMode = chatSettings.babblingMode;
     palAppChatSettings.useDoubaoRealtime = chatSettings.useDoubaoRealtime;
+    palAppChatSettings.customWakeUpWords = chatSettings.customWakeUpWords;
+    palAppChatSettings.customSleepWords = chatSettings.customSleepWords;
+    palAppChatSettings.shakeSensitivityLevel = chatSettings.shakeSensitivityLevel;
     return removeUndefinedProperties(palAppChatSettings);
   }
 }

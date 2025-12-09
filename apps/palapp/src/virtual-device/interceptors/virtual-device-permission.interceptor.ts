@@ -408,9 +408,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
     }
 
     // 异步设置缓存，不等待结果
-    this.redis.set(cacheKey, JSON.stringify(permissions), {
-      EX: settings.virtualDeviceCheck.cacheTtl,
-    }).catch(error => {
+    this.redis.set(cacheKey, JSON.stringify(permissions)).catch(error => {
       console.warn(`设置权限缓存失败 (${cacheKey}):`, error);
     });
   }
@@ -470,9 +468,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
             // 异步设置缓存
             if (settings.virtualDeviceCheck.useCache) {
               const cacheKey = `${settings.virtualDeviceCheck.cacheKeys.playlistAlbum}${playlist.id}`;
-              this.redis.set(cacheKey, playlist.album.id, {
-                EX: settings.virtualDeviceCheck.cacheTtl,
-              }).catch(error => {
+              this.redis.set(cacheKey, playlist.album.id).catch(error => {
                 console.warn(`设置播放列表缓存失败 (${cacheKey}):`, error);
               });
             }
