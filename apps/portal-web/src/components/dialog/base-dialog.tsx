@@ -248,10 +248,14 @@ export function BaseDialog({
             DIALOG_STYLES.title,
             classNames?.title
           )}>
-            <TextTruncate
-              text={title}
-              lines={maxTitleLines}
-            />
+            {typeof title === "string" ? (
+              <TextTruncate
+                text={title}
+                lines={maxTitleLines}
+              />
+            ) : (
+              title
+            )}
           </DialogTitle>
         </DialogHeader>
 
