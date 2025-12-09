@@ -16,12 +16,13 @@ import type {
 export async function listDeviceGiftCards(
   query: ListDeviceGiftCardsQuery = {},
 ): Promise<IResponsePaginated<DeviceGiftCard>> {
-  const { _limit = 10, _offset = 0, _sort, ...filter } = query;
+  const { limit = 10, offset = 0, sort, count, ...filter } = query;
   const res = await pal.listDeviceGiftCards({
     query: {
-      _limit,
-      _offset,
-      _sort,
+      _limit: limit,
+      _offset: offset,
+      _sort: sort,
+      _count: count,
       ...filter,
     },
   });

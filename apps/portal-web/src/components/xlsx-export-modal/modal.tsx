@@ -155,7 +155,6 @@ export function ExportModal<K extends object, T extends object = object>(
             </p>
             <Progress
               className={cn(
-                // "h-[20px] w-[450px]",
                 status === ExportStatus.FAILURE && "[&>div]:bg-error", // 失败时进度条颜色为error色
               )}
               value={progress}

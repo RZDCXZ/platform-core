@@ -4,10 +4,10 @@ import { Subscription } from "../subscription";
 import { VirtualDevice } from "../virtual-devices";
 
 export interface ListDeviceGiftCardsQuery {
-  _limit?: number;
-  _offset?: number;
-  _sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
-  _count?: boolean;
+  limit?: number;
+  offset?: number;
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
+  count?: boolean;
   campaignId?: string;
   code?: string;
   expireAt_gt?: Date;
