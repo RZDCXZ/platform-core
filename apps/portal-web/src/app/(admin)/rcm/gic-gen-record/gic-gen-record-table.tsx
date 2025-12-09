@@ -63,7 +63,7 @@ export function GicGenRecordTable() {
           api={listGiftCards}
           args={{ genRecordId: exportData.id }}
           columns={exportColumns}
-          filename={`BubblePal通用礼品卡${dayjs(exportData.createAt).format("YYYY-MM-DD")}.xlsx`}
+          filename={`通用礼品卡批量生成${dayjs(exportData.createAt).format("YYYY-MM-DD")}.xlsx`}
           onClose={handleCloseExport}
           title="通用礼品卡批量生成导出"
         />
