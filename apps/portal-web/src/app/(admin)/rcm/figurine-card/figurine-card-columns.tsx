@@ -51,7 +51,7 @@ export const useFigurineCardColumns = () => {
         );
       },
     }),
-    columnHelper.accessor((row) => row.figurine.name || "", {
+    columnHelper.accessor((row) => row.figurine?.name || "", {
       id: "figurineAsset",
       header: "小塑像形象",
       meta: {
