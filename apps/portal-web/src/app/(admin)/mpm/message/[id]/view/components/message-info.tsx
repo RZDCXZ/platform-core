@@ -1,15 +1,16 @@
 import { ymdhms } from "@repo/ts-utils/time";
 
+import { DigitalContentList } from "@/app/(admin)/mpm/message/components/digital-content-list";
 import { Description, DescriptionItem } from "@/components/description";
 import { Badge } from "@/components/ui/badge";
 import {
   getRecipientText,
   toMessageStatusText,
-  type Message,
+  type MessageWithExpandInfo,
 } from "@/features/push/message";
 
 interface MessageInfoProps {
-  message: Message;
+  message: MessageWithExpandInfo;
   title: string;
 }
 
@@ -73,6 +74,15 @@ export function MessageInfo({ message, title }: MessageInfoProps) {
             )}
           </DescriptionItem>
         )}
+
+        {message.digitalContentInfos &&
+          message.digitalContentInfos.length > 0 && (
+            <DescriptionItem label="数字内容">
+              <DigitalContentList
+                digitalContentInfos={message.digitalContentInfos}
+              />
+            </DescriptionItem>
+          )}
       </Description>
     </div>
   );

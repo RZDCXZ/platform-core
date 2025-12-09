@@ -10,7 +10,7 @@ import type {
 } from "@/features/push/message";
 import {
   listMessages,
-  getMessage,
+  getMessageWithExpandInfo,
   createMessage,
   updateMessage,
   deleteMessage,
@@ -79,7 +79,7 @@ export const deleteMessageAction = makeAction(
 
 export const getMessageAction = makeAction(
   async (id: string) => {
-    const message = await getMessage(id);
+    const message = await getMessageWithExpandInfo(id);
     return message;
   },
   {

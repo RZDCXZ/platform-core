@@ -17,14 +17,14 @@ import { withKey } from "@/app/(admin)/mpm/utils";
 import { Form } from "@/components/ui/form";
 import {
   toRecipient,
-  Message,
+  MessageWithExpandInfo,
   toRecipientValue,
 } from "@/features/push/message";
 import { useToast } from "@/hooks/use-toast";
 import { routes } from "@/lib/route";
 
 interface InboxMessageEditFormProps {
-  message: Message;
+  message: MessageWithExpandInfo;
   projectId?: string;
   projectKey?: string;
 }
@@ -57,6 +57,7 @@ export function InboxMessageEditForm({
           channelType: "INBOX" as const,
           action: "action" in config ? config.action || undefined : undefined,
         })),
+      digitalContents: message.digitalContents || [],
     },
   });
 
@@ -76,13 +77,14 @@ export function InboxMessageEditForm({
       return;
     }
 
-    const { recipient, scheduledAt, expiresAt, ...rest } = data;
+    const { recipient, scheduledAt, expiresAt, digitalContents, ...rest } = data;
     const result = await updateMessageAction(message.id, {
       ...rest,
       scheduledAt: scheduledAt ?? null,
       expiresAt: expiresAt ?? null,
       recipient: toRecipient(recipient),
       projectId,
+      ...(digitalContents && { digitalContents }),
     });
 
     if (result.success) {
@@ -120,6 +122,7 @@ export function InboxMessageEditForm({
             control={form.control}
             initialScheduledAt={!!message.scheduledAt}
             projectId={projectId}
+            initialDigitalContentInfos={message.digitalContentInfos}
           />
         }
         rightPanel={<InboxMessageContentSection control={form.control} />}

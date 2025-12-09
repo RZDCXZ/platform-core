@@ -1,5 +1,7 @@
 "use server";
 
+import { getCharacter } from "@/features/character";
+import { getChatTopic } from "@/features/chat-topics";
 import { push } from "@/lib/sdk";
 import type { IResponsePaginated } from "@/types/actions";
 
@@ -8,6 +10,9 @@ import type {
   Message,
   CreateMessageDto,
   UpdateMessageDto,
+  MessageWithExpandInfo,
+  DigitalContentInfo,
+  MessageDigitalContent,
 } from "./types";
 
 export async function listMessages(
@@ -43,11 +48,40 @@ export async function deleteMessage(id: string): Promise<void> {
   });
 }
 
-export async function getMessage(id: string): Promise<Message> {
+export async function getMessageWithExpandInfo(
+  id: string,
+): Promise<MessageWithExpandInfo> {
   const res = await push.getMessage({
     path: { messageId: id },
   });
-  return res.data;
+  const message = res.data as Message;
+  const digitalContentInfos: DigitalContentInfo[] = [];
+  if (message.digitalContents && message.digitalContents.length > 0) {
+    const results = await Promise.all(
+      message.digitalContents.map(
+        async (digitalContent: MessageDigitalContent) => {
+          const info: DigitalContentInfo = { ...digitalContent };
+
+          try {
+            if (digitalContent.type === "CHARACTOR") {
+              info.character = await getCharacter(digitalContent.resource);
+            } else if (digitalContent.type === "CHAT_TOPIC") {
+              info.chatTopic = await getChatTopic(digitalContent.resource);
+            }
+          } catch (error) {
+            console.error(error);
+          }
+          return info;
+        },
+      ),
+    );
+    digitalContentInfos.push(...results);
+  }
+
+  return {
+    ...message,
+    digitalContentInfos,
+  };
 }
 
 export async function updateMessage(

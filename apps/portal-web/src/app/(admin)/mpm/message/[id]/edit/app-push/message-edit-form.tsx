@@ -17,14 +17,14 @@ import { withKey } from "@/app/(admin)/mpm/utils";
 import { Form } from "@/components/ui/form";
 import {
   toRecipient,
-  Message,
+  MessageWithExpandInfo,
   toRecipientValue,
 } from "@/features/push/message";
 import { useToast } from "@/hooks/use-toast";
 import { routes } from "@/lib/route";
 
 interface AppPushMessageEditFormProps {
-  message: Message;
+  message: MessageWithExpandInfo;
   projectId?: string;
   projectKey?: string;
 }
@@ -58,6 +58,7 @@ export function AppPushMessageEditForm({
           badge: "badge" in config ? config.badge || undefined : undefined,
           action: "action" in config ? config.action || undefined : undefined,
         })),
+      digitalContents: message.digitalContents || [],
     },
   });
 
@@ -77,13 +78,14 @@ export function AppPushMessageEditForm({
       return;
     }
 
-    const { recipient, scheduledAt, expiresAt, ...rest } = data;
+    const { recipient, scheduledAt, expiresAt, digitalContents, ...rest } = data;
     const result = await updateMessageAction(message.id, {
       ...rest,
       scheduledAt: scheduledAt ?? null,
       expiresAt: expiresAt ?? null,
       recipient: toRecipient(recipient),
       projectId,
+      ...(digitalContents && { digitalContents }),
     });
 
     if (result.success) {
@@ -121,6 +123,7 @@ export function AppPushMessageEditForm({
             control={form.control}
             initialScheduledAt={!!message.scheduledAt}
             projectId={projectId}
+            initialDigitalContentInfos={message.digitalContentInfos}
           />
         }
         rightPanel={<AppPushMessageContentSection control={form.control} />}

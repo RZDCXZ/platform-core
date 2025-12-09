@@ -6,6 +6,7 @@ import {
   recallMessage,
   listProviders,
 } from "@haivivi/push-sdk-ts-fetch";
+import { listCharacters, listChatTopics } from "@haivivi/pal-sdk-ts-fetch";
 import { settings } from "../../settings";
 import pLimit from "p-limit";
 
@@ -52,6 +53,12 @@ export const cookPushMessages = async (count: number = 100) => {
   const { data: providers } = await listProviders({
     query: { limit: 1000 },
   });
+
+  // 获取角色和聊天主题用于数字内容
+  const charactersResp = await listCharacters({ query: { _limit: 100 } });
+  const characters = charactersResp.data;
+  const chatTopicsResp = await listChatTopics({ query: { _limit: 100 } });
+  const chatTopics = chatTopicsResp.data;
 
   // 收集需要删除的消息ID
   const messagesToDelete: string[] = [];
@@ -155,6 +162,33 @@ export const cookPushMessages = async (count: number = 100) => {
         ? faker.helpers.arrayElement(LONG_TITLES)
         : faker.helpers.arrayElement(NORMAL_TITLES);
 
+      // 为所有消息（应用内消息和推送通知）添加数字内容
+      const digitalContents: Array<{
+        type: "CHARACTOR" | "CHAT_TOPIC";
+        resource: string;
+      }> = [];
+
+      // 确保有可用的角色或聊天主题数据
+      if (characters.length > 0 || chatTopics.length > 0) {
+        const digitalContentCount = faker.number.int({ min: 2, max: 5 });
+        for (let i = 0; i < digitalContentCount; i++) {
+          const isCharacter = faker.datatype.boolean(0.5);
+          if (isCharacter && characters.length > 0) {
+            const character = faker.helpers.arrayElement(characters);
+            digitalContents.push({
+              type: "CHARACTOR",
+              resource: character.id,
+            });
+          } else if (chatTopics.length > 0) {
+            const chatTopic = faker.helpers.arrayElement(chatTopics);
+            digitalContents.push({
+              type: "CHAT_TOPIC",
+              resource: chatTopic.id,
+            });
+          }
+        }
+      }
+
       const dto: CreateMessageDto = {
         projectId,
         title,
@@ -164,6 +198,7 @@ export const cookPushMessages = async (count: number = 100) => {
         expiresAt: messageExpiresAt,
         publish,
         recipient: [], // 空数组表示全体用户
+        ...(digitalContents.length > 0 && { digitalContents }),
       };
 
       try {
