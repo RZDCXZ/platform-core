@@ -731,8 +731,18 @@ export class AccessPolicyService {
     return updatedAccessPolicy;
   }
 
-  delete(id: string) {
-    return this.accessPolicyModel.findByIdAndDelete(id).exec();
+  async delete(id: string) {
+    const deleted = await this.accessPolicyModel.findByIdAndDelete(id).exec();
+    if (deleted) {
+      const dummyAccessPolicy = new this.accessPolicyModel({
+        scopeLevel: deleted.scopeLevel,
+        scope: deleted.scope,
+        resourceType: deleted.resourceType,
+        resource: deleted.resource,
+      });
+      await this.setAccessPolicyCache(dummyAccessPolicy);
+    }
+    return deleted;
   }
 
   /**
@@ -788,13 +798,13 @@ export class AccessPolicyService {
 
     // 如果资源不存在，删除访问策略
     if (!resourceInfo) {
-      await this.accessPolicyModel.findByIdAndDelete(id).exec();
+      await this.delete(id);
       return null;
     }
 
     // 如果资源存在，更新访问策略
     const { resourceName, filters } = resourceInfo;
-    return this.accessPolicyModel
+    const updatedAccessPolicy = await this.accessPolicyModel
       .findByIdAndUpdate(
         id,
         {
@@ -806,6 +816,8 @@ export class AccessPolicyService {
         { new: true },
       )
       .exec();
+    await this.setAccessPolicyCache(updatedAccessPolicy);
+    return updatedAccessPolicy;
   }
 
   async rebuildFromUFT(uid: string): Promise<RebuildAccessPoliciesResult> {
