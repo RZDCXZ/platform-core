@@ -334,18 +334,19 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
 
     const cacheKey = `${settings.virtualDeviceCheck.cacheKeys.character}${characterId}`;
     const resourceSet = new Set(resources);
-
+    console.warn(`检查角色 ${characterId} 的资源权限:`, resources);
     try {
       // 尝试从缓存获取权限
       const cachedPermissions = await this.getCachedPermissions(cacheKey);
       if (cachedPermissions) {
         // 使用 Set 交集操作提高性能
+        console.warn(`角色 ${characterId} 的缓存权限命中:`, Array.from(cachedPermissions));
         return new Set(resources.filter(resource => cachedPermissions.has(resource)));
       }
 
       // 缓存未命中，从API获取权限
       const allAllowedResources = await this.fetchPermissionsFromAPI(characterId);
-
+      console.warn(`角色 ${characterId} 的所有允许资源:`, allAllowedResources);
       // 异步设置缓存，不阻塞返回
       this.setCachePermissions(cacheKey, allAllowedResources);
 

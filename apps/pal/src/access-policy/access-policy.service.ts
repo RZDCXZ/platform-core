@@ -519,6 +519,7 @@ export class AccessPolicyService {
   }
 
   private async setAccessPolicyCache(accessPolicy: AccessPolicyDocument) {
+    console.warn("设置访问策略缓存:", accessPolicy);
     const isSupportedScopeLevel = accessPolicy.scopeLevel === ScopeLevel.CHARACTER;
     const supportedResourceTypes = [
       ResourceType.ALBUM,
@@ -530,6 +531,7 @@ export class AccessPolicyService {
 
     if (settings.accessPolicyCache.enabled && isSupportedScopeLevel && isSupportedResourceType) {
       const cacheKey = `${settings.accessPolicyCache.cacheKeys.character}${accessPolicy.scope}`;
+      console.warn("设置访问策略缓存, key:", cacheKey);
       await this.redisClient.del(cacheKey);
     }
   }
