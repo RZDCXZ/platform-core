@@ -1,5 +1,5 @@
 {
-  "hash": "ee64f5ac63d3b3a47651ac7f23ccbfedd2219b1c06027691a16e36e9e70fb75a",
+  "hash": "340110240d6d0af1a339300112cb3e79d977160a1dec8465cc28e0e9f37b3772",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -9187,6 +9187,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/PalAppPrivacySettings"
+              }
+            ]
+          },
+          "playbackSettings": {
+            "description": "播放设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PalAppPlaybackSettings"
               }
             ]
           }

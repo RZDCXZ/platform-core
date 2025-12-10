@@ -105,17 +105,36 @@ const changeListQueryDto = (query: ListAccessPolicyQuery) => {
   const filtersCondition = buildFiltersQuery(filters);
   const scopesCondition = buildScopesQuery(scopes);
   const resourcesCondition = buildResourcesQuery(resources);
+
+  // 收集所有非空条件
+  const conditions = [];
+  if (Object.keys(filter).length > 0) {
+    conditions.push(filter);
+  }
+  if (Object.keys(filtersCondition).length > 0) {
+    conditions.push(filtersCondition);
+  }
+  if (Object.keys(scopesCondition).length > 0) {
+    conditions.push(scopesCondition);
+  }
+  if (Object.keys(resourcesCondition).length > 0) {
+    conditions.push(resourcesCondition);
+  }
+
+  // 如果有多个条件，用 $and 包装；如果只有一个，直接使用；如果没有，返回空对象
+  let finalFilter = {};
+  if (conditions.length > 1) {
+    finalFilter = { $and: conditions };
+  } else if (conditions.length === 1) {
+    finalFilter = conditions[0];
+  }
+
   return {
     limit,
     sort,
     offset,
     populate,
-    filter: {
-      ...filter,
-      ...filtersCondition,
-      ...scopesCondition,
-      ...resourcesCondition,
-    },
+    filter: finalFilter,
   };
 };
 

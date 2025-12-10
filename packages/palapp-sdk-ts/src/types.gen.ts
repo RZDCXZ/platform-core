@@ -2282,6 +2282,10 @@ export type PalAppUpdateVirtualDeviceDto = {
      * 隐私设置
      */
     privacySettings?: (PalAppPrivacySettings);
+    /**
+     * 播放设置
+     */
+    playbackSettings?: (PalAppPlaybackSettings);
 };
 
 export type PalAppUserCheckInRecord = {
