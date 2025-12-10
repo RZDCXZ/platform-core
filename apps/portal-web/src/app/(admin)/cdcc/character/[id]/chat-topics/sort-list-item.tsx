@@ -1,19 +1,17 @@
 "use client";
 
-// eslint-disable-next-line import/order -- ignore next line
-import {
-  attachClosestEdge,
-  extractClosestEdge,
-  type Edge,
-} from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge";
 import { combine } from "@atlaskit/pragmatic-drag-and-drop/combine";
 import {
   draggable,
   dropTargetForElements,
   ElementDropTargetEventBasePayload,
 } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
+import {
+  attachClosestEdge,
+  extractClosestEdge,
+  type Edge,
+} from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge";
 import { ArrowDownToLine, ArrowUpToLine, GripVertical } from "lucide-react";
-import Image from "next/image";
 import {
   useCallback,
   useEffect,
@@ -24,6 +22,7 @@ import {
 import invariant from "tiny-invariant";
 
 import { DropIndicator } from "@/app/(admin)/portal-website-config/ad/edit/drop-indicator";
+import { FileThumbnail } from "@/components/file-viewer";
 import type { AccessPolicyListResult } from "@/features/access-policy";
 
 import type { ItemPosition } from "./sort-list";
@@ -226,7 +225,7 @@ export function SortListItem({
   return (
     <div className="relative w-full">
       <div
-        className={`group flex w-full items-center justify-between gap-6 rounded-md p-2 hover:bg-black/10 ${
+        className={`group flex w-full items-center gap-6 rounded-md p-2 hover:bg-black/10 ${
           stateStyles[state.type] ?? ""
         }`}
         ref={ref}
@@ -234,16 +233,16 @@ export function SortListItem({
         <div className="shrink-0 cursor-grab" ref={dragHandleRef}>
           <GripVertical size={24} />
         </div>
-        <div className="flex grow items-center justify-between">
-          <div className="inline-flex items-center justify-center gap-2">
-            <Image
-              alt="avatar"
-              height={24}
-              src={item.chatTopic?.avatarUrl ?? ""}
-              width={24}
-            />
-            <span className="text-sm leading-6">{item.chatTopic?.title}</span>
-          </div>
+        <div className="flex items-center gap-2 flex-1 min-w-0">
+          <FileThumbnail
+            fileUrl={item.chatTopic?.avatarUrl ?? ""}
+            className="flex-shrink-0"
+          />
+          <span className="text-sm truncate">
+            {item.chatTopic?.title ?? ""}
+          </span>
+        </div>
+        <div className="flex-shrink-0">
           <MoveIndicators
             index={index}
             position={position}
