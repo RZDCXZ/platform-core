@@ -311,6 +311,7 @@ export function TriggerWebsiteSettingModal({
                 resolve();
               }, 500);
             });
+            setSubmitting(false);
           }}
           className="contents"
         >
