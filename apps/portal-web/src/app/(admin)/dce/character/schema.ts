@@ -69,7 +69,9 @@ export const editTriggerInfoSchema = z.object({
   name: z.string().optional(),
   description: z.string().optional(),
   key: z.string().min(1, "KEY 不能为空"),
-  type: z.enum(["CHARACTER_SKIN", "CHARACTER_AD", "CHARACTER"]),
+  type: z.enum(["CHARACTER_SKIN", "CHARACTER_AD", "CHARACTER"], {
+    errorMap: () => ({ message: "请选择触发器类型" }),
+  }),
 });
 
 export const listTriggersQuerySchema = z.object({
