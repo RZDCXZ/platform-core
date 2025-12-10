@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ControlledInput } from "@/components/forms/input";
 import { Spin } from "@/components/loading";
 import { BaseSheet } from "@/components/sheet";
+import { TextTruncate } from "@/components/text-truncate";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
@@ -22,7 +23,7 @@ import {
 } from "./use-batch-executor";
 
 export interface BatchCheckboxItem {
-  label: React.ReactNode;
+  label: React.ReactNode | string;
   value: string;
   checked?: boolean;
 }
@@ -245,7 +246,11 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
                     id={`batch-checkbox-${item.value}`}
                   />
                   <Label htmlFor={`batch-checkbox-${item.value}`}>
-                    {item.label}
+                    {typeof item.label === "string" ? (
+                      <TextTruncate text={item.label} lines={1} />
+                    ) : (
+                      item.label
+                    )}
                   </Label>
                 </div>
               ))}
