@@ -1,6 +1,6 @@
 {
   "name": "@haivivi/auth-sdk-ts-fetch",
-  "version": "1.59.3",
+  "version": "1.60.0",
   "description": "haivivi auth sdk for auth service",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

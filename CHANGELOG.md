@@ -1,5 +1,54 @@
 # Changelog
 
+## [1.60.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.59.3...platform-core-v1.60.0) (2025-12-10)
+
+
+### Features
+
+* [palapp] 实现专辑相关接口 ([#1452](https://github.com/haivivi/platform-core/issues/1452)) ([1dd17cb](https://github.com/haivivi/platform-core/commit/1dd17cbe3c0b4411ba9c9d059f9c5a701a8f0760))
+* extend chat-settings ([#1524](https://github.com/haivivi/platform-core/issues/1524)) ([006d540](https://github.com/haivivi/platform-core/commit/006d54040d33921e49608fd671c144f9a0cc5659))
+* milestone v29 ([2111b9f](https://github.com/haivivi/platform-core/commit/2111b9f04d5e6a4358c36300b741086cd93223e9))
+* palapp vd playlist ([#1454](https://github.com/haivivi/platform-core/issues/1454)) ([887e712](https://github.com/haivivi/platform-core/commit/887e712e4ffc552d1741729025c48bf03a97440c))
+* point check & vd access check ([#1517](https://github.com/haivivi/platform-core/issues/1517)) ([3779980](https://github.com/haivivi/platform-core/commit/37799801ad9c9dcdc159e51d4b03b718afebe531))
+* **portal:** add resource policy type DEVICE_GEN_RECORD ([badfbe8](https://github.com/haivivi/platform-core/commit/badfbe8d6b0494093e0e37702eb7b94f12d35413))
+* search form collapse ([#1453](https://github.com/haivivi/platform-core/issues/1453)) ([5213a82](https://github.com/haivivi/platform-core/commit/5213a82f1d77a08f30d8fb949bc7094b2847b7e1))
+* 数据库索引同步机制优化 ([#1459](https://github.com/haivivi/platform-core/issues/1459)) ([949fb87](https://github.com/haivivi/platform-core/commit/949fb870c8df285330e68755d820467bad5b70b9))
+* 角色管理中可切换声音 ([#1547](https://github.com/haivivi/platform-core/issues/1547)) ([7f93cd7](https://github.com/haivivi/platform-core/commit/7f93cd7223d3d485e34b6ce9ac0efbd91fb95d02))
+* 设备礼品卡促销新增GTM标记时查询的GTM选项没有新增的选项 ([#1510](https://github.com/haivivi/platform-core/issues/1510)) ([bacdca0](https://github.com/haivivi/platform-core/commit/bacdca050e0ab51f189702b2efa31e6a1c1c4629))
+
+
+### Bug Fixes
+
+* access policy cache ([#1545](https://github.com/haivivi/platform-core/issues/1545)) ([40039f8](https://github.com/haivivi/platform-core/commit/40039f86723dd39f33d96658a3b39fbe66ad2146))
+* app create icon ([#1445](https://github.com/haivivi/platform-core/issues/1445)) ([72e9825](https://github.com/haivivi/platform-core/commit/72e9825f0b85a255d048cc06f05ba0c5ada97ed2))
+* device gift card check ([#1516](https://github.com/haivivi/platform-core/issues/1516)) ([3530e41](https://github.com/haivivi/platform-core/commit/3530e41a5e9dbfcb06c5f84b5b44029839702c77))
+* editor不应可以新建设备礼品卡 ([#1506](https://github.com/haivivi/platform-core/issues/1506)) ([16e9321](https://github.com/haivivi/platform-core/commit/16e9321a75a21e370a82b22e97d916dc314f624f))
+* pal/aiot ([35fe2d4](https://github.com/haivivi/platform-core/commit/35fe2d44da6597f1ed2be39299674fb1ac8bca6c))
+* **palapp:** vd check ([82bccfd](https://github.com/haivivi/platform-core/commit/82bccfdb38ba5c98512b58848384ee4a9eb4fa92))
+* **palapp:** vd check ([fef17bd](https://github.com/haivivi/platform-core/commit/fef17bd02d5082597c7574b980ccf46a9f8aea67))
+* **pal:** delete acp cache ([35d75a9](https://github.com/haivivi/platform-core/commit/35d75a9fca0effb7e18ad7d53e55903bb525dbeb))
+* **pal:** device log backup ([5ea2a7e](https://github.com/haivivi/platform-core/commit/5ea2a7e4579a7f35942a700eb6d7c3c6de3934b4))
+* **pal:** list access policies ([c58490d](https://github.com/haivivi/platform-core/commit/c58490d44871c73bb1cce5aa34527c13c77c4568))
+* **pal:** update vd ([430db22](https://github.com/haivivi/platform-core/commit/430db22dac3d9784313f90ba0e8629235508a3a3))
+* **portal-web:** action column fixed ([9a49dff](https://github.com/haivivi/platform-core/commit/9a49dff39159e21a6ccaae76c698ecabac5130cb))
+* **portal-web:** character search item ([ce4ff7f](https://github.com/haivivi/platform-core/commit/ce4ff7fdb416d505365415329949d5dbc603db1a))
+* **portal-web:** column size ([f59a1be](https://github.com/haivivi/platform-core/commit/f59a1be0cbba916c2c361038999f73691624dbb3))
+* **portal-web:** column size ([6eab9f8](https://github.com/haivivi/platform-core/commit/6eab9f85545b48d700d7be009d991e2ed97243ac))
+* **portal-web:** copy character info ([c36241c](https://github.com/haivivi/platform-core/commit/c36241cd10916ca9472e609c63787f3d73b421e5))
+* **portal-web:** device gift card export ([f24f414](https://github.com/haivivi/platform-core/commit/f24f414a23f6d552c99a40d49619619a23725247))
+* **portal-web:** dgc gen record export ([7665937](https://github.com/haivivi/platform-core/commit/7665937b23acd90d009619ec274fdad43d27473b))
+* **portal-web:** figurine export ([9a08e7f](https://github.com/haivivi/platform-core/commit/9a08e7f2d9ca48612fd5251eb3ab817d34a76cd4))
+* **portal-web:** list device gift cards ([5327c6a](https://github.com/haivivi/platform-core/commit/5327c6ad17836b0593b8dafded1d64feb50a6051))
+* **portal-web:** list device gift cards ([fd5558f](https://github.com/haivivi/platform-core/commit/fd5558fc61761be51147a1c70f4d26d2ee64aec2))
+* **portal-web:** search item order ([92701ed](https://github.com/haivivi/platform-core/commit/92701edee87a5b75a1806014b37965b967a2058b))
+* **portal-web:** show voice name ([768b2d6](https://github.com/haivivi/platform-core/commit/768b2d6c2393c9a876d318840078fb32463efbb2))
+* rcm search check ([#1444](https://github.com/haivivi/platform-core/issues/1444)) ([09ed82d](https://github.com/haivivi/platform-core/commit/09ed82d7c400e66f666a13bf21d48ada34c861cd))
+* resources label list ([#1450](https://github.com/haivivi/platform-core/issues/1450)) ([9b91d98](https://github.com/haivivi/platform-core/commit/9b91d989b12c7227226a7d6687cc2fe5fbcb7b07))
+* 兑换卡管理/设备礼品卡显示问题 ([#1449](https://github.com/haivivi/platform-core/issues/1449)) ([9e748e6](https://github.com/haivivi/platform-core/commit/9e748e65c9aca1dced83a151764e0cf6049cb000))
+* 兑换卡管理/设备礼品卡管理duplicate key error ([#1451](https://github.com/haivivi/platform-core/issues/1451)) ([852af8a](https://github.com/haivivi/platform-core/commit/852af8abe711f67a3f0337897584db580a4b272b))
+* 导入导出图标混乱问题 ([#1448](https://github.com/haivivi/platform-core/issues/1448)) ([fff0124](https://github.com/haivivi/platform-core/commit/fff01248ce3c593f482aa68761e261c0c86de361))
+* 资源管理的批量新建列表不能删除 ([#1447](https://github.com/haivivi/platform-core/issues/1447)) ([cfc30d0](https://github.com/haivivi/platform-core/commit/cfc30d0afb9c7505c7e1b4b279cb4175685ade2a))
+
 ## [1.59.3](https://github.com/haivivi/platform-core/compare/platform-core-v1.59.2...platform-core-v1.59.3) (2025-11-21)
 
 
