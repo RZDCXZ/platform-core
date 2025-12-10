@@ -47,6 +47,9 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
       context.getHandler(),
     );
 
+    console.warn("VirtualDevicePermissionInterceptor options:", { options });
+    console.warn("VirtualDevicePermissionInterceptor settings:", settings.virtualDeviceCheck);
+
     // 如果没有装饰器标记或者未启用，直接返回原始数据
     if (!options || !settings.virtualDeviceCheck.enabled) {
       return next.handle();
