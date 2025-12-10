@@ -1,19 +1,3 @@
-import { getCharacter, listCharacters } from "@haivivi/pal-sdk-ts-fetch";
-import {
-  DeviceGenRecord,
-  getDeviceGenRecord,
-  getDeviceMfr,
-  getDeviceSeller,
-  getDeviceSeries,
-  getProduct,
-  getReseller,
-  listDeviceGenRecords,
-  listDeviceMfrs,
-  listDeviceSellers,
-  listDeviceSeries,
-  listProducts,
-  listReseller,
-} from "@haivivi/pms-sdk-ts-fetch";
 import { HttpStatus, Injectable, NotFoundException } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
@@ -34,62 +18,64 @@ import {
   ResourcePolicyScopeLevel,
   ResourcePolicyScopeLevelText,
 } from "./entities/resource-policy.entity";
+import { RESOURCE_HANDLERS, SCOPE_HANDLERS } from "./resource-policy-handlers";
 
-const buildFiltersQuery = (filters?: string) => {
-  if (!filters) return {};
+/**
+ * 构建 JSON 查询对象
+ * @param input 待解析的 JSON 字符串
+ * @param wrapKey 可选的包装键名，如果指定则将解析结果包装在该键下
+ * @returns 解析后的查询对象，解析失败时根据 wrapKey 返回原始字符串或空对象
+ */
+const buildJsonQuery = (input?: string, wrapKey?: string) => {
+  if (!input) return {};
   try {
-    // mongodb支持的数组查询
-    return { filters: JSON.parse(filters) };
+    const parsed = JSON.parse(input);
+    return wrapKey ? { [wrapKey]: parsed } : parsed;
   } catch (e) {
-    // {filters: 'type:IP'}之类的查询
-    return { filters };
+    // 解析失败时，如果指定了包装键，则直接使用原始字符串
+    return wrapKey ? { [wrapKey]: input } : {};
   }
 };
 
-const buildScopesQuery = (scopes?: string[]) => {
-  if (!scopes) return {};
-  let scopeArray = scopes;
-  if (typeof scopes === "string") {
-    scopeArray = [scopes as string];
+/**
+ * 构建键值对查询条件
+ * @param keyField 键字段名
+ * @param valueField 值字段名
+ * @param items 查询项数组，格式为 ["key:value", "key2:value2"] 或支持单独的 key 或 value
+ * @returns MongoDB 查询对象，使用 $or 和 $and 组合条件
+ * @example
+ * buildKeyValueQuery("scopeLevel", "scope", ["PARTNER:123", "PARTNER"])
+ * // 返回: { $or: [{ $and: [{ scopeLevel: "PARTNER" }, { scope: "123" }] }, { scopeLevel: "PARTNER" }] }
+ */
+const buildKeyValueQuery = (
+  keyField: string,
+  valueField: string,
+  items?: string[],
+) => {
+  if (!items) return {};
+  let itemArray = items;
+  if (typeof items === "string") {
+    itemArray = [items as string];
   }
   const orConditions: any[] = [];
-  scopeArray.forEach((v) => {
-    const [scopeLevel, scope] = v.split(":");
-    if (scopeLevel && scope) {
-      orConditions.push({ $and: [{ scopeLevel }, { scope }] });
-    } else if (scope && !scopeLevel) {
-      orConditions.push({ scope });
-    } else if (!scope && scopeLevel) {
-      orConditions.push({ scopeLevel });
+  itemArray.forEach((v) => {
+    const [key, value] = v.split(":");
+    if (key && value) {
+      orConditions.push({ $and: [{ [keyField]: key }, { [valueField]: value }] });
+    } else if (value && !key) {
+      orConditions.push({ [valueField]: value });
+    } else if (!value && key) {
+      orConditions.push({ [keyField]: key });
     }
   });
   return { $or: orConditions };
 };
-const buildResourcesQuery = (resources?: string[]) => {
-  if (!resources) return {};
-  const orConditions: any[] = [];
-  resources.forEach((v) => {
-    const [resourceType, resource] = v.split(":");
-    if (resourceType && resource) {
-      orConditions.push({ $and: [{ resourceType }, { resource }] });
-    } else if (resource && !resourceType) {
-      orConditions.push({ resource });
-    } else if (!resource && resourceType) {
-      orConditions.push({ resourceType });
-    }
-  });
-  return { $or: orConditions };
-};
 
-const buildMongoQuery = (mongoQuery?: string) => {
-  if (!mongoQuery) return {};
-  try {
-    return JSON.parse(mongoQuery);
-  } catch (e) {
-    return {};
-  }
-};
-
+/**
+ * 转换列表查询参数为 MongoDB 查询条件
+ * @param query 列表查询参数
+ * @returns 包含分页、排序、过滤条件的查询对象
+ */
 const changeListQueryDto = (query: ListResourcePolicyQuery) => {
   const { populate, filters, scopes, resources, mongoQuery, ...restQuery } =
     query;
@@ -99,10 +85,10 @@ const changeListQueryDto = (query: ListResourcePolicyQuery) => {
     offset = 0,
     filter,
   } = buildMongooseQuery(restQuery);
-  const filtersCondition = buildFiltersQuery(filters);
-  const scopesCondition = buildScopesQuery(scopes);
-  const resourcesCondition = buildResourcesQuery(resources);
-  const mongoQueryCondition = buildMongoQuery(mongoQuery);
+  const filtersCondition = buildJsonQuery(filters, "filters");
+  const scopesCondition = buildKeyValueQuery("scopeLevel", "scope", scopes);
+  const resourcesCondition = buildKeyValueQuery("resourceType", "resource", resources);
+  const mongoQueryCondition = buildJsonQuery(mongoQuery);
   const conditions: any[] = [];
 
   // 添加基础过滤条件
@@ -145,24 +131,34 @@ export class ResourcePolicyService {
     private readonly partnerService: PartnerService,
   ) {}
 
+  /**
+   * 检查 scope 是否存在
+   * @param scope scope 标识符
+   * @param scopeLevel scope 级别
+   * @throws NotFoundException 当 scope 不存在时抛出
+   */
   async checkScope(scope: string, scopeLevel: ResourcePolicyScopeLevel) {
-    switch (scopeLevel) {
-      case ResourcePolicyScopeLevel.PARTNER: {
-        const partner = await this.partnerService.get(scope);
-        if (!partner) {
-          throw new NotFoundException({
-            code: errCodes.PARTNER_NOT_FOUND,
-            message: `Scope ${scope} not found.`,
-            details: [
-              {
-                field: "scope",
-                message: `Scope ${scope} not found.`,
-              },
-            ],
-          });
-        }
-        break;
+    const handler = SCOPE_HANDLERS[scopeLevel];
+    if (!handler) {
+      throw new Error(`Unsupported scope level: ${scopeLevel}`);
+    }
+
+    try {
+      const result = await handler.getScope(scope, this.partnerService);
+      if (!result) {
+        throw new Error(); // 将由外层统一处理
       }
+    } catch (error) {
+      throw new NotFoundException({
+        code: handler.errorCode,
+        message: `${handler.errorMessage} ${scope} not found.`,
+        details: [
+          {
+            field: "scope",
+            message: `${handler.errorMessage} ${scope} not found.`,
+          },
+        ],
+      });
     }
   }
 
@@ -176,249 +172,40 @@ export class ResourcePolicyService {
     resourceType: ResourcePolicyResourceType,
     resourceId: string,
   ): Promise<{ resourceName: string; filters?: string[] }> {
-    switch (resourceType) {
-      case ResourcePolicyResourceType.CHARACTER: {
-        let character;
-        try {
-          const characterRes = await getCharacter({
-            path: { characterId: resourceId },
-          });
-          character = characterRes.data;
-        } catch (error) {
-          throw new NotFoundException({
-            code: errCodes.CHARACTER_NOT_FOUND,
-            message: `Character ${resourceId} not found.`,
-            details: [
-              {
-                field: "resource",
-                message: `Character ${resourceId} not found.`,
-              },
-            ],
-          });
-        }
-        const filters = [`type:${character.type}`].concat(
-          character.tags?.map((v) => `tagId:${v.id}`) || [],
-        );
-        return {
-          resourceName: character.name,
-          filters,
-        };
-      }
-      case ResourcePolicyResourceType.DEVICE_SERIES: {
-        let deviceSeries;
-        try {
-          const deviceSeriesRes = await getDeviceSeries({
-            path: { searchCriteria: resourceId },
-          });
-          deviceSeries = deviceSeriesRes.data;
-        } catch (error) {
-          throw new NotFoundException({
-            code: errCodes.DEVICE_SERIES_NOT_FOUND,
-            message: `DeviceSeries ${resourceId} not found.`,
-            details: [
-              {
-                field: "resource",
-                message: `DeviceSeries ${resourceId} not found.`,
-              },
-            ],
-          });
-        }
-        const filters: string[] = [];
-        if (deviceSeries.seriesName) {
-          filters.push(`seriesName:${deviceSeries.seriesName}`);
-        }
-        if (deviceSeries.seriesNo) {
-          filters.push(`seriesNo:${deviceSeries.seriesNo}`);
-        }
-        return {
-          resourceName: deviceSeries.seriesName,
-          filters,
-        };
-      }
-      case ResourcePolicyResourceType.PRODUCT: {
-        let product;
-        try {
-          const productRes = await getProduct({
-            path: { productId: resourceId },
-          });
-          product = productRes.data;
-        } catch (error) {
-          throw new NotFoundException({
-            code: errCodes.PRODUCT_NOT_FOUND,
-            message: `Product ${resourceId} not found.`,
-            details: [
-              {
-                field: "resource",
-                message: `Product ${resourceId} not found.`,
-              },
-            ],
-          });
-        }
-        // 生成产品的过滤条件
-        const filters: string[] = [];
-        if (product.name) {
-          filters.push(`name:${product.name}`);
-        }
-        if (product.model) {
-          filters.push(`model:${product.model}`);
-        }
-        if (product.sku) {
-          filters.push(`sku:${product.sku}`);
-        }
-        if (product.barcode) {
-          filters.push(`barcode:${product.barcode}`);
-        }
+    const handler = RESOURCE_HANDLERS[resourceType];
+    if (!handler) {
+      throw new Error(`Unsupported resource type: ${resourceType}`);
+    }
 
-        return {
-          resourceName: product.name,
-          filters,
-        };
-      }
-      case ResourcePolicyResourceType.RESELLER: {
-        let reseller;
-        try {
-          const resellerRes = await getReseller({
-            path: { resellerId: resourceId },
-          });
-          reseller = resellerRes.data;
-        } catch (error) {
-          throw new NotFoundException({
-            code: errCodes.RESELLER_NOT_FOUND,
-            message: `Reseller ${resourceId} not found.`,
-            details: [
-              {
-                field: "resource",
-                message: `Reseller ${resourceId} not found.`,
-              },
-            ],
-          });
-        }
-        const filters: string[] = [];
-        if (reseller.name) {
-          filters.push(`name:${reseller.name}`);
-        }
-        return {
-          resourceName: reseller.name,
-          filters,
-        };
-      }
-      case ResourcePolicyResourceType.DEVICE_SELLER: {
-        let deviceSeller;
-        try {
-          const deviceSellerRes = await getDeviceSeller({
-            path: { searchCriteria: resourceId },
-          });
-          deviceSeller = deviceSellerRes.data;
-        } catch (error) {
-          throw new NotFoundException({
-            code: errCodes.DEVICE_SELLER_NOT_FOUND,
-            message: `DeviceSeller ${resourceId} not found.`,
-            details: [
-              {
-                field: "resource",
-                message: `DeviceSeller ${resourceId} not found.`,
-              },
-            ],
-          });
-        }
-        const filters: string[] = [];
-        if (deviceSeller.sellerName) {
-          filters.push(`sellerName:${deviceSeller.sellerName}`);
-        }
-        if (deviceSeller.sellerNo) {
-          filters.push(`sellerNo:${deviceSeller.sellerNo}`);
-        }
-        return {
-          resourceName: deviceSeller.sellerName,
-          filters,
-        };
-      }
-      case ResourcePolicyResourceType.DEVICE_GEN_RECORD: {
-        let deviceGenRecord: DeviceGenRecord;
-        try {
-          const deviceGenRecordRes = await getDeviceGenRecord({
-            path: { deviceGenRecordId: resourceId },
-          });
-          deviceGenRecord = deviceGenRecordRes.data;
-        } catch (error) {
-          throw new NotFoundException({
-            code: errCodes.DEVICE_GEN_RECORD_NOT_FOUND,
-            message: `DeviceGenRecord ${resourceId} not found.`,
-            details: [
-              {
-                field: "resource",
-                message: `DeviceGenRecord ${resourceId} not found.`,
-              },
-            ],
-          });
-        }
-        const filters: string[] = [];
-        if (deviceGenRecord.mfr?.id) {
-          filters.push(`mfrId:${deviceGenRecord.mfr.id}`);
-        }
-        if (deviceGenRecord.series?.id) {
-          filters.push(`seriesId:${deviceGenRecord.series.id}`);
-        }
-        if (deviceGenRecord.seller?.id) {
-          filters.push(`sellerId:${deviceGenRecord.seller.id}`);
-        }
-        if (deviceGenRecord.sku) {
-          filters.push(`sku:${deviceGenRecord.sku}`);
-        }
-        return {
-          resourceName: deviceGenRecord.mfrWeek,
-          filters,
-        };
-      }
-      case ResourcePolicyResourceType.DEVICE_MFR: {
-        let deviceMfr;
-        try {
-          const deviceMfrRes = await getDeviceMfr({
-            path: { searchCriteria: resourceId },
-          });
-          deviceMfr = deviceMfrRes.data;
-        } catch (error) {
-          throw new NotFoundException({
-            code: errCodes.DEVICE_MANUFACTURE_NOT_FOUND,
-            message: `DeviceMfr ${resourceId} not found.`,
-            details: [
-              {
-                field: "resource",
-                message: `DeviceMfr ${resourceId} not found.`,
-              },
-            ],
-          });
-        }
-        const filters: string[] = [];
-        if (deviceMfr.mfrName) {
-          filters.push(`mfrName:${deviceMfr.mfrName}`);
-        }
-        if (deviceMfr.mfrNo) {
-          filters.push(`mfrNo:${deviceMfr.mfrNo}`);
-        }
-        return {
-          resourceName: deviceMfr.mfrName,
-          filters,
-        };
-      }
+    try {
+      const resource = await handler.getResource(resourceId);
+      const filters = handler.filterBuilder(resource);
+      return {
+        resourceName: resource[handler.nameField],
+        filters,
+      };
+    } catch (error) {
+      throw new NotFoundException({
+        code: handler.errorCode,
+        message: `${handler.errorMessage} ${resourceId} not found.`,
+        details: [
+          {
+            field: "resource",
+            message: `${handler.errorMessage} ${resourceId} not found.`,
+          },
+        ],
+      });
     }
   }
 
   /**
-   * 获取资源信息，资源不存在时返回 null
-   * @private
+   * 生成资源策略的显示名称
+   * @param scopeLevel scope 级别
+   * @param scope scope 标识符
+   * @param resourceType 资源类型
+   * @param resource 资源标识符
+   * @returns 格式化的显示名称，如："合作伙伴 123 的 角色 abc 的访问策略"
    */
-  private async getResourceInfo(
-    resourceType: ResourcePolicyResourceType,
-    resourceId: string,
-  ): Promise<{ resourceName: string; filters?: string[] } | null> {
-    try {
-      return await this.checkResource(resourceType, resourceId);
-    } catch {
-      return null;
-    }
-  }
-
   generateDisplayName(
     scopeLevel: ResourcePolicyScopeLevel,
     scope: string,
@@ -430,6 +217,12 @@ export class ResourcePolicyService {
     return `${scopeLevelText} ${scope} 的 ${resourceTypeText} ${resource} 的访问策略`;
   }
 
+  /**
+   * 创建资源策略
+   * @param createDto 创建资源策略的数据传输对象
+   * @returns 创建的资源策略文档
+   * @throws NotFoundException 当资源或 scope 不存在时抛出
+   */
   async create(createDto: CreateResourcePolicyDto) {
     const [{ resourceName, filters }] = await Promise.all([
       this.checkResource(createDto.resourceType, createDto.resource),
@@ -459,11 +252,75 @@ export class ResourcePolicyService {
     return await createdResourcePolicy.save();
   }
 
+  /**
+   * 批量获取资源数据
+   */
+  private async batchGetResources(
+    resourceType: ResourcePolicyResourceType,
+    resourceIds: string[],
+  ) {
+    if (resourceIds.length === 0) return [];
+
+    const handler = RESOURCE_HANDLERS[resourceType];
+    if (!handler) return [];
+
+    try {
+      const response = await handler.listResource(resourceIds);
+      return response.response.status === HttpStatus.OK ? response.data : [];
+    } catch {
+      return [];
+    }
+  }
+
+  /**
+   * 收集和分类资源 ID
+   */
+  private collectResourceIds(policies: ResourcePolicyDocument[]) {
+    const resourceIdsByType = new Map<ResourcePolicyResourceType, string[]>();
+
+    policies.forEach((policy) => {
+      const { resourceType, resource } = policy;
+      if (!resourceIdsByType.has(resourceType)) {
+        resourceIdsByType.set(resourceType, []);
+      }
+      resourceIdsByType.get(resourceType)!.push(resource);
+    });
+
+    return resourceIdsByType;
+  }
+
+  /**
+   * 设置资源数据到结果中
+   * @param result 结果对象
+   * @param resourceType 资源类型
+   * @param resource 资源标识符
+   * @param resourceData 资源数据数组
+   */
+  private setResourceData(
+    result: ResourcePolicyListResult,
+    resourceType: ResourcePolicyResourceType,
+    resource: string,
+    resourceData: any[],
+  ) {
+    const resourceItem = resourceData.find((item) => item.id === resource);
+    if (!resourceItem) return;
+
+    const handler = RESOURCE_HANDLERS[resourceType];
+    if (handler) {
+      (result as any)[handler.resultField] = resourceItem;
+    }
+  }
+
   count(query: ListResourcePolicyQuery): Promise<number> {
     const { filter } = changeListQueryDto(query);
     return this.resourcePolicyModel.countDocuments(filter).exec();
   }
 
+  /**
+   * 获取资源策略列表
+   * @param query 列表查询参数
+   * @returns 资源策略列表，当 populate=true 时包含关联的资源数据
+   */
   async list(
     query: ListResourcePolicyQuery,
   ): Promise<ResourcePolicyListResult[]> {
@@ -475,166 +332,47 @@ export class ResourcePolicyService {
       .limit(limit)
       .exec();
 
-    if (Boolean(populate)) {
-      const characterIds: string[] = [];
-      const deviceSeriesIds: string[] = [];
-      const productIds: string[] = [];
-      const resellerIds: string[] = [];
-      const deviceSellerIds: string[] = [];
-      const deviceMfrIds: string[] = [];
-      const deviceGenRecordIds: string[] = [];
-
-      result.forEach((v) => {
-        if (v.resourceType === ResourcePolicyResourceType.CHARACTER) {
-          characterIds.push(v.resource);
-        } else if (
-          v.resourceType === ResourcePolicyResourceType.DEVICE_SERIES
-        ) {
-          deviceSeriesIds.push(v.resource);
-        } else if (v.resourceType === ResourcePolicyResourceType.PRODUCT) {
-          productIds.push(v.resource);
-        } else if (v.resourceType === ResourcePolicyResourceType.RESELLER) {
-          resellerIds.push(v.resource);
-        } else if (
-          v.resourceType === ResourcePolicyResourceType.DEVICE_SELLER
-        ) {
-          deviceSellerIds.push(v.resource);
-        } else if (v.resourceType === ResourcePolicyResourceType.DEVICE_MFR) {
-          deviceMfrIds.push(v.resource);
-        } else if (
-          v.resourceType === ResourcePolicyResourceType.DEVICE_GEN_RECORD
-        ) {
-          deviceGenRecordIds.push(v.resource);
-        }
-      });
-
-      const [
-        characters,
-        deviceSeries,
-        products,
-        resellers,
-        deviceSellers,
-        deviceMfrs,
-        deviceGenRecords,
-      ] = await Promise.all([
-        characterIds.length > 0
-          ? listCharacters({
-              query: {
-                id: characterIds,
-                _limit: characterIds.length,
-              },
-            }).then((response) =>
-              response.response.status === HttpStatus.OK ? response.data : [],
-            )
-          : [],
-        deviceSeriesIds.length > 0
-          ? listDeviceSeries({
-              query: {
-                id: deviceSeriesIds,
-                _limit: deviceSeriesIds.length,
-              },
-            }).then((response) =>
-              response.response.status === HttpStatus.OK ? response.data : [],
-            )
-          : [],
-        productIds.length > 0
-          ? listProducts({
-              query: {
-                id: productIds,
-                _limit: productIds.length,
-              },
-            }).then((response) =>
-              response.response.status === HttpStatus.OK ? response.data : [],
-            )
-          : [],
-        resellerIds.length > 0
-          ? listReseller({
-              query: {
-                id: resellerIds,
-                _limit: resellerIds.length,
-              },
-            }).then((response) =>
-              response.response.status === HttpStatus.OK ? response.data : [],
-            )
-          : [],
-        deviceSellerIds.length > 0
-          ? listDeviceSellers({
-              query: {
-                id: deviceSellerIds,
-                _limit: deviceSellerIds.length,
-              },
-            }).then((response) =>
-              response.response.status === HttpStatus.OK ? response.data : [],
-            )
-          : [],
-        deviceMfrIds.length > 0
-          ? listDeviceMfrs({
-              query: {
-                id: deviceMfrIds,
-                _limit: deviceMfrIds.length,
-              },
-            }).then((response) =>
-              response.response.status === HttpStatus.OK ? response.data : [],
-            )
-          : [],
-        deviceGenRecordIds.length > 0
-          ? listDeviceGenRecords({
-              query: {
-                id: deviceGenRecordIds,
-                _limit: deviceGenRecordIds.length,
-              },
-            }).then((response) =>
-              response.response.status === HttpStatus.OK ? response.data : [],
-            )
-          : [],
-      ]);
-
-      return result.map<ResourcePolicyListResult>((v) => {
-        const res: ResourcePolicyListResult = v.toObject();
-        if (v.resourceType === ResourcePolicyResourceType.CHARACTER) {
-          res.character = characters.find(
-            (character) => character.id === v.resource,
-          );
-        } else if (
-          v.resourceType === ResourcePolicyResourceType.DEVICE_SERIES
-        ) {
-          res.deviceSeries = deviceSeries.find(
-            (series) => series.id === v.resource,
-          );
-        } else if (v.resourceType === ResourcePolicyResourceType.PRODUCT) {
-          res.product = products.find((product) => product.id === v.resource);
-        } else if (v.resourceType === ResourcePolicyResourceType.RESELLER) {
-          res.reseller = resellers.find(
-            (reseller) => reseller.id === v.resource,
-          );
-        } else if (
-          v.resourceType === ResourcePolicyResourceType.DEVICE_SELLER
-        ) {
-          res.deviceSeller = deviceSellers.find(
-            (deviceSeller) => deviceSeller.id === v.resource,
-          );
-        } else if (v.resourceType === ResourcePolicyResourceType.DEVICE_MFR) {
-          res.deviceMfr = deviceMfrs.find(
-            (deviceMfr) => deviceMfr.id === v.resource,
-          );
-        } else if (
-          v.resourceType === ResourcePolicyResourceType.DEVICE_GEN_RECORD
-        ) {
-          res.deviceGenRecord = deviceGenRecords.find(
-            (deviceGenRecord) => deviceGenRecord.id === v.resource,
-          );
-        }
-        return res;
-      });
+    if (!Boolean(populate)) {
+      return result;
     }
 
-    return result;
+    // 收集各种资源类型的 ID
+    const resourceIdsByType = this.collectResourceIds(result);
+
+    // 并发获取所有资源数据
+    const resourceDataPromises = Array.from(resourceIdsByType.entries()).map(
+      ([resourceType, ids]) =>
+        this.batchGetResources(resourceType, ids).then(data => ({ resourceType, data }))
+    );
+
+    const resourceDataResults = await Promise.all(resourceDataPromises);
+
+    // 构建资源数据映射
+    const resourceDataMap = new Map<ResourcePolicyResourceType, any[]>();
+    resourceDataResults.forEach(({ resourceType, data }) => {
+      resourceDataMap.set(resourceType, data);
+    });
+
+    // 填充资源数据
+    return result.map<ResourcePolicyListResult>((policy) => {
+      const res: ResourcePolicyListResult = policy.toObject();
+      const resourceData = resourceDataMap.get(policy.resourceType) || [];
+      this.setResourceData(res, policy.resourceType, policy.resource, resourceData);
+      return res;
+    });
   }
 
   get(id: string): Promise<ResourcePolicyDocument | null> {
     return this.resourcePolicyModel.findById(id).exec();
   }
 
+  /**
+   * 更新资源策略
+   * @param id 资源策略 ID
+   * @param updateDto 更新数据传输对象
+   * @returns 更新后的资源策略文档
+   * @throws NotFoundException 当资源策略、资源或 scope 不存在时抛出
+   */
   async update(
     id: string,
     updateDto: UpdateResourcePolicyDto,
@@ -700,6 +438,12 @@ export class ResourcePolicyService {
     return this.resourcePolicyModel.findByIdAndDelete(id).exec();
   }
 
+  /**
+   * 同步资源策略，更新资源信息或删除失效策略
+   * @param id 资源策略 ID
+   * @returns 更新后的资源策略文档，如果资源不存在则返回 null
+   * @throws NotFoundException 当资源策略不存在时抛出
+   */
   async sync(id: string) {
     const resourcePolicy = await this.resourcePolicyModel.findById(id).exec();
 
@@ -717,10 +461,13 @@ export class ResourcePolicyService {
     }
 
     const { resource, resourceType } = resourcePolicy;
-    const resourceInfo = await this.getResourceInfo(resourceType, resource);
 
-    // 如果资源不存在，删除资源策略
-    if (!resourceInfo) {
+    // 尝试获取资源信息，如果资源不存在则删除资源策略
+    let resourceInfo;
+    try {
+      resourceInfo = await this.checkResource(resourceType, resource);
+    } catch {
+      // 如果资源不存在，删除资源策略
       await this.resourcePolicyModel.findByIdAndDelete(id).exec();
       return null;
     }
