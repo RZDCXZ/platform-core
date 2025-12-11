@@ -16,6 +16,7 @@ export class UpdateVirtualDeviceDto extends IntersectionType(
       "voiceId",
       "chatSettings",
       "privacySettings",
+      "playbackSettings",
     ] as const),
   )
 ) {}

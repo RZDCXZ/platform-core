@@ -1,5 +1,5 @@
 {
-  "hash": "459c5fe82f4d85ef2c16a712f5b910192f13a8e2b4769ba15d05b55b0b5d18bf",
+  "hash": "29adc7e070bdfb91846d5999ab327ad0ea37d3754bfa337dc7530a2c0c4a98fc",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -26928,6 +26928,14 @@
                 "$ref": "#/components/schemas/PrivacySettings"
               }
             ]
+          },
+          "playbackSettings": {
+            "description": "播放设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PlaybackSettings"
+              }
+            ]
           }
         },
         "required": [
@@ -27003,6 +27011,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/PrivacySettings"
+              }
+            ]
+          },
+          "playbackSettings": {
+            "description": "播放设置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PlaybackSettings"
               }
             ]
           }

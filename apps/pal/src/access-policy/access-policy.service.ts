@@ -105,17 +105,36 @@ const changeListQueryDto = (query: ListAccessPolicyQuery) => {
   const filtersCondition = buildFiltersQuery(filters);
   const scopesCondition = buildScopesQuery(scopes);
   const resourcesCondition = buildResourcesQuery(resources);
+
+  // 收集所有非空条件
+  const conditions = [];
+  if (Object.keys(filter).length > 0) {
+    conditions.push(filter);
+  }
+  if (Object.keys(filtersCondition).length > 0) {
+    conditions.push(filtersCondition);
+  }
+  if (Object.keys(scopesCondition).length > 0) {
+    conditions.push(scopesCondition);
+  }
+  if (Object.keys(resourcesCondition).length > 0) {
+    conditions.push(resourcesCondition);
+  }
+
+  // 如果有多个条件，用 $and 包装；如果只有一个，直接使用；如果没有，返回空对象
+  let finalFilter = {};
+  if (conditions.length > 1) {
+    finalFilter = { $and: conditions };
+  } else if (conditions.length === 1) {
+    finalFilter = conditions[0];
+  }
+
   return {
     limit,
     sort,
     offset,
     populate,
-    filter: {
-      ...filter,
-      ...filtersCondition,
-      ...scopesCondition,
-      ...resourcesCondition,
-    },
+    filter: finalFilter,
   };
 };
 
@@ -500,6 +519,7 @@ export class AccessPolicyService {
   }
 
   private async setAccessPolicyCache(accessPolicy: AccessPolicyDocument) {
+    console.warn("设置访问策略缓存:", accessPolicy);
     const isSupportedScopeLevel = accessPolicy.scopeLevel === ScopeLevel.CHARACTER;
     const supportedResourceTypes = [
       ResourceType.ALBUM,
@@ -511,6 +531,7 @@ export class AccessPolicyService {
 
     if (settings.accessPolicyCache.enabled && isSupportedScopeLevel && isSupportedResourceType) {
       const cacheKey = `${settings.accessPolicyCache.cacheKeys.character}${accessPolicy.scope}`;
+      console.warn("设置访问策略缓存, key:", cacheKey);
       await this.redisClient.del(cacheKey);
     }
   }
@@ -710,8 +731,18 @@ export class AccessPolicyService {
     return updatedAccessPolicy;
   }
 
-  delete(id: string) {
-    return this.accessPolicyModel.findByIdAndDelete(id).exec();
+  async delete(id: string) {
+    const deleted = await this.accessPolicyModel.findByIdAndDelete(id).exec();
+    if (deleted) {
+      const dummyAccessPolicy = new this.accessPolicyModel({
+        scopeLevel: deleted.scopeLevel,
+        scope: deleted.scope,
+        resourceType: deleted.resourceType,
+        resource: deleted.resource,
+      });
+      await this.setAccessPolicyCache(dummyAccessPolicy);
+    }
+    return deleted;
   }
 
   /**
@@ -767,13 +798,13 @@ export class AccessPolicyService {
 
     // 如果资源不存在，删除访问策略
     if (!resourceInfo) {
-      await this.accessPolicyModel.findByIdAndDelete(id).exec();
+      await this.delete(id);
       return null;
     }
 
     // 如果资源存在，更新访问策略
     const { resourceName, filters } = resourceInfo;
-    return this.accessPolicyModel
+    const updatedAccessPolicy = await this.accessPolicyModel
       .findByIdAndUpdate(
         id,
         {
@@ -785,6 +816,8 @@ export class AccessPolicyService {
         { new: true },
       )
       .exec();
+    await this.setAccessPolicyCache(updatedAccessPolicy);
+    return updatedAccessPolicy;
   }
 
   async rebuildFromUFT(uid: string): Promise<RebuildAccessPoliciesResult> {

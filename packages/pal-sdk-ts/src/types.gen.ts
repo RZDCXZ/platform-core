@@ -2255,6 +2255,10 @@ export type CreateVirtualDeviceDto = {
      * 隐私设置
      */
     privacySettings?: (PrivacySettings);
+    /**
+     * 播放设置
+     */
+    playbackSettings?: (PlaybackSettings);
 };
 
 export type CreateVoiceDto = {
@@ -5989,6 +5993,10 @@ export type UpdateVirtualDeviceDto = {
      * 隐私设置
      */
     privacySettings?: (PrivacySettings);
+    /**
+     * 播放设置
+     */
+    playbackSettings?: (PlaybackSettings);
 };
 
 export type UpdateVirtualDeviceEpithetDto = {
