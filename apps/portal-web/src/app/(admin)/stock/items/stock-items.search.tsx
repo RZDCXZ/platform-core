@@ -103,7 +103,7 @@ function StockItemSearchBar() {
             value={watch("salesOrderNo")}
           />
           <CheckboxList
-            label="产品系列"
+            label="设备系列"
             labelProp="seriesName"
             onChange={(value) => {
               setValue("seriesId", value);
