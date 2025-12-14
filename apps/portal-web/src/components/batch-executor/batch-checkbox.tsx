@@ -168,9 +168,9 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
       open={open}
       onOpenChange={() => (processing ? undefined : handleClose())}
       title={title}
-      contentClassName="pb-0"
+      contentClassName="pb-0 flex flex-col"
     >
-      <Spin spinning={loading || processing} className="flex h-full flex-col text-sm">
+      <Spin spinning={loading || processing} className="flex flex-1 flex-col text-sm overflow-hidden">
         <div className="mt-5 px-4">
           <ControlledInput
             onChange={handleChange}
@@ -205,14 +205,18 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
               color="primary"
               onCheckedChange={handleCheckAll}
               id="select-all"
-              disabled={readOnly || processing || loading}
+              disabled={readOnly || processing || loading || items.length === 0}
             />
             <Label htmlFor="select-all">全选</Label>
           </div>
         )}
 
-        <div className="relative mb-5 h-full grow overflow-y-auto px-4 pt-6">
-          {multiple ? (
+        <div className="relative mb-5 flex-1 overflow-y-auto px-4 pt-6">
+          {items.length === 0 ? (
+            <div className="flex h-full items-center justify-center text-muted-foreground">
+              暂无数据
+            </div>
+          ) : multiple ? (
             <div className="flex flex-col gap-6">
               {items.map((item) => (
                 <div
@@ -306,7 +310,7 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
             </RadioGroup>
           )}
         </div>
-        <SheetFooter className="border-border border-t px-5 py-3">
+        <SheetFooter className="flex-shrink-0 border-border border-t px-5 py-3">
           <div className="flex justify-end gap-2">
             {!readOnly && (
               <Button
@@ -316,7 +320,7 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
                   }
                 }}
                 className="rounded"
-                disabled={processing}
+                disabled={processing || items.length === 0 || checkedOptions.length === 0}
                 type="button"
               >
                 {processing ? (
