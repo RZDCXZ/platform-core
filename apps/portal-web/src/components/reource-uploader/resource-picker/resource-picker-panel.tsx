@@ -99,7 +99,7 @@ export function ResourcePickerPanel() {
               ))}
             </div>
           ) : (
-            <div className="flex size-full items-center justify-center text-sm text-black/35">
+            <div className="text-muted-foreground flex size-full items-center justify-center text-sm">
               暂无符合条件资源
             </div>
           )}

@@ -1,9 +1,19 @@
+import type { Character } from "@/features/character";
+import type { ChatTopic } from "@/features/chat-topics";
+
 import { PushProject } from "../project";
 
 export type {
   CreateMessageDto,
   UpdateMessageDto,
 } from "@haivivi/push-sdk-ts-fetch";
+
+export type MessageDigitalContentType = "CHARACTOR" | "CHAT_TOPIC";
+
+export interface MessageDigitalContent {
+  type: MessageDigitalContentType;
+  resource: string;
+}
 
 export type ChannelType =
   | "SMS"
@@ -138,9 +148,19 @@ export interface Message {
   project: PushProject;
   title: string;
   tags?: Array<string>;
+  digitalContents?: Array<MessageDigitalContent>;
   recipient?: Array<string>;
   statusSummary?: StatusSummary;
   expiresAt?: Date;
   scheduledAt?: Date;
   jobId?: string;
+}
+
+export interface DigitalContentInfo extends MessageDigitalContent {
+  character?: Character;
+  chatTopic?: ChatTopic;
+}
+
+export interface MessageWithExpandInfo extends Message {
+  digitalContentInfos: DigitalContentInfo[];
 }

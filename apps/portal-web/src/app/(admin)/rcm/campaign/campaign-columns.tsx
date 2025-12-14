@@ -18,7 +18,11 @@ import { usePermission } from "@/hooks/use-permission";
 import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
-import { deleteCampaignAction, listDeviceGiftCardByCampaignId, updateCampaignAction } from "./action";
+import {
+  deleteCampaignAction,
+  listDeviceGiftCardByCampaignId,
+  updateCampaignAction,
+} from "./action";
 import { editCampaignSchema } from "./schema";
 import { useCampaign } from "./use-campaign";
 
@@ -38,7 +42,11 @@ export const useCampaignColumns = () => {
     async (campaign: Campaign) => {
       await confirm({
         title: "确认删除",
-        description: `您即将删除促销 ${campaign.name}。`,
+        description: (
+          <div>
+            您即将删除促销 <b>{campaign.name}</b>。您确定要继续吗？
+          </div>
+        ),
         onConfirm: async () => {
           try {
             // 检查是否可以删除
@@ -66,11 +74,8 @@ export const useCampaignColumns = () => {
     [confirm, toaster],
   );
 
-    const handleUpdate = useCallback(async (
-      campaignId: string,
-      columnId: string,
-      value: unknown,
-    ) => {
+  const handleUpdate = useCallback(
+    async (campaignId: string, columnId: string, value: unknown) => {
       try {
         const response = await updateCampaignAction(campaignId, {
           [columnId]: value,
@@ -83,7 +88,9 @@ export const useCampaignColumns = () => {
       } catch {
         toaster.error("更新失败，请重试");
       }
-    }, [toaster]);
+    },
+    [toaster],
+  );
 
   const columns = useMemo(
     () => [
@@ -92,7 +99,6 @@ export const useCampaignColumns = () => {
         id: "name",
         header: "促销名",
         meta: { fixed: "left", inlineEditing: true },
-        maxSize: 480,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="name"
@@ -179,6 +185,7 @@ export const useCampaignColumns = () => {
       columnHelper.accessor((row) => row.freePlan.quantity, {
         id: "quantity",
         header: "数量",
+        size: 120,
         meta: { inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellInput
@@ -190,6 +197,7 @@ export const useCampaignColumns = () => {
               handleUpdate(row.original.id, columnId, Number(value))
             }
             value={row.original.freePlan.quantity}
+            editorProps={{ classNames: { wrapper: "w-[120px]" } }}
             onlyNumber
           />
         ),
@@ -241,7 +249,7 @@ export const useCampaignColumns = () => {
                     icon: Trash2,
                     permissions: [permissions.rcm.campaign.delete],
                     handler: handleDelete,
-                    className: "text-error hover:text-error",
+                    className: "text-error/70! hover:bg-error/5!",
                   },
                 ];
                 return <TableActions actions={actions} data={row.original} />;

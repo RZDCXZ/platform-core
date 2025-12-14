@@ -4,6 +4,7 @@ import { MongooseModule } from "@nestjs/mongoose";
 import { DeviceGiftCardModule } from "src/device-gift-card";
 import { DeviceLogModule } from "src/device-log";
 import { GearCheckInRecordModule } from "src/gear-check-in-record/gear-check-in-record.module";
+import { GiftCardModule } from "src/gift-card";
 import { OrderModule } from "src/order";
 import { PaymentModule } from "src/payment";
 import { PlanModule } from "src/plan";
@@ -29,6 +30,7 @@ import { MembershipService } from "./membership.service";
     PlanModule,
     SubscriptionModule,
     DeviceGiftCardModule,
+    GiftCardModule,
     PaymentModule,
     UserModule,
     DeviceLogModule,

@@ -43,7 +43,11 @@ export const useDeviceGiftCardColumns = () => {
     try {
       await confirm({
         title: "确认删除",
-        description: `您即将删除设备礼品卡 ${deviceGiftCard.code}。您确定要继续吗？`,
+        description: (
+          <div>
+            您即将删除设备礼品卡 <b>{deviceGiftCard.code}</b>。您确定要继续吗？
+          </div>
+        ),
         onConfirm: async () => {
           const response = await deleteDeviceGiftCardAction(deviceGiftCard.id);
           if (response.success) {
@@ -103,8 +107,6 @@ export const useDeviceGiftCardColumns = () => {
       id: "code",
       header: "code",
       meta: { inlineEditing: true },
-      maxSize: 200,
-      size: 200,
       cell: ({ cell, row, table }) => (
         <EditableCellInput
           columnId="code"
@@ -116,6 +118,7 @@ export const useDeviceGiftCardColumns = () => {
           fieldError={fieldErrors[`${row.index}-code`]}
           disableEdit={!!row.original.sn}
           className="font-mono"
+          maxWidth={200}
           editorProps={{
             classNames: {
               input: "field-sizing-content font-mono",
@@ -171,7 +174,7 @@ export const useDeviceGiftCardColumns = () => {
     columnHelper.accessor((row) => row.tags?.join(", ") || "", {
       id: "tags",
       header: "标签",
-      size: 480,
+      size: 400,
       meta: { inlineEditing: true },
       cell: ({ row, table }) => {
         const selectedValues = row.original.tags || [];
@@ -227,7 +230,7 @@ export const useDeviceGiftCardColumns = () => {
           },
           {
             type: "button",
-            label: "详细信息",
+            label: "查看",
             icon: Eye,
             permissions: [permissions.rcm.deviceGiftCard.view],
             handler: showDeviceGiftCardDetail,

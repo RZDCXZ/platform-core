@@ -2,6 +2,7 @@ import { Repeat } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
 import { BatchCheckbox, BatchCheckboxItem } from "@/components/batch-executor";
+import { TextTruncate } from "@/components/text-truncate";
 import { type Voice } from "@/features/voice";
 import { useToast } from "@/hooks/use-toast";
 
@@ -29,21 +30,27 @@ export function VoiceSwitchTtsModel({
     (voices: Voice[]): BatchCheckboxItem[] => {
       return voices.map((voice) => ({
         label: (
-          <>
-            {voice.name}
-            {":"}
-            <span className="text-foreground/35">
-              {voice.ttsModel?.name ? voice.ttsModel.name : "--"}
-            </span>{" "}
-            <Repeat size={16} />
-            <span className="text-foreground/35">
-              {voice.ttsModelBackup?.name ? (
-                <> {voice.ttsModelBackup.name}</>
-              ) : (
-                <> --</>
-              )}
-            </span>
-          </>
+          <div className="flex items-center gap-1 min-w-0 w-full">
+            <div className="flex-shrink-0 max-w-[120px]">
+              <TextTruncate text={voice.name} lines={1} className="text-sm" />
+            </div>
+            <span className="flex-shrink-0">:</span>
+            <div className="text-foreground/35 max-w-[100px]">
+              <TextTruncate
+                text={voice.ttsModel?.name || "--"}
+                lines={1}
+                className="text-sm"
+              />
+            </div>
+            <Repeat size={16} className="flex-shrink-0" />
+            <div className="text-foreground/35 max-w-[100px]">
+              <TextTruncate
+                text={voice.ttsModelBackup?.name || "--"}
+                lines={1}
+                className="text-sm"
+              />
+            </div>
+          </div>
         ),
         value: voice.id,
       }));

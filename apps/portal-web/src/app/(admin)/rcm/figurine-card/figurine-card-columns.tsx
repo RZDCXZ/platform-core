@@ -27,7 +27,11 @@ export const useFigurineCardColumns = () => {
     try {
       await confirm({
         title: "确认删除",
-        description: `您即将删除 F 卡 ${figurineCard.code}。您确定要继续吗？`,
+        description: (
+          <div>
+            您即将删除 F 卡 <b>{figurineCard.code}</b>。您确定要继续吗？
+          </div>
+        ),
         onConfirm: async () => {
           const response = await deleteFigurineCardAction(figurineCard.id);
           if (response.success) {
@@ -46,9 +50,7 @@ export const useFigurineCardColumns = () => {
       header: "code",
       cell: ({ cell }) => {
         const code = cell.getValue();
-        return (
-          <span className="font-mono">{code}</span>
-        );
+        return <span className="font-mono">{code}</span>;
       },
     }),
     columnHelper.accessor((row) => row.figurine?.name || "", {
@@ -82,21 +84,21 @@ export const useFigurineCardColumns = () => {
         <span className="font-mono">{row.original.useBy || "--"}</span>
       ),
     }),
-    columnHelper.accessor((row) => row.useAt ? ymdhms(row.useAt) : "", {
+    columnHelper.accessor((row) => (row.useAt ? ymdhms(row.useAt) : ""), {
       id: "useAt",
       header: "兑换时间",
       enableSorting: true,
       cell: ({ row }) =>
         row.original?.useAt ? ymdhms(row.original.useAt) : "--",
     }),
-    columnHelper.accessor((row) => row.createAt ? ymdhms(row.createAt) : "", {
+    columnHelper.accessor((row) => (row.createAt ? ymdhms(row.createAt) : ""), {
       id: "createAt",
       header: "创建时间",
       enableSorting: true,
       cell: ({ row }) =>
         row.original?.createAt ? ymdhms(row.original.createAt) : "--",
     }),
-    columnHelper.accessor((row) => row.updateAt ? ymdhms(row.updateAt) : "", {
+    columnHelper.accessor((row) => (row.updateAt ? ymdhms(row.updateAt) : ""), {
       id: "updateAt",
       header: "更新时间",
       enableSorting: true,
@@ -121,7 +123,7 @@ export const useFigurineCardColumns = () => {
           },
           {
             type: "button",
-            label: "详情",
+            label: "查看",
             icon: Eye,
             permissions: [permissions.rcm.figurineCard.view],
             handler: (data) => showFigurineCardDetail(data),
@@ -129,7 +131,7 @@ export const useFigurineCardColumns = () => {
           {
             type: "button",
             label: "删除",
-            className: "text-error/70!",
+            className: "text-error/70! hover:bg-error/5!",
             icon: Trash2,
             permissions: [permissions.rcm.figurineCard.delete],
             hidden: (data) => !!data.useBy,
@@ -142,4 +144,3 @@ export const useFigurineCardColumns = () => {
     }),
   ];
 };
-

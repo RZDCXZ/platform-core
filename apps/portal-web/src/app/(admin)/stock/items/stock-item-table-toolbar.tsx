@@ -56,7 +56,7 @@ export function StockItemTableToolbar({ pagination }: StockItemToolbarProps) {
               requiredPermissions={[permissions.stock.orderSync]}
             >
               <Button
-                className="hidden rounded-lg border md:flex"
+                className="rounded-lg border"
                 variant="ghost"
                 onClick={() => {
                   setOrderSyncDrawerVisible(true);

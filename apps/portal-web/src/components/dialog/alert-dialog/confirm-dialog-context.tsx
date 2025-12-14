@@ -6,6 +6,7 @@ import { ConfirmDialog, type ConfirmDialogProps } from "./confirm-dialog";
 
 interface ConfirmDialogOptions {
   title?: string;
+  maxTitleLines?: number;
   description?: string | React.ReactNode;
   confirmText?: string;
   cancelText?: string;
@@ -81,6 +82,7 @@ export const ConfirmDialogProvider: React.FC<{
     cancelText: "取消",
     variant: "default",
     isLoading: false,
+    maxTitleLines: 1,
   });
 
   const resolveRef = useRef<((value: boolean) => void) | null>(null);
@@ -96,6 +98,7 @@ export const ConfirmDialogProvider: React.FC<{
         confirmText: options.confirmText || "确认",
         cancelText: options.cancelText || "取消",
         variant: options.variant || "default",
+        maxTitleLines: options.maxTitleLines ?? 1,
         originalOnConfirm: options.onConfirm,
       });
     });
@@ -147,6 +150,7 @@ export const ConfirmDialogProvider: React.FC<{
         cancelText={dialogState.cancelText}
         variant={dialogState.variant}
         isLoading={dialogState.isLoading}
+        maxTitleLines={dialogState.maxTitleLines}
         onConfirm={handleConfirm}
         onCancel={handleCancel}
         onOpenChange={handleOpenChange}

@@ -1,8 +1,13 @@
-import { Injectable } from "@nestjs/common";
+import {
+  Injectable,
+  PreconditionFailedException,
+} from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
+import { BaseDeleteDto } from "@repo/shared-module/common/mongo/mongo.dto";
 import { isMongoId } from "class-validator";
 import { Model } from "mongoose";
 
+import { errCodes } from "src/common";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { UserService } from "src/user";
 
@@ -53,7 +58,7 @@ export class DeviceGiftCardService {
     @InjectModel(DeviceGiftCard.name)
     private readonly deviceGiftCardModel: Model<DeviceGiftCardDocument>,
     private readonly userService: UserService,
-  ) {}
+  ) { }
 
   create(createDto: CreateDeviceGiftCardDto, expireAt: Date) {
     const createdDeviceGiftCard = new this.deviceGiftCardModel({
@@ -164,19 +169,63 @@ export class DeviceGiftCardService {
       .exec();
   }
 
-  delete(id: string) {
-    return this.deviceGiftCardModel.findByIdAndDelete(id).exec();
+  delete(id: string, deleteDto: BaseDeleteDto) {
+    return this.deviceGiftCardModel.findByIdAndUpdate(id, deleteDto).exec();
   }
 
-  async deleteByIdOrCode(searchCriteria: string) {
+  async deleteByIdOrCode(
+    searchCriteria: string,
+    deleteDto: BaseDeleteDto,
+  ) {
     if (isMongoId(searchCriteria)) {
-      return this.deviceGiftCardModel.findByIdAndDelete(searchCriteria).exec();
+      return this.deviceGiftCardModel
+        .findByIdAndUpdate(searchCriteria, deleteDto)
+        .exec();
     } else {
       const parts = searchCriteria.split(":");
       if (parts.length === 2) {
         const [prop, value] = parts;
         const query = { [prop as string]: value };
-        return this.deviceGiftCardModel.findOneAndDelete(query).exec();
+        return this.deviceGiftCardModel
+          .findOneAndUpdate(query, deleteDto)
+          .exec();
+      }
+    }
+    return null;
+  }
+
+  async restoreByIdOrCode(searchCriteria: string) {
+    const deviceGiftCard = await this.getByIdOrCode(searchCriteria);
+    if (deviceGiftCard && (!deviceGiftCard.deleteBy || !deviceGiftCard.deleteAt)) {
+      throw new PreconditionFailedException({
+        code: errCodes.DEVICE_GIFT_CARD_CANNOT_RESTORE,
+        message: `DeviceGiftCard ${searchCriteria} is not deleted and cannot be restored.`,
+        details: [
+          {
+            field: "deviceGiftCardId",
+            message: `DeviceGiftCard ${searchCriteria} is not in a deleted state.`,
+          },
+        ],
+      });
+    }
+    const updateQuery = {
+      $unset: {
+        deleteBy: 1,
+        deleteAt: 1,
+      },
+    };
+    if (isMongoId(searchCriteria)) {
+      return this.deviceGiftCardModel
+        .findByIdAndUpdate(searchCriteria, updateQuery, { new: true })
+        .exec();
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value };
+        return this.deviceGiftCardModel
+          .findOneAndUpdate(query, updateQuery, { new: true })
+          .exec();
       }
     }
     return null;

@@ -62,7 +62,7 @@ export const useVoiceColumns = () => {
       header: "演示音频",
       cell: ({ row }) =>
         row.original.showcaseAudio ? (
-          <FileThumbnail fileUrl={row.original.showcaseAudio}/>
+          <FileThumbnail fileUrl={row.original.showcaseAudio} />
         ) : null,
     }),
     columnHelper.accessor("voicer", {
@@ -81,7 +81,7 @@ export const useVoiceColumns = () => {
         const actions: TableAction<VoiceWithAccessPolicy>[] = [
           {
             type: "button",
-            label: "详细信息",
+            label: "查看",
             icon: Eye,
             permissions: routes.apps.cdcc.voices.permissions,
             handler: showVoiceDetail,

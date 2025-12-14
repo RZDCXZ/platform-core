@@ -8,14 +8,14 @@ import {
   IsString,
 } from "class-validator";
 
-import { QueryDto } from "src/common";
+import { QueryDtoWithSoftDelete } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
 import { FigurineCardDoc } from "../entities/figurine-card.entity";
 
 const sortParams = getSortParams(FigurineCardDoc);
 
-export class ListFigurineCardQuery extends OmitType(QueryDto, ["_sort"]) {
+export class ListFigurineCardQuery extends OmitType(QueryDtoWithSoftDelete, ["_sort"]) {
   /**
    * 按Id筛选
    */

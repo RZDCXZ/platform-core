@@ -19,7 +19,7 @@ export function ApplicationMobile() {
           fontFamily="Noto Sans SC"
           lineHeight={40 / 30}
           unit="em"
-          text="HAIVIVI PAL APP"
+          text="Haivivi APP"
         />
         <MagicWords
           delay={0.05}

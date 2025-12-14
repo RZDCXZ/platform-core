@@ -2780,7 +2780,7 @@ export type Person = {
 /**
  * 支付渠道
  */
-export type PlanChannel = 'APP_STORE' | 'WECHAT' | 'ALIPAY' | 'TEST' | 'DISCOUNT_ORDER_TICKET' | 'DEVICE_GIFT_CARD' | 'DEVICE_FIRST_BIND';
+export type PlanChannel = 'APP_STORE' | 'WECHAT' | 'ALIPAY' | 'TEST' | 'DISCOUNT_ORDER_TICKET' | 'DEVICE_GIFT_CARD' | 'DEVICE_FIRST_BIND' | 'GIFT_CARD';
 
 /**
  * 时长
@@ -2872,6 +2872,13 @@ export type TunedLLM = {
 export type UpdateDgcByRedeem = {
     /**
      * 礼品卡 code
+     */
+    code: string;
+};
+
+export type UpdateGicByRedeem = {
+    /**
+     * 礼品卡代码
      */
     code: string;
 };
@@ -4307,6 +4314,14 @@ export type RedeemByCodeData = {
 export type RedeemByCodeResponse = (PalAppRedeemByCodeResult);
 
 export type RedeemByCodeError = unknown;
+
+export type RedeemByGicCodeData = {
+    body: UpdateGicByRedeem;
+};
+
+export type RedeemByGicCodeResponse = (PalAppRedeemByCodeResult);
+
+export type RedeemByGicCodeError = unknown;
 
 export type AppCheckInResponse = (PalAppUserCheckInRecord);
 

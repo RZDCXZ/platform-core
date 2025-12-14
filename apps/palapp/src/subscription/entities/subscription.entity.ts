@@ -9,22 +9,12 @@ import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { IsEnum, IsNotEmpty } from "class-validator";
 
 import { MongoEntity } from "src/mongo";
-import { PalAppPlan } from "src/plan";
+import { PalAppPlan, PlanChannelEnum } from "src/plan";
 
 export const SubscriptionStatusEnum: { [K in SubscriptionStatusType]: K } = {
   CREATED: "CREATED",
   VALID: "VALID",
   CANCELLED: "CANCELLED",
-};
-
-export const PlanChannelEnum: { [K in PlanChannelType]: K } = {
-  APP_STORE: "APP_STORE",
-  WECHAT: "WECHAT",
-  ALIPAY: "ALIPAY",
-  TEST: "TEST",
-  DISCOUNT_ORDER_TICKET: "DISCOUNT_ORDER_TICKET",
-  DEVICE_GIFT_CARD: "DEVICE_GIFT_CARD",
-  DEVICE_FIRST_BIND: "DEVICE_FIRST_BIND",
 };
 
 export class PalAppSubscriptionDoc extends OmitType(SubscriptionBaseDoc, [

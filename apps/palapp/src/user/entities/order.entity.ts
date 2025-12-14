@@ -2,13 +2,10 @@ import { Order, OrderStatus, PlanChannel } from "@haivivi/pal-sdk-ts-fetch";
 import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
 import { OrderBaseDoc } from "@repo/shared-module/order/entities/order.entity";
 import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
-import {
-  IsEnum,
-  IsNotEmpty, IsOptional, IsString,
-} from "class-validator";
+import { IsEnum, IsNotEmpty, IsOptional, IsString } from "class-validator";
 
 import { MongoEntity } from "src/mongo";
-import { PalAppPlan } from "src/plan";
+import { PalAppPlan, PlanChannelEnum } from "src/plan";
 
 export const OrderStatusEnum: { [K in OrderStatus]: K } = {
   CREATED: "CREATED",
@@ -17,21 +14,11 @@ export const OrderStatusEnum: { [K in OrderStatus]: K } = {
   CANCELLED: "CANCELLED",
 };
 
-export const PlanChannelEnum: { [K in PlanChannel]: K } = {
-  APP_STORE: "APP_STORE",
-  WECHAT: "WECHAT",
-  ALIPAY: "ALIPAY",
-  TEST: "TEST",
-  DISCOUNT_ORDER_TICKET: "DISCOUNT_ORDER_TICKET",
-  DEVICE_GIFT_CARD: "DEVICE_GIFT_CARD",
-  DEVICE_FIRST_BIND: "DEVICE_FIRST_BIND",
-};
-
 export class PalAppOrderDoc extends OmitType(OrderBaseDoc, [
   "status",
   "channel",
   "userScope",
-] as const)  {
+] as const) {
   /**
    * 用户id
    */

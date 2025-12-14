@@ -1,10 +1,4 @@
-import {
-  Image,
-  Info,
-  LayoutGrid,
-  MessageSquareMore,
-  SquareMenu,
-} from "lucide-react";
+import { Image, Info, LayoutGrid, SquareMenu } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
@@ -46,13 +40,6 @@ const menuItems: IMenuItem[] = [
     url: routes.apps.portalWebsiteConfig.app.index.path,
     permissions: routes.apps.portalWebsiteConfig.app.index.permissions,
     icon: <LayoutGrid size={16} />,
-  },
-  {
-    key: "portal-website-config-push",
-    label: "消息所属项目",
-    url: routes.apps.portalWebsiteConfig.push.index.path,
-    permissions: routes.apps.portalWebsiteConfig.push.index.permissions,
-    icon: <MessageSquareMore size={16} />,
   },
 ];
 

@@ -17,6 +17,7 @@ import { settings } from "src/config";
 import { MongoErrorsInterceptor } from "src/mongo";
 
 import { AppModule } from "./app.module";
+
 // import { ByWhoInterceptor } from "./auth";
 
 const openapiPath = "openapi.json";
@@ -39,6 +40,7 @@ async function bootstrap() {
     // 开启所有日志级别，保留原有日志配置
     logger: ["error", "warn", "log", "debug", "verbose"],
   });
+
   app.set("trust proxy", true);
   app.setGlobalPrefix(settings.prefix);
 

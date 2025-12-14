@@ -42,7 +42,9 @@ export const useDcaColumns = (canReset?: boolean) => {
   const { confirm } = useConfirmDialog();
   const toaster = useToast();
 
-  const handleResetStatus = async (digitalContentDraft: DigitalContentDraft) => {
+  const handleResetStatus = async (
+    digitalContentDraft: DigitalContentDraft,
+  ) => {
     try {
       await confirm({
         title: "确认重置",
@@ -68,7 +70,6 @@ export const useDcaColumns = (canReset?: boolean) => {
   const baseColumns = [
     columnHelper.accessor("title", {
       header: "数字内容名称",
-      maxSize: 480,
       meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
@@ -192,13 +193,16 @@ export const useDcaColumns = (canReset?: boolean) => {
     columnHelper.display({
       id: "actions",
       header: "操作",
+      meta: {
+        fixed: "right",
+      },
       cell: ({ row }) => {
         const status = row.original.status;
 
         const actions: TableAction<DigitalContentDraft>[] = [
           {
             type: "button",
-            label: "详情",
+            label: "查看",
             icon: Eye,
             handler: (data) => setSelectedDraft(data),
           },
@@ -222,7 +226,7 @@ export const useDcaColumns = (canReset?: boolean) => {
           });
         }
 
-        if (status==="STORED") {
+        if (status === "STORED") {
           actions.push({
             type: "button",
             label: "复制链接",
@@ -230,7 +234,7 @@ export const useDcaColumns = (canReset?: boolean) => {
             permissions: [permissions.dca.view],
             handler: (digitalContentDraft: DigitalContentDraft) => {
               handleCopyLink(digitalContentDraft?.audioTrack?.url);
-            }
+            },
           });
         }
         return <TableActions actions={actions} data={row.original} />;

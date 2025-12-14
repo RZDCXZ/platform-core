@@ -65,14 +65,4 @@ export const portalWebsiteConfigRoutes = {
       permissions: [portalWebsiteConfigPermissions.edit],
     },
   },
-  push: {
-    index: {
-      path: "/portal-website-config/push-config",
-      permissions: [portalWebsiteConfigPermissions.view],
-    },
-    edit: {
-      path: "/portal-website-config/push-config/edit",
-      permissions: [portalWebsiteConfigPermissions.edit],
-    },
-  },
 };

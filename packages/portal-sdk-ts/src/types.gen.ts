@@ -595,33 +595,6 @@ export type PortalMenuItem = {
     children?: Array<PortalMenuItem>;
 };
 
-export type PortalPushConfig = {
-    /**
-     * Entity id
-     */
-    id: string;
-    /**
-     * Entity created at when
-     */
-    createAt?: Date;
-    /**
-     * Entity updated at when
-     */
-    updateAt?: Date;
-    /**
-     * Entity created by who
-     */
-    createBy?: string;
-    /**
-     * Entity updated by who
-     */
-    updateBy?: string;
-    /**
-     * 项目 ID
-     */
-    projectId: string;
-};
-
 export type Resource = {
     /**
      * Entity id
@@ -1102,13 +1075,6 @@ export type UpsertPortalMenuDto = {
     items: Array<PortalMenuItem>;
 };
 
-export type UpsertPortalPushConfigDto = {
-    /**
-     * 项目 ID
-     */
-    projectId: string;
-};
-
 export type Warehouse = {
     type: WarehouseType;
     name: string;
@@ -1167,18 +1133,6 @@ export type UpsertPortalAppListData = {
 export type UpsertPortalAppListResponse = (PortalAppList);
 
 export type UpsertPortalAppListError = unknown;
-
-export type GetPortalPushConfigResponse = (PortalPushConfig);
-
-export type GetPortalPushConfigError = unknown;
-
-export type UpsertPortalPushConfigData = {
-    body: UpsertPortalPushConfigDto;
-};
-
-export type UpsertPortalPushConfigResponse = (PortalPushConfig);
-
-export type UpsertPortalPushConfigError = unknown;
 
 export type CreatePartnerData = {
     body: CreatePartnerDto;
@@ -1614,6 +1568,10 @@ export type ListResourcePolicyData = {
          */
         id?: Array<(string)>;
         /**
+         * MongoDB原生查询对象的JSON字符串，支持复杂查询如$and、$or、$in等
+         */
+        mongoQuery?: string;
+        /**
          * 是否对resource进行populate
          */
         populate?: boolean;
@@ -1633,6 +1591,10 @@ export type ListResourcePolicyData = {
          * scopes查询，每个元素格式为scopeLevel:scope
          */
         scopes?: Array<(string)>;
+        /**
+         * title 精确查询
+         */
+        title?: string;
         /**
          * title 模糊查询
          */
@@ -2188,32 +2150,6 @@ export type UpsertPortalAppListResponseTransformer = (data: any) => Promise<Upse
 
 export const UpsertPortalAppListResponseTransformer: UpsertPortalAppListResponseTransformer = async (data) => {
     PortalAppListModelResponseTransformer(data);
-    return data;
-};
-
-export type GetPortalPushConfigResponseTransformer = (data: any) => Promise<GetPortalPushConfigResponse>;
-
-export type PortalPushConfigModelResponseTransformer = (data: any) => PortalPushConfig;
-
-export const PortalPushConfigModelResponseTransformer: PortalPushConfigModelResponseTransformer = data => {
-    if (data?.createAt) {
-        data.createAt = new Date(data.createAt);
-    }
-    if (data?.updateAt) {
-        data.updateAt = new Date(data.updateAt);
-    }
-    return data;
-};
-
-export const GetPortalPushConfigResponseTransformer: GetPortalPushConfigResponseTransformer = async (data) => {
-    PortalPushConfigModelResponseTransformer(data);
-    return data;
-};
-
-export type UpsertPortalPushConfigResponseTransformer = (data: any) => Promise<UpsertPortalPushConfigResponse>;
-
-export const UpsertPortalPushConfigResponseTransformer: UpsertPortalPushConfigResponseTransformer = async (data) => {
-    PortalPushConfigModelResponseTransformer(data);
     return data;
 };
 

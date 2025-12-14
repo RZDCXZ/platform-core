@@ -28,6 +28,7 @@ import { PalAppListPaymentQuery } from "./dto/list-payment.dto";
 import { PalAppListPointBalanceChangeQuery } from "./dto/list-point-balance-change.dto";
 import { ListPalAppUserCheckInRecordQuery } from "./dto/list-user-check-in-record.dto";
 import { UpdateDgcByRedeem } from "./dto/update-dgc-by-redeem.dto";
+import { UpdateGicByRedeem } from "./dto/update-gic-by-redeem.dto";
 import { PalAppMembership } from "./entities/membership.entity";
 import { PalAppOnlyToken } from "./entities/only-token.entity";
 import { PalAppPayment } from "./entities/payment.entity";
@@ -165,6 +166,30 @@ export class UserController {
     @Body() body: UpdateDgcByRedeem,
   ): Promise<PalAppRedeemByCodeResult> {
     return await this.userService.redeemByCode(req.user.subject, body);
+  }
+
+  /**
+   * Redeem general gift card
+   */
+  @UseGuards(UserThrottlerGuard)
+  @Throttle({
+    default: {
+      ttl: seconds(60),
+      limit: 2,
+    },
+  })
+  @ApiOperation({ operationId: "redeemByGicCode" })
+  @ApiOkResponse({
+    description: "The gift card has been redeemed successfully",
+    type: PalAppRedeemByCodeResult,
+  })
+  @HttpCode(HttpStatus.OK)
+  @Post("memberships/@redeemByGicCode")
+  async redeemByGicCode(
+    @Request() req: RequestWithPassport,
+    @Body() body: UpdateGicByRedeem,
+  ): Promise<PalAppRedeemByCodeResult> {
+    return await this.userService.redeemByGicCode(req.user.subject, body);
   }
 
   /**

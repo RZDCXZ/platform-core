@@ -11,7 +11,7 @@ export const DIALOG_STYLES = {
   header: "border-b px-5 py-4",
 
   /** 对话框标题文字的基础样式 */
-  title: "text-sm font-medium",
+  title: "text-sm font-medium pr-8",
 
   /** 对话框底部按钮区域的基础样式 */
   footer: "gap-3 px-5 py-3 border-t",

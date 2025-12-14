@@ -2,6 +2,7 @@ import { Repeat } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
 import { BatchCheckbox, BatchCheckboxItem } from "@/components/batch-executor";
+import { TextTruncate } from "@/components/text-truncate";
 import { type PodcastWithAccessPolicy } from "@/features/podcast";
 import { useToast } from "@/hooks/use-toast";
 
@@ -33,21 +34,27 @@ export function PodcastSwitchTunedLLMS({
       return podcasts.map((podcast) => ({
         value: podcast.id,
         label: (
-          <>
-            {podcast.title}
-            {":"}
-            <span className="text-foreground/35">
-              {podcast.tunedLLM?.name ? podcast.tunedLLM.name : "--"}
-            </span>{" "}
-            <Repeat size={16} />
-            <span className="text-foreground/35">
-              {podcast.tunedLLMBackup?.name ? (
-                <> {podcast.tunedLLMBackup.name}</>
-              ) : (
-                <> --</>
-              )}
-            </span>
-          </>
+          <div className="flex items-center gap-1 min-w-0 w-full">
+            <div className="flex-shrink-0 max-w-[120px]">
+              <TextTruncate text={podcast.title} lines={1} className="text-sm" />
+            </div>
+            <span className="flex-shrink-0">:</span>
+            <div className="text-foreground/35 max-w-[100px]">
+              <TextTruncate
+                text={podcast.tunedLLM?.name || "--"}
+                lines={1}
+                className="text-sm"
+              />
+            </div>
+            <Repeat size={16} className="flex-shrink-0" />
+            <div className="text-foreground/35 max-w-[100px]">
+              <TextTruncate
+                text={podcast.tunedLLMBackup?.name || "--"}
+                lines={1}
+                className="text-sm"
+              />
+            </div>
+          </div>
         ),
       }));
     },

@@ -1523,6 +1523,78 @@ export type CreateGearCheckInRecordDto = {
     checkInIp?: string;
 };
 
+export type CreateGeneralCampaignDto = {
+    quantity: number;
+    planId: string;
+    gtmLabels?: Array<(string)>;
+    /**
+     * 促销名
+     */
+    name: string;
+    /**
+     * 促销过期时间
+     */
+    expireAt: Date;
+};
+
+export type CreateGicGenRecordDto = {
+    /**
+     * 促销Id
+     */
+    generalCampaignId: string;
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
+    /**
+     * 生成数量
+     */
+    quantity: number;
+    /**
+     * 批次
+     */
+    week: string;
+    /**
+     * 制造商 ID
+     */
+    deviceMfrId: string;
+    /**
+     * 销售渠道 ID
+     */
+    deviceSellerId: string;
+};
+
+export type CreateGiftCardDto = {
+    /**
+     * 是否启用
+     */
+    isActive: boolean;
+    /**
+     * 促销Id
+     */
+    generalCampaignId: string;
+    /**
+     * 卡号
+     */
+    code: string;
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
+    /**
+     * 销售渠道 ID
+     */
+    deviceSellerId: string;
+    /**
+     * 制造商 ID
+     */
+    deviceMfrId: string;
+    /**
+     * 批次
+     */
+    week: string;
+};
+
 export type CreateHourlyAggregationDto = {
     type: HourlyAggregationType;
     startTime: Date;
@@ -2343,6 +2415,14 @@ export type DeviceGiftCard = {
      */
     updateBy?: string;
     /**
+     * Entity deleted at when
+     */
+    deleteAt?: Date;
+    /**
+     * Entity deleted by who
+     */
+    deleteBy?: string;
+    /**
      * 促销
      */
     campaign: (Campaign);
@@ -2873,6 +2953,14 @@ export type FigurineCard = {
      */
     updateBy?: string;
     /**
+     * Entity deleted at when
+     */
+    deleteAt?: Date;
+    /**
+     * Entity deleted by who
+     */
+    deleteBy?: string;
+    /**
      * figurine ID
      */
     figurine: (Figurine);
@@ -3000,6 +3088,42 @@ export type GearCheckInType = 'DAILY_FIRST_CHAT' | 'DAILY_CHAT_30MIN';
  */
 export type Gender = 'MALE' | 'FEMALE' | 'UNKNOWN';
 
+export type GeneralCampaign = {
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    gtmLabels?: Array<(string)>;
+    /**
+     * 促销名
+     */
+    name: string;
+    /**
+     * 促销过期时间
+     */
+    expireAt: Date;
+    /**
+     * free plan
+     */
+    freePlan: (FreePlanDoc);
+};
+
 export type GenerateDeviceLogBackupsDto = {
     start?: Date;
     end?: Date;
@@ -3010,6 +3134,150 @@ export type GetMembershipByUserDto = {
      * 用户 Id
      */
     uid: string;
+};
+
+export type GicGenRecord = {
+    status?: GicGenRecordStatus;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * 促销
+     */
+    generalCampaign: (GeneralCampaign);
+    /**
+     * 销售渠道 ID
+     */
+    deviceSellerId: string;
+    /**
+     * 制造商 ID
+     */
+    deviceMfrId: string;
+    /**
+     * 批次
+     */
+    week: string;
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
+    /**
+     * 生成数量
+     */
+    quantity: number;
+    /**
+     * 禁用数量
+     */
+    inactiveCount?: number;
+};
+
+/**
+ * 生成状态
+ */
+export type GicGenRecordStatus = 'DOING' | 'DONE' | 'ERROR';
+
+export type GiftCard = {
+    /**
+     * 是否启用
+     */
+    isActive: boolean;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+    /**
+     * Entity deleted at when
+     */
+    deleteAt?: Date;
+    /**
+     * Entity deleted by who
+     */
+    deleteBy?: string;
+    /**
+     * 通用礼品卡促销
+     */
+    generalCampaign: (GeneralCampaign);
+    /**
+     * 销售渠道 ID
+     */
+    deviceSellerId: string;
+    /**
+     * 制造商 ID
+     */
+    deviceMfrId: string;
+    /**
+     * 批次
+     */
+    week: string;
+    /**
+     * 卡号
+     */
+    code: string;
+    /**
+     * 促销有效期
+     */
+    expireAt: Date;
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
+    /**
+     * 使用时间
+     */
+    useAt?: Date;
+    /**
+     * 用户 ID
+     */
+    uid?: string;
+    /**
+     * 用户 scope
+     */
+    userScope?: string;
+    /**
+     * 订单
+     */
+    orders?: Array<Order>;
+    /**
+     * 批量生成 Id
+     */
+    genRecordId?: string;
+    /**
+     * 订阅 ID
+     */
+    subscription?: (Subscription);
 };
 
 export type H201TriggerWebsite = {
@@ -3771,7 +4039,7 @@ export type Plan = {
 /**
  * 支付渠道
  */
-export type PlanChannel = 'APP_STORE' | 'WECHAT' | 'ALIPAY' | 'TEST' | 'DISCOUNT_ORDER_TICKET' | 'DEVICE_GIFT_CARD' | 'DEVICE_FIRST_BIND';
+export type PlanChannel = 'APP_STORE' | 'WECHAT' | 'ALIPAY' | 'TEST' | 'DISCOUNT_ORDER_TICKET' | 'DEVICE_GIFT_CARD' | 'DEVICE_FIRST_BIND' | 'GIFT_CARD';
 
 export type PlanChannelItem = {
     channel: PlanChannel;
@@ -4190,6 +4458,24 @@ export type RedeemByCodeResult = {
      * 促销
      */
     campaign: (Campaign);
+};
+
+export type RedeemByGicCodeDto = {
+    /**
+     * 用户 ID
+     */
+    uid: string;
+    /**
+     * 礼品卡代码
+     */
+    code: string;
+};
+
+export type RedeemByGicCodeResult = {
+    /**
+     * 促销
+     */
+    generalCampaign: (GeneralCampaign);
 };
 
 export type RedeemFigurineCardDto = {
@@ -5023,6 +5309,89 @@ export type UpdateFigurineDto = {
      * 小塑像名称
      */
     name?: string;
+};
+
+export type UpdateGeneralCampaignDto = {
+    gtmLabels?: Array<(string)>;
+    /**
+     * 促销名
+     */
+    name?: string;
+    /**
+     * 促销过期时间
+     */
+    expireAt?: Date;
+    quantity?: number;
+    planId?: string;
+};
+
+export type UpdateGicGenRecordDto = {
+    /**
+     * 促销Id
+     */
+    generalCampaignId?: string;
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
+    /**
+     * 生成数量
+     */
+    quantity?: number;
+    /**
+     * 批次
+     */
+    week?: string;
+    /**
+     * 制造商 ID
+     */
+    deviceMfrId?: string;
+    /**
+     * 销售渠道 ID
+     */
+    deviceSellerId?: string;
+};
+
+export type UpdateGicStatusDto = {
+    /**
+     * 启用状态
+     */
+    isActive: boolean;
+};
+
+export type UpdateGiftCardDto = {
+    /**
+     * 是否启用
+     */
+    isActive?: boolean;
+    /**
+     * 促销Id
+     */
+    generalCampaignId?: string;
+    /**
+     * 促销有效期
+     */
+    expireAt?: Date;
+    /**
+     * 卡号
+     */
+    code?: string;
+    /**
+     * 标签
+     */
+    tags?: Array<(string)>;
+    /**
+     * 销售渠道 ID
+     */
+    deviceSellerId?: string;
+    /**
+     * 制造商 ID
+     */
+    deviceMfrId?: string;
+    /**
+     * 批次
+     */
+    week?: string;
 };
 
 export type UpdateInvitationDto = {
@@ -9117,6 +9486,14 @@ export type RedeemMembershipByCodeResponse = (RedeemByCodeResult);
 
 export type RedeemMembershipByCodeError = unknown;
 
+export type RedeemMembershipByGicCodeData = {
+    body: RedeemByGicCodeDto;
+};
+
+export type RedeemMembershipByGicCodeResponse = (RedeemByGicCodeResult);
+
+export type RedeemMembershipByGicCodeError = unknown;
+
 export type MembershipAddPointData = {
     body: UpdatePointDto;
     path: {
@@ -9341,6 +9718,22 @@ export type ListDeviceGiftCardsData = {
          */
         createAt_lte?: Date;
         /**
+         * 删除时间大于该时间
+         */
+        deleteAt_gt?: Date;
+        /**
+         * 删除时间大于等于该时间
+         */
+        deleteAt_gte?: Date;
+        /**
+         * 删除时间小于该时间
+         */
+        deleteAt_lt?: Date;
+        /**
+         * 删除时间小于等于该时间
+         */
+        deleteAt_lte?: Date;
+        /**
          * 促销有效期 大于该时间
          */
         expireAt_gt?: Date;
@@ -9364,6 +9757,10 @@ export type ListDeviceGiftCardsData = {
          * 按id筛选
          */
         id?: Array<(string)>;
+        /**
+         * 是否只包含已删除的数据
+         */
+        onlyDeleted?: boolean;
         /**
          * 订单 ID
          */
@@ -9424,6 +9821,10 @@ export type ListDeviceGiftCardsData = {
          * 虚拟设备 ID
          */
         virtualDeviceId?: string;
+        /**
+         * 是否包含已删除的数据
+         */
+        withDeleted?: boolean;
     };
 };
 
@@ -9482,6 +9883,18 @@ export type DeleteDeviceGiftCardData = {
 export type DeleteDeviceGiftCardResponse = (void);
 
 export type DeleteDeviceGiftCardError = unknown;
+
+export type RestoreDeviceGiftCardData = {
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type RestoreDeviceGiftCardResponse = (DeviceGiftCard | {
+    [key: string]: unknown;
+});
+
+export type RestoreDeviceGiftCardError = unknown;
 
 export type SuggestGtmLabelsData = {
     query?: {
@@ -9616,6 +10029,508 @@ export type DeleteCampaignData = {
 export type DeleteCampaignResponse = (void);
 
 export type DeleteCampaignError = unknown;
+
+export type CreateGiftCardData = {
+    body: CreateGiftCardDto;
+};
+
+export type CreateGiftCardResponse = (GiftCard);
+
+export type CreateGiftCardError = unknown;
+
+export type ListGiftCardsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 卡号
+         */
+        code?: string;
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 删除时间大于该时间
+         */
+        deleteAt_gt?: Date;
+        /**
+         * 删除时间大于等于该时间
+         */
+        deleteAt_gte?: Date;
+        /**
+         * 删除时间小于该时间
+         */
+        deleteAt_lt?: Date;
+        /**
+         * 删除时间小于等于该时间
+         */
+        deleteAt_lte?: Date;
+        /**
+         * 按 deviceMfrId 筛选
+         */
+        deviceMfrId?: Array<(string)>;
+        /**
+         * 按 deviceSellerId 筛选
+         */
+        deviceSellerId?: Array<(string)>;
+        /**
+         * 促销有效期 大于该时间
+         */
+        expireAt_gt?: Date;
+        /**
+         * 促销有效期 大于等于该时间
+         */
+        expireAt_gte?: Date;
+        /**
+         * 促销有效期 小于该时间
+         */
+        expireAt_lt?: Date;
+        /**
+         * 促销有效期 小于等于该时间
+         */
+        expireAt_lte?: Date;
+        /**
+         * 促销Id
+         */
+        generalCampaignId?: string;
+        /**
+         * 批量生成 Id
+         */
+        genRecordId?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 启用状态
+         */
+        isActive?: boolean;
+        /**
+         * 是否只包含已删除的数据
+         */
+        onlyDeleted?: boolean;
+        /**
+         * 订单 ID
+         */
+        orderId?: string;
+        /**
+         * 标签
+         */
+        tags?: Array<(string)>;
+        /**
+         * 用户 ID
+         */
+        uid?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+        /**
+         * 使用时间 大于该时间
+         */
+        useAt_gt?: Date;
+        /**
+         * 使用时间 大于等于该时间
+         */
+        useAt_gte?: Date;
+        /**
+         * 使用时间 小于该时间
+         */
+        useAt_lt?: Date;
+        /**
+         * 使用时间 小于等于该时间
+         */
+        useAt_lte?: Date;
+        /**
+         * 用户 scope
+         */
+        userScope?: string;
+        /**
+         * 批次
+         */
+        week?: string;
+        /**
+         * 是否包含已删除的数据
+         */
+        withDeleted?: boolean;
+    };
+};
+
+export type ListGiftCardsResponse = (Array<GiftCard>);
+
+export type ListGiftCardsError = unknown;
+
+export type SuggestGiftCardTagsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+    };
+};
+
+export type SuggestGiftCardTagsResponse = (Array<(string)>);
+
+export type SuggestGiftCardTagsError = unknown;
+
+export type GetGiftCardData = {
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type GetGiftCardResponse = (GiftCard);
+
+export type GetGiftCardError = unknown;
+
+export type UpdateGiftCardData = {
+    body: UpdateGiftCardDto;
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type UpdateGiftCardResponse = (GiftCard);
+
+export type UpdateGiftCardError = unknown;
+
+export type DeleteGiftCardData = {
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type DeleteGiftCardResponse = (void);
+
+export type DeleteGiftCardError = unknown;
+
+export type RestoreGiftCardData = {
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type RestoreGiftCardResponse = (GiftCard | {
+    [key: string]: unknown;
+});
+
+export type RestoreGiftCardError = unknown;
+
+export type SuggestGeneralCampaignGtmLabelsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+    };
+};
+
+export type SuggestGeneralCampaignGtmLabelsResponse = (Array<(string)>);
+
+export type SuggestGeneralCampaignGtmLabelsError = unknown;
+
+export type CreateGeneralCampaignData = {
+    body: CreateGeneralCampaignDto;
+};
+
+export type CreateGeneralCampaignResponse = (GeneralCampaign);
+
+export type CreateGeneralCampaignError = unknown;
+
+export type ListGeneralCampaignData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'expireAt' | '-expireAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * plan id
+         */
+        'freePlan.id'?: string;
+        gtmLabels?: Array<(string)>;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 促销名
+         */
+        name?: string;
+        /**
+         * 名称 模糊查询
+         */
+        name_like?: string;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListGeneralCampaignResponse = (Array<GeneralCampaign>);
+
+export type ListGeneralCampaignError = unknown;
+
+export type GetGeneralCampaignData = {
+    path: {
+        generalCampaignId: string;
+    };
+};
+
+export type GetGeneralCampaignResponse = (GeneralCampaign);
+
+export type GetGeneralCampaignError = unknown;
+
+export type UpdateGeneralCampaignData = {
+    body: UpdateGeneralCampaignDto;
+    path: {
+        generalCampaignId: string;
+    };
+};
+
+export type UpdateGeneralCampaignResponse = (GeneralCampaign);
+
+export type UpdateGeneralCampaignError = unknown;
+
+export type DeleteGeneralCampaignData = {
+    path: {
+        generalCampaignId: string;
+    };
+};
+
+export type DeleteGeneralCampaignResponse = (void);
+
+export type DeleteGeneralCampaignError = unknown;
+
+export type CreateGicGenRecordData = {
+    body: CreateGicGenRecordDto;
+};
+
+export type CreateGicGenRecordResponse = (GicGenRecord);
+
+export type CreateGicGenRecordError = unknown;
+
+export type ListGicGenRecordsData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 按 deviceMfrId 筛选
+         */
+        deviceMfrId?: Array<(string)>;
+        /**
+         * 按 deviceSellerId 筛选
+         */
+        deviceSellerId?: Array<(string)>;
+        /**
+         * 促销Id
+         */
+        generalCampaignId?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 生成状态
+         */
+        status?: GicGenRecordStatus;
+        /**
+         * 标签
+         */
+        tags?: Array<(string)>;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+        /**
+         * 批次
+         */
+        week?: string;
+    };
+};
+
+export type ListGicGenRecordsResponse = (Array<GicGenRecord>);
+
+export type ListGicGenRecordsError = unknown;
+
+export type GetGicGenRecordData = {
+    path: {
+        gicGenRecordId: string;
+    };
+};
+
+export type GetGicGenRecordResponse = (GicGenRecord);
+
+export type GetGicGenRecordError = unknown;
+
+export type UpdateGicGenRecordData = {
+    body: UpdateGicGenRecordDto;
+    path: {
+        gicGenRecordId: string;
+    };
+};
+
+export type UpdateGicGenRecordResponse = (GicGenRecord);
+
+export type UpdateGicGenRecordError = unknown;
+
+export type DeleteGicGenRecordData = {
+    path: {
+        gicGenRecordId: string;
+    };
+};
+
+export type DeleteGicGenRecordResponse = (void);
+
+export type DeleteGicGenRecordError = unknown;
+
+export type UpdateGicStatusData = {
+    body: UpdateGicStatusDto;
+    path: {
+        gicGenRecordId: string;
+    };
+};
+
+export type UpdateGicStatusResponse = (void);
+
+export type UpdateGicStatusError = unknown;
 
 export type CreatePaymentData = {
     body: CreatePaymentDto;
@@ -12521,6 +13436,22 @@ export type ListFigurineCardData = {
          */
         createAt_lte?: Date;
         /**
+         * 删除时间大于该时间
+         */
+        deleteAt_gt?: Date;
+        /**
+         * 删除时间大于等于该时间
+         */
+        deleteAt_gte?: Date;
+        /**
+         * 删除时间小于该时间
+         */
+        deleteAt_lt?: Date;
+        /**
+         * 删除时间小于等于该时间
+         */
+        deleteAt_lte?: Date;
+        /**
          * 按figurineId筛选
          */
         figurineId?: string;
@@ -12532,6 +13463,10 @@ export type ListFigurineCardData = {
          * 按id筛选
          */
         id?: Array<(string)>;
+        /**
+         * 是否只包含已删除的数据
+         */
+        onlyDeleted?: boolean;
         /**
          * 更新时间大于该时间
          */
@@ -12572,6 +13507,10 @@ export type ListFigurineCardData = {
          * 按是否兑换筛选
          */
         useBy_exists?: boolean;
+        /**
+         * 是否包含已删除的数据
+         */
+        withDeleted?: boolean;
     };
 };
 
@@ -12609,6 +13548,18 @@ export type RedeemFigurineCardData = {
 export type RedeemFigurineCardResponse = (FigurineCard);
 
 export type RedeemFigurineCardError = unknown;
+
+export type RestoreFigurineCardData = {
+    path: {
+        searchCriteria: string;
+    };
+};
+
+export type RestoreFigurineCardResponse = (FigurineCard | {
+    [key: string]: unknown;
+});
+
+export type RestoreFigurineCardError = unknown;
 
 export type CreateTriggerData = {
     body: CreateTriggerDto;
@@ -14406,6 +15357,9 @@ export const DeviceGiftCardModelResponseTransformer: DeviceGiftCardModelResponse
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
     }
+    if (data?.deleteAt) {
+        data.deleteAt = new Date(data.deleteAt);
+    }
     if (data?.expireAt) {
         data.expireAt = new Date(data.expireAt);
     }
@@ -14488,6 +15442,147 @@ export type UpdateCampaignResponseTransformer = (data: any) => Promise<UpdateCam
 
 export const UpdateCampaignResponseTransformer: UpdateCampaignResponseTransformer = async (data) => {
     CampaignModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateGiftCardResponseTransformer = (data: any) => Promise<CreateGiftCardResponse>;
+
+export type GiftCardModelResponseTransformer = (data: any) => GiftCard;
+
+export const GiftCardModelResponseTransformer: GiftCardModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.deleteAt) {
+        data.deleteAt = new Date(data.deleteAt);
+    }
+    if (data?.expireAt) {
+        data.expireAt = new Date(data.expireAt);
+    }
+    if (data?.useAt) {
+        data.useAt = new Date(data.useAt);
+    }
+    if (Array.isArray(data?.orders)) {
+        data.orders.forEach(OrderModelResponseTransformer);
+    }
+    return data;
+};
+
+export const CreateGiftCardResponseTransformer: CreateGiftCardResponseTransformer = async (data) => {
+    GiftCardModelResponseTransformer(data);
+    return data;
+};
+
+export type ListGiftCardsResponseTransformer = (data: any) => Promise<ListGiftCardsResponse>;
+
+export const ListGiftCardsResponseTransformer: ListGiftCardsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(GiftCardModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetGiftCardResponseTransformer = (data: any) => Promise<GetGiftCardResponse>;
+
+export const GetGiftCardResponseTransformer: GetGiftCardResponseTransformer = async (data) => {
+    GiftCardModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateGiftCardResponseTransformer = (data: any) => Promise<UpdateGiftCardResponse>;
+
+export const UpdateGiftCardResponseTransformer: UpdateGiftCardResponseTransformer = async (data) => {
+    GiftCardModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateGeneralCampaignResponseTransformer = (data: any) => Promise<CreateGeneralCampaignResponse>;
+
+export type GeneralCampaignModelResponseTransformer = (data: any) => GeneralCampaign;
+
+export const GeneralCampaignModelResponseTransformer: GeneralCampaignModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.expireAt) {
+        data.expireAt = new Date(data.expireAt);
+    }
+    return data;
+};
+
+export const CreateGeneralCampaignResponseTransformer: CreateGeneralCampaignResponseTransformer = async (data) => {
+    GeneralCampaignModelResponseTransformer(data);
+    return data;
+};
+
+export type ListGeneralCampaignResponseTransformer = (data: any) => Promise<ListGeneralCampaignResponse>;
+
+export const ListGeneralCampaignResponseTransformer: ListGeneralCampaignResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(GeneralCampaignModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetGeneralCampaignResponseTransformer = (data: any) => Promise<GetGeneralCampaignResponse>;
+
+export const GetGeneralCampaignResponseTransformer: GetGeneralCampaignResponseTransformer = async (data) => {
+    GeneralCampaignModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateGeneralCampaignResponseTransformer = (data: any) => Promise<UpdateGeneralCampaignResponse>;
+
+export const UpdateGeneralCampaignResponseTransformer: UpdateGeneralCampaignResponseTransformer = async (data) => {
+    GeneralCampaignModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateGicGenRecordResponseTransformer = (data: any) => Promise<CreateGicGenRecordResponse>;
+
+export type GicGenRecordModelResponseTransformer = (data: any) => GicGenRecord;
+
+export const GicGenRecordModelResponseTransformer: GicGenRecordModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateGicGenRecordResponseTransformer: CreateGicGenRecordResponseTransformer = async (data) => {
+    GicGenRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type ListGicGenRecordsResponseTransformer = (data: any) => Promise<ListGicGenRecordsResponse>;
+
+export const ListGicGenRecordsResponseTransformer: ListGicGenRecordsResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(GicGenRecordModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetGicGenRecordResponseTransformer = (data: any) => Promise<GetGicGenRecordResponse>;
+
+export const GetGicGenRecordResponseTransformer: GetGicGenRecordResponseTransformer = async (data) => {
+    GicGenRecordModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateGicGenRecordResponseTransformer = (data: any) => Promise<UpdateGicGenRecordResponse>;
+
+export const UpdateGicGenRecordResponseTransformer: UpdateGicGenRecordResponseTransformer = async (data) => {
+    GicGenRecordModelResponseTransformer(data);
     return data;
 };
 
@@ -15443,6 +16538,9 @@ export const FigurineCardModelResponseTransformer: FigurineCardModelResponseTran
     }
     if (data?.updateAt) {
         data.updateAt = new Date(data.updateAt);
+    }
+    if (data?.deleteAt) {
+        data.deleteAt = new Date(data.deleteAt);
     }
     return data;
 };

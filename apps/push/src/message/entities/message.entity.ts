@@ -57,6 +57,14 @@ export enum ChannelExtrasKey {
   INBOX = "inbox",
 }
 
+/**
+ * 数字内容类型枚举
+ */
+export enum MessageDigitalContentType {
+  CHARACTOR = "CHARACTOR",
+  CHAT_TOPIC = "CHAT_TOPIC",
+}
+
 export type MessageChannelConfig =
   | SmsMsgChannelConfig
   | MktSmsMsgChannelConfig
@@ -316,6 +324,31 @@ export class InboxMsgChannelConfigBase extends MessageChannelConfigBase {
 // 站内信渠道配置
 export class InboxMsgChannelConfig extends InboxMsgChannelConfigBase {}
 
+/**
+ * 数字内容
+ */
+export class MessageDigitalContent {
+  /**
+   * 资源类型
+   */
+  @IsNotEmpty()
+  @IsEnum(MessageDigitalContentType)
+  @ApiProperty({
+    enum: MessageDigitalContentType,
+    enumName: "MessageDigitalContentType",
+  })
+  @Prop()
+  type!: MessageDigitalContentType;
+
+  /**
+   * 资源 ID
+   */
+  @IsNotEmpty()
+  @IsMongoId()
+  @Prop()
+  resource!: string;
+}
+
 // 消息发送统计信息
 export class StatusSummary {
   /**
@@ -390,6 +423,15 @@ export class MessageDoc extends MongoBaseDoc {
   @IsString({ each: true })
   @Prop({ type: [String] })
   tags?: string[];
+
+  /**
+   * 数字内容
+   */
+  @IsOptional()
+  @ValidateNested({ each: true })
+  @Type(() => MessageDigitalContent)
+  @Prop({ type: [MessageDigitalContent] })
+  digitalContents?: MessageDigitalContent[];
 
   /**
    * 收件人id集合，为空时给项目下所有的收件人发送消息

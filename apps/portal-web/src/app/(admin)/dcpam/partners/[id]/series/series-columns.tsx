@@ -76,7 +76,7 @@ export const useSeriesColumns = () => {
         const actions: TableAction<DeviceSeriesWithResourcePolicy>[] = [
           {
             type: "button",
-            label: "详细信息",
+            label: "查看",
             icon: Eye,
             permissions: routes.apps.dcpam.partner.series.view.permission,
             handler: showDeviceSeriesDetail,

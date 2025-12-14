@@ -88,7 +88,6 @@ export const useChatTopicColumns = () => {
           tabs: ["base-info", "tech-info", "trigger-info", "config-info"],
           inlineEditing: true,
         },
-        maxSize: 480,
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="title"
@@ -110,7 +109,6 @@ export const useChatTopicColumns = () => {
       columnHelper.accessor("subtitle", {
         id: "subtitle",
         header: "副标题",
-        maxSize: 480,
         meta: { tabs: ["base-info"], inlineEditing: true },
         cell: ({ cell, row, table }) => (
           <EditableCellInput

@@ -50,6 +50,13 @@ export class ProductMediaAssets {
   @IsOptional()
   @ApiProperty({ type: MediaAssets })
   pairing?: MediaAssets;
+
+  /**
+   * 产品说明
+   */
+  @IsOptional()
+  @ApiProperty({ type: MediaAssets })
+  description?: MediaAssets;
 }
 
 @Schema()

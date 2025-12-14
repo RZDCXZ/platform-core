@@ -107,7 +107,7 @@ describe("DeviceLogBackupService", () => {
           provide: "REDIS_LRU_CLIENT",
           useValue: redisLruClient,
         },
-      {
+        {
           provide: "REDIS_CLIENT",
           useValue: redisLruClient,
         },

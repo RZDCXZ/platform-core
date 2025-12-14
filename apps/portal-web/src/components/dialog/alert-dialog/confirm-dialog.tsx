@@ -4,6 +4,7 @@ import { Check, Loader2, X } from "lucide-react";
 import React, { ReactNode, useState } from "react";
 
 import { DIALOG_STYLES } from "@/components/dialog/styles";
+import { TextTruncate } from "@/components/text-truncate";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -23,6 +24,7 @@ export interface ConfirmDialogProps {
   cancelText?: string;
   variant?: "default" | "destructive";
   isLoading?: boolean;
+  maxTitleLines?: number;
   onConfirm?: () => void | Promise<void>;
   onCancel?: () => void;
   onOpenChange?: (open: boolean) => void;
@@ -55,6 +57,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   onConfirm,
   onCancel,
   onOpenChange,
+  maxTitleLines = 1,
 }) => {
   const [internalLoading, setInternalLoading] = useState(false);
 
@@ -80,12 +83,15 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       <AlertDialogContent className={DIALOG_STYLES.content}>
         <AlertDialogHeader className={DIALOG_STYLES.header}>
           <AlertDialogTitle className={DIALOG_STYLES.title}>
-            {title}
+            <TextTruncate
+              text={title}
+              lines={maxTitleLines}
+            />
           </AlertDialogTitle>
         </AlertDialogHeader>
         <AlertDialogDescription
           asChild={typeof description !== "string"}
-          className="text-foreground/100 p-5"
+          className="text-foreground/100 break-words p-5"
         >
           {description}
         </AlertDialogDescription>
@@ -93,11 +99,10 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
           <AlertDialogAction
             onClick={handleConfirm}
             disabled={loading}
-            className={`h-[32px] w-[70px] gap-1.5 rounded-lg text-xs leading-[18px] ${
-              variant === "destructive"
+            className={`h-[32px] w-[70px] gap-1.5 rounded-lg text-xs leading-[18px] ${variant === "destructive"
                 ? "bg-destructive text-destructive-foreground hover:bg-destructive/90"
                 : ""
-            }`}
+              }`}
           >
             {loading ? (
               <Loader2 className="animate-spin" size={16} />

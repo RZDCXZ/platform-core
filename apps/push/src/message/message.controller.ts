@@ -40,6 +40,7 @@ import {
   EmailMsgChannelConfig,
   InboxMsgChannelConfig,
   Message,
+  MessageDigitalContent,
   MktEmailMsgChannelConfig,
   MktSmsMsgChannelConfig,
   SmsMsgChannelConfig,
@@ -56,6 +57,7 @@ import { MessageService } from "./message.service";
   MktEmailMsgChannelConfig,
   AppMsgChannelConfig,
   InboxMsgChannelConfig,
+  MessageDigitalContent,
 )
 export class MessageController {
   constructor(private readonly messageService: MessageService) {}

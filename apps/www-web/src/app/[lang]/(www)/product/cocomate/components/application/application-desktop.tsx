@@ -21,7 +21,7 @@ export function ApplicationDesktop() {
               fontFamily="Noto Sans SC"
               lineHeight={66 / 54}
               unit="em"
-              text={t`HAIVIVI PAL APP 常伴常新`}
+              text={t`Haivivi APP 常伴常新`}
             />
           </div>
         </div>

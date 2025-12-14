@@ -49,10 +49,11 @@ export const useAudioTrackColumns = () => {
   return [
     columnHelper.accessor("title", {
       header: "数字内容名称",
+      maxSize: 480,
     }),
     columnHelper.accessor("tags", {
       header: "标签",
-      size: 480,
+      size: 400,
       meta: { inlineEditing: true },
       cell: ({ row, table }) => (
         <EditableCellCombobox
@@ -101,11 +102,14 @@ export const useAudioTrackColumns = () => {
     columnHelper.display({
       id: "actions",
       header: "操作",
+      meta: {
+        fixed: "right",
+      },
       cell: ({ row }) => {
         const actions: TableAction<AudioTrack>[] = [
           {
             type: "button",
-            label: "详情",
+            label: "查看",
             icon: Eye,
             handler: (data) => setSelectedAudioTrack(data),
           },
@@ -114,7 +118,7 @@ export const useAudioTrackColumns = () => {
             label: "删除",
             icon: Trash2,
             permissions: [permissions.mm.audioTrack.delete],
-            className: "text-error/70!",
+            className: "text-error/70! hover:bg-error/5!",
             handler: async () => {
               try {
                 await confirm({

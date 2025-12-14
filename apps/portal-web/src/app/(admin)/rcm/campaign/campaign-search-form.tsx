@@ -9,7 +9,7 @@ import { FormGtmLabelsSelect } from "@/features/campaign/react/gtm-labels-select
 import { useCampaign } from "./use-campaign";
 
 export function CampaignSearchForm() {
-  const { filterForm, reset, handleSearch, planOptions, gtmLabelOptions } =
+  const { filterForm, reset, handleSearch, planOptions, labels } =
     useCampaign();
 
   const columns = [
@@ -52,7 +52,7 @@ export function CampaignSearchForm() {
           placeholder="请选择"
           classNames="border-0 p-0 text-xs"
           createAble={false}
-          suggestedLabels={gtmLabelOptions.map((o) => o.value)}
+          suggestedLabels={labels}
         />
       ),
     },

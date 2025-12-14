@@ -8,6 +8,7 @@ import {
   PreconditionFailedException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
+import { BaseDeleteDto } from "@repo/shared-module/common/mongo/mongo.dto";
 import { isMongoId } from "class-validator";
 import { Model } from "mongoose";
 
@@ -175,20 +176,59 @@ export class FigurineCardService {
     return Promise.resolve(null);
   }
 
-  deleteByIdOrCode(searchCriteria: string) {
+  deleteByIdOrCode(searchCriteria: string, deleteDto: BaseDeleteDto) {
     // 检查是否是有效的 MongoDB ObjectId
     if (isMongoId(searchCriteria)) {
-      return this.figurineCardModel.findByIdAndDelete(searchCriteria).exec();
+      return this.figurineCardModel
+        .findByIdAndUpdate(searchCriteria, deleteDto)
+        .exec();
     } else {
       // 检查是否符合 prop:value 格式
       const parts = searchCriteria.split(":");
       if (parts.length === 2) {
         const [prop, value] = parts;
         const query = { [prop as string]: value }; // 构造查询条件
-        return this.figurineCardModel.findOneAndDelete(query).exec();
+        return this.figurineCardModel.findOneAndUpdate(query, deleteDto).exec();
       }
     }
     // 如果既不是有效的 ObjectId 也不是 prop:value 格式，返回 null
+    return Promise.resolve(null);
+  }
+
+  async restoreByIdOrCode(searchCriteria: string) {
+    const figurineCard = await this.getByIdOrCode(searchCriteria);
+    if (figurineCard && (!figurineCard.deleteBy || !figurineCard.deleteAt)) {
+      throw new PreconditionFailedException({
+        code: errCodes.FIGURINE_CARD_CANNOT_RESTORE,
+        message: `FigurineCard ${searchCriteria} is not deleted and cannot be restored.`,
+        details: [
+          {
+            field: "figurineCardId",
+            message: `FigurineCard ${searchCriteria} is not in a deleted state.`,
+          },
+        ],
+      });
+    }
+    const updateQuery = {
+      $unset: {
+        deleteBy: 1,
+        deleteAt: 1,
+      },
+    };
+    if (isMongoId(searchCriteria)) {
+      return this.figurineCardModel
+        .findByIdAndUpdate(searchCriteria, updateQuery, { new: true })
+        .exec();
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+        const query = { [prop as string]: value };
+        return this.figurineCardModel
+          .findOneAndUpdate(query, updateQuery, { new: true })
+          .exec();
+      }
+    }
     return Promise.resolve(null);
   }
 

@@ -1,5 +1,5 @@
 {
-  "hash": "340110240d6d0af1a339300112cb3e79d977160a1dec8465cc28e0e9f37b3772",
+  "hash": "f8a54c2cfc1307b625f1e7f8523fca53bbf75dd32fd5793242aa977a15626c64",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -4216,6 +4216,44 @@
         "responses": {
           "200": {
             "description": "The code has been redeemed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppRedeemByCodeResult"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/memberships/@redeemByGicCode": {
+      "post": {
+        "operationId": "redeemByGicCode",
+        "summary": "",
+        "description": "Redeem general gift card",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateGicByRedeem"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The gift card has been redeemed successfully",
             "content": {
               "application/json": {
                 "schema": {
@@ -10212,7 +10250,8 @@
           "TEST",
           "DISCOUNT_ORDER_TICKET",
           "DEVICE_GIFT_CARD",
-          "DEVICE_FIRST_BIND"
+          "DEVICE_FIRST_BIND",
+          "GIFT_CARD"
         ]
       },
       "PalAppPlanChannelItem": {
@@ -10685,6 +10724,18 @@
         "required": [
           "campaigId",
           "campaigName"
+        ]
+      },
+      "UpdateGicByRedeem": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "礼品卡代码"
+          }
+        },
+        "required": [
+          "code"
         ]
       },
       "UserCheckInRecordType": {

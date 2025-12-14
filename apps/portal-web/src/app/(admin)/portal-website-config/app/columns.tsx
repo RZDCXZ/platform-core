@@ -78,7 +78,6 @@ export const usePortalAppEditColumns = () => {
   return [
     columnHelper.accessor("name", {
       header: "APP 名称",
-      maxSize: 480,
       meta: {
         fixed: "left",
         inlineEditing: true,
@@ -102,28 +101,6 @@ export const usePortalAppEditColumns = () => {
     columnHelper.accessor("icon", {
       header: "APP 图标",
       cell: ({ row, table }) => (
-        // <EditableCellUploadWithResource
-        //   allowedResourceTypes={["image", "gif"]}
-        //   presetLabelKeys={[PresetLabelKey.PORTAL_APP_ICON]}
-        //   syncResource
-        //   columnId="icon"
-        //   editorProps={{
-        //     accept: "image/*",
-        //     defaultFiles: getValue() ? [getValue()] : [],
-        //     multiple: false,
-        //     maxFiles: 1,
-        //     dir: uploadPaths.portalWebsiteConfig.app.icon,
-        //   }}
-        //   rowIndex={row.index}
-        //   schema={portalAppEditSchema.shape.icon}
-        //   table={table}
-        //   updateField={handleUpdateField}
-        //   uploadInputClassName="w-11 h-11 rounded bg-[#1E23281A] border-0"
-        //   uploadItemClassName="w-11 h-11 rounded border-0"
-        //   uploadItemPreviewClassName="rounded"
-        //   iconClassName="size-3"
-        //   overlayClassName="rounded"
-        // />
         <EditableCellUploader
           key={row.original.appId}
           columnId="icon"
@@ -149,7 +126,6 @@ export const usePortalAppEditColumns = () => {
     }),
     columnHelper.accessor("appId", {
       header: "APP ID",
-      maxSize: 480,
       meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
@@ -169,7 +145,6 @@ export const usePortalAppEditColumns = () => {
     }),
     columnHelper.accessor("notes", {
       header: "备注",
-      maxSize: 480,
       meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
@@ -189,7 +164,6 @@ export const usePortalAppEditColumns = () => {
     }),
     columnHelper.accessor("runParams", {
       header: "APP Run Params",
-      maxSize: 480,
       meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
@@ -255,7 +229,7 @@ export const usePortalAppEditColumns = () => {
             handler: () => {
               handleDelete(row.original);
             },
-            className: "text-error hover:text-error",
+            className: "text-error/70! hover:bg-error/5!",
           },
         ];
         return <TableActions actions={actions} data={row.original} />;

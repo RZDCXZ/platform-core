@@ -1526,6 +1526,10 @@ export type ProductMediaAssets = {
      * 配对
      */
     pairing?: (MediaAssets);
+    /**
+     * 产品说明
+     */
+    description?: (MediaAssets);
 };
 
 export type ProvisionDeviceDto = {

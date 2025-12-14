@@ -13,6 +13,7 @@ import {
 import { MessageActions } from "@/app/(admin)/mpm/message/components/message-actions";
 import { MessageBasicSection } from "@/app/(admin)/mpm/message/components/message-basic-section";
 import { MessageFormLayout } from "@/app/(admin)/mpm/message/components/message-form-layout";
+import { withKey } from "@/app/(admin)/mpm/utils";
 import { Form } from "@/components/ui/form";
 import { CreateMessageDto, toRecipient } from "@/features/push/message";
 import { useToast } from "@/hooks/use-toast";
@@ -20,6 +21,7 @@ import { routes } from "@/lib/route";
 
 interface AppPushMessageFormProps {
   projectId?: string;
+  projectKey?: string;
 }
 
 type CreateMessageFormData = Omit<
@@ -32,7 +34,10 @@ type CreateMessageFormData = Omit<
   expiresAt?: Date | null;
 };
 
-export function AppPushMessageForm({ projectId }: AppPushMessageFormProps) {
+export function AppPushMessageForm({
+  projectId,
+  projectKey,
+}: AppPushMessageFormProps) {
   const router = useRouter();
   const toaster = useToast();
 
@@ -84,7 +89,9 @@ export function AppPushMessageForm({ projectId }: AppPushMessageFormProps) {
     });
     if (result.success) {
       toaster.success("推送通知创建成功");
-      router.push(routes.apps.mpm.message.index.path);
+      router.push(
+        withKey(routes.apps.mpm.message.index.path, projectKey),
+      );
     } else {
       if (result.errors && Object.keys(result.errors).length > 0) {
         Object.entries(result.errors).forEach(([key, message]) => {

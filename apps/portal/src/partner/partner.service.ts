@@ -2,6 +2,7 @@ import { countNamespaces, getNamespace } from "@haivivi/auth-sdk-ts-fetch";
 import { countDeviceSeries } from "@haivivi/pms-sdk-ts-fetch";
 import { HttpStatus, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
+import { LoggerService } from "@repo/shared-module/logger/logger.service";
 import { trim } from "lodash";
 import { isValidObjectId, Model } from "mongoose";
 
@@ -34,7 +35,10 @@ export class PartnerService {
   constructor(
     @InjectModel(Partner.name)
     private readonly PartnerModel: Model<PartnerDocument>,
-  ) {}
+    private logger: LoggerService,
+  ) {
+    this.logger.setContext(PartnerService.name);
+  }
 
   create(createDto: CreatePartnerDto) {
     const createdPartner = new this.PartnerModel(createDto);
@@ -126,7 +130,7 @@ export class PartnerService {
       const resp = await getNamespace({ path: { namespaceIdOrNs: scope } });
       return resp && resp.response && resp.response.status === HttpStatus.OK;
     } catch (error) {
-      console.error(error);
+      this.logger.error(`Check scope ${scope} failed.`, error);
       return false;
     }
   }
@@ -150,7 +154,7 @@ export class PartnerService {
       }
       return resp.data.count >= deviceSeries.length;
     } catch (error) {
-      console.error(error);
+      this.logger.error(`Check device series ${deviceSeries} failed.`, error);
       return false;
     }
   }
@@ -163,7 +167,7 @@ export class PartnerService {
       }
       return resp.data.count >= namespaces.length;
     } catch (error) {
-      console.error(error);
+      this.logger.error(`Check namespace ${namespaces} failed.`, error);
       return false;
     }
   }

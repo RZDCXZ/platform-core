@@ -7,7 +7,8 @@ import { useCallback } from "react";
 
 import type {
   FileValidator,
-  AcceptType
+  AcceptType,
+  InitialFileInfo,
 } from "@/components/uploader/types";
 import { FileTypeAlias } from "@/components/uploader/types";
 import { FILE_TYPE_ALIAS_MAP, checkFileTypeMatch } from "@/components/uploader/utils/types";
@@ -47,21 +48,22 @@ export const useFileValidator = (options: UseFileValidatorOptions = {}) => {
    * 执行内置校验规则
    */
   const validateBuiltin = useCallback(
-    (file: File): FileValidationResult => {
+    (file: File | string | InitialFileInfo): FileValidationResult => {
       // 如果没有配置任何内置校验规则，直接通过
       if (maxFileSize === undefined && minFileSize === undefined && !accept) {
         return { valid: true };
       }
 
       // 校验文件大小
-      if (minFileSize !== undefined && file.size < minFileSize) {
+      const shouldCheckSize = file instanceof File || (file instanceof Object && "size" in file);
+      if (minFileSize !== undefined && shouldCheckSize && file.size !== undefined && file.size < minFileSize) {
         return {
           valid: false,
           error: `文件大小不能小于 ${formatFileSize(minFileSize)}。当前文件大小：${formatFileSize(file.size)}`,
         };
       }
 
-      if (maxFileSize !== undefined && file.size > maxFileSize) {
+      if (maxFileSize !== undefined && shouldCheckSize && file.size !== undefined && file.size > maxFileSize) {
         return {
           valid: false,
           error: `文件大小不能超过 ${formatFileSize(maxFileSize)}。当前文件大小：${formatFileSize(file.size)}`,
@@ -89,9 +91,10 @@ export const useFileValidator = (options: UseFileValidatorOptions = {}) => {
           }
         }
 
+        const fileType = file instanceof File ? file.type : (typeof file === "object" && "type" in file ? file.type : "未知");
         return {
           valid: false,
-          error: `不支持的文件类型：${file.type || "未知"}。仅支持：${acceptTypes.join(", ")}。`,
+          error: `不支持的文件类型：${fileType || "未知"}。仅支持：${acceptTypes.join(", ")}。`,
         };
       }
 
@@ -141,5 +144,7 @@ export const useFileValidator = (options: UseFileValidatorOptions = {}) => {
 
   return {
     validateFileComplete,
+    validateBuiltin,
+    validateCustom,
   };
 };

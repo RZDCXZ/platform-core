@@ -23,6 +23,7 @@ import {
 } from "@nestjs/swagger";
 import { ByWhoInterceptor } from "@repo/shared-module/auth/by-who.interceptor";
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
+import { BaseDeleteDto } from "@repo/shared-module/common/mongo/mongo.dto";
 import { Response } from "express";
 
 import { errCodes } from "src/common";
@@ -157,7 +158,24 @@ export class FigurineCardController {
   @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(":searchCriteria")
-  async delete(@Param("searchCriteria") searchCriteria: string) {
-    await this.figurineCardService.deleteByIdOrCode(searchCriteria);
+  async delete(
+    @Param("searchCriteria") searchCriteria: string,
+    @Req() req: Request,
+  ) {
+    const dto = req.body as BaseDeleteDto;
+    await this.figurineCardService.deleteByIdOrCode(searchCriteria, dto);
+  }
+
+  /**
+   * restore figurineCard
+   */
+  @ApiOperation({ operationId: "restoreFigurineCard" })
+  @ApiOkResponse({
+    description: "Restore figurineCard.",
+    type: FigurineCard,
+  })
+  @Post(":searchCriteria/@restore")
+  async restore(@Param("searchCriteria") searchCriteria: string) {
+    return this.figurineCardService.restoreByIdOrCode(searchCriteria);
   }
 }

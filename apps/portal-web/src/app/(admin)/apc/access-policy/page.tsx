@@ -26,13 +26,25 @@ const toQuery = (searchParams: SearchParamsType): ListAccessPolicyQuery => {
   const limit = pageSize;
   const offset = pageIndex * pageSize;
 
+  const { scopeLevel, scope, ...rest } = searchParams;
+
+  let scopes: string[] | undefined;
+  if (typeof scopeLevel === "string" && scopeLevel) {
+    if (typeof scope === "string" && scope) {
+      scopes = [`${scopeLevel}:${scope}`];
+    } else {
+      scopes = [`${scopeLevel}:`];
+    }
+  }
+
   return {
     offset,
     limit,
     sort: "-updateAt",
     populate: true, // 启用资源信息填充
     scopePopulate: true, // 启用范围信息填充
-    ...searchParams,
+    ...rest,
+    scopes,
   };
 };
 

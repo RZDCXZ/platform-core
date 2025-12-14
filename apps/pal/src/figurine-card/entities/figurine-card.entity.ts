@@ -10,7 +10,7 @@ import autopopulate from "mongoose-autopopulate";
 
 import { Figurine } from "src/figurine";
 import { helper } from "src/lib/mongoose-helper";
-import { MongoEntity } from "src/mongo";
+import { MongoEntityWithSoftDelete } from "src/mongo";
 @Schema()
 export class FigurineCardDoc extends FigurineCardBaseDoc {
   /**
@@ -31,7 +31,7 @@ export const FigurineCardSchema = helper(
 );
 export class FigurineCard extends IntersectionType(
   FigurineCardDoc,
-  MongoEntity,
+  MongoEntityWithSoftDelete,
 ) {}
 export type FigurineCardDocument = FigurineCard & Document;
 

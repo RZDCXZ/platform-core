@@ -34,6 +34,28 @@ export const rcmPermissions = {
     create: "rcm:figurineCardGenRecord:create",
     export: "rcm:figurineCardGenRecord:export",
   },
+  generalCampaign: {
+    view: "rcm:generalCampaign:view",
+    create: "rcm:generalCampaign:create",
+    edit: "rcm:generalCampaign:edit",
+    delete: "rcm:generalCampaign:delete",
+    export: "rcm:generalCampaign:export",
+  },
+  giftCard: {
+    view: "rcm:giftCards:view",
+    create: "rcm:giftCards:create",
+    edit: "rcm:giftCards:edit",
+    delete: "rcm:giftCards:delete",
+    export: "rcm:giftCards:export",
+    disable: "rcm:giftCards:disable",
+    redeem: "rcm:giftCards:redeem",
+  },
+  gicGenRecord: {
+    view: "rcm:gicGenRecord:view",
+    create: "rcm:gicGenRecord:create",
+    disable: "rcm:gicGenRecord:disable",
+    export: "rcm:gicGenRecord:export",
+  },
 };
 
 export const rcmPermissionRoles = {
@@ -103,6 +125,49 @@ export const rcmPermissionRoles = {
     "pt:hvv.rcm:editor",
     "pt:hvv.rcm:viewer",
   ],
+  [rcmPermissions.generalCampaign.view]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+  [rcmPermissions.generalCampaign.create]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.generalCampaign.edit]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+  ],
+  [rcmPermissions.generalCampaign.delete]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.generalCampaign.export]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+  [rcmPermissions.giftCard.view]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+  [rcmPermissions.giftCard.create]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.giftCard.edit]: ["pt:hvv.rcm:admin", "pt:hvv.rcm:editor"],
+  [rcmPermissions.giftCard.delete]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.giftCard.export]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+  [rcmPermissions.giftCard.disable]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.giftCard.redeem]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.gicGenRecord.view]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+  [rcmPermissions.gicGenRecord.create]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.gicGenRecord.disable]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.gicGenRecord.export]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
 };
 
 export const rcmRoutes = {
@@ -135,5 +200,17 @@ export const rcmRoutes = {
   figurineCardGenRecord: {
     path: "/rcm/figurine-card-gen-record",
     permissions: [rcmPermissions.figurineCardGenRecord.view],
+  },
+  generalCampaign: {
+    path: "/rcm/general-campaign",
+    permissions: [rcmPermissions.generalCampaign.view],
+  },
+  giftCard: {
+    path: "/rcm/gift-card",
+    permissions: [rcmPermissions.giftCard.view],
+  },
+  gicGenRecord: {
+    path: "/rcm/gic-gen-record",
+    permissions: [rcmPermissions.gicGenRecord.view],
   },
 };

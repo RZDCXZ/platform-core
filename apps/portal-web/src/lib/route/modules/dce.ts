@@ -85,4 +85,10 @@ export const dceRoutes = {
       permissions: [dcePermissions.view],
     },
   },
+  album: {
+    index: {
+      path: "/dce/album",
+      permissions: [dcePermissions.view],
+    },
+  },
 };

@@ -3,7 +3,6 @@
 import { revalidatePath } from "next/cache";
 
 import { messageErrCodes } from "@/constants";
-import { getPortalPushConfig } from "@/features/portal-website-config";
 import type {
   CreateMessageDto,
   UpdateMessageDto,
@@ -11,21 +10,39 @@ import type {
 } from "@/features/push/message";
 import {
   listMessages,
-  getMessage,
+  getMessageWithExpandInfo,
   createMessage,
   updateMessage,
   deleteMessage,
 } from "@/features/push/message";
+import { getPushProject } from "@/features/push/project";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
 export const listMessagesAction = makeAction(
-  async (query: ListMessagesQuery) => {
-    const pushConfig = await getPortalPushConfig();
-    if (!pushConfig) {
+  async (query: ListMessagesQuery & { key?: string }) => {
+    const { key, ...restQuery } = query;
+
+    // 如果没有 key，返回空列表
+    if (!key) {
       return { result: [], total: 0 };
     }
-    return await listMessages({ ...query, projectId: pushConfig?.projectId });
+
+    // 通过 key 获取项目信息
+    let projectId: string | undefined;
+    try {
+      const project = await getPushProject(`key:${key}`);
+      projectId = project?.id;
+    } catch {
+      // 获取失败，返回空列表
+      return { result: [], total: 0 };
+    }
+
+    if (!projectId) {
+      return { result: [], total: 0 };
+    }
+
+    return await listMessages({ ...restQuery, projectId });
   },
   {
     permission: {
@@ -62,7 +79,7 @@ export const deleteMessageAction = makeAction(
 
 export const getMessageAction = makeAction(
   async (id: string) => {
-    const message = await getMessage(id);
+    const message = await getMessageWithExpandInfo(id);
     return message;
   },
   {

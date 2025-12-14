@@ -54,6 +54,14 @@ export const uploadPaths = {
     }
   },
   /**
+   * 专辑相关文件上传路径
+   */
+  album: {
+    mediaAssets: {
+      cover: (id?: string) => createPathFromTemplate("/album/${id}/ma/c", { id })
+    }
+  },
+  /**
    * 官网内容相关文件上传路径
    */
   officialWebsite: {
@@ -180,6 +188,7 @@ export const uploadPaths = {
       portrait: (id?: string): string => createPathFromTemplate("/prd/${id}/ma/pt", { id }),
       portraitAlt: (id?: string): string => createPathFromTemplate("/prd/${id}/ma/palt", { id }),
       pairing: (id?: string): string => createPathFromTemplate("/prd/${id}/ma/pair", { id }),
+      description: (id?: string): string => createPathFromTemplate("/prd/${id}/ma/desc", { id }),
     }
   },
   /**

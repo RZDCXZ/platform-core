@@ -5,6 +5,9 @@ export const EXTENSION_TO_MIME_MAP: Record<string, string> = {
   // 图片
   jpg: "image/jpeg",
   jpeg: "image/jpeg",
+  jfif: "image/jpeg",
+  pjpeg: "image/jpeg",
+  pjp: "image/jpeg",
   png: "image/png",
   gif: "image/gif",
   webp: "image/webp",
@@ -12,6 +15,7 @@ export const EXTENSION_TO_MIME_MAP: Record<string, string> = {
   bmp: "image/bmp",
   ico: "image/x-icon",
   tiff: "image/tiff",
+  tif: "image/tiff",
 
   // 视频
   mp4: "video/mp4",
@@ -22,6 +26,11 @@ export const EXTENSION_TO_MIME_MAP: Record<string, string> = {
   webm: "video/webm",
   mkv: "video/x-matroska",
   m4v: "video/x-m4v",
+  ogm: "video/ogg",
+  ogv: "video/ogg",
+  mpg: "video/mpeg",
+  mpeg: "video/mpeg",
+  asx: "video/x-ms-asf",
 
   // 音频
   mp3: "audio/mpeg",

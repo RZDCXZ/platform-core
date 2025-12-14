@@ -51,7 +51,8 @@ const useHook = ({
     defaultValues: {
       resourceType: "",
       resource: "",
-      scopes: [],
+      scopeLevel: "",
+      scope: "",
     },
     pageSize,
     pageIndex,

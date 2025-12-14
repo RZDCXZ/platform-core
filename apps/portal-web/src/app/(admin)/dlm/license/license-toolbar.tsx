@@ -16,8 +16,7 @@ interface LicenseTableToolbarProps {
 }
 
 export function LicenseTableToolbar({ pagination }: LicenseTableToolbarProps) {
-  const { setFilePickerVisible } =
-    useLicense();
+  const { setFilePickerVisible } = useLicense();
 
   const showModal = () => {
     setFilePickerVisible(true);
@@ -27,7 +26,7 @@ export function LicenseTableToolbar({ pagination }: LicenseTableToolbarProps) {
       <PermissionGuard requiredPermissions={[permissions.dlm.license.create]}>
         <div className="inline-flex items-center gap-3">
           <Button
-            className="hidden rounded-lg border text-xs md:flex"
+            className="rounded-lg border text-xs"
             variant="ghost"
             onClick={showModal}
             size="sm"

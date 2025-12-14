@@ -226,7 +226,7 @@ export function SortListItem({
   return (
     <div className="relative w-full">
       <div
-        className={`group flex w-full items-center justify-between gap-6 rounded-md p-2 hover:bg-black/10 ${
+        className={`group flex w-full items-center gap-6 rounded-md p-2 hover:bg-black/10 ${
           stateStyles[state.type] ?? ""
         }`}
         ref={ref}
@@ -234,13 +234,16 @@ export function SortListItem({
         <div className="shrink-0 cursor-grab" ref={dragHandleRef}>
           <GripVertical size={24} />
         </div>
-        <div className="flex grow items-center justify-between">
-          <div className="inline-flex items-center justify-center gap-2">
-            <FileThumbnail
-              fileUrl={item.voice?.showcaseAudio ?? ""}
-            />
-            <span className="text-sm leading-6">{item.voice?.name}</span>
-          </div>
+        <div className="flex items-center gap-2 flex-1 min-w-0">
+          <FileThumbnail
+            fileUrl={item.voice?.showcaseAudio ?? ""}
+            className="flex-shrink-0"
+          />
+          <span className="text-sm leading-6 truncate">
+            {item.voice?.name}
+          </span>
+        </div>
+        <div className="flex-shrink-0">
           <MoveIndicators
             index={index}
             position={position}

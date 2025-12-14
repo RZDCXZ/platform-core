@@ -11,6 +11,7 @@ import { ScheduleModule } from "@nestjs/schedule";
 import { AccessControlService } from "@repo/shared-module/access-control/access-control.service";
 import { JwtAuthGuard } from "@repo/shared-module/auth/jwt-auth.guard";
 import { RouteLoggerMiddleware } from "@repo/shared-module/common/route-logger.middleware";
+import { LoggerModule } from "@repo/shared-module/logger/logger.module";
 import memcachedStore from "cache-manager-memcached-store";
 import MemCache from "memcache-pp";
 
@@ -70,6 +71,7 @@ import { ResourcePolicyModule } from "./resource-policy";
     DigitalContentDraftModule,
     LicenseImportRecordModule,
     MongoIndexModule,
+    LoggerModule.forRoot({ config: settings.log.level }),
   ],
   controllers: [HelloController],
   providers: [

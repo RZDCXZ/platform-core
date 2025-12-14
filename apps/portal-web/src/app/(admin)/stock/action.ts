@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import {
   type ListDeviceQuery,
   type DeviceStatus,
-  searchDevice,
+  searchDeviceWithGearInfo,
 } from "@/features/device";
 import { listDeviceMfrs } from "@/features/device-mfr";
 import { listDeviceSellers } from "@/features/device-seller";
@@ -123,7 +123,7 @@ export const listAllMfrs = makeAction(
 
 export const listStockItem = makeAction(
   async (query: ListDeviceQuery) => {
-    const { result, total } = await searchDevice(query);
+    const { result, total } = await searchDeviceWithGearInfo(query);
     return {
       result,
       total,

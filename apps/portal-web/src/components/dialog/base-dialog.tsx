@@ -4,6 +4,7 @@ import { Check, Loader2, X } from "lucide-react";
 import { ReactNode } from "react";
 
 import { DIALOG_STYLES } from "@/components/dialog/styles";
+import TextTruncate from "@/components/text-truncate/text-truncate";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -83,6 +84,11 @@ interface BaseDialogProps {
     /** 对话框底部样式 */
     footer?: string;
   };
+  /**
+   * 标题最多显示的行数，超出部分显示省略号
+   * 默认为 1
+   */
+  maxTitleLines?: number;
 }
 
 /**
@@ -156,6 +162,7 @@ export function BaseDialog({
   disabled,
   buttons,
   classNames,
+  maxTitleLines = 1,
 }: BaseDialogProps) {
   // 处理对话框关闭
   const handleOpenChange = (newOpen: boolean) => {
@@ -241,7 +248,14 @@ export function BaseDialog({
             DIALOG_STYLES.title,
             classNames?.title
           )}>
-            {title}
+            {typeof title === "string" ? (
+              <TextTruncate
+                text={title}
+                lines={maxTitleLines}
+              />
+            ) : (
+              title
+            )}
           </DialogTitle>
         </DialogHeader>
 

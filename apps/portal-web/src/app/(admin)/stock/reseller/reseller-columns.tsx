@@ -52,7 +52,6 @@ export const useResellerColumns = () => {
   return [
     columnHelper.accessor("name", {
       header: "经销商名",
-      maxSize: 480,
       meta: {
         fixed: "left",
         inlineEditing: true,
@@ -77,7 +76,6 @@ export const useResellerColumns = () => {
     }),
     columnHelper.accessor("description", {
       header: "描述",
-      maxSize: 480,
       meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
@@ -121,7 +119,7 @@ export const useResellerColumns = () => {
         const actions: TableAction<Reseller>[] = [
           {
             type: "button",
-            label: "详细信息",
+            label: "查看",
             icon: Eye,
             handler: () => showResellerDetail(row.original),
             permissions: routes.apps.stock.reseller.show.permissions,

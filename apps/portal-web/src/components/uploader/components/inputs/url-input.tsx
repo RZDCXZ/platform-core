@@ -11,7 +11,7 @@ import { z } from "zod";
 import { useFormDialog, FormDialog } from "@/components/dialog/form-dialog";
 import { FormInput } from "@/components/forms/input";
 import type { CustomFileInputProps } from "@/components/uploader/types";
-import { getFileNameFromUrl } from "@/lib/file";
+import { getFileNameFromUrl, getMimeTypeFromFilename } from "@/lib/file";
 
 /**
  * URL 输入表单 schema
@@ -52,22 +52,39 @@ export const UrlInput: React.FC<CustomFileInputProps> = ({
       name: "",
     },
     deps: [currentFile?.id], // 当文件变化时重置表单
-    async onSubmit(data, { close }) {
+    async onSubmit(data, { close, setError }) {
       try {
+        const trimmedUrl = data.url.trim();
         // 如果没有提供名称，从 URL 中提取
-        const fileName = data.name?.trim() || getFileNameFromUrl(data.url.trim());
+        const fileName = data.name?.trim() || getFileNameFromUrl(trimmedUrl);
+        // 从 URL 推断文件类型
+        const urlFileName = getFileNameFromUrl(trimmedUrl);
+        const fileType = getMimeTypeFromFilename(urlFileName);
 
         // 添加文件
         onFilesChange([
           {
-            url: data.url.trim(),
+            url: trimmedUrl,
             name: fileName,
+            type: fileType,
           },
         ]);
         close();
         onClose();
       } catch (error) {
-        console.error("处理 URL 文件失败:", error);
+        // 捕获校验错误，显示在表单中
+        if (error instanceof Error && error.name === "ValidationError") {
+          setError("url", {
+            type: "manual",
+            message: error.message,
+          });
+        } else {
+          console.error("处理 URL 文件失败:", error);
+          setError("url", {
+            type: "manual",
+            message: "处理文件失败，请重试",
+          });
+        }
       }
     },
   });

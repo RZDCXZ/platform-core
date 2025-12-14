@@ -1,10 +1,11 @@
 import type { Character } from "@haivivi/pal-sdk-ts-fetch";
 import type {
+  DeviceGenRecord,
+  DeviceMfr,
+  DeviceSeller,
   DeviceSeries,
   Product,
   Reseller,
-  DeviceSeller,
-  DeviceMfr,
 } from "@haivivi/pms-sdk-ts-fetch";
 import type {
   CreateResourcePolicyDto,
@@ -13,7 +14,14 @@ import type {
   UpdateResourcePolicyDto,
 } from "@haivivi/portal-sdk-ts-fetch";
 
-type ResourcePolicyResourceType = "DEVICE_SERIES" | "PRODUCT" | "RESELLER" | "CHARACTER" | "DEVICE_SELLER" | "DEVICE_MFR" | "DEVICE_GEN_RECORD";
+type ResourcePolicyResourceType =
+  | "DEVICE_SERIES"
+  | "PRODUCT"
+  | "RESELLER"
+  | "CHARACTER"
+  | "DEVICE_SELLER"
+  | "DEVICE_MFR"
+  | "DEVICE_GEN_RECORD";
 type ResourcePolicyScopeLevel = "PARTNER";
 
 type ListResourcePolicyQuery = Partial<
@@ -22,6 +30,7 @@ type ListResourcePolicyQuery = Partial<
   limit?: number;
   offset?: number;
   title_like?: string;
+  title?: string;
   sort?:
     | "createAt"
     | "-createAt"
@@ -38,6 +47,7 @@ type ListResourcePolicyQuery = Partial<
   populate?: boolean;
   scopePopulate?: boolean;
   filters?: string;
+  mongoQuery?: string;
 };
 
 // 定义通用对象类型，表示从 SDK 返回的类型
@@ -51,6 +61,7 @@ export interface ResourcePolicyPopulateFields {
   reseller?: Reseller | PopulateObject;
   deviceSeller?: DeviceSeller | PopulateObject;
   deviceMfr?: DeviceMfr | PopulateObject;
+  deviceGenRecord?: DeviceGenRecord | PopulateObject;
 }
 
 interface ResourcePolicy extends ResourcePolicyPopulateFields {

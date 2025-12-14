@@ -1,8 +1,11 @@
-import { ResourcePolicyPopulateFields, ResourcePolicyResourceType, ResourcePolicyScopeLevel, type ResourcePolicy } from "./types";
+import {
+  ResourcePolicyPopulateFields,
+  ResourcePolicyResourceType,
+  ResourcePolicyScopeLevel,
+  type ResourcePolicy,
+} from "./types";
 
-import type {
-  ResourcePolicy as BaseResourcePolicy,
-} from "@haivivi/portal-sdk-ts-fetch";
+import type { ResourcePolicy as BaseResourcePolicy } from "@haivivi/portal-sdk-ts-fetch";
 
 const ResourcePolicyScopeLevelText: Record<ResourcePolicyScopeLevel, string> = {
   PARTNER: "合作伙伴",
@@ -54,5 +57,6 @@ export function toResourcePolicy(
     reseller: resourcePolicy.reseller,
     deviceSeller: resourcePolicy.deviceSeller,
     deviceMfr: resourcePolicy.deviceMfr,
+    deviceGenRecord: resourcePolicy.deviceGenRecord,
   };
 }

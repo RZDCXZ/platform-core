@@ -117,7 +117,7 @@ export const useCharacterColumns = () => {
         const actions: TableAction<CharacterWithResourcePolicy>[] = [
           {
             type: "button",
-            label: "详细信息",
+            label: "查看",
             icon: Eye,
             permissions: routes.apps.dcpam.partner.character.view.permission,
             handler: (character) => {

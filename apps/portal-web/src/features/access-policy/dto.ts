@@ -4,9 +4,7 @@ import type {
   ApResourceType,
   ApScopeLevel,
 } from "./types";
-import type {
-  AccessPolicy as BaseAccessPolicy,
-} from "@haivivi/pal-sdk-ts-fetch";
+import type { AccessPolicy as BaseAccessPolicy } from "@haivivi/pal-sdk-ts-fetch";
 
 const ScopeLevelText: Record<ApScopeLevel, string> = {
   USER_SCOPE: "域名",
@@ -63,6 +61,9 @@ export function toAccessPolicy(
     chatTopic: policy.chatTopic,
     podcast: policy.podcast,
     character: policy.character,
+    album: policy.album,
+    audioTrack: policy.audioTrack,
+    scopeAlbum: policy.scopeAlbum,
   };
 }
 
@@ -101,6 +102,10 @@ export function getScopeDisplay(policy: AccessPolicy): {
       name: (p.deviceSeries?.seriesName as string) || "--",
       id: p.deviceSeries?.id,
     }),
+    ALBUM: (p) => ({
+      name: (p.scopeAlbum?.title as string) ?? "",
+      id: p.scopeAlbum?.id,
+    }),
   };
 
   const extractor = extractors[policy.scopeLevel];
@@ -127,6 +132,8 @@ export function getResourceDisplay(policy: AccessPolicy): {
     CHARACTER_FIGURINE: (p) => ({
       name: (p.character?.name as string) || "--",
     }),
+    ALBUM: (p) => ({ name: (p.album?.title as string) || "--" }),
+    AUDIO_TRACK: (p) => ({ name: (p.audioTrack?.title as string) || "--" }),
   };
 
   const extractor = extractors[policy.resourceType];

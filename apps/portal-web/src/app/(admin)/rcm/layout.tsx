@@ -48,6 +48,27 @@ const menuItems: IMenuItem[] = [
     permissions: routes.apps.rcm.figurineCardGenRecord.permissions,
     icon: <MenuSquare size={16} />,
   },
+  {
+    key: "rcm-general-campaign",
+    label: "通用礼品卡促销",
+    url: routes.apps.rcm.generalCampaign.path,
+    permissions: routes.apps.rcm.generalCampaign.permissions,
+    icon: <MenuSquare size={16} />,
+  },
+  {
+    key: "rcm-gift-card",
+    label: "通用礼品卡管理",
+    url: routes.apps.rcm.giftCard.path,
+    permissions: routes.apps.rcm.giftCard.permissions,
+    icon: <MenuSquare size={16} />,
+  },
+  {
+    key: "rcm-gic-gen-record",
+    label: "通用礼品卡生成记录",
+    url: routes.apps.rcm.gicGenRecord.path,
+    permissions: routes.apps.rcm.gicGenRecord.permissions,
+    icon: <MenuSquare size={16} />,
+  },
 ];
 
 interface AppLayoutLayoutProps {

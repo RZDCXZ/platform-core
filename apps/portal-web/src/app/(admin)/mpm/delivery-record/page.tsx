@@ -1,5 +1,6 @@
 import { isArray } from "lodash";
 
+import { withKey } from "@/app/(admin)/mpm/utils";
 import { PageTitle } from "@/components/page-title";
 import type {
   DeliveryRecord,
@@ -50,9 +51,13 @@ async function DeliveryRecordListPage(props: {
   searchParams: Promise<SearchParamsType>;
 }) {
   const searchParams = await props.searchParams;
-  const deliveryRecordsResp = await listDeliveryRecordAction(
-    toQuery(searchParams),
-  );
+  const { key } = searchParams;
+  const projectKey = Array.isArray(key) ? key[0] : key;
+
+  const deliveryRecordsResp = await listDeliveryRecordAction({
+    ...toQuery(searchParams),
+    key: projectKey,
+  });
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
@@ -60,7 +65,7 @@ async function DeliveryRecordListPage(props: {
         breadCrumbItems={[
           {
             label: "消息与推送管理",
-            path: routes.apps.mpm.index.path,
+            path: withKey(routes.apps.mpm.index.path, projectKey),
           },
           {
             label: "投递记录",

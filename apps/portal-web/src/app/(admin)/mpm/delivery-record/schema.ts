@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const searchDeliveryRecordSchema = z.object({
+  key: z.string().optional(),
   tags: z.string().optional(),
   title_like: z.string().optional(),
   status: z.array(z.string().optional()),

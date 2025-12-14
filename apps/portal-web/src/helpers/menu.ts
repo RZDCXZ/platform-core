@@ -7,11 +7,17 @@ const findItem = (menuItems: IMenuItem[], url: string): IMenuItem | null => {
   let closestMatch: IMenuItem | null = null;
 
   for (const item of menuItems) {
-    if (item.url && url.startsWith(item.url)) {
-      closestMatch = item; // 记录最接近的匹配项
-    }
-    if (item.url === url) {
-      return item; // 完全匹配，直接返回
+    if (item.url) {
+      // 忽略菜单项 url 上的 query，仅使用 pathname 做匹配，
+      // 以兼容类似 `/mpm/message?key=xxx` 这类带参数的情况。
+      const itemPath = item.url.split("?")[0] || item.url;
+
+      if (url.startsWith(itemPath)) {
+        closestMatch = item; // 记录最接近的匹配项
+      }
+      if (itemPath === url) {
+        return item; // 完全匹配，直接返回
+      }
     }
     if (item.matchRegex) {
       // 使用 path-to-regexp 将路径模板转为正则表达式

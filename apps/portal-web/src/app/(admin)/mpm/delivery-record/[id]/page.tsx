@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 
 import { getDeliveryRecordAction } from "@/app/(admin)/mpm/delivery-record/action";
+import { withKey } from "@/app/(admin)/mpm/utils";
 import { NakedCard } from "@/components/card-container";
 import { PageTitle } from "@/components/page-title";
 import { routes } from "@/lib/route";
+import type { SearchParamsType } from "@/types/search";
 
 import { DeliveryRecordInfo } from "./delivery-record-info";
 import { DeliveryRecordMessages } from "./delivery-record-messages";
@@ -14,8 +16,14 @@ export const metadata: Metadata = {
   title: "消息与推送管理 - 投递记录 - Portal",
 };
 
-export default async function Page(props: { params: Promise<{ id: string }> }) {
+export default async function Page(props: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<SearchParamsType>;
+}) {
   const { id } = await props.params;
+  const { key } = await props.searchParams;
+  const projectKey = (Array.isArray(key) ? key[0] : key) || undefined;
+
   const { data: deliveryRecord, success } = await getDeliveryRecordAction(id);
   if (!deliveryRecord || !success) {
     notFound();
@@ -26,11 +34,14 @@ export default async function Page(props: { params: Promise<{ id: string }> }) {
         breadCrumbItems={[
           {
             label: "消息与推送管理",
-            path: routes.apps.mpm.index.path,
+            path: withKey(routes.apps.mpm.index.path, projectKey),
           },
           {
             label: "投递记录",
-            path: routes.apps.mpm.deliveryRecord.index.path,
+            path: withKey(
+              routes.apps.mpm.deliveryRecord.index.path,
+              projectKey,
+            ),
           },
           {
             label: "查看投递记录",

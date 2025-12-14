@@ -39,6 +39,9 @@ import { FigurineModule } from "./figurine";
 import { FigurineCardModule } from "./figurine-card";
 import { FigurineCardGenRecordModule } from "./figurine-card-gen-record";
 import { GearCheckInRecordModule } from "./gear-check-in-record/gear-check-in-record.module";
+import { GeneralCampaignModule } from "./general-campaign";
+import { GicGenRecordModule } from "./gic-gen-record";
+import { GiftCardModule } from "./gift-card";
 import { HelloController } from "./hello.controller";
 import { InboxMessageModule } from "./inbox-message";
 import { InvitationModule } from "./invitation";
@@ -143,6 +146,9 @@ import { VoiceModule } from "./voice";
     HistoricalComplianceModule,
     AlbumModule,
     PlaylistModule,
+    GeneralCampaignModule,
+    GiftCardModule,
+    GicGenRecordModule,
   ],
   controllers: [HelloController],
   providers: [

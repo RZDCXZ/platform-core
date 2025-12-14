@@ -1,5 +1,7 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
+
 import type { DeliveryRecord } from "@/features/push/delivery-record";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
@@ -23,8 +25,12 @@ const useHook = ({
   sorting,
   total,
 }: HookProp) => {
+  const searchParams = useSearchParams();
+  const projectKey = searchParams.get("key") ?? "";
+
   const searchList = useSearchList<SearchDeliveryRecordSchemaType>({
     defaultValues: {
+      key: projectKey,
       title_like: "",
       tags: "",
       status: [],

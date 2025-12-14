@@ -31,13 +31,17 @@ export function convertToUploadFileInfo(
   const fileId = fileInfo.id ||
     `${idPrefix}-${index !== undefined ? index : Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
 
+  // 从 URL 本身推断文件类型，而不是用户输入的文件名
+  const urlBasedFileName = getFileNameFromUrl(fileInfo.url);
+  const inferredType = getMimeTypeFromFilename(urlBasedFileName);
+
   return {
     id: fileId,
     name: fileName,
     nameWithoutExtension: fileInfo.nameWithoutExtension || fileName.replace(/\.[^/.]+$/, ""),
-    extension: fileInfo.extension || getFileExtension(fileName),
+    extension: fileInfo.extension || getFileExtension(urlBasedFileName), // 从URL推断扩展名
     size: fileInfo.size || 0,
-    type: fileInfo.type || getMimeTypeFromFilename(fileName),
+    type: fileInfo.type || inferredType, // 从URL推断MIME类型
     status: FileUploadStatus.SUCCESS,
     progress: 100,
     file: null, // 通过URL添加的文件没有原始 File 对象

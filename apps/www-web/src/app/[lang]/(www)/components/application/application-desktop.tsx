@@ -22,7 +22,7 @@ export function ApplicationDesktop() {
             fontFamily="Noto Sans S Chinese"
             lineHeight={66 / 54}
             unit="em"
-            text={t`Haivivi Pal APP 乐趣加码`}
+            text={t`Haivivi APP 乐趣加码`}
           />
         </div>
       </div>

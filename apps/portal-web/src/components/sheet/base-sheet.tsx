@@ -2,6 +2,7 @@
 
 import { ReactNode } from "react";
 
+import { TextTruncate } from "@/components/text-truncate";
 import {
   Sheet,
   SheetContent,
@@ -22,7 +23,7 @@ interface BaseSheetProps {
   /**
    * Sheet 标题
    */
-  title: ReactNode;
+  title: ReactNode | string;
   /**
    * Sheet 内容
    */
@@ -39,6 +40,11 @@ interface BaseSheetProps {
    * 自定义 SheetTitle 的类名
    */
   titleClassName?: string;
+  /**
+   * 标题最多显示的行数，超出部分显示省略号
+   * 默认为 1
+   */
+  maxTitleLines?: number;
 }
 
 export function BaseSheet({
@@ -49,6 +55,7 @@ export function BaseSheet({
   side = "right",
   contentClassName,
   titleClassName,
+  maxTitleLines = 1,
 }: BaseSheetProps) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -59,11 +66,18 @@ export function BaseSheet({
         <SheetHeader className="border-b">
           <SheetTitle
             className={cn(
-              "text-foreground/80 border-border inline-flex items-center justify-between text-sm font-medium",
+              "text-foreground/80 border-border inline-flex items-center justify-between text-sm font-medium mr-6",
               titleClassName,
             )}
           >
-            {title}
+            {typeof title === "string" ? (
+              <TextTruncate
+                text={title}
+                lines={maxTitleLines}
+              />
+            ) : (
+              title
+            )}
           </SheetTitle>
         </SheetHeader>
         {children}

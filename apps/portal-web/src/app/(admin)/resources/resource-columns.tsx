@@ -22,11 +22,8 @@ import { useResource } from "./use-resource";
 const columnHelper = createColumnHelper<Resource>();
 
 export const useResourceColumns = () => {
-  const {
-    showResourceDetail,
-    handleCopyResourceLink,
-    showResourceEdit,
-  } = useResource();
+  const { showResourceDetail, handleCopyResourceLink, showResourceEdit } =
+    useResource();
   const { confirm } = useConfirmDialog();
   const toaster = useToast();
 
@@ -129,7 +126,7 @@ export const useResourceColumns = () => {
           },
           {
             type: "button",
-            label: "详细信息",
+            label: "查看",
             icon: Eye,
             permissions: [permissions.resource.view],
             handler: (data) => showResourceDetail(data),
@@ -142,7 +139,7 @@ export const useResourceColumns = () => {
             handler: () => {
               handleDelete(row.original);
             },
-            className: "text-error hover:text-error",
+            className: "text-error/70! hover:bg-error/5!",
           },
         ];
         return <TableActions actions={actions} data={row.original} />;

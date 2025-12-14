@@ -2,6 +2,7 @@ import { getCharacter } from "@haivivi/pal-sdk-ts-fetch";
 import { getProduct } from "@haivivi/pms-sdk-ts-fetch";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
+import { LoggerModule } from "@repo/shared-module/logger/logger.module";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
@@ -59,6 +60,7 @@ describe("ResourcePolicyService", () => {
     partnerModel = mongoConnection.model<Partner>(Partner.name, PartnerSchema);
 
     const module: TestingModule = await Test.createTestingModule({
+      imports: [LoggerModule.forRoot({ config: "verbose" })],
       providers: [
         ResourcePolicyService,
         {

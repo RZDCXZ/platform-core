@@ -3,8 +3,9 @@
 import { pal } from "@/lib/sdk";
 
 import { toMembership } from "./dto";
-import { RedeemByCodeDto } from "./type";
+import { RedeemByCodeDto, RedeemByGicCodeDto } from "./type";
 import { toCampaign } from "../campaign";
+import { toGeneralCampaign } from "../general-campaign";
 
 export async function getMembershipByUser(uid: string) {
   const res = await pal.getMembershipByUser({
@@ -20,4 +21,11 @@ export async function redeemMembershipByCode(dto: RedeemByCodeDto) {
     body: dto,
   });
   return toCampaign(res.data.campaign);
+}
+
+export async function redeemMembershipByGicCode(dto: RedeemByGicCodeDto) {
+  const res = await pal.redeemMembershipByGicCode({
+    body: dto,
+  });
+  return toGeneralCampaign(res.data.generalCampaign);
 }

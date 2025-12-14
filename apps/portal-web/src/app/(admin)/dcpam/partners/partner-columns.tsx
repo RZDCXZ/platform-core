@@ -71,7 +71,7 @@ export const usePartnerColumns = () => {
           },
           {
             type: "button",
-            label: "详细信息",
+            label: "查看",
             icon: Eye,
             handler: showPartnerDetail,
           },

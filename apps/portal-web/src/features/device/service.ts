@@ -2,6 +2,8 @@
 
 import { pms } from "src/lib/sdk";
 
+import { settings } from "@/config/settings";
+import { listProjectGears } from "@/features/gear/service";
 import type { IResponsePaginated } from "@/types/actions";
 
 import { toDevice } from "./dto";
@@ -11,7 +13,7 @@ import type { Device as BaseDevice } from "@haivivi/pms-sdk-ts-fetch";
 
 // 过滤空数组参数的辅助函数
 const filterEmptyArrays = (
-  obj: Record<string, unknown>
+  obj: Record<string, unknown>,
 ): Record<string, unknown> => {
   const filtered: Record<string, unknown> = {};
 
@@ -92,4 +94,60 @@ export async function getDeviceBySn(sn: string) {
     },
   });
   return toDevice(res.data as BaseDevice);
+}
+
+/**
+ * 搜索设备并附加Gear激活IP信息
+ * 通过SN关联AIoT Gear，用gear的firstSeenIp替换device的activateIp
+ */
+export async function searchDeviceWithGearInfo(
+  query: ListDeviceQuery = {},
+): Promise<IResponsePaginated<Device>> {
+  // 1. 先从PMS获取设备列表
+  const deviceResult = await searchDevice(query);
+
+  // 2. 如果没有数据，直接返回
+  if (deviceResult.result.length === 0) {
+    return deviceResult;
+  }
+
+  // 3. 提取所有设备的SN（用于批量查询gear）
+  const deviceSns = deviceResult.result
+    .map((device) => device.sn)
+    .filter(Boolean);
+
+  // 4. 批量查询AIoT Gear信息
+  if (deviceSns.length > 0) {
+    try {
+      const gears = await listProjectGears(`key:${settings.aiot.project.key}`, {
+        sn: deviceSns,
+        limit: deviceSns.length,
+      });
+
+      // 5. 建立 SN -> Gear 的映射
+      const gearMap = new Map<string, (typeof gears)[0]>(
+        gears.map((gear) => [gear.sn, gear]),
+      );
+
+      // 6. 合并数据：添加gear字段到device对象中
+      const devicesWithGearIp = deviceResult.result.map((device) => {
+        const gear = gearMap.get(device.sn);
+        if (gear !== undefined) {
+          return { ...device, gear };
+        }
+        return device;
+      });
+
+      return {
+        result: devicesWithGearIp,
+        total: deviceResult.total,
+      };
+    } catch (error) {
+      // 如果查询gear失败，记录错误但返回原始数据
+      console.error("Failed to fetch gear info:", error);
+      return deviceResult;
+    }
+  }
+
+  return deviceResult;
 }

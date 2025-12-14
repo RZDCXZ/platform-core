@@ -91,7 +91,6 @@ export const useWdtWarehouseColumns = () => {
   return [
     columnHelper.accessor("name", {
       header: "仓库名",
-      maxSize: 480,
       meta: { inlineEditing: true },
       cell: ({ cell, row, table }) => (
         <EditableCellInput
@@ -146,7 +145,7 @@ export const useWdtWarehouseColumns = () => {
                   type: "button",
                   label: "删除",
                   icon: Trash2,
-                  className: "text-error/70! hover:bg-error/20!",
+                  className: "text-error/70! hover:bg-error/5!",
                   permissions: [permissions.wdt.delete],
                   handler: (warehouse) => handleDelete(warehouse),
                 },

@@ -45,7 +45,7 @@ export function ContentModal({
           </AlertDialogTrigger>
         </TooltipTrigger>
         <TooltipContent>
-          <p>详细信息</p>
+          <p>查看</p>
         </TooltipContent>
       </Tooltip>
       <AlertDialogContent className="flex h-[600px] max-h-none w-[460px] max-w-none flex-col !gap-0 !p-0">

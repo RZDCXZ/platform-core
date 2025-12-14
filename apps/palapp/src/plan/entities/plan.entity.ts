@@ -26,6 +26,7 @@ export const PlanChannelEnum: { [K in PlanChannelType]: K } = {
   DISCOUNT_ORDER_TICKET: "DISCOUNT_ORDER_TICKET",
   DEVICE_GIFT_CARD: "DEVICE_GIFT_CARD",
   DEVICE_FIRST_BIND: "DEVICE_FIRST_BIND",
+  GIFT_CARD: "GIFT_CARD",
 };
 
 export const PlanPeriodEnum: { [K in PlanPeriodType]: K } = {

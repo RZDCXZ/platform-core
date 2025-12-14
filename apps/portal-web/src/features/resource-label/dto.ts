@@ -31,6 +31,7 @@ export enum PresetLabelKey {
   CHAT_TOPIC_AVATAR = "ChatTopicAvatar",
   CHAT_TOPIC_COVER = "ChatTopicCover",
   PODCASTS_COVER = "PodcastsCover",
+  ALBUM_COVER = "AlbumCover",
   // Product related labels
   PRODUCT_FOCUS_ICON = "ProductFocusIcon",
   PRODUCT_ICON = "ProductIcon",
@@ -38,6 +39,7 @@ export enum PresetLabelKey {
   PRODUCT_FRONT_VIEW = "ProductFrontView",
   PRODUCT_ANGLE_VIEW = "ProductAngleView",
   PRODUCT_PAIRING_VIDEO = "ProductPairingVideo",
+  PRODUCT_DESCRIPTION = "ProductDescription",
   // Character related labels
   CHARACTER_AD_AVATAR = "CharacterAdAvatar",
   CHARACTER_BACKGROUND = "CharacterBackground",
@@ -57,7 +59,6 @@ export enum PresetLabelKey {
   FIGURINE_COVER = "FigurineCover",
   FIGURINE_AVATAR = "FigurineAvatar",
 }
-
 export const presetLabels: {
   key: PresetLabelKey;
   name: string;
@@ -155,6 +156,12 @@ export const presetLabels: {
     description: "产品配对视频",
     color: "#8c8c8c",
   },
+  {
+    name: "产品说明",
+    key: PresetLabelKey.PRODUCT_DESCRIPTION,
+    description: "产品说明多媒体资源",
+    color: "#8c8c8c",
+  },
   // Character related labels
   {
     name: "角色广告头像",
@@ -229,6 +236,13 @@ export const presetLabels: {
     name: "播客封面图",
     key: PresetLabelKey.PODCASTS_COVER,
     description: "播客封面图",
+    color: "#8c8c8c",
+  },
+  // Album related labels
+  {
+    name: "专辑封面图",
+    key: PresetLabelKey.ALBUM_COVER,
+    description: "专辑封面图",
     color: "#8c8c8c",
   },
   // 小塑像

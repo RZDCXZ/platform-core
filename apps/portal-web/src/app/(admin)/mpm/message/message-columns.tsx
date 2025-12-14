@@ -2,8 +2,9 @@
 
 import { format } from "date-fns";
 import { Eye, Edit, Trash2 } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
+import { withKey } from "@/app/(admin)/mpm/utils";
 import {
   createColumnHelper,
   TableActions,
@@ -26,6 +27,8 @@ const columnHelper = createColumnHelper<Message>();
 
 export const useMessageColumns = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const key = searchParams.get("key");
   const toaster = useToast();
   const { confirm } = useConfirmDialog();
 
@@ -106,11 +109,17 @@ export const useMessageColumns = () => {
               const firstChannelType = message.channelConfig?.[0]?.channelType;
               if (firstChannelType === "APPPUSH") {
                 router.push(
-                  routes.apps.mpm.message.appPushEdit.path(message.id),
+                  withKey(
+                    routes.apps.mpm.message.appPushEdit.path(message.id),
+                    key,
+                  ),
                 );
               } else if (firstChannelType === "INBOX") {
                 router.push(
-                  routes.apps.mpm.message.inboxEdit.path(message.id),
+                  withKey(
+                    routes.apps.mpm.message.inboxEdit.path(message.id),
+                    key,
+                  ),
                 );
               }
             },
@@ -119,18 +128,24 @@ export const useMessageColumns = () => {
 
         actions.push({
           type: "button",
-          label: "详细信息",
+          label: "查看",
           icon: Eye,
           permissions: [permissions.mpm.message.view],
           handler: () => {
             const firstChannelType = message.channelConfig?.[0]?.channelType;
             if (firstChannelType === "APPPUSH") {
               router.push(
-                routes.apps.mpm.message.appPushDetail.path(message.id),
+                withKey(
+                  routes.apps.mpm.message.appPushDetail.path(message.id),
+                  key,
+                ),
               );
             } else if (firstChannelType === "INBOX") {
               router.push(
-                routes.apps.mpm.message.inboxDetail.path(message.id),
+                withKey(
+                  routes.apps.mpm.message.inboxDetail.path(message.id),
+                  key,
+                ),
               );
             }
           },

@@ -50,7 +50,6 @@ export const useProductColumns = () => {
   return [
     columnHelper.accessor("name", {
       header: "产品名",
-      maxSize: 480,
       meta: {
         fixed: "left",
         inlineEditing: true,
@@ -131,6 +130,15 @@ export const useProductColumns = () => {
     }),
 
     columnHelper.accessor("media", {
+      id: "description-preview",
+      header: "产品说明",
+      meta: { tabs: ["base-info"] },
+      cell: ({ row }) => (
+        <MediaAssetPreview key={row.original.id} assets={row.original.media?.description} />
+      ),
+    }),
+
+    columnHelper.accessor("media", {
       header: "多媒体资源",
       cell: ({ row, table }) => {
         const mediaAssets: MediaAssetField[] = [
@@ -175,6 +183,13 @@ export const useProductColumns = () => {
             value: row.original.media?.pairing || {},
             presetLabelKeys: [PresetLabelKey.PRODUCT_PAIRING_VIDEO],
             dir: uploadPaths.product.mediaAsset.pairing(row.original.id),
+          },
+          {
+            label: "产品说明",
+            id: "description",
+            value: row.original.media?.description || {},
+            presetLabelKeys: [PresetLabelKey.PRODUCT_DESCRIPTION],
+            dir: uploadPaths.product.mediaAsset.description(row.original.id),
           },
         ];
 
@@ -342,7 +357,7 @@ export const useProductColumns = () => {
                       toaster.error("删除失败，请重试");
                     }
                   },
-                  className: "text-error hover:text-error",
+                  className: "text-error/70! hover:bg-error/5!",
                 },
               ];
               return <TableActions actions={actions} data={row.original} />;

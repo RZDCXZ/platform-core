@@ -16,7 +16,7 @@ import {
   DescriptionItem,
   DescriptionTitle,
 } from "@/components/description";
-import { Loading } from "@/components/loading";
+import { Spin } from "@/components/loading";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -76,136 +76,133 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
           </span>
         </SheetTrigger>
         <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[460px] rounded-none">
-          <div className="flex h-full flex-col p-0">
-            {isLoading ? (
-              <div className="flex size-full items-center justify-center">
-                <Loading />
-              </div>
-            ) : (
-              <>
-                <Description className="">
-                  <DescriptionTitle
-                    className="bg-transparent! border-border text-foreground/80 border-b px-5 py-4 font-medium"
-                    title="所属用户信息"
-                  />
-                  {userInfo ? (
-                    <DescriptionContent className="pl-5">
-                      <DescriptionItem label="注册时间">
-                        {userInfo.user?.createAt
-                          ? toFriendlyTimeFormat(userInfo.user.createAt, {
-                            unit: "day",
-                            length: 30,
-                          })
-                          : "--"}
-                      </DescriptionItem>
-                      <DescriptionItem label="手机号">
-                        {userInfo.user?.phone ? (
-                          hasViewAccountPermission ? (
-                            <Button
-                              variant="link"
-                              className="text-primary hover:text-primary/80 h-auto cursor-pointer p-0 hover:underline"
-                              onClick={async () => {
-                                try {
-                                  if (userInfo?.user?.phone) {
-                                    await handleHistoricalSearchAccount(
-                                      userInfo.user.phone,
-                                    );
-                                  }
-                                } catch (err) {
-                                  console.error("账号检索失败:", err);
+          <div className="flex h-full flex-col">
+            <Spin spinning={isLoading} className="flex-1">
+              <Description className="h-full">
+                <DescriptionTitle
+                  className="bg-transparent! border-border text-foreground/80 border-b px-5 py-4 font-medium"
+                  title="所属用户信息"
+                />
+                {userInfo ? (
+                  <DescriptionContent className="pl-5">
+                    <DescriptionItem label="注册时间">
+                      {userInfo.user?.createAt
+                        ? toFriendlyTimeFormat(userInfo.user.createAt, {
+                          unit: "day",
+                          length: 30,
+                        })
+                        : "--"}
+                    </DescriptionItem>
+                    <DescriptionItem label="手机号">
+                      {userInfo.user?.phone ? (
+                        hasViewAccountPermission ? (
+                          <Button
+                            variant="link"
+                            className="text-primary hover:text-primary/80 h-auto cursor-pointer p-0 hover:underline"
+                            onClick={async () => {
+                              try {
+                                if (userInfo?.user?.phone) {
+                                  await handleHistoricalSearchAccount(
+                                    userInfo.user.phone,
+                                  );
                                 }
-                              }}
-                            >
-                              {getFormattedPhoneNumber({
-                                dialingPrefix: userInfo.user?.dialingPrefix,
-                                phone: userInfo.user?.phone,
-                              })}
-                            </Button>
-                          ) : (
-                            <span>
-                              {getFormattedPhoneNumber({
-                                dialingPrefix: userInfo.user?.dialingPrefix,
-                                phone: userInfo.user?.phone,
-                              })}
-                            </span>
-                          )
-                        ) : (
-                          <span>--</span>
-                        )}
-                      </DescriptionItem>
-                      <DescriptionItem label="虚拟设备总数">
-                        {userInfo.virtualDeviceCount}
-                      </DescriptionItem>
-                      <DescriptionItem label="设备总数">
-                        {userInfo.gearCount}
-                      </DescriptionItem>
-                      <DescriptionItem label="GTM标签">
-                        {userInfo.membership?.gtmLabels &&
-                          userInfo.membership.gtmLabels.length > 0
-                          ? userInfo.membership.gtmLabels.map(
-                            (label: string) => (
-                              <Badge
-                                className="bg-primary/10 text-primary rounded-lg border-none px-3 py-1 text-sm"
-                                key={label}
-                                variant="outline"
-                              >
-                                {label}
-                              </Badge>
-                            ),
-                          )
-                          : "--"}
-                      </DescriptionItem>
-                      <DescriptionItem label="会员有效期">
-                        {userInfo.membership?.expireAt
-                          ? formatTime(
-                            userInfo.membership.expireAt,
-                            "YYYY-MM-DD HH:mm:ss",
-                          )
-                          : "--"}
-                      </DescriptionItem>
-                      <DescriptionItem label="注册 IP">
-                        {userInfo.user?.registerIp ? (
-                          <span
-                            className="text-primary cursor-pointer underline"
-                            onClick={() => {
-                              if (userInfo.user?.registerIp) {
-                                handleIpClick(userInfo.user.registerIp);
+                              } catch (err) {
+                                console.error("账号检索失败:", err);
                               }
                             }}
                           >
-                            {userInfo.user.registerIp}
-                          </span>
+                            {getFormattedPhoneNumber({
+                              dialingPrefix: userInfo.user?.dialingPrefix,
+                              phone: userInfo.user?.phone,
+                            })}
+                          </Button>
                         ) : (
-                          "--"
-                        )}
-                      </DescriptionItem>
-                      <DescriptionItem label="实名制">
-                        {getVerificationStatus(
-                          userInfo.user?.identity?.verified,
-                        )}
-                      </DescriptionItem>
-                    </DescriptionContent>
-                  ) : (
+                          <span>
+                            {getFormattedPhoneNumber({
+                              dialingPrefix: userInfo.user?.dialingPrefix,
+                              phone: userInfo.user?.phone,
+                            })}
+                          </span>
+                        )
+                      ) : (
+                        <span>--</span>
+                      )}
+                    </DescriptionItem>
+                    <DescriptionItem label="虚拟设备总数">
+                      {userInfo.virtualDeviceCount}
+                    </DescriptionItem>
+                    <DescriptionItem label="设备总数">
+                      {userInfo.gearCount}
+                    </DescriptionItem>
+                    <DescriptionItem label="GTM标签">
+                      {userInfo.membership?.gtmLabels &&
+                        userInfo.membership.gtmLabels.length > 0
+                        ? userInfo.membership.gtmLabels.map(
+                          (label: string) => (
+                            <Badge
+                              className="bg-primary/10 text-primary rounded-lg border-none px-3 py-1 text-sm"
+                              key={label}
+                              variant="outline"
+                            >
+                              {label}
+                            </Badge>
+                          ),
+                        )
+                        : "--"}
+                    </DescriptionItem>
+                    <DescriptionItem label="会员有效期">
+                      {userInfo.membership?.expireAt
+                        ? formatTime(
+                          userInfo.membership.expireAt,
+                          "YYYY-MM-DD HH:mm:ss",
+                        )
+                        : "--"}
+                    </DescriptionItem>
+                    <DescriptionItem label="注册 IP">
+                      {userInfo.user?.registerIp ? (
+                        <span
+                          className="text-primary cursor-pointer underline"
+                          onClick={() => {
+                            if (userInfo.user?.registerIp) {
+                              handleIpClick(userInfo.user.registerIp);
+                            }
+                          }}
+                        >
+                          {userInfo.user.registerIp}
+                        </span>
+                      ) : (
+                        "--"
+                      )}
+                    </DescriptionItem>
+                    <DescriptionItem label="实名制">
+                      {getVerificationStatus(
+                        userInfo.user?.identity?.verified,
+                      )}
+                    </DescriptionItem>
+                  </DescriptionContent>
+                ) : (
+                  !isLoading && (
                     <div className="flex min-h-40 items-center justify-center">
                       无数据
                     </div>
-                  )}
-                </Description>
-                <div className="border-border mt-auto flex justify-end border-t px-5 py-3">
-                  <Button
-                    className="rounded-lg!"
-                    variant="outline"
-                    onClick={() => {
-                      setOpen(false);
-                    }}
-                    size="sm"
-                  >
-                    <X className="size-4" />
-                    关闭
-                  </Button>
-                </div>
-              </>
-            )}
+                  )
+                )}
+              </Description>
+            </Spin>
+            <div className="border-border flex justify-end border-t px-5 py-3">
+              <Button
+                className="rounded-lg!"
+                variant="outline"
+                onClick={() => {
+                  setOpen(false);
+                }}
+                size="sm"
+              >
+                <X className="size-4" />
+                关闭
+              </Button>
+            </div>
+            {/* )} */}
           </div>
         </SheetContent>
       </Sheet>

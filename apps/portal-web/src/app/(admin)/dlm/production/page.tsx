@@ -4,7 +4,10 @@ import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import { PageTitle } from "@/components/page-title";
-import { listDeviceGenRecords } from "@/features/device-gen-record";
+import {
+  DeviceGenRecord,
+  toDeviceGenRecord,
+} from "@/features/device-gen-record";
 import { DeviceMfr } from "@/features/device-mfr";
 import { DeviceSeller } from "@/features/device-seller";
 import { DeviceSeries } from "@/features/device-series";
@@ -47,6 +50,9 @@ export default async function ProductPage(props: {
     return notFound();
   }
 
+  let deviceGenRecords: DeviceGenRecord[];
+  let total: number;
+
   const [mfrRes, sellerRes, seriesRes, productRes] = await Promise.all(
     resourceTypes.map(async (type) => {
       return (
@@ -73,15 +79,24 @@ export default async function ProductPage(props: {
     "product",
   ) as unknown as Product[];
 
-  const mfrIds = mfrs.map((item) => item.id);
-  const sellerIds = sellers.map((item) => item.id);
-  const seriesIds = series.map((item) => item.id);
-  const skus = products.map((item) => item.sku);
+  if (!mfrs.length || !sellers.length || !series.length || !products.length) {
+    deviceGenRecords = [];
+    total = 0;
+  } else {
+    const mfrIds = mfrs.map((item) => item.id);
+    const sellerIds = sellers.map((item) => item.id);
+    const seriesIds = series.map((item) => item.id);
+    const skus = products.map((item) => item.sku);
 
-  const deviceGenRecordsRes = await listDeviceGenRecords(
-    toQuery(searchParams, { mfrIds, sellerIds, seriesIds, skus }),
-  );
-  const { result: deviceGenRecords, total } = deviceGenRecordsRes;
+    const resourcePoliciesRes = await listResourcePolicy(
+      toQuery(partner.id, searchParams, { mfrIds, sellerIds, seriesIds, skus }),
+    );
+    const { result, total: _total } = resourcePoliciesRes;
+    deviceGenRecords = result.map((item) =>
+      toDeviceGenRecord(item.deviceGenRecord as unknown as DeviceGenRecord),
+    );
+    total = _total;
+  }
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">

@@ -21,7 +21,7 @@ import { useFieldValidator } from "./use-field-validator";
 // cva 样式变体定义
 const editableCellComboboxVariants = cva(
   // 基础样式 - 设置固定的边框和圆角
-  "w-full px-3 py-2 transition-all !border-[0.5px] !border-[rgba(30,35,40,0.2)] !rounded bg-card",
+  "w-full px-3 py-2 transition-all !border-[0.5px] !border-[rgba(30,35,40,0.2)] !rounded bg-card h-9",
   {
     variants: {
       state: {
@@ -190,7 +190,7 @@ export function EditableCellCombobox({
           color: opt.color,
         }))}
         renderType={renderType}
-        className="absolute inset-0 flex items-center px-3"
+        className="absolute inset-0 flex items-center px-3 h-9"
       />
     );
   } else {
@@ -243,7 +243,7 @@ export function EditableCellCombobox({
         </div>
       ) : (
         <div
-          className={`relative min-h-[35px] w-full border border-transparent px-3 ${!disableEdit && "hover:border-border hover:cursor-pointer"} flex flex-wrap items-center gap-2 rounded-[4px]`}
+          className={`relative h-9 w-full border border-transparent pl-3 pr-9 ${!disableEdit && "hover:border-border hover:cursor-pointer"} flex flex-wrap items-center gap-2 rounded-[4px]`}
           onClick={() => {
             reset();
             setIsEditing(true);

@@ -33,7 +33,7 @@ export const useCharacterColumns = () => {
       header: "角色头像",
       cell: ({ row }) =>
         row.original.avatar ? (
-          <FileThumbnail fileUrl={row.original.avatar}/>
+          <FileThumbnail fileUrl={row.original.avatar} />
         ) : null,
     }),
 
@@ -131,7 +131,7 @@ export const useCharacterColumns = () => {
           },
           {
             type: "button",
-            label: "详细信息",
+            label: "查看",
             icon: Eye,
             permissions: [permissions.cdcc.view],
             handler: showCharacterDetail,

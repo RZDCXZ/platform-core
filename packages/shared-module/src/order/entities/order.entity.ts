@@ -10,6 +10,8 @@ import {
   IsString,
 } from "class-validator";
 
+import { PlanChannel } from "../../plan/entities/enums";
+
 /**
  * 订单状态
  */
@@ -32,46 +34,10 @@ export enum OrderStatus {
   CANCELLED = "CANCELLED",
 }
 
-/**
- * 套餐支付渠道
- */
-export enum PlanChannel {
-  /**
-   * App Store
-   */
-  APP_STORE = "APP_STORE",
-  /**
-   * 微信
-   */
-  WECHAT = "WECHAT",
-  /**
-   * 支付宝
-   */
-  ALIPAY = "ALIPAY",
-  /**
-   * 测试渠道
-   */
-  TEST = "TEST",
-  /**
-   * 赠送
-   */
-  DISCOUNT_ORDER_TICKET = "DISCOUNT_ORDER_TICKET",
-
-  /**
-   * 设备礼品卡促销
-   */
-  DEVICE_GIFT_CARD = "DEVICE_GIFT_CARD",
-
-  /**
-   * 设备首次绑定
-   */
-  DEVICE_FIRST_BIND = "DEVICE_FIRST_BIND",
-}
-
 export class OrderBaseDoc {
   /**
- * 用户 scope
- */
+   * 用户 scope
+   */
   @ApiProperty({
     type: String,
     description: "用户 scope",
@@ -83,8 +49,8 @@ export class OrderBaseDoc {
   userScope?: string;
 
   /**
- * 支付渠道
- */
+   * 支付渠道
+   */
   @IsNotEmpty()
   @IsEnum(PlanChannel)
   @ApiProperty({
@@ -97,8 +63,8 @@ export class OrderBaseDoc {
   channel!: PlanChannel;
 
   /**
- * 订单状态
- */
+   * 订单状态
+   */
   @IsNotEmpty()
   @IsEnum(OrderStatus)
   @ApiProperty({
@@ -111,8 +77,8 @@ export class OrderBaseDoc {
   status!: OrderStatus;
 
   /**
- * 支付时间
- */
+   * 支付时间
+   */
   @ApiProperty({
     type: Date,
     description: "支付时间",
@@ -125,8 +91,8 @@ export class OrderBaseDoc {
   purchaseAt?: Date;
 
   /**
- * 外部订单编号
- */
+   * 外部订单编号
+   */
   @ApiProperty({
     type: String,
     description: "外部订单编号",

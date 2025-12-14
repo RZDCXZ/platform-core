@@ -116,7 +116,7 @@ export const useCharacterColumnsInSeries = () => {
         const actions: TableAction<CharacterWithAccessPolicy>[] = [
           {
             type: "button",
-            label: "详细信息",
+            label: "查看",
             icon: Eye,
             permissions: routes.apps.dcps.series.character.view.permission,
             handler: (character) => {

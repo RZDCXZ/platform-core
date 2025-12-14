@@ -1,7 +1,7 @@
 "use client";
 
 import { CircleMinus, Plus } from "lucide-react";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import {
   type Control,
   type FieldValues,
@@ -9,11 +9,19 @@ import {
   useFormContext,
 } from "react-hook-form";
 
+import { CreateDigitalContentDialog } from "@/app/(admin)/mpm/message/components/create-digital-content-dialog";
+import { DigitalContentList } from "@/app/(admin)/mpm/message/components/digital-content-list";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormDatePicker } from "@/components/forms/date-picker";
 import { FormInput } from "@/components/forms/input";
 import { Button } from "@/components/ui/button";
-import { recipientUiList, FormMessageTagSelect } from "@/features/push/message";
+import { getCharacter } from "@/features/character/service";
+import { getChatTopic } from "@/features/chat-topics/service";
+import {
+  recipientUiList,
+  FormMessageTagSelect,
+  type DigitalContentInfo,
+} from "@/features/push/message";
 
 import type { MessageBasicSchemaType } from "./schema";
 
@@ -23,6 +31,7 @@ interface MessageBasicSectionProps<
   control: Control<TFieldValues>;
   initialScheduledAt?: boolean;
   projectId?: string;
+  initialDigitalContentInfos?: DigitalContentInfo[];
 }
 
 export function MessageBasicSection<
@@ -31,12 +40,82 @@ export function MessageBasicSection<
   control,
   initialScheduledAt,
   projectId,
+  initialDigitalContentInfos,
 }: MessageBasicSectionProps<TFieldValues>) {
   const [showScheduledAt, setShowScheduledAt] = useState(
     initialScheduledAt || false,
   );
 
-  const { resetField } = useFormContext<TFieldValues>();
+  const { resetField, setValue } = useFormContext<TFieldValues>();
+
+  const [digitalContentInfos, setDigitalContentInfos] = useState<DigitalContentInfo[]>(
+    initialDigitalContentInfos || [],
+  );
+  const [showCreateDigitalContentDialog, setShowCreateDigitalContentDialog] = useState(false);
+
+  // 更新表单字段
+  const updateFormDigitalContents = useCallback(
+    (infos: DigitalContentInfo[]) => {
+      const digitalContents = infos.map((info) => ({
+        type: info.type,
+        resource: info.resource,
+      }));
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- set value
+      setValue("digitalContents" as Path<TFieldValues>, digitalContents as any, {
+        shouldValidate: false,
+      });
+    },
+    [setValue],
+  );
+
+  // 创建数字内容
+  const handleCreateDigitalContent = useCallback(
+    async (data: { type: "CHARACTOR" | "CHAT_TOPIC"; resource: string }) => {
+      try {
+        const newInfo: DigitalContentInfo = {
+          type: data.type,
+          resource: data.resource,
+        };
+
+        // 获取详细信息
+        if (data.type === "CHARACTOR") {
+          newInfo.character = await getCharacter(data.resource);
+        } else if (data.type === "CHAT_TOPIC") {
+          newInfo.chatTopic = await getChatTopic(data.resource);
+        }
+
+        setDigitalContentInfos((prev) => {
+          const newInfos = [...prev, newInfo];
+          updateFormDigitalContents(newInfos);
+          return newInfos;
+        });
+      } catch (error) {
+        console.error(error);
+      }
+    },
+    [updateFormDigitalContents],
+  );
+
+  // 删除单个数字内容
+  const handleDeleteDigitalContent = useCallback(
+    (index: number) => {
+      setDigitalContentInfos((prev) => {
+        if (index < 0 || index >= prev.length) {
+          return prev;
+        }
+        const newInfos = prev.filter((_, i) => i !== index);
+        updateFormDigitalContents(newInfos);
+        return newInfos;
+      });
+    },
+    [updateFormDigitalContents],
+  );
+
+  // 清空所有数字内容
+  const handleClearAllDigitalContents = useCallback(() => {
+    setDigitalContentInfos([]);
+    updateFormDigitalContents([]);
+  }, [updateFormDigitalContents]);
 
   return (
     <>
@@ -121,6 +200,46 @@ export function MessageBasicSection<
           />
         </div>
       )}
+      <div>
+        {digitalContentInfos && digitalContentInfos.length > 0 && (
+          <>
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-foreground/60 text-sm font-normal leading-5">
+                数字内容
+              </span>
+              <button
+                type="button"
+                onClick={handleClearAllDigitalContents}
+                className="text-foreground/60 hover:text-foreground/80 cursor-pointer transition-colors"
+              >
+                <CircleMinus className="h-4 w-4" />
+              </button>
+            </div>
+            <DigitalContentList
+              digitalContentInfos={digitalContentInfos}
+              onDelete={handleDeleteDigitalContent}
+            />
+          </>
+        )}
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="w-fit gap-1.5 rounded bg-transparent"
+          onClick={() => setShowCreateDigitalContentDialog(true)}
+        >
+          <Plus className="size-4" />
+          <span className="text-foreground text-xs font-medium">
+            数字内容
+          </span>
+        </Button>
+      </div>
+      <CreateDigitalContentDialog
+        open={showCreateDigitalContentDialog}
+        onOpenChange={setShowCreateDigitalContentDialog}
+        onConfirm={handleCreateDigitalContent}
+        digitalContentInfos={digitalContentInfos}
+      />
     </>
   );
 }

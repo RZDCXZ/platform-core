@@ -5,6 +5,8 @@ import {
   upsertPortalAppList,
 } from "@haivivi/portal-sdk-ts-fetch";
 
+import { MPM_DEMO_PROJECT_KEY } from "../push/project";
+
 export const cookPortalWebsiteConfig = async () => {
   const appList: PortalApp[] = [
     {
@@ -139,7 +141,8 @@ export const cookPortalWebsiteConfig = async () => {
       notes: "Message Push Management",
       appId: "com.haivivi.message_push_management",
       appPermId: "hvv.mpm",
-      runParams: "/mpm/message",
+      // 入口直接携带示例项目 key，方便本地开发体验
+      runParams: `/mpm/message?key=${MPM_DEMO_PROJECT_KEY}`,
       showInList: true,
     },
     {

@@ -10,7 +10,9 @@ import {
   Patch,
   Post,
   Query,
+  Req,
   Res,
+  UseInterceptors,
 } from "@nestjs/common";
 import {
   ApiBearerAuth,
@@ -20,6 +22,8 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import { ByWhoInterceptor } from "@repo/shared-module/auth/by-who.interceptor";
+import { BaseDeleteDto } from "@repo/shared-module/common/mongo/mongo.dto";
 import { Response } from "express";
 
 import { CampaignService } from "src/campaign";
@@ -35,6 +39,7 @@ import { DeviceGiftCard } from "./entities/device-gift-card.entity";
 @ApiTags("device-gift-cards")
 @ApiBearerAuth()
 @Controller("device-gift-cards")
+@UseInterceptors(ByWhoInterceptor)
 export class DeviceGiftCardController {
   constructor(
     private readonly deviceGiftCardService: DeviceGiftCardService,
@@ -191,7 +196,24 @@ export class DeviceGiftCardController {
   @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(":searchCriteria")
-  async delete(@Param("searchCriteria") searchCriteria: string) {
-    await this.deviceGiftCardService.deleteByIdOrCode(searchCriteria);
+  async delete(
+    @Param("searchCriteria") searchCriteria: string,
+    @Req() req: Request,
+  ) {
+    const dto = req.body as BaseDeleteDto;
+    await this.deviceGiftCardService.deleteByIdOrCode(searchCriteria, dto);
+  }
+
+  /**
+   * restore DeviceGiftCard
+   */
+  @ApiOperation({ operationId: "restoreDeviceGiftCard" })
+  @ApiOkResponse({
+    description: "Restore deviceGiftCard.",
+    type: DeviceGiftCard,
+  })
+  @Post(":searchCriteria/@restore")
+  async restore(@Param("searchCriteria") searchCriteria: string) {
+    return this.deviceGiftCardService.restoreByIdOrCode(searchCriteria);
   }
 }

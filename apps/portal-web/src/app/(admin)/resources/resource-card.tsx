@@ -19,11 +19,8 @@ interface ResourceCardProps {
 }
 
 function ResourceCard({ resource, className }: ResourceCardProps) {
-  const {
-    showResourceDetail,
-    handleCopyResourceLink,
-    showResourceEdit,
-  } = useResource();
+  const { showResourceDetail, handleCopyResourceLink, showResourceEdit } =
+    useResource();
   const { confirm } = useConfirmDialog();
   const toaster = useToast();
 
@@ -38,28 +35,31 @@ function ResourceCard({ resource, className }: ResourceCardProps) {
     requiredPermissions: [permissions.resource.delete],
   });
 
-  const handleDelete = useCallback(async (resourceToDelete: Resource) => {
-    try {
-      await confirm({
-        title: "确认删除",
-        description: (
-          <div>
-            您即将删除资源 <b>{resourceToDelete.name}</b>。您确定要继续吗？
-          </div>
-        ),
-        onConfirm: async () => {
-          const response = await deleteResourceById(resourceToDelete.id);
-          if (response.success) {
-            toaster.success("资源删除成功");
-          } else {
-            toaster.error(response.message || "资源删除失败");
-          }
-        },
-      });
-    } catch {
-      toaster.error("删除失败，请重试");
-    }
-  }, [confirm, toaster]);
+  const handleDelete = useCallback(
+    async (resourceToDelete: Resource) => {
+      try {
+        await confirm({
+          title: "确认删除",
+          description: (
+            <div>
+              您即将删除资源 <b>{resourceToDelete.name}</b>。您确定要继续吗？
+            </div>
+          ),
+          onConfirm: async () => {
+            const response = await deleteResourceById(resourceToDelete.id);
+            if (response.success) {
+              toaster.success("资源删除成功");
+            } else {
+              toaster.error(response.message || "资源删除失败");
+            }
+          },
+        });
+      } catch {
+        toaster.error("删除失败，请重试");
+      }
+    },
+    [confirm, toaster],
+  );
 
   const buttons = useMemo<CustomButtonConfig[]>(() => {
     const buttonList: CustomButtonConfig[] = [];
@@ -96,8 +96,8 @@ function ResourceCard({ resource, className }: ResourceCardProps) {
       buttonList.push({
         key: "view-detail",
         icon: Eye,
-        title: "查看详情",
-        label: "查看详情",
+        title: "查看",
+        label: "查看",
         className: "hover:text-[#2962FF]",
         onClick: (e: React.MouseEvent) => {
           e.preventDefault();
@@ -122,7 +122,11 @@ function ResourceCard({ resource, className }: ResourceCardProps) {
       });
     }
     return buttonList;
-  }, [canEdit, canView, canDelete, resource,
+  }, [
+    canEdit,
+    canView,
+    canDelete,
+    resource,
     handleCopyResourceLink,
     showResourceEdit,
     showResourceDetail,

@@ -87,6 +87,7 @@ const useHook = ({
       sellerId: "",
       seriesId: "",
       sku: "",
+      title: "",
     },
     schema: searchProductionSchema,
     pageIndex,

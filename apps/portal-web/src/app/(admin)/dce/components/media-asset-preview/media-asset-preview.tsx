@@ -11,7 +11,7 @@ export const MediaAssetPreview = ({ assets }: MediaAssetPreviewProps) => {
   return (
     <div className="flex items-center justify-start">
       {asset?.url ? (
-        <FileThumbnail fileUrl={asset.url}/>
+        <FileThumbnail key={asset.url} fileUrl={asset.url} />
       ) : (
         <div className="text-foreground/35 flex size-[44px] items-center justify-start">
           无

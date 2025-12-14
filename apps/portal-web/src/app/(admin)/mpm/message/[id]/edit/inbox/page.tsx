@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 
 import { getMessageAction } from "@/app/(admin)/mpm/message/action";
+import { withKey } from "@/app/(admin)/mpm/utils";
 import { PageTitle } from "@/components/page-title";
-import { getPortalPushConfig } from "@/features/portal-website-config";
+import { getPushProject } from "@/features/push/project";
 import { routes } from "@/lib/route";
+import type { SearchParamsType } from "@/types/search";
 
 import { InboxMessageEditForm } from "./message-edit-form";
 
@@ -15,12 +17,25 @@ export const metadata: Metadata = {
 
 interface PageProps {
   params: Promise<{ id: string }>;
+  searchParams: Promise<SearchParamsType>;
 }
 
-export default async function Page({ params }: PageProps) {
+export default async function Page({ params, searchParams }: PageProps) {
   const { id } = await params;
+  const { key } = await searchParams;
+  const projectKey = Array.isArray(key) ? key[0] : key;
+
+  let projectId: string | undefined;
+  if (projectKey) {
+    try {
+      const project = await getPushProject(`key:${projectKey}`);
+      projectId = project?.id;
+    } catch {
+      projectId = undefined;
+    }
+  }
+
   const result = await getMessageAction(id);
-  const pushConfig = await getPortalPushConfig();
 
   if (!result.success || !result.data) {
     return notFound();
@@ -39,11 +54,11 @@ export default async function Page({ params }: PageProps) {
         breadCrumbItems={[
           {
             label: "消息与推送管理",
-            path: routes.apps.mpm.index.path,
+            path: withKey(routes.apps.mpm.index.path, projectKey),
           },
           {
             label: "消息列表",
-            path: routes.apps.mpm.message.index.path,
+            path: withKey(routes.apps.mpm.message.index.path, projectKey),
           },
           {
             label: "编辑应用内消息",
@@ -54,7 +69,8 @@ export default async function Page({ params }: PageProps) {
       <div className="h-full flex-1 overflow-x-auto">
         <InboxMessageEditForm
           message={message}
-          projectId={pushConfig?.projectId}
+          projectId={projectId}
+          projectKey={projectKey}
         />
       </div>
     </div>

@@ -1,5 +1,6 @@
 import { isArray } from "lodash";
 
+import { withKey } from "@/app/(admin)/mpm/utils";
 import { PageTitle } from "@/components/page-title";
 import type { ListMessagesQuery } from "@/features/push/message";
 import {
@@ -48,7 +49,13 @@ async function MessageListPage(props: {
   searchParams: Promise<SearchParamsType>;
 }) {
   const searchParams = await props.searchParams;
-  const messagesResp = await listMessagesAction(toQuery(searchParams));
+  const { key } = searchParams;
+  const projectKey = Array.isArray(key) ? key[0] : key;
+
+  const messagesResp = await listMessagesAction({
+    ...toQuery(searchParams),
+    key: projectKey,
+  });
 
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
@@ -56,7 +63,7 @@ async function MessageListPage(props: {
         breadCrumbItems={[
           {
             label: "消息与推送管理",
-            path: routes.apps.mpm.index.path,
+            path: withKey(routes.apps.mpm.index.path, projectKey),
           },
           {
             label: "消息列表",

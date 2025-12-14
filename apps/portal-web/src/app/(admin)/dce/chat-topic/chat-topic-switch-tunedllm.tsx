@@ -2,6 +2,7 @@ import { Repeat } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
 import { BatchCheckbox, BatchCheckboxItem } from "@/components/batch-executor";
+import { TextTruncate } from "@/components/text-truncate";
 import { ChatTopic } from "@/features/chat-topics/types";
 import { useToast } from "@/hooks/use-toast";
 
@@ -29,21 +30,27 @@ export function ChatTopicSwitchTunedLLM({
     (chatTopics: ChatTopic[]): BatchCheckboxItem[] => {
       return chatTopics.map((chatTopic) => ({
         label: (
-          <>
-            {chatTopic.title}
-            {":"}
-            <span className="text-foreground/35">
-              {chatTopic.tunedLLM?.name ? chatTopic.tunedLLM.name : "--"}
-            </span>{" "}
-            <Repeat size={16} />
-            <span className="text-foreground/35">
-              {chatTopic.tunedLLMBackup?.name ? (
-                <> {chatTopic.tunedLLMBackup.name}</>
-              ) : (
-                <> --</>
-              )}
-            </span>
-          </>
+          <div className="flex items-center gap-1 min-w-0 w-full">
+            <div className="flex-shrink-0 max-w-[120px]">
+              <TextTruncate text={chatTopic.title} lines={1} className="text-sm" />
+            </div>
+            <span className="flex-shrink-0">:</span>
+            <div className="text-foreground/35 max-w-[100px]">
+              <TextTruncate
+                text={chatTopic.tunedLLM?.name || "--"}
+                lines={1}
+                className="text-sm"
+              />
+            </div>
+            <Repeat size={16} className="flex-shrink-0" />
+            <div className="text-foreground/35 max-w-[100px]">
+              <TextTruncate
+                text={chatTopic.tunedLLMBackup?.name || "--"}
+                lines={1}
+                className="text-sm"
+              />
+            </div>
+          </div>
         ),
         value: chatTopic.id,
       }));

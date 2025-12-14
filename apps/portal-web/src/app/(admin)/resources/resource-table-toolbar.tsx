@@ -94,7 +94,7 @@ export function ResourceTableToolbar({
             }
           >
             <Button
-              className="py-1.5! leading-[18px]hidden h-8 gap-1.5 rounded-lg bg-transparent text-xs md:flex"
+              className="py-1.5! flex h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
               variant="outline"
               size="sm"
             >

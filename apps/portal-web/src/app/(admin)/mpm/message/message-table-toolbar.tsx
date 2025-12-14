@@ -2,8 +2,9 @@
 
 import { type Table } from "@tanstack/react-table";
 import { Plus } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
+import { withKey } from "@/app/(admin)/mpm/utils";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,7 +14,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { type Message } from "@/features/push/message";
-import { permissions } from "@/lib/route";
+import { permissions, routes } from "@/lib/route";
 
 interface MessageTableToolbarProps {
   table?: Table<Message>;
@@ -22,13 +23,15 @@ interface MessageTableToolbarProps {
 
 export function MessageTableToolbar({ pagination }: MessageTableToolbarProps) {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const key = searchParams.get("key");
 
   const handleCreatePushMessage = () => {
-    router.push("/mpm/message/create/app-push");
+    router.push(withKey(routes.apps.mpm.message.createAppPush.path, key));
   };
 
   const handleCreateInboxMessage = () => {
-    router.push("/mpm/message/create/inbox");
+    router.push(withKey(routes.apps.mpm.message.createInbox.path, key));
   };
 
   return (

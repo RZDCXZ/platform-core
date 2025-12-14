@@ -2,6 +2,7 @@ import { Loader2, Check, X } from "lucide-react";
 import React from "react";
 
 import { DIALOG_STYLES } from "@/components/dialog/styles";
+import { TextTruncate } from "@/components/text-truncate";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -49,6 +50,8 @@ export interface FormDialogProps {
   };
   /** 是否禁用取消按钮 */
   disableCancel?: boolean;
+  /** 标题最多显示的行数，超出部分显示省略号 */
+  maxTitleLines?: number;
 }
 
 export function FormDialog({
@@ -63,6 +66,7 @@ export function FormDialog({
   buttonText = { submit: "确定", cancel: "取消" },
   disableCancel = false,
   onReset,
+  maxTitleLines = 1,
 }: FormDialogProps) {
   // 处理弹窗关闭，确保重置表单
   const handleOpenChange = (newOpen: boolean) => {
@@ -103,7 +107,12 @@ export function FormDialog({
           DIALOG_STYLES.header,
           classNames?.header
         )}>
-          <DialogTitle className={DIALOG_STYLES.title}>{title}</DialogTitle>
+          <DialogTitle className={DIALOG_STYLES.title}>
+            <TextTruncate
+              text={title}
+              lines={maxTitleLines}
+            />
+          </DialogTitle>
         </DialogHeader>
 
         <Form {...form}>

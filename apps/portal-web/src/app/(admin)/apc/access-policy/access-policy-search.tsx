@@ -2,7 +2,7 @@
 
 import { SearchForm } from "@/components/search-form";
 import { FormResourceSelect } from "@/features/access-policy/react/resource-select";
-import { FormScopesSelect } from "@/features/access-policy/react/scopes-select";
+import { FormScopeSelect } from "@/features/access-policy/react/scopes-select";
 
 import { useAccessPolicy } from "./use-access-policy";
 
@@ -12,13 +12,14 @@ export function AccessPolicySearch() {
   const columns = [
     {
       label: "范围",
-      name: "scopes",
+      name: "scope",
       width: 400,
       asChild: true,
       renderComponent: (
-        <FormScopesSelect
+        <FormScopeSelect
           control={filterForm.control}
-          scopesField="scopes"
+          scopeLevelField="scopeLevel"
+          scopeField="scope"
           setValue={filterForm.setValue}
         />
       ),
@@ -49,4 +50,3 @@ export function AccessPolicySearch() {
     />
   );
 }
-

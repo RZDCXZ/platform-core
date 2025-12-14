@@ -23,3 +23,8 @@ export type RedeemByCodeDto = {
   uid: string;
   code: string;
 };
+
+export type RedeemByGicCodeDto = {
+  uid: string;
+  code: string;
+};

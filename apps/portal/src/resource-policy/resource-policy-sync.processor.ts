@@ -1,5 +1,6 @@
 import { InjectQueue, Process, Processor } from "@nestjs/bull";
 import { Injectable, OnModuleInit } from "@nestjs/common";
+import { LoggerService } from "@repo/shared-module/logger/logger.service";
 import { Job, Queue } from "bull";
 
 import { JobResult } from "src/common/job-result";
@@ -16,11 +17,13 @@ export class ResourcePolicySyncProcessor implements OnModuleInit {
   constructor(
     private readonly resourcePolicyScheduleService: ResourcePolicyScheduleService,
     @InjectQueue(CRON_RESOURCE_POLICY_SYNC) private readonly queue: Queue,
-  ) {}
+    private logger: LoggerService,
+  ) {
+    this.logger.setContext(ResourcePolicySyncProcessor.name);
+  }
 
   async onModuleInit() {
-    // eslint-disable-next-line no-console -- for debugging
-    console.log(`Scheduling hourly job: ${ACTION_RESOURCE_POLICY_SYNC}`);
+    this.logger.log(`Scheduling hourly job: ${ACTION_RESOURCE_POLICY_SYNC}`);
     await this.queue.add(
       ACTION_RESOURCE_POLICY_SYNC,
       {},

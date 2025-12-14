@@ -113,16 +113,16 @@ msgid "Grandma"
 msgstr "奶奶"
 
 #: src/app/[lang]/(www)/components/application/application-mobile.tsx:24
-msgid "Haivivi Pal APP"
-msgstr "Haivivi Pal APP"
+msgid "Haivivi APP"
+msgstr "Haivivi APP"
 
 #: src/app/[lang]/(www)/components/application/application-desktop.tsx:25
-msgid "Haivivi Pal APP 乐趣加码"
-msgstr "Haivivi Pal APP 乐趣加码"
+msgid "Haivivi APP 乐趣加码"
+msgstr "Haivivi APP 乐趣加码"
 
 #: src/app/[lang]/(www)/product/cocomate/components/application/application-desktop.tsx:24
-msgid "HAIVIVI PAL APP 常伴常新"
-msgstr "HAIVIVI PAL APP 常伴常新"
+msgid "Haivivi APP 常伴常新"
+msgstr "Haivivi APP 常伴常新"
 
 #: src/components/footer/footer.tsx:425
 msgid "Haivivi 官方微信公众号"
@@ -421,7 +421,7 @@ msgstr "BubblePal 是什么？"
 #: src/features/support/data.ts:36
 msgid "Support Connect content"
 msgstr ""
-"家长下载 Haivivi Pal APP 后，根据引导注册账号，并添加新设备进行联网。\n"
+"家长下载 Haivivi APP 后，根据引导注册账号，并添加新设备进行联网。\n"
 "Tips：\n"
 " · 在给 BubblePal 连接网络前确保 BubblePal 处于开机状态；\n"
 " · 确保操作联网的手机已连接至 WI-FI ；\n"
@@ -513,7 +513,7 @@ msgstr "如何获得官方的技术支持或客服帮助？"
 
 #: src/features/support/data.ts:28
 msgid "Support Start Using content"
-msgstr "将 BubblePal 挂在小朋友选择的玩偶上，长按产品背部的开机键，根据 Haivivi Pal APP 引导为 BubblePal 连接网络。连接成功后，小朋友就可以开始与 BubblePal 开始互动了。"
+msgstr "将 BubblePal 挂在小朋友选择的玩偶上，长按产品背部的开机键，根据 Haivivi APP 引导为 BubblePal 连接网络。连接成功后，小朋友就可以开始与 BubblePal 开始互动了。"
 
 #: src/features/support/data.ts:27
 msgid "Support Start Using title"
@@ -669,7 +669,7 @@ msgid "全球首款端到端 AI 互动玩具"
 msgstr "全球首款端到端 AI 互动玩具"
 
 #: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:40
-#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:118
+#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:117
 msgid ""
 "六年之后，正如 HAIVIVI 的名字，\n"
 "公司希望通过新科技打造独特而又美好的玩具产品，\n"
@@ -821,7 +821,7 @@ msgstr "开口即聊"
 
 #: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-mobile.tsx:102
 #: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-desktop.tsx:106
-#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:106
+#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:107
 #: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:100
 msgid "感谢你对 Haivivi 的关注和支持"
 msgstr "感谢你对 Haivivi 的关注和支持"
@@ -943,7 +943,7 @@ msgid "硬件控制"
 msgstr "硬件控制"
 
 #: src/app/[lang]/(www)/about-us/components/about-us-content/mobile-content.tsx:36
-#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:68
+#: src/app/[lang]/(www)/about-us/components/about-us-content/desktop-content.tsx:67
 msgid ""
 "科技的持续进步帮我们高效解决了太多问题，\n"
 "却似乎遗忘了陪伴所带来的乐趣。"
@@ -962,10 +962,10 @@ msgstr "移动数据网络使用，需根据当地运营商网络和业务部署
 #: src/app/[lang]/(www)/components/introductory/introductory-desktop.tsx:75
 #: src/app/[lang]/(www)/components/introductory/introductory-desktop.tsx:143
 #: src/app/[lang]/(www)/components/introductory/introductory-desktop.tsx:211
-#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:28
-#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:45
-#: src/app/[lang]/(www)/components/hero/hero-desktop.tsx:47
-#: src/app/[lang]/(www)/components/hero/hero-desktop.tsx:65
+#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:26
+#: src/app/[lang]/(www)/components/hero/hero-mobile.tsx:39
+#: src/app/[lang]/(www)/components/hero/hero-desktop.tsx:46
+#: src/app/[lang]/(www)/components/hero/hero-desktop.tsx:58
 msgid "立即购买"
 msgstr "立即购买"
 
@@ -1014,14 +1014,14 @@ msgstr "订阅"
 
 #: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-mobile.tsx:67
 #: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-desktop.tsx:71
-#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:80
+#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:81
 #: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:74
 msgid "订阅 HAIVIVI"
 msgstr "订阅 HAIVIVI"
 
 #: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-mobile.tsx:92
 #: src/app/[lang]/(www)/components/subscription-dialog/subscription-dialog-desktop.tsx:96
-#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:101
+#: src/app/[lang]/(www)/components/subscribe/subscribe-mobile.tsx:102
 #: src/app/[lang]/(www)/components/subscribe/subscribe-desktop.tsx:95
 msgid "订阅成功"
 msgstr "订阅成功"
@@ -1060,12 +1060,12 @@ msgstr "连接环境"
 
 #: src/app/[lang]/(www)/application/components/download/desktop-application-download.tsx:138
 msgid ""
-"通过 Haivivi Pal 应用程序，\n"
+"通过 Haivivi 应用程序，\n"
 "用户可以通过切换角色，赋予玩偶百变性格；\n"
 "支持个性化自定义角色，输入对话预期，让体验更有趣；\n"
 "查看对话日志，随时了解对话主题及情绪变化。"
 msgstr ""
-"通过 Haivivi Pal 应用程序，\n"
+"通过 Haivivi 应用程序，\n"
 "用户可以通过切换角色，赋予玩偶百变性格；\n"
 "支持个性化自定义角色，输入对话预期，让体验更有趣；\n"
 "查看对话日志，随时了解对话主题及情绪变化。"
