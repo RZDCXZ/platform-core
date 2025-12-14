@@ -249,7 +249,7 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
                     }}
                     id={`batch-checkbox-${item.value}`}
                   />
-                  <Label htmlFor={`batch-checkbox-${item.value}`}>
+                  <Label htmlFor={`batch-checkbox-${item.value}`} className="flex-1 min-w-0">
                     {typeof item.label === "string" ? (
                       <TextTruncate text={item.label} lines={1} />
                     ) : (

@@ -62,11 +62,11 @@ export function VoiceShelf({ open, onOpenChange, voice }: VoiceShelfProps) {
       } catch (error) {
         console.error("获取访问策略失败", error);
       }
-      const _items = characters.map((voice) => ({
-        value: voice.id,
-        label: voice.name,
+      const _items = characters.map((character) => ({
+        value: character.id,
+        label: character.name,
         checked:
-          policies.findIndex((policy) => policy.scope === voice.id) !== -1,
+          policies.findIndex((policy) => policy.scope === character.id) !== -1,
       }));
       setItems(_items);
       setLoading(false);
