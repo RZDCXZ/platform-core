@@ -73,7 +73,7 @@ export function CreateNamespace({ parent }: { parent: string }) {
                 label="简称"
                 name="key"
                 placeholder="请输入部门简称，支持英文和数字"
-                description="1至30位, 必须以英文字母开头，可以包含数字和以下符号(.-_)"
+                labelTooltip="1至30位, 必须以英文字母开头，可以包含数字和以下符号(.-_)"
                 control={form.control}
               />
             </CardContent>
