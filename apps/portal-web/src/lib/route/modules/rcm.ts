@@ -56,6 +56,13 @@ export const rcmPermissions = {
     disable: "rcm:gicGenRecord:disable",
     export: "rcm:gicGenRecord:export",
   },
+  plan: {
+    view: "rcm:plan:view",
+    create: "rcm:plan:create",
+    edit: "rcm:plan:edit",
+    delete: "rcm:plan:delete",
+    export: "rcm:plan:export",
+  },
 };
 
 export const rcmPermissionRoles = {
@@ -168,6 +175,19 @@ export const rcmPermissionRoles = {
     "pt:hvv.rcm:editor",
     "pt:hvv.rcm:viewer",
   ],
+  [rcmPermissions.plan.view]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
+  [rcmPermissions.plan.create]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.plan.edit]: ["pt:hvv.rcm:admin", "pt:hvv.rcm:editor"],
+  [rcmPermissions.plan.delete]: ["pt:hvv.rcm:admin"],
+  [rcmPermissions.plan.export]: [
+    "pt:hvv.rcm:admin",
+    "pt:hvv.rcm:editor",
+    "pt:hvv.rcm:viewer",
+  ],
 };
 
 export const rcmRoutes = {
@@ -212,5 +232,9 @@ export const rcmRoutes = {
   gicGenRecord: {
     path: "/rcm/gic-gen-record",
     permissions: [rcmPermissions.gicGenRecord.view],
+  },
+  plan: {
+    path: "/rcm/plan",
+    permissions: [rcmPermissions.plan.view],
   },
 };
