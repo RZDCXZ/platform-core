@@ -119,6 +119,9 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
         // 触发校验失败回调
         callbacks?.onValidationFailed?.(fileInfo, validationResult.error!);
       } else {
+        // 校验通过，清除之前可能存在的失败标记
+        validationFailedFilesRef.current.delete(fileInfo.id);
+
         // 校验通过，正常添加文件
         addFileToList(fileInfo, isReplaceMode);
         // 触发添加回调

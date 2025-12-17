@@ -45,6 +45,17 @@ export function EditableCellMediaAsset({
   const [mode, setMode] = useState<MediaAssetMode | null>(null);
   const [currentMediaAssets, setCurrentMediaAssets] = useState<Record<string, MediaAssets> | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
+
+  /**
+   * 错误状态控制 - 层级1（最外层）
+   *
+   * 该状态用于控制模态框确认按钮的启用/禁用状态
+   * 当子组件中有任何文件上传失败时，此状态会被设置为 true，从而禁用确认按钮
+   *
+   * 数据流向：
+   * MediaAssetCell (错误发生) → MediaAssetContent (汇总错误) → 此处 (禁用按钮)
+   */
+  const [hasError, setHasError] = useState<boolean>(false);
   const disableEdit = table?.options?.meta?.context?.disableEdit;
 
   const handleFieldUpdate = useCallback(
@@ -59,6 +70,11 @@ export function EditableCellMediaAsset({
 
   const openModal = useCallback((modalMode: MediaAssetMode) => {
     setMode(modalMode);
+    /**
+     * 重置错误状态
+     * 每次打开模态框时都需要清空错误状态，确保不会受到上次操作的影响
+     */
+    setHasError(false);
 
     if (modalMode === "edit") {
       // 在编辑模式下，初始化当前媒体资源状态
@@ -76,6 +92,11 @@ export function EditableCellMediaAsset({
   const closeModal = useCallback(() => {
     setMode(null);
     setCurrentMediaAssets(null);
+    /**
+     * 清理错误状态
+     * 关闭模态框时重置错误状态，避免状态泄漏到下次打开
+     */
+    setHasError(false);
   }, []);
 
   const handleConfirm = useCallback(() => {
@@ -129,7 +150,19 @@ export function EditableCellMediaAsset({
               closeModal();
             }
           }}
-          classNames={{ content: "w-[800px]! max-w-[800px]! max-h-[90vh] overflow-y-auto px-0 pb-3" }}
+          classNames={{
+            content:
+              "w-[800px]! max-w-[800px]! max-h-[90vh] overflow-y-auto px-0 pb-3",
+          }}
+          disabled={{
+            /**
+             * 确认按钮禁用控制
+             *
+             * 当 hasError 为 true 时禁用确认按钮，防止用户在有文件上传失败的情况下提交表单
+             * hasError 的值由子组件 MediaAssetContent 通过 onErrorStateChange 回调设置
+             */
+            confirm: hasError,
+          }}
           buttons={{
             showCancel: mode === "edit",
             showConfirm: mode === "edit",
@@ -141,6 +174,19 @@ export function EditableCellMediaAsset({
             mode={mode}
             fields={value}
             onUpdate={mode === "edit" ? handleFieldUpdate : undefined}
+            /**
+             * 错误状态变化回调
+             *
+             * 当 MediaAssetContent 中的任何文件上传失败或成功时，都会调用此回调
+             * 直接传递 setHasError 函数，让子组件可以更新父组件的错误状态
+             *
+             * 工作流程：
+             * 1. MediaAssetCell 检测到文件上传失败/成功
+             * 2. MediaAssetContent 汇总所有上传器的错误状态
+             * 3. 通过此回调通知父组件更新 hasError
+             * 4. hasError 变化触发确认按钮的启用/禁用
+             */
+            onErrorStateChange={setHasError}
           />
         </BaseDialog>
       )}
