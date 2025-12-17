@@ -1,6 +1,6 @@
 "use client";
 
-import { NakedCard } from "@/components/card-container";
+import { TableCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
 
@@ -23,7 +23,7 @@ export function AccessPolicyTable() {
   const accessPolicyColumns = useAccessPolicyColumns();
   return (
     <>
-      <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
+      <TableCard>
         <ControlledDataTable
           columns={accessPolicyColumns}
           data={accessPolicies}
@@ -38,7 +38,7 @@ export function AccessPolicyTable() {
           showPagination={false}
           toolbarComponent={AccessPolicyTableToolbar}
         />
-      </NakedCard>
+      </TableCard>
       <AccessPolicyDetailDrawer />
     </>
   );

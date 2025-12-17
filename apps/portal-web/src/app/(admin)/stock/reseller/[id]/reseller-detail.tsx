@@ -10,7 +10,7 @@ import type { Reseller } from "@/features/reseller";
 
 function ResellerDetail({ reseller }: { reseller: Reseller }) {
   return (
-    <Card className="border-border w-[360px] rounded border-[0.5px] py-5 shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
+    <Card className="border-border w-[360px] rounded border-[0.5px] py-5 shadow-card">
       <CardContent className="gap-6! !grid lg:grid-cols-1">
         <Description>
           <DescriptionContent className="lg:grid-cols-1">

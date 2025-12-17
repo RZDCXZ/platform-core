@@ -18,20 +18,18 @@ function UserTable({ className }: UserTableProps) {
   const userColumns = useUserColumns();
 
   return (
-    <div className={cn("flex h-full min-h-0 flex-col", className)}>
-      <div className="flex-1 overflow-auto">
-        <ControlledDataTable
-          columns={userColumns}
-          data={users}
-          loading={false}
-          onPageChange={handlePageChange}
-          pageIndex={pageIndex}
-          pageSize={pageSize}
-          total={total}
-          showPagination={false}
-          toolbarComponent={UserTableToolbar}
-        />
-      </div>
+    <div className={cn("flex h-full min-h-0 flex-col overflow-auto", className)}>
+      <ControlledDataTable
+        columns={userColumns}
+        data={users}
+        loading={false}
+        onPageChange={handlePageChange}
+        pageIndex={pageIndex}
+        pageSize={pageSize}
+        total={total}
+        showPagination={false}
+        toolbarComponent={UserTableToolbar}
+      />
     </div>
   );
 }

@@ -66,7 +66,7 @@ export default async function Page() {
       userAgreementData={userAgreementData}
       wwwEndpoint={settings.www.endpoint}
     >
-      <div className="flex h-[calc(100vh-192px)] flex-col gap-y-6 overflow-hidden">
+      <div className="flex h-[calc(100vh-192px)] min-h-0 flex-col gap-y-6">
         <PageTitle
           breadCrumbItems={[
             {

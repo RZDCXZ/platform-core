@@ -54,7 +54,7 @@ export default async function AccessPolicyListPage(props: {
   const searchParams = await props.searchParams;
   const accessPoliciesResp = await listAccessPolicies(toQuery(searchParams));
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {
@@ -77,7 +77,7 @@ export default async function AccessPolicyListPage(props: {
         }
         total={accessPoliciesResp.total || 0}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+        <div className="flex min-h-0 grow flex-col gap-y-6">
           <AccessPolicySearch />
           <AccessPolicyTable />
           <CreateAccessPolicyModal />

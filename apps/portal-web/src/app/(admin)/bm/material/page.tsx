@@ -52,10 +52,7 @@ export default async function Page(props: {
 
   // 检查是否为页码过大导致的无数据，若是则重定向到上一页
   const currentPageIndex = Number(searchParams.pageIndex) || 0;
-  if (
-    materialRes.result.length === 0 &&
-    currentPageIndex > 0
-  ) {
+  if (materialRes.result.length === 0 && currentPageIndex > 0) {
     const newSearchParams = new URLSearchParams();
     Object.entries(searchParams).forEach(([key, value]) => {
       if (key !== "pageIndex" && value) {
@@ -74,12 +71,12 @@ export default async function Page(props: {
     (await listSuppliers({ sort: "-createAt", limit: 1000, count: false }))
       .result ?? [];
 
-  const boms  =
-    (await listMaterials({sort: "-createAt", limit: 1000, count: false}))
+  const boms =
+    (await listMaterials({ sort: "-createAt", limit: 1000, count: false }))
       .result ?? [];
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {
@@ -105,7 +102,7 @@ export default async function Page(props: {
         archived={false}
         boms={boms}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+        <div className="flex min-h-0 grow flex-col gap-y-6">
           <MaterialSearch />
           <MaterialTable basePath="/bm/material" showActions={true} />
           <BomProvider>

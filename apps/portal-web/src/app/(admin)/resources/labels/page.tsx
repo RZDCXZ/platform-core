@@ -41,7 +41,7 @@ export default async function ResourceLabelsPage(props: {
   );
 
   return (
-    <div className="flex h-[calc(100vh-114px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-114px)] flex-col gap-y-6 min-h-0">
       <PageTitle
         breadCrumbItems={[
           {

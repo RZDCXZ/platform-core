@@ -42,7 +42,7 @@ async function CharacterListPage(props: {
     toQuery([params.id], searchParams),
   );
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
         showBack={true}
         breadCrumbItems={[
@@ -71,7 +71,7 @@ async function CharacterListPage(props: {
         }
         total={charactersResp.data?.total || 0}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+        <div className="flex min-h-0 grow flex-col gap-y-6">
           <CharactersSearchBar />
           <CharacterTable />
         </div>

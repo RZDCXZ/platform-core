@@ -46,13 +46,17 @@ export default async function ChatTopicPage(props: {
 
   // 获取配置信息相关的数据
   const scopes = (await listScopes({ limit: 1000, count: false })).result ?? [];
-  const deviceSeries = (await listDeviceSeries({
-    limit: 1000, count: false
-  })).result ?? [];
+  const deviceSeries =
+    (
+      await listDeviceSeries({
+        limit: 1000,
+        count: false,
+      })
+    ).result ?? [];
   const characters = (await fetchAllCharactersAction()).data?.result ?? [];
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {
@@ -68,14 +72,10 @@ export default async function ChatTopicPage(props: {
 
       <ChatTopicProvider
         chatTopics={chatTopicRes.data?.result ?? []}
-        pageIndex={
-          searchParams.pageIndex ? Number(searchParams.pageIndex) : 0
-        }
+        pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={
-          isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={chatTopicRes.data?.total || 0}
         tunedLlms={tunedLlms}
@@ -85,7 +85,7 @@ export default async function ChatTopicPage(props: {
         characters={characters}
       >
         <TriggerProvider wwwEndpoint={settings.www.endpoint}>
-          <div className="flex grow flex-col gap-y-6 overflow-hidden">
+          <div className="flex min-h-0 grow flex-col gap-y-6">
             <ChatTopicSearchBar />
             <ChatTopicTable />
             <TriggerInfoDrawer />

@@ -49,7 +49,7 @@ async function StockItemListPage(props: {
   const { data: sellers = [] } = await listAllSellers();
   const { data: mfrs = [] } = await listAllMfrs();
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {
@@ -75,7 +75,7 @@ async function StockItemListPage(props: {
         }
         total={total}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+        <div className="flex min-h-0 grow flex-col gap-y-6">
           <StockItemSearchBar />
           <StockItemTable />
         </div>

@@ -75,7 +75,7 @@ async function ResourceByLabelPage(props: {
   );
 
   return (
-    <div className="flex h-full flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-full flex-col gap-y-6 min-h-0">
       <PageTitle
         breadCrumbItems={[
           {

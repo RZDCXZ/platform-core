@@ -1,7 +1,7 @@
 "use client";
 
 import { ResellerTableToolbar } from "@/app/(admin)/stock/reseller/reseller-table-toolbar";
-import { NakedCard } from "@/components/card-container";
+import { TableCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
 import { usePermission } from "@/hooks/use-permission";
@@ -32,24 +32,22 @@ function ResellerTable() {
   const resellerColumns = useResellerColumns();
   return (
     <>
-      <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
-        <div className="bg-card grow overflow-auto">
-          <ControlledDataTable
-            columns={resellerColumns}
-            data={resellers}
-            loading={false}
-            onPageChange={handlePageChange}
-            onSortChange={handleSortChange}
-            pageIndex={pageIndex}
-            pageSize={pageSize}
-            sorting={sorting ? stringToSortingState(sorting) : []}
-            total={total}
-            context={{ disableEdit: !canEdit }}
-            showPagination={false}
-            toolbarComponent={ResellerTableToolbar}
-          />
-        </div>
-      </NakedCard>
+      <TableCard>
+        <ControlledDataTable
+          columns={resellerColumns}
+          data={resellers}
+          loading={false}
+          onPageChange={handlePageChange}
+          onSortChange={handleSortChange}
+          pageIndex={pageIndex}
+          pageSize={pageSize}
+          sorting={sorting ? stringToSortingState(sorting) : []}
+          total={total}
+          context={{ disableEdit: !canEdit }}
+          showPagination={false}
+          toolbarComponent={ResellerTableToolbar}
+        />
+      </TableCard>
       <ResellerDetailDialog
         reseller={resellerDetail}
         open={showDetailDialog}

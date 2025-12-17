@@ -1,7 +1,7 @@
 "use client";
 
+import { TableCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
-import { Card, CardContent } from "@/components/ui/card";
 import { ExportModal } from "@/components/xlsx-export-modal";
 import dayjs from "@/dayjs-config";
 import { listGiftCards } from "@/features/gift-card";
@@ -39,25 +39,21 @@ export function GicGenRecordTable() {
 
   return (
     <>
-      <Card className="flex grow flex-col overflow-hidden !rounded-lg !py-0 shadow-sm">
-        <CardContent className="flex h-full flex-col !px-0 !pb-0">
-          <div className="flex-1 overflow-auto">
-            <ControlledDataTable
-              columns={gicGenRecordColumns}
-              data={gicGenRecords}
-              onPageChange={handlePageChange}
-              onSortChange={handleSortChange}
-              pageIndex={pageIndex}
-              pageSize={pageSize}
-              sorting={sorting ? stringToSortingState(sorting) : []}
-              tableScroll={false}
-              total={total}
-              showPagination={false}
-              toolbarComponent={GicGenRecordTableToolbar}
-            />
-          </div>
-        </CardContent>
-      </Card>
+      <TableCard>
+        <ControlledDataTable
+          columns={gicGenRecordColumns}
+          data={gicGenRecords}
+          onPageChange={handlePageChange}
+          onSortChange={handleSortChange}
+          pageIndex={pageIndex}
+          pageSize={pageSize}
+          sorting={sorting ? stringToSortingState(sorting) : []}
+          tableScroll={false}
+          total={total}
+          showPagination={false}
+          toolbarComponent={GicGenRecordTableToolbar}
+        />
+      </TableCard>
       {exportVisible && exportData && (
         <ExportModal
           api={listGiftCards}
@@ -71,4 +67,3 @@ export function GicGenRecordTable() {
     </>
   );
 }
-

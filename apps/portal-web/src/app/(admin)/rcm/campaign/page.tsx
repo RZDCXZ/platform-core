@@ -33,7 +33,7 @@ async function CampaignListPage(props: {
   ]);
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           { label: "兑换卡管理", path: routes.apps.rcm.index.path },
@@ -54,7 +54,7 @@ async function CampaignListPage(props: {
             : searchParams.sort
         }
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+        <div className="flex min-h-0 grow flex-col gap-y-6">
           <CampaignSearchForm />
           <CampaignTable />
         </div>

@@ -42,7 +42,7 @@ export default async function ProductPage(props: {
     toQuery([partner?.id || ""], searchParams),
   );
   return (
-    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {
@@ -65,7 +65,7 @@ export default async function ProductPage(props: {
         }
         total={productRes.data?.total || 0}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+        <div className="flex min-h-0 grow flex-col gap-y-6">
           <ProductSearchBar />
           <ProductTable />
         </div>

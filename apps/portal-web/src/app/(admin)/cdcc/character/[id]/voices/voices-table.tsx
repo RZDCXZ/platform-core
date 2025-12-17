@@ -2,7 +2,7 @@
 
 import { Check, X } from "lucide-react";
 
-import { NakedCard } from "@/components/card-container";
+import { TableCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
 import {
@@ -44,23 +44,21 @@ function VoiceTable() {
 
   return (
     <>
-      <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
-        <div className="bg-card grow overflow-auto">
-          <ControlledDataTable
-            columns={voiceColumns}
-            data={voices}
-            loading={false}
-            onPageChange={handlePageChange}
-            onSortChange={handleSortChange}
-            pageIndex={pageIndex}
-            pageSize={pageSize}
-            sorting={sorting ? stringToSortingState(sorting) : []}
-            total={total}
-            showPagination={false}
-            toolbarComponent={VoiceToolbar}
-          />
-        </div>
-      </NakedCard>
+      <TableCard>
+        <ControlledDataTable
+          columns={voiceColumns}
+          data={voices}
+          loading={false}
+          onPageChange={handlePageChange}
+          onSortChange={handleSortChange}
+          pageIndex={pageIndex}
+          pageSize={pageSize}
+          sorting={sorting ? stringToSortingState(sorting) : []}
+          total={total}
+          showPagination={false}
+          toolbarComponent={VoiceToolbar}
+        />
+      </TableCard>
 
       <Dialog
         open={showSortVoiceModal}

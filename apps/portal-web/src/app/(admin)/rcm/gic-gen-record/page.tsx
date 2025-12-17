@@ -122,7 +122,7 @@ export default async function GicGenRecordPage(props: {
   }
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {
@@ -146,7 +146,7 @@ export default async function GicGenRecordPage(props: {
         mfrs={mfrs}
         sellers={sellers}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+        <div className="flex min-h-0 grow flex-col gap-y-6">
           <GicGenRecordSearchBar />
           <GicGenRecordTable />
         </div>

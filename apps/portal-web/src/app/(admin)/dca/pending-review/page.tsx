@@ -80,7 +80,7 @@ export default async function DcdListPage(props: {
   const tags = (await suggestTagsAction()).data ?? [];
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {
@@ -109,7 +109,7 @@ export default async function DcdListPage(props: {
         showAssignTo={false}
         tags={tags}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+        <div className="flex min-h-0 grow flex-col gap-y-6">
           <DcaSearch pageType="pending-review" />
           <DcaTable />
         </div>

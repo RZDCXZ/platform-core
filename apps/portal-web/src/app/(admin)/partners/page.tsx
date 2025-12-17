@@ -32,7 +32,7 @@ async function PartnerListPage(props: {
   const partnersResp = await listPartnerAction(toQuery(searchParams));
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] min-h-0 flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {

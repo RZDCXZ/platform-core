@@ -41,7 +41,7 @@ async function SeriesListPage(props: {
     toQuery(searchParams, [partner?.id || ""]),
   );
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {
@@ -64,7 +64,7 @@ async function SeriesListPage(props: {
         }
         total={deviceSeriesResp.data?.total || 0}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+        <div className="flex min-h-0 grow flex-col gap-y-6">
           <SeriesSearchBar />
           <SeriesTable />
         </div>

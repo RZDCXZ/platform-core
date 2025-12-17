@@ -3,8 +3,8 @@
 import dayjs from "dayjs";
 import { useSearchParams } from "next/navigation";
 
+import { TableCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
-import { Card, CardContent } from "@/components/ui/card";
 import { ExportModal } from "@/components/xlsx-export-modal";
 import { listDeviceGiftCards } from "@/features/device-gift-card";
 import { stringToSortingState } from "@/helpers/search";
@@ -46,26 +46,22 @@ export function DeviceGiftCardTable() {
 
   return (
     <>
-      <Card className="flex grow flex-col overflow-hidden !rounded-lg !py-0 shadow-sm">
-        <CardContent className="flex h-full flex-col !px-0 !pb-0">
-          <div className="flex-1 overflow-auto">
-            <ControlledDataTable
-              columns={columns}
-              data={deviceGiftCards}
-              onPageChange={handlePageChange}
-              pageIndex={pageIndex}
-              pageSize={pageSize}
-              sorting={sorting ? stringToSortingState(sorting) : []}
-              onSortChange={handleSortChange}
-              tableScroll={false}
-              total={total}
-              context={{ disableEdit: !canEdit }}
-              showPagination={false}
-              toolbarComponent={DeviceGiftCardTableToolbar}
-            />
-          </div>
-        </CardContent>
-      </Card>
+      <TableCard>
+        <ControlledDataTable
+          columns={columns}
+          data={deviceGiftCards}
+          onPageChange={handlePageChange}
+          pageIndex={pageIndex}
+          pageSize={pageSize}
+          sorting={sorting ? stringToSortingState(sorting) : []}
+          onSortChange={handleSortChange}
+          tableScroll={false}
+          total={total}
+          context={{ disableEdit: !canEdit }}
+          showPagination={false}
+          toolbarComponent={DeviceGiftCardTableToolbar}
+        />
+      </TableCard>
       <DeviceGiftCardDetailDialog
         deviceGiftCard={deviceGiftCard}
         open={showDetailDialog}

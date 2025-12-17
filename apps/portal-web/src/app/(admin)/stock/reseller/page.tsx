@@ -45,7 +45,7 @@ async function ResellerListPage(props: {
     toQuery(searchParams, partner.id),
   );
   return (
-    <div className="flex h-full flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-full flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {
@@ -68,7 +68,7 @@ async function ResellerListPage(props: {
         total={resellersResp.data?.total || 0}
         bu={partner.id}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+        <div className="flex min-h-0 grow flex-col gap-y-6">
           <ResellerSearchBar />
           <ResellerTable />
         </div>

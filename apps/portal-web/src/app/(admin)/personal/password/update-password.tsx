@@ -17,7 +17,7 @@ export function UpdatePassword() {
   return (
     <Form {...form}>
       <form onSubmit={onSubmit} className="bg-background flex flex-col gap-6">
-        <Card className="w-[360px] rounded-lg border-[0.5px] p-5 shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
+        <Card className="w-[360px] rounded-lg border-[0.5px] p-5 shadow-card">
           <CardContent className="p-0! flex flex-col gap-6">
             <FormPasswordInput
               label="旧密码"

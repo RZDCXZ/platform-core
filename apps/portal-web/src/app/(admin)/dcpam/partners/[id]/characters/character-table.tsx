@@ -2,7 +2,7 @@
 
 import { useCharacterColumns } from "@/app/(admin)/dcpam/partners/[id]/characters/character-columns";
 import { useCharacters } from "@/app/(admin)/dcpam/partners/[id]/characters/use-characters";
-import { NakedCard } from "@/components/card-container";
+import { TableCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { BaseDialog } from "@/components/dialog";
 import { stringToSortingState } from "@/helpers/search";
@@ -28,24 +28,22 @@ function CharacterTable() {
 
   return (
     <>
-      <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
-        <div className="bg-card grow overflow-auto">
-          <ControlledDataTable
-            columns={characterColumns}
-            data={characters}
-            loading={false}
-            onPageChange={handlePageChange}
-            onSortChange={handleSortChange}
-            pageIndex={pageIndex}
-            pageSize={pageSize}
-            sorting={sorting ? stringToSortingState(sorting) : []}
-            total={total}
-            tableScroll={false}
-            showPagination={false}
-            toolbarComponent={CharacterToolbar}
-          />
-        </div>
-      </NakedCard>
+      <TableCard>
+        <ControlledDataTable
+          columns={characterColumns}
+          data={characters}
+          loading={false}
+          onPageChange={handlePageChange}
+          onSortChange={handleSortChange}
+          pageIndex={pageIndex}
+          pageSize={pageSize}
+          sorting={sorting ? stringToSortingState(sorting) : []}
+          total={total}
+          tableScroll={false}
+          showPagination={false}
+          toolbarComponent={CharacterToolbar}
+        />
+      </TableCard>
       <BaseDialog
         open={showCharacterInfo}
         onOpenChange={setShowCharacterInfo}

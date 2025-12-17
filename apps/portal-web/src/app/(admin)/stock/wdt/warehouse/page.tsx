@@ -26,7 +26,7 @@ async function WdtWarehouselicationPage() {
   const id = result?.id || "";
 
   return (
-    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-4 overflow-hidden">
+    <div className="flex h-[calc(100vh-104px)] min-h-0 flex-col gap-y-4">
       <PageTitle
         breadCrumbItems={[
           {

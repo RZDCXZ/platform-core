@@ -10,7 +10,7 @@ import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { type SearchParamsType } from "@/types/search";
 
-import { listAllAlbums, } from "./action";
+import { listAllAlbums } from "./action";
 import { AlbumSearchBar } from "./album-search";
 import { AlbumTable } from "./album-table";
 import { AlbumProvider } from "./use-album";
@@ -38,12 +38,11 @@ export default async function AlbumPage(props: {
   const searchParams = await props.searchParams;
   const albumRes = await listAllAlbums(toQuery(searchParams));
   const scopes = (await listScopes({ limit: 1000, count: false })).result ?? [];
-  const deviceSeries = (
-    await listDeviceSeries({ limit: 1000, count: false })
-  ).result ?? [];
+  const deviceSeries =
+    (await listDeviceSeries({ limit: 1000, count: false })).result ?? [];
   const characters = (await listCharacters({ limit: 1000 })).result ?? [];
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {
@@ -59,21 +58,17 @@ export default async function AlbumPage(props: {
 
       <AlbumProvider
         albums={albumRes.data?.result ?? []}
-        pageIndex={
-          searchParams.pageIndex ? Number(searchParams.pageIndex) : 0
-        }
+        pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
         sorting={
-          isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={albumRes.data?.total || 0}
         scopes={scopes}
         deviceSeries={deviceSeries}
         characters={characters}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+        <div className="flex min-h-0 grow flex-col gap-y-6">
           <AlbumSearchBar />
           <AlbumTable />
         </div>
@@ -81,4 +76,3 @@ export default async function AlbumPage(props: {
     </div>
   );
 }
-

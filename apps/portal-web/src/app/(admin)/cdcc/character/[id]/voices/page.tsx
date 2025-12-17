@@ -48,7 +48,7 @@ async function VoiceListPage(props: {
     params.id,
   ]);
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
         showBack={true}
         breadCrumbItems={[
@@ -78,7 +78,7 @@ async function VoiceListPage(props: {
         }
         total={voiceResp.data?.total || 0}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+        <div className="flex min-h-0 grow flex-col gap-y-6">
           <VoiceSearchBar />
           <VoiceTable />
         </div>

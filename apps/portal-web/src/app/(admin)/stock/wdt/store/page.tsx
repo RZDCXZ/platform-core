@@ -48,7 +48,7 @@ export default async function WdtStorePage() {
         },
       ]}
     >
-      <div className="flex h-[calc(100vh-160px)] flex-col gap-y-4 overflow-hidden">
+      <div className="flex h-[calc(100vh-160px)] min-h-0 flex-col gap-y-4">
         <StoreProvider
           id={id}
           resellers={resellers ?? []}

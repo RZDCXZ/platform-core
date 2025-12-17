@@ -2,7 +2,10 @@ import { isArray } from "lodash";
 
 import { PageTitle } from "@/components/page-title";
 import { listCampaigns } from "@/features/campaign";
-import { listDeviceGiftCards, suggestDeviceGiftCardTags } from "@/features/device-gift-card";
+import {
+  listDeviceGiftCards,
+  suggestDeviceGiftCardTags,
+} from "@/features/device-gift-card";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
 
@@ -27,7 +30,7 @@ export default async function Page(props: {
   const tagResp = await suggestDeviceGiftCardTags();
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {
@@ -51,7 +54,7 @@ export default async function Page(props: {
         }
         total={deviceGiftCardsResp.total || 0}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+        <div className="flex min-h-0 grow flex-col gap-y-6">
           <DeviceGiftCardSearchForm />
           <DeviceGiftCardTable />
         </div>

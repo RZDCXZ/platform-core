@@ -4,7 +4,7 @@ import { Check, X } from "lucide-react";
 
 import { CharacterInfo } from "@/app/(admin)/dcpam/partners/[id]/characters/character-info";
 import { SortList } from "@/app/(admin)/dcps/series/[id]/characters/sort-list";
-import { NakedCard } from "@/components/card-container";
+import { TableCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { BaseDialog } from "@/components/dialog";
 import { Button } from "@/components/ui/button";
@@ -44,24 +44,22 @@ function CharacterTableInSeries() {
 
   return (
     <>
-      <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
-        <div className="bg-card grow overflow-auto">
-          <ControlledDataTable
-            columns={characterColumns}
-            data={characters}
-            loading={false}
-            onPageChange={handlePageChange}
-            onSortChange={handleSortChange}
-            pageIndex={pageIndex}
-            pageSize={pageSize}
-            sorting={sorting ? stringToSortingState(sorting) : []}
-            total={total}
-            tableScroll={false}
-            showPagination={false}
-            toolbarComponent={CharacterTableToolbar}
-          />
-        </div>
-      </NakedCard>
+      <TableCard>
+        <ControlledDataTable
+          columns={characterColumns}
+          data={characters}
+          loading={false}
+          onPageChange={handlePageChange}
+          onSortChange={handleSortChange}
+          pageIndex={pageIndex}
+          pageSize={pageSize}
+          sorting={sorting ? stringToSortingState(sorting) : []}
+          total={total}
+          tableScroll={false}
+          showPagination={false}
+          toolbarComponent={CharacterTableToolbar}
+        />
+      </TableCard>
       <BaseDialog
         open={showCharacterInfo}
         onOpenChange={setShowCharacterInfo}

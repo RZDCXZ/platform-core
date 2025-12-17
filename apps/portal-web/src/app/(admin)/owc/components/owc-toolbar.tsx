@@ -71,83 +71,85 @@ export function OWCToolbar({
           切换语言前，请先保存当前语言设置
         </span>
       </div>
-      { canEdit && <div className="flex items-center justify-center gap-3">
-        <div className="flex items-center justify-center">
-          <Button
-            type="button"
-            variant="ghost"
-            className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
-            onClick={handleSave}
-            disabled={isSaving || isPublishing}
-          >
-            <>
-              {isSaving ? (
-                <Loader2 size={16} className="mr-1.5 animate-spin" />
-              ) : (
-                <Check size={16} className="text-foreground" />
-              )}
-              保存
-            </>
-          </Button>
-          {previewList && previewList.length > 0 ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
+      {canEdit && (
+        <div className="flex items-center justify-center gap-3">
+          <div className="flex items-center justify-center">
+            <Button
+              type="button"
+              variant="ghost"
+              className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
+              onClick={handleSave}
+              disabled={isSaving || isPublishing}
+            >
+              <>
+                {isSaving ? (
+                  <Loader2 size={16} className="mr-1.5 animate-spin" />
+                ) : (
+                  <Check size={16} className="text-foreground" />
+                )}
+                保存
+              </>
+            </Button>
+            {previewList && previewList.length > 0 ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
+                    disabled={isSaving || isPublishing}
+                  >
+                    <Eye size={16} className="text-foreground" />
+                    预览
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  {previewList.map((item, index) => (
+                    <DropdownMenuItem key={index} asChild>
+                      <Link
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full"
+                      >
+                        {item.label}
+                      </Link>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Link
+                href={previewUrl || "#"}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Button
                   type="button"
                   variant="ghost"
                   className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
-                  disabled={isSaving || isPublishing}
+                  disabled={isSaving || isPublishing || !previewUrl}
                 >
                   <Eye size={16} className="text-foreground" />
                   预览
                 </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                {previewList.map((item, index) => (
-                  <DropdownMenuItem key={index} asChild>
-                    <Link
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full"
-                    >
-                      {item.label}
-                    </Link>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : (
-            <Link
-              href={previewUrl || "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Button
-                type="button"
-                variant="ghost"
-                className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
-                disabled={isSaving || isPublishing || !previewUrl}
-              >
-                <Eye size={16} className="text-foreground" />
-                预览
-              </Button>
-            </Link>
-          )}
+              </Link>
+            )}
+          </div>
+          <Button
+            className="h-8 gap-1.5 rounded-lg px-3"
+            disabled={isSaving || isPublishing}
+            onClick={handlePublish}
+          >
+            {isPublishing ? (
+              <Loader2 size={16} className="mr-1.5 animate-spin" />
+            ) : (
+              <Send size={16} />
+            )}
+            保存并发布
+          </Button>
         </div>
-        <Button
-          className="h-8 gap-1.5 rounded-lg px-3"
-          disabled={isSaving || isPublishing}
-          onClick={handlePublish}
-        >
-          {isPublishing ? (
-            <Loader2 size={16} className="mr-1.5 animate-spin" />
-          ) : (
-            <Send size={16} />
-          )}
-          保存并发布
-        </Button>
-      </div>}
+      )}
     </NakedCard>
   );
 }

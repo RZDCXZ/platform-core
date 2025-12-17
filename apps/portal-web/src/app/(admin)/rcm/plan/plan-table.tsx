@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 
-import { NakedCard } from "@/components/card-container";
+import { TableCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import type { Plan } from "@/features/plan";
 import { stringToSortingState } from "@/helpers/search";
@@ -26,7 +26,10 @@ function PlanTable() {
   } = usePlan();
 
   // 弹窗状态管理
-  const [planAction, setPlanAction] = useState<{ plan: Plan; mode: "view" | "edit" } | null>(null);
+  const [planAction, setPlanAction] = useState<{
+    plan: Plan;
+    mode: "view" | "edit";
+  } | null>(null);
 
   const handleClosePlanAction = useCallback(() => {
     setPlanAction(null);
@@ -47,23 +50,21 @@ function PlanTable() {
 
   return (
     <>
-      <NakedCard className="flex max-h-full w-full flex-col overflow-hidden bg-transparent">
-        <div className="bg-card grow overflow-auto">
-          <ControlledDataTable
-            columns={planColumns}
-            data={plans}
-            onPageChange={handlePageChange}
-            onSortChange={handleSortChange}
-            pageIndex={pageIndex}
-            pageSize={pageSize}
-            sorting={sorting ? stringToSortingState(sorting) : []}
-            total={total}
-            showPagination={false}
-            toolbarComponent={PlanTableToolbar}
-            context={{ disableEdit: !canEdit }}
-          />
-        </div>
-      </NakedCard>
+      <TableCard>
+        <ControlledDataTable
+          columns={planColumns}
+          data={plans}
+          onPageChange={handlePageChange}
+          onSortChange={handleSortChange}
+          pageIndex={pageIndex}
+          pageSize={pageSize}
+          sorting={sorting ? stringToSortingState(sorting) : []}
+          total={total}
+          showPagination={false}
+          toolbarComponent={PlanTableToolbar}
+          context={{ disableEdit: !canEdit }}
+        />
+      </TableCard>
       {planAction?.mode === "view" && (
         <ViewChannelDialog
           plan={planAction.plan}
@@ -80,4 +81,3 @@ function PlanTable() {
 }
 
 export { PlanTable };
-

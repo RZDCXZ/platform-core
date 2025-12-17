@@ -24,7 +24,9 @@ const toQuery = (searchParams: SearchParamsType): ListFeedbackQuery => {
   });
   const timeParams = parseTimeRange(searchParams);
   const restParams = Object.fromEntries(
-    Object.entries(searchParams).filter(([key]) => !/(\.start|\.end)$/.test(key)),
+    Object.entries(searchParams).filter(
+      ([key]) => !/(\.start|\.end)$/.test(key),
+    ),
   );
   return {
     offset,
@@ -45,7 +47,7 @@ export default async function Page(props: {
   );
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {
@@ -67,7 +69,7 @@ export default async function Page(props: {
           isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+        <div className="flex min-h-0 grow flex-col gap-y-6">
           <AbuseReportSearchBar />
           <AbuseReportTable />
         </div>

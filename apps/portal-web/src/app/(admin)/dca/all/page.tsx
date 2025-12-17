@@ -78,7 +78,7 @@ export default async function DcdListPage(props: {
   const { data: users } = await listAllUsersByPartner({});
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {
@@ -103,7 +103,7 @@ export default async function DcdListPage(props: {
         defaultStatus={[DigitalContentDraftAllDefaultStatus.EMTPY]}
         tags={tags}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+        <div className="flex min-h-0 grow flex-col gap-y-6">
           <DcaSearch />
           <DcaTable canReset={true} />
         </div>

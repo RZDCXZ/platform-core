@@ -16,12 +16,12 @@ export const metadata: Metadata = {
 export default async function Page() {
   const documentsResult = await listDocumentAction({ limit: 1000 });
   const documents = documentsResult.success
-    ? (documentsResult.data?.result ?? [])
+    ? documentsResult.data?.result ?? []
     : [];
 
   return (
     <DocumentProvider documents={documents}>
-      <div className="flex h-[calc(100vh-112px)] flex-col overflow-hidden">
+      <div className="flex h-[calc(100vh-112px)] min-h-0 flex-col">
         <PageTitle
           breadCrumbItems={[
             {

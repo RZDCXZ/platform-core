@@ -1,6 +1,6 @@
 "use client";
 
-import { NakedCard } from "@/components/card-container";
+import { TableCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 
 import { CreateResourceLabel } from "./create-resource-label";
@@ -22,21 +22,19 @@ export function ResourceLabelTable() {
 
   return (
     <>
-      <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
-        <div className="bg-card grow overflow-auto">
-          <ControlledDataTable
-            columns={columns}
-            data={resourceLabels}
-            onPageChange={handlePageChange}
-            pageIndex={pageIndex}
-            pageSize={pageSize}
-            total={total}
-            context={{ disableEdit: !canEdit }}
-            showPagination={false}
-            toolbarComponent={ResourceLabelTableToolbar}
-          />
-        </div>
-      </NakedCard>
+      <TableCard>
+        <ControlledDataTable
+          columns={columns}
+          data={resourceLabels}
+          onPageChange={handlePageChange}
+          pageIndex={pageIndex}
+          pageSize={pageSize}
+          total={total}
+          context={{ disableEdit: !canEdit }}
+          showPagination={false}
+          toolbarComponent={ResourceLabelTableToolbar}
+        />
+      </TableCard>
       <CreateResourceLabel />
     </>
   );

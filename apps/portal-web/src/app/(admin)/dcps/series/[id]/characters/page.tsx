@@ -63,7 +63,7 @@ async function CharacterListPage(props: {
     String(series.seriesNo),
   ]);
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {
@@ -94,7 +94,7 @@ async function CharacterListPage(props: {
         tags={tags}
         total={charactersResp.data?.total || 0}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+        <div className="flex min-h-0 grow flex-col gap-y-6">
           <CharactersSearchBarInSeries />
           <CharacterTableInSeries />
         </div>

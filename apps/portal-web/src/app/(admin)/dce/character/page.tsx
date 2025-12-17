@@ -59,7 +59,7 @@ export default async function InfoPage(props: {
   const characterRes = await listAllCharacters(toQuery(searchParams));
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {
@@ -95,7 +95,7 @@ export default async function InfoPage(props: {
       >
         <TriggerProvider wwwEndpoint={settings.www.endpoint}>
           <FigurineProvider>
-            <div className="flex grow flex-col gap-y-6 overflow-hidden">
+            <div className="flex min-h-0 grow flex-col gap-y-6">
               <CharacterSearchBar />
               <CharacterTable />
               <TriggerInfoDrawer />

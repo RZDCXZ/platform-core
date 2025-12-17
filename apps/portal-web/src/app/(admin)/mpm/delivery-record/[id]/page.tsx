@@ -29,7 +29,7 @@ export default async function Page(props: {
     notFound();
   }
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {
@@ -50,7 +50,7 @@ export default async function Page(props: {
         ]}
         showBack={true}
       />
-      <NakedCard className="bg-card flex size-full flex-row overflow-hidden">
+      <NakedCard className="bg-card flex size-full min-h-0 flex-row">
         <DeliveryRecordInfo deliveryRecord={deliveryRecord} />
         <DeliveryRecordMessages deliveryRecord={deliveryRecord} />
       </NakedCard>

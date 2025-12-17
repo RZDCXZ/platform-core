@@ -16,7 +16,7 @@ async function EditPortalApplicationPage() {
   return (
     <PageContainer
       className="h-full"
-      contentClassName="overflow-hidden"
+      contentClassName="min-h-0"
       breadCrumbItems={[
         {
           label: "Portal 设置",

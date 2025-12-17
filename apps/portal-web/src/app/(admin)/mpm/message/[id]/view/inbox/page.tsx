@@ -33,7 +33,7 @@ export default async function Page({ params, searchParams }: PageProps) {
   const message = result.data;
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] min-h-0 flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {
@@ -52,7 +52,7 @@ export default async function Page({ params, searchParams }: PageProps) {
         showBack
       />
 
-      <div className="bg-card flex flex-1 overflow-hidden overflow-x-auto rounded-lg border-[0.5px] shadow-sm">
+      <div className="bg-card shadow-card flex min-h-0 flex-1 overflow-x-auto rounded-lg border-[0.5px]">
         <MessageInfo message={message} title="应用内消息" />
         <ChannelConfigContent channelConfig={message.channelConfig} />
       </div>

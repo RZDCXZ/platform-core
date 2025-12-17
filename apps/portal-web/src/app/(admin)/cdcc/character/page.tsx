@@ -1,7 +1,10 @@
 import { isArray } from "lodash";
 
 import { PageTitle } from "@/components/page-title";
-import type { Character, ListCharacterWithAccessPolicyQuery } from "@/features/character";
+import type {
+  Character,
+  ListCharacterWithAccessPolicyQuery,
+} from "@/features/character";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
@@ -44,7 +47,7 @@ async function CharacterListPage(props: {
   );
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {
@@ -66,7 +69,7 @@ async function CharacterListPage(props: {
         }
         total={charactersResp.data?.total || 0}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+        <div className="flex min-h-0 grow flex-col gap-y-6">
           <CharacterSearchBar />
           <CharacterTable />
         </div>

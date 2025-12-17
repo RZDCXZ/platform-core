@@ -30,7 +30,7 @@ async function PartnerListPage(props: {
   const searchParams = await props.searchParams;
   const partnersResp = await listAllPartners(toQuery(searchParams));
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
+    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
         breadCrumbItems={[
           {
@@ -52,7 +52,7 @@ async function PartnerListPage(props: {
         }
         total={partnersResp.data?.total || 0}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
+        <div className="flex min-h-0 grow flex-col gap-y-6">
           <PartnerSearchBar />
           <PartnerTable />
         </div>

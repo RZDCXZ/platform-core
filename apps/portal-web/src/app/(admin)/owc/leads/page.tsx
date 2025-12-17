@@ -36,7 +36,7 @@ async function LeadsPage(props: { searchParams: Promise<SearchParamsType> }) {
       pageSize={pageSize}
       sorting={sorting}
     >
-      <div className="flex h-[calc(100vh-112px)] flex-col gap-y-6 overflow-hidden">
+      <div className="flex h-[calc(100vh-112px)] flex-col gap-y-6">
         <PageTitle
           breadCrumbItems={[
             {
@@ -49,7 +49,7 @@ async function LeadsPage(props: { searchParams: Promise<SearchParamsType> }) {
             },
           ]}
         />
-        <div className="flex grow flex-col overflow-hidden">
+        <div className="flex min-h-0 grow flex-col">
           <LeadsSearchBar />
           <LeadsTable />
         </div>
