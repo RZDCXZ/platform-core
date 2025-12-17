@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import { Plan } from "@/features/plan";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
@@ -21,8 +23,16 @@ const useHook = ({
   total,
   plans,
 }: HookProp) => {
+  // 创建模态框状态
+  const [showCreateDialog, setShowCreateDialog] = useState(false);
+
   const searchList = useSearchList<SearchPlanSchemaType>({
-    defaultValues: {},
+    defaultValues: {
+      name_like: "",
+      channels: "",
+      type: "",
+      period: "",
+    },
     schema: searchPlanSchema,
     pageSize,
     pageIndex,
@@ -33,6 +43,8 @@ const useHook = ({
     ...searchList,
     plans,
     total,
+    showCreateDialog,
+    setShowCreateDialog,
   };
 };
 

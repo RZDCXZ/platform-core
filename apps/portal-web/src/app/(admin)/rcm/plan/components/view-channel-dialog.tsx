@@ -1,6 +1,7 @@
 "use client";
 
 import { BaseDialog } from "@/components/dialog";
+import { TextTruncate } from "@/components/text-truncate";
 import { Plan, toPlanChannelText } from "@/features/plan";
 
 interface ViewChannelDialogProps {
@@ -33,9 +34,6 @@ export function ViewChannelDialog({
       }}
     >
       <div className="text-sm">
-        <div className="text-sm text-foreground/60 mb-2">
-          支付渠道
-        </div>
         <div className="space-y-2">
           {plan.channelItems && plan.channelItems.length > 0 ? (
             plan.channelItems.map((item, index) => (
@@ -43,13 +41,13 @@ export function ViewChannelDialog({
                 key={index}
                 className="flex items-center h-9 py-2 px-3 gap-2"
               >
-                <div className=" min-w-[72px] h-full">
+                <div className=" min-w-[100px] h-full">
                   {toPlanChannelText(item.channel)}
                 </div>
                 <div className="bg-foreground/20 h-5 w-[1px]" />
-                <span className="  h-full">
-                  {item.config}
-                </span>
+                <div className="flex-1 min-w-0 h-full">
+                  <TextTruncate text={item.config || ""} lines={1} />
+                </div>
               </div>
             ))
           ) : (

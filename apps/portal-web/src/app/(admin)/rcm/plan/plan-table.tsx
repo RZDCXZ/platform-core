@@ -9,6 +9,7 @@ import { stringToSortingState } from "@/helpers/search";
 import { usePermission } from "@/hooks/use-permission";
 import { permissions } from "@/lib/route";
 
+import { EditChannelDialog } from "./components/edit-channel-dialog";
 import { ViewChannelDialog } from "./components/view-channel-dialog";
 import { usePlanColumns } from "./plan-columns";
 import { PlanTableToolbar } from "./plan-table-toolbar";
@@ -39,8 +40,13 @@ function PlanTable() {
     setPlanAction({ plan, mode: "view" });
   }, []);
 
+  const handleEditChannel = useCallback((plan: Plan) => {
+    setPlanAction({ plan, mode: "edit" });
+  }, []);
+
   const planColumns = usePlanColumns({
     onViewChannel: handleViewChannel,
+    onEditChannel: handleEditChannel,
   });
 
   // 检查编辑权限
@@ -67,6 +73,17 @@ function PlanTable() {
       </TableCard>
       {planAction?.mode === "view" && (
         <ViewChannelDialog
+          plan={planAction.plan}
+          open={!!planAction}
+          onOpenChange={(open) => {
+            if (!open) {
+              handleClosePlanAction();
+            }
+          }}
+        />
+      )}
+      {planAction?.mode === "edit" && (
+        <EditChannelDialog
           plan={planAction.plan}
           open={!!planAction}
           onOpenChange={(open) => {

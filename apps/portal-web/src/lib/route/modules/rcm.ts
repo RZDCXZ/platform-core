@@ -62,6 +62,7 @@ export const rcmPermissions = {
     edit: "rcm:plan:edit",
     delete: "rcm:plan:delete",
     export: "rcm:plan:export",
+    disable: "rcm:plan:disable",
   },
 };
 
@@ -188,6 +189,7 @@ export const rcmPermissionRoles = {
     "pt:hvv.rcm:editor",
     "pt:hvv.rcm:viewer",
   ],
+  [rcmPermissions.plan.disable]: ["pt:hvv.rcm:admin", "pt:hvv.rcm:editor"],
 };
 
 export const rcmRoutes = {

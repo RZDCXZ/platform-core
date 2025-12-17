@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
-
 import { editPlanSchema } from "@/app/(admin)/rcm/plan/schema";
 import { EditableCellInput, TableType } from "@/components/data-table";
 import { Switch } from "@/components/ui/switch";
+import { usePermission } from "@/hooks/use-permission";
+import { permissions } from "@/lib/route";
 
 interface FirsttimePriceCellProps {
   enabled: boolean;
@@ -23,10 +23,14 @@ export function FirsttimePriceCell({
   table,
   updateField,
 }: FirsttimePriceCellProps) {
-  const [enabled, setEnabled] = useState(enabledProp ?? false);
+  const enabled = enabledProp ?? false;
+  const { hasPermission: canDisable } = usePermission({
+    requiredPermissions: [permissions.rcm.plan.disable],
+  });
 
   const handleSwitchChange = (checked: boolean) => {
-    setEnabled(checked);
+    table.options.meta?.updateData(rowIndex, "enableFirsttimePrice", checked);
+
     // 第一次开启时，如果值为空，设置为优惠价
     if (checked && !valueProp) {
       updateField({ columnId: "firsttimePrice", value: discountPrice });
@@ -39,7 +43,11 @@ export function FirsttimePriceCell({
 
   return (
     <div className="flex items-center gap-2 pl-3">
-      <Switch checked={enabled} onCheckedChange={handleSwitchChange} />
+      <Switch
+        checked={enabled}
+        onCheckedChange={handleSwitchChange}
+        disabled={!canDisable}
+      />
       {enabled && (
         <div className="flex-1 min-w-0">
           <EditableCellInput
@@ -49,10 +57,11 @@ export function FirsttimePriceCell({
             table={table}
             updateField={updateField}
             value={displayValue}
+            maxWidth={120}
             editorProps={{
               classNames: {
-                wrapper: "w-[120px]",
-                input: "w-[120px]",
+                input: "field-sizing-content",
+
               },
             }}
           />

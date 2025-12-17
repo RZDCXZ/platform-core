@@ -1,11 +1,13 @@
 import { isArray } from "lodash";
 
 import { PageTitle } from "@/components/page-title";
-import { ListPlansQuery, listPlans } from "@/features/plan";
-import { parsePaginationParams } from "@/helpers/search";
+import { listPlans } from "@/features/plan";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
 
+import { CreatePlanDialog } from "./create-plan-dialog";
+import { toQuery } from "./helper";
+import { PlanSearchForm } from "./plan-search-form";
 import { PlanTable } from "./plan-table";
 import { PlanProvider } from "./use-plan";
 
@@ -13,15 +15,6 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "兑换卡管理 - 套餐管理 - Portal",
-};
-const toQuery = (searchParams: SearchParamsType): ListPlansQuery => {
-  const { limit, offset } = parsePaginationParams(searchParams);
-  return {
-    ...searchParams,
-    offset: offset,
-    limit: limit,
-    sort: "-createAt",
-  };
 };
 export default async function Page(props: {
   searchParams: Promise<SearchParamsType>;
@@ -54,8 +47,10 @@ export default async function Page(props: {
         total={plansResp.total || 0}
       >
         <div className="flex min-h-0 grow flex-col gap-y-6">
+          <PlanSearchForm />
           <PlanTable />
         </div>
+        <CreatePlanDialog />
       </PlanProvider>
     </div>
   );
