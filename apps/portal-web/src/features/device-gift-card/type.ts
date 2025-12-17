@@ -3,6 +3,13 @@ import { Order } from "../order";
 import { Subscription } from "../subscription";
 import { VirtualDevice } from "../virtual-devices";
 
+export enum DeviceGiftCardCreateType {
+  // 单个创建
+  SINGLE = "SINGLE",
+  // 批量创建
+  BATCH = "BATCH",
+}
+
 export interface ListDeviceGiftCardsQuery {
   limit?: number;
   offset?: number;
@@ -32,6 +39,7 @@ export interface DeviceGiftCard {
   campaign: Campaign;
   code: string;
   expireAt: Date;
+  createType: DeviceGiftCardCreateType;
   tags?: string[];
   useAt?: Date;
   uid?: string;
@@ -61,8 +69,8 @@ export interface CreateDeviceGiftCardDto {
 }
 
 export interface UpdateDeviceGiftCardDto {
-    expireAt?: Date;
-    code?: string;
-    tags?: Array<(string)>;
-    campaignId?: string;
-};
+  expireAt?: Date;
+  code?: string;
+  tags?: Array<string>;
+  campaignId?: string;
+}

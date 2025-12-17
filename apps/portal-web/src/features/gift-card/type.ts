@@ -2,6 +2,12 @@ import { GeneralCampaign } from "../general-campaign";
 import { Order } from "../order";
 import { Subscription } from "../subscription";
 
+export enum GiftCardCreateType {
+  // 单个创建
+  SINGLE = "SINGLE",
+  // 批量创建
+  BATCH = "BATCH",
+}
 export interface ListGiftCardsQuery {
   count?: boolean;
   limit?: number;
@@ -75,6 +81,7 @@ export interface GiftCard {
   orders?: Array<Order>;
   genRecordId?: string;
   subscription?: Subscription;
+  createType: GiftCardCreateType;
 }
 
 export interface UpdateGiftCardDto {

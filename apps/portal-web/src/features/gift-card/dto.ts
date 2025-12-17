@@ -1,6 +1,11 @@
-import { GiftCard } from "./type";
+import { GiftCard, GiftCardCreateType } from "./type";
 
 import type { GiftCard as BaseGiftCard } from "@haivivi/pal-sdk-ts-fetch";
+
+const GiftCardText: Record<GiftCardCreateType, string> = {
+  SINGLE: "单条创建",
+  BATCH: "批量创建",
+};
 
 export function toGiftCard(giftCard: BaseGiftCard): GiftCard {
   return {
@@ -25,5 +30,11 @@ export function toGiftCard(giftCard: BaseGiftCard): GiftCard {
     deviceMfrId: giftCard.deviceMfrId,
     deviceSellerId: giftCard.deviceSellerId,
     week: giftCard.week,
+    createType: giftCard.genRecordId
+      ? GiftCardCreateType.BATCH
+      : GiftCardCreateType.SINGLE,
   };
 }
+
+export const toGiftCardText = (createType: GiftCardCreateType) =>
+  GiftCardText[createType];

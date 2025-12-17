@@ -1,7 +1,7 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/time";
-import { Eye, Ticket, Trash2 } from "lucide-react";
+import { Eye, Info, Ticket, Trash2 } from "lucide-react";
 import { useState } from "react";
 
 import {
@@ -14,7 +14,16 @@ import {
   type UpdateFieldDto,
 } from "@/components/data-table";
 import { useConfirmDialog } from "@/components/dialog";
-import { DeviceGiftCard } from "@/features/device-gift-card/type";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { toDeviceGiftCardText } from "@/features/device-gift-card";
+import {
+  DeviceGiftCard,
+  DeviceGiftCardCreateType,
+} from "@/features/device-gift-card/type";
 import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
@@ -212,6 +221,29 @@ export const useDeviceGiftCardColumns = () => {
       cell: ({ cell }) => {
         const time = cell.getValue();
         return time ? ymdhms(time) : "--";
+      },
+    }),
+    columnHelper.accessor("createType", {
+      header: "创建方式",
+      cell: ({ getValue }) => {
+        const createType = getValue();
+        const text = createType ? toDeviceGiftCardText(createType) : undefined;
+        if (createType === DeviceGiftCardCreateType.BATCH) {
+          return (
+            <div className="flex items-center gap-1">
+              {text || "批量创建"}
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Info className="text-muted-foreground" size={14} />
+                </TooltipTrigger>
+                <TooltipContent className="text-xs" side="top">
+                  批量创建的礼品卡不可编辑code
+                </TooltipContent>
+              </Tooltip>
+            </div>
+          );
+        }
+        return text || "--";
       },
     }),
     columnHelper.display({
