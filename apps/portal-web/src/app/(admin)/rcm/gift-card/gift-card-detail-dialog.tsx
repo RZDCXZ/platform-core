@@ -76,7 +76,7 @@ function GiftCardDetailDialog({
           <DescriptionItem label="生产批次">{giftCard.week}</DescriptionItem>
 
           <DescriptionItem label="兑换截止时间">
-            {giftCard.expireAt ? ymdhms(giftCard.expireAt) : "--"}
+            {giftCard.expireAt ? ymdhms(giftCard.expireAt) : null}
           </DescriptionItem>
 
           <DescriptionItem label="标签">
@@ -109,16 +109,14 @@ function GiftCardDetailDialog({
           </DescriptionItem>
 
           <DescriptionItem label="创建日期">
-            {giftCard.createAt ? ymdhms(giftCard.createAt) : "--"}
+            {giftCard.createAt ? ymdhms(giftCard.createAt) : null}
           </DescriptionItem>
 
           <DescriptionItem label="使用日期">
-            {giftCard.useAt ? ymdhms(giftCard.useAt) : "--"}
+            {giftCard.useAt ? ymdhms(giftCard.useAt) : null}
           </DescriptionItem>
 
-          <DescriptionItem label="使用者ID">
-            {giftCard.uid || "--"}
-          </DescriptionItem>
+          <DescriptionItem label="使用者ID">{giftCard.uid}</DescriptionItem>
 
           <DescriptionItem label="订单ID">
             <div className="break-all text-sm">
@@ -129,7 +127,7 @@ function GiftCardDetailDialog({
           </DescriptionItem>
 
           <DescriptionItem label="订阅ID">
-            {giftCard.subscription?.id || "--"}
+            {giftCard.subscription?.id}
           </DescriptionItem>
         </DescriptionContent>
       </Description>

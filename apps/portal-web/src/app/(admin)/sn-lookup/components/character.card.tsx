@@ -20,43 +20,42 @@ function CharacterCard({
 }) {
   return (
     <ContentCard>
-      <Description>
+      <Description truncate>
         <DescriptionTitle
           className="bg-card text-foreground/60 border-border mb-0 border-b px-5 py-4"
           title="角色信息"
         />
         {virtualDeviceWithChar ? (
-          <DescriptionContent className="grid grid-cols-2 gap-6 min-h-[304px] p-5">
+          <DescriptionContent className="grid min-h-[304px] grid-cols-2 gap-6 p-5">
             <DescriptionItem label="角色">
-              {virtualDeviceWithChar.character?.name || "--"}
+              {virtualDeviceWithChar.character?.name}
             </DescriptionItem>
             <DescriptionItem label="绑定时间">
               {virtualDeviceWithChar.bindAt
                 ? toFriendlyTimeFormat(virtualDeviceWithChar.bindAt)
-                : "--"}
+                : null}
             </DescriptionItem>
             <DescriptionItem label="创建时间">
               {virtualDeviceWithChar.createAt
                 ? toFriendlyTimeFormat(virtualDeviceWithChar.createAt)
-                : "--"}
+                : null}
             </DescriptionItem>
             <DescriptionItem label="上次修改时间">
               {virtualDeviceWithChar.updateAt
                 ? toFriendlyTimeFormat(virtualDeviceWithChar.updateAt)
-                : "--"}
+                : null}
             </DescriptionItem>
             <DescriptionItem label="儿童信息">
-              {virtualDeviceWithChar.child?.name ? "有" : "--"}
+              {virtualDeviceWithChar.child?.name ? "有" : null}
             </DescriptionItem>
             <DescriptionItem label="声音">
-              {virtualDeviceWithChar.character?.voice?.name || "--"}
+              {virtualDeviceWithChar.character?.voice?.name}
             </DescriptionItem>
             <DescriptionItem label="预设提示词">
-              { }
-              {virtualDeviceWithChar?.presetPrompts?.length > 0 ? "有" : "--"}
+              {virtualDeviceWithChar?.presetPrompts?.length > 0 ? "有" : null}
             </DescriptionItem>
             <DescriptionItem label="自定义提示词">
-              {virtualDeviceWithChar.prompt ? "有" : "--"}
+              {virtualDeviceWithChar.prompt ? "有" : null}
             </DescriptionItem>
           </DescriptionContent>
         ) : (

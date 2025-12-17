@@ -24,21 +24,19 @@ function SnCard({ snInfo }: { snInfo?: SnInfo }) {
 
   return (
     <ContentCard>
-      <Description>
+      <Description truncate>
         <DescriptionTitle
           className="bg-card text-foreground/60 border-border mb-0 border-b px-5 py-4"
           title="序列号信息"
         />
         {snInfo ? (
           <DescriptionContent className="flex h-[300px] flex-col gap-6 p-5">
-            <DescriptionItem label="制造商">
-              {snInfo.mfrNo || "-"}
-            </DescriptionItem>
+            <DescriptionItem label="制造商">{snInfo.mfrNo}</DescriptionItem>
             <DescriptionItem label="销售渠道">
-              {snInfo.sellerNo || "-"}
+              {snInfo.sellerNo}
             </DescriptionItem>
             <DescriptionItem label="系列/模型">
-              {snInfo.seriesNo || "-"}
+              {snInfo.seriesNo}
             </DescriptionItem>
             <DescriptionItem label="批次">{`${snInfo.year}${padStart(snInfo.week.toString(), 2, "0")} (${batchDays[0] || ""}-${batchDays[1] || "-"})`}</DescriptionItem>
           </DescriptionContent>

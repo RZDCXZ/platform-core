@@ -19,7 +19,7 @@ function AIoTCard({ gearInfo }: { gearInfo: Gear | undefined }) {
 
   return (
     <ContentCard>
-      <Description>
+      <Description truncate>
         <DescriptionTitle
           className="bg-card text-foreground/60 border-border mb-0 border-b px-5 py-4"
           title="AIoT 基本信息"
@@ -29,7 +29,7 @@ function AIoTCard({ gearInfo }: { gearInfo: Gear | undefined }) {
             <DescriptionItem label="激活时间">
               {gearInfo.firstSeenAt
                 ? formatTime(gearInfo.firstSeenAt, "YYYY-MM-DD HH:mm:ss")
-                : "--"}
+                : null}
             </DescriptionItem>
             <DescriptionItem label="激活IP">
               {gearInfo.firstSeenIp ? (
@@ -43,9 +43,7 @@ function AIoTCard({ gearInfo }: { gearInfo: Gear | undefined }) {
                 >
                   {gearInfo.firstSeenIp}
                 </span>
-              ) : (
-                "--"
-              )}
+              ) : null}
             </DescriptionItem>
             <DescriptionItem label="最后活跃时间">
               {gearInfo.lastSeenAt
@@ -53,7 +51,7 @@ function AIoTCard({ gearInfo }: { gearInfo: Gear | undefined }) {
                     unit: "day",
                     length: 30,
                   })
-                : "--"}
+                : null}
             </DescriptionItem>
             <DescriptionItem label="最后活跃IP">
               {gearInfo.lastSeenIp ? (
@@ -67,9 +65,7 @@ function AIoTCard({ gearInfo }: { gearInfo: Gear | undefined }) {
                 >
                   {gearInfo.lastSeenIp}
                 </span>
-              ) : (
-                "--"
-              )}
+              ) : null}
             </DescriptionItem>
           </DescriptionContent>
         ) : (

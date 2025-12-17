@@ -63,16 +63,16 @@ function PartnerDetailDialog({
             <div className="break-all text-sm">{partner.fullName || "--"}</div>
           </DescriptionItem>
           <DescriptionItem label="命名空间">
-            {partner.loginNsKey || "--"}
+            {partner.loginNsKey}
           </DescriptionItem>
           <DescriptionItem label="登录邮箱域">
-            {partner.loginEmailDomain || "--"}
+            {partner.loginEmailDomain}
           </DescriptionItem>
           <DescriptionItem label="企业联系人">
-            {partner.contactName || "--"}
+            {partner.contactName}
           </DescriptionItem>
           <DescriptionItem label="联系方式">
-            {partner.contactNum || "--"}
+            {partner.contactNum}
           </DescriptionItem>
         </DescriptionContent>
       </Description>

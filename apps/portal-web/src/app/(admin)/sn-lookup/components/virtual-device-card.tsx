@@ -29,9 +29,14 @@ function VirtualDeviceCard({
     }
     return "聊天";
   };
+
+  const formatBoolean = (value: boolean | undefined) => {
+    if (value === undefined) return undefined;
+    return value ? "是" : "否";
+  };
   return (
     <ContentCard large>
-      <Description>
+      <Description truncate>
         <DescriptionTitle
           className="bg-card text-foreground/60 border-border mb-0 border-b px-5 py-4"
           title="虚拟设备参数信息"
@@ -42,113 +47,75 @@ function VirtualDeviceCard({
               className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
               label="回复使用语言："
             >
-              {virtualDevice.chatSettings?.replyLanguage || "--"}
+              {virtualDevice.chatSettings?.replyLanguage}
             </DescriptionItem>
             <DescriptionItem
               className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
               label="回复速度系数："
             >
-              {virtualDevice.chatSettings?.replySpeedFactor || "--"}
+              {virtualDevice.chatSettings?.replySpeedFactor}
             </DescriptionItem>
             <DescriptionItem
               className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
               label="语音控制修改回复参数："
             >
-              {virtualDevice.chatSettings?.autoChangeReplyParams === undefined
-                ? "--"
-                : virtualDevice.chatSettings?.autoChangeReplyParams
-                  ? "是"
-                  : "否"}
+              {formatBoolean(virtualDevice.chatSettings?.autoChangeReplyParams)}
             </DescriptionItem>
             <DescriptionItem
               className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
               label="连网搜索开启状态："
             >
-              {virtualDevice.chatSettings?.automaticSearchInternet === undefined
-                ? "--"
-                : virtualDevice.chatSettings?.automaticSearchInternet
-                  ? "是"
-                  : "否"}
+              {formatBoolean(
+                virtualDevice.chatSettings?.automaticSearchInternet,
+              )}
             </DescriptionItem>
             <DescriptionItem
               className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
               label="语音点播音频："
             >
-              {virtualDevice.chatSettings?.voicePlayAudio === undefined
-                ? "--"
-                : virtualDevice.chatSettings?.voicePlayAudio
-                  ? "是"
-                  : "否"}
+              {formatBoolean(virtualDevice.chatSettings?.voicePlayAudio)}
             </DescriptionItem>
             <DescriptionItem
               className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
               label="语音点播专辑："
             >
-              {virtualDevice.chatSettings?.voicePlayAlbum === undefined
-                ? "--"
-                : virtualDevice.chatSettings?.voicePlayAlbum
-                  ? "是"
-                  : "否"}
+              {formatBoolean(virtualDevice.chatSettings?.voicePlayAlbum)}
             </DescriptionItem>
             <DescriptionItem
               className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
               label="语音切换角色："
             >
-              {virtualDevice.chatSettings?.voiceSwitchCharacter === undefined
-                ? "--"
-                : virtualDevice.chatSettings?.voiceSwitchCharacter
-                  ? "是"
-                  : "否"}
+              {formatBoolean(virtualDevice.chatSettings?.voiceSwitchCharacter)}
             </DescriptionItem>
             <DescriptionItem
               className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
               label="语音切换聊天主题："
             >
-              {virtualDevice.chatSettings?.voiceSwitchChatTopic === undefined
-                ? "--"
-                : virtualDevice.chatSettings?.voiceSwitchChatTopic
-                  ? "是"
-                  : "否"}
+              {formatBoolean(virtualDevice.chatSettings?.voiceSwitchChatTopic)}
             </DescriptionItem>
             <DescriptionItem
               className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
               label="语音控制设备："
             >
-              {virtualDevice.chatSettings?.voiceControlDevice === undefined
-                ? "--"
-                : virtualDevice.chatSettings?.voiceControlDevice
-                  ? "是"
-                  : "否"}
+              {formatBoolean(virtualDevice.chatSettings?.voiceControlDevice)}
             </DescriptionItem>
             <DescriptionItem
               className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
               label="语音自动更新使用者信息："
             >
-              {virtualDevice.chatSettings?.autoUpdateSpeakerInfo === undefined
-                ? "--"
-                : virtualDevice.chatSettings?.autoUpdateSpeakerInfo
-                  ? "是"
-                  : "否"}
+              {formatBoolean(virtualDevice.chatSettings?.autoUpdateSpeakerInfo)}
             </DescriptionItem>
             <DescriptionItem
               className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
               label="使用豆包端到端加速部分回复："
             >
-              {virtualDevice.chatSettings?.useDoubaoRealtime === undefined
-                ? "--"
-                : virtualDevice.chatSettings?.useDoubaoRealtime
-                  ? "是"
-                  : "否"}
+              {formatBoolean(virtualDevice.chatSettings?.useDoubaoRealtime)}
             </DescriptionItem>
             <DescriptionItem
               className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
               label="咿呀学语模式："
             >
-              {virtualDevice.chatSettings?.babblingMode === undefined
-                ? "--"
-                : virtualDevice.chatSettings?.babblingMode
-                  ? "是"
-                  : "否"}
+              {formatBoolean(virtualDevice.chatSettings?.babblingMode)}
             </DescriptionItem>
             <DescriptionItem
               className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
@@ -161,43 +128,29 @@ function VirtualDeviceCard({
               className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
               label="不生成周报："
             >
-              {virtualDevice.privacySettings?.notGenerateWeeklyReport ===
-              undefined
-                ? "--"
-                : virtualDevice.privacySettings?.notGenerateWeeklyReport
-                  ? "是"
-                  : "否"}
+              {formatBoolean(
+                virtualDevice.privacySettings?.notGenerateWeeklyReport,
+              )}
             </DescriptionItem>
             <DescriptionItem
               className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
               label="不长期保存聊天记录："
             >
-              {virtualDevice.privacySettings?.notLongTermSaveChatHistory ===
-              undefined
-                ? "--"
-                : virtualDevice.privacySettings?.notLongTermSaveChatHistory
-                  ? "是"
-                  : "否"}
+              {formatBoolean(
+                virtualDevice.privacySettings?.notLongTermSaveChatHistory,
+              )}
             </DescriptionItem>
             <DescriptionItem
               className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
               label="不生成称号："
             >
-              {virtualDevice.privacySettings?.notGenerateEpithet === undefined
-                ? "--"
-                : virtualDevice.privacySettings?.notGenerateEpithet
-                  ? "是"
-                  : "否"}
+              {formatBoolean(virtualDevice.privacySettings?.notGenerateEpithet)}
             </DescriptionItem>
             <DescriptionItem
               className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
               label="不计算评分："
             >
-              {virtualDevice.privacySettings?.notCalculateScores === undefined
-                ? "--"
-                : virtualDevice.privacySettings?.notCalculateScores
-                  ? "是"
-                  : "否"}
+              {formatBoolean(virtualDevice.privacySettings?.notCalculateScores)}
             </DescriptionItem>
           </DescriptionContent>
         ) : (

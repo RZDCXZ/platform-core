@@ -13,7 +13,7 @@ function NamesapceDetail({ namespace }: { namespace: Namespace }) {
         <Description>
           <DescriptionContent>
             <DescriptionItem key="1" label="简称:">
-              {namespace.key || "--"}
+              {namespace.key}
             </DescriptionItem>
           </DescriptionContent>
         </Description>

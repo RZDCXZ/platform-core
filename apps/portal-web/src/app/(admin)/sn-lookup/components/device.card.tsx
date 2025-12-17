@@ -27,7 +27,7 @@ function DeviceCard({ deviceInfo }: { deviceInfo: Device | undefined }) {
     : undefined;
   return (
     <ContentCard>
-      <Description>
+      <Description truncate>
         <DescriptionTitle
           className="bg-card text-foreground/60 border-border mb-0 border-b px-5 py-4"
           title="设备状态"
@@ -35,13 +35,13 @@ function DeviceCard({ deviceInfo }: { deviceInfo: Device | undefined }) {
         {deviceInfo ? (
           <DescriptionContent className="flex h-[300px] flex-col gap-6 p-5">
             <DescriptionItem label="销售状态">
-              {salesStatusText || "--"}
+              {salesStatusText}
             </DescriptionItem>
             <DescriptionItem label="库存状态">
-              {stockStatusText || "--"}
+              {stockStatusText}
             </DescriptionItem>
             <DescriptionItem label="出库类型">
-              {outboundTypeText || "--"}
+              {outboundTypeText}
             </DescriptionItem>
           </DescriptionContent>
         ) : (

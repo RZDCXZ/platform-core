@@ -42,13 +42,11 @@ function ResourceDetailDialog({
           <Description>
             <DescriptionContent className="gap-7">
               <DescriptionItem label="资源ID">
-                <div className="break-all text-sm">{resource.id}</div>
+                <div className="break-all text-sm">{resource.id || "--"}</div>
               </DescriptionItem>
 
               <DescriptionItem label="资源Key">
-                <div className="break-all text-sm">
-                  {resource.key || "--"}
-                </div>
+                <div className="break-all text-sm">{resource.key || "--"}</div>
               </DescriptionItem>
 
               <DescriptionItem label="文件类型">
@@ -70,7 +68,7 @@ function ResourceDetailDialog({
           </Description>
         </div>
         {/* 右侧：文件预览和标签 */}
-        <div className="flex flex-1 flex-col max-h-[392px]">
+        <div className="flex max-h-[392px] flex-1 flex-col">
           <div className="mb-4 flex-1 overflow-hidden">
             {resource.url ? (
               <FilePreviewContainer
@@ -92,22 +90,20 @@ function ResourceDetailDialog({
             <DescriptionContent>
               <DescriptionItem label="标签">
                 <div className="flex flex-wrap gap-2">
-                  {resource.labels?.length ? (
-                    resource.labels.map((label, index) => (
-                      <Badge
-                        key={`label-${index}`}
-                        style={{
-                          color: label.color,
-                          backgroundColor: `${label.color}1A`,
-                        }}
-                        className="whitespace-normal break-words"
-                      >
-                        {label.name}
-                      </Badge>
-                    ))
-                  ) : (
-                    <span className="text-sm">--</span>
-                  )}
+                  {resource.labels?.length
+                    ? resource.labels.map((label, index) => (
+                        <Badge
+                          key={`label-${index}`}
+                          style={{
+                            color: label.color,
+                            backgroundColor: `${label.color}1A`,
+                          }}
+                          className="whitespace-normal break-words"
+                        >
+                          {label.name}
+                        </Badge>
+                      ))
+                    : "--"}
                 </div>
               </DescriptionItem>
             </DescriptionContent>

@@ -15,7 +15,6 @@ interface IPortalBaseInfoProps {
 }
 
 export function PortalBaseInfoCard({ baseInfo }: IPortalBaseInfoProps) {
-
   const logoUrl = baseInfo?.logo || (logoImg.src as string);
   return (
     <Card className="h-[260px] w-[360px] rounded border-[0.5px] p-5">
@@ -29,13 +28,15 @@ export function PortalBaseInfoCard({ baseInfo }: IPortalBaseInfoProps) {
                 objectFit="contain"
               />
             </DescriptionItem>
-            <DescriptionItem key="2" label="联系电话">
-              <p data-cy="base-info-contact">{baseInfo?.contactNum || "--"}</p>
+            <DescriptionItem
+              data-cy="base-info-contact"
+              key="2"
+              label="联系电话"
+            >
+              {baseInfo?.contactNum}
             </DescriptionItem>
-            <DescriptionItem key="3" label="欢迎语">
-              <p data-cy="base-info-welcome ">
-                {baseInfo?.welcomeMessage || "--"}
-              </p>
+            <DescriptionItem data-cy="base-info-welcome" key="3" label="欢迎语">
+              {baseInfo?.welcomeMessage}
             </DescriptionItem>
           </DescriptionContent>
         </Description>

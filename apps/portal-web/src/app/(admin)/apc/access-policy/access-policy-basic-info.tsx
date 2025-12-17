@@ -20,9 +20,9 @@ export function AccessPolicyBasicInfo({ policy }: AccessPolicyBasicInfoProps) {
 
   return (
     <div className="flex flex-col gap-6 break-words text-sm">
-      <DescriptionItem label="策略ID">{policy.id || "--"}</DescriptionItem>
+      <DescriptionItem label="策略ID">{policy.id}</DescriptionItem>
 
-      <DescriptionItem label="标题">{policy.title || "--"}</DescriptionItem>
+      <DescriptionItem label="标题">{policy.title}</DescriptionItem>
 
       <DescriptionItem label="范围类型">
         {toScopeLevelText(policy.scopeLevel)}
@@ -54,33 +54,22 @@ export function AccessPolicyBasicInfo({ policy }: AccessPolicyBasicInfoProps) {
         </div>
       </DescriptionItem>
 
-      <DescriptionItem label="显示顺序">
-        {policy.displayOrder ?? "--"}
-      </DescriptionItem>
+      <DescriptionItem label="显示顺序">{policy.displayOrder}</DescriptionItem>
 
       <DescriptionItem label="筛选参数">
         {policy.filters && policy.filters.length > 0 ? (
           <pre className="whitespace-pre-wrap text-sm">
             {JSON.stringify(policy.filters, null, 2)}
           </pre>
-        ) : (
-          "--"
-        )}
+        ) : null}
       </DescriptionItem>
 
-      <DescriptionItem label="描述">
-        {policy.discription || "--"}
-      </DescriptionItem>
+      <DescriptionItem label="描述">{policy.discription}</DescriptionItem>
 
       <DescriptionItem label="缩略图">
         {policy.thumbnail ? (
-          <FileThumbnail
-            fileUrl={policy.thumbnail}
-            className="w-30 h-30"
-          />
-        ) : (
-          "--"
-        )}
+          <FileThumbnail fileUrl={policy.thumbnail} className="w-30 h-30" />
+        ) : null}
       </DescriptionItem>
     </div>
   );

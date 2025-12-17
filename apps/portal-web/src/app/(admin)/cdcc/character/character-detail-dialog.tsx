@@ -11,7 +11,11 @@ import {
 import { BaseDialog } from "@/components/dialog";
 import { FileThumbnail } from "@/components/file-viewer";
 import { Badge } from "@/components/ui/badge";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { AccessPolicyListResult } from "@/features/access-policy";
 import { CharacterWithAccessPolicy } from "@/features/character";
 import { toGenderName } from "@/features/character/dto";
@@ -32,17 +36,17 @@ function CharacterDetailDialog({
   if (!character) return null;
 
   const chatTopics =
-    Array.isArray(character?.accessPolicy) &&
-    character?.accessPolicy?.filter(
-      (item: AccessPolicyListResult) => item.resourceType === "CHAT_TOPIC"
-    ) ||
+    (Array.isArray(character?.accessPolicy) &&
+      character?.accessPolicy?.filter(
+        (item: AccessPolicyListResult) => item.resourceType === "CHAT_TOPIC",
+      )) ||
     [];
 
   const voices =
-    Array.isArray(character?.accessPolicy) &&
-    character?.accessPolicy?.filter(
-      (item: AccessPolicyListResult) => item.resourceType === "VOICE"
-    ) ||
+    (Array.isArray(character?.accessPolicy) &&
+      character?.accessPolicy?.filter(
+        (item: AccessPolicyListResult) => item.resourceType === "VOICE",
+      )) ||
     [];
 
   return (
@@ -54,9 +58,7 @@ function CharacterDetailDialog({
       <Description>
         <DescriptionContent className="gap-7">
           <DescriptionItem label="角色名称">
-            <div className="break-all text-sm">
-              {character.name || "--"}
-            </div>
+            <div className="break-all text-sm">{character.name || "--"}</div>
           </DescriptionItem>
 
           <DescriptionItem label="角色 ID">
@@ -64,10 +66,13 @@ function CharacterDetailDialog({
               <div className="break-all text-sm">{character.id}</div>
               <Tooltip>
                 <TooltipTrigger asChild className="flex items-center">
-                  <Copy className="size-4 cursor-pointer text-primary" onClick={() => {
-                    copyToClipboard(character.id);
-                    toaster.success("ID已复制到剪贴板");
-                  }} />
+                  <Copy
+                    className="text-primary size-4 cursor-pointer"
+                    onClick={() => {
+                      copyToClipboard(character.id);
+                      toaster.success("ID已复制到剪贴板");
+                    }}
+                  />
                 </TooltipTrigger>
                 <TooltipContent>复制</TooltipContent>
               </Tooltip>
@@ -75,55 +80,57 @@ function CharacterDetailDialog({
           </DescriptionItem>
 
           <DescriptionItem label="角色头像">
-            {character.avatar && (<FileThumbnail fileUrl={character.avatar}/>)}
+            {character.avatar && <FileThumbnail fileUrl={character.avatar} />}
           </DescriptionItem>
 
           <DescriptionItem label="角色性别">
-            {character.gender && toGenderName(character.gender) || "--"}
+            {character.gender ? toGenderName(character.gender) : null}
           </DescriptionItem>
 
           <DescriptionItem label="角色标签">
             <div className="flex flex-wrap gap-2">
               {character?.tags?.length
                 ? character.tags.map((tag, index) => (
-                  <Badge
-                    key={`resource-${index + 1}`}
-                    style={{
-                      color: tag.color,
-                      backgroundColor: `${tag.color}1A`,
-                    }}
-                    className="flex h-6 items-center gap-1.5 rounded px-3 text-sm leading-tight"
-                  >
-                    {tag.name}
-                  </Badge>
-                ))
+                    <Badge
+                      key={`resource-${index + 1}`}
+                      style={{
+                        color: tag.color,
+                        backgroundColor: `${tag.color}1A`,
+                      }}
+                      className="flex h-6 items-center gap-1.5 rounded px-3 text-sm leading-tight"
+                    >
+                      {tag.name}
+                    </Badge>
+                  ))
                 : "--"}
             </div>
           </DescriptionItem>
 
           <DescriptionItem label="创作者名称">
-            {character.designer?.name || "--"}
+            {character.designer?.name}
           </DescriptionItem>
 
           <DescriptionItem label="动画作者名称">
-            {character.animator?.name || "--"}
+            {character.animator?.name}
           </DescriptionItem>
 
           <DescriptionItem label="已配置聊天主题">
             <div className="flex flex-wrap gap-2">
               {chatTopics.length > 0
                 ? chatTopics.map((tag, index) => (
-                  <Badge
-                    key={`resource-${index + 1}`}
-                    style={{
-                      color: tag?.chatTopic?.themeColor ?? "#8c8c8c",
-                      backgroundColor: tag?.chatTopic?.themeColor ? `${tag?.chatTopic?.themeColor}1A` : "#F5F5F5",
-                    }}
-                    className="flex h-6 items-center gap-1.5 rounded px-3 text-sm leading-tight"
-                  >
-                    {tag.title}
-                  </Badge>
-                ))
+                    <Badge
+                      key={`resource-${index + 1}`}
+                      style={{
+                        color: tag?.chatTopic?.themeColor ?? "#8c8c8c",
+                        backgroundColor: tag?.chatTopic?.themeColor
+                          ? `${tag?.chatTopic?.themeColor}1A`
+                          : "#F5F5F5",
+                      }}
+                      className="flex h-6 items-center gap-1.5 rounded px-3 text-sm leading-tight"
+                    >
+                      {tag.title}
+                    </Badge>
+                  ))
                 : "--"}
             </div>
           </DescriptionItem>
@@ -132,13 +139,13 @@ function CharacterDetailDialog({
             <div className="flex flex-wrap gap-2">
               {voices.length > 0
                 ? voices.map((tag, index) => (
-                  <Badge
-                    key={`resource-${index + 1}`}
-                    className="flex h-6 items-center gap-1.5 rounded px-3 text-sm leading-tight text-secondary-foreground bg-secondary "
-                  >
-                    {tag.title}
-                  </Badge>
-                ))
+                    <Badge
+                      key={`resource-${index + 1}`}
+                      className="text-secondary-foreground bg-secondary flex h-6 items-center gap-1.5 rounded px-3 text-sm leading-tight"
+                    >
+                      {tag.title}
+                    </Badge>
+                  ))
                 : "--"}
             </div>
           </DescriptionItem>

@@ -22,7 +22,7 @@ function ProductCard({
 
   return (
     <ContentCard>
-      <Description>
+      <Description truncate>
         <DescriptionTitle
           className="bg-card text-foreground/60 border-border mb-0 border-b px-5 py-4"
           title="商品信息"
@@ -30,26 +30,22 @@ function ProductCard({
         {productInfo ? (
           <DescriptionContent className="flex h-[600px] flex-col gap-6 p-5">
             <DescriptionItem label="制造商">
-              {device?.mfr?.mfrName || "--"}
+              {device?.mfr?.mfrName}
             </DescriptionItem>
             <DescriptionItem label="销售渠道">
-              {device?.seller?.sellerName || "--"}
+              {device?.seller?.sellerName}
             </DescriptionItem>
             <DescriptionItem label="系列/型号">
-              {device?.series?.seriesName || "--"}
+              {device?.series?.seriesName}
             </DescriptionItem>
-            <DescriptionItem label="SKU编码">
-              {device?.sku || "--"}
-            </DescriptionItem>
+            <DescriptionItem label="SKU编码">{device?.sku}</DescriptionItem>
             <DescriptionItem label="图片">
               {product?.picture ? (
                 <FileThumbnail
                   className="w-30 h-30"
                   fileUrl={product.picture}
                 />
-              ) : (
-                "--"
-              )}
+              ) : null}
             </DescriptionItem>
           </DescriptionContent>
         ) : (

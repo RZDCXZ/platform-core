@@ -15,19 +15,19 @@ function ResellerDetail({ reseller }: { reseller: Reseller }) {
         <Description>
           <DescriptionContent className="lg:grid-cols-1">
             <DescriptionItem key="1" label="经销商 ID:">
-              {reseller.id || "--"}
+              {reseller.id}
             </DescriptionItem>
             <DescriptionItem key="2" label="最近出库数量:">
-              {reseller.lastOutboundQty || "--"}
+              {reseller.lastOutboundQty}
             </DescriptionItem>
             <DescriptionItem key="3" label="最近出库时间:">
-              {ymdhms(reseller.lastOutboundAt ?? "--")}
+              {reseller.lastOutboundAt ? ymdhms(reseller.lastOutboundAt) : null}
             </DescriptionItem>
             <DescriptionItem key="4" label="总出库数量:">
-              {reseller.totalOutboundQty || "--"}
+              {reseller.totalOutboundQty}
             </DescriptionItem>
             <DescriptionItem key="5" label="描述:">
-              {reseller.description || "--"}
+              {reseller.description}
             </DescriptionItem>
           </DescriptionContent>
         </Description>

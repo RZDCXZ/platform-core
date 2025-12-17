@@ -38,7 +38,7 @@ export function AuthorInfoView({
     <Description>
       <DescriptionContent className="flex flex-col gap-6 p-5">
         <DescriptionItem key="1" label="创作者">
-          {designer?.name || "--"}
+          {designer?.name}
         </DescriptionItem>
         <DescriptionItem key="2" label="创作者头像">
           {designer?.avatar ? (
@@ -46,12 +46,10 @@ export function AuthorInfoView({
               fileUrl={designer.avatar}
               size="md"
             />
-          ) : (
-            "--"
-          )}
+          ) : null}
         </DescriptionItem>
         <DescriptionItem key="3" label="动画作者">
-          {animator?.name || "--"}
+          {animator?.name}
         </DescriptionItem>
         <DescriptionItem key="4" label="动画作者头像">
           {animator?.avatar ? (
@@ -59,9 +57,7 @@ export function AuthorInfoView({
               fileUrl={animator.avatar}
               size="md"
             />
-          ) : (
-            "--"
-          )}
+          ) : null}
         </DescriptionItem>
       </DescriptionContent>
     </Description>

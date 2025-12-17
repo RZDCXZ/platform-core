@@ -63,17 +63,15 @@ function ResellerDetailDialog({
           </DescriptionItem>
 
           <DescriptionItem label="最近出库数量">
-            {reseller.lastOutboundQty || "--"}
+            {reseller.lastOutboundQty}
           </DescriptionItem>
 
           <DescriptionItem label="最近出库时间">
-            <div className="text-sm">
-              {ymdhms(reseller.lastOutboundAt ?? "--")}
-            </div>
+            {reseller.lastOutboundAt ? ymdhms(reseller.lastOutboundAt) : null}
           </DescriptionItem>
 
           <DescriptionItem label="总出库数量">
-            {reseller.totalOutboundQty || "--"}
+            {reseller.totalOutboundQty}
           </DescriptionItem>
         </DescriptionContent>
       </Description>

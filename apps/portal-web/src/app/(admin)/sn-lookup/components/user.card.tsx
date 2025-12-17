@@ -30,13 +30,13 @@ function UserCard({
 
   // 添加辅助函数处理实名制状态显示
   const getVerificationStatus = () => {
-    if (!user?.identity) return "--";
+    if (!user?.identity) return null;
     return user.identity.verified ? "是" : "否";
   };
 
   return (
     <ContentCard>
-      <Description>
+      <Description truncate>
         <DescriptionTitle
           className="bg-card text-foreground/60 border-border mb-0 border-b px-5 py-4"
           title="用户信息"
@@ -49,7 +49,7 @@ function UserCard({
                     unit: "day",
                     length: 30,
                   })
-                : "--"}
+                : null}
             </DescriptionItem>
             <DescriptionItem label="手机号">
               {user?.phone ? (
@@ -80,16 +80,12 @@ function UserCard({
                     })}
                   </span>
                 )
-              ) : (
-                <span>--</span>
-              )}
+              ) : null}
             </DescriptionItem>
             <DescriptionItem label="虚拟设备总数">
-              {virtualDeviceCount ?? "--"}
+              {virtualDeviceCount}
             </DescriptionItem>
-            <DescriptionItem label="设备总数">
-              {gearCount ?? "--"}
-            </DescriptionItem>
+            <DescriptionItem label="设备总数">{gearCount}</DescriptionItem>
             <DescriptionItem label="GTM标签">
               {membership?.gtmLabels && membership.gtmLabels.length > 0 ? (
                 <div className="flex flex-wrap gap-2">
@@ -103,14 +99,12 @@ function UserCard({
                     </Badge>
                   ))}
                 </div>
-              ) : (
-                "--"
-              )}
+              ) : null}
             </DescriptionItem>
             <DescriptionItem label="会员有效期">
               {membership?.expireAt
                 ? formatTime(membership.expireAt, "YYYY-MM-DD HH:mm:ss")
-                : "--"}
+                : null}
             </DescriptionItem>
             <DescriptionItem label="注册 IP">
               {user?.registerIp ? (
@@ -124,14 +118,12 @@ function UserCard({
                 >
                   {user.registerIp}
                 </span>
-              ) : (
-                "--"
-              )}
+              ) : null}
             </DescriptionItem>
             <DescriptionItem label="实名制">
               {getVerificationStatus()}
             </DescriptionItem>
-            <DescriptionItem label="用户ID">{user?.id ?? "--"}</DescriptionItem>
+            <DescriptionItem label="用户ID">{user?.id}</DescriptionItem>
           </DescriptionContent>
         ) : (
           <div className="text-foreground/60 gap-4.5 min-h-50 flex flex-col items-center justify-center">

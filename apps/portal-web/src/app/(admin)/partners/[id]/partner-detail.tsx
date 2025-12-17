@@ -23,7 +23,7 @@ function PartnerDetail({ partner }: { partner: Partner }) {
             label="名称"
             className="text-sm"
           >
-            {partner.name || "--"}
+            {partner.name}
           </DescriptionItem>
           <DescriptionItem
             data-cy="partner-login-ns-key"
@@ -31,7 +31,7 @@ function PartnerDetail({ partner }: { partner: Partner }) {
             label="登录命名空间"
             className="text-sm"
           >
-            {partner.loginNsKey || "--"}
+            {partner.loginNsKey}
           </DescriptionItem>
           <DescriptionItem
             data-cy="partner-login-email-domain"
@@ -39,7 +39,7 @@ function PartnerDetail({ partner }: { partner: Partner }) {
             label="登录邮箱域"
             className="col-span-2 text-sm"
           >
-            {partner.loginEmailDomain || "--"}
+            {partner.loginEmailDomain}
           </DescriptionItem>
           <DescriptionItem
             data-cy="partner-roles"
@@ -111,7 +111,7 @@ function PartnerDetail({ partner }: { partner: Partner }) {
             label="企业全称"
             className="text-sm"
           >
-            {partner.fullName || "--"}
+            {partner.fullName}
           </DescriptionItem>
           <DescriptionItem
             data-cy="partner-usci-code"
@@ -119,7 +119,7 @@ function PartnerDetail({ partner }: { partner: Partner }) {
             label="统一社会信用代码"
             className="text-sm"
           >
-            {partner.usciCode || "--"}
+            {partner.usciCode}
           </DescriptionItem>
           <DescriptionItem
             data-cy="partner-contact-name"
@@ -127,7 +127,7 @@ function PartnerDetail({ partner }: { partner: Partner }) {
             label="企业联系人"
             className="text-sm"
           >
-            {partner.contactName || "--"}
+            {partner.contactName}
           </DescriptionItem>
           <DescriptionItem
             data-cy="partner-contact-num"
@@ -155,7 +155,11 @@ function PartnerDetail({ partner }: { partner: Partner }) {
             className="text-sm"
           >
             {partner.licensePic ? (
-              <FileThumbnail fileUrl={partner.licensePic} className="w-[246px] h-[174px]" rounded="lg" />
+              <FileThumbnail
+                fileUrl={partner.licensePic}
+                className="h-[174px] w-[246px]"
+                rounded="lg"
+              />
             ) : (
               <span className="text-foreground text-sm">暂无</span>
             )}
