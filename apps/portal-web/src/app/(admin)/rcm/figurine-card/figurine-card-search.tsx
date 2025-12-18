@@ -20,7 +20,7 @@ export function FigurineCardSearchBar() {
           control={filterForm.control}
           id="code"
           name="code"
-          placeholder="请输入"
+          placeholder="请输入，以FIG开头"
           allowClear
           classNames={searchFormInputClassName}
         />
@@ -108,4 +108,3 @@ export function FigurineCardSearchBar() {
     />
   );
 }
-

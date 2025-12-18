@@ -23,7 +23,7 @@ export function GiftCardSearchForm() {
           control={filterForm.control}
           id="code"
           name="code"
-          placeholder="请输入"
+          placeholder="请输入，以GIC开头"
           allowClear
           classNames={searchFormInputClassName}
         />

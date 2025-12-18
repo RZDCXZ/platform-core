@@ -21,7 +21,7 @@ export function DeviceGiftCardSearchForm() {
           control={filterForm.control}
           id="code"
           name="code"
-          placeholder="请输入"
+          placeholder="请输入，以DGC开头"
           allowClear
           classNames={searchFormInputClassName}
         />
@@ -111,4 +111,3 @@ export function DeviceGiftCardSearchForm() {
     />
   );
 }
-
