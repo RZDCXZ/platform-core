@@ -12,6 +12,11 @@ export const dlmPermissions = {
     create: "dlm:production:create",
     download: "dlm:production:download",
   },
+  deviceMfr: {
+    view: "dlm:deviceMfr:view",
+    create: "dlm:deviceMfr:create",
+    edit: "dlm:deviceMfr:edit",
+  },
 };
 
 export const dlmPermissionRoles = {
@@ -33,6 +38,13 @@ export const dlmPermissionRoles = {
     "pt:hvv.dlm:admin",
     "pt:hvv.dlm:editor",
   ],
+  [dlmPermissions.deviceMfr.view]: [
+    "pt:hvv.dlm:admin",
+    "pt:hvv.dlm:editor",
+    "pt:hvv.dlm:viewer",
+  ],
+  [dlmPermissions.deviceMfr.create]: ["pt:hvv.dlm:admin"],
+  [dlmPermissions.deviceMfr.edit]: ["pt:hvv.dlm:admin", "pt:hvv.dlm:editor"],
 };
 
 export const dlmRoutes = {
@@ -50,6 +62,12 @@ export const dlmRoutes = {
     index: {
       path: "/dlm/production",
       permissions: [dlmPermissions.production.view],
+    },
+  },
+  deviceMfr: {
+    index: {
+      path: "/dlm/device-mfr",
+      permissions: [dlmPermissions.deviceMfr.view],
     },
   },
 };
