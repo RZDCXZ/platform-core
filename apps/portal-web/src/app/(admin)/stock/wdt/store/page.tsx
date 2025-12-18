@@ -31,6 +31,16 @@ export default async function WdtStorePage() {
     label: item.name,
   }));
 
+  // 获取有 resource policy 的经销商 ID 列表
+  const resellerIdsWithPolicy = new Set(
+    resellersResp.data?.result.map((item) => item.id) || []
+  );
+
+  // 过滤店铺列表，只保留属于有 resource policy 的经销商的店铺
+  const filteredStoreList = storeList.filter((store) =>
+    resellerIdsWithPolicy.has(store.reseller)
+  );
+
   return (
     <PageContainer
       breadCrumbItems={[
@@ -52,7 +62,7 @@ export default async function WdtStorePage() {
         <StoreProvider
           id={id}
           resellers={resellers ?? []}
-          storeList={storeList}
+          storeList={filteredStoreList}
         >
           <StoreTable />
         </StoreProvider>
