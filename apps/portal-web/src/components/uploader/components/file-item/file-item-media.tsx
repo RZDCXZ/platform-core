@@ -10,6 +10,7 @@ import React from "react";
 
 import { FileThumbnail } from "@/components/file-viewer";
 import type { CustomButtonConfig } from "@/components/file-viewer";
+import { TextTruncate } from "@/components/text-truncate";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -80,6 +81,7 @@ const getFileItemMediaClasses = (
     borderStyle,
     borderRadius,
     background,
+    errorClassName,
   } = config;
 
   // 大小样式 - 自定义尺寸优先
@@ -118,6 +120,7 @@ const getFileItemMediaClasses = (
           ...(height && { height })
         }
       : undefined,
+    errorClassName,
   };
 };
 
@@ -290,11 +293,12 @@ export const FileItemMedia: React.FC<FileItemMediaProps> = ({
     status,
     url,
     file,
-    type = ""
+    type = "",
+    error
   } = fileInfo;
 
   // 获取样式类名
-  const { containerClasses, cardClasses, customStyle } =
+  const { containerClasses, cardClasses, customStyle, errorClassName } =
     getFileItemMediaClasses(
       fileItemMediaConfig,
       layoutAvatarStyle ?? false
@@ -335,51 +339,60 @@ export const FileItemMedia: React.FC<FileItemMediaProps> = ({
   }
 
   return (
-    <div className={containerClasses} style={customStyle}>
-      {/* 主容器 */}
-      <div className={cn(
-        cardClasses,
-        status === FileUploadStatus.SUCCESS &&
-          "border-solid border-muted-foreground/20",
-        status === FileUploadStatus.ERROR &&
-          "border-red-300 bg-red-50 dark:border-red-700 dark:bg-red-950/20",
-        status === FileUploadStatus.UPLOADING &&
-          "border-blue-300 bg-blue-50 dark:border-blue-700 dark:bg-blue-950/20",
-        (status === FileUploadStatus.PROCESSING ||
-         status === FileUploadStatus.UPLOADED_PENDING_PROCESS) &&
-          "border-orange-300 bg-orange-50 dark:border-orange-700 dark:bg-orange-950/20"
-      )}>
-        <div className="relative w-full h-full">
-          {/* 上传进度遮罩 - 在缩略图之上显示 */}
-          {status === FileUploadStatus.UPLOADING && (
-            <div className="absolute inset-0 z-30">
-              <UploadProgressOverlay progress={progress} />
-            </div>
-          )}
+    <div className="flex flex-col gap-1">
+      <div className={containerClasses} style={customStyle}>
+        {/* 主容器 */}
+        <div className={cn(
+          cardClasses,
+          status === FileUploadStatus.SUCCESS &&
+            "border-solid border-muted-foreground/20",
+          status === FileUploadStatus.ERROR &&
+            "border-red-300 bg-red-50 dark:border-red-700 dark:bg-red-950/20",
+          status === FileUploadStatus.UPLOADING &&
+            "border-blue-300 bg-blue-50 dark:border-blue-700 dark:bg-blue-950/20",
+          (status === FileUploadStatus.PROCESSING ||
+           status === FileUploadStatus.UPLOADED_PENDING_PROCESS) &&
+            "border-orange-300 bg-orange-50 dark:border-orange-700 dark:bg-orange-950/20"
+        )}>
+          <div className="relative w-full h-full">
+            {/* 上传进度遮罩 - 在缩略图之上显示 */}
+            {status === FileUploadStatus.UPLOADING && (
+              <div className="absolute inset-0 z-30">
+                <UploadProgressOverlay progress={progress} />
+              </div>
+            )}
 
-          {/* 处理进度遮罩 - 显示文件处理进度 */}
-          {(status === FileUploadStatus.PROCESSING ||
-            status === FileUploadStatus.UPLOADED_PENDING_PROCESS) && (
-            <div className="absolute inset-0 z-30">
-              <ProcessingProgressOverlay />
-            </div>
-          )}
+            {/* 处理进度遮罩 - 显示文件处理进度 */}
+            {(status === FileUploadStatus.PROCESSING ||
+              status === FileUploadStatus.UPLOADED_PENDING_PROCESS) && (
+              <div className="absolute inset-0 z-30">
+                <ProcessingProgressOverlay />
+              </div>
+            )}
 
-          {/* 使用 FileThumbnail，使用其内置的按钮系统 */}
-          <FileThumbnail
-            name={name}
-            type={type}
-            fileUrl={file || url || ""}
-            size={undefined} // 使用容器的完整尺寸
-            rounded={layoutAvatarStyle ? "full" : fileItemMediaConfig.borderRadius}
-            objectFit="cover"
-            // enablePreview={!readonly}
-            buttons={customButtons}
-            className="w-full h-full"
-          />
+            {/* 使用 FileThumbnail，使用其内置的按钮系统 */}
+            <FileThumbnail
+              name={name}
+              type={type}
+              fileUrl={file || url || ""}
+              size={undefined} // 使用容器的完整尺寸
+              rounded={layoutAvatarStyle ? "full" : fileItemMediaConfig.borderRadius}
+              objectFit="cover"
+              // enablePreview={!readonly}
+              buttons={customButtons}
+              className="w-full h-full"
+            />
+          </div>
         </div>
       </div>
+
+      {/* 错误信息显示 */}
+      {status === FileUploadStatus.ERROR && error && (
+        <TextTruncate
+          className={cn("text-destructive break-all text-sm", errorClassName)}
+          text={error}
+        ></TextTruncate>
+      )}
     </div>
   );
 };
-

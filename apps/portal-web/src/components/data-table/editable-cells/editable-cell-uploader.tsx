@@ -110,7 +110,7 @@ export function EditableCellUploader({
       />
 
       {error ? (
-        <div className="text-error absolute bottom-[-10px] whitespace-nowrap text-sm">
+        <div className="text-error relative bottom-[-10px] whitespace-nowrap text-sm">
           {error}
         </div>
       ) : null}

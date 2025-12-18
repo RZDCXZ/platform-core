@@ -112,6 +112,7 @@ export const DEFAULT_FILE_ITEM_MEDIA_CONFIG: Required<
   borderRadius: "lg" as const,
   background: "gray" as const,
   className: "",
+  errorClassName: "",
 };
 
 /**

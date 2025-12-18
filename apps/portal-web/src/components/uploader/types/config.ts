@@ -195,6 +195,8 @@ export interface FileItemMediaConfig {
   background?: "muted" | "transparent" | "white" | "gray";
   /** 自定义类名 */
   className?: string;
+  /** 错误信息容器自定义类名 */
+  errorClassName?: string;
 }
 
 /**
