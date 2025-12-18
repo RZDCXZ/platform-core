@@ -122,7 +122,12 @@ export const settings = env({
     enabled: false,
     useCache: true,
     cacheKeys: {
-      character: "ACP:CHARACTER:", // 权限缓存键前缀
+      character: "ACP:CHARACTER:", // CHARACTER scope 权限缓存键前缀
+      deviceSeriesCode: "ACP:DEVICE_SERIES_CODE:", // DEVICE_SERIES_CODE scope 权限缓存键前缀
+      userScope: "ACP:USER_SCOPE:", // USER_SCOPE scope 权限缓存键前缀
+      user: "ACP:USER:", // USER scope 权限缓存键前缀
+      virtualDevice: "ACP:VIRTUAL_DEVICE:", // VIRTUAL_DEVICE scope 权限缓存键前缀
+      device: "ACP:DEVICE:", // DEVICE scope 权限缓存键前缀
       playlistAlbum: "PLAYLIST_ALBUM:", // 播放列表专辑缓存键前缀
     }
   }

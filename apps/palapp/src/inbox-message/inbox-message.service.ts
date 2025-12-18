@@ -31,7 +31,7 @@ export class InboxMessageService {
             status === InboxStatus.READ
               ? ["READ"]
               : status === InboxStatus.UNREAD
-                ? ["UNREAD"]
+                ? ["DELIVERED"]
                 : undefined,
         }),
         ...(_sort && { _sort: _sort }),

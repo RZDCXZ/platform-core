@@ -49,26 +49,52 @@ export class AccessPolicyScheduleService {
       ResourceType.VOICE,
     ];
 
-    // 只为 CHARACTER scope level 的删除策略删除缓存
-    const characterScopePolicies = deletedPolicies.filter(
-      (policy) =>
-        policy.scopeLevel === ScopeLevel.CHARACTER &&
-        supportedResourceTypes.includes(policy.resourceType as ResourceType),
+    // 筛选支持的资源类型
+    const supportedPolicies = deletedPolicies.filter((policy) =>
+      supportedResourceTypes.includes(policy.resourceType as ResourceType),
     );
 
-    // 按 scope 分组，因为同一个 scope 的所有策略共享一个缓存键
-    const scopeGroups = characterScopePolicies.reduce((acc, policy) => {
-      if (!acc[policy.scope]) {
-        acc[policy.scope] = [];
+    // 按 scopeLevel 和 scope 分组
+    const scopeGroups = supportedPolicies.reduce((acc, policy) => {
+      const key = `${policy.scopeLevel}:${policy.scope}`;
+      if (!acc[key]) {
+        acc[key] = {
+          scopeLevel: policy.scopeLevel,
+          scope: policy.scope,
+        };
       }
-      acc[policy.scope].push(policy);
       return acc;
-    }, {} as Record<string, typeof characterScopePolicies>);
+    }, {} as Record<string, { scopeLevel: string; scope: string }>);
 
-    // 为每个 scope 删除缓存
-    for (const scope of Object.keys(scopeGroups)) {
-      const cacheKey = `${settings.accessPolicyCache.cacheKeys.character}${scope}`;
-      await this.redisClient.del(cacheKey);
+    // 为每个 scopeLevel + scope 组合删除缓存
+    for (const { scopeLevel, scope } of Object.values(scopeGroups)) {
+      let cacheKeyPrefix: string | undefined;
+
+      switch (scopeLevel) {
+        case ScopeLevel.CHARACTER:
+          cacheKeyPrefix = settings.accessPolicyCache.cacheKeys.character;
+          break;
+        case ScopeLevel.DEVICE_SERIES_CODE:
+          cacheKeyPrefix = settings.accessPolicyCache.cacheKeys.deviceSeriesCode;
+          break;
+        case ScopeLevel.USER_SCOPE:
+          cacheKeyPrefix = settings.accessPolicyCache.cacheKeys.userScope;
+          break;
+        case ScopeLevel.USER:
+          cacheKeyPrefix = settings.accessPolicyCache.cacheKeys.user;
+          break;
+        case ScopeLevel.VIRTUAL_DEVICE:
+          cacheKeyPrefix = settings.accessPolicyCache.cacheKeys.virtualDevice;
+          break;
+        case ScopeLevel.DEVICE:
+          cacheKeyPrefix = settings.accessPolicyCache.cacheKeys.device;
+          break;
+      }
+
+      if (cacheKeyPrefix) {
+        const cacheKey = `${cacheKeyPrefix}${scope}`;
+        await this.redisClient.del(cacheKey);
+      }
     }
   }
 

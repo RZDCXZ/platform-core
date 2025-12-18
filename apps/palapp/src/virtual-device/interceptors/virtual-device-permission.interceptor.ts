@@ -16,6 +16,7 @@ import { Observable } from "rxjs";
 import { switchMap } from "rxjs/operators";
 
 import { settings } from "src/config";
+import { SerialNumber } from "src/device";
 
 import {
   METADATA_KEY_VIRTUAL_DEVICE_PERMISSION_CHECK,
@@ -27,12 +28,53 @@ import {
  * 专门针对 PalAppVirtualDevice 实体的权限字段检查
  */
 interface VirtualDeviceForPermissionCheck {
+  id?: string;
   characterId?: string;
+  deviceSn?: string;
+  gearId?: string;
   voiceId?: string;
   podcastId?: string;
   chatTopicId?: string;
   playlistId?: string;
 }
+
+/**
+ * 资源检查项
+ */
+interface ResourceCheck {
+  resource: string;
+  fieldName: keyof VirtualDeviceForPermissionCheck;
+}
+
+/**
+ * 权限 Scope 类型
+ */
+interface PermissionScope {
+  type: "CHARACTER" | "DEVICE_SERIES_CODE" | "USER_SCOPE" | "USER" | "VIRTUAL_DEVICE" | "DEVICE";
+  value: string;
+}
+
+/**
+ * Scope 类型常量
+ */
+const SCOPE_TYPE = {
+  CHARACTER: "CHARACTER",
+  DEVICE_SERIES_CODE: "DEVICE_SERIES_CODE",
+  USER_SCOPE: "USER_SCOPE",
+  USER: "USER",
+  VIRTUAL_DEVICE: "VIRTUAL_DEVICE",
+  DEVICE: "DEVICE",
+} as const;
+
+/**
+ * 资源类型枚举
+ */
+const RESOURCE_TYPE = {
+  VOICE: "VOICE",
+  PODCAST: "PODCAST",
+  CHAT_TOPIC: "CHAT_TOPIC",
+  ALBUM: "ALBUM",
+} as const;
 
 @Injectable()
 export class VirtualDevicePermissionInterceptor implements NestInterceptor {
@@ -55,6 +97,12 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
       return next.handle();
     }
 
+    // 从请求上下文获取 userScope 和 userId
+    const request = context.switchToHttp().getRequest();
+    const userNs = get(request, "user.ns") as string | undefined;
+    const userScope = userNs ? userNs.split("/")[0] : undefined;
+    const userId = get(request, "user.subject") as string | undefined;
+
     return next.handle().pipe(
       switchMap(async (data) => {
         if (!data) {
@@ -65,9 +113,9 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
 
         // 处理多个数据路径的情况
         if (Array.isArray(dataPath)) {
-          return await this.processMultiplePaths(data, dataPath);
+          return await this.processMultiplePaths(data, dataPath, userScope, userId);
         } else {
-          return await this.processSinglePath(data, dataPath);
+          return await this.processSinglePath(data, dataPath, userScope, userId);
         }
       }),
     );
@@ -76,7 +124,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
   /**
    * 处理单个数据路径的权限检查
    */
-  private async processSinglePath(data: any, dataPath?: string): Promise<any> {
+  private async processSinglePath(data: any, dataPath?: string, userScope?: string, userId?: string): Promise<any> {
     // 根据 dataPath 获取需要检查的数据
     const targetData = dataPath ? get(data, dataPath) : data;
 
@@ -87,10 +135,10 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
     // 检查目标数据类型并应用相应的权限检查
     let checkedData;
     if (this.isPalAppVirtualDevice(targetData)) {
-      checkedData = await this.checkVirtualDevicePermissions(targetData);
+      checkedData = await this.checkVirtualDevicePermissions(targetData, userScope, userId);
     } else if (Array.isArray(targetData) && targetData.length > 0) {
       // 始终使用批量优化检查
-      checkedData = await this.checkVirtualDevicePermissionsBatch(targetData);
+      checkedData = await this.checkVirtualDevicePermissionsBatch(targetData, userScope, userId);
     } else {
       // 数据类型不匹配，直接返回
       return data;
@@ -109,10 +157,15 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
   /**
    * 处理多个数据路径的权限检查
    */
-  private async processMultiplePaths(data: any, dataPaths: string[]): Promise<any> {
+  private async processMultiplePaths(
+    data: any,
+    dataPaths: string[],
+    userScope?: string,
+    userId?: string
+  ): Promise<any> {
     // 如果根数据就是数组，需要对数组中的每个元素应用路径检查
     if (Array.isArray(data)) {
-      return this.processArrayData(data, dataPaths);
+      return this.processArrayData(data, dataPaths, userScope, userId);
     }
 
     // 否则按原逻辑处理：每个路径指向根对象的不同属性
@@ -122,7 +175,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
       const targetData = get(result, path);
       if (!targetData) continue;
 
-      const checkedData = await this.processTargetData(targetData);
+      const checkedData = await this.processTargetData(targetData, userScope, userId);
       if (checkedData !== targetData) {
         set(result, path, checkedData);
       }
@@ -134,7 +187,12 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
   /**
    * 处理数组数据的权限检查
    */
-  private async processArrayData(data: any[], dataPaths: string[]): Promise<any[]> {
+  private async processArrayData(
+    data: any[],
+    dataPaths: string[],
+    userScope?: string,
+    userId?: string
+  ): Promise<any[]> {
     const result = [...data];
 
     // 收集所有需要检查的虚拟设备对象
@@ -159,20 +217,20 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
     }
 
     // 批量处理权限检查
-    await this.batchProcessPermissions(result, virtualDeviceItems);
+    await this.batchProcessPermissions(result, virtualDeviceItems, userScope, userId);
     return result;
   }
 
   /**
    * 处理单个目标数据
    */
-  private async processTargetData(targetData: any): Promise<any> {
+  private async processTargetData(targetData: any, userScope?: string, userId?: string): Promise<any> {
     if (this.isPalAppVirtualDevice(targetData)) {
-      return this.checkVirtualDevicePermissions(targetData);
+      return this.checkVirtualDevicePermissions(targetData, userScope, userId);
     }
 
     if (Array.isArray(targetData) && targetData.length > 0) {
-      return this.checkVirtualDevicePermissionsBatch(targetData);
+      return this.checkVirtualDevicePermissionsBatch(targetData, userScope, userId);
     }
 
     return targetData;
@@ -187,43 +245,15 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
       arrayIndex: number;
       path: string;
       virtualDevice: VirtualDeviceForPermissionCheck;
-    }>
+    }>,
+    userScope?: string,
+    userId?: string
   ): Promise<void> {
-    // 按角色分组
-    const characterGroups = this.groupByCharacter(virtualDeviceItems);
-
     // 批量获取播放列表信息
     const playlistMap = await this.batchGetPlaylistAlbums(virtualDeviceItems);
 
-    // 为每个角色批量检查权限
-    for (const [characterId, items] of characterGroups) {
-      await this.checkPermissionsForCharacter(characterId, items, playlistMap, result);
-    }
-  }
-
-  /**
-   * 按角色分组虚拟设备
-   */
-  private groupByCharacter(
-    virtualDeviceItems: Array<{
-      arrayIndex: number;
-      path: string;
-      virtualDevice: VirtualDeviceForPermissionCheck;
-    }>
-  ): Map<string, typeof virtualDeviceItems> {
-    const groups = new Map<string, typeof virtualDeviceItems>();
-
-    virtualDeviceItems.forEach((item) => {
-      const { virtualDevice } = item;
-      if (!virtualDevice.characterId) return;
-
-      if (!groups.has(virtualDevice.characterId)) {
-        groups.set(virtualDevice.characterId, []);
-      }
-      groups.get(virtualDevice.characterId)!.push(item);
-    });
-
-    return groups;
+    // 直接批量检查所有设备的权限（不再按角色分组）
+    await this.checkPermissionsForDeviceGroup(virtualDeviceItems, playlistMap, result, userScope, userId);
   }
 
   /**
@@ -247,32 +277,57 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
   }
 
   /**
-   * 为特定角色检查权限
+   * 为一组虚拟设备检查权限
    */
-  private async checkPermissionsForCharacter(
-    characterId: string,
+  private async checkPermissionsForDeviceGroup(
     items: Array<{
       arrayIndex: number;
       path: string;
       virtualDevice: VirtualDeviceForPermissionCheck;
     }>,
     playlistMap: Map<string, string>,
-    result: any[]
+    result: any[],
+    userScope?: string,
+    userId?: string
   ): Promise<void> {
-    // 收集需要检查的资源
-    const resources = new Set<string>();
+    // 收集所有需要检查的资源和对应的虚拟设备
+    const allResources = new Set<string>();
     const resourceToItems = new Map<string, Array<{ arrayIndex: number; path: string; fieldName: string }>>();
 
+    // 收集所有虚拟设备的 scopes
+    const allScopes: PermissionScope[] = [];
+    const scopeSet = new Set<string>(); // 用于去重
+
     items.forEach(({ arrayIndex, path, virtualDevice }) => {
-      this.collectResourcesForDevice(virtualDevice, playlistMap, resources, resourceToItems, arrayIndex, path);
+      // 提取 scopes（包含 userScope 和 userId）
+      const scopes = this.extractPermissionScopes(virtualDevice, userScope, userId);
+      scopes.forEach(scope => {
+        const scopeKey = `${scope.type}:${scope.value}`;
+        if (!scopeSet.has(scopeKey)) {
+          scopeSet.add(scopeKey);
+          allScopes.push(scope);
+        }
+      });
+
+      // 收集资源
+      this.collectResourcesForDevice(
+        virtualDevice,
+        playlistMap,
+        allResources,
+        resourceToItems,
+        arrayIndex,
+        path
+      );
     });
 
-    if (resources.size === 0) return;
+    if (allResources.size === 0 || allScopes.length === 0) {
+      return;
+    }
 
-    // 批量查询权限
-    const allowedResources = await this.getAllowedResourcesForCharacter(
-      characterId,
-      Array.from(resources)
+    // 批量查询权限（支持多个 scope）
+    const allowedResources = await this.getAllowedResourcesForScopes(
+      allScopes,
+      Array.from(allResources)
     );
 
     // 应用权限检查结果
@@ -286,6 +341,112 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
   }
 
   /**
+   * 从虚拟设备和用户上下文中提取所有可能的权限 Scope
+   * 按优先级返回：CHARACTER > DEVICE_SERIES_CODE > USER_SCOPE
+   */
+  private extractPermissionScopes(
+    virtualDevice: VirtualDeviceForPermissionCheck,
+    userScope?: string,
+    userId?: string
+  ): PermissionScope[] {
+    const scopes: PermissionScope[] = [];
+
+    // 1. CHARACTER scope
+    if (virtualDevice.characterId) {
+      scopes.push({
+        type: SCOPE_TYPE.CHARACTER,
+        value: virtualDevice.characterId,
+      });
+    }
+
+    // 2. DEVICE_SERIES_CODE scope
+    if (virtualDevice.deviceSn) {
+      try {
+        const { model } = SerialNumber.decodeSn(virtualDevice.deviceSn);
+        scopes.push({
+          type: SCOPE_TYPE.DEVICE_SERIES_CODE,
+          value: model.toString(),
+        });
+      } catch (error) {
+        console.warn(`解析设备序列号失败: ${virtualDevice.deviceSn}`, error);
+      }
+    }
+
+    // 3. USER_SCOPE scope (从用户 token 中获取 namespace)
+    if (userScope) {
+      scopes.push({
+        type: SCOPE_TYPE.USER_SCOPE,
+        value: userScope,
+      });
+    }
+
+    // 4. USER scope (从用户 token 中获取用户 ID)
+    if (userId) {
+      scopes.push({
+        type: SCOPE_TYPE.USER,
+        value: userId,
+      });
+    }
+
+    // 5. VIRTUAL_DEVICE scope (基于虚拟设备 ID)
+    if (virtualDevice.id) {
+      scopes.push({
+        type: SCOPE_TYPE.VIRTUAL_DEVICE,
+        value: virtualDevice.id,
+      });
+    }
+
+    // 6. DEVICE scope (基于设备 gearId，绑定设备后可用)
+    if (virtualDevice.gearId) {
+      scopes.push({
+        type: SCOPE_TYPE.DEVICE,
+        value: virtualDevice.gearId,
+      });
+    }
+
+    return scopes;
+  }
+
+  /**
+   * 统一收集虚拟设备的资源检查项
+   * 将所有资源类型的收集逻辑集中在此方法
+   */
+  private collectResourceChecks(
+    virtualDevice: VirtualDeviceForPermissionCheck,
+    playlistMap: Map<string, string>
+  ): ResourceCheck[] {
+    const resourceChecks: ResourceCheck[] = [];
+
+    if (virtualDevice.voiceId) {
+      resourceChecks.push({
+        resource: `${RESOURCE_TYPE.VOICE}:${virtualDevice.voiceId}`,
+        fieldName: "voiceId"
+      });
+    }
+    if (virtualDevice.podcastId) {
+      resourceChecks.push({
+        resource: `${RESOURCE_TYPE.PODCAST}:${virtualDevice.podcastId}`,
+        fieldName: "podcastId"
+      });
+    }
+    if (virtualDevice.chatTopicId) {
+      resourceChecks.push({
+        resource: `${RESOURCE_TYPE.CHAT_TOPIC}:${virtualDevice.chatTopicId}`,
+        fieldName: "chatTopicId"
+      });
+    }
+    if (virtualDevice.playlistId && playlistMap.has(virtualDevice.playlistId)) {
+      const albumId = playlistMap.get(virtualDevice.playlistId)!;
+      resourceChecks.push({
+        resource: `${RESOURCE_TYPE.ALBUM}:${albumId}`,
+        fieldName: "playlistId"
+      });
+    }
+
+    return resourceChecks;
+  }
+
+  /**
    * 为单个虚拟设备收集需要检查的资源
    */
   private collectResourcesForDevice(
@@ -296,22 +457,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
     arrayIndex: number,
     path: string
   ): void {
-    const resourceChecks: Array<{ resource: string; fieldName: string }> = [];
-
-    // 添加直接资源检查项
-    if (virtualDevice.voiceId) {
-      resourceChecks.push({ resource: `VOICE:${virtualDevice.voiceId}`, fieldName: "voiceId" });
-    }
-    if (virtualDevice.podcastId) {
-      resourceChecks.push({ resource: `PODCAST:${virtualDevice.podcastId}`, fieldName: "podcastId" });
-    }
-    if (virtualDevice.chatTopicId) {
-      resourceChecks.push({ resource: `CHAT_TOPIC:${virtualDevice.chatTopicId}`, fieldName: "chatTopicId" });
-    }
-    if (virtualDevice.playlistId && playlistMap.has(virtualDevice.playlistId)) {
-      const albumId = playlistMap.get(virtualDevice.playlistId)!;
-      resourceChecks.push({ resource: `ALBUM:${albumId}`, fieldName: "playlistId" });
-    }
+    const resourceChecks = this.collectResourceChecks(virtualDevice, playlistMap);
 
     // 添加到资源集合
     resourceChecks.forEach(({ resource, fieldName }) => {
@@ -324,41 +470,112 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
   }
 
   /**
-   * 获取角色的允许访问资源集合
-   * 优化版本：改进缓存处理、错误处理和性能
+   * 获取多个 Scope 的允许访问资源集合
+   * 对于每个 resource，只要有一个 scope 允许访问即可
    */
-  private async getAllowedResourcesForCharacter(
-    characterId: string,
+  private async getAllowedResourcesForScopes(
+    scopes: PermissionScope[],
     resources: string[]
   ): Promise<Set<string>> {
-    if (!characterId || resources.length === 0) {
+    if (scopes.length === 0 || resources.length === 0) {
       return new Set();
     }
 
-    const cacheKey = `${settings.virtualDeviceCheck.cacheKeys.character}${characterId}`;
+    console.warn("检查 Scopes 的资源权限:", { scopes, resources });
+
+    // 首先获取所有 scope 的权限数据
+    const scopePermissions = await Promise.all(
+      scopes.map(async (scope) => {
+        try {
+          const scopeAllowedResources = await this.getAllowedResourcesForScope(scope, resources);
+          console.warn(`Scope ${scope.type}:${scope.value} 的允许资源:`, Array.from(scopeAllowedResources));
+          return scopeAllowedResources;
+        } catch (error) {
+          console.error(`获取 Scope ${scope.type}:${scope.value} 的访问权限失败:`, error);
+          return new Set<string>();
+        }
+      })
+    );
+
+    // 如果只有一个 scope，直接返回其权限
+    if (scopePermissions.length === 1) {
+      return scopePermissions[0];
+    }
+
+    // 对每个 resource，只要有任意一个 scope 允许访问即可
+    const allowedResources = new Set<string>();
+    for (const resource of resources) {
+      for (const scopePermission of scopePermissions) {
+        if (scopePermission.has(resource)) {
+          allowedResources.add(resource);
+          break; // 找到一个允许的 scope 即可，继续检查下一个 resource
+        }
+      }
+    }
+
+    return allowedResources;
+  }
+
+  /**
+   * 获取单个 Scope 的允许访问资源集合
+   */
+  // 缓存 key 前缀映射，避免重复 switch 计算
+  private readonly cacheKeyPrefixMap = {
+    [SCOPE_TYPE.CHARACTER]: settings.virtualDeviceCheck.cacheKeys.character,
+    [SCOPE_TYPE.DEVICE_SERIES_CODE]: settings.virtualDeviceCheck.cacheKeys.deviceSeriesCode,
+    [SCOPE_TYPE.USER_SCOPE]: settings.virtualDeviceCheck.cacheKeys.userScope,
+    [SCOPE_TYPE.USER]: settings.virtualDeviceCheck.cacheKeys.user,
+    [SCOPE_TYPE.VIRTUAL_DEVICE]: settings.virtualDeviceCheck.cacheKeys.virtualDevice,
+    [SCOPE_TYPE.DEVICE]: settings.virtualDeviceCheck.cacheKeys.device,
+  };
+
+  private async getAllowedResourcesForScope(
+    scope: PermissionScope,
+    resources: string[]
+  ): Promise<Set<string>> {
+    if (!scope.value || resources.length === 0) {
+      return new Set();
+    }
+
+    // 使用映射表获取缓存 key 前缀
+    const cacheKeyPrefix = this.cacheKeyPrefixMap[scope.type] || "ACP:UNKNOWN:";
+    const cacheKey = `${cacheKeyPrefix}${scope.value}`;
     const resourceSet = new Set(resources);
-    console.warn(`检查角色 ${characterId} 的资源权限:`, resources);
+
     try {
       // 尝试从缓存获取权限
       const cachedPermissions = await this.getCachedPermissions(cacheKey);
       if (cachedPermissions) {
-        // 使用 Set 交集操作提高性能
-        console.warn(`角色 ${characterId} 的缓存权限命中:`, Array.from(cachedPermissions));
-        return new Set(resources.filter(resource => cachedPermissions.has(resource)));
+        console.warn(`Scope ${scope.type}:${scope.value} 的缓存权限命中:`, Array.from(cachedPermissions));
+        // 计算交集：只保留请求的资源
+        const intersection = new Set<string>();
+        for (const resource of resources) {
+          if (cachedPermissions.has(resource)) {
+            intersection.add(resource);
+          }
+        }
+        return intersection;
       }
 
       // 缓存未命中，从API获取权限
-      const allAllowedResources = await this.fetchPermissionsFromAPI(characterId);
-      console.warn(`角色 ${characterId} 的所有允许资源:`, allAllowedResources);
+      const allAllowedResources = await this.fetchPermissionsFromAPI(scope);
+      console.warn(`Scope ${scope.type}:${scope.value} 的所有允许资源:`, allAllowedResources);
+
       // 异步设置缓存，不阻塞返回
       this.setCachePermissions(cacheKey, allAllowedResources);
 
       // 返回请求资源的交集
-      return new Set(allAllowedResources.filter(resource => resourceSet.has(resource)));
+      const intersection = new Set<string>();
+      for (const resource of allAllowedResources) {
+        if (resourceSet.has(resource)) {
+          intersection.add(resource);
+        }
+      }
+      return intersection;
     } catch (error) {
-      console.error(`获取角色 ${characterId} 的访问权限失败:`, error);
+      console.error(`获取 Scope ${scope.type}:${scope.value} 的访问权限失败:`, error);
       // 发生错误时返回空集合，确保安全性
-      return new Set(resources);
+      return new Set();
     }
   }
 
@@ -391,11 +608,14 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
   /**
    * 从API获取权限数据
    */
-  private async fetchPermissionsFromAPI(characterId: string): Promise<string[]> {
+  private async fetchPermissionsFromAPI(scope: PermissionScope): Promise<string[]> {
+    const resourceTypes = Object.values(RESOURCE_TYPE).map(type => `${type}:`);
+    const scopeString = `${scope.type}:${scope.value}`;
+
     const acp = await listAccessPolicy({
       query: {
-        scopes: [`CHARACTER:${characterId}`],
-        resources: ["VOICE:", "PODCAST:", "CHAT_TOPIC:", "ALBUM:"],
+        scopes: [scopeString],
+        resources: resourceTypes,
         _limit: 1000,
       },
     });
@@ -415,14 +635,6 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
     this.redis.set(cacheKey, JSON.stringify(permissions)).catch(error => {
       console.warn(`设置权限缓存失败 (${cacheKey}):`, error);
     });
-  }
-
-  /**
-   * 获取单个播放列表的专辑ID（带缓存）
-   */
-  private async getPlaylistAlbumWithCache(playlistId: string): Promise<string | null> {
-    const playlistMap = await this.batchGetPlaylistAlbumsWithCache(new Set([playlistId]));
-    return playlistMap.get(playlistId) || null;
   }
 
   /**
@@ -525,45 +737,31 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
    */
   private async checkVirtualDevicePermissions(
     vd: VirtualDeviceForPermissionCheck,
+    userScope?: string,
+    userId?: string
   ): Promise<VirtualDeviceForPermissionCheck> {
-    if (!vd.characterId) {
+    // 提取所有可能的权限 Scope（包含 userScope 和 userId）
+    const scopes = this.extractPermissionScopes(vd, userScope, userId);
+    if (scopes.length === 0) {
       return vd;
     }
 
     const result = { ...vd };
 
     try {
-      // 收集需要检查的资源
-      const resourceChecks: Array<{ resource: string; fieldName: keyof VirtualDeviceForPermissionCheck }> = [];
+      // 获取播放列表对应的专辑ID
+      const playlistMap = vd.playlistId
+        ? await this.batchGetPlaylistAlbumsWithCache(new Set([vd.playlistId]))
+        : new Map<string, string>();
 
-      // 添加直接资源检查项
-      if (vd.voiceId) {
-        resourceChecks.push({ resource: `VOICE:${vd.voiceId}`, fieldName: "voiceId" });
-      }
-      if (vd.podcastId) {
-        resourceChecks.push({ resource: `PODCAST:${vd.podcastId}`, fieldName: "podcastId" });
-      }
-      if (vd.chatTopicId) {
-        resourceChecks.push({ resource: `CHAT_TOPIC:${vd.chatTopicId}`, fieldName: "chatTopicId" });
-      }
+      // 使用统一的资源收集方法
+      const resourceChecks = this.collectResourceChecks(vd, playlistMap);
 
-      // 播放列表需要单独处理
-      if (vd.playlistId) {
-        try {
-          const albumId = await this.getPlaylistAlbumWithCache(vd.playlistId);
-          if (albumId) {
-            resourceChecks.push({ resource: `ALBUM:${albumId}`, fieldName: "playlistId" });
-          }
-        } catch (error) {
-          console.error("获取播放列表进行权限检查时失败:", error);
-        }
-      }
-
-      // 批量检查权限
+      // 批量检查权限（支持多个 scope）
       if (resourceChecks.length > 0) {
         const resources = resourceChecks.map(check => check.resource);
-        const allowedResources = await this.getAllowedResourcesForCharacter(
-          vd.characterId,
+        const allowedResources = await this.getAllowedResourcesForScopes(
+          scopes,
           resources
         );
 
@@ -588,7 +786,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
    * @param vdList 虚拟设备列表
    * @returns 经过权限过滤后的虚拟设备列表
    */
-  private async checkVirtualDevicePermissionsBatch(vdList: any[]): Promise<any[]> {
+  private async checkVirtualDevicePermissionsBatch(vdList: any[], userScope?: string, userId?: string): Promise<any[]> {
     if (!vdList.length) {
       return vdList;
     }
@@ -636,46 +834,21 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
 
       // 第三步：为每个设备收集需要检查的资源
       checkableItems.forEach(({ item, index: itemIndex }) => {
-        if (!item.characterId) return;
+        // 提取 scopes，如果没有任何 scope 则跳过
+        const scopes = this.extractPermissionScopes(item, userScope, userId);
+        if (scopes.length === 0) return;
 
-        // 添加直接资源检查项
-        if (item.voiceId) {
-          const resource = `VOICE:${item.voiceId}`;
+        // 使用统一的资源收集方法
+        const resourceChecks = this.collectResourceChecks(item, playlistMap);
+
+        resourceChecks.forEach(({ resource, fieldName }) => {
           if (!allResourceChecks.has(resource)) {
             allResourceChecks.set(resource, []);
           }
-          allResourceChecks.get(resource)!.push({ itemIndex, fieldName: "voiceId" });
-        }
-
-        if (item.podcastId) {
-          const resource = `PODCAST:${item.podcastId}`;
-          if (!allResourceChecks.has(resource)) {
-            allResourceChecks.set(resource, []);
-          }
-          allResourceChecks.get(resource)!.push({ itemIndex, fieldName: "podcastId" });
-        }
-
-        if (item.chatTopicId) {
-          const resource = `CHAT_TOPIC:${item.chatTopicId}`;
-          if (!allResourceChecks.has(resource)) {
-            allResourceChecks.set(resource, []);
-          }
-          allResourceChecks.get(resource)!.push({ itemIndex, fieldName: "chatTopicId" });
-        }
-
-        // 处理播放列表（使用之前获取的专辑ID）
-        if (item.playlistId && playlistMap.has(item.playlistId)) {
-          const albumId = playlistMap.get(item.playlistId)!;
-          const resource = `ALBUM:${albumId}`;
-          if (!allResourceChecks.has(resource)) {
-            allResourceChecks.set(resource, []);
-          }
-          allResourceChecks.get(resource)!.push({ itemIndex, fieldName: "playlistId" });
-        }
-      });
-
-      // 第四步：按角色分组进行批量权限检查
-      const characterGroups = new Map<
+          allResourceChecks.get(resource)!.push({ itemIndex, fieldName });
+        });
+      });      // 第四步：按虚拟设备分组进行批量权限检查
+      const deviceGroups = new Map<
         string,
         Array<{
           resource: string;
@@ -686,37 +859,51 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
         }>
       >();
 
-      // 按角色分组资源检查
+      // 收集所有的 scopes（来自所有虚拟设备，包含 userScope 和 userId）
+      const allScopes: PermissionScope[] = [];
+      const scopeSet = new Set<string>(); // 用于去重
+
+      checkableItems.forEach(({ item }) => {
+        const scopes = this.extractPermissionScopes(item, userScope, userId);
+        scopes.forEach(scope => {
+          const scopeKey = `${scope.type}:${scope.value}`;
+          if (!scopeSet.has(scopeKey)) {
+            scopeSet.add(scopeKey);
+            allScopes.push(scope);
+          }
+        });
+      });
+
+      // 按设备分组资源检查
       allResourceChecks.forEach((devices, resource) => {
         devices.forEach(({ itemIndex, fieldName }) => {
-          const characterId = checkableItems[itemIndex].item.characterId;
-          if (!characterId) return;
+          const deviceKey = `device_${itemIndex}`;
 
-          if (!characterGroups.has(characterId)) {
-            characterGroups.set(characterId, []);
+          if (!deviceGroups.has(deviceKey)) {
+            deviceGroups.set(deviceKey, []);
           }
 
-          let resourceGroup = characterGroups.get(characterId)!.find(g => g.resource === resource);
+          let resourceGroup = deviceGroups.get(deviceKey)!.find(g => g.resource === resource);
           if (!resourceGroup) {
             resourceGroup = { resource, devices: [] };
-            characterGroups.get(characterId)!.push(resourceGroup);
+            deviceGroups.get(deviceKey)!.push(resourceGroup);
           }
           resourceGroup.devices.push({ itemIndex, fieldName });
         });
       });
 
       // 第五步：执行批量权限检查并应用结果
-      for (const [characterId, resourceGroups] of characterGroups) {
-        const resources = resourceGroups.map(g => g.resource);
-        if (resources.length === 0) continue;
+      if (allScopes.length > 0) {
+        const allResources = Array.from(allResourceChecks.keys());
+        if (allResources.length === 0) return result;
 
-        const allowedResources = await this.getAllowedResourcesForCharacter(
-          characterId,
-          resources
+        const allowedResources = await this.getAllowedResourcesForScopes(
+          allScopes,
+          allResources
         );
 
         // 应用权限检查结果
-        resourceGroups.forEach(({ resource, devices }) => {
+        allResourceChecks.forEach((devices, resource) => {
           if (!allowedResources.has(resource)) {
             devices.forEach(({ itemIndex, fieldName }) => {
               const originalIndex = checkableItems[itemIndex].index;

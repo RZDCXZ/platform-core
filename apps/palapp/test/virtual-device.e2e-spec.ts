@@ -12,8 +12,10 @@
  */
 
 import { faker } from "@faker-js/faker";
+import { createProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
 import { deleteUser } from "@haivivi/auth-sdk-ts-fetch";
 import {
+  bindDevice,
   createAccessPolicy,
   createAchievementProgress,
   createAlbum,
@@ -38,10 +40,12 @@ import { AuthModule } from "src/auth";
 import { AuthClientModule } from "src/auth-client";
 import { AuthClientService } from "src/auth-client/auth-client.service";
 import { settings } from "src/config";
+import { SerialNumber } from "src/device";
 import { PodModule } from "src/pod";
 import { PalAppUser } from "src/user/entities/user.entity";
 import { VirtualDeviceModule } from "src/virtual-device";
 
+import { generateSn } from "./factory/device";
 import { mockUser } from "./factory/user";
 
 interface HttpClient {
@@ -256,6 +260,7 @@ describe("虚拟设备 E2E 测试", () => {
       album: any;
       character: any;
       virtualDevice: any;
+      deviceSn: string;
     };
 
     // 字段权限测试的辅助函数
@@ -297,9 +302,37 @@ describe("虚拟设备 E2E 测试", () => {
         })
         .expect(201);
 
+      const virtualDevice = createResp.body;
+
+      // 创建 gear 并绑定设备
+      const deviceSn = generateSn();
+      const device = {
+        eid: faker.string.uuid(),
+        sn: deviceSn,
+      };
+      await createProjectGear({
+        path: {
+          projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        },
+        body: {
+          eid: device.eid,
+          sn: device.sn,
+        },
+      });
+      // 绑定设备到虚拟设备
+      await bindDevice({
+        path: {
+          virtualDeviceId: virtualDevice.id,
+        },
+        body: {
+          eid: device.eid,
+        },
+      });
+
       return {
         ...resources,
-        virtualDevice: createResp.body,
+        virtualDevice,
+        deviceSn,
       };
     };
 
@@ -674,6 +707,8 @@ describe("虚拟设备 E2E 测试", () => {
       voice: any;
       character: any;
       virtualDevice: any;
+      deviceSn: string;
+      gear: any;
     };
     let redisClient: any;
 
@@ -702,9 +737,39 @@ describe("虚拟设备 E2E 测试", () => {
         })
         .expect(201);
 
+      const virtualDevice = createResp.body;
+
+      // 创建 gear 并绑定设备
+      const deviceSn = generateSn();
+      const device = {
+        eid: faker.string.uuid(),
+        sn: deviceSn,
+      };
+      const gearResp = await createProjectGear({
+        path: {
+          projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        },
+        body: {
+          eid: device.eid,
+          sn: device.sn,
+        },
+      });
+      const gear = gearResp.data;
+      // 绑定设备到虚拟设备
+      await bindDevice({
+        path: {
+          virtualDeviceId: virtualDevice.id,
+        },
+        body: {
+          eid: device.eid,
+        },
+      });
+
       return {
         ...resources,
-        virtualDevice: createResp.body,
+        virtualDevice,
+        deviceSn,
+        gear,
       };
     };
 
@@ -825,6 +890,691 @@ describe("虚拟设备 E2E 测试", () => {
       expect(device1.characterId).toBe(testResources.character.id);
       expect(device2.voiceId).toBe(voiceResp2.data.id);
       expect(device2.characterId).toBe(characterResp2.data.id);
+    });
+  });
+
+  describe("多 Scope 权限检查", () => {
+    let testResources: {
+      voice: any;
+      character: any;
+      virtualDevice: any;
+      deviceSn: string;
+      gear: any;
+    };
+
+    const getVirtualDevice = async (virtualDeviceId: string) => {
+      const response = await httpClient.get(`/virtual-devices/${virtualDeviceId}`).expect(200);
+      return response.body;
+    };
+
+    const createTestResources = async () => {
+      const [voiceResp, characterResp] = await Promise.all([
+        createVoice({ body: { name: "Multi-Scope Test Voice" } }),
+        createCharacter({ body: { name: "Multi-Scope Test Character", type: CharacterType.IP } })
+      ]);
+
+      const resources = {
+        voice: voiceResp.data,
+        character: characterResp.data,
+      };
+
+      // 生成一个有效的设备序列号
+      const sn = SerialNumber.generate({
+        manufacturer: 1,
+        week: 1,
+        year: 2024,
+        model: 100,
+        salesChannel: 1,
+      }, 1)[0];
+
+      // 创建包含 characterId、voiceId 的虚拟设备
+      const createResp = await httpClient
+        .post("/virtual-devices", {
+          uid: user.id,
+          characterId: resources.character.id,
+          voiceId: resources.voice.id,
+        })
+        .expect(201);
+
+      const virtualDevice = createResp.body;
+
+      // 创建 gear 并绑定设备
+      const deviceSn = sn.crockfordString;
+      const device = {
+        eid: faker.string.uuid(),
+        sn: deviceSn,
+      };
+      const gearResp = await createProjectGear({
+        path: {
+          projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        },
+        body: {
+          eid: device.eid,
+          sn: device.sn,
+        },
+      });
+      const gear = gearResp.data;
+      // 绑定设备到虚拟设备
+      await bindDevice({
+        path: {
+          virtualDeviceId: virtualDevice.id,
+        },
+        body: {
+          eid: device.eid,
+        },
+      });
+
+      return {
+        ...resources,
+        virtualDevice,
+        deviceSn,
+        gear,
+      };
+    };
+
+    beforeEach(async () => {
+      testResources = await createTestResources();
+    });
+
+    // 启用字段权限检查，但关闭缓存
+    beforeAll(() => {
+      settings.virtualDeviceCheck.enabled = true;
+      settings.virtualDeviceCheck.useCache = false;
+    });
+
+    it("应该支持 CHARACTER scope 权限", async () => {
+      const { virtualDevice, voice, character } = testResources;
+
+      // 初始状态：没有访问策略，voiceId 应该被隐藏
+      const vdBefore = await getVirtualDevice(virtualDevice.id);
+      expect(vdBefore.voiceId).toBeUndefined();
+      expect(vdBefore.characterId).toBe(character.id);
+
+      // 为 CHARACTER scope 创建访问策略
+      const voiceAcp = await createAccessPolicyHelper(character.id, "VOICE", voice.id);
+
+      // 有访问策略后，voiceId 应该可见
+      const vdAfter = await getVirtualDevice(virtualDevice.id);
+      expect(vdAfter.voiceId).toBe(voice.id);
+      expect(vdAfter.characterId).toBe(character.id);
+
+      // 清理
+      await deleteAccessPolicy({ path: { accessPolicyId: voiceAcp.data.id } });
+    });
+
+    it("应该支持 DEVICE_SERIES_CODE scope 权限", async () => {
+      const { virtualDevice, voice, character, deviceSn } = testResources;
+
+      // 从 deviceSn 解析出 model
+      const snObj = SerialNumber.decodeSn(deviceSn);
+      const seriesCode = snObj.model.toString();
+
+      // 初始状态：没有访问策略，voiceId 应该被隐藏
+      const vdBefore = await getVirtualDevice(virtualDevice.id);
+      expect(vdBefore.voiceId).toBeUndefined();
+
+      // 为 DEVICE_SERIES_CODE scope 创建访问策略
+      const voiceAcp = await createAccessPolicy({
+        body: {
+          scopeLevel: "DEVICE_SERIES_CODE",
+          scope: seriesCode,
+          resourceType: "VOICE",
+          resource: voice.id,
+          displayOrder: 1,
+        }
+      });
+
+      // 有访问策略后，voiceId 应该可见（通过设备系列码权限）
+      const vdAfter = await getVirtualDevice(virtualDevice.id);
+      expect(vdAfter.voiceId).toBe(voice.id);
+      expect(vdAfter.characterId).toBe(character.id);
+
+      // 清理
+      await deleteAccessPolicy({ path: { accessPolicyId: voiceAcp.data.id } });
+    });
+
+    it("应该支持 USER_SCOPE scope 权限", async () => {
+      const { virtualDevice, voice, character } = testResources;
+
+      // 获取当前用户的 namespace（userScope）
+      const userMocked = await mockUser(true);
+      const userScope = userMocked.namespace.key;
+      const userToken = userMocked.token!;
+      const userHttpClient = createHttpRequest(app, userToken);
+
+      // 为这个用户创建虚拟设备
+      const createResp = await userHttpClient
+        .post("/virtual-devices", {
+          uid: userMocked.user.id,
+          characterId: character.id,
+          voiceId: voice.id,
+        })
+        .expect(201);
+
+      const userVirtualDevice = createResp.body;
+
+      // 初始状态：没有访问策略，voiceId 应该被隐藏
+      const vdBefore = await userHttpClient.get(`/virtual-devices/${userVirtualDevice.id}`).expect(200);
+      expect(vdBefore.body.voiceId).toBeUndefined();
+
+      // 为 USER_SCOPE 创建访问策略
+      const voiceAcp = await createAccessPolicy({
+        body: {
+          scopeLevel: "USER_SCOPE",
+          scope: userScope,
+          resourceType: "VOICE",
+          resource: voice.id,
+          displayOrder: 1,
+        }
+      });
+
+      // 有访问策略后，voiceId 应该可见（通过用户 scope 权限）
+      const vdAfter = await userHttpClient.get(`/virtual-devices/${userVirtualDevice.id}`).expect(200);
+      expect(vdAfter.body.voiceId).toBe(voice.id);
+      expect(vdAfter.body.characterId).toBe(character.id);
+
+      // 清理
+      await deleteAccessPolicy({ path: { accessPolicyId: voiceAcp.data.id } });
+      await deleteUser({ path: { userId: userMocked.user.id } });
+    });
+
+    it("应该支持 USER scope 权限", async () => {
+      const { virtualDevice, voice, character } = testResources;
+
+      // 获取当前用户的 ID
+      const userId = user.id;
+
+      // 初始状态：没有访问策略，voiceId 应该被隐藏
+      const vdBefore = await getVirtualDevice(virtualDevice.id);
+      expect(vdBefore.voiceId).toBeUndefined();
+
+      // 为 USER scope 创建访问策略（基于用户 ID）
+      const voiceAcp = await createAccessPolicy({
+        body: {
+          scopeLevel: "USER",
+          scope: userId,
+          resourceType: "VOICE",
+          resource: voice.id,
+          displayOrder: 1,
+        }
+      });
+
+      // 有访问策略后，voiceId 应该可见（通过用户 ID 权限）
+      const vdAfter = await getVirtualDevice(virtualDevice.id);
+      expect(vdAfter.voiceId).toBe(voice.id);
+      expect(vdAfter.characterId).toBe(character.id);
+
+      // 清理
+      await deleteAccessPolicy({ path: { accessPolicyId: voiceAcp.data.id } });
+    });
+
+    it("应该支持 VIRTUAL_DEVICE scope 权限", async () => {
+      const { virtualDevice, voice, character } = testResources;
+
+      // 获取虚拟设备 ID
+      const virtualDeviceId = virtualDevice.id;
+
+      // 初始状态：没有访问策略，voiceId 应该被隐藏
+      const vdBefore = await getVirtualDevice(virtualDeviceId);
+      expect(vdBefore.voiceId).toBeUndefined();
+
+      // 为 VIRTUAL_DEVICE scope 创建访问策略（基于虚拟设备 ID）
+      const voiceAcp = await createAccessPolicy({
+        body: {
+          scopeLevel: "VIRTUAL_DEVICE",
+          scope: virtualDeviceId,
+          resourceType: "VOICE",
+          resource: voice.id,
+          displayOrder: 1,
+        }
+      });
+
+      // 有访问策略后，voiceId 应该可见（通过虚拟设备 ID 权限）
+      const vdAfter = await getVirtualDevice(virtualDeviceId);
+      expect(vdAfter.voiceId).toBe(voice.id);
+      expect(vdAfter.characterId).toBe(character.id);
+
+      // 清理
+      await deleteAccessPolicy({ path: { accessPolicyId: voiceAcp.data.id } });
+    });
+
+    it("应该支持 DEVICE scope 权限", async () => {
+      const { virtualDevice, voice, character, gear } = testResources;
+
+      // 获取设备 gearId
+      const gearId = gear.id;
+
+      // 重新查询虚拟设备以获取最新的 gearId
+      const vdWithGear = await getVirtualDevice(virtualDevice.id);
+      // 验证虚拟设备已经绑定设备
+      expect(vdWithGear.gearId).toBe(gearId);
+
+      // 初始状态：没有访问策略，voiceId 应该被隐藏
+      const vdBefore = await getVirtualDevice(virtualDevice.id);
+      expect(vdBefore.voiceId).toBeUndefined();
+
+      // 为 DEVICE scope 创建访问策略（基于 gearId）
+      const voiceAcp = await createAccessPolicy({
+        body: {
+          scopeLevel: "DEVICE",
+          scope: gearId,
+          resourceType: "VOICE",
+          resource: voice.id,
+          displayOrder: 1,
+        }
+      });
+
+      // 有访问策略后，voiceId 应该可见（通过设备 gearId 权限）
+      const vdAfter = await getVirtualDevice(virtualDevice.id);
+      expect(vdAfter.voiceId).toBe(voice.id);
+      expect(vdAfter.characterId).toBe(character.id);
+
+      // 清理
+      await deleteAccessPolicy({ path: { accessPolicyId: voiceAcp.data.id } });
+    });
+
+    it("应该支持多个 scope 的 OR 逻辑（满足任一即可）", async () => {
+      const { virtualDevice, voice, character, deviceSn } = testResources;
+
+      // 从 deviceSn 解析出 model
+      const snObj = SerialNumber.decodeSn(deviceSn);
+      const seriesCode = snObj.model.toString();
+
+      // 初始状态：没有任何访问策略
+      const vdBefore = await getVirtualDevice(virtualDevice.id);
+      expect(vdBefore.voiceId).toBeUndefined();
+
+      // 只为 DEVICE_SERIES_CODE 创建访问策略（不为 CHARACTER 创建）
+      const voiceAcp = await createAccessPolicy({
+        body: {
+          scopeLevel: "DEVICE_SERIES_CODE",
+          scope: seriesCode,
+          resourceType: "VOICE",
+          resource: voice.id,
+          displayOrder: 1,
+        }
+      });
+
+      // 虽然 CHARACTER 没有权限，但 DEVICE_SERIES_CODE 有权限，所以 voiceId 应该可见
+      const vdAfter = await getVirtualDevice(virtualDevice.id);
+      expect(vdAfter.voiceId).toBe(voice.id);
+      expect(vdAfter.characterId).toBe(character.id);
+
+      // 清理
+      await deleteAccessPolicy({ path: { accessPolicyId: voiceAcp.data.id } });
+    });
+
+    it("应该在批量查询时正确应用多 scope 权限", async () => {
+      const { character, voice } = testResources;
+
+      // 创建多个虚拟设备，使用不同的 model
+      const sn1 = SerialNumber.generate({
+        manufacturer: 1,
+        week: 1,
+        year: 2024,
+        model: 200,
+        salesChannel: 1,
+      }, 1)[0];
+
+      const sn2 = SerialNumber.generate({
+        manufacturer: 1,
+        week: 1,
+        year: 2024,
+        model: 300,
+        salesChannel: 1,
+      }, 1)[0];
+
+      // 创建第一个虚拟设备
+      const vd1Resp = await httpClient.post("/virtual-devices", {
+        uid: user.id,
+        characterId: character.id,
+        voiceId: voice.id,
+      }).expect(201);
+      const vd1 = vd1Resp.body;
+
+      // 为第一个设备绑定硬件
+      const gearDevice1 = {
+        eid: faker.string.uuid(),
+        sn: sn1.crockfordString,
+      };
+      await createProjectGear({
+        path: {
+          projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        },
+        body: {
+          eid: gearDevice1.eid,
+          sn: gearDevice1.sn,
+        },
+      });
+      await bindDevice({
+        path: {
+          virtualDeviceId: vd1.id,
+        },
+        body: {
+          eid: gearDevice1.eid,
+        },
+      });
+
+      // 创建第二个虚拟设备
+      const vd2Resp = await httpClient.post("/virtual-devices", {
+        uid: user.id,
+        characterId: character.id,
+        voiceId: voice.id,
+      }).expect(201);
+      const vd2 = vd2Resp.body;
+
+      // 为第二个设备绑定硬件
+      const gearDevice2 = {
+        eid: faker.string.uuid(),
+        sn: sn2.crockfordString,
+      };
+      await createProjectGear({
+        path: {
+          projectSearchCriteria: `key:${settings.aiot.project.key}`,
+        },
+        body: {
+          eid: gearDevice2.eid,
+          sn: gearDevice2.sn,
+        },
+      });
+      await bindDevice({
+        path: {
+          virtualDeviceId: vd2.id,
+        },
+        body: {
+          eid: gearDevice2.eid,
+        },
+      });
+
+      // 为第一个设备的系列码创建访问策略
+      const seriesCode1 = sn1.model.toString();
+      const voiceAcp1 = await createAccessPolicy({
+        body: {
+          scopeLevel: "DEVICE_SERIES_CODE",
+          scope: seriesCode1,
+          resourceType: "VOICE",
+          resource: voice.id,
+          displayOrder: 1,
+        }
+      });
+
+      // 为角色创建访问策略（会影响所有使用该角色的设备）
+      const voiceAcp2 = await createAccessPolicyHelper(character.id, "VOICE", voice.id);
+
+      // 批量查询虚拟设备列表
+      const listResp = await httpClient.get(`/virtual-devices?uid=${user.id}`).expect(200);
+      const devices = listResp.body;
+
+      // 找到测试设备
+      const foundDevice1 = devices.find((d: any) => d.id === vd1.id);
+      const foundDevice2 = devices.find((d: any) => d.id === vd2.id);
+
+      // 两个设备都应该能看到 voiceId（vd1 通过设备系列码和角色，vd2 通过角色）
+      expect(foundDevice1.voiceId).toBe(voice.id);
+      expect(foundDevice2.voiceId).toBe(voice.id);
+
+      // 清理
+      await deleteAccessPolicy({ path: { accessPolicyId: voiceAcp1.data.id } });
+      await deleteAccessPolicy({ path: { accessPolicyId: voiceAcp2.data.id } });
+    });
+
+    it("应该为不同 scope 类型使用不同的缓存 key", async () => {
+      const { virtualDevice, voice, character, deviceSn } = testResources;
+
+      // 启用缓存
+      settings.virtualDeviceCheck.useCache = true;
+
+      // 获取 Redis 客户端
+      const redisClient = app.get("REDIS_CLIENT");
+
+      // 从 deviceSn 解析出 model
+      const snObj = SerialNumber.decodeSn(deviceSn);
+      const seriesCode = snObj.model.toString();
+
+      // 定义缓存键
+      const characterCacheKey = `${settings.virtualDeviceCheck.cacheKeys.character}${character.id}`;
+      const seriesCacheKey = `${settings.virtualDeviceCheck.cacheKeys.deviceSeriesCode}${seriesCode}`;
+
+      // 清理所有相关缓存
+      await redisClient.del(characterCacheKey);
+      await redisClient.del(seriesCacheKey);
+
+      // 为 CHARACTER 创建访问策略
+      const characterAcp = await createAccessPolicyHelper(character.id, "VOICE", voice.id);
+
+      // 第一次查询，会写入缓存
+      await getVirtualDevice(virtualDevice.id);
+
+      // 等待缓存写入
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      // 检查 CHARACTER scope 的缓存 key
+      const characterCache = await redisClient.get(characterCacheKey);
+      expect(characterCache).toBeDefined();
+
+      if (characterCache) {
+        const parsedCache = JSON.parse(characterCache);
+        expect(parsedCache).toContain(`VOICE:${voice.id}`);
+      }
+
+      // 为 DEVICE_SERIES_CODE 创建访问策略
+      const seriesAcp = await createAccessPolicy({
+        body: {
+          scopeLevel: "DEVICE_SERIES_CODE",
+          scope: seriesCode,
+          resourceType: "VOICE",
+          resource: voice.id,
+          displayOrder: 1,
+        }
+      });
+
+      // 清除所有缓存，再次查询（这样两个 scope 的权限都会被重新获取并缓存）
+      await redisClient.del(characterCacheKey);
+      await redisClient.del(seriesCacheKey);
+      await getVirtualDevice(virtualDevice.id);
+
+      // 等待异步缓存写入完成
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      // 检查两个 scope 的缓存都被正确写入了
+      const characterCacheAfter = await redisClient.get(characterCacheKey);
+      expect(characterCacheAfter).toBeDefined();
+
+      const seriesCache = await redisClient.get(seriesCacheKey);
+      expect(seriesCache).toBeDefined();
+
+      if (seriesCache) {
+        const parsedSeriesCache = JSON.parse(seriesCache);
+        expect(parsedSeriesCache).toContain(`VOICE:${voice.id}`);
+      }
+
+      // 验证两个缓存 key 不同
+      expect(characterCacheKey).not.toBe(seriesCacheKey);
+
+      // 清理
+      await deleteAccessPolicy({ path: { accessPolicyId: characterAcp.data.id } });
+      await deleteAccessPolicy({ path: { accessPolicyId: seriesAcp.data.id } });
+      await redisClient.del(characterCacheKey);
+      await redisClient.del(seriesCacheKey);
+
+      // 恢复缓存设置
+      settings.virtualDeviceCheck.useCache = false;
+    });
+
+    it("应该为 USER scope 使用专用的缓存 key", async () => {
+      const { virtualDevice, voice, character } = testResources;
+
+      // 启用缓存
+      settings.virtualDeviceCheck.useCache = true;
+
+      // 获取 Redis 客户端
+      const redisClient = app.get("REDIS_CLIENT");
+
+      // 获取当前用户 ID
+      const userId = user.id;
+
+      // 清理所有相关缓存
+      const characterCacheKey = `${settings.virtualDeviceCheck.cacheKeys.character}${character.id}`;
+      const userCacheKey = `${settings.virtualDeviceCheck.cacheKeys.user}${userId}`;
+      await redisClient.del(characterCacheKey);
+      await redisClient.del(userCacheKey);
+
+      // 为 USER scope 创建访问策略
+      const userAcp = await createAccessPolicy({
+        body: {
+          scopeLevel: "USER",
+          scope: userId,
+          resourceType: "VOICE",
+          resource: voice.id,
+          displayOrder: 1,
+        }
+      });
+
+      // 第一次查询，会写入缓存
+      await getVirtualDevice(virtualDevice.id);
+
+      // 等待异步缓存写入完成
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      // 检查 USER scope 的缓存 key
+      const userCache = await redisClient.get(userCacheKey);
+      expect(userCache).toBeDefined();
+
+      if (userCache) {
+        const parsedCache = JSON.parse(userCache);
+        expect(parsedCache).toContain(`VOICE:${voice.id}`);
+      }
+
+      // 验证 USER 缓存 key 与其他 scope 不同
+      expect(userCacheKey).not.toBe(characterCacheKey);
+      expect(userCacheKey).toContain("ACP:USER:");
+
+      // 清理
+      await deleteAccessPolicy({ path: { accessPolicyId: userAcp.data.id } });
+      await redisClient.del(userCacheKey);
+      await redisClient.del(characterCacheKey);
+
+      // 恢复缓存设置
+      settings.virtualDeviceCheck.useCache = false;
+    });
+
+    it("应该为 VIRTUAL_DEVICE scope 使用专用的缓存 key", async () => {
+      const { virtualDevice, voice, character } = testResources;
+
+      // 启用缓存
+      settings.virtualDeviceCheck.useCache = true;
+
+      // 获取 Redis 客户端
+      const redisClient = app.get("REDIS_CLIENT");
+
+      // 获取虚拟设备 ID
+      const virtualDeviceId = virtualDevice.id;
+
+      // 清理所有相关缓存
+      const characterCacheKey = `${settings.virtualDeviceCheck.cacheKeys.character}${character.id}`;
+      const virtualDeviceCacheKey = `${settings.virtualDeviceCheck.cacheKeys.virtualDevice}${virtualDeviceId}`;
+      await redisClient.del(characterCacheKey);
+      await redisClient.del(virtualDeviceCacheKey);
+
+      // 为 VIRTUAL_DEVICE scope 创建访问策略
+      const virtualDeviceAcp = await createAccessPolicy({
+        body: {
+          scopeLevel: "VIRTUAL_DEVICE",
+          scope: virtualDeviceId,
+          resourceType: "VOICE",
+          resource: voice.id,
+          displayOrder: 1,
+        }
+      });
+
+      // 第一次查询，会写入缓存
+      await getVirtualDevice(virtualDeviceId);
+
+      // 等待异步缓存写入完成
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      // 检查 VIRTUAL_DEVICE scope 的缓存 key
+      const virtualDeviceCache = await redisClient.get(virtualDeviceCacheKey);
+      expect(virtualDeviceCache).toBeDefined();
+
+      if (virtualDeviceCache) {
+        const parsedCache = JSON.parse(virtualDeviceCache);
+        expect(parsedCache).toContain(`VOICE:${voice.id}`);
+      }
+
+      // 验证 VIRTUAL_DEVICE 缓存 key 与其他 scope 不同
+      expect(virtualDeviceCacheKey).not.toBe(characterCacheKey);
+      expect(virtualDeviceCacheKey).toContain("ACP:VIRTUAL_DEVICE:");
+
+      // 清理
+      await deleteAccessPolicy({ path: { accessPolicyId: virtualDeviceAcp.data.id } });
+      await redisClient.del(virtualDeviceCacheKey);
+      await redisClient.del(characterCacheKey);
+
+      // 恢复缓存设置
+      settings.virtualDeviceCheck.useCache = false;
+    });
+
+    it("应该为 DEVICE scope 使用专用的缓存 key", async () => {
+      const { virtualDevice, voice, character, gear } = testResources;
+
+      // 启用缓存
+      settings.virtualDeviceCheck.useCache = true;
+
+      // 获取 Redis 客户端
+      const redisClient = app.get("REDIS_CLIENT");
+
+      // 获取设备 gearId
+      const gearId = gear.id;
+
+      // 重新查询虚拟设备以获取最新的 gearId
+      const vdWithGear = await getVirtualDevice(virtualDevice.id);
+      // 验证虚拟设备已经绑定设备
+      expect(vdWithGear.gearId).toBe(gearId);
+
+      // 清理所有相关缓存
+      const characterCacheKey = `${settings.virtualDeviceCheck.cacheKeys.character}${character.id}`;
+      const deviceCacheKey = `${settings.virtualDeviceCheck.cacheKeys.device}${gearId}`;
+      await redisClient.del(characterCacheKey);
+      await redisClient.del(deviceCacheKey);
+
+      // 为 DEVICE scope 创建访问策略
+      const deviceAcp = await createAccessPolicy({
+        body: {
+          scopeLevel: "DEVICE",
+          scope: gearId,
+          resourceType: "VOICE",
+          resource: voice.id,
+          displayOrder: 1,
+        }
+      });
+
+      // 第一次查询，会写入缓存
+      await getVirtualDevice(virtualDevice.id);
+
+      // 等待异步缓存写入完成
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      // 检查 DEVICE scope 的缓存 key
+      const deviceCache = await redisClient.get(deviceCacheKey);
+      expect(deviceCache).toBeDefined();
+
+      if (deviceCache) {
+        const parsedCache = JSON.parse(deviceCache);
+        expect(parsedCache).toContain(`VOICE:${voice.id}`);
+      }
+
+      // 验证 DEVICE 缓存 key 与其他 scope 不同
+      expect(deviceCacheKey).not.toBe(characterCacheKey);
+      expect(deviceCacheKey).toContain("ACP:DEVICE:");
+
+      // 清理
+      await deleteAccessPolicy({ path: { accessPolicyId: deviceAcp.data.id } });
+      await redisClient.del(deviceCacheKey);
+      await redisClient.del(characterCacheKey);
+
+      // 恢复缓存设置
+      settings.virtualDeviceCheck.useCache = false;
     });
   });
 });

@@ -520,7 +520,7 @@ export class AccessPolicyService {
 
   private async setAccessPolicyCache(accessPolicy: AccessPolicyDocument) {
     console.warn("设置访问策略缓存:", accessPolicy);
-    const isSupportedScopeLevel = accessPolicy.scopeLevel === ScopeLevel.CHARACTER;
+
     const supportedResourceTypes = [
       ResourceType.ALBUM,
       ResourceType.CHAT_TOPIC,
@@ -529,10 +529,35 @@ export class AccessPolicyService {
     ];
     const isSupportedResourceType = supportedResourceTypes.includes(accessPolicy.resourceType);
 
-    if (settings.accessPolicyCache.enabled && isSupportedScopeLevel && isSupportedResourceType) {
-      const cacheKey = `${settings.accessPolicyCache.cacheKeys.character}${accessPolicy.scope}`;
-      console.warn("设置访问策略缓存, key:", cacheKey);
-      await this.redisClient.del(cacheKey);
+    if (settings.accessPolicyCache.enabled && isSupportedResourceType) {
+      let cacheKeyPrefix: string | undefined;
+
+      switch (accessPolicy.scopeLevel) {
+        case ScopeLevel.CHARACTER:
+          cacheKeyPrefix = settings.accessPolicyCache.cacheKeys.character;
+          break;
+        case ScopeLevel.DEVICE_SERIES_CODE:
+          cacheKeyPrefix = settings.accessPolicyCache.cacheKeys.deviceSeriesCode;
+          break;
+        case ScopeLevel.USER_SCOPE:
+          cacheKeyPrefix = settings.accessPolicyCache.cacheKeys.userScope;
+          break;
+        case ScopeLevel.USER:
+          cacheKeyPrefix = settings.accessPolicyCache.cacheKeys.user;
+          break;
+        case ScopeLevel.VIRTUAL_DEVICE:
+          cacheKeyPrefix = settings.accessPolicyCache.cacheKeys.virtualDevice;
+          break;
+        case ScopeLevel.DEVICE:
+          cacheKeyPrefix = settings.accessPolicyCache.cacheKeys.device;
+          break;
+      }
+
+      if (cacheKeyPrefix) {
+        const cacheKey = `${cacheKeyPrefix}${accessPolicy.scope}`;
+        console.warn("设置访问策略缓存, key:", cacheKey);
+        await this.redisClient.del(cacheKey);
+      }
     }
   }
 
