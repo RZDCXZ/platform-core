@@ -65,6 +65,7 @@ async function CharacterListPage(props: {
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
+        showBack
         breadCrumbItems={[
           {
             label: "数字内容企业自管理",
