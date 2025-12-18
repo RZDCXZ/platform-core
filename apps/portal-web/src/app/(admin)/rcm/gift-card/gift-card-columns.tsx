@@ -148,7 +148,10 @@ export const useGiftCardColumns = () => {
           value={cell.getValue()}
           fieldError={fieldErrors[`${row.index}-code`]}
           className="font-mono"
-          disableEdit={!!row.original.useAt}
+          disableEdit={
+            !!row.original.useAt ||
+            row.original.createType === GiftCardCreateType.BATCH
+          }
           maxWidth={200}
           editorProps={{
             classNames: {

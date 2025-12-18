@@ -125,7 +125,7 @@ export const useDeviceGiftCardColumns = () => {
           updateField={handleUpdate}
           value={cell.getValue()}
           fieldError={fieldErrors[`${row.index}-code`]}
-          disableEdit={!!row.original.sn}
+          disableEdit={!!row.original.sn || row.original.createType === DeviceGiftCardCreateType.BATCH}
           className="font-mono"
           maxWidth={200}
           editorProps={{
