@@ -2,6 +2,7 @@
 import pathToRegexp from "path-to-regexp";
 
 // 引入各个模块的路由配置
+import { aiotRoutes } from "./modules/aiot";
 import { apcRoutes } from "./modules/apc";
 import { homeRoutes, pagesRoutes, personalRoutes } from "./modules/base";
 import { bmRoutes } from "./modules/bm";
@@ -62,6 +63,7 @@ export const routes = {
     bm: bmRoutes,
     cf: cfRoutes,
     rcm: rcmRoutes,
+    aiot: aiotRoutes,
   },
 };
 

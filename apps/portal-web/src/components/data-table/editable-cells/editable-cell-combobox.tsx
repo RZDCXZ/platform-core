@@ -52,6 +52,7 @@ interface EditableCellComboboxProps
     | "validateCreateValue"
     | "renderOption"
     | "renderValue"
+    | "getLabelByValue"
   >;
   renderType?: "tag" | "text";
   // 数据表中对应的字段名（用于 columnId 和字段名不一致的情况）
@@ -180,7 +181,13 @@ export function EditableCellCombobox({
         color: val as string,
       }));
     // 合并选中的选项和新建的选项
-    const allSelectedOptions = [...selectedOptionsFromList, ...createdOptions];
+    // 如果提供了getLabelByValue，使用它来获取标签显示的label
+    const allSelectedOptions = [...selectedOptionsFromList, ...createdOptions].map((opt) => ({
+      ...opt,
+      label: comboboxProps.getLabelByValue
+        ? comboboxProps.getLabelByValue(String(opt.value))
+        : opt.label,
+    }));
 
     displayContent = (
       <SmartTagList

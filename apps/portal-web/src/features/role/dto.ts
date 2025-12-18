@@ -94,6 +94,10 @@ export const ptAppTextList = [
     value: "hvv.rcm",
     text: "兑换卡管理",
   },
+  {
+    value: "hvv.aiot",
+    text: "AIoT",
+  },
 ];
 
 /**

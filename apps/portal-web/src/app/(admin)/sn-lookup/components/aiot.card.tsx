@@ -9,7 +9,7 @@ import {
   DescriptionItem,
   DescriptionTitle,
 } from "@/components/description";
-import type { Gear } from "@/features/gear/type";
+import type { Gear } from "@/features/aiot/gear";
 
 import { ContentCard } from "./content.card";
 import { useIpModal } from "./ip-modal";

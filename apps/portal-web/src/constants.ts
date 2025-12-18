@@ -161,3 +161,7 @@ export const giftCardErrCodes: Record<string, string> = {
   DEVICE_MFR_NOT_FOUND: "制造商不存在",
   GIFT_CARD_INACTIVE_CODE: "该礼品卡已被禁用",
 };
+
+export const projectErrCodes: Record<string, string> = {
+  DUPLICATE_KEY: "项目KEY不可重复，请重新输入",
+};

@@ -2,6 +2,8 @@
 
 import { aiot } from "src/lib/sdk";
 
+import { settings } from "@/config";
+
 import { toGear } from "./dto";
 
 import type {
@@ -10,6 +12,16 @@ import type {
   GetProjectGearData,
   ListProjectGearsQuery,
 } from "./type";
+
+export async function getGearState(gearId: string): Promise<unknown> {
+  const res = await aiot.getGearState({
+    path: {
+      gearSearchCriteria: gearId,
+      projectSearchCriteria: `key:${settings.aiot.project.key}`,
+    },
+  });
+  return res.data;
+}
 
 export async function getProjectGear(data: GetProjectGearData): Promise<Gear> {
   const res = await aiot.getProjectGear(data);

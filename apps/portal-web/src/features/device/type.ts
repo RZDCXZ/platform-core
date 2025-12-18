@@ -1,4 +1,4 @@
-import type { Gear } from "@/features/gear";
+import type { Gear } from "@/features/aiot/gear";
 import type { Reseller } from "@/features/reseller";
 import type { StockTxn, StockTxnOutboundType } from "@/features/stock";
 

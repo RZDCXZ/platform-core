@@ -208,6 +208,15 @@ export const cookPortalWebsiteConfig = async () => {
       runParams: "/rcm",
       showInList: true,
     },
+    {
+      icon: faker.image.personPortrait(),
+      name: "AIoT",
+      notes: "Artificial Intelligence of Things",
+      appId: "com.haivivi.artificial_intelligence_of_things",
+      appPermId: "hvv.aiot",
+      runParams: "/aiot",
+      showInList: true,
+    },
   ];
 
   await upsertPortalAppList({
