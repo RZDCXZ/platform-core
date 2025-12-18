@@ -3,9 +3,7 @@
 import { pms } from "src/lib/sdk";
 
 import { listResourcesWithPolicy } from "@/features/common/policy";
-import {
-  listResourcePolicy,
-} from "@/features/resource-policy";
+import { listResourcePolicy } from "@/features/resource-policy";
 import type { IResponsePaginated } from "@/types/actions";
 
 import { toDeviceSeries } from "./dto";
@@ -15,6 +13,8 @@ import type {
   ListDeviceSeriesQuery,
   ListDeviceSeriesWithResourcePolicyQuery,
   DeviceSeriesWithResourcePolicy,
+  UpdateDeviceSeriesDto,
+  CreateDeviceSeriesDto,
 } from "./types";
 
 /**
@@ -77,4 +77,35 @@ export async function listDeviceSeriesWithResourcePolicy(
   });
 
   return result as IResponsePaginated<DeviceSeriesWithResourcePolicy>;
+}
+
+/**
+ * 更新设备系列
+ * @param id - ID
+ * @param dto - 设备系列属性
+ */
+export async function updateDeviceSeries(
+  id: string,
+  dto: UpdateDeviceSeriesDto,
+): Promise<DeviceSeries> {
+  const res = await pms.updateDeviceSeries({
+    path: {
+      searchCriteria: id,
+    },
+    body: dto,
+  });
+  return toDeviceSeries(res.data);
+}
+
+/**
+ * 创建设备系列
+ * @param dto - 设备系列属性
+ */
+export async function createDeviceSeries(
+  dto: CreateDeviceSeriesDto,
+): Promise<DeviceSeries> {
+  const res = await pms.createDeviceSeries({
+    body: dto,
+  });
+  return toDeviceSeries(res.data);
 }

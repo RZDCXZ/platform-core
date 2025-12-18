@@ -36,3 +36,12 @@ export interface ListDeviceSeriesWithResourcePolicyQuery
   scope?: string[];
   status?: ShelfStatus; // 上下架状态
 }
+
+export interface CreateDeviceSeriesDto {
+  seriesName: string;
+  bu: string;
+}
+export interface UpdateDeviceSeriesDto {
+  seriesName?: string;
+  bu?: string;
+}

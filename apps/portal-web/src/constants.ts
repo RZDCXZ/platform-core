@@ -165,3 +165,7 @@ export const giftCardErrCodes: Record<string, string> = {
 export const projectErrCodes: Record<string, string> = {
   DUPLICATE_KEY: "项目KEY不可重复，请重新输入",
 };
+
+export const deviceSeriesErrCodes: Record<string, string> = {
+  DUPLICATE_SERIES_NAME_BU: "设备系列名和商业单位BU组合已存在",
+};

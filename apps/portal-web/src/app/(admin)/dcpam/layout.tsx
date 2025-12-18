@@ -1,4 +1,4 @@
-import { BriefcaseBusiness } from "lucide-react";
+import { BriefcaseBusiness, Server } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
@@ -37,6 +37,13 @@ const menuItems: IMenuItem[] = [
         matchRegex: routes.apps.dcpam.partner.series.view.path(":id"),
       },
     ],
+  },
+  {
+    key: "dcpam-device-series",
+    label: "设备系列管理",
+    url: routes.apps.dcpam.deviceSeries.index.path,
+    permissions: routes.apps.dcpam.deviceSeries.index.permissions,
+    icon: <Server size={16} />,
   },
 ];
 
