@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
+import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import dayjs from "@/dayjs-config";
 import {
   createAccessPolicy,
@@ -18,6 +19,7 @@ import {
 } from "@/features/character";
 import { ShelfStatus } from "@/features/common/shelf";
 import { getDeviceSeries } from "@/features/device-series";
+import { listResourcePolicy } from "@/features/resource-policy";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
@@ -75,7 +77,27 @@ export const setDisplayOrder = makeAction(
 
 export const listAccessPoliciesWithCharacter = makeAction(
   async (scope: string[]) => {
-    const { result: policies } = await listAccessPolicies({
+    // 获取当前 partner
+    const { data: partner } = await getPartnerByCurrentUser();
+    const partnerId = partner?.id;
+
+    if (!partnerId) {
+      return [];
+    }
+
+    // 获取当前 partner 下的所有角色 ID
+    const { result: resourcePolicies } = await listResourcePolicy({
+      scopes: [`PARTNER:${partnerId}`],
+      resourceType: "CHARACTER",
+      limit: 1000,
+      populate: true,
+    });
+    const partnerCharacterIds = new Set(
+      resourcePolicies.map((policy) => policy.resource),
+    );
+
+    // 获取设备系列下的所有访问策略
+    const { result: allPolicies } = await listAccessPolicies({
       scopes: scope.map((v) => `DEVICE_SERIES_CODE:${v}`),
       resourceType: "CHARACTER",
       limit: 1000,
@@ -83,7 +105,12 @@ export const listAccessPoliciesWithCharacter = makeAction(
       sort: "-displayOrder",
     });
 
-    return policies;
+    // 筛选出属于当前 partner 角色的访问策略
+    const filteredPolicies = allPolicies.filter((policy) =>
+      partnerCharacterIds.has(policy.resource),
+    );
+
+    return filteredPolicies;
   },
 );
 export const listAllTags = makeAction(
