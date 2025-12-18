@@ -1,4 +1,4 @@
-import { UsersRound } from "lucide-react";
+import { Globe, UsersRound } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
@@ -19,6 +19,13 @@ const menuItems: IMenuItem[] = [
     url: routes.apps.partner.index.path,
     permissions: routes.apps.partner.index.permissions,
     icon: <UsersRound size={16} />,
+  },
+  {
+    key: "device-sellers",
+    label: "销售渠道",
+    url: routes.apps.partner.deviceSellers.path,
+    permissions: routes.apps.partner.deviceSellers.permissions,
+    icon: <Globe size={16} />,
   },
 ];
 

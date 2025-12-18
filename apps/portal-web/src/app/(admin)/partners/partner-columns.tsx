@@ -68,21 +68,21 @@ export const usePartnerColumns = () => {
             type: "link",
             label: "编辑",
             icon: PenLine,
-            permissions: [permissions.partner.edit],
+            permissions: [permissions.partner.partners.edit],
             href: routes.apps.partner.edit.path(row.original.id),
           },
           {
             type: "link",
             label: "查看",
             icon: Eye,
-            permissions: [permissions.partner.view],
+            permissions: [permissions.partner.partners.view],
             href: routes.apps.partner.show.path(row.original.id),
           },
           {
             type: "button",
             label: "删除",
             icon: Trash2,
-            permissions: [permissions.partner.delete],
+            permissions: [permissions.partner.partners.delete],
             handler: () => {
               handleDelete(row.original);
             },

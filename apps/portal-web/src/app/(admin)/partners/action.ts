@@ -42,7 +42,7 @@ export const listPartnerAction = makeAction(
   },
   {
     permission: {
-      requiredPermissions: [permissions.partner.view],
+      requiredPermissions: [permissions.partner.partners.view],
     },
   },
 );
@@ -58,7 +58,7 @@ export const createPartnerWithBaseInfo = makeAction(
   {
     customErrorCodes: partnerErrCodes,
     permission: {
-      requiredPermissions: [permissions.partner.create],
+      requiredPermissions: [permissions.partner.partners.create],
     },
   },
 );
@@ -71,7 +71,7 @@ export const deletePartnerById = makeAction(
   },
   {
     permission: {
-      requiredPermissions: [permissions.partner.delete],
+      requiredPermissions: [permissions.partner.partners.delete],
     },
   },
 );
@@ -130,7 +130,7 @@ export const updqatePartnerById = makeAction(
   {
     customErrorCodes: partnerErrCodes,
     permission: {
-      requiredPermissions: [permissions.partner.edit],
+      requiredPermissions: [permissions.partner.partners.edit],
     },
   },
 );
@@ -142,7 +142,7 @@ export const getPartnerById = makeAction(
   },
   {
     permission: {
-      requiredPermissions: [permissions.partner.view],
+      requiredPermissions: [permissions.partner.partners.view],
     },
   },
 );
@@ -154,7 +154,7 @@ export const listAllNamespaces = makeAction(
   },
   {
     permission: {
-      requiredPermissions: [permissions.partner.edit],
+      requiredPermissions: [permissions.partner.partners.edit],
     },
   },
 );
@@ -166,7 +166,7 @@ export const listAllScopes = makeAction(
   },
   {
     permission: {
-      requiredPermissions: [permissions.partner.edit],
+      requiredPermissions: [permissions.partner.partners.edit],
     },
   },
 );
@@ -178,7 +178,7 @@ export const listAllProducts = makeAction(
   },
   {
     permission: {
-      requiredPermissions: [permissions.partner.edit],
+      requiredPermissions: [permissions.partner.partners.edit],
     },
   },
 );
@@ -195,7 +195,7 @@ export const getPartnerResourcePolicies = makeAction(
   },
   {
     permission: {
-      requiredPermissions: [permissions.partner.view],
+      requiredPermissions: [permissions.partner.partners.view],
     },
   },
 );
