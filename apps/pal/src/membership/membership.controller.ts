@@ -15,6 +15,7 @@ import {
   Post,
   PreconditionFailedException,
   Query,
+  Request,
   Res,
   UseInterceptors,
 } from "@nestjs/common";
@@ -26,6 +27,7 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
 import { Response } from "express";
 import { times } from "lodash";
 
@@ -719,8 +721,9 @@ export class MembershipController {
   @Post(":membershipId/@fixGearEventsPoints")
   async fixGearEventsPoints(
     @Param("membershipId") membershipId: string,
-    @Body() dto: FixGearEventsPointsDto
+    @Body() dto: FixGearEventsPointsDto,
+    @Request() req: RequestWithPassport,
   ) {
-    return await this.membershipService.fixGearEventsPoints(membershipId, dto);
+    return await this.membershipService.fixGearEventsPoints(membershipId, dto, req.user.subject);
   }
 }

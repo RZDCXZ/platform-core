@@ -7,7 +7,8 @@ import { customAlphabet } from "nanoid";
 
 import { errCodes } from "src/common";
 import { settings } from "src/config";
-import { DeviceLogService, DeviceLogType } from "src/device-log";
+import { DeviceLogDocument, DeviceLogService, DeviceLogSource, DeviceLogType } from "src/device-log";
+import { CreateDeviceLogUserPointUpdatedDto } from "src/device-log/dto/create-device-log-user-point-updated.dto";
 import {
   DeviceLogPayloadUserPointUpdated,
   UserPointUpdateType,
@@ -437,7 +438,7 @@ export class MembershipService {
       .exec();
   }
 
-  async fixGearEventsPoints(membershipId: string, dto: FixGearEventsPointsDto) {
+  async fixGearEventsPoints(membershipId: string, dto: FixGearEventsPointsDto, uid: string) {
     const { start, end } = dto;
     // 首先获取会员
     const membership = await this.get(membershipId);
@@ -468,10 +469,11 @@ export class MembershipService {
       ]);
 
       // 计算需要添加的总积分
-      const pointsToAdd = this.calculatePointsToAdd(
+      const pointsToAdd = await this.calculatePointsToAdd(
         days,
         aiotLogsMap,
         pointLogsMap,
+        uid,
       );
 
       // 批量添加所有积分
@@ -498,8 +500,8 @@ export class MembershipService {
   private async getAiotLogsGroupedByDay(
     uid: string,
     days: Date[],
-  ): Promise<Map<string, boolean>> {
-    const logsMap = new Map<string, boolean>();
+  ): Promise<Map<string, DeviceLogDocument | undefined>> {
+    const logsMap = new Map<string, DeviceLogDocument | undefined>();
 
     // 使用并发查询提高效率，但控制并发数量避免数据库压力
     const concurrency = 5; // 最多5个并发查询
@@ -529,16 +531,19 @@ export class MembershipService {
             _limit: 1, // 只需要知道是否存在，不需要获取所有记录
           });
 
-          return { dayKey, hasLogs: aiotLogs.length > 0 };
+          return {
+            dayKey,
+            log: aiotLogs.length > 0 ? aiotLogs[0] : undefined
+          };
         } catch (error) {
           console.warn(`Failed to query AIOT logs for day ${dayKey}:`, error);
-          return { dayKey, hasLogs: false };
+          return { dayKey, log: undefined };
         }
       });
 
       const results = await Promise.all(promises);
-      results.forEach(({ dayKey, hasLogs }) => {
-        logsMap.set(dayKey, hasLogs);
+      results.forEach(({ dayKey, log }) => {
+        logsMap.set(dayKey, log);
       });
     }
 
@@ -608,24 +613,55 @@ export class MembershipService {
   /**
    * 基于每日分析计算需要添加的总积分
    */
-  private calculatePointsToAdd(
+  private async calculatePointsToAdd(
     days: Date[],
-    aiotLogsMap: Map<string, boolean>,
+    aiotLogsMap: Map<string, DeviceLogDocument | undefined>,
     pointLogsMap: Map<string, boolean>,
-  ): number {
+    uid: string,
+  ): Promise<number> {
     let totalPoints = 0;
+    const dtos: {
+      dayKey: string;
+      dto: CreateDeviceLogUserPointUpdatedDto;
+    }[] = [];
 
     for (const day of days) {
       const dayKey = dayjs(day).format("YYYY-MM-DD");
-      const hasAiotLogs = aiotLogsMap.get(dayKey) || false;
+      const aiotLog = aiotLogsMap.get(dayKey);
       const hasGearCheckInPoints = pointLogsMap.get(dayKey) || false;
 
       // 如果当天有AIOT日志但没有设备打卡积分，则添加积分
-      if (hasAiotLogs && !hasGearCheckInPoints) {
+      if (aiotLog && !hasGearCheckInPoints) {
         totalPoints += settings.checkInPoint;
+        dtos.push({
+          dayKey,
+          dto: {
+          userId: uid,
+          source: DeviceLogSource.SYSTEM,
+          userIds: aiotLog.userIds,
+          virtualDeviceIds: aiotLog.virtualDeviceIds,
+          gearIds: aiotLog.gearIds,
+          characterIds: aiotLog.characterIds,
+          chatTopicIds: aiotLog.chatTopicIds,
+          payload: {
+            userId: aiotLog.userIds[0],
+            type: UserPointUpdateType.GEAR_CHECK_IN,
+            gearId: aiotLog.gearIds[0],
+            virtualDeviceId: aiotLog.virtualDeviceIds[0],
+            gearCheckInRecordId: null,
+            amount: settings.checkInPoint,
+          },
+        }
+        });
       }
     }
 
+    if (dtos.length > 0) {
+      // 批量创建积分日志
+      await this.deviceLogService.batchCreateUserPointLogs(dtos).catch((error) => {
+        console.error("Failed to create user point added logs:", error);
+      });
+    }
     return totalPoints;
   }
 }
