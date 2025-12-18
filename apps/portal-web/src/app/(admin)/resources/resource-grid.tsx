@@ -1,6 +1,7 @@
 "use client";
 
 import { ControlledPagination } from "@/components/controlled-pagination";
+import { ResponsiveContainer } from "@/components/ui/responsive-container";
 
 import { CreateResourceModal } from "./create-resource";
 import { ResourceCard } from "./resource-card";
@@ -39,10 +40,12 @@ function ResourceGrid({
   return (
     <>
       <div className="bg-card border-border flex size-full min-h-0 flex-col gap-0 rounded-lg border-[0.5px] shadow-card">
-        <ToolbarComponent
-          pagination={paginationComponent}
-          labelId={initialLabelId || ""}
-        />
+        <ResponsiveContainer>
+          <ToolbarComponent
+            pagination={paginationComponent}
+            labelId={initialLabelId || ""}
+          />
+        </ResponsiveContainer>
         <div className="bg-card min-h-0 grow overflow-hidden">
           <div className="h-full overflow-auto">
             <div className="p-6">

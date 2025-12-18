@@ -7,7 +7,7 @@ import { Download } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { ExportModal } from "@/components/xlsx-export-modal";
 import type { Leads, ListLeadsQuery } from "@/features/website-content";
 import type { SearchParamsType } from "@/types/search";
@@ -57,17 +57,16 @@ export function LeadsTableToolbar({ pagination }: LeadsTableToolbarProps) {
           title="订阅邮箱数据导出"
         />
       ) : null}
-      <Button
+      <ResponsiveButton
         variant="outline"
         size="sm"
-        className="h-8 gap-2 rounded-md px-3 text-xs"
+        className="h-8 rounded-md px-3 text-xs"
         onClick={() => {
           setExportVisible(true);
         }}
-      >
-        <Download size={16} />
-        导出
-      </Button>
+        icon={Download}
+        label="导出"
+      />
       {pagination}
     </div>
   );

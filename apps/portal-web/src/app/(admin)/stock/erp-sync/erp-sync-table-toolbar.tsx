@@ -4,7 +4,7 @@ import { type Table } from "@tanstack/react-table";
 import { Plus } from "lucide-react";
 
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { type SyncSource } from "@/features/erp-sync";
 import { routes } from "@/lib/route";
 
@@ -24,15 +24,14 @@ export function ErpSyncTableToolbar({
         requiredPermissions={routes.apps.stock.erpSync.create.permissions}
       >
         <div className="inline-flex items-center gap-3">
-          <Button
+          <ResponsiveButton
+            icon={Plus}
+            label="新增 ERP 数据"
             className="rounded-lg border text-xs"
             variant="ghost"
             onClick={onShowModal}
             size="sm"
-          >
-            <Plus className="size-3.5" />
-            新增 ERP 数据
-          </Button>
+          />
         </div>
       </PermissionGuard>
       <div className="ml-auto">{pagination}</div>

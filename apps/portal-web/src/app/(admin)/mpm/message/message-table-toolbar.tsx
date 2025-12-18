@@ -6,13 +6,13 @@ import { useRouter, useSearchParams } from "next/navigation";
 
 import { withKey } from "@/app/(admin)/mpm/utils";
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { type Message } from "@/features/push/message";
 import { permissions, routes } from "@/lib/route";
 
@@ -40,10 +40,13 @@ export function MessageTableToolbar({ pagination }: MessageTableToolbarProps) {
         <PermissionGuard requiredPermissions={[permissions.mpm.message.create]}>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" className="h-8 text-xs">
-                <Plus size={16} />
-                <span className="text-xs">新建消息</span>
-              </Button>
+              <ResponsiveButton
+                icon={Plus}
+                label="新建消息"
+                variant="outline"
+                size="sm"
+                className="h-8 text-xs"
+              />
             </DropdownMenuTrigger>
             <DropdownMenuContent side="right" align="start">
               <DropdownMenuItem onClick={handleCreatePushMessage}>

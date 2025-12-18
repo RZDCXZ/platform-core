@@ -25,6 +25,7 @@ import { ControlledPagination } from "@/components/controlled-pagination";
 import { Spin } from "@/components/loading";
 import { TextTruncate } from "@/components/text-truncate";
 import { Button } from "@/components/ui/button";
+import { ResponsiveContainer } from "@/components/ui/responsive-container";
 import {
   Table,
   TableBody,
@@ -521,12 +522,9 @@ function ControlledDataTable({
   return (
     <div className={cn("flex h-full flex-col", className)}>
       {DataTableToolbar ? (
-        <div className="overflow-x-auto">
-          <DataTableToolbar
-            table={table}
-            pagination={paginationComponent}
-          />
-        </div>
+        <ResponsiveContainer>
+          <DataTableToolbar table={table} pagination={paginationComponent} />
+        </ResponsiveContainer>
       ) : null}
       <div
         className="flex min-h-0 flex-1 flex-col overflow-y-auto"

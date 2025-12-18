@@ -5,7 +5,7 @@ import { Plus } from "lucide-react";
 import { useState } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { type Product } from "@/features/product";
 import { permissions } from "@/lib/route";
 
@@ -25,14 +25,13 @@ export function ProductTopicTableToolbar({
     <>
       <div className="bg-card border-border-table flex flex-none justify-start border-b-[0.5px] p-4">
         <PermissionGuard requiredPermissions={[permissions.dsppm.create]}>
-          <Button
-            className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+          <ResponsiveButton
+            icon={Plus}
+            label="新增产品"
+            className="py-1.5! h-8 rounded-lg bg-transparent text-xs leading-[18px]"
             onClick={() => setShowCreateModal(true)}
             variant="outline"
-          >
-            <Plus size={16} />
-            新增产品
-          </Button>
+          />
         </PermissionGuard>
         <div className="ml-auto">{pagination}</div>
       </div>

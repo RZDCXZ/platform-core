@@ -1,5 +1,10 @@
 import { isNumber } from "lodash";
-import { ChevronsLeft, ChevronsRight } from "lucide-react";
+import {
+  ChevronFirst,
+  ChevronLast,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -14,6 +19,8 @@ import {
 
 import { calculatePagination } from "./helpers";
 
+export type PaginationMode = "wide" | "compact" | "auto";
+
 export interface ControlledPaginationProps {
   disabled?: boolean;
   current?: number;
@@ -23,6 +30,8 @@ export interface ControlledPaginationProps {
   showTotal?: boolean;
   showSizeChanger?: boolean;
   onPageChange?: (pageIndex: number, pageSize: number) => void;
+  /** 显示模式：wide(宽版) | compact(窄版) | auto(自动响应式，默认) */
+  mode?: PaginationMode;
 }
 
 function ControlledPagination({
@@ -34,6 +43,7 @@ function ControlledPagination({
   showTotal = true,
   showSizeChanger,
   onPageChange,
+  mode = "auto",
 }: ControlledPaginationProps) {
   const [pages, pageCount] = useMemo(() => {
     const { visiblePages, totalPages } = calculatePagination({
@@ -79,90 +89,138 @@ function ControlledPagination({
       ) : null}
 
       <div className="flex items-center gap-1">
+        {/* 首页按钮 */}
         <Button
           disabled={current === 0 || disabled}
           onClick={() => {
-            onPageChange?.(current - 1, pageSize);
+            onPageChange?.(0, pageSize);
           }}
           size="sm"
           variant="outline"
           className="border-input/50 h-8 w-8 rounded bg-transparent p-0 shadow-none"
         >
-          <ChevronsLeft className="size-3" />
+          <ChevronFirst className="size-3" />
         </Button>
-        {pages.map((page, index) => (
-          <Button
-            key={`${index + 1}`}
-            color={current === Number(page) - 1 ? "primary" : undefined}
-            disabled={!isNumber(page) || disabled}
-            onClick={() => {
-              onPageChange?.(Number(page) - 1, pageSize);
-            }}
-            size="sm"
-            variant={current === Number(page) - 1 ? "default" : "outline"}
-            className={`border-input/50 h-8 w-8 rounded p-0 text-xs font-medium shadow-none ${current === Number(page) - 1
-              ? "bg-primary text-primary-foreground"
-              : "bg-transparent"
-              }`}
-          >
-            {page}
-          </Button>
-        ))}
-        {/* 跳转页码输入框 */}
-        <Input
-          className="placeholder:text-placeholder! border-input/50 disabled:bg-muted-foreground/10 text-xs! focus-visible:border-input/50 h-8 w-16 rounded bg-transparent px-2 py-0 text-center shadow-none outline-none focus-visible:ring-0"
-          placeholder="请输入"
-          value={inputValue}
-          disabled={disabled || pageCount <= 1}
-          onChange={handleInputChange}
-          onBlur={handleInputConfirm}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              handleInputConfirm();
-            }
-          }}
-          inputMode="numeric"
-        />
+        {/* 上一页按钮 - wide 模式不显示，auto 模式响应式显示 */}
+        {mode !== "wide" && (
+          <div className={mode === "auto" ? "@5xl:hidden" : undefined}>
+            <Button
+              disabled={current === 0 || disabled}
+              onClick={() => {
+                onPageChange?.(current - 1, pageSize);
+              }}
+              size="sm"
+              variant="outline"
+              className="border-input/50 h-8 w-8 rounded bg-transparent p-0 shadow-none"
+            >
+              <ChevronLeft className="size-3" />
+            </Button>
+          </div>
+        )}
+        {/* 页码按钮 - compact 模式不显示，auto 模式响应式显示 */}
+        {mode !== "compact" &&
+          pages.map((page, index) => (
+            <div
+              key={`${index + 1}`}
+              className={mode === "auto" ? "hidden @5xl:block" : undefined}
+            >
+              <Button
+                color={current === Number(page) - 1 ? "primary" : undefined}
+                disabled={!isNumber(page) || disabled}
+                onClick={() => {
+                  onPageChange?.(Number(page) - 1, pageSize);
+                }}
+                size="sm"
+                variant={current === Number(page) - 1 ? "default" : "outline"}
+                className={`border-input/50 h-8 w-8 rounded p-0 text-xs font-medium shadow-none ${
+                  current === Number(page) - 1
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-transparent"
+                }`}
+              >
+                {page}
+              </Button>
+            </div>
+          ))}
+        {/* 跳转页码输入框 - compact 模式不显示，auto 模式响应式显示 */}
+        {mode !== "compact" && (
+          <div className={mode === "auto" ? "hidden @5xl:block" : undefined}>
+            <Input
+              className="placeholder:text-placeholder! border-input/50 disabled:bg-muted-foreground/10 text-xs! focus-visible:border-input/50 h-8 w-16 rounded bg-transparent px-2 py-0 text-center shadow-none outline-none focus-visible:ring-0"
+              placeholder="请输入"
+              value={inputValue}
+              disabled={disabled || pageCount <= 1}
+              onChange={handleInputChange}
+              onBlur={handleInputConfirm}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  handleInputConfirm();
+                }
+              }}
+              inputMode="numeric"
+            />
+          </div>
+        )}
+        {/* 下一页按钮 - wide 模式不显示，auto 模式响应式显示 */}
+        {mode !== "wide" && (
+          <div className={mode === "auto" ? "@5xl:hidden" : undefined}>
+            <Button
+              disabled={current + 1 >= pageCount || disabled}
+              onClick={() => {
+                onPageChange?.(current + 1, pageSize);
+              }}
+              size="sm"
+              variant="outline"
+              className="border-input/50 h-8 w-8 rounded bg-transparent p-0 shadow-none"
+            >
+              <ChevronRight className="size-3" />
+            </Button>
+          </div>
+        )}
+        {/* 末页按钮 */}
         <Button
-          aria-label="pagination-next"
+          aria-label="pagination-last"
           disabled={current + 1 >= pageCount || disabled}
           onClick={() => {
-            onPageChange?.(current + 1, pageSize);
+            onPageChange?.(pageCount - 1, pageSize);
           }}
           size="sm"
           variant="outline"
           className="border-input/50 h-8 w-8 rounded bg-transparent p-0 shadow-none"
         >
-          <ChevronsRight className="size-3" />
+          <ChevronLast className="size-3" />
         </Button>
       </div>
 
-      {showSizeChanger ? (
-        <Select
-          value={pageSize.toString()}
-          onValueChange={(value) => {
-            if (typeof value === "string" || typeof value === "number") {
-              onPageChange?.(0, Number(value));
-            }
-          }}
-        >
-          <SelectTrigger className="h-8! border-input/50 min-w-24 rounded px-3 text-xs font-normal shadow-none">
-            <SelectValue
-              placeholder={
-                pageSizeOptionsFormatted.find(
-                  ({ value }) => value === pageSize.toString(),
-                )?.label
+      {/* 每页条数选择器 - compact 模式不显示，auto 模式响应式显示 */}
+      {showSizeChanger && mode !== "compact" ? (
+        <div className={mode === "auto" ? "hidden @5xl:block" : undefined}>
+          <Select
+            value={pageSize.toString()}
+            onValueChange={(value) => {
+              if (typeof value === "string" || typeof value === "number") {
+                onPageChange?.(0, Number(value));
               }
-            />
-          </SelectTrigger>
-          <SelectContent side="top">
-            {pageSizeOptionsFormatted.map(({ label, value }) => (
-              <SelectItem key={value} value={value} className="text-xs">
-                {label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+            }}
+          >
+            <SelectTrigger className="h-8! border-input/50 min-w-24 rounded px-3 text-xs font-normal shadow-none">
+              <SelectValue
+                placeholder={
+                  pageSizeOptionsFormatted.find(
+                    ({ value }) => value === pageSize.toString(),
+                  )?.label
+                }
+              />
+            </SelectTrigger>
+            <SelectContent side="top">
+              {pageSizeOptionsFormatted.map(({ label, value }) => (
+                <SelectItem key={value} value={value} className="text-xs">
+                  {label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       ) : null}
     </div>
   );

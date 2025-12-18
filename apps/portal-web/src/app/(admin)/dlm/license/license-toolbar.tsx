@@ -4,7 +4,7 @@ import { type Table } from "@tanstack/react-table";
 import { Upload } from "lucide-react";
 
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { type LicenseImportRecord } from "@/features/license-import-records";
 import { permissions } from "@/lib/route";
 
@@ -25,15 +25,14 @@ export function LicenseTableToolbar({ pagination }: LicenseTableToolbarProps) {
     <div className="bg-card border-border flex flex-none justify-start border-b p-4">
       <PermissionGuard requiredPermissions={[permissions.dlm.license.create]}>
         <div className="inline-flex items-center gap-3">
-          <Button
+          <ResponsiveButton
+            icon={Upload}
+            label="导入入网许可"
             className="rounded-lg border text-xs"
             variant="ghost"
             onClick={showModal}
             size="sm"
-          >
-            <Upload className="size-3" />
-            导入入网许可
-          </Button>
+          />
         </div>
       </PermissionGuard>
       <div className="ml-auto">{pagination}</div>

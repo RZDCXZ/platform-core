@@ -5,7 +5,7 @@ import { Plus } from "lucide-react";
 import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import type { User } from "@/features/user";
 import { routes } from "@/lib/route";
 
@@ -34,15 +34,14 @@ export function UserTableToolbar({ pagination }: UserTableToolbarProps) {
             aria-label="Create partner link"
             href={`${routes.apps.partnerProfile.user.create.path}?ns=${selectedNamespace?.ns}`}
           >
-            <Button
-              className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+            <ResponsiveButton
+              icon={Plus}
+              label="新增用户"
+              className="py-1.5! h-8 rounded-lg bg-transparent text-xs leading-[18px]"
               variant="outline"
               data-cy="create-user"
               size="sm"
-            >
-              <Plus size={16} />
-              新增用户
-            </Button>
+            />
           </Link>
         </PermissionGuard>
       </div>

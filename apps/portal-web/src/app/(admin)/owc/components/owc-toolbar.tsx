@@ -5,13 +5,13 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { NakedCard } from "@/components/card-container";
-import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { LanguageSelector } from "@/features/website-content/react/language-selector";
 
 interface PreviewItem {
@@ -74,34 +74,26 @@ export function OWCToolbar({
       {canEdit && (
         <div className="flex items-center justify-center gap-3">
           <div className="flex items-center justify-center">
-            <Button
+            <ResponsiveButton
               type="button"
               variant="ghost"
-              className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
+              className="text-foreground/60 h-8 rounded-lg px-3 font-normal"
               onClick={handleSave}
               disabled={isSaving || isPublishing}
-            >
-              <>
-                {isSaving ? (
-                  <Loader2 size={16} className="mr-1.5 animate-spin" />
-                ) : (
-                  <Check size={16} className="text-foreground" />
-                )}
-                保存
-              </>
-            </Button>
+              icon={isSaving ? Loader2 : Check}
+              label="保存"
+            />
             {previewList && previewList.length > 0 ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button
+                  <ResponsiveButton
                     type="button"
                     variant="ghost"
-                    className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
+                    className="text-foreground/60 h-8 rounded-lg px-3 font-normal"
                     disabled={isSaving || isPublishing}
-                  >
-                    <Eye size={16} className="text-foreground" />
-                    预览
-                  </Button>
+                    icon={Eye}
+                    label="预览"
+                  />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>
                   {previewList.map((item, index) => (
@@ -124,30 +116,24 @@ export function OWCToolbar({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Button
+                <ResponsiveButton
                   type="button"
                   variant="ghost"
-                  className="text-foreground/60 h-8 gap-1.5 rounded-lg px-3 font-normal"
+                  className="text-foreground/60 h-8 rounded-lg px-3 font-normal"
                   disabled={isSaving || isPublishing || !previewUrl}
-                >
-                  <Eye size={16} className="text-foreground" />
-                  预览
-                </Button>
+                  icon={Eye}
+                  label="预览"
+                />
               </Link>
             )}
           </div>
-          <Button
-            className="h-8 gap-1.5 rounded-lg px-3"
+          <ResponsiveButton
+            className="h-8 rounded-lg px-3"
             disabled={isSaving || isPublishing}
             onClick={handlePublish}
-          >
-            {isPublishing ? (
-              <Loader2 size={16} className="mr-1.5 animate-spin" />
-            ) : (
-              <Send size={16} />
-            )}
-            保存并发布
-          </Button>
+            icon={isPublishing ? Loader2 : Send}
+            label="保存并发布"
+          />
         </div>
       )}
     </NakedCard>

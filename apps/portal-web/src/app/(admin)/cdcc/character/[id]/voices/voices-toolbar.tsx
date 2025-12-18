@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { BatchProgress } from "@/components/batch-executor";
 import { useConfirmDialog } from "@/components/dialog";
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import {
   Tooltip,
   TooltipContent,
@@ -70,47 +70,44 @@ export function VoiceToolbar({ pagination }: VoiceToolbarProps) {
     <div className="bg-card border-border-table flex items-center justify-between gap-3 border-b-[0.5px] p-4">
       <div className="flex items-center justify-center gap-3">
         <PermissionGuard requiredPermissions={[permissions.cdcc.publish]}>
-          <Button
-            className="gap-1.5 rounded-lg"
+          <ResponsiveButton
+            className="rounded-lg"
             variant="outline"
             disabled={isAllListed}
             onClick={() => {
               handleBatchShelf(ShelfStatus.LIST);
             }}
             size="sm"
-          >
-            <Upload size={16} />
-            <span>该页全上架</span>
-          </Button>
-          <Button
-            className="gap-1.5 rounded-lg"
+            icon={Upload}
+            label="该页全上架"
+          />
+          <ResponsiveButton
+            className="rounded-lg"
             variant="outline"
             disabled={isAllUnlisted}
             onClick={() => {
               handleBatchShelf(ShelfStatus.UNLIST);
             }}
             size="sm"
-          >
-            <Download size={16} />
-            <span>该页全下架</span>
-          </Button>
+            icon={Download}
+            label="该页全下架"
+          />
         </PermissionGuard>
         <PermissionGuard requiredPermissions={[permissions.cdcc.sort]}>
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button
+              <ResponsiveButton
                 aria-label="Show voices"
-                className="gap-1.5 rounded-lg"
+                className="rounded-lg"
                 variant="outline"
                 disabled={!listedCount}
                 onClick={() => {
                   setShowSortVoiceModal(true);
                 }}
                 size="sm"
-              >
-                <ArrowUpDown size={24} />
-                <span>调整顺序</span>
-              </Button>
+                icon={ArrowUpDown}
+                label="调整顺序"
+              />
             </TooltipTrigger>
             <TooltipContent className="rounded-lg">
               {listedCount > 0

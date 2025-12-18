@@ -3,7 +3,7 @@ import { Plus } from "lucide-react";
 import Link from "next/link";
 
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { type Partner } from "@/features/partner";
 import { routes } from "@/lib/route";
 
@@ -23,10 +23,13 @@ export function PartnerTableToolbar({ pagination }: PartnerTableToolbarProps) {
             aria-label="Create partner link"
             href={routes.apps.partner.create.path}
           >
-            <Button className="rounded-lg" variant="outline" size="sm">
-              <Plus size={16} />
-              <span className="text-xs">新建合作伙伴</span>
-            </Button>
+            <ResponsiveButton
+              icon={Plus}
+              label="新建合作伙伴"
+              className="rounded-lg text-xs"
+              variant="outline"
+              size="sm"
+            />
           </Link>
         </div>
       </PermissionGuard>

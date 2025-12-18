@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { ExportModal } from "@/components/xlsx-export-modal";
 import { listFigurinesCard } from "@/features/figurine-card";
 import { permissions } from "@/lib/route";
@@ -33,27 +33,25 @@ export function FigurineCardTableToolbar({
           <PermissionGuard
             requiredPermissions={[permissions.rcm.figurineCard.create]}
           >
-            <Button
-              className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+            <ResponsiveButton
+              icon={Plus}
+              label="新建F卡"
+              className="py-1.5! h-8 rounded-lg bg-transparent text-xs leading-[18px]"
               variant="outline"
               onClick={() => setShowCreateDialog(true)}
-            >
-              <Plus size={16} />
-              新建F卡
-            </Button>
+            />
           </PermissionGuard>
           <PermissionGuard
             requiredPermissions={[permissions.rcm.figurineCard.export]}
           >
-            <Button
-              className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+            <ResponsiveButton
+              icon={Download}
+              label="导出"
+              className="py-1.5! h-8 rounded-lg bg-transparent text-xs leading-[18px]"
               variant="outline"
               onClick={() => setShowExportDialog(true)}
               disabled={!figurineCards.length}
-            >
-              <Download size={16} />
-              导出
-            </Button>
+            />
           </PermissionGuard>
         </div>
         <div className="ml-auto">{pagination}</div>

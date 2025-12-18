@@ -13,6 +13,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { UploadableTextarea } from "@/components/uploadable-textarea";
 import { deviceStatusUiList } from "@/features/device";
 
@@ -37,10 +38,13 @@ export function UpdateStatus() {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button className="rounded-lg border" variant="ghost" size="sm">
-            <SquarePen size={16} />
-            修改销售状态
-          </Button>
+          <ResponsiveButton
+            icon={SquarePen}
+            label="修改销售状态"
+            className="rounded-lg border"
+            variant="ghost"
+            size="sm"
+          />
         </DropdownMenuTrigger>
         <DropdownMenuContent>
           {deviceStatusUiList.map((item) => (

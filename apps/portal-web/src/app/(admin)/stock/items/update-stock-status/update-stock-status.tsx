@@ -16,6 +16,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { UploadableTextarea } from "@/components/uploadable-textarea";
 import { deviceStockStatusUiList } from "@/features/device";
 import { stockTxnOutboundTypeUiList } from "@/features/stock";
@@ -44,10 +45,13 @@ export function UpdateStockStatus() {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button className="rounded-lg border" variant="ghost" size="sm">
-            <Archive size={16} />
-            修改库存状态
-          </Button>
+          <ResponsiveButton
+            icon={Archive}
+            label="修改库存状态"
+            className="rounded-lg border"
+            variant="ghost"
+            size="sm"
+          />
         </DropdownMenuTrigger>
         <DropdownMenuContent>
           {deviceStockStatusUiList.map((item) => (

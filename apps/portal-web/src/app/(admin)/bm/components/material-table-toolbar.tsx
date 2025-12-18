@@ -8,7 +8,7 @@ import { useState } from "react";
 import { SupplierManageDialog } from "@/app/(admin)/bm/components/supplier";
 import { useMaterial } from "@/app/(admin)/bm/context";
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { type Material } from "@/features/material";
 import { permissions } from "@/lib/route";
 
@@ -49,40 +49,37 @@ export function MaterialTableToolbar({
           <PermissionGuard
             requiredPermissions={[permissions.bm.material.create]}
           >
-            <Button
-              className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+            <ResponsiveButton
+              icon={Plus}
+              label="新建物料"
+              className="py-1.5! h-8 rounded-lg bg-transparent text-xs leading-[18px]"
               onClick={() => setCreateDialogOpen(true)}
               variant="outline"
-            >
-              <Plus size={16} />
-              新建物料
-            </Button>
+            />
           </PermissionGuard>
           <PermissionGuard
             requiredPermissions={[permissions.bm.material.create]}
           >
-            <Button
-              className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+            <ResponsiveButton
+              icon={Upload}
+              label="导入物料"
+              className="py-1.5! h-8 rounded-lg bg-transparent text-xs leading-[18px]"
               onClick={showImportModal}
               variant="outline"
-            >
-              <Upload size={16} />
-              导入物料
-            </Button>
+            />
           </PermissionGuard>
           <PermissionGuard
             requiredPermissions={[permissions.bm.supplier.manage]}
           >
-            <Button
-              className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+            <ResponsiveButton
+              icon={Store}
+              label="供应商管理"
+              className="py-1.5! h-8 rounded-lg bg-transparent text-xs leading-[18px]"
               onClick={() => {
                 setShowSupplierDialog(true);
               }}
               variant="outline"
-            >
-              <Store size={16} />
-              供应商管理
-            </Button>
+            />
           </PermissionGuard>
           <div className="ml-auto">{pagination}</div>
         </div>
