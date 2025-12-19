@@ -123,6 +123,32 @@ function VirtualDeviceCard({
             >
               {getChatMode(virtualDevice)}
             </DescriptionItem>
+            <DescriptionItem
+              className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
+              label="播放专辑-音轨："
+            >
+              {virtualDevice.playlist
+                ? `${virtualDevice.playlist.album?.title ?? ""}-${virtualDevice.playlist.audioTrack?.title ?? ""}`
+                : undefined}
+            </DescriptionItem>
+            <DescriptionItem
+              className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
+              label="自定义唤醒词："
+            >
+              {virtualDevice.chatSettings?.customWakeUpWords}
+            </DescriptionItem>
+            <DescriptionItem
+              className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
+              label="自定义休眠词："
+            >
+              {virtualDevice.chatSettings?.customSleepWords}
+            </DescriptionItem>
+            <DescriptionItem
+              className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"
+              label="摇晃开机灵敏度："
+            >
+              {virtualDevice.chatSettings?.shakeSensitivityLevel}
+            </DescriptionItem>
             <hr className="border-border col-span-full my-1 border-t" />
             <DescriptionItem
               className="h-[56px] w-[240px] flex-wrap content-start items-start gap-6"

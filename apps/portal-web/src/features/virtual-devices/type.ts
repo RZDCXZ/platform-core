@@ -1,4 +1,5 @@
 import type { Character } from "@/features/character";
+import type { Playlist } from "@/features/playlist";
 
 import { Gender } from "../common/gender";
 
@@ -91,6 +92,9 @@ export interface ChatSettings {
   autoUpdateSpeakerInfo?: boolean;
   useDoubaoRealtime?: boolean;
   babblingMode?: boolean;
+  customWakeUpWords?: string;
+  customSleepWords?: string;
+  shakeSensitivityLevel?: number;
 }
 
 export interface PrivacySettings {
@@ -158,6 +162,8 @@ export interface VirtualDeviceWithChar {
   chatTopicId?: string;
   podId?: string;
   podcastId?: string;
+  playlistId?: string;
+  playlist?: Playlist;
   createAt?: Date;
   updateAt?: Date;
   createBy?: string;

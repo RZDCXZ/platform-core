@@ -32,6 +32,7 @@ export function toVirtualDeviceWithChar(
     chatTopicId: virtualDeviceWithChar.chatTopicId,
     podId: virtualDeviceWithChar.podId,
     podcastId: virtualDeviceWithChar.podcastId,
+    playlistId: virtualDeviceWithChar.playlistId,
     createAt: virtualDeviceWithChar.createAt,
     updateAt: virtualDeviceWithChar.updateAt,
     createBy: virtualDeviceWithChar.createBy,
