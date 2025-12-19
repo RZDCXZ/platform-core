@@ -1,6 +1,6 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import type { Label } from "@/features/label";
@@ -34,6 +34,7 @@ const useHook = ({
   labels = [],
 }: HookProp) => {
   const searchParams = useSearchParams();
+  const router = useRouter();
 
   // 获取当前标签页
   const currentTab = searchParams?.get("tab") || "base-info";
@@ -89,6 +90,7 @@ const useHook = ({
         toaster.success("声音列表已更新");
       } else {
         toaster.error(response.message || "声音列表更新失败");
+        router.refresh();
       }
     } catch {
       toaster.error("更新失败，请重试");
