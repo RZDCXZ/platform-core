@@ -13,7 +13,7 @@ export const MediaAssetPreview = ({ assets }: MediaAssetPreviewProps) => {
       {asset?.url ? (
         <FileThumbnail key={asset.url} fileUrl={asset.url} />
       ) : (
-        <div className="text-foreground/35 flex size-[44px] items-center justify-start">
+        <div className="text-foreground/35 flex size-[44px] items-center justify-start text-sm">
           无
         </div>
       )}
