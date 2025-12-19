@@ -5,7 +5,7 @@ import { Plus } from "lucide-react";
 import { useState } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import type { DeviceMfr } from "@/features/device-mfr";
 import { permissions } from "@/lib/route";
 
@@ -25,14 +25,13 @@ export function DeviceMfrTableToolbar({
     <div className="bg-card border-border-table flex flex-none justify-start border-b-[0.5px] p-4">
       <PermissionGuard requiredPermissions={[permissions.dlm.deviceMfr.create]}>
         <div className="inline-flex items-center gap-3">
-          <Button
+          <ResponsiveButton
             variant="outline"
             size="sm"
             onClick={() => setShowCreateDialog(true)}
-          >
-            <Plus size={16} />
-            创建制造商
-          </Button>
+            icon={Plus}
+            label="创建制造商"
+          />
         </div>
       </PermissionGuard>
       <div className="ml-auto">{pagination}</div>

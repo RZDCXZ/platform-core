@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { ExportModal } from "@/components/xlsx-export-modal";
 import { listPlans } from "@/features/plan";
 import { permissions } from "@/lib/route";
@@ -36,30 +36,28 @@ export function PlanTableToolbar({
           <PermissionGuard
             requiredPermissions={[permissions.rcm.plan.create]}
           >
-            <Button
+            <ResponsiveButton
               className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
               variant="outline"
               size="sm"
               onClick={() => setShowCreateDialog(true)}
-            >
-              <Plus size={16} />
-              <span>新建套餐</span>
-            </Button>
+              icon={Plus}
+              label="新建套餐"
+            />
           </PermissionGuard>
 
           <PermissionGuard
             requiredPermissions={[permissions.rcm.plan.export]}
           >
-            <Button
+            <ResponsiveButton
               className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
               variant="outline"
               size="sm"
               disabled={plans.length === 0}
               onClick={() => setShowExportDialog(true)}
-            >
-              <Download size={16} />
-              <span>导出</span>
-            </Button>
+              icon={Download}
+              label="导出"
+            />
           </PermissionGuard>
         </div>
         {pagination}
