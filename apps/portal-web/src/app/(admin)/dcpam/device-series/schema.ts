@@ -1,10 +1,21 @@
+import { isMongoId } from "class-validator";
 import { z } from "zod";
 
 export const searchDeviceSeriesSchema = z.object({
-  seriesName: z.string().optional(),
-  seriesNo: z.string().optional(),
+  seriesName_like: z.string().optional(),
+  seriesNo: z
+    .string()
+    .optional()
+    .refine((val) => !val || /^\d+$/.test(val), {
+      message: "请输入有效的数字",
+    }),
   bu: z.string().optional(),
-  id: z.string().optional(),
+  id: z
+    .string()
+    .optional()
+    .refine((val) => !val || isMongoId(val), {
+      message: "请输入有效的 ID",
+    }),
 });
 
 export type SearchDeviceSeriesSchemaType = z.infer<

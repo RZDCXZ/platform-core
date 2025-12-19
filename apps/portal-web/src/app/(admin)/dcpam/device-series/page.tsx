@@ -6,6 +6,7 @@ import { listDeviceSeries } from "@/features/device-series";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
 
+import DeviceSeriesSearchForm from "./device-series-search-form";
 import { DeviceSeriesTable } from "./device-series-table";
 import { toQuery } from "./helper";
 import { DeviceSeriesProvider } from "./use-device-series";
@@ -44,6 +45,7 @@ export default async function DeviceSeriesPage(props: {
         total={deviceSeries.total || 0}
       >
         <div className="flex grow flex-col gap-y-6 overflow-hidden">
+          <DeviceSeriesSearchForm />
           <DeviceSeriesTable />
         </div>
       </DeviceSeriesProvider>

@@ -3,7 +3,7 @@ import { Plus } from "lucide-react";
 import { useState } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { DeviceSeries } from "@/features/device-series";
 import { permissions } from "@/lib/route";
 
@@ -25,14 +25,13 @@ export function DeviceSeriesTableToolbar({
         <PermissionGuard
           requiredPermissions={[permissions.dcpam.deviceSeries.create]}
         >
-          <Button
-            className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+          <ResponsiveButton
+            icon={Plus}
+            label="创建设备系列"
+            className="py-1.5! h-8 rounded-lg bg-transparent text-xs leading-[18px]"
             variant="outline"
             onClick={() => setShowCreateDialog(true)}
-          >
-            <Plus size={16} />
-            创建设备系列
-          </Button>
+          />
         </PermissionGuard>
         <div className="ml-auto">{pagination}</div>
         <CreateDeviceSeriesDialog

@@ -26,8 +26,10 @@ const useHook = ({
 }: HookProp) => {
   const searchList = useSearchList<SearchDeviceSeriesSchemaType>({
     defaultValues: {
-      seriesName: "",
+      seriesName_like: "",
       seriesNo: "",
+      bu: "",
+      id: "",
     },
     schema: searchDeviceSeriesSchema,
     pageIndex,
