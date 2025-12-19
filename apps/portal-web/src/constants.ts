@@ -169,3 +169,13 @@ export const projectErrCodes: Record<string, string> = {
 export const deviceSeriesErrCodes: Record<string, string> = {
   DUPLICATE_SERIES_NAME_BU: "设备系列名和商业单位BU组合已存在",
 };
+
+export const redeemDeviceGiftCardErrCodes: Record<string, string> = {
+  ...deviceGiftCardErrCodes,
+  PLAN_NOT_FOUND_PLAN_ID: "缺少对应的套餐，促销卡当前不可兑换",
+};
+
+export const redeemGiftCardErrCodes: Record<string, string> = {
+  ...giftCardErrCodes,
+  PLAN_NOT_FOUND_PLAN_ID: "缺少对应的套餐，促销卡当前不可兑换",
+};

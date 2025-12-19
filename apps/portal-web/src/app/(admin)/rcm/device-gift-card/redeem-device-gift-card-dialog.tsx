@@ -38,11 +38,16 @@ export function RedeemDeviceGiftCardDialog() {
           close();
           hideDeviceGiftCardRedeem();
         } else if (response.errors) {
-          // 处理字段级错误
-          Object.entries(response.errors).forEach(([, value]) => {
+          const { uid, ...otherErrors } = response.errors;
+
+          if (uid) {
             setError("uid", {
-              message: value,
+              message: uid,
             });
+          }
+
+          Object.values(otherErrors).forEach((message) => {
+            toast.error(message);
           });
         } else {
           toast.error(response.message || "兑换失败");

@@ -34,10 +34,16 @@ export function RedeemGiftCardDialog() {
           close();
           hideGiftCardRedeem();
         } else if (response.errors) {
-          Object.entries(response.errors).forEach(([, value]) => {
+          const { uid, ...otherErrors } = response.errors;
+
+          if (uid) {
             setError("uid", {
-              message: value,
+              message: uid,
             });
+          }
+
+          Object.values(otherErrors).forEach((message) => {
+            toast.error(message);
           });
         } else {
           toast.error(response.message || "兑换失败");
