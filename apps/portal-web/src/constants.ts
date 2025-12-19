@@ -163,3 +163,7 @@ export const giftCardErrCodes: Record<string, string> = {
   DEVICE_MFR_NOT_FOUND: "制造商不存在",
   GIFT_CARD_INACTIVE_CODE: "该礼品卡已被禁用",
 };
+
+export const albumErrCodes: Record<string, string> = {
+  ALBUM_NOT_FOUND: "该专辑不存在或已被删除",
+};
