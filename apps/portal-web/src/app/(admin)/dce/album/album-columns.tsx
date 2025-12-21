@@ -2,6 +2,7 @@
 
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Trash2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useCallback, useMemo } from "react";
 
 import { MediaAssetPreview } from "@/app/(admin)/dce/components/media-asset-preview";
@@ -45,6 +46,7 @@ export const useAlbumColumns = ({
     handleUpdateAlbumWithAccessPolicy,
   } = useAlbum();
   const toaster = useToast();
+  const router = useRouter();
   const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.dce.edit],
   });
@@ -65,11 +67,12 @@ export const useAlbumColumns = ({
         toaster.success("专辑更新成功");
       } else {
         toaster.error(response.message || "专辑更新失败");
+        router.refresh();
       }
     } catch {
       toaster.error("更新失败，请重试");
     }
-  }, [toaster]);
+  }, [toaster, router]);
 
   const handleDelete = useCallback(async (albumToDelete: Album) => {
     try {

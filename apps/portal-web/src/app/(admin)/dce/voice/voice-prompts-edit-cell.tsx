@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -64,6 +65,7 @@ export function VoicePromptsInfoEditCell({
   });
   const { reset, handleSubmit, formState } = form;
   const toaster = useToast();
+  const router = useRouter();
 
   const handleUpdateVoicePromptsInfo = async ({
     id,
@@ -80,6 +82,7 @@ export function VoicePromptsInfoEditCell({
         toaster.success("声音列表更新成功");
       } else {
         toaster.error(response.message || "声音列表更新失败");
+        router.refresh();
       }
     } catch {
       toaster.error("更新失败，请重试");

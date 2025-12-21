@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
+import { albumErrCodes } from "@/constants";
 import {
   createAccessPolicy,
   CreateAccessPolicyDto,
@@ -122,6 +123,7 @@ export const updateAlbumAction = makeAction(
     permission: {
       requiredPermissions: [permissions.dce.edit],
     },
+    customErrorCodes: albumErrCodes,
   },
 );
 
@@ -140,6 +142,7 @@ export const createAccessPolicyAction = makeAction(
     permission: {
       requiredPermissions: [permissions.dce.edit],
     },
+    customErrorCodes: albumErrCodes,
   },
 );
 

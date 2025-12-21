@@ -1,7 +1,7 @@
 "use client";
 
 import dayjs from "dayjs";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { type CreateAccessPolicyDto } from "@/features/access-policy";
@@ -51,6 +51,7 @@ const useHook = ({
   characters = [],
 }: HookProp) => {
   const searchParams = useSearchParams();
+  const router = useRouter();
 
   // 获取当前标签页
   const currentTab = searchParams?.get("tab") || "base-info";
@@ -145,6 +146,7 @@ const useHook = ({
         toaster.success("聊天主题更新成功");
       } else {
         toaster.error(response.message || "聊天主题更新失败");
+        router.refresh();
       }
     } catch {
       toaster.error("更新失败，请重试");
@@ -176,7 +178,7 @@ const useHook = ({
 
     // 新增
     if (added.length > 0) {
-      await Promise.all(
+      const createResults = await Promise.all(
         added.map((value, i) =>
           createAccessPolicyAction({
             ...createConfig(value, i),
@@ -184,15 +186,25 @@ const useHook = ({
           }),
         ),
       );
+      // 检查是否有权限错误
+      const failedResult = createResults.find((result) => !result.success);
+      if (failedResult) {
+        throw new Error(failedResult.message);
+      }
     }
 
     // 移除
     if (removed.length > 0) {
-      await Promise.all(
+      const deleteResults = await Promise.all(
         removed.map((shelfItem) =>
           deleteAccessPolicyAction(shelfItem.accessPolicyId),
         ),
       );
+      // 检查是否有权限错误
+      const failedResult = deleteResults.find((result) => !result.success);
+      if (failedResult) {
+        throw new Error(failedResult.message);
+      }
     }
   };
 
@@ -273,7 +285,10 @@ const useHook = ({
       toaster.success("聊天主题更新成功");
     } catch (error) {
       console.error(error);
-      toaster.error("更新失败，请重试");
+      const errorMessage =
+        error instanceof Error ? error.message : "更新失败，请重试";
+      router.refresh();
+      toaster.error(errorMessage);
     }
   };
 

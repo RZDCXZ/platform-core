@@ -92,6 +92,8 @@ export const messageErrCodes: Record<string, string> = {
     "无法创建发送记录，请检查渠道配置和收件人联系方式",
   APPPUSH_RECIPIENT_INVALID:
     "接收人无法接收App推送通知，请确保用户已注册设备且配置了推送服务",
+  APPPUSH_RECIPIENT_INVALID_RECIPIENT:
+    "收件人无法接收App推送通知。可能原因：收件人没有注册设备、设备缺少平台信息或没有支持该平台的服务提供商",
   QUEUE_OPERATION_FAILED: "消息队列操作失败，请稍后重试",
   SMS_SEND_FAILED: "短信发送失败",
   EMAIL_SEND_FAILED: "邮件发送失败",
@@ -178,4 +180,8 @@ export const redeemDeviceGiftCardErrCodes: Record<string, string> = {
 export const redeemGiftCardErrCodes: Record<string, string> = {
   ...giftCardErrCodes,
   PLAN_NOT_FOUND_PLAN_ID: "缺少对应的套餐，促销卡当前不可兑换",
+};
+
+export const albumErrCodes: Record<string, string> = {
+  ALBUM_NOT_FOUND: "该专辑不存在或已被删除",
 };
