@@ -134,6 +134,7 @@ export const useCharacterColumns = () => {
       header: "已上架",
       meta: {
         fixed: "right",
+        tooltip: "上架后，该企业在portal中能够访问该角色",
       },
       cell: ({ row }) => (
         <Switch

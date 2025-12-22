@@ -11,6 +11,7 @@ import {
   ChevronsUpDownIcon,
   ChevronUpIcon,
   GripVertical,
+  Info,
 } from "lucide-react";
 import {
   useCallback,
@@ -66,6 +67,7 @@ declare module "@tanstack/react-table" {
     ellipsis?: boolean; // 是否启用文本省略，默认 false
     inlineEditing?: boolean; // 是否为行内编辑列，用于调整表头对齐
     exportHeader?: string; // 导出时使用的表头名称
+    tooltip?: string;
   }
 }
 
@@ -577,6 +579,8 @@ function ControlledDataTable({
                       // 检查当前列是否包含行内编辑组件
                       const hasInlineEditing =
                         header.column.columnDef.meta?.inlineEditing || false;
+                      const headerTooltip =
+                        header.column.columnDef.meta?.tooltip;
                       return (
                         <TableHead
                           ref={(el) => {
@@ -605,12 +609,37 @@ function ControlledDataTable({
                                 : () => null
                             }
                           >
-                            {header.isPlaceholder
-                              ? null
-                              : flexRender(
-                                  header.column.columnDef.header,
-                                  header.getContext(),
-                                )}
+                            <span className="inline-flex items-center gap-1">
+                              {header.isPlaceholder
+                                ? null
+                                : flexRender(
+                                    header.column.columnDef.header,
+                                    header.getContext(),
+                                  )}
+                              {headerTooltip ? (
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <span
+                                      className="text-muted-foreground inline-flex items-center"
+                                      onClick={(event) =>
+                                        event.stopPropagation()
+                                      }
+                                      onMouseDown={(event) =>
+                                        event.stopPropagation()
+                                      }
+                                    >
+                                      <Info size={14} />
+                                    </span>
+                                  </TooltipTrigger>
+                                  <TooltipContent
+                                    className="text-xs"
+                                    side="top"
+                                  >
+                                    {headerTooltip}
+                                  </TooltipContent>
+                                </Tooltip>
+                              ) : null}
+                            </span>
                             {header.column.getCanSort() &&
                               header.column.columnDef.enableSorting === true &&
                               (() => {
