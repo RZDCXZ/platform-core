@@ -1,7 +1,7 @@
 "use client";
 
 import { Trash2 } from "lucide-react";
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 
 import {
   createColumnHelper,
@@ -10,21 +10,54 @@ import {
   TableActions,
   type TableAction,
 } from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import type { Label } from "@/features/label";
 import { usePermission } from "@/hooks/use-permission";
+import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
 
+import { deleteLabelAction } from "./action";
 import { editLabelSchema } from "./schema";
 import { useLabel } from "./use-label";
 
 const columnHelper = createColumnHelper<Label>();
 
-export const useLabelColumns = () => {
-  const { handleUpdateLabel, showDeleteConfirm } = useLabel();
+export const useLabelColumns = (onRefresh?: () => void) => {
+  const { handleUpdateLabel } = useLabel();
 
   const { hasPermission: canDelete } = usePermission({
     requiredPermissions: [permissions.dce.label.delete],
   });
+
+  const { confirm } = useConfirmDialog();
+  const toaster = useToast();
+
+  const handleDelete = useCallback(
+    async (labelToDelete: Label) => {
+      try {
+        await confirm({
+          title: "确认删除",
+          description: (
+            <div>
+              您即将删除Label <b>{labelToDelete.name}</b>。您确定要继续吗？
+            </div>
+          ),
+          onConfirm: async () => {
+            const response = await deleteLabelAction(labelToDelete.id);
+            if (response.success) {
+              toaster.success("Label删除成功");
+              onRefresh?.(); // 删除成功刷新数据
+            } else {
+              toaster.error(response.message || "Label删除失败");
+            }
+          },
+        });
+      } catch {
+        toaster.error("删除失败，请重试");
+      }
+    },
+    [confirm, onRefresh, toaster],
+  );
 
   const columns = useMemo(
     () => [
@@ -109,9 +142,7 @@ export const useLabelColumns = () => {
                     icon: Trash2,
                     className: "text-error/70! hover:bg-error/5!",
                     permissions: [permissions.dce.label.delete],
-                    handler: (label: Label) => {
-                      showDeleteConfirm(label);
-                    },
+                    handler: handleDelete,
                   },
                 ];
                 return <TableActions actions={actions} data={row.original} />;
@@ -120,7 +151,7 @@ export const useLabelColumns = () => {
           ]
         : []),
     ],
-    [handleUpdateLabel, showDeleteConfirm, canDelete],
+    [handleUpdateLabel, canDelete, handleDelete],
   );
 
   return { columns };

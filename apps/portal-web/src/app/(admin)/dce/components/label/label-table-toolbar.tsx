@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { permissions } from "@/lib/route";
 
 import { CreateLabelModal } from "./create-lable";
-import { DeleteLabelModal } from "./delete-label";
 import { useLabel } from "./use-label";
 
 interface LabelTableToolbarProps {
@@ -15,19 +14,7 @@ interface LabelTableToolbarProps {
 }
 
 export function LabelTableToolbar({ onRefresh }: LabelTableToolbarProps) {
-  const {
-    toBeDeleteLabel,
-    setToBeDeleteLabel,
-    showCreateModal,
-    setShowCreateModal,
-  } = useLabel();
-
-  const handleClose = (shouldRefresh = false) => {
-    setToBeDeleteLabel(undefined);
-    if (shouldRefresh) {
-      onRefresh?.(); // 只在删除成功时刷新
-    }
-  };
+  const { showCreateModal, setShowCreateModal } = useLabel();
 
   const handleCreateSuccess = () => {
     onRefresh?.();
@@ -54,12 +41,6 @@ export function LabelTableToolbar({ onRefresh }: LabelTableToolbarProps) {
         open={showCreateModal}
         onOpenChange={setShowCreateModal}
         onSuccess={handleCreateSuccess}
-      />
-
-      <DeleteLabelModal
-        label={toBeDeleteLabel}
-        onClose={() => handleClose(false)}
-        onDeleteSuccess={() => handleClose(true)}
       />
     </>
   );

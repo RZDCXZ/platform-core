@@ -23,7 +23,7 @@ export function LabelTable({
     requiredPermissions: [permissions.dce.label.edit],
   });
 
-  const { columns } = useLabelColumns();
+  const { columns } = useLabelColumns(onRefresh);
 
   return (
     <div className="flex-1 overflow-x-auto overflow-y-hidden">
