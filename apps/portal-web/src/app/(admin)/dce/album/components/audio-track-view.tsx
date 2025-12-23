@@ -63,7 +63,8 @@ export function AudioTrackView({
       onOpenChange={handleOpenChange}
       title={title}
       classNames={{
-        content: "w-[800px]! max-w-[800px]! max-h-[90vh] min-h-[400px] overflow-y-auto",
+        content: "w-[800px]! max-w-[800px]! max-h-[90vh] min-h-[400px] flex flex-col",
+        body: "flex flex-col overflow-hidden",
       }}
     >
       {loading ? (
@@ -75,29 +76,39 @@ export function AudioTrackView({
           暂无数据
         </div>
       ) : (
-        <div>
-          {tracks.map((track) => {
-            const tags = track.tags || [];
-            const tagOptions = tags.map((tag) => ({
-              value: tag,
-              label: tag,
-            }));
-            return (
-              <div
-                key={track.id}
-                className="grid grid-cols-[50px_232px_1fr_90px] gap-4 items-center py-2 border-b border-foreground/5"
-              >
-                <InlineAudioPlayer src={track.url} />
-                <TextTruncate text={track.title} lines={1} />
-                {tagOptions.length > 0 ? (
-                  <SmartTagList tags={tagOptions} renderType="tag" />
-                ) : (
-                  "--"
-                )}
-                <TextTruncate text={track.artist || "--"} lines={1} />
-              </div>
-            );
-          })}
+        <div className="flex flex-col h-full min-h-0">
+          {/* 固定表头 */}
+          <div className="grid grid-cols-[48px_200px_142px_136px] gap-4 items-center h-[40px] border-b border-foreground/5 flex-shrink-0 text-sm font-medium text-foreground/60">
+            <div className="ml-4">操作</div>
+            <div>歌曲名</div>
+            <div>标签</div>
+            <div>作者</div>
+          </div>
+          {/* 可滚动内容区域 */}
+          <div className="flex-1 overflow-y-auto min-h-0">
+            {tracks.map((track) => {
+              const tags = track.tags || [];
+              const tagOptions = tags.map((tag) => ({
+                value: tag,
+                label: tag,
+              }));
+              return (
+                <div
+                  key={track.id}
+                  className="grid grid-cols-[48px_200px_142px_136px] gap-4 items-center py-2 border-b border-foreground/5"
+                >
+                  <InlineAudioPlayer src={track.url} />
+                  <TextTruncate text={track.title} lines={1} />
+                  {tagOptions.length > 0 ? (
+                    <SmartTagList tags={tagOptions} renderType="tag" />
+                  ) : (
+                    "--"
+                  )}
+                  <TextTruncate text={track.artist || "--"} lines={1} />
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
     </BaseDialog>
