@@ -2,7 +2,7 @@
 
 import { ymdhms } from "@repo/ts-utils/time";
 import { Trash2 } from "lucide-react";
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 import {
   createColumnHelper,
@@ -11,6 +11,7 @@ import {
   EditableCellInput,
   TableActions,
   type TableAction,
+  type UpdateFieldDto,
 } from "@/components/data-table";
 import { useConfirmDialog } from "@/components/dialog";
 import { type Campaign } from "@/features/campaign";
@@ -29,9 +30,10 @@ import { useCampaign } from "./use-campaign";
 const columnHelper = createColumnHelper<Campaign>();
 
 export const useCampaignColumns = () => {
-  const { planOptions, gtmLabelOptions } = useCampaign();
+  const { planOptions, gtmLabelOptions, campaigns } = useCampaign();
   const { confirm } = useConfirmDialog();
   const toaster = useToast();
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   // 检查删除权限
   const { hasPermission: canDelete } = usePermission({
@@ -75,21 +77,42 @@ export const useCampaignColumns = () => {
   );
 
   const handleUpdate = useCallback(
-    async (campaignId: string, columnId: string, value: unknown) => {
+    async ({ rowIndex, columnId, value }: UpdateFieldDto) => {
+      const campaign = campaigns[rowIndex];
+      // 清除当前字段的错误
+      setFieldErrors((prev) => {
+        const newErrors = { ...prev };
+        delete newErrors[`${rowIndex}-${columnId}`];
+        return newErrors;
+      });
       try {
-        const response = await updateCampaignAction(campaignId, {
+        const response = await updateCampaignAction(campaign.id, {
           [columnId]: value,
         });
         if (response.success) {
           toaster.success("促销列表更新成功");
         } else {
-          toaster.error(response.message || "促销列表更新失败");
+          if (response.errors) {
+            // 设置字段特定的错误
+            const fieldKey = `${rowIndex}-${columnId}`;
+            const fieldError = response.errors[columnId];
+            if (fieldError) {
+              setFieldErrors((prev) => ({
+                ...prev,
+                [fieldKey]: fieldError,
+              }));
+            } else {
+              toaster.error(response.message || "促销列表更新失败");
+            }
+          } else {
+            toaster.error(response.message || "促销列表更新失败");
+          }
         }
       } catch {
         toaster.error("更新失败，请重试");
       }
     },
-    [toaster],
+    [campaigns, toaster],
   );
 
   const columns = useMemo(
@@ -105,10 +128,9 @@ export const useCampaignColumns = () => {
             rowIndex={row.index}
             schema={editCampaignSchema.shape.name}
             table={table}
-            updateField={({ columnId, value }) =>
-              handleUpdate(row.original.id, columnId, value)
-            }
+            updateField={handleUpdate}
             value={cell.getValue()}
+            fieldError={fieldErrors[`${row.index}-name`]}
             editorProps={{
               classNames: {
                 input: "field-sizing-content",
@@ -131,9 +153,7 @@ export const useCampaignColumns = () => {
               rowIndex={row.index}
               schema={editCampaignSchema.shape.gtmLabels}
               table={table}
-              updateField={({ columnId, value }) =>
-                handleUpdate(row.original.id, columnId, value)
-              }
+              updateField={handleUpdate}
               value={row.original.gtmLabels || []}
               editorProps={{
                 options: gtmLabelOptions,
@@ -166,9 +186,7 @@ export const useCampaignColumns = () => {
                 rowIndex={row.index}
                 schema={editCampaignSchema.shape.planId}
                 table={table}
-                updateField={({ columnId, value }) =>
-                  handleUpdate(row.original.id, columnId, value)
-                }
+                updateField={handleUpdate}
                 value={row.original.freePlan.id}
                 editorProps={{
                   options: planOptions,
@@ -193,9 +211,7 @@ export const useCampaignColumns = () => {
             rowIndex={row.index}
             schema={editCampaignSchema.shape.quantity}
             table={table}
-            updateField={({ columnId, value }) =>
-              handleUpdate(row.original.id, columnId, Number(value))
-            }
+            updateField={handleUpdate}
             value={row.original.freePlan.quantity}
             editorProps={{ classNames: { wrapper: "w-[120px]" } }}
             onlyNumber
@@ -218,9 +234,7 @@ export const useCampaignColumns = () => {
               rowIndex={row.index}
               schema={editCampaignSchema.shape.expireAt}
               table={table}
-              updateField={({ columnId, value }) =>
-                handleUpdate(row.original.id, columnId, value)
-              }
+              updateField={handleUpdate}
               value={cell.getValue()}
               editorProps={{
                 allowClear: false,
@@ -258,7 +272,14 @@ export const useCampaignColumns = () => {
           ]
         : []),
     ],
-    [canDelete, gtmLabelOptions, planOptions, handleDelete, handleUpdate],
+    [
+      canDelete,
+      gtmLabelOptions,
+      planOptions,
+      handleDelete,
+      handleUpdate,
+      fieldErrors,
+    ],
   );
 
   return columns;

@@ -61,5 +61,6 @@ export const updateCampaignAction = makeAction(
     permission: {
       requiredPermissions: [permissions.rcm.campaign.edit],
     },
+    customErrorCodes: campaignErrCodes,
   },
 );
