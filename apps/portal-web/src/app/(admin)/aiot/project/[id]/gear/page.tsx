@@ -6,6 +6,7 @@ import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
+import { GearSearchBar } from "./gear-search";
 import { GearTable } from "./gear-table";
 import { GearProvider } from "./use-gear";
 
@@ -73,6 +74,7 @@ export default async function GearsPage(props: {
         }
       >
         <div className="flex min-h-0 grow flex-col gap-y-6">
+          <GearSearchBar />
           <GearTable />
         </div>
       </GearProvider>

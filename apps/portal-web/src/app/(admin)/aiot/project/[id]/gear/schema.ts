@@ -4,7 +4,12 @@ import { z } from "zod";
 export const searchGearSchema = z.object({
   eid: z.string().optional(),
   sn: z.string().optional(),
-  id: z.string().optional(),
+  id: z
+    .string()
+    .optional()
+    .refine((val) => !val || isMongoId(val), {
+      message: "请输入有效的 ID",
+    }),
 });
 
 export type SearchGearSchemaType = z.infer<typeof searchGearSchema>;
