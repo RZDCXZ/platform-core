@@ -125,8 +125,11 @@ export function CharacterDesktop() {
             </div>
           </div>
           <div
-            className="absolute left-1/2 top-[25.59%] z-30 h-[calc(var(--banner-scale)_*_389.78px)] w-[calc(var(--banner-scale)_*_254.24px)] -translate-x-1/2"
-            style={{ opacity: calcCocomateOpacity(scrollProgress) }}
+            className="absolute left-1/2 top-[27.59%] z-30 h-[calc(var(--banner-scale)_*_389.78px)] w-[calc(var(--banner-scale)_*_254.24px)] -translate-x-1/2"
+            style={{
+              opacity: calcCocomateOpacity(scrollProgress),
+              transform: "translateX(-50%) scale(0.7)",
+            }}
           >
             <Image
               src="/assets/product/coco-mate.png"

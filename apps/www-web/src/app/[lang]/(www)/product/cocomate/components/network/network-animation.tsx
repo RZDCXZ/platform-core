@@ -1,9 +1,9 @@
 "use client";
 
+import { Alignment, Fit, Layout, useRive } from "@rive-app/react-canvas";
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import useOnScreen from "src/hooks/use-on-screen";
 import { cn } from "src/lib/utils";
-import { ImageSequence, type ImageSequenceHandle } from "./image-sequence";
 import styles from "./network-animation.module.css";
 
 type Props = {
@@ -15,7 +15,7 @@ export function NetworkAnimation({ className, showOnce = false }: Props) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [isVisible] = useOnScreen(ref);
   const [hasPlayed, setHasPlayed] = useState(false);
-  const seqRef = useRef<ImageSequenceHandle | null>(null);
+  const riveRef = useRef<{ play: () => void } | null>(null);
 
   useEffect(() => {
     if (!showOnce && !isVisible && hasPlayed) {
@@ -29,6 +29,26 @@ export function NetworkAnimation({ className, showOnce = false }: Props) {
     return isVisible ? "play" : "";
   }, [isVisible, hasPlayed, showOnce]);
   const gradientId = useId();
+
+  const { rive, RiveComponent } = useRive({
+    src: "/assets/cocomate/network-animation.riv",
+    autoplay: false,
+    layout: new Layout({
+      fit: Fit.Contain,
+      alignment: Alignment.Center,
+    }),
+  });
+
+  useEffect(() => {
+    if (rive) {
+      riveRef.current = {
+        play: () => {
+          rive.reset();
+          rive.play();
+        },
+      };
+    }
+  }, [rive]);
 
   return (
     <div
@@ -44,7 +64,7 @@ export function NetworkAnimation({ className, showOnce = false }: Props) {
         viewBox="0 0 1002 172"
         className={cn("h-full w-full", styles.svg)}
         fill="none"
-        onAnimationStart={() => seqRef.current?.play()}
+        onAnimationStart={() => riveRef.current?.play()}
         onAnimationEnd={() => setHasPlayed(true)}
       >
         <path
@@ -65,15 +85,8 @@ export function NetworkAnimation({ className, showOnce = false }: Props) {
           </linearGradient>
         </defs>
       </svg>
-      <div className="absolute bottom-0 left-1/2 aspect-square w-[55%] -translate-x-1/2 translate-y-[5%]">
-        <ImageSequence
-          ref={seqRef}
-          className="size-full"
-          pathPattern="/assets/cocomate/sequence/{index}.png"
-          frameCount={32}
-          padDigits={4}
-          fps={20}
-        />
+      <div className="absolute bottom-0 left-1/2 aspect-square w-[71%] -translate-x-1/2 translate-y-[6%]">
+        <RiveComponent className="size-full" />
       </div>
     </div>
   );
