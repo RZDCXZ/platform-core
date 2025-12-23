@@ -168,6 +168,13 @@ export const projectErrCodes: Record<string, string> = {
   DUPLICATE_KEY: "项目KEY不可重复，请重新输入",
 };
 
+export const gearErrCodes: Record<string, string> = {
+  DUPLICATE_PROJECT_ID_EID: "EID不可重复，请重新输入",
+  DUPLICATE_PROJECT_ID_SN: "SN不可重复，请重新输入",
+  PROJECT_NOT_FOUND: "该项目不存在",
+  DUPLICATE: "session已存在",
+};
+
 export const deviceSeriesErrCodes: Record<string, string> = {
   DUPLICATE_SERIES_NAME_BU: "设备系列名和商业单位BU组合已存在",
 };

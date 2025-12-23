@@ -19,6 +19,14 @@ const menuItems: IMenuItem[] = [
     url: routes.apps.aiot.project.index.path,
     permissions: routes.apps.aiot.project.index.permissions,
     icon: <BriefcaseBusiness size={16} />,
+    children: [
+      {
+        key: "aiot-gears-list",
+        label: "设备",
+        disabled: true,
+        matchRegex: routes.apps.aiot.project.gears.path(":id"),
+      },
+    ],
   },
 ];
 

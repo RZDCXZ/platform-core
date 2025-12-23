@@ -9,11 +9,12 @@ import { toGear } from "./dto";
 import type {
   CountProjectGearsData,
   Gear,
+  GearStateResult,
   GetProjectGearData,
   ListProjectGearsQuery,
 } from "./type";
 
-export async function getGearState(gearId: string): Promise<unknown> {
+export async function getGearState(gearId: string): Promise<GearStateResult> {
   const res = await aiot.getGearState({
     path: {
       gearSearchCriteria: gearId,
@@ -51,4 +52,30 @@ export async function listProjectGears(
     },
   });
   return res.data.map(toGear);
+}
+
+export async function createProjectGear(
+  projectSearchCriteria: string,
+  dto: { eid: string; sn: string },
+): Promise<Gear> {
+  const res = await aiot.createProjectGear({
+    path: { projectSearchCriteria },
+    body: dto,
+  });
+  return toGear(res.data);
+}
+
+export async function updateProjectGear(
+  projectSearchCriteria: string,
+  gearSearchCriteria: string,
+  dto: { eid?: string; sn?: string; bindTo?: string; data?: string },
+): Promise<Gear> {
+  const res = await aiot.updateProjectGear({
+    path: {
+      projectSearchCriteria,
+      gearSearchCriteria,
+    },
+    body: dto,
+  });
+  return toGear(res.data);
 }

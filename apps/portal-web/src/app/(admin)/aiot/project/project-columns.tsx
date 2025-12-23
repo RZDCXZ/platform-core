@@ -2,6 +2,7 @@
 
 import { ymdhms } from "@repo/ts-utils/time";
 import { BrainCircuit, Layers, Trash2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import {
@@ -38,6 +39,7 @@ export const useProjectColumns = () => {
   const { projects, allPartnerUsers } = useProject();
   const { confirm } = useConfirmDialog();
   const toaster = useToast();
+  const router = useRouter();
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   const handleDelete = async (project: Project) => {
@@ -269,13 +271,15 @@ export const useProjectColumns = () => {
             type: "button",
             label: "查看设备",
             icon: Layers,
-            handler: () => {},
+            handler: (project: Project) => {
+              router.push(`/aiot/project/${project.id}/gear`);
+            },
           },
           {
             type: "button",
             label: "查看agents",
             icon: BrainCircuit,
-            handler: () => {},
+            handler: () => { },
           },
           {
             type: "button",
