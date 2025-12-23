@@ -15,7 +15,6 @@ interface UseLabelProps {
 const useHook = ({ labels }: UseLabelProps) => {
   const toaster = useToast();
   const [showCreateModal, setShowCreateModal] = useState(false);
-  const [toBeDeleteLabel, setToBeDeleteLabel] = useState<Label | undefined>();
   const handleUpdateLabel = async (
     id: string,
     columnId: string,
@@ -38,18 +37,11 @@ const useHook = ({ labels }: UseLabelProps) => {
       toaster.error("更新失败，请重试");
     }
   };
-  const showDeleteConfirm = (label?: Label) => {
-    setToBeDeleteLabel(label);
-  };
-
   return {
     labels,
     showCreateModal,
     setShowCreateModal,
     handleUpdateLabel,
-    toBeDeleteLabel,
-    setToBeDeleteLabel,
-    showDeleteConfirm,
   };
 };
 
