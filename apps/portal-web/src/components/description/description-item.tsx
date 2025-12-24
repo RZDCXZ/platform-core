@@ -82,7 +82,7 @@ function DescriptionItem({
       >
         {label}
       </div>
-      <div className="min-h-[20px]">{renderContent()}</div>
+      <div className="min-h-[20px] whitespace-pre-line break-words">{renderContent()}</div>
     </div>
   );
 }
