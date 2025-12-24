@@ -106,7 +106,7 @@ export function EditableCellTextarea({
               </Tooltip>
               <DialogContent className="w-[800px]! max-w-[800px]!">
                 <DialogHeader>
-                  <DialogTitle>{title}</DialogTitle>
+                  <DialogTitle className="pb-4 text-sm font-medium leading-5">查看{title}</DialogTitle>
                 </DialogHeader>
                 <DialogBody className="p-0">
                   <div className={cn("whitespace-pre-line break-words", className)}>
@@ -161,7 +161,9 @@ export function EditableCellTextarea({
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="w-[800px]! max-w-[800px]!">
           <DialogHeader>
-            <DialogTitle>编辑{title}</DialogTitle>
+            <DialogTitle className="pb-4 text-sm font-medium leading-5">
+              编辑{title}
+            </DialogTitle>
           </DialogHeader>
           <Textarea
             {...rest}

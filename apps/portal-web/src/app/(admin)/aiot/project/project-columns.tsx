@@ -279,7 +279,9 @@ export const useProjectColumns = () => {
             type: "button",
             label: "查看agents",
             icon: BrainCircuit,
-            handler: () => { },
+            handler: (project: Project) => {
+              router.push(`/aiot/project/${project.id}/agents`);
+            },
           },
           {
             type: "button",

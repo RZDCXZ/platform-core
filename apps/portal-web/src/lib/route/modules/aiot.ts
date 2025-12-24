@@ -34,5 +34,9 @@ export const aiotRoutes = {
       path: (id: string) => `/aiot/project/${id}/gear`,
       permissions: [aiotPermissions.project.view],
     },
+    agents: {
+      path: (id: string) => `/aiot/project/${id}/agents`,
+      permissions: [aiotPermissions.project.view],
+    },
   },
 };

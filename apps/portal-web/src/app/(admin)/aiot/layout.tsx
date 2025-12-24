@@ -26,6 +26,12 @@ const menuItems: IMenuItem[] = [
         disabled: true,
         matchRegex: routes.apps.aiot.project.gears.path(":id"),
       },
+      {
+        key: "aiot-agents-list",
+        label: "agents",
+        disabled: true,
+        matchRegex: routes.apps.aiot.project.agents.path(":id"),
+      },
     ],
   },
 ];
