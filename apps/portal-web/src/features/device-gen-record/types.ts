@@ -3,6 +3,7 @@ import { DeviceSeller } from "@/features/device-seller";
 import { DeviceSeries } from "@/features/device-series";
 
 export type DeviceGenRecordStatus = "DOING" | "DONE" | "ERROR";
+export type DeviceGenRecordType = "PRODUCTION" | "RESET";
 
 export interface DeviceGenRecord {
   status?: DeviceGenRecordStatus;
@@ -19,6 +20,8 @@ export interface DeviceGenRecord {
   createBy?: string;
   updateBy?: string;
   guaranteeDays?: number;
+  type: DeviceGenRecordType;
+  description?: string;
 }
 
 export interface ListDeviceGenRecordsQuery {
@@ -39,6 +42,8 @@ export interface ListDeviceGenRecordsQuery {
   updateAt_gte?: Date;
   updateAt_lt?: Date;
   updateAt_lte?: Date;
+  type?: DeviceGenRecordType;
+  description_like?: string;
 }
 
 export interface CreateDeviceGenRecordData {
@@ -49,4 +54,6 @@ export interface CreateDeviceGenRecordData {
   sku: string;
   quantity: number;
   guaranteeDays?: number;
+  type: DeviceGenRecordType;
+  description?: string;
 }

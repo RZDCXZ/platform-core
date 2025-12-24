@@ -37,6 +37,18 @@ export enum DeviceGenRecordStatus {
   ERROR = "ERROR",
 }
 
+export enum DeviceGenRecordType {
+  /**
+   * 生产模式
+   */
+  PRODUCTION = "PRODUCTION",
+
+  /**
+   * 返厂模式
+   */
+  RESET = "RESET",
+}
+
 @Schema()
 export class DeviceGenRecordDoc {
   /**
@@ -110,6 +122,9 @@ export class DeviceGenRecordDoc {
   @Prop()
   genAt?: Date;
 
+  /**
+   * 生成状态
+   */
   @IsOptional()
   @IsEnum(DeviceGenRecordStatus)
   @ApiProperty({
@@ -127,6 +142,26 @@ export class DeviceGenRecordDoc {
   @Type(() => Number)
   @Prop({ default: 0 })
   guaranteeDays?: number;
+
+  /**
+   * 生成类型
+   */
+  @IsOptional()
+  @IsEnum(DeviceGenRecordType)
+  @ApiProperty({
+    enum: DeviceGenRecordType,
+    enumName: "DeviceGenRecordType",
+  })
+  @Prop({ default: DeviceGenRecordType.PRODUCTION })
+  type: string;
+
+  /**
+   * 描述
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  description?: string;
 }
 
 export const DeviceGenRecordSchema = helper(

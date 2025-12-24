@@ -16,6 +16,8 @@ export function toDeviceGenRecord(base: BaseDeviceGenRecord): DeviceGenRecord {
     sku: base.sku,
     quantity: base.quantity,
     guaranteeDays: base.guaranteeDays,
+    type: base.type,
+    description: base.description,
     genAt: base.genAt,
     id: base.id,
     createAt: base.createAt,

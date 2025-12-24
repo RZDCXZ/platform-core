@@ -56,4 +56,17 @@ export class AlbumBaseDoc extends MongoBaseDoc {
     required: false,
   })
   bgColor?: string;
+
+  /**
+   * 适合年龄，值如：4 岁，16 岁+
+   */
+  @IsOptional()
+  @IsString()
+  @Prop()
+  @ApiProperty({
+    type: String,
+    description: "适合年龄，值如：4 岁，16 岁+",
+    required: false,
+  })
+  suitableAge?: string;
 }

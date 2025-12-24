@@ -73,6 +73,7 @@ export function CreateProductionDialog({ open }: CreateProductionDialogProps) {
         mfrWeek,
         quantity: Number(data.quantity),
         guaranteeDays: selectedProduct?.guaranteeDays ?? 0,
+        type: "PRODUCTION",
       });
 
       if (success) {
