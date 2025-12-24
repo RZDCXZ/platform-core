@@ -111,9 +111,9 @@ export const useProjectColumns = () => {
       meta: {
         fixed: "left",
       },
-      size: 64,
+      maxSize: 80,
       cell: ({ row }) => (
-        <span className="font-mono">{row.original.shortId}</span>
+        <div className="font-mono">{row.original.shortId}</div>
       ),
     }),
 
