@@ -1,10 +1,10 @@
 import { isArray } from "lodash";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listAllDeviceSeriesWithPolicy } from "@/app/(admin)/dcpam/partners/[id]/series/action.ts";
 import { SeriesTable } from "@/app/(admin)/dcpam/partners/[id]/series/series-table.tsx";
 import SeriesSearchBar from "@/app/(admin)/dcpam/partners/[id]/series/series.search.tsx";
 import { SeriesProvider } from "@/app/(admin)/dcpam/partners/[id]/series/use-series";
-import { PageTitle } from "@/components/page-title";
 import type { ListDeviceSeriesByPolicyQuery } from "@/features/device-series";
 import { getPartner } from "@/features/partner";
 import { parsePaginationParams } from "@/helpers/search";
@@ -40,10 +40,11 @@ async function SeriesListPage(props: {
     toQuery([params.id], searchParams),
   );
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        showBack={true}
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        showBack: true,
+        breadCrumbItems: [
           {
             label: "企业访问权限管理",
             path: routes.apps.dcpam.index.path,
@@ -56,8 +57,9 @@ async function SeriesListPage(props: {
             label: `企业“${partner?.name || params.id}”的设备系列上下架`,
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <SeriesProvider
         deviceSeries={seriesResp.data?.result || []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -69,12 +71,10 @@ async function SeriesListPage(props: {
         }
         total={seriesResp.data?.total || 0}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <SeriesSearchBar />
-          <SeriesTable />
-        </div>
+        <SeriesSearchBar />
+        <SeriesTable />
       </SeriesProvider>
-    </div>
+    </ContentContainer>
   );
 }
 

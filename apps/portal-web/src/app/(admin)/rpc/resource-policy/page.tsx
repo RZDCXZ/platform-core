@@ -1,6 +1,6 @@
 import { isArray } from "lodash";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import type {
   ListResourcePolicyQuery,
   ResourcePolicy,
@@ -47,9 +47,10 @@ export default async function ResourcePolicyListPage(props: {
   );
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "资源访问策略配置",
             path: routes.apps.rpc.index.path,
@@ -58,9 +59,9 @@ export default async function ResourcePolicyListPage(props: {
             label: "资源访问策略",
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <ResourcePolicyProvider
         resourcePolicies={
           (resourcePoliciesResp.data?.result as ResourcePolicy[]) || []
@@ -74,12 +75,10 @@ export default async function ResourcePolicyListPage(props: {
         }
         total={resourcePoliciesResp.data?.total || 0}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <ResourcePolicySearch />
-          <ResourcePolicyTable />
-          <CreateResourcePolicyModal />
-        </div>
+        <ResourcePolicySearch />
+        <ResourcePolicyTable />
+        <CreateResourcePolicyModal />
       </ResourcePolicyProvider>
-    </div>
+    </ContentContainer>
   );
 }

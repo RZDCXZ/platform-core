@@ -1,12 +1,12 @@
 import { isArray } from "lodash";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { BomDrawer } from "@/app/(admin)/bm/components/bom/bom-drawer";
 import { MaterialSearch } from "@/app/(admin)/bm/components/material-search";
 import { MaterialTable } from "@/app/(admin)/bm/components/material-table";
 import { ResourceDrawer } from "@/app/(admin)/bm/components/resource/resource-drawer";
 import { BomProvider } from "@/app/(admin)/bm/components/use-bom";
 import { MaterialProvider } from "@/app/(admin)/bm/context";
-import { PageTitle } from "@/components/page-title";
 import {
   listMaterials,
   type ListMaterialQuery,
@@ -53,9 +53,10 @@ export default async function Page(props: {
       .result ?? [];
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "BOM 管理",
             path: routes.apps.bm.index.path,
@@ -64,9 +65,9 @@ export default async function Page(props: {
             label: "已存档物料",
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <MaterialProvider
         materials={materialRes.result ?? []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -78,15 +79,13 @@ export default async function Page(props: {
         suppliers={suppliers}
         archived={true}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <MaterialSearch />
-          <MaterialTable basePath="/bm/material-archived" showActions={false} />
-          <BomProvider>
-            <BomDrawer />
-          </BomProvider>
-          <ResourceDrawer />
-        </div>
+        <MaterialSearch />
+        <MaterialTable basePath="/bm/material-archived" showActions={false} />
+        <BomProvider>
+          <BomDrawer />
+        </BomProvider>
+        <ResourceDrawer />
       </MaterialProvider>
-    </div>
+    </ContentContainer>
   );
 }

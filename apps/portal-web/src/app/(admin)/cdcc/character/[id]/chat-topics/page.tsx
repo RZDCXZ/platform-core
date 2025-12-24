@@ -1,6 +1,6 @@
 import { isArray } from "lodash";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getCharacter } from "@/features/character";
 import type { ListChatTopicWithAccessPolicyQuery } from "@/features/chat-topics";
 import { parsePaginationParams } from "@/helpers/search";
@@ -48,10 +48,11 @@ async function ChatTopicListPage(props: {
     params.id,
   ]);
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        showBack={true}
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        showBack: true,
+        breadCrumbItems: [
           {
             label: "角色数字内容配置",
             path: routes.apps.cdcc.index.path,
@@ -61,11 +62,12 @@ async function ChatTopicListPage(props: {
             path: routes.apps.cdcc.index.path,
           },
           {
-            label: `角色“${character.name}”的聊天主题配置`,
+            label: `角色"${character.name}"的聊天主题配置`,
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <ChatTopicProvider
         accessPolicies={accessPolicies}
         characterName={character.name}
@@ -78,12 +80,10 @@ async function ChatTopicListPage(props: {
         }
         total={chatTopicResp.data?.total || 0}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <ChatTopicSearchBar />
-          <ChatTopicTable />
-        </div>
+        <ChatTopicSearchBar />
+        <ChatTopicTable />
       </ChatTopicProvider>
-    </div>
+    </ContentContainer>
   );
 }
 

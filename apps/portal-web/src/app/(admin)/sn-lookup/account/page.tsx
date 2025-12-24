@@ -1,4 +1,4 @@
-import { PageContainer } from "@/components/page-container";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { routes } from "@/lib/route";
 
 import { AccountNoSearch } from "./account-no.search";
@@ -13,21 +13,22 @@ export const metadata: Metadata = {
 
 function AccountSearchPage() {
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "信息检索",
-          path: routes.apps.snLookup.index.path,
-        },
-        {
-          label: "账号检索",
-          active: true,
-        },
-      ]}
-      className="h-full"
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
+          {
+            label: "信息检索",
+            path: routes.apps.snLookup.index.path,
+          },
+          {
+            label: "账号检索",
+            active: true,
+          },
+        ],
+      }}
     >
       <AccountNoSearch />
-    </PageContainer>
+    </ContentContainer>
   );
 }
 

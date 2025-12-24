@@ -1,7 +1,7 @@
 import { isArray } from "lodash";
 import { Metadata } from "next";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listDeviceSeries } from "@/features/device-series";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
@@ -22,9 +22,10 @@ export default async function DeviceSeriesPage(props: {
   const deviceSeries = await listDeviceSeries(toQuery(searchParams));
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "企业访问权限管理",
             path: routes.apps.dcpam.index.path,
@@ -33,8 +34,9 @@ export default async function DeviceSeriesPage(props: {
             label: "设备系列",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <DeviceSeriesProvider
         deviceSeries={deviceSeries.result || []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -44,11 +46,9 @@ export default async function DeviceSeriesPage(props: {
         }
         total={deviceSeries.total || 0}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
-          <DeviceSeriesSearchForm />
-          <DeviceSeriesTable />
-        </div>
+        <DeviceSeriesSearchForm />
+        <DeviceSeriesTable />
       </DeviceSeriesProvider>
-    </div>
+    </ContentContainer>
   );
 }

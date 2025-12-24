@@ -1,8 +1,8 @@
 import { isArray } from "lodash";
 import { type Metadata } from "next";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listLabelsAction } from "@/app/(admin)/dce/components/label/action.ts";
-import { PageTitle } from "@/components/page-title";
 import { settings } from "@/config";
 import { listDeviceSeries } from "@/features/device-series";
 import { listScopes } from "@/features/namespace";
@@ -56,9 +56,10 @@ export default async function ChatTopicPage(props: {
   const characters = (await fetchAllCharactersAction()).data?.result ?? [];
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "数字内容编辑",
             path: routes.apps.dce.index.path,
@@ -67,9 +68,9 @@ export default async function ChatTopicPage(props: {
             label: "聊天主题编辑",
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <ChatTopicProvider
         chatTopics={chatTopicRes.data?.result ?? []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -85,13 +86,11 @@ export default async function ChatTopicPage(props: {
         characters={characters}
       >
         <TriggerProvider wwwEndpoint={settings.www.endpoint}>
-          <div className="flex min-h-0 grow flex-col gap-y-6">
-            <ChatTopicSearchBar />
-            <ChatTopicTable />
-            <TriggerInfoDrawer />
-          </div>
+          <ChatTopicSearchBar />
+          <ChatTopicTable />
+          <TriggerInfoDrawer />
         </TriggerProvider>
       </ChatTopicProvider>
-    </div>
+    </ContentContainer>
   );
 }

@@ -1,6 +1,6 @@
 import { isArray } from "lodash";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import type { ListPartnerQuery } from "@/features/partner";
 import { parsePaginationParams } from "@/helpers/search";
 import type { SearchParamsType } from "@/types/search";
@@ -32,15 +32,17 @@ async function PartnerListPage(props: {
   const partnersResp = await listPartnerAction(toQuery(searchParams));
 
   return (
-    <div className="flex h-[calc(100vh-124px)] min-h-0 flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "合作伙伴管理",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <PartnersProvider
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
@@ -52,7 +54,7 @@ async function PartnerListPage(props: {
       >
         <PartnerTable />
       </PartnersProvider>
-    </div>
+    </ContentContainer>
   );
 }
 

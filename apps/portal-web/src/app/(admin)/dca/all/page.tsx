@@ -1,5 +1,6 @@
 import { isArray } from "lodash";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import {
   listAllUsersByPartner,
   listDigitalContentDraftsAction,
@@ -8,7 +9,6 @@ import {
 import { DcaSearch } from "@/app/(admin)/dca/components/dca-search";
 import { DcaTable } from "@/app/(admin)/dca/components/dca-table";
 import { DcaProvider } from "@/app/(admin)/dca/context";
-import { PageTitle } from "@/components/page-title";
 import {
   DigitalContentDraftAllDefaultStatus,
   type ListDigitalContentDraftQuery,
@@ -78,9 +78,10 @@ export default async function DcdListPage(props: {
   const { data: users } = await listAllUsersByPartner({});
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "数字内容评审",
             path: routes.apps.dca.index.path,
@@ -89,8 +90,9 @@ export default async function DcdListPage(props: {
             label: "全部评审",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <DcaProvider
         digitalContentDrafts={digitalContentDraftRes.data?.result ?? []}
         users={users?.result ?? []}
@@ -103,11 +105,9 @@ export default async function DcdListPage(props: {
         defaultStatus={[DigitalContentDraftAllDefaultStatus.EMTPY]}
         tags={tags}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <DcaSearch />
-          <DcaTable canReset={true} />
-        </div>
+        <DcaSearch />
+        <DcaTable canReset={true} />
       </DcaProvider>
-    </div>
+    </ContentContainer>
   );
 }

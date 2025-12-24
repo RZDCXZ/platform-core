@@ -12,7 +12,7 @@ function PartnerProfileCard() {
       <div className="bg-card min-h-0 grow overflow-hidden">
         <div className="flex h-full items-start justify-start">
           <NamespaceTree className="border-border h-full w-[240px] shrink-0 overflow-auto border-r" />
-          <UserTable className="min-w-[400px] grow" />
+          <UserTable className="grow" />
         </div>
       </div>
     </div>

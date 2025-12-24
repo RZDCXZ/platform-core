@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import {
   getPartnerById,
   listAllNamespaces,
@@ -7,7 +8,6 @@ import {
   listAllScopes,
   getPartnerResourcePolicies,
 } from "@/app/(admin)/partners/action";
-import { PageTitle } from "@/components/page-title/page-title";
 import { settings } from "@/config";
 import type { Partner } from "@/features/partner";
 import { routes } from "@/lib/route";
@@ -43,9 +43,9 @@ async function EditPartnerPage(props: { params: Promise<{ id: string }> }) {
   );
 
   return (
-    <div>
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "合作伙伴管理",
             path: routes.apps.partner.index.path,
@@ -58,10 +58,10 @@ async function EditPartnerPage(props: { params: Promise<{ id: string }> }) {
             label: "编辑合作伙伴",
             active: true,
           },
-        ]}
-      />
-      <div className="mt-6">
-        <EditPartnerProvider
+        ],
+      }}
+    >
+      <EditPartnerProvider
           namespaces={namespaces}
           partner={partner}
           products={products}
@@ -71,8 +71,7 @@ async function EditPartnerPage(props: { params: Promise<{ id: string }> }) {
         >
           <EditPartner />
         </EditPartnerProvider>
-      </div>
-    </div>
+    </ContentContainer>
   );
 }
 

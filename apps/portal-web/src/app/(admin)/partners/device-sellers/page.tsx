@@ -1,4 +1,4 @@
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listDeviceSellers } from "@/features";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -28,9 +28,10 @@ export default async function DeviceSellerPage(props: {
   });
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "合作伙伴管理",
             path: routes.apps.partner.index.path,
@@ -40,20 +41,18 @@ export default async function DeviceSellerPage(props: {
             path: routes.apps.partner.deviceSellers.path,
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <DeviceSellerProvider
         deviceSellers={response.result ?? []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         total={response.total || 0}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <DeviceSellerSearchBar />
-          <DeviceSellerTable />
-        </div>
+        <DeviceSellerSearchBar />
+        <DeviceSellerTable />
       </DeviceSellerProvider>
-    </div>
+    </ContentContainer>
   );
 }

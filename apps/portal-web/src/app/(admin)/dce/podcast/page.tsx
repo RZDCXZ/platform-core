@@ -1,8 +1,8 @@
 import { isArray } from "lodash";
 import { type Metadata } from "next";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listLabelsAction } from "@/app/(admin)/dce/components/label/action.ts";
-import { PageTitle } from "@/components/page-title";
 import { listCharacters } from "@/features/character";
 import { listDeviceSeries } from "@/features/device-series";
 import { listScopes } from "@/features/namespace";
@@ -64,9 +64,10 @@ export default async function PodcastPage(props: {
   const characters = (await listCharacters({ limit: 1000 })).result ?? [];
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "数字内容编辑",
             path: routes.apps.dce.index.path,
@@ -75,9 +76,9 @@ export default async function PodcastPage(props: {
             label: "播客编辑",
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <PodcastProvider
         podcasts={podcastRes.data?.result ?? []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -92,11 +93,9 @@ export default async function PodcastPage(props: {
         deviceSeries={deviceSeries}
         characters={characters}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <PodcastSearchBar />
-          <PodcastTable />
-        </div>
+        <PodcastSearchBar />
+        <PodcastTable />
       </PodcastProvider>
-    </div>
+    </ContentContainer>
   );
 }

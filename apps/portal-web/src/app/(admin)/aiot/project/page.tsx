@@ -1,6 +1,6 @@
 import { isArray } from "lodash";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { ListProjectQuery, listProjects } from "@/features/aiot/project";
 import { getMyInfo } from "@/features/auth/service";
 import { listUsers } from "@/features/user";
@@ -46,9 +46,10 @@ export default async function Page(props: {
   });
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "AIoT",
             path: routes.apps.aiot.index.path,
@@ -57,8 +58,9 @@ export default async function Page(props: {
             label: "项目列表",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <ProjectProvider
         projects={projects}
         total={total}
@@ -69,10 +71,8 @@ export default async function Page(props: {
           isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
-          <ProjectTable />
-        </div>
+      <ProjectTable />
       </ProjectProvider>
-    </div>
+    </ContentContainer>
   );
 }

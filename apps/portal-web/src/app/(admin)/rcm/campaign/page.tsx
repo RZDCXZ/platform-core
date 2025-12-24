@@ -1,4 +1,4 @@
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listCampaigns, suggestGtmLabels } from "@/features/campaign";
 import { listPlans } from "@/features/plan";
 import { routes } from "@/lib/route";
@@ -33,14 +33,15 @@ async function CampaignListPage(props: {
   ]);
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           { label: "兑换卡管理", path: routes.apps.rcm.index.path },
           { label: "设备礼品卡促销", active: true },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <CampaignProvider
         campaigns={campaignsResp.result || []}
         plans={plansResp.result || []}
@@ -54,13 +55,11 @@ async function CampaignListPage(props: {
             : searchParams.sort
         }
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <CampaignSearchForm />
-          <CampaignTable />
-        </div>
+        <CampaignSearchForm />
+        <CampaignTable />
         <CreateCampaignModal />
       </CampaignProvider>
-    </div>
+    </ContentContainer>
   );
 }
 

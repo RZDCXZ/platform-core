@@ -1,6 +1,6 @@
 import { isArray } from "lodash";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listFeedback } from "@/features/feedback";
 import { ListFeedbackQuery } from "@/features/feedback/type";
 import { parsePaginationParams, parseTimeRange } from "@/helpers/search";
@@ -47,9 +47,10 @@ export default async function Page(props: {
   );
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "用户反馈",
             path: routes.apps.cf.index.path,
@@ -58,8 +59,9 @@ export default async function Page(props: {
             label: "不良行为报告",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <AbuseReportProvider
         abuseReports={abuseReports}
         total={total}
@@ -69,11 +71,9 @@ export default async function Page(props: {
           isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <AbuseReportSearchBar />
-          <AbuseReportTable />
-        </div>
+        <AbuseReportSearchBar />
+        <AbuseReportTable />
       </AbuseReportProvider>
-    </div>
+    </ContentContainer>
   );
 }

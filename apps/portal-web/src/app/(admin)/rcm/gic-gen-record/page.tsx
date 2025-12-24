@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "src/app/(admin)/action";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import {
   DeviceMfr,
   DeviceSeller,
@@ -122,9 +122,10 @@ export default async function GicGenRecordPage(props: {
   }
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "兑换卡管理",
             path: routes.apps.rcm.index.path,
@@ -133,8 +134,9 @@ export default async function GicGenRecordPage(props: {
             label: "通用礼品卡生成记录",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <GicGenRecordProvider
         gicGenRecords={gicGenRecords}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -146,11 +148,9 @@ export default async function GicGenRecordPage(props: {
         mfrs={mfrs}
         sellers={sellers}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <GicGenRecordSearchBar />
-          <GicGenRecordTable />
-        </div>
+        <GicGenRecordSearchBar />
+        <GicGenRecordTable />
       </GicGenRecordProvider>
-    </div>
+    </ContentContainer>
   );
 }

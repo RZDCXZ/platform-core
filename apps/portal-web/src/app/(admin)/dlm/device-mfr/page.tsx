@@ -1,6 +1,6 @@
 import { isArray } from "lodash";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import type { ListDeviceMfrQuery } from "@/features/device-mfr";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -34,9 +34,10 @@ async function ManufacturerListPage(props: {
 
   const manufacturersResp = await listManufacturers(toQuery(searchParams));
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "设备入网管理",
             path: routes.apps.dlm.index.path,
@@ -45,8 +46,9 @@ async function ManufacturerListPage(props: {
             label: "制造商管理",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <DeviceMfrProvider
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
@@ -56,12 +58,10 @@ async function ManufacturerListPage(props: {
         }
         total={manufacturersResp.data?.total || 0}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <DeviceMfrSearchForm />
-          <DeviceMfrTable />
-        </div>
+        <DeviceMfrSearchForm />
+        <DeviceMfrTable />
       </DeviceMfrProvider>
-    </div>
+    </ContentContainer>
   );
 }
 

@@ -1,7 +1,7 @@
 import { concat } from "lodash";
 import { notFound } from "next/navigation";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getMyInfo } from "@/features/auth";
 import type { ListUsersQuery } from "@/features/user";
 import { parsePaginationParams } from "@/helpers/search";
@@ -75,9 +75,10 @@ async function PartnerProfilePage(props: {
   }
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 min-h-0">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "我的企业",
             path: routes.apps.partnerProfile.info.path,
@@ -86,9 +87,9 @@ async function PartnerProfilePage(props: {
             label: "用户管理",
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <PartnerProfileProvider
         filterNs={
           (searchParams.ns as string) ||
@@ -105,7 +106,7 @@ async function PartnerProfilePage(props: {
       >
         <PartnerProfileCard />
       </PartnerProfileProvider>
-    </div>
+    </ContentContainer>
   );
 }
 

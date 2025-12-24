@@ -1,4 +1,4 @@
-import { PageContainer } from "@/components/page-container";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { routes } from "@/lib/route";
 
 import { FigurineCardSearch } from "./figurine-card.search";
@@ -13,21 +13,22 @@ export const metadata: Metadata = {
 
 function OrderSearchPage() {
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "信息检索",
-          path: routes.apps.snLookup.index.path,
-        },
-        {
-          label: "小塑像兑换卡检索",
-          active: true,
-        },
-      ]}
-      className="h-full"
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
+          {
+            label: "信息检索",
+            path: routes.apps.snLookup.index.path,
+          },
+          {
+            label: "小塑像兑换卡检索",
+            active: true,
+          },
+        ],
+      }}
     >
       <FigurineCardSearch />
-    </PageContainer>
+    </ContentContainer>
   );
 }
 

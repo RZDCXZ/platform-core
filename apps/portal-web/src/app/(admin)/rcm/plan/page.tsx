@@ -1,6 +1,6 @@
 import { isArray } from "lodash";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listPlans } from "@/features/plan";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
@@ -24,9 +24,10 @@ export default async function Page(props: {
   const plansResp = await listPlans(toQuery(searchParams));
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "兑换卡管理",
             path: routes.apps.rcm.index.path,
@@ -35,8 +36,9 @@ export default async function Page(props: {
             label: "套餐管理",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <PlanProvider
         plans={plansResp.result ?? []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -46,12 +48,10 @@ export default async function Page(props: {
         }
         total={plansResp.total || 0}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <PlanSearchForm />
-          <PlanTable />
-        </div>
+        <PlanSearchForm />
+        <PlanTable />
         <CreatePlanDialog />
       </PlanProvider>
-    </div>
+    </ContentContainer>
   );
 }

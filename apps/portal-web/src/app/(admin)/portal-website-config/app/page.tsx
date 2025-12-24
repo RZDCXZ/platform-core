@@ -1,5 +1,5 @@
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getAppList } from "@/app/(admin)/portal-website-config/action";
-import { PageContainer } from "@/components/page-container";
 import { routes } from "@/lib/route";
 
 import { EditPortalAppList } from "./app-table";
@@ -14,24 +14,25 @@ export const metadata: Metadata = {
 async function EditPortalApplicationPage() {
   const { data: appList } = await getAppList();
   return (
-    <PageContainer
-      className="h-full"
-      contentClassName="min-h-0"
-      breadCrumbItems={[
-        {
-          label: "Portal 设置",
-          path: routes.apps.portalWebsiteConfig.index.path,
-        },
-        {
-          label: "编辑APP列表",
-          active: true,
-        },
-      ]}
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
+          {
+            label: "Portal 设置",
+            path: routes.apps.portalWebsiteConfig.index.path,
+          },
+          {
+            label: "编辑APP列表",
+            active: true,
+          },
+        ],
+      }}
     >
       <EditPortalAppListProvider appList={appList || []}>
         <EditPortalAppList />
       </EditPortalAppListProvider>
-    </PageContainer>
+    </ContentContainer>
   );
 }
 

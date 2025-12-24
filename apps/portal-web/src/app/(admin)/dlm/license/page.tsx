@@ -1,8 +1,8 @@
 import { isArray } from "lodash";
 import { notFound } from "next/navigation";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
-import { PageTitle } from "@/components/page-title";
 import type { ListLicenseImportRecordQuery } from "@/features/license-import-records";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -50,9 +50,10 @@ export default async function LicensePage(props: {
   );
 
   return (
-    <div className="flex h-[calc(100vh-124px)] min-h-0 flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "设备入网管理",
             path: routes.apps.dlm.index.path,
@@ -61,9 +62,9 @@ export default async function LicensePage(props: {
             label: "入网管理",
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <LicenseProvider
         licenseRecords={licenseRecordsResp.data?.result || []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -77,6 +78,6 @@ export default async function LicensePage(props: {
         <LicenseTable />
         <LicenseImportDialog />
       </LicenseProvider>
-    </div>
+    </ContentContainer>
   );
 }

@@ -1,6 +1,6 @@
 import { isArray } from "lodash";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import dayjs from "@/dayjs-config";
 import { listAudioTrack, listSuggestTags } from "@/features/audio-track";
 import { ListAudioTrackQuery } from "@/features/audio-track/type";
@@ -65,9 +65,10 @@ export default async function Page(props: {
   const { result: suggestTags } = await listSuggestTags({ limit: 1000 });
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "曲库",
             path: routes.apps.dlm.index.path,
@@ -76,8 +77,9 @@ export default async function Page(props: {
             label: "曲库",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <AudioTrackProvider
         audioTracks={audioTracks}
         suggestTags={suggestTags}
@@ -88,11 +90,9 @@ export default async function Page(props: {
           isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <AudioTrackSearchBar />
-          <AudioTrackTable />
-        </div>
+        <AudioTrackSearchBar />
+        <AudioTrackTable />
       </AudioTrackProvider>
-    </div>
+    </ContentContainer>
   );
 }

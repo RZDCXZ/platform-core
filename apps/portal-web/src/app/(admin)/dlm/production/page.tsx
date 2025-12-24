@@ -2,8 +2,8 @@ import { isArray } from "lodash";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
-import { PageTitle } from "@/components/page-title";
 import {
   DeviceGenRecord,
   toDeviceGenRecord,
@@ -99,9 +99,10 @@ export default async function ProductPage(props: {
   }
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "设备入网管理",
             path: routes.apps.dlm.index.path,
@@ -110,8 +111,9 @@ export default async function ProductPage(props: {
             label: "生产管理",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <ProductionProvider
         mfrs={mfrs}
         sellers={sellers}
@@ -125,11 +127,9 @@ export default async function ProductPage(props: {
         }
         total={total}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <ProductionSearchBar />
-          <ProductionTable />
-        </div>
+        <ProductionSearchBar />
+        <ProductionTable />
       </ProductionProvider>
-    </div>
+    </ContentContainer>
   );
 }

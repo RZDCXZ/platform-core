@@ -1,4 +1,4 @@
-import { PageContainer } from "@/components/page-container";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 
 import { SalesOrderNoSearch } from "./sales-order-no.search";
 
@@ -12,17 +12,18 @@ export const metadata: Metadata = {
 
 function OrderSearchPage() {
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "订单号检索",
-          active: true,
-        },
-      ]}
-      className="h-full"
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
+          {
+            label: "订单号检索",
+            active: true,
+          },
+        ],
+      }}
     >
       <SalesOrderNoSearch />
-    </PageContainer>
+    </ContentContainer>
   );
 }
 

@@ -1,6 +1,6 @@
 import { isArray } from "lodash";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import {
   DgcGenRecord,
   listDgcGenRecords,
@@ -48,9 +48,10 @@ export default async function DgcGenRecordPage(props: {
   const dgcGenRecords = await listDgcGenRecords(toQuery(searchParams));
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "兑换卡管理",
             path: routes.apps.rcm.index.path,
@@ -59,8 +60,9 @@ export default async function DgcGenRecordPage(props: {
             label: "设备礼品卡生成记录",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <DgcGenRecordProvider
         dgcGenRecords={(dgcGenRecords.result as DgcGenRecord[]) || []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -70,11 +72,9 @@ export default async function DgcGenRecordPage(props: {
         }
         total={dgcGenRecords.total || 0}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <DgcGenRecordSearchBar />
-          <DgcGenRecordTable />
-        </div>
+        <DgcGenRecordSearchBar />
+        <DgcGenRecordTable />
       </DgcGenRecordProvider>
-    </div>
+    </ContentContainer>
   );
 }

@@ -1,7 +1,7 @@
 import { isArray } from "lodash";
 import { Metadata } from "next";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
@@ -36,9 +36,10 @@ async function LeadsPage(props: { searchParams: Promise<SearchParamsType> }) {
       pageSize={pageSize}
       sorting={sorting}
     >
-      <div className="flex h-[calc(100vh-112px)] flex-col gap-y-6">
-        <PageTitle
-          breadCrumbItems={[
+      <ContentContainer
+        className="overflow-hidden"
+        pageTitle={{
+          breadCrumbItems: [
             {
               label: "官网配置",
               path: routes.apps.owc.index.path,
@@ -47,13 +48,12 @@ async function LeadsPage(props: { searchParams: Promise<SearchParamsType> }) {
               label: "订阅邮箱",
               active: true,
             },
-          ]}
-        />
-        <div className="flex min-h-0 grow flex-col">
-          <LeadsSearchBar />
-          <LeadsTable />
-        </div>
-      </div>
+          ],
+        }}
+      >
+        <LeadsSearchBar />
+        <LeadsTable />
+      </ContentContainer>
     </LeadsProvider>
   );
 }

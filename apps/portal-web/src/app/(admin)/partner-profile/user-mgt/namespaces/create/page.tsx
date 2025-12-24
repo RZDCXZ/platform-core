@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { PageTitle } from "@/components/page-title/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getMyInfo } from "@/features/auth";
 import { routes } from "@/lib/route";
 
@@ -25,9 +25,10 @@ async function CreateNamespacePage(props: {
   }
 
   return (
-    <div>
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "我的企业",
             path: routes.apps.partnerProfile.info.path,
@@ -40,12 +41,11 @@ async function CreateNamespacePage(props: {
             label: "新建",
             active: true,
           },
-        ]}
-      />
-      <div className="mt-5">
-        <CreateNamespace parent={searchParams.parent} />
-      </div>
-    </div>
+        ],
+      }}
+    >
+      <CreateNamespace parent={searchParams.parent} />
+    </ContentContainer>
   );
 }
 

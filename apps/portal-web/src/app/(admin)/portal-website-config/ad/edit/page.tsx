@@ -1,5 +1,5 @@
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getAd } from "@/app/action";
-import { PageContainer } from "@/components/page-container";
 import { routes } from "@/lib/route";
 
 import { EditPortalAd } from "./edit-ad";
@@ -13,25 +13,26 @@ export const metadata: Metadata = {
 async function EditPortalAdPage() {
   const ad = await getAd();
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "Portal 设置",
-          path: routes.apps.portalWebsiteConfig.index.path,
-        },
-        {
-          label: "广告图片",
-          path: routes.apps.portalWebsiteConfig.ad.index.path,
-        },
-        {
-          label: "编辑广告图片",
-          active: true,
-        },
-      ]}
-      contentClassName="bg-transparent"
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
+          {
+            label: "Portal 设置",
+            path: routes.apps.portalWebsiteConfig.index.path,
+          },
+          {
+            label: "广告图片",
+            path: routes.apps.portalWebsiteConfig.ad.index.path,
+          },
+          {
+            label: "编辑广告图片",
+            active: true,
+          },
+        ],
+      }}
     >
       <EditPortalAd images={ad.data?.images || []} />
-    </PageContainer>
+    </ContentContainer>
   );
 }
 

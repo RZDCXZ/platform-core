@@ -2,8 +2,8 @@ import { PenLine } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getUserById } from "@/app/(admin)/partner-profile/user-mgt/action";
-import { PageContainer } from "@/components/page-container";
 import { PermissionGuard } from "@/components/permission-guard";
 import type { User } from "@/features/user";
 import { routes } from "@/lib/route";
@@ -28,38 +28,40 @@ async function UserDetailPage(props: { params: Promise<{ id: string }> }) {
   }
 
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "我的企业",
-          path: routes.apps.partnerProfile.info.path,
-        },
-        {
-          label: "用户管理",
-          path: routes.apps.partnerProfile.user.view.path,
-        },
-        {
-          label: "用户详情",
-          active: true,
-        },
-      ]}
-      title={
-        <div className="flex items-center justify-start gap-2">
-          <div>用户：{user.nickname}</div>{" "}
-          <PermissionGuard
-            requiredPermissions={
-              routes.apps.partnerProfile.user.edit.permissions
-            }
-          >
-            <Link href={routes.apps.partnerProfile.user.edit.path(params.id)}>
-              <PenLine className="text-primary size-5" />
-            </Link>
-          </PermissionGuard>
-        </div>
-      }
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
+          {
+            label: "我的企业",
+            path: routes.apps.partnerProfile.info.path,
+          },
+          {
+            label: "用户管理",
+            path: routes.apps.partnerProfile.user.view.path,
+          },
+          {
+            label: "用户详情",
+            active: true,
+          },
+        ],
+        title: (
+          <div className="flex items-center justify-start gap-2">
+            <div>用户：{user.nickname}</div>{" "}
+            <PermissionGuard
+              requiredPermissions={
+                routes.apps.partnerProfile.user.edit.permissions
+              }
+            >
+              <Link href={routes.apps.partnerProfile.user.edit.path(params.id)}>
+                <PenLine className="text-primary size-5" />
+              </Link>
+            </PermissionGuard>
+          </div>
+        ),
+      }}
     >
       <UserDetail user={user} />
-    </PageContainer>
+    </ContentContainer>
   );
 }
 

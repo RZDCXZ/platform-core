@@ -1,4 +1,4 @@
-import { PageContainer } from "@/components/page-container";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 
 import { SnSearch } from "./sn.search";
 
@@ -12,17 +12,18 @@ export const metadata: Metadata = {
 
 function SnSearchPage() {
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "SN 检索",
-          active: true,
-        },
-      ]}
-      className="h-full"
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
+          {
+            label: "SN 检索",
+            active: true,
+          },
+        ],
+      }}
     >
       <SnSearch />
-    </PageContainer>
+    </ContentContainer>
   );
 }
 

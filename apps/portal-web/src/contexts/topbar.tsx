@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 
-import { type IBreadcrumbItem } from "@/components/page-title";
+import { IBreadcrumbItem } from "@/app/(admin)/(layout)/slots/page-title";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 
 const useHook = () => {

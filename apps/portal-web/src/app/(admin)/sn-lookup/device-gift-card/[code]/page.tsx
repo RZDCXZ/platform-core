@@ -1,5 +1,5 @@
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getDeviceGiftCardByCode } from "@/app/(admin)/sn-lookup/action";
-import { PageContainer } from "@/components/page-container";
 import { routes } from "@/lib/route";
 
 import { DeviceGiftCardInfo } from "./device-gift-card-info";
@@ -19,21 +19,22 @@ export default async function DeviceGiftCardResultPage(props: {
   const { data } = await getDeviceGiftCardByCode(code);
 
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "信息检索",
-          path: routes.apps.snLookup.index.path,
-        },
-        {
-          label: "设备礼品卡检索",
-          path: routes.apps.snLookup.deviceGiftCard.index.path,
-        },
-        { label: `设备礼品卡：${code}`, active: true },
-      ]}
-      className="h-full"
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
+          {
+            label: "信息检索",
+            path: routes.apps.snLookup.index.path,
+          },
+          {
+            label: "设备礼品卡检索",
+            path: routes.apps.snLookup.deviceGiftCard.index.path,
+          },
+          { label: `设备礼品卡：${code}`, active: true },
+        ],
+      }}
     >
       <DeviceGiftCardInfo data={data?.deviceGiftCardInfo || []} />
-    </PageContainer>
+    </ContentContainer>
   );
 }

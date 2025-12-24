@@ -1,6 +1,6 @@
 import { isArray } from "lodash";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import type {
   ListAccessPolicyQuery,
   AccessPolicy,
@@ -54,9 +54,10 @@ export default async function AccessPolicyListPage(props: {
   const searchParams = await props.searchParams;
   const accessPoliciesResp = await listAccessPolicies(toQuery(searchParams));
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "访问策略配置",
             path: routes.apps.apc.index.path,
@@ -65,9 +66,9 @@ export default async function AccessPolicyListPage(props: {
             label: "访问策略",
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <AccessPolicyProvider
         accessPolicies={(accessPoliciesResp.result as AccessPolicy[]) || []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -77,12 +78,10 @@ export default async function AccessPolicyListPage(props: {
         }
         total={accessPoliciesResp.total || 0}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <AccessPolicySearch />
-          <AccessPolicyTable />
-          <CreateAccessPolicyModal />
-        </div>
+        <AccessPolicySearch />
+        <AccessPolicyTable />
+        <CreateAccessPolicyModal />
       </AccessPolicyProvider>
-    </div>
+    </ContentContainer>
   );
 }

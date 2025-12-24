@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { ChannelConfigContent } from "@/app/(admin)/mpm/message/[id]/view/components/channel-config-content";
 import { MessageInfo } from "@/app/(admin)/mpm/message/[id]/view/components/message-info";
 import { getMessageAction } from "@/app/(admin)/mpm/message/action";
 import { withKey } from "@/app/(admin)/mpm/utils";
-import { PageTitle } from "@/components/page-title";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
@@ -33,9 +33,11 @@ export default async function Page({ params, searchParams }: PageProps) {
   const message = result.data;
 
   return (
-    <div className="flex h-[calc(100vh-124px)] min-h-0 flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        showBack: true,
+        breadCrumbItems: [
           {
             label: "消息与推送管理",
             path: withKey(routes.apps.mpm.index.path, projectKey),
@@ -48,14 +50,13 @@ export default async function Page({ params, searchParams }: PageProps) {
             label: "查看推送通知",
             active: true,
           },
-        ]}
-        showBack
-      />
-
+        ],
+      }}
+    >
       <div className="bg-card shadow-card flex min-h-0 flex-1 overflow-x-auto rounded-lg border-[0.5px]">
         <MessageInfo message={message} title="推送通知" />
         <ChannelConfigContent channelConfig={message.channelConfig} />
       </div>
-    </div>
+    </ContentContainer>
   );
 }

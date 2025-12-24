@@ -1,7 +1,7 @@
 import { isArray } from "lodash";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listLabelsAction } from "@/app/(admin)/dce/components/label/action.ts";
-import { PageTitle } from "@/components/page-title";
 import { settings } from "@/config";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -49,7 +49,7 @@ export default async function InfoPage(props: {
   const searchParams = await props.searchParams;
 
   const tags = (await listAllTags({})).data ?? [];
-  const labels = (await listLabelsAction({sort: "-createAt"})).data ?? [];
+  const labels = (await listLabelsAction({ sort: "-createAt" })).data ?? [];
   const tunedLlms = (await listAllTunedLlm({})).data ?? [];
   const voices = (await fetchAllVoicesAction()).data ?? [];
   const scopes = (await fetchAllScopesAction()).data ?? [];
@@ -59,9 +59,10 @@ export default async function InfoPage(props: {
   const characterRes = await listAllCharacters(toQuery(searchParams));
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "数字内容编辑",
             path: routes.apps.dce.index.path,
@@ -70,19 +71,15 @@ export default async function InfoPage(props: {
             label: "角色编辑",
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <CharacterProvider
         characters={characterRes.data?.result ?? []}
-        pageIndex={
-          searchParams.pageIndex ? Number(searchParams.pageIndex) : 0
-        }
+        pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={
-          isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         tags={tags}
         labels={labels}
@@ -95,15 +92,13 @@ export default async function InfoPage(props: {
       >
         <TriggerProvider wwwEndpoint={settings.www.endpoint}>
           <FigurineProvider>
-            <div className="flex min-h-0 grow flex-col gap-y-6">
-              <CharacterSearchBar />
-              <CharacterTable />
-              <TriggerInfoDrawer />
-              <FigurineInfoDrawer />
-            </div>
+            <CharacterSearchBar />
+            <CharacterTable />
+            <TriggerInfoDrawer />
+            <FigurineInfoDrawer />
           </FigurineProvider>
         </TriggerProvider>
       </CharacterProvider>
-    </div>
+    </ContentContainer>
   );
 }

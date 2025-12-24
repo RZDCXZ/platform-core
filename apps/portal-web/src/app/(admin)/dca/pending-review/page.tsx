@@ -1,5 +1,6 @@
 import { isArray } from "lodash";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import {
   listDigitalContentDraftsAction,
   suggestTagsAction,
@@ -7,7 +8,6 @@ import {
 import { DcaSearch } from "@/app/(admin)/dca/components/dca-search";
 import { DcaTable } from "@/app/(admin)/dca/components/dca-table";
 import { DcaProvider } from "@/app/(admin)/dca/context";
-import { PageTitle } from "@/components/page-title";
 import { getMyInfo } from "@/features/auth";
 import {
   DigitalContentDraftDefaultStatus,
@@ -80,9 +80,10 @@ export default async function DcdListPage(props: {
   const tags = (await suggestTagsAction()).data ?? [];
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "数字内容评审",
             path: routes.apps.dca.index.path,
@@ -91,8 +92,9 @@ export default async function DcdListPage(props: {
             label: "待我评审",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <DcaProvider
         digitalContentDrafts={digitalContentDraftRes.data?.result ?? []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -109,11 +111,9 @@ export default async function DcdListPage(props: {
         showAssignTo={false}
         tags={tags}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <DcaSearch pageType="pending-review" />
-          <DcaTable />
-        </div>
+        <DcaSearch pageType="pending-review" />
+        <DcaTable />
       </DcaProvider>
-    </div>
+    </ContentContainer>
   );
 }

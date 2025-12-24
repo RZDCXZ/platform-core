@@ -1,7 +1,7 @@
 import { isArray } from "lodash";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
-import { PageTitle } from "@/components/page-title";
 import { type ListProductByPolicyQuery } from "@/features/product";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -42,9 +42,10 @@ export default async function ProductPage(props: {
     toQuery([partner?.id || ""], searchParams),
   );
   return (
-    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "产品参数管理",
             path: routes.apps.dsppm.index.path,
@@ -53,9 +54,9 @@ export default async function ProductPage(props: {
             label: "产品信息",
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <ProductProvider
         products={productRes.data?.result ?? []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -70,6 +71,6 @@ export default async function ProductPage(props: {
           <ProductTable />
         </div>
       </ProductProvider>
-    </div>
+    </ContentContainer>
   );
 }

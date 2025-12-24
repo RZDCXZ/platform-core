@@ -1,6 +1,6 @@
 import { isArray } from "lodash";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getCharacter } from "@/features/character";
 import { type ListVoiceWithAccessPolicyQuery } from "@/features/voice";
 import { parsePaginationParams } from "@/helpers/search";
@@ -45,10 +45,11 @@ async function VoiceListPage(props: {
     params.id,
   ]);
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        showBack={true}
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        showBack: true,
+        breadCrumbItems: [
           {
             label: "角色数字内容配置",
             path: routes.apps.cdcc.index.path,
@@ -58,11 +59,12 @@ async function VoiceListPage(props: {
             path: routes.apps.cdcc.index.path,
           },
           {
-            label: `角色“${character.name}”的声音配置`,
+            label: `角色"${character.name}"的声音配置`,
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <VoiceProvider
         accessPolicies={accessPolicies}
         characterName={character.name}
@@ -75,12 +77,10 @@ async function VoiceListPage(props: {
         }
         total={voiceResp.data?.total || 0}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <VoiceSearchBar />
-          <VoiceTable />
-        </div>
+        <VoiceSearchBar />
+        <VoiceTable />
       </VoiceProvider>
-    </div>
+    </ContentContainer>
   );
 }
 

@@ -1,6 +1,6 @@
 import { isArray } from "lodash";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listFeedback, ListFeedbackQuery } from "@/features/feedback";
 import { parsePaginationParams, parseTimeRange } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -46,9 +46,10 @@ export default async function Page(props: {
   );
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "用户反馈",
             path: routes.apps.cf.index.path,
@@ -57,8 +58,9 @@ export default async function Page(props: {
             label: "心愿单",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <AppWishListProvider
         appWishLists={appWishLists}
         total={total}
@@ -68,11 +70,9 @@ export default async function Page(props: {
           isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <AppWishListSearchBar />
-          <AppWishListTable />
-        </div>
+        <AppWishListSearchBar />
+        <AppWishListTable />
       </AppWishListProvider>
-    </div>
+    </ContentContainer>
   );
 }

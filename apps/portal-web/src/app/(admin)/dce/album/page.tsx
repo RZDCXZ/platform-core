@@ -1,7 +1,7 @@
 import { isArray } from "lodash";
 import { type Metadata } from "next";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { ListAlbumQuery } from "@/features/album";
 import { listCharacters } from "@/features/character";
 import { listDeviceSeries } from "@/features/device-series";
@@ -42,9 +42,10 @@ export default async function AlbumPage(props: {
     (await listDeviceSeries({ limit: 1000, count: false })).result ?? [];
   const characters = (await listCharacters({ limit: 1000 })).result ?? [];
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "数字内容编辑",
             path: routes.apps.dce.index.path,
@@ -53,9 +54,9 @@ export default async function AlbumPage(props: {
             label: "专辑编辑",
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <AlbumProvider
         albums={albumRes.data?.result ?? []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -68,11 +69,9 @@ export default async function AlbumPage(props: {
         deviceSeries={deviceSeries}
         characters={characters}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <AlbumSearchBar />
-          <AlbumTable />
-        </div>
+        <AlbumSearchBar />
+        <AlbumTable />
       </AlbumProvider>
-    </div>
+    </ContentContainer>
   );
 }

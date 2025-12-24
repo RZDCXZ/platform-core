@@ -1,7 +1,7 @@
 import { isArray } from "lodash";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listLabelsAction } from "@/app/(admin)/dce/components/label/action.ts";
-import { PageTitle } from "@/components/page-title";
 import type { ListVoiceQuery } from "@/features/voice";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -37,9 +37,10 @@ export default async function VoicePage(props: {
   const labels = (await listLabelsAction({ sort: "-createAt" })).data ?? [];
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "数字内容编辑",
             path: routes.apps.dce.index.path,
@@ -48,9 +49,9 @@ export default async function VoicePage(props: {
             label: "声音编辑",
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <VoiceProvider
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
@@ -62,11 +63,9 @@ export default async function VoicePage(props: {
         ttsModels={ttsModels}
         labels={labels}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <VoiceSearchBar />
-          <VoiceTable />
-        </div>
+        <VoiceSearchBar />
+        <VoiceTable />
       </VoiceProvider>
-    </div>
+    </ContentContainer>
   );
 }

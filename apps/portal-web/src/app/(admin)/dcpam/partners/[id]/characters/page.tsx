@@ -1,10 +1,10 @@
 import { isArray } from "lodash";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listAllCharactersWithPolicy } from "@/app/(admin)/dcpam/partners/[id]/characters/action";
 import { CharacterTable } from "@/app/(admin)/dcpam/partners/[id]/characters/character-table";
 import CharactersSearchBar from "@/app/(admin)/dcpam/partners/[id]/characters/characters.search";
 import { CharactersProvider } from "@/app/(admin)/dcpam/partners/[id]/characters/use-characters";
-import { PageTitle } from "@/components/page-title";
 import type { ListCharacterWithResourcePolicyQuery } from "@/features/character";
 import { getPartner } from "@/features/partner";
 import { parsePaginationParams } from "@/helpers/search";
@@ -40,10 +40,11 @@ async function CharacterListPage(props: {
     toQuery([params.id], searchParams),
   );
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        showBack={true}
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        showBack: true,
+        breadCrumbItems: [
           {
             label: "企业访问权限管理",
             path: routes.apps.dcpam.index.path,
@@ -56,8 +57,9 @@ async function CharacterListPage(props: {
             label: `企业“${partner?.name || params.id}”的角色上下架`,
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <CharactersProvider
         characters={charactersResp.data?.result || []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -69,12 +71,10 @@ async function CharacterListPage(props: {
         }
         total={charactersResp.data?.total || 0}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <CharactersSearchBar />
-          <CharacterTable />
-        </div>
+        <CharactersSearchBar />
+        <CharacterTable />
       </CharactersProvider>
-    </div>
+    </ContentContainer>
   );
 }
 

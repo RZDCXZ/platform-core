@@ -1,6 +1,6 @@
 import { isArray } from "lodash";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listProjectGears, type ListProjectGearsQuery } from "@/features/aiot/gear";
 import { getProject } from "@/features/aiot/project";
 import { parsePaginationParams } from "@/helpers/search";
@@ -48,10 +48,11 @@ export default async function GearsPage(props: {
   const project = await getProject(projectId);
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        showBack
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        showBack: true,
+        breadCrumbItems: [
           {
             label: "AIoT",
             path: routes.apps.aiot.index.path,
@@ -61,11 +62,12 @@ export default async function GearsPage(props: {
             path: routes.apps.aiot.project.index.path,
           },
           {
-            label: `项目“${project.name}”的设备`,
+            label: `项目"${project.name}"的设备`,
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <GearProvider
         gears={gears ?? []}
         total={gears.length || 0}
@@ -76,11 +78,9 @@ export default async function GearsPage(props: {
           isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <GearSearchBar />
-          <GearTable />
-        </div>
+        <GearSearchBar />
+        <GearTable />
       </GearProvider>
-    </div>
+    </ContentContainer>
   );
 }

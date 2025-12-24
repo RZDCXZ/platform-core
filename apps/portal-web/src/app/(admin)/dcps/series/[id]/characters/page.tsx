@@ -1,7 +1,7 @@
 import { isArray } from "lodash";
 import { notFound } from "next/navigation";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { type ListCharacterByPolicyQuery } from "@/features/character";
 import { ShelfStatus } from "@/features/common/shelf";
 import { parsePaginationParams } from "@/helpers/search";
@@ -63,10 +63,11 @@ async function CharacterListPage(props: {
     String(series.seriesNo),
   ]);
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        showBack
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        showBack: true,
+        breadCrumbItems: [
           {
             label: "数字内容企业自管理",
             path: routes.apps.dcps.index.path,
@@ -76,11 +77,12 @@ async function CharacterListPage(props: {
             path: routes.apps.dcps.index.path,
           },
           {
-            label: `设备系列“${series.seriesName}”的角色上下架`,
+            label: `设备系列"${series.seriesName}"的角色上下架`,
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <CharactersInSeriesProvider
         accessPolicies={accessPolicies}
         characters={charactersResp.data?.result || []}
@@ -95,12 +97,10 @@ async function CharacterListPage(props: {
         tags={tags}
         total={charactersResp.data?.total || 0}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <CharactersSearchBarInSeries />
-          <CharacterTableInSeries />
-        </div>
+        <CharactersSearchBarInSeries />
+        <CharacterTableInSeries />
       </CharactersInSeriesProvider>
-    </div>
+    </ContentContainer>
   );
 }
 

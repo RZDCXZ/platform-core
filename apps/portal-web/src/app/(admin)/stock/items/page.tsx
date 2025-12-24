@@ -1,6 +1,7 @@
 import { isArray } from "lodash";
 import { notFound } from "next/navigation";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import {
   listAllMfrs,
@@ -9,7 +10,6 @@ import {
   listDeviceSeriesByPolicy,
   listStockItem,
 } from "@/app/(admin)/stock/action";
-import { PageTitle } from "@/components/page-title";
 import type { Device } from "@/features/device";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
@@ -49,9 +49,10 @@ async function StockItemListPage(props: {
   const { data: sellers = [] } = await listAllSellers();
   const { data: mfrs = [] } = await listAllMfrs();
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "库存管理",
             path: routes.apps.stock.index.path,
@@ -60,8 +61,9 @@ async function StockItemListPage(props: {
             label: "库存明细",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <StockItemProvider
         devices={devices}
         mfrs={mfrs}
@@ -75,12 +77,10 @@ async function StockItemListPage(props: {
         }
         total={total}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <StockItemSearchBar />
-          <StockItemTable />
-        </div>
+        <StockItemSearchBar />
+        <StockItemTable />
       </StockItemProvider>
-    </div>
+    </ContentContainer>
   );
 }
 

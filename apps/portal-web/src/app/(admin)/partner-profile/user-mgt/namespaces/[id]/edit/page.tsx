@@ -1,8 +1,8 @@
 import { toShortMongoId } from "@repo/ts-utils/string";
 import { notFound } from "next/navigation";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getNamespaceByIdOrNs } from "@/app/(admin)/partner-profile/user-mgt/action";
-import { PageTitle } from "@/components/page-title/page-title";
 import { getMyInfo } from "@/features/auth";
 import type { Namespace } from "@/features/namespace";
 import { routes } from "@/lib/route";
@@ -32,9 +32,10 @@ async function EditNamespacePage(props: { params: Promise<{ id: string }> }) {
   }
 
   return (
-    <div>
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "我的企业",
             path: routes.apps.partnerProfile.info.path,
@@ -51,12 +52,11 @@ async function EditNamespacePage(props: { params: Promise<{ id: string }> }) {
             label: "编辑",
             active: true,
           },
-        ]}
-      />
-      <div className="mt-5">
-        <EditNamespace namespace={namespace} />
-      </div>
-    </div>
+        ],
+      }}
+    >
+      <EditNamespace namespace={namespace} />
+    </ContentContainer>
   );
 }
 

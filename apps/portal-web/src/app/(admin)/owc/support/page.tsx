@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { settings } from "@/config";
 import { listFaqContents } from "@/features/website-content/service";
 import { FaqPage } from "@/features/website-content/types";
@@ -34,9 +34,10 @@ export default async function Page() {
 
   return (
     <SupportProvider data={data} wwwEndpoint={settings.www.endpoint}>
-      <div className="flex h-[calc(100vh-112px)] min-h-0 flex-col gap-y-6">
-        <PageTitle
-          breadCrumbItems={[
+      <ContentContainer
+        className="overflow-hidden"
+        pageTitle={{
+          breadCrumbItems: [
             {
               label: "官网配置",
               path: routes.apps.owc.index.path,
@@ -45,11 +46,12 @@ export default async function Page() {
               label: "支持中心",
               active: true,
             },
-          ]}
-        />
+          ],
+        }}
+      >
         <FaqToolbar />
         <FaqContent />
-      </div>
+      </ContentContainer>
     </SupportProvider>
   );
 }

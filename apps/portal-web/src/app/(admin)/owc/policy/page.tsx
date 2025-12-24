@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { settings } from "@/config";
 import {
   PrivacyPolicyPage,
@@ -66,9 +66,10 @@ export default async function Page() {
       userAgreementData={userAgreementData}
       wwwEndpoint={settings.www.endpoint}
     >
-      <div className="flex h-[calc(100vh-192px)] min-h-0 flex-col gap-y-6">
-        <PageTitle
-          breadCrumbItems={[
+      <ContentContainer
+        className="overflow-hidden"
+        pageTitle={{
+          breadCrumbItems: [
             {
               label: "官网配置",
               path: routes.apps.owc.index.path,
@@ -77,10 +78,11 @@ export default async function Page() {
               label: "协议设置",
               active: true,
             },
-          ]}
-        />
+          ],
+        }}
+      >
         <PolicyForm />
-      </div>
+      </ContentContainer>
     </PolicyProvider>
   );
 }

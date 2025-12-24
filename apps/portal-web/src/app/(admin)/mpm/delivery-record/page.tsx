@@ -1,7 +1,7 @@
 import { isArray } from "lodash";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { withKey } from "@/app/(admin)/mpm/utils";
-import { PageTitle } from "@/components/page-title";
 import type {
   DeliveryRecord,
   ListDeliveryRecordQuery,
@@ -60,9 +60,10 @@ async function DeliveryRecordListPage(props: {
   });
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "消息与推送管理",
             path: withKey(routes.apps.mpm.index.path, projectKey),
@@ -71,9 +72,9 @@ async function DeliveryRecordListPage(props: {
             label: "投递记录",
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <DeliveryRecordProvider
         deliveryRecords={
           (deliveryRecordsResp.data?.result as DeliveryRecord[]) || []
@@ -85,12 +86,10 @@ async function DeliveryRecordListPage(props: {
         }
         total={deliveryRecordsResp.data?.total || 0}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <DeliveryRecordSearchBar />
-          <DeliveryRecordTable />
-        </div>
+        <DeliveryRecordSearchBar />
+        <DeliveryRecordTable />
       </DeliveryRecordProvider>
-    </div>
+    </ContentContainer>
   );
 }
 

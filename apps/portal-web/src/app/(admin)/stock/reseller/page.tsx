@@ -1,8 +1,8 @@
 import { isArray } from "lodash";
 import { notFound } from "next/navigation";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
-import { PageTitle } from "@/components/page-title";
 import type { ListResellerByPolicyQuery } from "@/features/reseller";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -45,9 +45,10 @@ async function ResellerListPage(props: {
     toQuery(searchParams, partner.id),
   );
   return (
-    <div className="flex h-full flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "库存管理",
             path: routes.apps.stock.index.path,
@@ -56,8 +57,9 @@ async function ResellerListPage(props: {
             label: "经销商管理",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <ResellerProvider
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
@@ -68,12 +70,10 @@ async function ResellerListPage(props: {
         total={resellersResp.data?.total || 0}
         bu={partner.id}
       >
-        <div className="flex min-h-0 grow flex-col gap-y-6">
-          <ResellerSearchBar />
-          <ResellerTable />
-        </div>
+        <ResellerSearchBar />
+        <ResellerTable />
       </ResellerProvider>
-    </div>
+    </ContentContainer>
   );
 }
 

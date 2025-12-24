@@ -2,8 +2,8 @@ import { PenLine } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getNamespaceByIdOrNs } from "@/app/(admin)/partner-profile/user-mgt/action";
-import { PageTitle } from "@/components/page-title/page-title";
 import { PermissionGuard } from "@/components/permission-guard";
 import type { Namespace } from "@/features/namespace";
 import { routes } from "@/lib/route";
@@ -28,9 +28,10 @@ async function NamespaceDetailPage(props: { params: Promise<{ id: string }> }) {
   }
 
   return (
-    <>
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "我的企业",
             path: routes.apps.partnerProfile.info.path,
@@ -43,8 +44,8 @@ async function NamespaceDetailPage(props: { params: Promise<{ id: string }> }) {
             label: "部门详情",
             active: true,
           },
-        ]}
-        title={
+        ],
+        title: (
           <div className="flex items-center justify-start gap-2">
             <div>部门：{namespace.name}</div>
             <PermissionGuard
@@ -59,12 +60,11 @@ async function NamespaceDetailPage(props: { params: Promise<{ id: string }> }) {
               </Link>
             </PermissionGuard>
           </div>
-        }
-      />
-      <div className="mt-5">
-        <NamesapceDetail namespace={namespace} />
-      </div>
-    </>
+        ),
+      }}
+    >
+      <NamesapceDetail namespace={namespace} />
+    </ContentContainer>
   );
 }
 

@@ -1,8 +1,8 @@
 import { isArray } from "lodash";
 import { notFound } from "next/navigation";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
-import { PageTitle } from "@/components/page-title";
 import type { ListErpSyncRecordQuery } from "@/features/erp-sync";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -43,9 +43,10 @@ async function ErpSyncPage(props: { searchParams: Promise<SearchParamsType> }) {
   );
 
   return (
-    <div className="flex h-[calc(100vh-124px)] min-h-0 flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "库存管理",
             path: routes.apps.stock.index.path,
@@ -54,9 +55,9 @@ async function ErpSyncPage(props: { searchParams: Promise<SearchParamsType> }) {
             label: "同步 ERP 数据",
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <ErpSyncProvider
         erpSyncRecords={erpSyncRecordsResp.data?.result || []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -69,7 +70,7 @@ async function ErpSyncPage(props: { searchParams: Promise<SearchParamsType> }) {
       >
         <ErpSyncTable />
       </ErpSyncProvider>
-    </div>
+    </ContentContainer>
   );
 }
 
