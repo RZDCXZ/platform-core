@@ -272,6 +272,7 @@ export type CreateDeviceDto = {
 };
 
 export type CreateDeviceGenRecordDto = {
+    type: DeviceGenRecordType;
     seriesId: string;
     sellerId: string;
     mfrId: string;
@@ -291,6 +292,10 @@ export type CreateDeviceGenRecordDto = {
      * 保修天数
      */
     guaranteeDays?: number;
+    /**
+     * 描述
+     */
+    description?: string;
 };
 
 export type CreateDeviceMfrDto = {
@@ -623,6 +628,7 @@ export type DeviceAggregateResult = {
 
 export type DeviceGenRecord = {
     status?: DeviceGenRecordStatus;
+    type: DeviceGenRecordType;
     /**
      * Entity id
      */
@@ -675,9 +681,21 @@ export type DeviceGenRecord = {
      * 保修天数
      */
     guaranteeDays?: number;
+    /**
+     * 描述
+     */
+    description?: string;
 };
 
+/**
+ * 生成状态
+ */
 export type DeviceGenRecordStatus = 'DOING' | 'DONE' | 'ERROR';
+
+/**
+ * 生成类型
+ */
+export type DeviceGenRecordType = 'PRODUCTION' | 'RESET';
 
 export type DeviceMfr = {
     /**
@@ -1951,6 +1969,7 @@ export type UpdateDeviceDto = {
 };
 
 export type UpdateDeviceGenRecordDto = {
+    type?: DeviceGenRecordType;
     /**
      * 生产批次
      */
@@ -1967,6 +1986,10 @@ export type UpdateDeviceGenRecordDto = {
      * 保修天数
      */
     guaranteeDays?: number;
+    /**
+     * 描述
+     */
+    description?: string;
     seriesId?: string;
     sellerId?: string;
     mfrId?: string;
@@ -2420,6 +2443,10 @@ export type ListDeviceGenRecordsData = {
          */
         createAt_lte?: Date;
         /**
+         * 描述
+         */
+        description_like?: string;
+        /**
          * 按id筛选
          */
         id?: Array<(string)>;
@@ -2439,6 +2466,10 @@ export type ListDeviceGenRecordsData = {
          * sku
          */
         sku?: Array<(string)>;
+        /**
+         * 生成类型
+         */
+        type?: DeviceGenRecordType;
         /**
          * 更新时间大于该时间
          */

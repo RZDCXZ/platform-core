@@ -1,5 +1,5 @@
 {
-  "hash": "aae1c0608221e5f1f719b88e14e3024de221da7d6db03ced021fc0dec443a4f4",
+  "hash": "03ee5f626a0d16ccd9b0f2c8ccce8de45b4f6b312d2c3ed2335581a3140ed15d",
   "openapi": "3.0.0",
   "paths": {
     "/pms/v1/hello": {
@@ -203,6 +203,15 @@
             }
           },
           {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "生成类型",
+            "schema": {
+              "$ref": "#/components/schemas/DeviceGenRecordType"
+            }
+          },
+          {
             "name": "mfrId",
             "required": false,
             "in": "query",
@@ -248,6 +257,15 @@
               "items": {
                 "type": "string"
               }
+            }
+          },
+          {
+            "name": "description_like",
+            "required": false,
+            "in": "query",
+            "description": "描述",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -9078,9 +9096,20 @@
           "message"
         ]
       },
+      "DeviceGenRecordType": {
+        "type": "string",
+        "description": "生成类型",
+        "enum": [
+          "PRODUCTION",
+          "RESET"
+        ]
+      },
       "CreateDeviceGenRecordDto": {
         "type": "object",
         "properties": {
+          "type": {
+            "$ref": "#/components/schemas/DeviceGenRecordType"
+          },
           "seriesId": {
             "type": "string"
           },
@@ -9105,9 +9134,14 @@
           "guaranteeDays": {
             "type": "number",
             "description": "保修天数"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
           }
         },
         "required": [
+          "type",
           "seriesId",
           "sellerId",
           "mfrId",
@@ -9118,6 +9152,7 @@
       },
       "DeviceGenRecordStatus": {
         "type": "string",
+        "description": "生成状态",
         "enum": [
           "DOING",
           "DONE",
@@ -9275,6 +9310,9 @@
           "status": {
             "$ref": "#/components/schemas/DeviceGenRecordStatus"
           },
+          "type": {
+            "$ref": "#/components/schemas/DeviceGenRecordType"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -9341,9 +9379,14 @@
           "guaranteeDays": {
             "type": "number",
             "description": "保修天数"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
           }
         },
         "required": [
+          "type",
           "id",
           "mfr",
           "series",
@@ -9356,6 +9399,9 @@
       "UpdateDeviceGenRecordDto": {
         "type": "object",
         "properties": {
+          "type": {
+            "$ref": "#/components/schemas/DeviceGenRecordType"
+          },
           "mfrWeek": {
             "type": "string",
             "description": "生产批次"
@@ -9371,6 +9417,10 @@
           "guaranteeDays": {
             "type": "number",
             "description": "保修天数"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
           },
           "seriesId": {
             "type": "string"

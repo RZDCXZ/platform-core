@@ -1,5 +1,5 @@
 {
-  "hash": "29adc7e070bdfb91846d5999ab327ad0ea37d3754bfa337dc7530a2c0c4a98fc",
+  "hash": "93a1a3ab76be843cfbe786df1760a0c4b565c72f9537d4dc68550486c8fba205",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -32279,6 +32279,10 @@
             "type": "string",
             "description": "背景色，用于 APP 上 UI 展示颜色"
           },
+          "suitableAge": {
+            "type": "string",
+            "description": "适合年龄，值如：4 岁，16 岁+"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -32480,6 +32484,10 @@
             "type": "string",
             "description": "背景色，用于 APP 上 UI 展示颜色"
           },
+          "suitableAge": {
+            "type": "string",
+            "description": "适合年龄，值如：4 岁，16 岁+"
+          },
           "labelIds": {
             "description": "标签",
             "type": "array",
@@ -32514,6 +32522,10 @@
           "bgColor": {
             "type": "string",
             "description": "背景色，用于 APP 上 UI 展示颜色"
+          },
+          "suitableAge": {
+            "type": "string",
+            "description": "适合年龄，值如：4 岁，16 岁+"
           },
           "labelIds": {
             "description": "标签",

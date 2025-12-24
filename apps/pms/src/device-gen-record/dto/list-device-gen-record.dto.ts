@@ -1,10 +1,10 @@
 import { ApiProperty, OmitType } from "@nestjs/swagger";
-import { IsMongoId, IsOptional, IsString } from "class-validator";
+import { IsEnum, IsMongoId, IsOptional, IsString } from "class-validator";
 
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
 
-import { DeviceGenRecordDoc } from "../entities/device-gen-record.entity";
+import { DeviceGenRecordDoc, DeviceGenRecordType } from "../entities/device-gen-record.entity";
 
 const sortParams = getSortParams(DeviceGenRecordDoc);
 export class ListDeviceGenRecordQuery extends OmitType(QueryDto, ["_sort"]) {
@@ -43,4 +43,22 @@ export class ListDeviceGenRecordQuery extends OmitType(QueryDto, ["_sort"]) {
   @IsOptional()
   @IsString({ each: true })
   sku?: string[];
+
+  /**
+   * 生成类型
+   */
+  @IsOptional()
+  @IsEnum(DeviceGenRecordType)
+  @ApiProperty({
+    enum: DeviceGenRecordType,
+    enumName: "DeviceGenRecordType",
+  })
+  type?: string;
+
+  /**
+   * 描述
+   */
+  @IsOptional()
+  @IsString()
+  description_like?: string;
 }

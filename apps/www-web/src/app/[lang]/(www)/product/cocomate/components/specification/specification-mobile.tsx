@@ -8,7 +8,7 @@ export function SpecificationMobile() {
   const lang = useLang();
   const cocomateUrl = "/assets/cocomate/cocomate.png";
   const toyUrl = "/assets/cocomate/toy.png";
-  const imageUrl = lang === LANGUAGES.EN ? "/assets/cocomate/specification-mobile-en.png" : "/assets/cocomate/specification-mobile-zh.svg";
+  const imageUrl = lang === LANGUAGES.EN ? "/assets/cocomate/specification-mobile-en.png" : "/assets/cocomate/specification-mobile-zh.png";
 
   return (
     <div className="mt-[min(1.86vw,8px)] flex w-full flex-col items-center justify-center py-[min(18.6vw,70px)] sm:hidden">
@@ -26,10 +26,10 @@ export function SpecificationMobile() {
 
       <Image
         alt="toy"
-        className="h-[min(65.12vw,270px)] w-[min(53.49vw,230px)]"
-        height={280}
+        className="h-[min(60.47vw,260px)] w-[min(41.86vw,180px)]"
+        height={260}
         src={toyUrl}
-        width={230}
+        width={180}
       />
 
       <div className="mt-[min(3.72vw,16px)] w-[min(88.84vw,382px)] text-[min(2.79vw,12px)] leading-normal text-black">

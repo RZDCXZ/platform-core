@@ -42,6 +42,7 @@ import { CreateDeviceGenRecordDto } from "./dto/create-device-gen-record.dto";
 import {
   DeviceGenRecord,
   DeviceGenRecordSchema,
+  DeviceGenRecordType,
 } from "./entities/device-gen-record.entity";
 
 jest.mock("@haivivi/portal-sdk-ts-fetch", () => ({
@@ -78,6 +79,7 @@ describe("DeviceGenRecordService", () => {
     mfrWeek: dayjs().format("YYYYWW"),
     sku,
     quantity,
+    type: DeviceGenRecordType.PRODUCTION,
   });
   const mockMfr = (): CreateDeviceMfrDto => ({
     mfrName: faker.string.alphanumeric(8),

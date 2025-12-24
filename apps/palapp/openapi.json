@@ -1,5 +1,5 @@
 {
-  "hash": "f8a54c2cfc1307b625f1e7f8523fca53bbf75dd32fd5793242aa977a15626c64",
+  "hash": "82303040f1697ec0287fa10b6da85a9bc81db1134308e956380cb8cfcdad4239",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -9896,6 +9896,10 @@
           "bgColor": {
             "type": "string",
             "description": "背景色，用于 APP 上 UI 展示颜色"
+          },
+          "suitableAge": {
+            "type": "string",
+            "description": "适合年龄，值如：4 岁，16 岁+"
           },
           "id": {
             "type": "string",

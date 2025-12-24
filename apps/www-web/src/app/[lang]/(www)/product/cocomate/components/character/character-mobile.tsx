@@ -141,8 +141,11 @@ export function CharacterMobile() {
             </div>
           </div>
           <div
-            className="absolute left-1/2 top-[14.22%] z-30 h-[calc(var(--banner-scale)_*_236.52px)] w-[calc(var(--banner-scale)_*_154.2px)] -translate-x-1/2"
-            style={{ opacity: calcCocomateOpacity(scrollProgress) }}
+            className="absolute left-1/2 top-[17.22%] z-30 h-[calc(var(--banner-scale)_*_236.52px)] w-[calc(var(--banner-scale)_*_154.2px)] -translate-x-1/2"
+            style={{
+              opacity: calcCocomateOpacity(scrollProgress),
+              transform: "translateX(-50%) scale(0.7)",
+            }}
           >
             <Image
               src="/assets/product/coco-mate.png"

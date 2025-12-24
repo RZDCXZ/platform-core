@@ -11,8 +11,8 @@ export function SpecificationDesktop() {
   const toyUrl = "/assets/cocomate/toy.png";
   const imageUrl =
     lang === LANGUAGES.ZH
-      ? "/assets/cocomate/specification-desktop-zh.svg"
-      : "/assets/cocomate/specification-desktop-en.svg";
+      ? "/assets/cocomate/specification-desktop-zh.png"
+      : "/assets/cocomate/specification-desktop-en.png";
 
   return (
     <div className="mx-auto mt-[min(3.91vw,75px)] hidden w-full max-w-[1920px] flex-col items-center justify-center py-[min(4.17vw,80px)] sm:flex">
@@ -30,10 +30,10 @@ export function SpecificationDesktop() {
 
       <Image
         alt="toy"
-        className="h-[min(21.30vw,409px)] w-[min(17.5vw,336px)]"
-        height={409}
+        className="h-[min(19.84vw,381px)] w-[min(13.70vw,263px)]"
+        height={381}
         src={toyUrl}
-        width={336}
+        width={263}
       />
 
       <div className="mt-[min(1.82vw,35px)] w-[min(41.67vw,832px)] text-[min(1.04vw,20px)] leading-[1.3] text-black">
@@ -149,14 +149,14 @@ export function SpecificationDesktop() {
           >{t`硬件控制`}</span>
           <div
             className={cn(
-              "pb-[min(2.08vw,40px)] pl-[min(3.13vw,60px)] pt-[min(1.72vw,33px)]",
+              "pb-[min(2.08vw,42px)] pl-[min(3.13vw,60px)] pt-[min(1.72vw,35px)]",
               lang === LANGUAGES.EN && "pl-[min(0.83vw,16px)]",
             )}
           >
             <Image
               alt="specification"
-              className="h-[min(6.61vw,127px)] w-[min(32.29vw,620px)]"
-              height={127}
+              className="h-[min(6.61vw,122px)] w-[min(32.29vw,620px)]"
+              height={122}
               src={imageUrl}
               width={620}
             />

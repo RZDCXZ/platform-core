@@ -555,6 +555,10 @@ export type PalAppAlbum = {
      */
     bgColor?: string;
     /**
+     * 适合年龄，值如：4 岁，16 岁+
+     */
+    suitableAge?: string;
+    /**
      * Entity id
      */
     id: string;

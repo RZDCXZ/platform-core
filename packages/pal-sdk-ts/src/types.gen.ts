@@ -300,6 +300,10 @@ export type Album = {
      */
     bgColor?: string;
     /**
+     * 适合年龄，值如：4 岁，16 岁+
+     */
+    suitableAge?: string;
+    /**
      * Entity id
      */
     id: string;
@@ -1007,6 +1011,10 @@ export type CreateAlbumDto = {
      * 背景色，用于 APP 上 UI 展示颜色
      */
     bgColor?: string;
+    /**
+     * 适合年龄，值如：4 岁，16 岁+
+     */
+    suitableAge?: string;
     /**
      * 标签
      */
@@ -4997,6 +5005,10 @@ export type UpdateAlbumDto = {
      * 背景色，用于 APP 上 UI 展示颜色
      */
     bgColor?: string;
+    /**
+     * 适合年龄，值如：4 岁，16 岁+
+     */
+    suitableAge?: string;
     /**
      * 标签
      */
