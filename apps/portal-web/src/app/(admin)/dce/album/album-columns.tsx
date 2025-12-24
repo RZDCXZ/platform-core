@@ -133,6 +133,29 @@ export const useAlbumColumns = ({
           <MediaAssetPreview key={row.original.id} assets={row.original.albumAssets?.cover} />
         ),
       }),
+      columnHelper.accessor("suitableAge", {
+        id: "suitableAge",
+        header: "适合年龄",
+        meta: { tabs: ["base-info"], inlineEditing: true },
+        cell: ({ cell, row, table }) => (
+          <EditableCellInput
+            columnId="suitableAge"
+            onlyNumber
+            rowIndex={row.index}
+            schema={editAlbumSchema.shape.suitableAge}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateAlbum(row.original.id, columnId, String(value))
+            }
+            editorProps={{
+              classNames: {
+                input: "field-sizing-content",
+              },
+            }}
+            value={cell.getValue() || ""}
+          />
+        ),
+      }),
 
       ...(canEdit ? [
         columnHelper.accessor("albumAssets", {

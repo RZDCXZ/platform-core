@@ -14,6 +14,7 @@ export const editAlbumSchema = z.object({
   shelfToScopes: z.array(z.string()).optional(),
   shelfToDeviceSeries: z.array(z.string()).optional(),
   shelfToCharacters: z.array(z.string()).optional(),
+  suitableAge: z.number().optional(),
 });
 
 export type SearchAlbumSchemaType = z.infer<typeof searchAlbumSchema>;
