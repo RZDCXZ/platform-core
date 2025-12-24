@@ -2,6 +2,7 @@ import { isArray } from "lodash";
 
 import { PageTitle } from "@/components/page-title";
 import { listProjectAgents, type ListProjectAgentsQuery } from "@/features/aiot/agent";
+import { getProject } from "@/features/aiot/project";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
@@ -43,6 +44,8 @@ export default async function AgentsPage(props: {
     { ...toQuery(searchParams), count: false },
   );
 
+  const project = await getProject(projectId);
+
   return (
     <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6">
       <PageTitle
@@ -57,7 +60,7 @@ export default async function AgentsPage(props: {
             path: routes.apps.aiot.project.index.path,
           },
           {
-            label: "agents",
+            label: `项目“${project.name}”的agents`,
             active: true,
           },
         ]}
@@ -80,4 +83,3 @@ export default async function AgentsPage(props: {
     </div>
   );
 }
-

@@ -76,7 +76,7 @@ async function CharacterListPage(props: {
             path: routes.apps.dcps.index.path,
           },
           {
-            label: "角色上下架",
+            label: `设备系列“${series.seriesName}”的角色上下架`,
             active: true,
           },
         ]}

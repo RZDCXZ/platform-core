@@ -1,13 +1,13 @@
 import { isArray } from "lodash";
 
 import { PageTitle } from "@/components/page-title";
+import { getCharacter } from "@/features/character";
 import type { ListChatTopicWithAccessPolicyQuery } from "@/features/chat-topics";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import {
-  getCharacterName,
   listAccessPoliciesWithCharacter,
   listAllChatTopicWithPolicy,
 } from "./action";
@@ -42,7 +42,7 @@ async function ChatTopicListPage(props: {
   const chatTopicResp = await listAllChatTopicWithPolicy(
     toQuery([params.id], searchParams),
   );
-  const { data: characterName = "" } = await getCharacterName(params.id);
+  const character = await getCharacter(params.id);
 
   const { data: accessPolicies = [] } = await listAccessPoliciesWithCharacter([
     params.id,
@@ -61,14 +61,14 @@ async function ChatTopicListPage(props: {
             path: routes.apps.cdcc.index.path,
           },
           {
-            label: "聊天主题配置",
+            label: `角色“${character.name}”的聊天主题配置`,
             active: true,
           },
         ]}
       />
       <ChatTopicProvider
         accessPolicies={accessPolicies}
-        characterName={characterName}
+        characterName={character.name}
         chatTopics={chatTopicResp.data?.result || []}
         characterId={params.id}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}

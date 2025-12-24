@@ -13,7 +13,6 @@ import {
   listTags,
 } from "@/features/character";
 import { ShelfStatus } from "@/features/common/shelf";
-import { getPartner } from "@/features/partner";
 import {
   createResourcePolicy,
   deleteResourcePolicy,
@@ -180,8 +179,3 @@ export const batchDeleteResourcePolicyAction = makeAction(
   },
   { permission: { requiredPermissions: [permissions.dcpam.edit] } },
 );
-
-export const getPartnerScope = makeAction(async (partnerId: string) => {
-  const partner = await getPartner(partnerId);
-  return partner?.loginNsKey ?? "";
-});

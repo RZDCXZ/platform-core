@@ -9,7 +9,6 @@ import {
   listAccessPolicies,
   updateAccessPolicy,
 } from "@/features/access-policy";
-import { getCharacter } from "@/features/character";
 import type {
   ChatTopicWithAccessPolicy,
   ListChatTopicWithAccessPolicyQuery,
@@ -29,11 +28,6 @@ export const listAllChatTopicWithPolicy = makeAction(
   },
 );
 
-// 获取角色名称
-export const getCharacterName = makeAction(async (id: string) => {
-  const character = await getCharacter(id);
-  return character.name;
-});
 export const setDisplayOrder = makeAction(
   async (ids: string[], characterId: string) => {
     const baseTime = dayjs().unix();

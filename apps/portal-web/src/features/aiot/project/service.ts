@@ -92,3 +92,12 @@ export async function updateProject(
   });
   return toProject(res.data);
 }
+
+export async function getProject(projectId: string): Promise<Project> {
+  const res = await aiot.getProject({
+    path: {
+      projectSearchCriteria: projectId
+    }
+  });
+  return toProject(res.data);
+}
