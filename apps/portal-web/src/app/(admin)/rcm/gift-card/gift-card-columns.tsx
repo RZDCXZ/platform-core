@@ -175,6 +175,16 @@ export const useGiftCardColumns = () => {
           updateField={handleUpdate}
           value={row.original.generalCampaign.id}
           disableEdit={!!row.original.useAt}
+          fieldError={fieldErrors[`${row.index}-generalCampaignId`]}
+          valueTransformForTable={(value) => {
+            // 找到对应的 campaign 对象
+            const selectedCampaign = generalCampaignOptions.find((opt) => opt.value === value);
+            return {
+              id: value,
+              name: selectedCampaign?.label || "",
+            };
+          }}
+          dataFieldName="generalCampaign"
           editorProps={{
             options: generalCampaignOptions,
             searchAble: true,

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
+import { createGicGenRecordErrCodes } from "@/constants";
 import {
   createGicGenRecord,
   GicGenRecord,
@@ -53,5 +54,6 @@ export const createGicGenRecordAction = makeAction(
     permission: {
       requiredPermissions: [permissions.rcm.gicGenRecord.create],
     },
+    customErrorCodes: createGicGenRecordErrCodes
   },
 );

@@ -5,6 +5,7 @@ import { MongooseModule } from "@nestjs/mongoose";
 import { JOB_GIC_GEN_RECORD } from "src/config/constants";
 import { GeneralCampaignModule } from "src/general-campaign";
 import { GiftCard, GiftCardModule, GiftCardSchema } from "src/gift-card";
+import { PlanModule } from "src/plan";
 
 import {
   GicGenRecord,
@@ -30,6 +31,7 @@ import { GicGenRecordService } from "./gic-gen-record.service";
       name: JOB_GIC_GEN_RECORD,
     }),
     GeneralCampaignModule,
+    PlanModule,
     forwardRef(() => GiftCardModule),
   ],
   controllers: [GicGenRecordController],

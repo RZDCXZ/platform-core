@@ -150,6 +150,16 @@ export const useDeviceGiftCardColumns = () => {
           updateField={handleUpdate}
           value={row.original.campaign.id}
           disableEdit={!!row.original.sn}
+          fieldError={fieldErrors[`${row.index}-campaignId`]}
+          valueTransformForTable={(value) => {
+            // 找到对应的 campaign 对象
+            const selectedCampaign = campaignOptions.find((opt) => opt.value === value);
+            return {
+              id: value,
+              name: selectedCampaign?.label || "",
+            };
+          }}
+          dataFieldName="campaign"
           editorProps={{
             options: campaignOptions,
             searchAble: true,

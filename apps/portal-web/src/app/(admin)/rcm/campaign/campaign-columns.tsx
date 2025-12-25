@@ -188,6 +188,16 @@ export const useCampaignColumns = () => {
                 table={table}
                 updateField={handleUpdate}
                 value={row.original.freePlan.id}
+                fieldError={fieldErrors[`${row.index}-planId`]}
+                valueTransformForTable={(value) => {
+                  // 找到对应的 plan 对象
+                  const selectedPlan = planOptions.find((opt) => opt.value === value);
+                  return {
+                    id: value,
+                    name: selectedPlan?.label || "",
+                  };
+                }}
+                dataFieldName="freePlan"
                 editorProps={{
                   options: planOptions,
                   searchAble: true,

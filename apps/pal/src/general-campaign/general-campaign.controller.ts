@@ -81,6 +81,12 @@ export class GeneralCampaignController {
       throw new NotFoundException({
         code: errCodes.PLAN_NOT_FOUND,
         message: `No plan with id ${createDto.planId} found`,
+        details: [
+          {
+            field: "planId",
+            message: `Plan ${createDto.planId} not found.`,
+          },
+        ],
       });
     }
 
@@ -147,6 +153,22 @@ export class GeneralCampaignController {
     @Param("generalCampaignId") generalCampaignId: string,
     @Body() updateDto: UpdateGeneralCampaignDto,
   ) {
+    if (updateDto.planId) {
+      const plan = await this.planService.get(updateDto.planId);
+
+      if (!plan) {
+        throw new NotFoundException({
+          code: errCodes.PLAN_NOT_FOUND,
+          message: `No plan with id ${updateDto.planId} found`,
+          details: [
+            {
+              field: "planId",
+              message: `Plan ${updateDto.planId} not found.`,
+            },
+          ],
+        });
+      }
+    }
     const campaign = await this.generalCampaignService.update(
       generalCampaignId,
       updateDto,

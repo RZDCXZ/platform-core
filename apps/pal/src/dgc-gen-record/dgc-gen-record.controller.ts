@@ -23,11 +23,13 @@ import {
 import { Queue } from "bull";
 import { Response } from "express";
 
+import { CampaignService } from "src/campaign";
 import { errCodes } from "src/common";
 import {
   JOB_DGC_GEN_RECORD,
   ACTION_DGC_GEN_RECORD,
 } from "src/config/constants";
+import { PlanService } from "src/plan";
 
 import { DgcGenRecordService } from "./dgc-gen-record.service";
 import { CreateDgcGenRecordDto } from "./dto/create-dgc-gen-record.dto";
@@ -43,6 +45,8 @@ export class DgcGenRecordController {
     private readonly dgcGenRecordService: DgcGenRecordService,
     @InjectQueue(JOB_DGC_GEN_RECORD)
     private readonly dgcGenRecordQueue: Queue,
+    private readonly campaignService: CampaignService,
+    private readonly planService: PlanService,
   ) {}
 
   /**
@@ -55,6 +59,32 @@ export class DgcGenRecordController {
   })
   @Post()
   async create(@Body() createDto: CreateDgcGenRecordDto) {
+    const campaign = await this.campaignService.get(createDto.campaignId);
+    if (!campaign) {
+      throw new NotFoundException({
+        code: errCodes.CAMPAIGN_NOT_FOUND,
+        message: `Campaign ${createDto.campaignId} not found.`,
+        details: [
+          {
+            message: `Campaign ${createDto.campaignId} not found.`,
+            field: "campaignId",
+          },
+        ],
+      });
+    }
+    const plan = await this.planService.get(campaign.freePlan.id);
+    if (!plan) {
+      throw new NotFoundException({
+        code: errCodes.PLAN_NOT_FOUND,
+        message: `Plan ${campaign.freePlan.id} not found.`,
+        details: [
+          {
+            message: `Plan ${campaign.freePlan.id} not found.`,
+            field: "campaignId",
+          },
+        ],
+      });
+    }
     const dgcGenRecord = await this.dgcGenRecordService.create(createDto);
 
     await this.dgcGenRecordQueue.add(ACTION_DGC_GEN_RECORD, dgcGenRecord.id);
@@ -122,6 +152,34 @@ export class DgcGenRecordController {
     @Param("dgcGenRecordId") dgcGenRecordId: string,
     @Body() updateDto: UpdateDgcGenRecordDto,
   ) {
+    if (updateDto.campaignId) {
+      const campaign = await this.campaignService.get(updateDto.campaignId);
+      if (!campaign) {
+        throw new NotFoundException({
+          code: errCodes.CAMPAIGN_NOT_FOUND,
+          message: `Campaign ${updateDto.campaignId} not found.`,
+          details: [
+            {
+              message: `Campaign ${updateDto.campaignId} not found.`,
+              field: "campaignId",
+            },
+          ],
+        });
+      }
+      const plan = await this.planService.get(campaign.freePlan.id);
+      if (!plan) {
+        throw new NotFoundException({
+          code: errCodes.PLAN_NOT_FOUND,
+          message: `Plan ${campaign.freePlan.id} not found.`,
+          details: [
+            {
+              message: `Plan ${campaign.freePlan.id} not found.`,
+              field: "campaignId",
+            },
+          ],
+        });
+      }
+    }
     const dgcGenRecord = await this.dgcGenRecordService.update(
       dgcGenRecordId,
       updateDto,

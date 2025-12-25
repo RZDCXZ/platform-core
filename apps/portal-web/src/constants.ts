@@ -124,12 +124,12 @@ export const generalFigurineCardErrCodes: Record<string, string> = {
 
 export const campaignErrCodes: Record<string, string> = {
   DUPLICATE_NAME: "促销名不可重复",
-  PLAN_NOT_FOUND: "未找到该套餐",
+  PLAN_NOT_FOUND_PLAN_ID: "套餐已被删除，请重新选择",
 };
 
 export const generalCampaignErrCodes: Record<string, string> = {
   DUPLICATE_NAME: "促销名不可重复",
-  PLAN_NOT_FOUND: "未找到该套餐",
+  PLAN_NOT_FOUND_PLAN_ID: "套餐已被删除，请重新选择",
 };
 
 export const deviceGiftCardErrCodes: Record<string, string> = {
@@ -138,7 +138,7 @@ export const deviceGiftCardErrCodes: Record<string, string> = {
   DEVICE_GIFT_CARD_ALREADY_USED_CODE: "该礼品卡已兑换过，不可重复兑换",
   REDEEMABLE_VIRTUAL_DEVICE_NOT_FOUND_UID:
     "该用户的所有设备已兑换过礼品卡，不可重复兑换",
-  PLAN_NOT_FOUND_PLAN_ID: "套餐不存在",
+  PLAN_NOT_FOUND_CAMPAIGN_ID: "促销的套餐已被删除，请重新选择",
   USER_NOT_FOUND_U_ID: "用户不存在，请检查后重新输入",
   DUPLICATE_CODE: "code已存在，请重新输入",
   CAMPAIGN_NOT_FOUND_CAMPAIGN_ID: "促销活动不存在",
@@ -162,6 +162,7 @@ export const giftCardErrCodes: Record<string, string> = {
   DEVICE_SELLER_NOT_FOUND: "销售渠道不存在",
   DEVICE_MFR_NOT_FOUND: "制造商不存在",
   GIFT_CARD_INACTIVE_CODE: "该礼品卡已被禁用",
+  PLAN_NOT_FOUND_GENERAL_CAMPAIGN_ID: "促销的套餐已被删除，请重新选择",
 };
 
 export const projectErrCodes: Record<string, string> = {
@@ -191,4 +192,14 @@ export const redeemGiftCardErrCodes: Record<string, string> = {
 
 export const albumErrCodes: Record<string, string> = {
   ALBUM_NOT_FOUND: "该专辑不存在或已被删除",
+};
+
+export const createDgcGenRecordErrCodes: Record<string, string> = {
+  CAMPAIGN_NOT_FOUND_CAMPAIGN_ID: "促销活动不存在",
+  PLAN_NOT_FOUND_CAMPAIGN_ID: "促销的套餐已被删除，请重新选择",
+};
+
+export const createGicGenRecordErrCodes: Record<string, string> = {
+  GENERAL_CAMPAIGN_NOT_FOUND_GENERAL_CAMPAIGN_ID: "促销活动不存在",
+  PLAN_NOT_FOUND_GENERAL_CAMPAIGN_ID: "促销的套餐已被删除，请重新选择",
 };
