@@ -1,4 +1,3 @@
-import { concat } from "lodash";
 import { notFound } from "next/navigation";
 
 import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
@@ -13,8 +12,9 @@ import {
   listAllNamespaces,
   listAllUsers,
 } from "./action";
-import { PartnerProfileCard } from "./partner-profile-card";
+import { NamespaceTree } from "./namespace-tree";
 import { PartnerProfileProvider } from "./use-partner-profile";
+import { UserTable } from "./user-table";
 
 import type { Metadata } from "next";
 
@@ -22,57 +22,47 @@ export const metadata: Metadata = {
   title: "用户管理 - Portal",
 };
 
-const toQuery = (
-  searchParams: SearchParamsType,
-  filterNs: string,
-  showSub: boolean,
-): ListUsersQuery => {
+async function PartnerProfilePage(props: {
+  searchParams: Promise<SearchParamsType>;
+}) {
+  const searchParams = await props.searchParams;
+  const myInfo = await getMyInfo();
+
+  if (!myInfo) {
+    return notFound();
+  }
+
+  // 获取命名空间数据
+  const [{ data: scope }, { data: namespaces = [] }] = await Promise.all([
+    getNamespaceByIdOrNs(myInfo.scope),
+    listAllNamespaces(myInfo.scope),
+  ]);
+
+  const allNamespaces = scope ? [scope, ...namespaces] : namespaces;
+
+  // 处理过滤参数
+  const showSub = searchParams.showSub !== "false";
+  const filterNs = showSub
+    ? (searchParams.nsScope as string) || myInfo.scope
+    : (searchParams.ns as string) || myInfo.scope;
+
+  // 构建查询参数
   const { limit, offset } = parsePaginationParams(searchParams);
-  return {
+  const query: ListUsersQuery = {
     offset,
     limit,
     ...searchParams,
     ns: showSub ? undefined : [filterNs],
     ns_scope: showSub ? [filterNs] : undefined,
   };
-};
-
-async function PartnerProfilePage(props: {
-  searchParams: Promise<SearchParamsType>;
-}) {
-  const searchParams = await props.searchParams;
-  const myInfo = await getMyInfo();
-  if (!myInfo) {
-    return notFound();
-  }
-
-  const { data: scope } = await getNamespaceByIdOrNs(myInfo.scope);
-  const { data: namespaces = [] } = await listAllNamespaces(myInfo.scope);
-
-  // 设置过滤的命名空间和显示范围
-  const showSub =
-    searchParams.showSub === undefined ? true : searchParams.showSub === "true";
-
-  const filterNs = showSub
-    ? (searchParams.nsScope as string) || myInfo.scope
-    : (searchParams.ns as string) || myInfo.scope;
 
   // 获取用户数据
-  const usersResp = await listAllUsers(
-    toQuery(searchParams, filterNs, showSub),
-  );
-
-  const allNamespaces = concat(scope || [], namespaces);
+  const usersResp = await listAllUsers(query);
 
   // 处理排序参数
-  let sortParam: string | undefined;
-  if (searchParams.sort) {
-    if (Array.isArray(searchParams.sort)) {
-      sortParam = searchParams.sort[0];
-    } else {
-      sortParam = searchParams.sort;
-    }
-  }
+  const sortParam = Array.isArray(searchParams.sort)
+    ? searchParams.sort[0]
+    : searchParams.sort;
 
   return (
     <ContentContainer
@@ -91,11 +81,7 @@ async function PartnerProfilePage(props: {
       }}
     >
       <PartnerProfileProvider
-        filterNs={
-          (searchParams.ns as string) ||
-          (searchParams.nsScope as string) ||
-          myInfo.scope
-        }
+        filterNs={filterNs}
         myInfo={myInfo}
         namespaces={allNamespaces}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -104,7 +90,15 @@ async function PartnerProfilePage(props: {
         total={usersResp.data?.total || 0}
         users={usersResp.data?.result || []}
       >
-        <PartnerProfileCard />
+        <div
+          className="bg-card border-border flex h-full min-h-0 overflow-hidden rounded-lg border-[0.5px] shadow-card"
+          data-cy="organization-table"
+        >
+          <NamespaceTree className="border-border w-[240px] shrink-0 overflow-y-auto border-r" />
+          <div className="flex min-w-0 flex-1 flex-col">
+            <UserTable />
+          </div>
+        </div>
       </PartnerProfileProvider>
     </ContentContainer>
   );
