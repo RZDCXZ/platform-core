@@ -12,6 +12,8 @@ import type { SearchParamsType } from "@/types/search";
 export const toStatsQuery = (
   searchParams: SearchParamsType,
   allSeries: DeviceSeries[],
+  allSellers: DeviceSeller[],
+  allMfrs: DeviceMfr[],
 ): StockTimelineQuery => {
   const startTime = dayjs()
     .subtract(15, "day")
@@ -20,10 +22,12 @@ export const toStatsQuery = (
   const endTime = dayjs().endOf("day").format("YYYY-MM-DD");
   const timezone = dayjs.tz.guess();
 
-  const { seriesNo, sellerNo, mfrNo, ...rest } = searchParams;
+  const { seriesNo, sellerNo, mfrNo, reseller, ...rest } = searchParams;
   let filterSeriesNos: number[] = [];
-  let filtersellerNos: number[] = [];
-  let filtermfrNos: number[] = [];
+  let filterSellerNos: number[] = [];
+  let filterMfrNos: number[] = [];
+  let filterResellerIds: string[] = [];
+
   if (seriesNo) {
     filterSeriesNos = isArray(seriesNo)
       ? seriesNo.map(Number)
@@ -35,13 +39,27 @@ export const toStatsQuery = (
   );
 
   if (sellerNo) {
-    filtersellerNos = isArray(sellerNo)
+    filterSellerNos = isArray(sellerNo)
       ? sellerNo.map(Number)
       : [Number(sellerNo)];
   }
+  const allSellerNos = allSellers.map((item) => item.sellerNo);
+  const validSellerNos = allSellerNos.filter((no) =>
+    filterSellerNos.includes(no),
+  );
 
   if (mfrNo) {
-    filtermfrNos = isArray(mfrNo) ? mfrNo.map(Number) : [Number(mfrNo)];
+    filterMfrNos = isArray(mfrNo) ? mfrNo.map(Number) : [Number(mfrNo)];
+  }
+  const allMfrNos = allMfrs.map((item) => item.mfrNo);
+  const validMfrNos = allMfrNos.filter((no) =>
+    filterMfrNos.includes(no),
+  );
+
+  if (reseller) {
+    filterResellerIds = isArray(reseller)
+      ? reseller.map(String)
+      : [String(reseller)];
   }
 
   return {
@@ -49,8 +67,9 @@ export const toStatsQuery = (
     startTime,
     endTime,
     timezone,
-    sellerNo: filtersellerNos.length > 0 ? filtersellerNos : undefined,
-    mfrNo: filtermfrNos.length > 0 ? filtermfrNos : undefined,
+    sellerNo: validSellerNos.length > 0 ? validSellerNos : allSellerNos,
+    mfrNo: validMfrNos.length > 0 ? validMfrNos : allMfrNos,
+    reseller: filterResellerIds.length > 0 ? filterResellerIds : [],
     seriesNo: validSeriesNos.length > 0 ? validSeriesNos : allSeriesNos,
   };
 };

@@ -4,10 +4,10 @@ import { notFound } from "next/navigation";
 import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import {
-  listAllMfrs,
-  listAllResellers,
-  listAllSellers,
   listDeviceSeriesByPolicy,
+  listMfrsByPolicy,
+  listResellersByPolicy,
+  listSellersByPolicy,
   listStockItem,
 } from "@/app/(admin)/stock/action";
 import type { Device } from "@/features/device";
@@ -39,15 +39,21 @@ async function StockItemListPage(props: {
   const { data: series = [] } = await listDeviceSeriesByPolicy([
     partner.id || "",
   ]);
+  const { data: resellers = [] } = await listResellersByPolicy([
+    partner.id || "",
+  ]);
+  const { data: sellers = [] } = await listSellersByPolicy([
+    partner.id || "",
+  ]);
+  const { data: mfrs = [] } = await listMfrsByPolicy([
+    partner.id || "",
+  ]);
 
-  if (series.length > 0) {
-    const deviceResp = await listStockItem(toQuery(searchParams, series));
+  if (series.length > 0 && sellers.length > 0 && mfrs.length > 0) {
+    const deviceResp = await listStockItem(toQuery(searchParams, series, sellers, mfrs));
     devices = deviceResp.data?.result || [];
     total = deviceResp.data?.total || 0;
   }
-  const { data: resellers = [] } = await listAllResellers();
-  const { data: sellers = [] } = await listAllSellers();
-  const { data: mfrs = [] } = await listAllMfrs();
   return (
     <ContentContainer
       className="overflow-hidden"
