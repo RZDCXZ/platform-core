@@ -4,7 +4,7 @@ import { Plus } from "lucide-react";
 import { useState } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { permissions } from "@/lib/route";
 
 import { CreateProjectModal } from "./create-project";
@@ -23,17 +23,16 @@ export function ProjectTableToolbar({
           <PermissionGuard
             requiredPermissions={[permissions.aiot.project.create]}
           >
-            <Button
+            <ResponsiveButton
               className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
               variant="outline"
               size="sm"
               onClick={() => {
                 setShowCreateModal(true);
               }}
-            >
-              <Plus size={16} />
-              <span>创建项目</span>
-            </Button>
+              icon={Plus}
+              label="创建项目"
+            />
           </PermissionGuard>
         </div>
         {pagination}
