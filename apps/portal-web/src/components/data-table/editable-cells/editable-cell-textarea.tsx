@@ -1,24 +1,15 @@
 "use client";
 
-import { Check, Eye, Loader2, PenLine, X } from "lucide-react";
+import { Eye, PenLine } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import type {
   EditableCellProps,
   UpdateFieldDto,
 } from "@/components/data-table/types";
+import { BaseDialog } from "@/components/dialog/base-dialog";
 import { type TextareaProps } from "@/components/forms/textarea";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogBody,
-  DialogClose,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Tooltip,
@@ -53,6 +44,7 @@ export function EditableCellTextarea({
 }: EditableCellTextareaProps) {
   const [value, setValue] = useState<string>(initialValue as string);
   const [open, setOpen] = useState(false);
+  const [viewOpen, setViewOpen] = useState(false);
   const disableEdit = table.options.meta?.context.disableEdit;
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const { validateAndUpdate, error, reset } = useFieldValidator({
@@ -93,32 +85,17 @@ export function EditableCellTextarea({
       <div className="size-full">
         {editTrigger === "button" ? (
           <div className="flex items-center justify-start gap-1">
-            <Dialog>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <DialogTrigger asChild>
-                    <Button variant="ghost">
-                      <Eye size={16} />
-                    </Button>
-                  </DialogTrigger>
-                </TooltipTrigger>
-                <TooltipContent>查看</TooltipContent>
-              </Tooltip>
-              <DialogContent className="w-[800px]! max-w-[800px]!">
-                <DialogHeader>
-                  <DialogTitle className="pb-4 text-sm font-medium leading-5">查看{title}</DialogTitle>
-                </DialogHeader>
-                <DialogBody className="p-0">
-                  <div className={cn("whitespace-pre-line break-words", className)}>
-                    {showLinks ? (
-                      <AutoLinkText text={value} />
-                    ) : (
-                      <span>{value}</span>
-                    )}
-                  </div>
-                </DialogBody>
-              </DialogContent>
-            </Dialog>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="ghost"
+                  onClick={() => setViewOpen(true)}
+                >
+                  <Eye size={16} />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>查看</TooltipContent>
+            </Tooltip>
             {!disableEdit && (
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -158,13 +135,43 @@ export function EditableCellTextarea({
         )}
       </div>
 
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="w-[800px]! max-w-[800px]!">
-          <DialogHeader>
-            <DialogTitle className="pb-4 text-sm font-medium leading-5">
-              编辑{title}
-            </DialogTitle>
-          </DialogHeader>
+      <BaseDialog
+        open={viewOpen}
+        onOpenChange={setViewOpen}
+        title={`查看${title}`}
+        classNames={{
+          content: "w-[800px]! max-w-[800px]!",
+        }}
+      >
+        <div className={cn("whitespace-pre-line break-words", className)}>
+          {showLinks ? (
+            <AutoLinkText text={value} />
+          ) : (
+            <span>{value}</span>
+          )}
+        </div>
+      </BaseDialog>
+
+      <BaseDialog
+        open={open}
+        onOpenChange={setOpen}
+        title={`编辑${title}`}
+        classNames={{
+          content: "w-[800px]! max-w-[800px]!",
+        }}
+        buttons={{
+          showConfirm: true,
+          showCancel: true,
+          confirmText: "确定",
+          cancelText: "取消",
+          confirmLoading: isLoading,
+          onConfirm: () => {
+            setIsLoading(true);
+            validateAndUpdate(value);
+          },
+        }}
+      >
+        <div className="relative">
           <Textarea
             {...rest}
             className={cn(
@@ -189,38 +196,8 @@ export function EditableCellTextarea({
               {error}
             </div>
           ) : null}
-          <DialogFooter>
-            <Button
-              color="primary"
-              data-cy="delete-confirmation"
-              size="sm"
-              type="submit"
-              onClick={() => {
-                setIsLoading(true);
-                validateAndUpdate(value);
-              }}
-            >
-              {isLoading ? (
-                <Loader2 className="animate-spin" size={16} />
-              ) : (
-                <Check size={16} />
-              )}
-              确定
-            </Button>
-            <DialogClose asChild>
-              <Button
-                color="error"
-                data-cy="delete-confirmation-cancel"
-                size="sm"
-                variant="outline"
-              >
-                <X size={16} />
-                取消
-              </Button>
-            </DialogClose>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+        </div>
+      </BaseDialog>
     </>
   );
 }

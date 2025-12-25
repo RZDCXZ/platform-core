@@ -66,6 +66,7 @@ export function AuthorInfoView({
 
 export function AuthorInfoEditCell({
   id,
+  title,
   designer,
   animator,
   row,
@@ -76,6 +77,7 @@ export function AuthorInfoEditCell({
   animator?: Character["animator"];
   row?: { index: number };
   table?: TableType;
+  title: string;
 }) {
   // const [formKey, setFormKey] = useState(0);
   const form = useForm<EditCharacterAuthorInfoSchemaType>({
@@ -198,7 +200,7 @@ export function AuthorInfoEditCell({
       renderView={() => (
         <AuthorInfoView animator={animator} designer={designer} />
       )}
-      title="作者信息"
+      title={title}
     />
   );
 }

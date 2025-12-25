@@ -143,7 +143,7 @@ export function EditableCellMediaAsset({
       </div>
       {mode && (
         <BaseDialog
-          title={title}
+          title={mode === "view" ? `查看${title}` : `编辑${title}`}
           open={mode !== null}
           onOpenChange={(open) => {
             if (!open) {

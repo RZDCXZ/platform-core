@@ -218,7 +218,7 @@ export const useCharacterColumns = () => {
                     value={mediaAssets}
                     table={table}
                     canView={false}
-                    title="多媒体资源"
+                    title={`角色"${row.original.name}"的多媒体资源`}
                     onUpdate={(data) => {
                       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
                       const norm = (v: any) =>
@@ -517,7 +517,7 @@ export const useCharacterColumns = () => {
             columnId="intro"
             rowIndex={row.index}
             schema={editCharacterSchema.shape.intro}
-            title="角色介绍"
+            title={`角色"${row.original.name}"的角色介绍`}
             table={table}
             updateField={({ columnId, value }) =>
               handleUpdateCharacter(row.original.id, columnId, value)
@@ -535,7 +535,7 @@ export const useCharacterColumns = () => {
             columnId="story"
             rowIndex={row.index}
             schema={editCharacterSchema.shape.story}
-            title="角色故事"
+            title={`角色"${row.original.name}"的角色故事`}
             table={table}
             updateField={({ columnId, value }) =>
               handleUpdateCharacter(row.original.id, columnId, value)
@@ -555,6 +555,7 @@ export const useCharacterColumns = () => {
             id={row.original.id}
             row={row}
             table={table}
+            title={`角色"${row.original.name}"的作者信息`}
           />
         ),
       }),
@@ -626,7 +627,7 @@ export const useCharacterColumns = () => {
             columnId="prompt"
             rowIndex={row.index}
             schema={editCharacterSchema.shape.prompt}
-            title="提示词"
+            title={`角色"${row.original.name}"的提示词`}
             updateField={({ columnId, value }) =>
               handleUpdateCharacter(row.original.id, columnId, value)
             }
@@ -645,6 +646,7 @@ export const useCharacterColumns = () => {
             id={row.original.id}
             row={row}
             table={table}
+            title={`角色"${row.original.name}"的交互提示词`}
           />
         ),
       }),
@@ -715,7 +717,7 @@ export const useCharacterColumns = () => {
             columnId="parameter"
             rowIndex={row.index}
             schema={editCharacterSchema.shape.parameter}
-            title="拓展信息"
+            title={`角色"${row.original.name}"的拓展信息`}
             table={table}
             updateField={({ columnId, value }) =>
               handleUpdateCharacter(row.original.id, columnId, value)

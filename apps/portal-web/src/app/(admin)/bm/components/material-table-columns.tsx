@@ -272,7 +272,7 @@ export const useMaterialColumns = () => {
             columnId="description"
             rowIndex={row.index}
             schema={editMaterialSchema.shape.description}
-            title="规格描述"
+            title={`物料"${row.original.name}"的规格描述`}
             table={table}
             updateField={isArchivedMode ? () => {} : handleUpdateMaterial}
             value={getValue() || ""}
@@ -370,7 +370,7 @@ export const useMaterialColumns = () => {
             columnId="remark"
             rowIndex={row.index}
             schema={editMaterialSchema.shape.remark}
-            title="备注"
+            title={`物料"${row.original.name}"的备注`}
             table={table}
             updateField={isArchivedMode ? () => {} : handleUpdateMaterial}
             value={getValue() || ""}

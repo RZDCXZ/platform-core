@@ -26,11 +26,11 @@ export const planChannelOptions: { label: string; value: PlanChannel }[] = [
   { label: "支付宝", value: "ALIPAY" },
   { label: "微信", value: "WECHAT" },
   { label: "App Store", value: "APP_STORE" },
-  { label: "测试", value: "TEST" },
-  { label: "折扣订单券", value: "DISCOUNT_ORDER_TICKET" },
-  { label: "设备礼品卡", value: "DEVICE_GIFT_CARD" },
-  { label: "设备首次绑定", value: "DEVICE_FIRST_BIND" },
-  { label: "礼品卡", value: "GIFT_CARD" },
+  { label: "测试渠道", value: "TEST" },
+  { label: "赠送订单", value: "DISCOUNT_ORDER_TICKET" },
+  { label: "设备礼品卡促销", value: "DEVICE_GIFT_CARD" },
+  { label: "首绑套餐", value: "DEVICE_FIRST_BIND" },
+  { label: "通用礼品卡", value: "GIFT_CARD" },
 ];
 
 // 套餐属性选项

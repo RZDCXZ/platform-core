@@ -150,7 +150,7 @@ export const useGearColumns = () => {
             columnId="data"
             rowIndex={row.index}
             schema={editGearSchema.shape.data}
-            title="DATA"
+            title={`设备"${row.original.eid}"的DATA`}
             table={table}
             updateField={handleUpdateGear}
             value={getValue()}

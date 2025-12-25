@@ -237,7 +237,7 @@ export const useProjectColumns = () => {
           columnId="data"
           rowIndex={row.index}
           schema={editProjectSchema.shape.data}
-          title="DATA"
+          title={`项目"${row.original.name}"的DATA`}
           table={table}
           updateField={handleUpdateProject}
           value={getValue()}

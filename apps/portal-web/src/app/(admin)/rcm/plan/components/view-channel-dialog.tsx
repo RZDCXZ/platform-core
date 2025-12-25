@@ -8,12 +8,14 @@ interface ViewChannelDialogProps {
   plan: Plan | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  planTitle: string;
 }
 
 export function ViewChannelDialog({
   plan,
   open,
   onOpenChange,
+  planTitle,
 }: ViewChannelDialogProps) {
   if (!plan) return null;
 
@@ -21,7 +23,7 @@ export function ViewChannelDialog({
     <BaseDialog
       open={open}
       onOpenChange={onOpenChange}
-      title="查看支付渠道"
+      title={`查看套餐"${planTitle}"的支付渠道`}
       buttons={{
         showConfirm: true,
         showCancel: true,

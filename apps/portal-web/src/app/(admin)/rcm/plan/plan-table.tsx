@@ -80,6 +80,7 @@ function PlanTable() {
               handleClosePlanAction();
             }
           }}
+          planTitle={planAction.plan.name}
         />
       )}
       {planAction?.mode === "edit" && (
@@ -91,6 +92,7 @@ function PlanTable() {
               handleClosePlanAction();
             }
           }}
+          planTitle={planAction.plan.name}
         />
       )}
     </>

@@ -80,6 +80,7 @@ export const getTriggerEditColumns = ({
         id={row.original.id}
         row={row}
         table={table}
+        title={`触发器"${row.original.name}"的触发器提示词`}
       />
     ),
   }),

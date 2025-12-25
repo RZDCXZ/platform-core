@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 
 import { BaseDialog } from "@/components/dialog/base-dialog";
 import { Spin } from "@/components/loading";
+import { TextTruncate } from "@/components/text-truncate";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { Agent } from "@/features/aiot/agent";
 import { useToast } from "@/hooks/use-toast";
@@ -58,7 +59,7 @@ export function AgentDebugDialog() {
       onOpenChange={handleOpenChange}
       title={
         <div className="flex items-center gap-2">
-          <div>调试信息</div>
+          <TextTruncate text={`查看agents"${agent?.id}"的调试信息`} lines={1} />
           {agent && (
             <Tooltip>
               <TooltipTrigger>
@@ -81,7 +82,6 @@ export function AgentDebugDialog() {
         </div>
       }
       classNames={{
-        title: "text-lg",
         content: "w-[800px] !max-w-none",
       }}
     >

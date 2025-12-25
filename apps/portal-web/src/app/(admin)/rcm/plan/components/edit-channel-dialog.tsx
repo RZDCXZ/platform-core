@@ -11,12 +11,14 @@ interface EditChannelDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   plan: Plan | null;
+  planTitle: string;
 }
 
 export function EditChannelDialog({
   open,
   onOpenChange,
   plan,
+  planTitle,
 }: EditChannelDialogProps) {
 
   // 获取初始 channelItems
@@ -74,7 +76,7 @@ export function EditChannelDialog({
 
   return (
     <FormDialog
-      title="编辑支付渠道"
+      title={`编辑套餐"${planTitle}"的支付渠道`}
       open={open}
       onOpenChange={onOpenChange}
       form={form}

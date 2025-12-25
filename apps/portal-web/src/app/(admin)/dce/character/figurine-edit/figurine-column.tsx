@@ -81,7 +81,7 @@ export const getFigurineEditColumns = ({
         <EditableCellMediaAsset
           value={mediaAssetFields}
           canView={true}
-          title="小塑像内容"
+          title={`小塑像"${row.original.name}"的小塑像内容`}
           table={table}
           onUpdate={(mediaAsset) => {
             handleUpdate({

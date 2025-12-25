@@ -203,7 +203,7 @@ export const useChatTopicColumns = () => {
                     value={mediaAssets}
                     table={table}
                     canView={false}
-                    title="多媒体资源"
+                    title={`聊天主题"${row.original.title}"的多媒体资源`}
                     onUpdate={(data) => {
                       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
                       const norm = (v: any) =>
@@ -334,7 +334,7 @@ export const useChatTopicColumns = () => {
             columnId="description"
             rowIndex={row.index}
             schema={editChatTopicSchema.shape.description}
-            title="聊天主题简介"
+            title={`聊天主题"${row.original.title}"的聊天主题简介`}
             table={table}
             updateField={({ columnId, value }) =>
               handleUpdateChatTopic(row.original.id, columnId, value)
@@ -411,7 +411,7 @@ export const useChatTopicColumns = () => {
             columnId="prompt"
             rowIndex={row.index}
             schema={editChatTopicSchema.shape.prompt}
-            title="提示词"
+            title={`聊天主题"${row.original.title}"的提示词`}
             table={table}
             updateField={({ columnId, value }) =>
               handleUpdateChatTopic(row.original.id, columnId, value)
@@ -430,6 +430,7 @@ export const useChatTopicColumns = () => {
             id={row.original.id}
             row={row}
             table={table}
+            title={`聊天主题"${row.original.title}"的交互提示词`}
           />
         ),
       }),

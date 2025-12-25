@@ -82,6 +82,7 @@ export function AlbumTable() {
             }
           }}
           albumId={albumAction.album.id}
+          albumTitle={albumAction.album.title}
         />
       )}
       {albumAction?.mode === "edit" && (

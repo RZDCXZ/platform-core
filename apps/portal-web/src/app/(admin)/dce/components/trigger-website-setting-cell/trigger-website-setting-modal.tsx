@@ -272,7 +272,7 @@ export function TriggerWebsiteSettingModal({
                 "border-border border-b-[0.5px] px-5 pb-4 text-sm font-medium leading-5",
               )}
             >
-              查看触发弹出页内容 - {trigger.name}
+              查看触发器"{trigger.name}"的触发弹出页内容
             </DialogTitle>
           </DialogHeader>
           <DialogBody className="p-0">
@@ -298,7 +298,7 @@ export function TriggerWebsiteSettingModal({
               "border-border border-b-[0.5px] px-5 pb-4 text-sm font-medium leading-5",
             )}
           >
-            编辑触发弹出页内容 - {trigger.name}
+            编辑触发器"{trigger.name}"的触发弹出页内容
           </DialogTitle>
         </DialogHeader>
         <form

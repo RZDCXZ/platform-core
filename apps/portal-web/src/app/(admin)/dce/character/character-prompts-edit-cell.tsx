@@ -60,11 +60,13 @@ export function CharacterPromptsEditCell({
   characterPrompts,
   row,
   table,
+  title,
 }: {
   id: Character["id"];
   characterPrompts?: Character["characterPrompts"];
   row?: { index: number };
   table?: TableType;
+  title: string;
 }) {
   const [formKey, setFormKey] = useState(0);
   const form = useForm<EditCharacterPromptsSchemaType>({
@@ -179,7 +181,7 @@ export function CharacterPromptsEditCell({
       renderView={() => (
         <CharacterPromptsView characterPrompts={characterPrompts} />
       )}
-      title="交互提示词"
+      title={title}
     />
   );
 }

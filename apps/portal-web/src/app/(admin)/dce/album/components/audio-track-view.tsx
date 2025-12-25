@@ -16,12 +16,14 @@ interface AudioTrackViewProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   albumId: string;
+  albumTitle: string;
 }
 
 export function AudioTrackView({
   open,
   onOpenChange,
   albumId,
+  albumTitle,
 }: AudioTrackViewProps) {
   const [tracks, setTracks] = useState<AudioTrack[]>([]);
   const [loading, setLoading] = useState(false);
@@ -55,7 +57,7 @@ export function AudioTrackView({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- no need depend toaster
   }, [open, albumId]);
 
-  const title = loading ? "专辑内歌曲" : `专辑内歌曲 (${tracks.length})`;
+  const title = loading ? `查看专辑"${albumTitle}"的歌曲` : `查看专辑"${albumTitle}"的歌曲 (${tracks.length})`;
 
   return (
     <BaseDialog

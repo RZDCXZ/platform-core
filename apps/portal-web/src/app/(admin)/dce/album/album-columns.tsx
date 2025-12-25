@@ -178,7 +178,7 @@ export const useAlbumColumns = ({
                 value={mediaAssets}
                 table={table}
                 canView={false}
-                title="多媒体资源"
+                title={`专辑"${row.original.title}"的多媒体资源`}
                 onUpdate={(data) => {
                   handleUpdateAlbum(row.original.id, "albumAssets", data);
                 }}
@@ -196,7 +196,7 @@ export const useAlbumColumns = ({
             columnId="description"
             rowIndex={row.index}
             schema={editAlbumSchema.shape.description}
-            title="专辑介绍"
+            title={`专辑"${row.original.title}"的专辑介绍`}
             table={table}
             updateField={({ columnId, value }) =>
               handleUpdateAlbum(row.original.id, columnId, value)

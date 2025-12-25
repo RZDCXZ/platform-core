@@ -4,6 +4,7 @@ import { Check, Eye, Loader2, PenLine, X } from "lucide-react";
 import { useState } from "react";
 
 import { type TableType } from "@/components/data-table/types";
+import TextTruncate from "@/components/text-truncate/text-truncate";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -76,16 +77,16 @@ export function EditableCellCustomForm({
               <DialogHeader className="gap-0">
                 <DialogTitle
                   className={cn(
-                    "border-border border-b-[0.5px] px-5 pb-4 text-sm font-medium leading-5",
+                    "border-border border-b-[0.5px] px-5 pb-4 text-sm font-medium leading-5 pr-10",
                     classNames?.title,
                   )}
                 >
-                  {title}
+                  <TextTruncate text={`查看${title}`} lines={1} />
                 </DialogTitle>
               </DialogHeader>
               <DialogBody className="p-0">
-                  {renderView()}
-                </DialogBody>
+                {renderView()}
+              </DialogBody>
             </DialogContent>
           </Dialog>
         )}
@@ -124,58 +125,58 @@ export function EditableCellCustomForm({
           <DialogHeader className="gap-0">
             <DialogTitle
               className={cn(
-                "border-border border-b-[0.5px] px-5 pb-4 text-sm font-medium leading-5",
+                "border-border border-b-[0.5px] px-5 pb-4 text-sm font-medium leading-5 pr-10",
                 classNames?.title,
               )}
             >
-              {title}
+              <TextTruncate text={`编辑${title}`} lines={1} />
             </DialogTitle>
           </DialogHeader>
-                      <form
-              onSubmit={async (e) => {
-                setIsLoading(true);
-                e.preventDefault();
-                await new Promise<void>((resolve) => {
-                  setTimeout(async () => {
-                    const shouldClose = await onSubmit();
-                    if (shouldClose) setOpen(false);
-                    resolve();
-                  }, 500);
-                });
-                setIsLoading(false);
-              }}
-              className="contents"
-            >
-              <DialogBody className="p-0">
-                {renderEdit()}
-              </DialogBody>
-                <DialogFooter className="border-border border-t-[0.5px] px-5 pt-3">
-                  <Button
-                    data-cy="delete-confirmation"
-                    size="sm"
-                    type="submit"
-                    className="gap-[6px] rounded-lg"
-                  >
-                    {isLoading ? (
-                      <Loader2 className="animate-spin" size={16} />
-                    ) : (
-                      <Check size={16} />
-                    )}
-                    确定
-                  </Button>
-                  <DialogClose asChild>
-                    <Button
-                      data-cy="delete-confirmation-cancel"
-                      size="sm"
-                      variant="outline"
-                      className="gap-[6px] rounded-lg"
-                    >
-                      <X size={16} />
-                      取消
-                    </Button>
-                  </DialogClose>
-                </DialogFooter>
-            </form>
+          <form
+            onSubmit={async (e) => {
+              setIsLoading(true);
+              e.preventDefault();
+              await new Promise<void>((resolve) => {
+                setTimeout(async () => {
+                  const shouldClose = await onSubmit();
+                  if (shouldClose) setOpen(false);
+                  resolve();
+                }, 500);
+              });
+              setIsLoading(false);
+            }}
+            className="contents"
+          >
+            <DialogBody className="p-0">
+              {renderEdit()}
+            </DialogBody>
+            <DialogFooter className="border-border border-t-[0.5px] px-5 pt-3">
+              <Button
+                data-cy="delete-confirmation"
+                size="sm"
+                type="submit"
+                className="gap-[6px] rounded-lg"
+              >
+                {isLoading ? (
+                  <Loader2 className="animate-spin" size={16} />
+                ) : (
+                  <Check size={16} />
+                )}
+                确定
+              </Button>
+              <DialogClose asChild>
+                <Button
+                  data-cy="delete-confirmation-cancel"
+                  size="sm"
+                  variant="outline"
+                  className="gap-[6px] rounded-lg"
+                >
+                  <X size={16} />
+                  取消
+                </Button>
+              </DialogClose>
+            </DialogFooter>
+          </form>
         </DialogContent>
       </Dialog>
     </div>

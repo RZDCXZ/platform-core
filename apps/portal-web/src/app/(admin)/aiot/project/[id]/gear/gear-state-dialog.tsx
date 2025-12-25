@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 
 import { BaseDialog } from "@/components/dialog/base-dialog";
 import { Spin } from "@/components/loading";
+import TextTruncate from "@/components/text-truncate/text-truncate";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { getGearState } from "@/features/aiot/gear";
 import type { GearStateResult } from "@/features/aiot/gear/type";
@@ -14,7 +15,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useGear } from "./use-gear";
 
 export function GearStateDialog() {
-  const { showStateDialog, stateGearId, setStateGearId, setShowStateDialog } = useGear();
+  const { showStateDialog, stateGearId, setStateGearId, setShowStateDialog, gears } = useGear();
   const [state, setState] = useState<GearStateResult | null>(null);
   const [loading, setLoading] = useState(false);
   const toaster = useToast();
@@ -52,13 +53,18 @@ export function GearStateDialog() {
       open={showStateDialog}
       onOpenChange={handleOpenChange}
       title={
-        <div className="flex items-center gap-2">
-          <div>实时状态</div>
+        <div className="flex items-center gap-2 min-w-0 mr-5">
+          <div className="min-w-0 flex-1">
+            <TextTruncate
+              text={`查看设备"${gears.find((gear) => gear.id === stateGearId)?.eid}"的实时状态`}
+              lines={1}
+            />
+          </div>
           {state && (
             <Tooltip>
               <TooltipTrigger>
                 <Copy
-                  className="text-[#2962FF] cursor-pointer"
+                  className="text-[#2962FF] cursor-pointer flex-shrink-0"
                   onClick={() => {
                     copyToClipboard(
                       JSON.stringify(state, null, 2),
@@ -76,7 +82,6 @@ export function GearStateDialog() {
         </div>
       }
       classNames={{
-        title: "text-lg",
         content: "w-[800px] !max-w-none",
       }}
     >
