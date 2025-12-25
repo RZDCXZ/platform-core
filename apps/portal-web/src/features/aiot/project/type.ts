@@ -28,7 +28,7 @@ export interface Project {
   key: string;
   shortId: string;
   desc?: string;
-  owner: User;
+  owner: User | string;
   collaborators?: string[];
   data?: string;
 }

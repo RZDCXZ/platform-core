@@ -25,7 +25,7 @@ export function StockItemTableToolbar({ pagination }: StockItemToolbarProps) {
   const [orderSyncDrawerVisible, setOrderSyncDrawerVisible] = useState(false);
   const [exportVisible, setExportVisible] = useState(false);
 
-  const { sorting, filterForm, series, total } = useStockItem();
+  const { sorting, filterForm, series, total, sellers, mfrs } = useStockItem();
   const { watch } = filterForm;
 
   const stockItemColumns = useStockItemColumns();
@@ -85,6 +85,8 @@ export function StockItemTableToolbar({ pagination }: StockItemToolbarProps) {
                     sorting,
                   },
                   series,
+                  sellers,
+                  mfrs,
                 )}
                 columns={stockItemColumns}
                 filename={`库存明细${dayjs().format("YYYY-MM-DD")}.xlsx`}

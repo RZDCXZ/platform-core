@@ -145,6 +145,7 @@ export const useProjectColumns = () => {
       cell: ({ row }) => {
         const owner = row.original.owner;
         if (!owner) return "--";
+        if (typeof owner === "string") return owner;
         return getUserDisplayName(owner);
       },
     }),

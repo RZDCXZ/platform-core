@@ -17,7 +17,7 @@ export function toProject(
     key: project.key,
     shortId: project.shortId,
     desc: project.desc,
-    owner: project.user!,
+    owner: project.user! || project.owner,
     collaborators: project.collaborators,
     data: project.data,
     id: project.id,

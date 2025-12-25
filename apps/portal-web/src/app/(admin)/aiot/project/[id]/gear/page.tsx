@@ -1,6 +1,9 @@
 import { isArray } from "lodash";
+import { notFound } from "next/navigation";
 
 import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
+import { ForbiddenContent } from "@/app/(admin)/aiot/project/[id]/forbidden-content";
+import { getMyInfo } from "@/features";
 import { listProjectGears, type ListProjectGearsQuery } from "@/features/aiot/gear";
 import { getProject } from "@/features/aiot/project";
 import { parsePaginationParams } from "@/helpers/search";
@@ -46,6 +49,16 @@ export default async function GearsPage(props: {
   );
 
   const project = await getProject(projectId);
+  if (!project) {
+    return notFound();
+  }
+
+  const currentUser = await getMyInfo();
+  const currentUserId = typeof currentUser === "string" ? currentUser : currentUser.id;
+  const isOwner = typeof project.owner === "string" ? project.owner === currentUserId : project.owner?.id === currentUserId;
+  const isCollaborator = project.collaborators?.some(collaborator => collaborator === currentUserId);
+
+  const hasAccess = isOwner || isCollaborator;
 
   return (
     <ContentContainer
@@ -68,19 +81,23 @@ export default async function GearsPage(props: {
         ],
       }}
     >
-      <GearProvider
-        gears={gears ?? []}
-        total={gears.length || 0}
-        projectId={projectId}
-        pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
-        pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
-        sorting={
-          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
-        }
-      >
-        <GearSearchBar />
-        <GearTable />
-      </GearProvider>
+      {!hasAccess ? (
+        <ForbiddenContent description="您没有该项目的访问权限" />
+      ) : (
+        <GearProvider
+          gears={gears ?? []}
+          total={gears.length || 0}
+          projectId={projectId}
+          pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
+          pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
+          sorting={
+            isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
+          }
+        >
+          <GearSearchBar />
+          <GearTable />
+        </GearProvider>
+      )}
     </ContentContainer>
   );
 }
