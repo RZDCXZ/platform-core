@@ -24,6 +24,7 @@ import { DeviceLogBackup, DeviceLogBackupSchema } from "src/device-log/entities/
 import { DeviceLog, DeviceLogSchema } from "src/device-log/entities/device-log.entity";
 import { UserPointUpdateType } from "src/device-log/entities/payload-user-point-updated.entity";
 import { MembershipRenewedEvent } from "src/events";
+import { GearCheckInRecordService } from "src/gear-check-in-record/gear-check-in-record.service";
 import { dayjs } from "src/lib/dayjs";
 import { Order, OrderSchema, OrderService, OrderStatus } from "src/order";
 import { Payment, PaymentSchema, PaymentService } from "src/payment";
@@ -42,6 +43,7 @@ import {
   SubscriptionStatus,
 } from "src/subscription";
 import { UserService } from "src/user";
+import { VirtualDeviceService } from "src/virtual-device";
 
 import { CreateMembershipDto } from "./dto/create-membership.dto";
 import { FixGearEventsPointsDto } from "./dto/fix-gear-events-points.dto";
@@ -72,10 +74,12 @@ describe("MembershipService", () => {
   let paymentService: PaymentService;
   let subscriptionService: SubscriptionService;
   let planService: PlanService;
-  let deviceLogService: DeviceLogService;
 
   let mongoConnection: Connection;
   let membershipModel: Model<Membership>;
+
+  // Track created check-in records to prevent duplicates across tests
+  let createdCheckInRecords: Set<string>;
   let orderModel: Model<Order>;
   let paymentModel: Model<Payment>;
   let subscriptionModel: Model<Subscription>;
@@ -195,6 +199,18 @@ describe("MembershipService", () => {
           provide: "REDIS_CLIENT",
           useValue: redisLruClient,
         },
+        {
+          provide: GearCheckInRecordService,
+          useValue: {
+            create: jest.fn(),
+          },
+        },
+        {
+          provide: VirtualDeviceService,
+          useValue: {
+            getByGearId: jest.fn(),
+          },
+        },
         EventEmitter2,
       ],
     }).compile();
@@ -204,7 +220,67 @@ describe("MembershipService", () => {
     paymentService = module.get<PaymentService>(PaymentService);
     subscriptionService = module.get<SubscriptionService>(SubscriptionService);
     planService = module.get<PlanService>(PlanService);
-    deviceLogService = module.get<DeviceLogService>(DeviceLogService);
+
+    const gearCheckInRecordService = module.get<GearCheckInRecordService>(GearCheckInRecordService);
+    const virtualDeviceService = module.get<VirtualDeviceService>(VirtualDeviceService);
+
+    // Initialize the Set for tracking check-in records
+    createdCheckInRecords = new Set<string>();
+
+    // Mock VirtualDeviceService
+    (virtualDeviceService.getByGearId as jest.Mock).mockImplementation(async (gearId) => ({
+      id: "virtual-device-id",
+      gearId,
+      uid: "6711f5e3e7868fc9830285f5",
+      characterId: "character-1",
+      chatTopicId: "chat-topic-1",
+    }));
+
+    // Mock GearCheckInRecordService to actually add points and track duplicates
+    (gearCheckInRecordService.create as jest.Mock).mockImplementation(async (dto) => {
+      // Create a unique key for this check-in record
+      const checkInKey = `${dto.gearId}-${dayjs(dto.checkInAt).format("YYYY-MM-DD")}`;
+
+      // Simulate duplicate key error if record already exists
+      if (createdCheckInRecords.has(checkInKey)) {
+        const error: any = new Error("E11000 duplicate key error");
+        error.code = 11000;
+        throw error;
+      }
+
+      // Mark this record as created
+      createdCheckInRecords.add(checkInKey);
+
+      // Get the virtual device to find the uid
+      const device = await virtualDeviceService.getByGearId(dto.gearId);
+
+      // Find the membership by uid and add points
+      const membership = await membershipModel.findOne({ uid: device.uid }).exec();
+      if (membership) {
+        await membershipModel.findByIdAndUpdate(
+          membership.id,
+          { $inc: { pointBalance: settings.checkInPoint } },
+        ).exec();
+      }
+      return {
+        created: {
+          id: new ObjectId().toString(),
+          gearId: dto.gearId,
+          virtualDeviceId: "virtual-device-id",
+          userId: membership?.uid || "6711f5e3e7868fc9830285f5",
+          type: dto.type,
+          checkInAt: dto.checkInAt,
+        },
+        virtualDevice: {
+          id: "virtual-device-id",
+          gearId: dto.gearId,
+          uid: membership?.uid || "6711f5e3e7868fc9830285f5",
+          characterId: "character-1",
+          chatTopicId: "chat-topic-1",
+        },
+      };
+    });
+
     (getUser as jest.Mock).mockResolvedValue({
       data: {
         id: "6711f5e3e7868fc9830285f5",
@@ -236,6 +312,8 @@ describe("MembershipService", () => {
       const collection = collections[key];
       await collection.deleteMany({});
     }
+    // Clear the mock state
+    createdCheckInRecords.clear();
   });
 
   it("should be defined", () => {

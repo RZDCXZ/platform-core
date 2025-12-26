@@ -19,12 +19,14 @@ import { Gender } from "src/common/person";
 import { settings } from "src/config";
 import { Figurine, FigurineSchema, FigurineService } from "src/figurine";
 import { CreateFigurineDto } from "src/figurine/dto/create-figurine.dto";
+import { GearCheckInRecordService } from "src/gear-check-in-record/gear-check-in-record.service";
 import { Label, LabelSchema } from "src/label/entities/label.entity";
 import { MembershipService } from "src/membership";
 import { Tag, TagSchema, TagService } from "src/tag";
 import { Trigger, TriggerSchema } from "src/trigger/entities/trigger.entity";
 import { TunedLLM, TunedLLMSchema, TunedLLMService } from "src/tuned-llm";
 import { UserService } from "src/user/user.service";
+import { VirtualDeviceService } from "src/virtual-device/virtual-device.service";
 import { Voice, VoiceSchema, VoiceService } from "src/voice";
 
 import { CreateUserFigurineTokenDto } from "./dto/create-user-figurine-token.dto";
@@ -187,6 +189,18 @@ describe("UserFigurineTokenService", () => {
         {
           provide: MembershipService,
           useValue: { get: jest.fn() },
+        },
+        {
+          provide: GearCheckInRecordService,
+          useValue: {
+            create: jest.fn(),
+          },
+        },
+        {
+          provide: VirtualDeviceService,
+          useValue: {
+            getByGearId: jest.fn(),
+          },
         },
         {
           provide: AccessPolicyService,

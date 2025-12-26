@@ -10,6 +10,7 @@ import { Campaign, CampaignSchema } from "src/campaign";
 import { settings } from "src/config";
 import { DeviceGiftCard, DeviceGiftCardSchema } from "src/device-gift-card";
 import { DeviceLogService } from "src/device-log";
+import { GearCheckInRecordService } from "src/gear-check-in-record/gear-check-in-record.service";
 import {
   Membership,
   MembershipSchema,
@@ -24,6 +25,7 @@ import {
   SubscriptionService,
 } from "src/subscription";
 import { UserService } from "src/user/user.service";
+import { VirtualDeviceService } from "src/virtual-device/virtual-device.service";
 
 import { CreateUserCheckInRecordDto } from "./dto/create-user-check-in-record.dto";
 import {
@@ -130,6 +132,18 @@ describe("UserCheckInRecordService", () => {
           provide: DeviceLogService,
           useValue: {
             listByTimeline: jest.fn(),
+          },
+        },
+        {
+          provide: GearCheckInRecordService,
+          useValue: {
+            create: jest.fn(),
+          },
+        },
+        {
+          provide: VirtualDeviceService,
+          useValue: {
+            getByGearId: jest.fn(),
           },
         },
         EventEmitter2,

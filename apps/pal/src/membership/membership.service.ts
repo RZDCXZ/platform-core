@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import { forwardRef, Inject, Injectable, NotFoundException } from "@nestjs/common";
 import { OnEvent } from "@nestjs/event-emitter";
 import { InjectModel } from "@nestjs/mongoose";
 import { getDatesBetween } from "@repo/ts-utils/time";
@@ -8,13 +8,14 @@ import { customAlphabet } from "nanoid";
 import { errCodes } from "src/common";
 import { settings } from "src/config";
 import { DeviceLogDocument, DeviceLogService, DeviceLogSource, DeviceLogType } from "src/device-log";
-import { CreateDeviceLogUserPointUpdatedDto } from "src/device-log/dto/create-device-log-user-point-updated.dto";
 import {
   DeviceLogPayloadUserPointUpdated,
   UserPointUpdateType,
 } from "src/device-log/entities/payload-user-point-updated.entity";
 import { MembershipRenewedEvent } from "src/events";
 import { MEMBERSHIP_RENEWED } from "src/events/constants";
+import { GearCheckInType } from "src/gear-check-in-record/entities/gear-check-in-record.entity";
+import { GearCheckInRecordService } from "src/gear-check-in-record/gear-check-in-record.service";
 import { dayjs } from "src/lib/dayjs";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { OrderService, OrderStatus } from "src/order";
@@ -41,6 +42,8 @@ export class MembershipService {
     private readonly subscriptionService: SubscriptionService,
     private readonly userService: UserService,
     private readonly deviceLogService: DeviceLogService,
+    @Inject(forwardRef(() => GearCheckInRecordService))
+    private readonly gearCheckInRecordService: GearCheckInRecordService,
   ) {}
 
   async generatePalId(
@@ -468,22 +471,16 @@ export class MembershipService {
         this.getPointLogsGroupedByDay(membership.uid, days),
       ]);
 
-      // 计算需要添加的总积分
-      const pointsToAdd = await this.calculatePointsToAdd(
+      // 创建设备打卡记录和积分日志（自动添加积分）
+      await this.createMissingCheckInRecords(
         days,
         aiotLogsMap,
         pointLogsMap,
         uid,
       );
 
-      // 批量添加所有积分
-      if (pointsToAdd > 0) {
-        return await this.addPoint(membership.id, {
-          amount: pointsToAdd,
-        });
-      }
-
-      return membership;
+      // 重新获取会员信息（积分已在创建打卡记录时更新）
+      return await this.get(membership.id);
     } catch (error) {
       // 记录错误但不抛出异常，避免中断流程
       // 重要：出错时不添加积分，避免因错误导致用户获得不应该得到的积分
@@ -611,57 +608,71 @@ export class MembershipService {
   }
 
   /**
-   * 基于每日分析计算需要添加的总积分
+   * 创建缺失的设备打卡记录和积分日志
    */
-  private async calculatePointsToAdd(
+  private async createMissingCheckInRecords(
     days: Date[],
     aiotLogsMap: Map<string, DeviceLogDocument | undefined>,
     pointLogsMap: Map<string, boolean>,
     uid: string,
-  ): Promise<number> {
-    let totalPoints = 0;
-    const dtos: {
-      dayKey: string;
-      dto: CreateDeviceLogUserPointUpdatedDto;
-    }[] = [];
-
-    for (const day of days) {
+  ): Promise<void> {
+    const promises = days.map(async (day) => {
       const dayKey = dayjs(day).format("YYYY-MM-DD");
       const aiotLog = aiotLogsMap.get(dayKey);
       const hasGearCheckInPoints = pointLogsMap.get(dayKey) || false;
 
-      // 如果当天有AIOT日志但没有设备打卡积分，则添加积分
-      if (aiotLog && !hasGearCheckInPoints) {
-        totalPoints += settings.checkInPoint;
-        dtos.push({
-          dayKey,
-          dto: {
+      // 如果当天有AIOT日志但没有设备打卡积分，则创建打卡记录
+      if (!aiotLog || hasGearCheckInPoints) {
+        return;
+      }
+
+      const gearId = aiotLog.gearIds[0] ?? "";
+      if (!gearId) {
+        console.warn(`No gearId found in AIOT log for day ${dayKey}`);
+        return;
+      }
+
+      try {
+        const checkInAt = dayjs(dayKey).startOf("day").toDate();
+
+        // 使用 service 创建设备打卡记录（自动添加积分）
+        const { created, virtualDevice } = await this.gearCheckInRecordService.create({
+          gearId,
+          type: GearCheckInType.DAILY_FIRST_CHAT,
+          checkInAt,
+          userAgent: "SYSTEM",
+          checkInIp: "SYSTEM",
+        });
+
+        // 手动创建设备日志
+        await this.deviceLogService.create({
+          type: DeviceLogType.USER_POINT_ADDED,
           userId: uid,
           source: DeviceLogSource.SYSTEM,
-          userIds: aiotLog.userIds,
-          virtualDeviceIds: aiotLog.virtualDeviceIds,
-          gearIds: aiotLog.gearIds,
-          characterIds: aiotLog.characterIds,
-          chatTopicIds: aiotLog.chatTopicIds,
-          payload: {
-            userId: aiotLog.userIds[0],
+          userIds: [virtualDevice.uid, created.userId],
+          virtualDeviceIds: [virtualDevice.id],
+          gearIds: [virtualDevice.gearId],
+          characterIds: [virtualDevice.characterId],
+          chatTopicIds: [virtualDevice.chatTopicId],
+          payload: JSON.stringify({
+            userId: created.userId,
             type: UserPointUpdateType.GEAR_CHECK_IN,
-            gearId: aiotLog.gearIds[0],
-            virtualDeviceId: aiotLog.virtualDeviceIds[0],
-            gearCheckInRecordId: null,
+            gearId: created.gearId,
+            virtualDeviceId: created.virtualDeviceId,
+            gearCheckInRecordId: created.id,
             amount: settings.checkInPoint,
-          },
-        }
+          }),
         });
+      } catch (error: any) {
+        // 忽略重复键错误（记录可能已存在）
+        if (error.code === 11000 || error.message?.includes("E11000")) {
+          console.warn(`Gear check-in record already exists for gearId: ${gearId} on ${dayKey}`);
+          return;
+        }
+        console.error(`Error creating check-in record for gearId: ${gearId} on ${dayKey}:`, error);
       }
-    }
+    });
 
-    if (dtos.length > 0) {
-      // 批量创建积分日志
-      await this.deviceLogService.batchCreateUserPointLogs(dtos).catch((error) => {
-        console.error("Failed to create user point added logs:", error);
-      });
-    }
-    return totalPoints;
+    await Promise.all(promises);
   }
 }

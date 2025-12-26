@@ -17,8 +17,10 @@ import {
 } from "src/device-log/entities/device-log.entity";
 import { Figurine, FigurineSchema, FigurineService } from "src/figurine";
 import { CreateFigurineDto } from "src/figurine/dto/create-figurine.dto";
+import { GearCheckInRecordService } from "src/gear-check-in-record/gear-check-in-record.service";
 import { MembershipService } from "src/membership";
 import { UserFigurineToken } from "src/user-figurine-token";
+import { VirtualDeviceService } from "src/virtual-device/virtual-device.service";
 
 import { CreateFigurineCardDto } from "./dto/create-figurine-card.dto";
 import {
@@ -108,6 +110,18 @@ describe("FigurineCardService", () => {
         {
           provide: MembershipService,
           useValue: { get: jest.fn() },
+        },
+        {
+          provide: GearCheckInRecordService,
+          useValue: {
+            create: jest.fn(),
+          },
+        },
+        {
+          provide: VirtualDeviceService,
+          useValue: {
+            getByGearId: jest.fn(),
+          },
         },
         {
           provide: AccessPolicyService,
