@@ -12,6 +12,7 @@ export type ListProjectQuery = {
   id?: Array<string>;
   key_like?: string;
   name_like?: string;
+  relatedUserId?: string;
   updateAt_gt?: Date;
   updateAt_gte?: Date;
   updateAt_lt?: Date;

@@ -1,5 +1,5 @@
 {
-  "hash": "c820d3b2ddf8d7ffe09dc3f61f18447062313e87313cf4f2e688a9734a6ff63b",
+  "hash": "b3737ac6756ccfdaf277181ee3948d026bbe00fa97e2a38c909e96b125c991e1",
   "openapi": "3.0.0",
   "paths": {
     "/aiot/v1/hello": {
@@ -293,6 +293,15 @@
             "required": false,
             "in": "query",
             "description": "key 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "relatedUserId",
+            "required": false,
+            "in": "query",
+            "description": "关联用户 ID，用于过滤用户作为拥有者或协作者的项目",
             "schema": {
               "type": "string"
             }

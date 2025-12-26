@@ -51,12 +51,30 @@ export class ProjectService {
   }
 
   count(query: ListProjectsQuery): Promise<number> {
-    const { filter } = buildMongooseQuery(query);
+    const { relatedUserId, ...restQuery } = query;
+    const { filter } = buildMongooseQuery(restQuery);
+
+    if (relatedUserId) {
+      filter.$or = [
+        { owner: relatedUserId },
+        { collaborators: relatedUserId }
+      ];
+    }
+
     return this.projectModel.countDocuments(filter).exec();
   }
 
   list(query: ListProjectsQuery): Promise<ProjectDocument[]> {
-    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(query);
+    const { relatedUserId, ...restQuery } = query;
+    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(restQuery);
+
+    if (relatedUserId) {
+      filter.$or = [
+        { owner: relatedUserId },
+        { collaborators: relatedUserId }
+      ];
+    }
+
     return this.projectModel
       .find(filter)
       .sort(sort)

@@ -40,6 +40,13 @@ export class ListProjectsQuery extends IntersectionType(
   key_like?: string;
 
   /**
+   * 关联用户 ID，用于过滤用户作为拥有者或协作者的项目
+   */
+  @IsOptional()
+  @IsString()
+  relatedUserId?: string;
+
+  /**
    * 排序参数
    */
   @IsOptional()

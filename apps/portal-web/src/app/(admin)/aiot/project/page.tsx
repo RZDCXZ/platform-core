@@ -17,12 +17,13 @@ export const metadata: Metadata = {
   title: "AIoT - 项目列表 - Portal",
 };
 
-const toQuery = (searchParams: SearchParamsType): ListProjectQuery => {
+const toQuery = (searchParams: SearchParamsType, relatedUserId?: string): ListProjectQuery => {
   const { limit, offset } = parsePaginationParams({
     ...searchParams,
     pageSize: searchParams.pageSize || "10",
   });
   return {
+    relatedUserId,
     offset,
     limit,
     sort: "-createAt",
@@ -33,12 +34,11 @@ export default async function Page(props: {
   searchParams: Promise<SearchParamsType>;
 }) {
   const searchParams = await props.searchParams;
-
-  // 获取数据
-  const { result: projects, total } = await listProjects(toQuery(searchParams));
-
   // 获取当前登录用户信息
   const myInfo = await getMyInfo();
+  // 获取数据
+  const { result: projects, total } = await listProjects(toQuery(searchParams, myInfo.id));
+
   // 根据当前用户的 scope（partner）查询该 partner 下的所有用户
   const { result: allPartnerUsers } = await listUsers({
     scope: [myInfo.scope],
