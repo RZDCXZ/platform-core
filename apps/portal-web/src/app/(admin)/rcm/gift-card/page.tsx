@@ -16,6 +16,7 @@ import {
   listGiftCards,
   suggestGiftCardTags,
 } from "@/features/gift-card";
+import { listPlans } from "@/features/plan";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
 
@@ -44,11 +45,18 @@ export default async function Page(props: {
   }
   const searchParams = await props.searchParams;
 
-  const generalCampaignResp = await listGeneralCampaigns({
-    limit: 1000,
-    count: false,
-  });
-  const tagResp = await suggestGiftCardTags();
+  const [generalCampaignResp, plansResp, tagResp] = await Promise.all([
+    listGeneralCampaigns({
+      limit: 1000,
+      count: false,
+    }),
+    listPlans({
+      limit: 1000,
+      channels: ["GIFT_CARD"],
+      sort: "-createAt",
+    }),
+    suggestGiftCardTags(),
+  ]);
 
   let giftCards: GiftCard[];
   let total: number;
@@ -119,6 +127,7 @@ export default async function Page(props: {
         total={total}
         mfrs={mfrs}
         sellers={sellers}
+        plans={plansResp.result ?? []}
       >
         <GiftCardSearchForm />
         <GiftCardTable />

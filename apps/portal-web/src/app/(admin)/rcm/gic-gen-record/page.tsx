@@ -14,6 +14,7 @@ import {
   type GicGenRecord,
   ListGicGenRecordsQuery,
 } from "@/features/gic-gen-record";
+import { listPlans } from "@/features/plan";
 import { parsePaginationParams, parseTimeRange } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
@@ -105,6 +106,12 @@ export default async function GicGenRecordPage(props: {
     .map((item) => item.deviceSeller)
     .filter(Boolean) as unknown as DeviceSeller[];
 
+  const plansResp = await listPlans({
+    limit: 1000,
+    channels: ["GIFT_CARD"],
+    sort: "-createAt",
+  });
+
   if (!mfrs.length || !sellers.length) {
     gicGenRecords = [];
     total = 0;
@@ -147,6 +154,7 @@ export default async function GicGenRecordPage(props: {
         total={total}
         mfrs={mfrs}
         sellers={sellers}
+        plans={plansResp.result ?? []}
       >
         <GicGenRecordSearchBar />
         <GicGenRecordTable />

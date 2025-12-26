@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 
 import { DeviceMfr, DeviceSeller } from "@/features";
 import { GicGenRecord } from "@/features/gic-gen-record";
+import { Plan } from "@/features/plan";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 
@@ -20,6 +21,7 @@ interface HookProp {
   total: number;
   mfrs: DeviceMfr[];
   sellers: DeviceSeller[];
+  plans: Plan[];
 }
 
 const useHook = ({
@@ -30,6 +32,7 @@ const useHook = ({
   gicGenRecords,
   mfrs,
   sellers,
+  plans,
 }: HookProp) => {
   const [exportVisible, setExportVisible] = useState(false);
   const [exportData, setExportData] = useState<{
@@ -72,6 +75,15 @@ const useHook = ({
     [sellers],
   );
 
+  const planOptions = useMemo(
+    () =>
+      plans.map((item) => ({
+        label: item.name,
+        value: item.id,
+      })),
+    [plans],
+  );
+
   return {
     ...searchList,
     total,
@@ -82,6 +94,7 @@ const useHook = ({
     setExportVisible,
     exportData,
     setExportData,
+    planOptions,
   };
 };
 

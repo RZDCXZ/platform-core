@@ -21,7 +21,7 @@ export function CreateGiftCardDialog({
   open,
   onOpenChange,
 }: CreateGiftCardDialogProps) {
-  const { sellerOptions, mfrOptions, tags } = useGiftCard();
+  const { sellerOptions, mfrOptions, tags, planOptions } = useGiftCard();
 
   const { form, handleSubmit, isLoading, resetForm } = useFormDialog({
     schema: createGiftCardSchema,
@@ -75,6 +75,8 @@ export function CreateGiftCardDialog({
         placeholder="请选择促销"
         allowClear
         searchAble
+        planOptions={planOptions}
+        filterDeletedPlans={true}
       />
 
       {/* Code输入 */}

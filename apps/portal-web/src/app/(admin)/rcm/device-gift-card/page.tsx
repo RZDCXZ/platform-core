@@ -6,6 +6,7 @@ import {
   listDeviceGiftCards,
   suggestDeviceGiftCardTags,
 } from "@/features/device-gift-card";
+import { listPlans } from "@/features/plan";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
 
@@ -25,9 +26,17 @@ export default async function Page(props: {
 }) {
   const searchParams = await props.searchParams;
 
-  const deviceGiftCardsResp = await listDeviceGiftCards(toQuery(searchParams));
-  const campaignResp = await listCampaigns({ limit: 1000, count: false });
-  const tagResp = await suggestDeviceGiftCardTags();
+  const [deviceGiftCardsResp, campaignResp, plansResp, tagResp] =
+    await Promise.all([
+      listDeviceGiftCards(toQuery(searchParams)),
+      listCampaigns({ limit: 1000, count: false }),
+      listPlans({
+        limit: 1000,
+        channels: ["DEVICE_GIFT_CARD"],
+        sort: "-createAt",
+      }),
+      suggestDeviceGiftCardTags(),
+    ]);
 
   return (
     <ContentContainer
@@ -55,6 +64,7 @@ export default async function Page(props: {
           isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={deviceGiftCardsResp.total || 0}
+        plans={plansResp.result ?? []}
       >
         <DeviceGiftCardSearchForm />
         <DeviceGiftCardTable />

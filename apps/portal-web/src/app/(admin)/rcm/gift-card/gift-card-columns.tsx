@@ -21,6 +21,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { Campaign } from "@/features/campaign";
 import { toGiftCardText } from "@/features/gift-card";
 import { GiftCard, GiftCardCreateType } from "@/features/gift-card/type";
 import { usePermission } from "@/hooks/use-permission";
@@ -33,6 +34,76 @@ import { useGiftCard } from "./use-gift-card";
 
 const columnHelper = createColumnHelper<GiftCard>();
 
+// 判断通用促销的套餐是否已被删除
+const isGeneralCampaignPlanDeleted = (
+  campaignId: string | number,
+  campaigns: Array<Campaign>,
+  planOptions: Array<{ label: string; value: string }>,
+): boolean => {
+  const campaign = campaigns.find((c) => c.id === campaignId);
+  if (!campaign || planOptions.length === 0) return false;
+  return !planOptions.some((plan) => plan.value === campaign.freePlan.id);
+};
+
+// 创建通用促销下拉选项的辅助函数
+const createGeneralCampaignEditorProps = (
+  campaignOptions: Array<{ label: string; value: string }>,
+  campaigns: Array<Campaign>,
+  planOptions: Array<{ label: string; value: string }>,
+  currentCampaign: Campaign,
+) => {
+  const currentCampaignId = currentCampaign.id;
+  // 获取促销名称
+  const getCampaignName = (value: string | number): string => {
+    const campaign = campaigns.find((c) => c.id === value) || currentCampaign;
+    const option = campaignOptions.find((opt) => opt.value === value);
+    return campaign?.name || option?.label || String(value);
+  };
+
+  return {
+    options: campaignOptions
+      .map((opt) => ({
+        ...opt,
+        color: isGeneralCampaignPlanDeleted(opt.value, campaigns, planOptions)
+          ? "text-destructive"
+          : undefined,
+      }))
+      .filter((opt) => {
+        const deleted = isGeneralCampaignPlanDeleted(opt.value, campaigns, planOptions);
+        return !deleted || opt.value === currentCampaignId;
+      }),
+    searchAble: true,
+    placeholder: "请选择促销",
+    renderOption: (option: { label: string; color?: string }) => (
+      <span className={option.color === "text-destructive" ? "text-destructive" : ""}>
+        {option.label}
+      </span>
+    ),
+    renderValue: (value: string | number) => {
+      const campaignName = getCampaignName(value);
+      const deleted = isGeneralCampaignPlanDeleted(value, campaigns, planOptions);
+
+      return (
+        <div className="flex items-center gap-1.5 min-w-0">
+          <span className={`truncate ${deleted ? "text-destructive" : ""}`}>
+            {campaignName}
+          </span>
+          {deleted && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Info className="shrink-0" size={14} />
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>该促销的套餐已被删除</p>
+              </TooltipContent>
+            </Tooltip>
+          )}
+        </div>
+      );
+    },
+  };
+};
+
 export const useGiftCardColumns = () => {
   const {
     showGiftCardDetail,
@@ -44,6 +115,8 @@ export const useGiftCardColumns = () => {
     mfrs,
     sellers,
     giftCards,
+    planOptions,
+    generalCampaigns,
   } = useGiftCard();
   const { confirm } = useConfirmDialog();
   const toaster = useToast();
@@ -185,11 +258,12 @@ export const useGiftCardColumns = () => {
             };
           }}
           dataFieldName="generalCampaign"
-          editorProps={{
-            options: generalCampaignOptions,
-            searchAble: true,
-            placeholder: "请选择促销",
-          }}
+          editorProps={createGeneralCampaignEditorProps(
+            generalCampaignOptions,
+            generalCampaigns,
+            planOptions,
+            row.original.generalCampaign,
+          )}
         />
       ),
     }),
@@ -386,23 +460,23 @@ export const useGiftCardColumns = () => {
             handler: (data) => showGiftCardRedeem(data),
             renderAction: isDisabled
               ? () => (
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <span className="inline-flex">
-                        <Button
-                          aria-label="兑换"
-                          variant="ghost"
-                          size="sm"
-                          disabled
-                          className="!h-4 cursor-not-allowed !p-0 opacity-50"
-                        >
-                          <Ticket size={16} />
-                        </Button>
-                      </span>
-                    </TooltipTrigger>
-                    <TooltipContent>已被禁用，不可兑换</TooltipContent>
-                  </Tooltip>
-                )
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <span className="inline-flex">
+                      <Button
+                        aria-label="兑换"
+                        variant="ghost"
+                        size="sm"
+                        disabled
+                        className="!h-4 cursor-not-allowed !p-0 opacity-50"
+                      >
+                        <Ticket size={16} />
+                      </Button>
+                    </span>
+                  </TooltipTrigger>
+                  <TooltipContent>已被禁用，不可兑换</TooltipContent>
+                </Tooltip>
+              )
               : undefined,
           });
         }

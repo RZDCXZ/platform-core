@@ -1,7 +1,7 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/time";
-import { FileSpreadsheet, Lock, Unlock } from "lucide-react";
+import { FileSpreadsheet, Info, Lock, Unlock } from "lucide-react";
 import { useCallback } from "react";
 
 import {
@@ -28,7 +28,7 @@ const columnHelper = createColumnHelper<GicGenRecord>();
 const exportColumnHelper = createColumnHelper<GiftCard>();
 
 export const useGicGenRecordColumns = () => {
-  const { mfrOptions, sellerOptions, setExportData, setExportVisible } =
+  const { mfrOptions, sellerOptions, setExportData, setExportVisible, planOptions } =
     useGicGenRecord();
   const { confirm } = useConfirmDialog();
   const toaster = useToast();
@@ -75,6 +75,28 @@ export const useGicGenRecordColumns = () => {
       header: "促销名",
       meta: {
         fixed: "left",
+      },
+      cell: ({ row }) => {
+        const isPlanDeleted = planOptions.length > 0 &&
+          !planOptions.some((plan) => plan.value === row.original.generalCampaign.freePlan.id);
+
+        return (
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span className={`truncate block min-w-0 ${isPlanDeleted ? "text-destructive" : ""}`}>
+              {row.original.generalCampaign.name}
+            </span>
+            {isPlanDeleted && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Info className="shrink-0" size={14} />
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>该促销的套餐已被删除</p>
+                </TooltipContent>
+              </Tooltip>
+            )}
+          </div>
+        );
       },
     }),
     columnHelper.accessor(
@@ -145,23 +167,23 @@ export const useGicGenRecordColumns = () => {
             renderAction:
               inactiveCount === 0
                 ? () => (
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <span className="inline-flex">
-                          <Button
-                            aria-label="批量解禁"
-                            variant="ghost"
-                            size="sm"
-                            disabled
-                            className="!h-4 cursor-not-allowed !p-0 opacity-50"
-                          >
-                            <Unlock size={16} />
-                          </Button>
-                        </span>
-                      </TooltipTrigger>
-                      <TooltipContent>均处于解禁状态</TooltipContent>
-                    </Tooltip>
-                  )
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <span className="inline-flex">
+                        <Button
+                          aria-label="批量解禁"
+                          variant="ghost"
+                          size="sm"
+                          disabled
+                          className="!h-4 cursor-not-allowed !p-0 opacity-50"
+                        >
+                          <Unlock size={16} />
+                        </Button>
+                      </span>
+                    </TooltipTrigger>
+                    <TooltipContent>均处于解禁状态</TooltipContent>
+                  </Tooltip>
+                )
                 : undefined,
           },
           {

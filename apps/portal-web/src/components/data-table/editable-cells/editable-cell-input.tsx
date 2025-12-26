@@ -25,6 +25,7 @@ interface EditableCellInputProps extends EditableCellProps {
   fieldError?: string | null;
   className?: string;
   maxWidth?: number;
+  displaySuffix?: React.ReactNode;
 }
 
 export function EditableCellInput({
@@ -42,6 +43,7 @@ export function EditableCellInput({
   className,
   disableEdit: disableEditProp,
   maxWidth = 480,
+  displaySuffix,
 }: EditableCellInputProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
@@ -175,7 +177,10 @@ export function EditableCellInput({
             setIsEditing(true);
           }}
         >
-          <TextTruncate text={String(value)} lines={1} />
+          <div className="flex items-center gap-1.5 min-w-0 flex-1">
+            <TextTruncate text={String(value)} lines={1} />
+            {displaySuffix && <span className="shrink-0">{displaySuffix}</span>}
+          </div>
         </div>
       )}
       {displayError ? (

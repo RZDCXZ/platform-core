@@ -13,7 +13,7 @@ import {
 import { useDeviceGiftCard } from "./use-device-gift-card";
 
 export function CreateDeviceGiftCardDialog() {
-  const { showCreateDialog, setShowCreateDialog } = useDeviceGiftCard();
+  const { showCreateDialog, setShowCreateDialog, planOptions } = useDeviceGiftCard();
 
   const { form, handleSubmit, isLoading, resetForm } = useFormDialog({
     schema: createDeviceGiftCardSchema,
@@ -71,6 +71,8 @@ export function CreateDeviceGiftCardDialog() {
         placeholder="请选择促销"
         allowClear
         searchAble
+        planOptions={planOptions}
+        filterDeletedPlans={true}
       />
       <FormInput
         name="code"

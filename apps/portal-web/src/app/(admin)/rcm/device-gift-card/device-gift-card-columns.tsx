@@ -19,6 +19,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { Campaign } from "@/features/campaign";
 import { toDeviceGiftCardText } from "@/features/device-gift-card";
 import {
   DeviceGiftCard,
@@ -36,6 +37,76 @@ import { useDeviceGiftCard } from "./use-device-gift-card";
 
 const columnHelper = createColumnHelper<DeviceGiftCard>();
 
+// 判断促销的套餐是否已被删除
+const isCampaignPlanDeleted = (
+  campaignId: string | number,
+  campaigns: Array<Campaign>,
+  planOptions: Array<{ label: string; value: string }>,
+): boolean => {
+  const campaign = campaigns.find((c) => c.id === campaignId);
+  if (!campaign || planOptions.length === 0) return false;
+  return !planOptions.some((plan) => plan.value === campaign.freePlan.id);
+};
+
+// 创建促销下拉选项的辅助函数
+const createCampaignEditorProps = (
+  campaignOptions: Array<{ label: string; value: string }>,
+  campaigns: Array<Campaign>,
+  planOptions: Array<{ label: string; value: string }>,
+  currentCampaign: Campaign,
+) => {
+  const currentCampaignId = currentCampaign.id;
+  // 获取促销名称
+  const getCampaignName = (value: string | number): string => {
+    const campaign = campaigns.find((c) => c.id === value) || currentCampaign;
+    const option = campaignOptions.find((opt) => opt.value === value);
+    return campaign?.name || option?.label || String(value);
+  };
+
+  return {
+    options: campaignOptions
+      .map((opt) => ({
+        ...opt,
+        color: isCampaignPlanDeleted(opt.value, campaigns, planOptions)
+          ? "text-destructive"
+          : undefined,
+      }))
+      .filter((opt) => {
+        const deleted = isCampaignPlanDeleted(opt.value, campaigns, planOptions);
+        return !deleted || opt.value === currentCampaignId;
+      }),
+    searchAble: true,
+    placeholder: "请选择促销",
+    renderOption: (option: { label: string; color?: string }) => (
+      <span className={option.color === "text-destructive" ? "text-destructive" : ""}>
+        {option.label}
+      </span>
+    ),
+    renderValue: (value: string | number) => {
+      const campaignName = getCampaignName(value);
+      const deleted = isCampaignPlanDeleted(value, campaigns, planOptions);
+
+      return (
+        <div className="flex items-center gap-1.5 min-w-0">
+          <span className={`truncate ${deleted ? "text-destructive" : ""}`}>
+            {campaignName}
+          </span>
+          {deleted && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Info className="shrink-0" size={14} />
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>该促销的套餐已被删除</p>
+              </TooltipContent>
+            </Tooltip>
+          )}
+        </div>
+      );
+    },
+  };
+};
+
 export const useDeviceGiftCardColumns = () => {
   const {
     showDeviceGiftCardDetail,
@@ -43,6 +114,8 @@ export const useDeviceGiftCardColumns = () => {
     campaignOptions,
     tagOptions,
     deviceGiftCards,
+    planOptions,
+    campaigns,
   } = useDeviceGiftCard();
   const { confirm } = useConfirmDialog();
   const toaster = useToast();
@@ -160,11 +233,12 @@ export const useDeviceGiftCardColumns = () => {
             };
           }}
           dataFieldName="campaign"
-          editorProps={{
-            options: campaignOptions,
-            searchAble: true,
-            placeholder: "请选择促销",
-          }}
+          editorProps={createCampaignEditorProps(
+            campaignOptions,
+            campaigns,
+            planOptions,
+            row.original.campaign,
+          )}
         />
       ),
     }),

@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { DeviceMfr, DeviceSeller } from "@/features";
 import { GeneralCampaign } from "@/features/general-campaign";
 import { GiftCard } from "@/features/gift-card";
+import { Plan } from "@/features/plan";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 
@@ -20,6 +21,7 @@ interface HookProp {
   tags: string[];
   mfrs: DeviceMfr[];
   sellers: DeviceSeller[];
+  plans: Plan[];
 }
 
 const useHook = ({
@@ -32,6 +34,7 @@ const useHook = ({
   tags,
   mfrs,
   sellers,
+  plans,
 }: HookProp) => {
   const [giftCard, setGiftCard] = useState<GiftCard | null>(null);
   const [showDetailDialog, setShowDetailDialog] = useState(false);
@@ -113,6 +116,15 @@ const useHook = ({
     [tags],
   );
 
+  const planOptions = useMemo(
+    () =>
+      plans.map((item) => ({
+        label: item.name,
+        value: item.id,
+      })),
+    [plans],
+  );
+
   return {
     ...searchList,
     giftCards,
@@ -132,6 +144,8 @@ const useHook = ({
     sellerOptions,
     mfrs,
     sellers,
+    planOptions,
+    generalCampaigns,
   };
 };
 

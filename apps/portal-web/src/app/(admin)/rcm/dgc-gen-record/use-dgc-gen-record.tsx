@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { type DgcGenRecord } from "@/features/dgc-gen-record";
+import { Plan } from "@/features/plan";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 
@@ -17,6 +18,7 @@ interface HookProp {
   pageIndex: number;
   sorting?: string;
   total: number;
+  plans: Plan[];
 }
 
 const useHook = ({
@@ -25,6 +27,7 @@ const useHook = ({
   sorting,
   total,
   dgcGenRecords,
+  plans,
 }: HookProp) => {
   const [exportVisible, setExportVisible] = useState(false);
   const [exportData, setExportData] = useState<{
@@ -46,6 +49,15 @@ const useHook = ({
     sorting,
   });
 
+  const planOptions = useMemo(
+    () =>
+      plans.map((item) => ({
+        label: item.name,
+        value: item.id,
+      })),
+    [plans],
+  );
+
   return {
     ...searchList,
     total,
@@ -54,6 +66,7 @@ const useHook = ({
     setExportVisible,
     setExportData,
     exportData,
+    planOptions,
   };
 };
 
