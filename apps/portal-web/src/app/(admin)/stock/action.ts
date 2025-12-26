@@ -10,7 +10,7 @@ import {
 import { type DeviceMfr } from "@/features/device-mfr";
 import {type DeviceSeller } from "@/features/device-seller";
 import { type DeviceSeries } from "@/features/device-series";
-import { type Reseller } from "@/features/reseller";
+import { listReseller } from "@/features/reseller";
 import {
   listResourcePolicy,
   type ResourcePolicyListResult,
@@ -97,32 +97,17 @@ export const listMfrsByPolicy = makeAction(
   { permission: { requiredPermissions: [permissions.stock.view] } },
 );
 
-//根据资源访问策略取得经销商
-type ResourcePolicyWithReseller = ResourcePolicyListResult & {
-  reseller: Reseller;
-};
-export const listResellersByPolicy = makeAction(
-  async (partnerIds: string[], resource?: string) => {
-    const offset = 0;
-
-    const policiesRes = await listResourcePolicy({
-      scopes: partnerIds.map((v) => `PARTNER:${v}`),
-      resourceType: "RESELLER",
-      populate: true,
-      limit: 1000,
-      offset,
-      resource: resource ? resource : undefined,
-    });
-    const result = policiesRes.result
-      .filter((policy): policy is ResourcePolicyWithReseller =>
-        Boolean(policy.reseller),
-      )
-      .map((policy) => ({
-        ...policy.reseller,
-      }));
-    return result;
+//获取全部的经销商列表
+export const listAllResellers = makeAction(
+  async () => {
+    const res = await listReseller({ limit: 1000 });
+    return res.result;
   },
-  { permission: { requiredPermissions: [permissions.stock.view] } },
+  {
+    permission: {
+      requiredPermissions: [permissions.stock.view],
+    },
+  },
 );
 
 //根据资源访问策略取得设备系列

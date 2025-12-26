@@ -4,9 +4,9 @@ import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import {
   getStats,
+  listAllResellers,
   listDeviceSeriesByPolicy,
   listMfrsByPolicy,
-  listResellersByPolicy,
   listSellersByPolicy,
 } from "@/app/(admin)/stock/action";
 import { toStatsQuery } from "@/app/(admin)/stock/stats/helper";
@@ -35,9 +35,7 @@ export default async function StockStatsPage(props: {
   const { data: series = [] } = await listDeviceSeriesByPolicy([
     partner.id || "",
   ]);
-  const { data: resellers = [] } = await listResellersByPolicy([
-    partner.id || "",
-  ]);
+  const { data: resellers = [] } = await listAllResellers();
   const { data: sellers = [] } = await listSellersByPolicy([
     partner.id || "",
   ]);
