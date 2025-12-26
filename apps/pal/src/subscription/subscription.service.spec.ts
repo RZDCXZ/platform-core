@@ -14,6 +14,7 @@ import {
   DeviceGiftCardService,
 } from "src/device-gift-card";
 import { DeviceLogService } from "src/device-log";
+import { GearCheckInRecordService } from "src/gear-check-in-record/gear-check-in-record.service";
 import { dayjs } from "src/lib/dayjs";
 import {
   Membership,
@@ -24,6 +25,7 @@ import { Order, OrderSchema, OrderService } from "src/order";
 import { PaymentService } from "src/payment";
 import { Plan, PlanChannel, PlanSchema, PlanService } from "src/plan";
 import { UserService } from "src/user";
+import { VirtualDeviceService } from "src/virtual-device/virtual-device.service";
 
 import { CreateSubscriptionDto } from "./dto/create-subscription.dto";
 import {
@@ -169,6 +171,18 @@ describe("SubscriptionService", () => {
           provide: DeviceLogService,
           useValue: {
             listByTimeline: jest.fn(),
+          },
+        },
+        {
+          provide: GearCheckInRecordService,
+          useValue: {
+            create: jest.fn(),
+          },
+        },
+        {
+          provide: VirtualDeviceService,
+          useValue: {
+            getByGearId: jest.fn(),
           },
         },
         EventEmitter2,

@@ -9,7 +9,6 @@ import {
   PreconditionFailedException,
 } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import dayjs from "dayjs";
 import { Cursor, Model } from "mongoose";
 import { RedisClientType } from "redis";
 
@@ -22,7 +21,6 @@ import { UserService } from "src/user";
 import { PalUser } from "src/user/entities/user.entity";
 
 import { DeviceLogComplianceService } from "./device-log-compliance.service";
-import { CreateDeviceLogUserPointUpdatedDto } from "./dto/create-device-log-user-point-updated.dto";
 import { CreateDeviceLogDto } from "./dto/create-device-log.dto";
 import {
   ListDeviceLogByTimelineQuery,
@@ -466,19 +464,5 @@ export class DeviceLogService {
         id: `backups/${id}/device-logs/${log.id}`,
       } as unknown as DeviceLogDocument;
     }
-  }
-
-  async batchCreateUserPointLogs(dtos: {dayKey: string; dto: CreateDeviceLogUserPointUpdatedDto}[]) {
-    const validDtos = dtos.map(({ dayKey, dto }) => {
-      const { payload, ...rest } = dto;
-      return {
-        type: DeviceLogType.USER_POINT_ADDED,
-        ...rest,
-        payload: JSON.stringify(payload),
-        createAt: dayjs(dayKey).endOf("day").toDate(),
-        updateAt: dayjs(dayKey).endOf("day").toDate(),
-      };
-    });
-    return this.deviceLogModel.insertMany(validDtos);
   }
 }
