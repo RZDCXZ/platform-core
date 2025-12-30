@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.62.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.61.0...platform-core-v1.62.0) (2025-12-30)
+
+
+### Features
+
+* 修改 palgear ping 接口返回时区 ([#1603](https://github.com/haivivi/platform-core/issues/1603)) ([04f767c](https://github.com/haivivi/platform-core/commit/04f767ce49077f624b4ac128dbf485abf06ad57b))
+* 调整专辑和播放列表相关接口 ([#1600](https://github.com/haivivi/platform-core/issues/1600)) ([64426c4](https://github.com/haivivi/platform-core/commit/64426c45e3ac0858de207b442cfd9967dc9b2f80))
+
+
+### Bug Fixes
+
+* **pal:** fix gear events points by utc time ([cb7557b](https://github.com/haivivi/platform-core/commit/cb7557b38a37b3344c77d97d2b30dc4e26f448a3))
+* **palgear:** remove timestamp ([2672760](https://github.com/haivivi/platform-core/commit/2672760f87e5f04c2b33457395085612da7b51db))
+* **palgear:** remove timestamp ([c7f724b](https://github.com/haivivi/platform-core/commit/c7f724b6d3edd0fe94c0ab78dc18e470752d2c18))
+* **portal-web:** remove playlist.playbackDuration ([75b10c6](https://github.com/haivivi/platform-core/commit/75b10c611262f778a46151d2eaf671ccf925c681))
+
 ## [1.61.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.60.0...platform-core-v1.61.0) (2025-12-26)
 
 
