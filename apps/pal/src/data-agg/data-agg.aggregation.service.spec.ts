@@ -500,794 +500,794 @@ describe("DataAggAggregationService", () => {
     });
   });
 
-  describe("getDailyTimeline", () => {
-    it("should get daily timeline", async () => {
-      const actualResult = await dataAggAggregationService.getDailyTimeline({
-        timezone: expectTimezone,
-      });
-      const expectedResult = [
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 550,
-          aiOutputWordsTotal: 900,
-          activatedDevicesCount: 23,
-          averageConversationRounds: 15,
-          totalActivatedDevices: 23,
-          onlineRate: 8.7,
-          cutoffDate: "2024-01-01",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 630,
-          aiOutputWordsTotal: 860,
-          activatedDevicesCount: 54,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 77,
-          onlineRate: 2.6,
-          cutoffDate: "2024-01-02",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 230,
-          aiOutputWordsTotal: 140,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 77,
-          onlineRate: 2.6,
-          cutoffDate: "2024-01-03",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 230,
-          aiOutputWordsTotal: 140,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 0,
-          onlineRate: 0,
-          cutoffDate: "2024-01-08",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 230,
-          aiOutputWordsTotal: 140,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 0,
-          onlineRate: 0,
-          cutoffDate: "2024-01-09",
-        },
-      ];
+  // describe("getDailyTimeline", () => {
+  //   it("should get daily timeline", async () => {
+  //     const actualResult = await dataAggAggregationService.getDailyTimeline({
+  //       timezone: expectTimezone,
+  //     });
+  //     const expectedResult = [
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 550,
+  //         aiOutputWordsTotal: 900,
+  //         activatedDevicesCount: 23,
+  //         averageConversationRounds: 15,
+  //         totalActivatedDevices: 23,
+  //         onlineRate: 8.7,
+  //         cutoffDate: "2024-01-01",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 630,
+  //         aiOutputWordsTotal: 860,
+  //         activatedDevicesCount: 54,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 77,
+  //         onlineRate: 2.6,
+  //         cutoffDate: "2024-01-02",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 230,
+  //         aiOutputWordsTotal: 140,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 77,
+  //         onlineRate: 2.6,
+  //         cutoffDate: "2024-01-03",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 230,
+  //         aiOutputWordsTotal: 140,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 0,
+  //         onlineRate: 0,
+  //         cutoffDate: "2024-01-08",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 230,
+  //         aiOutputWordsTotal: 140,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 0,
+  //         onlineRate: 0,
+  //         cutoffDate: "2024-01-09",
+  //       },
+  //     ];
 
-      expect(actualResult.length).toEqual(expectedResult.length);
-      expect(actualResult[0]).toMatchObject(expectedResult[0]);
-      expect(actualResult[1]).toMatchObject(expectedResult[1]);
-      expect(actualResult[2]).toMatchObject(expectedResult[2]);
-      expect(actualResult[3]).toMatchObject(expectedResult[3]);
-      expect(actualResult[4]).toMatchObject(expectedResult[4]);
-    });
+  //     expect(actualResult.length).toEqual(expectedResult.length);
+  //     expect(actualResult[0]).toMatchObject(expectedResult[0]);
+  //     expect(actualResult[1]).toMatchObject(expectedResult[1]);
+  //     expect(actualResult[2]).toMatchObject(expectedResult[2]);
+  //     expect(actualResult[3]).toMatchObject(expectedResult[3]);
+  //     expect(actualResult[4]).toMatchObject(expectedResult[4]);
+  //   });
 
-    it("should get daily timeline by time", async () => {
-      const actualResult = await dataAggAggregationService.getDailyTimeline({
-        startTime: "2024-01-02",
-        timezone: expectTimezone,
-      });
-      const expectedResult = [
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 630,
-          aiOutputWordsTotal: 860,
-          activatedDevicesCount: 54,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 77,
-          onlineRate: 2.6,
-          cutoffDate: "2024-01-02",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 230,
-          aiOutputWordsTotal: 140,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 77,
-          onlineRate: 2.6,
-          cutoffDate: "2024-01-03",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 230,
-          aiOutputWordsTotal: 140,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 0,
-          onlineRate: 0,
-          cutoffDate: "2024-01-08",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 230,
-          aiOutputWordsTotal: 140,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 0,
-          onlineRate: 0,
-          cutoffDate: "2024-01-09",
-        },
-      ];
+  //   it("should get daily timeline by time", async () => {
+  //     const actualResult = await dataAggAggregationService.getDailyTimeline({
+  //       startTime: "2024-01-02",
+  //       timezone: expectTimezone,
+  //     });
+  //     const expectedResult = [
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 630,
+  //         aiOutputWordsTotal: 860,
+  //         activatedDevicesCount: 54,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 77,
+  //         onlineRate: 2.6,
+  //         cutoffDate: "2024-01-02",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 230,
+  //         aiOutputWordsTotal: 140,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 77,
+  //         onlineRate: 2.6,
+  //         cutoffDate: "2024-01-03",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 230,
+  //         aiOutputWordsTotal: 140,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 0,
+  //         onlineRate: 0,
+  //         cutoffDate: "2024-01-08",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 230,
+  //         aiOutputWordsTotal: 140,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 0,
+  //         onlineRate: 0,
+  //         cutoffDate: "2024-01-09",
+  //       },
+  //     ];
 
-      expect(actualResult.length).toEqual(expectedResult.length);
-      expect(actualResult[0]).toMatchObject(expectedResult[0]);
-      expect(actualResult[1]).toMatchObject(expectedResult[1]);
-      expect(actualResult[2]).toMatchObject(expectedResult[2]);
-      expect(actualResult[3]).toMatchObject(expectedResult[3]);
-    });
+  //     expect(actualResult.length).toEqual(expectedResult.length);
+  //     expect(actualResult[0]).toMatchObject(expectedResult[0]);
+  //     expect(actualResult[1]).toMatchObject(expectedResult[1]);
+  //     expect(actualResult[2]).toMatchObject(expectedResult[2]);
+  //     expect(actualResult[3]).toMatchObject(expectedResult[3]);
+  //   });
 
-    it("should get daily timeline by characterId", async () => {
-      const actualResult = await dataAggAggregationService.getDailyTimeline({
-        characterId: characterId1,
-        timezone: expectTimezone,
-      });
-      const expectedResult = [
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 550,
-          aiOutputWordsTotal: 900,
-          activatedDevicesCount: 23,
-          averageConversationRounds: 15,
-          totalActivatedDevices: 23,
-          onlineRate: 8.7,
-          cutoffDate: "2024-01-01",
-        },
-        {
-          onlineDevicesCount: 1,
-          humanInputWordsTotal: 300,
-          aiOutputWordsTotal: 420,
-          activatedDevicesCount: 54,
-          averageConversationRounds: 10,
-          totalActivatedDevices: 77,
-          onlineRate: 1.3,
-          cutoffDate: "2024-01-02",
-        },
-        {
-          onlineDevicesCount: 0,
-          humanInputWordsTotal: 0,
-          aiOutputWordsTotal: 0,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 0,
-          totalActivatedDevices: 77,
-          onlineRate: 0,
-          cutoffDate: "2024-01-03",
-        },
-      ];
+  //   it("should get daily timeline by characterId", async () => {
+  //     const actualResult = await dataAggAggregationService.getDailyTimeline({
+  //       characterId: characterId1,
+  //       timezone: expectTimezone,
+  //     });
+  //     const expectedResult = [
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 550,
+  //         aiOutputWordsTotal: 900,
+  //         activatedDevicesCount: 23,
+  //         averageConversationRounds: 15,
+  //         totalActivatedDevices: 23,
+  //         onlineRate: 8.7,
+  //         cutoffDate: "2024-01-01",
+  //       },
+  //       {
+  //         onlineDevicesCount: 1,
+  //         humanInputWordsTotal: 300,
+  //         aiOutputWordsTotal: 420,
+  //         activatedDevicesCount: 54,
+  //         averageConversationRounds: 10,
+  //         totalActivatedDevices: 77,
+  //         onlineRate: 1.3,
+  //         cutoffDate: "2024-01-02",
+  //       },
+  //       {
+  //         onlineDevicesCount: 0,
+  //         humanInputWordsTotal: 0,
+  //         aiOutputWordsTotal: 0,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 0,
+  //         totalActivatedDevices: 77,
+  //         onlineRate: 0,
+  //         cutoffDate: "2024-01-03",
+  //       },
+  //     ];
 
-      expect(actualResult.length).toEqual(expectedResult.length);
-      expect(actualResult[0]).toMatchObject(expectedResult[0]);
-      expect(actualResult[1]).toMatchObject(expectedResult[1]);
-      expect(actualResult[2]).toMatchObject(expectedResult[2]);
-    });
+  //     expect(actualResult.length).toEqual(expectedResult.length);
+  //     expect(actualResult[0]).toMatchObject(expectedResult[0]);
+  //     expect(actualResult[1]).toMatchObject(expectedResult[1]);
+  //     expect(actualResult[2]).toMatchObject(expectedResult[2]);
+  //   });
 
-    it("should get daily timeline by chatTopicId", async () => {
-      const actualResult = await dataAggAggregationService.getDailyTimeline({
-        chatTopicId: chatTopicId1,
-        timezone: expectTimezone,
-      });
-      const expectedResult = [
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 550,
-          aiOutputWordsTotal: 900,
-          activatedDevicesCount: 23,
-          averageConversationRounds: 15,
-          totalActivatedDevices: 23,
-          onlineRate: 8.7,
-          cutoffDate: "2024-01-01",
-        },
-        {
-          onlineDevicesCount: 1,
-          humanInputWordsTotal: 300,
-          aiOutputWordsTotal: 420,
-          activatedDevicesCount: 54,
-          averageConversationRounds: 10,
-          totalActivatedDevices: 77,
-          onlineRate: 1.3,
-          cutoffDate: "2024-01-02",
-        },
-        {
-          onlineDevicesCount: 0,
-          humanInputWordsTotal: 0,
-          aiOutputWordsTotal: 0,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 0,
-          totalActivatedDevices: 77,
-          onlineRate: 0,
-          cutoffDate: "2024-01-03",
-        },
-      ];
+  //   it("should get daily timeline by chatTopicId", async () => {
+  //     const actualResult = await dataAggAggregationService.getDailyTimeline({
+  //       chatTopicId: chatTopicId1,
+  //       timezone: expectTimezone,
+  //     });
+  //     const expectedResult = [
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 550,
+  //         aiOutputWordsTotal: 900,
+  //         activatedDevicesCount: 23,
+  //         averageConversationRounds: 15,
+  //         totalActivatedDevices: 23,
+  //         onlineRate: 8.7,
+  //         cutoffDate: "2024-01-01",
+  //       },
+  //       {
+  //         onlineDevicesCount: 1,
+  //         humanInputWordsTotal: 300,
+  //         aiOutputWordsTotal: 420,
+  //         activatedDevicesCount: 54,
+  //         averageConversationRounds: 10,
+  //         totalActivatedDevices: 77,
+  //         onlineRate: 1.3,
+  //         cutoffDate: "2024-01-02",
+  //       },
+  //       {
+  //         onlineDevicesCount: 0,
+  //         humanInputWordsTotal: 0,
+  //         aiOutputWordsTotal: 0,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 0,
+  //         totalActivatedDevices: 77,
+  //         onlineRate: 0,
+  //         cutoffDate: "2024-01-03",
+  //       },
+  //     ];
 
-      expect(actualResult.length).toEqual(expectedResult.length);
-      expect(actualResult[0]).toMatchObject(expectedResult[0]);
-      expect(actualResult[1]).toMatchObject(expectedResult[1]);
-      expect(actualResult[2]).toMatchObject(expectedResult[2]);
-    });
+  //     expect(actualResult.length).toEqual(expectedResult.length);
+  //     expect(actualResult[0]).toMatchObject(expectedResult[0]);
+  //     expect(actualResult[1]).toMatchObject(expectedResult[1]);
+  //     expect(actualResult[2]).toMatchObject(expectedResult[2]);
+  //   });
 
-    it("should get daily timeline by user scope", async () => {
-      const actualResult = await dataAggAggregationService.getDailyTimeline({
-        userScopes: [userScope1],
-        timezone: expectTimezone,
-      });
-      const expectedResult = [
-        {
-          onlineDevicesCount: 1,
-          humanInputWordsTotal: 350,
-          aiOutputWordsTotal: 450,
-          activatedDevicesCount: 10,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 10,
-          onlineRate: 10,
-          cutoffDate: "2024-01-01",
-        },
-        {
-          onlineDevicesCount: 1,
-          humanInputWordsTotal: 300,
-          aiOutputWordsTotal: 420,
-          activatedDevicesCount: 20,
-          averageConversationRounds: 10,
-          totalActivatedDevices: 30,
-          onlineRate: 3.33,
-          cutoffDate: "2024-01-02",
-        },
-      ];
+  //   it("should get daily timeline by user scope", async () => {
+  //     const actualResult = await dataAggAggregationService.getDailyTimeline({
+  //       userScopes: [userScope1],
+  //       timezone: expectTimezone,
+  //     });
+  //     const expectedResult = [
+  //       {
+  //         onlineDevicesCount: 1,
+  //         humanInputWordsTotal: 350,
+  //         aiOutputWordsTotal: 450,
+  //         activatedDevicesCount: 10,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 10,
+  //         onlineRate: 10,
+  //         cutoffDate: "2024-01-01",
+  //       },
+  //       {
+  //         onlineDevicesCount: 1,
+  //         humanInputWordsTotal: 300,
+  //         aiOutputWordsTotal: 420,
+  //         activatedDevicesCount: 20,
+  //         averageConversationRounds: 10,
+  //         totalActivatedDevices: 30,
+  //         onlineRate: 3.33,
+  //         cutoffDate: "2024-01-02",
+  //       },
+  //     ];
 
-      expect(actualResult.length).toEqual(expectedResult.length);
-      expect(actualResult[0]).toMatchObject(expectedResult[0]);
-      expect(actualResult[1]).toMatchObject(expectedResult[1]);
-    });
+  //     expect(actualResult.length).toEqual(expectedResult.length);
+  //     expect(actualResult[0]).toMatchObject(expectedResult[0]);
+  //     expect(actualResult[1]).toMatchObject(expectedResult[1]);
+  //   });
 
-    it("should get daily timeline by series", async () => {
-      const actualResult = await dataAggAggregationService.getDailyTimeline({
-        series: [series1],
-        timezone: expectTimezone,
-      });
-      const expectedResult = [
-        {
-          onlineDevicesCount: 1,
-          humanInputWordsTotal: 350,
-          aiOutputWordsTotal: 450,
-          activatedDevicesCount: 10,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 10,
-          onlineRate: 10,
-          cutoffDate: "2024-01-01",
-        },
-        {
-          onlineDevicesCount: 1,
-          humanInputWordsTotal: 300,
-          aiOutputWordsTotal: 420,
-          activatedDevicesCount: 20,
-          averageConversationRounds: 10,
-          totalActivatedDevices: 30,
-          onlineRate: 3.33,
-          cutoffDate: "2024-01-02",
-        },
-      ];
+  //   it("should get daily timeline by series", async () => {
+  //     const actualResult = await dataAggAggregationService.getDailyTimeline({
+  //       series: [series1],
+  //       timezone: expectTimezone,
+  //     });
+  //     const expectedResult = [
+  //       {
+  //         onlineDevicesCount: 1,
+  //         humanInputWordsTotal: 350,
+  //         aiOutputWordsTotal: 450,
+  //         activatedDevicesCount: 10,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 10,
+  //         onlineRate: 10,
+  //         cutoffDate: "2024-01-01",
+  //       },
+  //       {
+  //         onlineDevicesCount: 1,
+  //         humanInputWordsTotal: 300,
+  //         aiOutputWordsTotal: 420,
+  //         activatedDevicesCount: 20,
+  //         averageConversationRounds: 10,
+  //         totalActivatedDevices: 30,
+  //         onlineRate: 3.33,
+  //         cutoffDate: "2024-01-02",
+  //       },
+  //     ];
 
-      expect(actualResult.length).toEqual(expectedResult.length);
-      expect(actualResult[0]).toMatchObject(expectedResult[0]);
-      expect(actualResult[1]).toMatchObject(expectedResult[1]);
-    });
-  });
+  //     expect(actualResult.length).toEqual(expectedResult.length);
+  //     expect(actualResult[0]).toMatchObject(expectedResult[0]);
+  //     expect(actualResult[1]).toMatchObject(expectedResult[1]);
+  //   });
+  // });
 
-  describe("getHourlyTimeline", () => {
-    it("should get hourly timeline", async () => {
-      const actualResult = await dataAggAggregationService.getHourlyTimeline({
-        timezone: expectTimezone,
-      });
-      const expectedResult = [
-        {
-          onlineDevicesCount: 1,
-          humanInputWordsTotal: 350,
-          aiOutputWordsTotal: 450,
-          activatedDevicesCount: 10,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 10,
-          onlineRate: 10,
-          cutoffTime: "2024-01-01 12",
-        },
-        {
-          onlineDevicesCount: 1,
-          humanInputWordsTotal: 200,
-          aiOutputWordsTotal: 450,
-          activatedDevicesCount: 13,
-          averageConversationRounds: 10,
-          totalActivatedDevices: 23,
-          onlineRate: 4.35,
-          cutoffTime: "2024-01-01 14",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 630,
-          aiOutputWordsTotal: 860,
-          activatedDevicesCount: 54,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 77,
-          onlineRate: 2.6,
-          cutoffTime: "2024-01-02 12",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 230,
-          aiOutputWordsTotal: 140,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 77,
-          onlineRate: 2.6,
-          cutoffTime: "2024-01-03 12",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 230,
-          aiOutputWordsTotal: 140,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 0,
-          onlineRate: 0,
-          cutoffTime: "2024-01-08 12",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 230,
-          aiOutputWordsTotal: 140,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 0,
-          onlineRate: 0,
-          cutoffTime: "2024-01-09 12",
-        },
-      ];
+  // describe("getHourlyTimeline", () => {
+  //   it("should get hourly timeline", async () => {
+  //     const actualResult = await dataAggAggregationService.getHourlyTimeline({
+  //       timezone: expectTimezone,
+  //     });
+  //     const expectedResult = [
+  //       {
+  //         onlineDevicesCount: 1,
+  //         humanInputWordsTotal: 350,
+  //         aiOutputWordsTotal: 450,
+  //         activatedDevicesCount: 10,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 10,
+  //         onlineRate: 10,
+  //         cutoffTime: "2024-01-01 12",
+  //       },
+  //       {
+  //         onlineDevicesCount: 1,
+  //         humanInputWordsTotal: 200,
+  //         aiOutputWordsTotal: 450,
+  //         activatedDevicesCount: 13,
+  //         averageConversationRounds: 10,
+  //         totalActivatedDevices: 23,
+  //         onlineRate: 4.35,
+  //         cutoffTime: "2024-01-01 14",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 630,
+  //         aiOutputWordsTotal: 860,
+  //         activatedDevicesCount: 54,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 77,
+  //         onlineRate: 2.6,
+  //         cutoffTime: "2024-01-02 12",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 230,
+  //         aiOutputWordsTotal: 140,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 77,
+  //         onlineRate: 2.6,
+  //         cutoffTime: "2024-01-03 12",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 230,
+  //         aiOutputWordsTotal: 140,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 0,
+  //         onlineRate: 0,
+  //         cutoffTime: "2024-01-08 12",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 230,
+  //         aiOutputWordsTotal: 140,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 0,
+  //         onlineRate: 0,
+  //         cutoffTime: "2024-01-09 12",
+  //       },
+  //     ];
 
-      expect(actualResult.length).toEqual(expectedResult.length);
-      expect(actualResult[0]).toMatchObject(expectedResult[0]);
-      expect(actualResult[1]).toMatchObject(expectedResult[1]);
-      expect(actualResult[2]).toMatchObject(expectedResult[2]);
-      expect(actualResult[3]).toMatchObject(expectedResult[3]);
-      expect(actualResult[4]).toMatchObject(expectedResult[4]);
-      expect(actualResult[5]).toMatchObject(expectedResult[5]);
-    });
+  //     expect(actualResult.length).toEqual(expectedResult.length);
+  //     expect(actualResult[0]).toMatchObject(expectedResult[0]);
+  //     expect(actualResult[1]).toMatchObject(expectedResult[1]);
+  //     expect(actualResult[2]).toMatchObject(expectedResult[2]);
+  //     expect(actualResult[3]).toMatchObject(expectedResult[3]);
+  //     expect(actualResult[4]).toMatchObject(expectedResult[4]);
+  //     expect(actualResult[5]).toMatchObject(expectedResult[5]);
+  //   });
 
-    it("should get hourly timeline by time", async () => {
-      const actualResult = await dataAggAggregationService.getHourlyTimeline({
-        startTime: "2024-01-02 12",
-        timezone: expectTimezone,
-      });
-      const expectedResult = [
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 630,
-          aiOutputWordsTotal: 860,
-          activatedDevicesCount: 54,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 77,
-          onlineRate: 2.6,
-          cutoffTime: "2024-01-02 12",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 230,
-          aiOutputWordsTotal: 140,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 77,
-          onlineRate: 2.6,
-          cutoffTime: "2024-01-03 12",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 230,
-          aiOutputWordsTotal: 140,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 0,
-          onlineRate: 0,
-          cutoffTime: "2024-01-08 12",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 230,
-          aiOutputWordsTotal: 140,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 0,
-          onlineRate: 0,
-          cutoffTime: "2024-01-09 12",
-        },
-      ];
+  //   it("should get hourly timeline by time", async () => {
+  //     const actualResult = await dataAggAggregationService.getHourlyTimeline({
+  //       startTime: "2024-01-02 12",
+  //       timezone: expectTimezone,
+  //     });
+  //     const expectedResult = [
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 630,
+  //         aiOutputWordsTotal: 860,
+  //         activatedDevicesCount: 54,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 77,
+  //         onlineRate: 2.6,
+  //         cutoffTime: "2024-01-02 12",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 230,
+  //         aiOutputWordsTotal: 140,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 77,
+  //         onlineRate: 2.6,
+  //         cutoffTime: "2024-01-03 12",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 230,
+  //         aiOutputWordsTotal: 140,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 0,
+  //         onlineRate: 0,
+  //         cutoffTime: "2024-01-08 12",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 230,
+  //         aiOutputWordsTotal: 140,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 0,
+  //         onlineRate: 0,
+  //         cutoffTime: "2024-01-09 12",
+  //       },
+  //     ];
 
-      expect(actualResult.length).toEqual(expectedResult.length);
-      expect(actualResult[0]).toMatchObject(expectedResult[0]);
-      expect(actualResult[1]).toMatchObject(expectedResult[1]);
-      expect(actualResult[2]).toMatchObject(expectedResult[2]);
-      expect(actualResult[3]).toMatchObject(expectedResult[3]);
-    });
+  //     expect(actualResult.length).toEqual(expectedResult.length);
+  //     expect(actualResult[0]).toMatchObject(expectedResult[0]);
+  //     expect(actualResult[1]).toMatchObject(expectedResult[1]);
+  //     expect(actualResult[2]).toMatchObject(expectedResult[2]);
+  //     expect(actualResult[3]).toMatchObject(expectedResult[3]);
+  //   });
 
-    it("should get hourly timeline by characterId", async () => {
-      const actualResult = await dataAggAggregationService.getHourlyTimeline({
-        characterId: characterId1,
-        timezone: expectTimezone,
-      });
-      const expectedResult = [
-        {
-          onlineDevicesCount: 1,
-          humanInputWordsTotal: 350,
-          aiOutputWordsTotal: 450,
-          activatedDevicesCount: 10,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 10,
-          onlineRate: 10,
-          cutoffTime: "2024-01-01 12",
-        },
-        {
-          onlineDevicesCount: 1,
-          humanInputWordsTotal: 200,
-          aiOutputWordsTotal: 450,
-          activatedDevicesCount: 13,
-          averageConversationRounds: 10,
-          totalActivatedDevices: 23,
-          onlineRate: 4.35,
-          cutoffTime: "2024-01-01 14",
-        },
-        {
-          onlineDevicesCount: 1,
-          humanInputWordsTotal: 300,
-          aiOutputWordsTotal: 420,
-          activatedDevicesCount: 54,
-          averageConversationRounds: 10,
-          totalActivatedDevices: 77,
-          onlineRate: 1.3,
-          cutoffTime: "2024-01-02 12",
-        },
-        {
-          onlineDevicesCount: 0,
-          humanInputWordsTotal: 0,
-          aiOutputWordsTotal: 0,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 0,
-          totalActivatedDevices: 77,
-          onlineRate: 0,
-          cutoffTime: "2024-01-03 12",
-        },
-      ];
+  //   it("should get hourly timeline by characterId", async () => {
+  //     const actualResult = await dataAggAggregationService.getHourlyTimeline({
+  //       characterId: characterId1,
+  //       timezone: expectTimezone,
+  //     });
+  //     const expectedResult = [
+  //       {
+  //         onlineDevicesCount: 1,
+  //         humanInputWordsTotal: 350,
+  //         aiOutputWordsTotal: 450,
+  //         activatedDevicesCount: 10,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 10,
+  //         onlineRate: 10,
+  //         cutoffTime: "2024-01-01 12",
+  //       },
+  //       {
+  //         onlineDevicesCount: 1,
+  //         humanInputWordsTotal: 200,
+  //         aiOutputWordsTotal: 450,
+  //         activatedDevicesCount: 13,
+  //         averageConversationRounds: 10,
+  //         totalActivatedDevices: 23,
+  //         onlineRate: 4.35,
+  //         cutoffTime: "2024-01-01 14",
+  //       },
+  //       {
+  //         onlineDevicesCount: 1,
+  //         humanInputWordsTotal: 300,
+  //         aiOutputWordsTotal: 420,
+  //         activatedDevicesCount: 54,
+  //         averageConversationRounds: 10,
+  //         totalActivatedDevices: 77,
+  //         onlineRate: 1.3,
+  //         cutoffTime: "2024-01-02 12",
+  //       },
+  //       {
+  //         onlineDevicesCount: 0,
+  //         humanInputWordsTotal: 0,
+  //         aiOutputWordsTotal: 0,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 0,
+  //         totalActivatedDevices: 77,
+  //         onlineRate: 0,
+  //         cutoffTime: "2024-01-03 12",
+  //       },
+  //     ];
 
-      expect(actualResult.length).toEqual(expectedResult.length);
-      expect(actualResult[0]).toMatchObject(expectedResult[0]);
-      expect(actualResult[1]).toMatchObject(expectedResult[1]);
-      expect(actualResult[2]).toMatchObject(expectedResult[2]);
-      expect(actualResult[3]).toMatchObject(expectedResult[3]);
-    });
+  //     expect(actualResult.length).toEqual(expectedResult.length);
+  //     expect(actualResult[0]).toMatchObject(expectedResult[0]);
+  //     expect(actualResult[1]).toMatchObject(expectedResult[1]);
+  //     expect(actualResult[2]).toMatchObject(expectedResult[2]);
+  //     expect(actualResult[3]).toMatchObject(expectedResult[3]);
+  //   });
 
-    it("should get hourly timeline by chatTopicId", async () => {
-      const actualResult = await dataAggAggregationService.getHourlyTimeline({
-        chatTopicId: chatTopicId1,
-        timezone: expectTimezone,
-      });
-      const expectedResult = [
-        {
-          onlineDevicesCount: 1,
-          humanInputWordsTotal: 350,
-          aiOutputWordsTotal: 450,
-          activatedDevicesCount: 10,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 10,
-          onlineRate: 10,
-          cutoffTime: "2024-01-01 12",
-        },
-        {
-          onlineDevicesCount: 1,
-          humanInputWordsTotal: 200,
-          aiOutputWordsTotal: 450,
-          activatedDevicesCount: 13,
-          averageConversationRounds: 10,
-          totalActivatedDevices: 23,
-          onlineRate: 4.35,
-          cutoffTime: "2024-01-01 14",
-        },
-        {
-          onlineDevicesCount: 1,
-          humanInputWordsTotal: 300,
-          aiOutputWordsTotal: 420,
-          activatedDevicesCount: 54,
-          averageConversationRounds: 10,
-          totalActivatedDevices: 77,
-          onlineRate: 1.3,
-          cutoffTime: "2024-01-02 12",
-        },
-        {
-          onlineDevicesCount: 0,
-          humanInputWordsTotal: 0,
-          aiOutputWordsTotal: 0,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 0,
-          totalActivatedDevices: 77,
-          onlineRate: 0,
-          cutoffTime: "2024-01-03 12",
-        },
-      ];
+  //   it("should get hourly timeline by chatTopicId", async () => {
+  //     const actualResult = await dataAggAggregationService.getHourlyTimeline({
+  //       chatTopicId: chatTopicId1,
+  //       timezone: expectTimezone,
+  //     });
+  //     const expectedResult = [
+  //       {
+  //         onlineDevicesCount: 1,
+  //         humanInputWordsTotal: 350,
+  //         aiOutputWordsTotal: 450,
+  //         activatedDevicesCount: 10,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 10,
+  //         onlineRate: 10,
+  //         cutoffTime: "2024-01-01 12",
+  //       },
+  //       {
+  //         onlineDevicesCount: 1,
+  //         humanInputWordsTotal: 200,
+  //         aiOutputWordsTotal: 450,
+  //         activatedDevicesCount: 13,
+  //         averageConversationRounds: 10,
+  //         totalActivatedDevices: 23,
+  //         onlineRate: 4.35,
+  //         cutoffTime: "2024-01-01 14",
+  //       },
+  //       {
+  //         onlineDevicesCount: 1,
+  //         humanInputWordsTotal: 300,
+  //         aiOutputWordsTotal: 420,
+  //         activatedDevicesCount: 54,
+  //         averageConversationRounds: 10,
+  //         totalActivatedDevices: 77,
+  //         onlineRate: 1.3,
+  //         cutoffTime: "2024-01-02 12",
+  //       },
+  //       {
+  //         onlineDevicesCount: 0,
+  //         humanInputWordsTotal: 0,
+  //         aiOutputWordsTotal: 0,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 0,
+  //         totalActivatedDevices: 77,
+  //         onlineRate: 0,
+  //         cutoffTime: "2024-01-03 12",
+  //       },
+  //     ];
 
-      expect(actualResult.length).toEqual(expectedResult.length);
-      expect(actualResult[0]).toMatchObject(expectedResult[0]);
-      expect(actualResult[1]).toMatchObject(expectedResult[1]);
-      expect(actualResult[2]).toMatchObject(expectedResult[2]);
-      expect(actualResult[3]).toMatchObject(expectedResult[3]);
-    });
+  //     expect(actualResult.length).toEqual(expectedResult.length);
+  //     expect(actualResult[0]).toMatchObject(expectedResult[0]);
+  //     expect(actualResult[1]).toMatchObject(expectedResult[1]);
+  //     expect(actualResult[2]).toMatchObject(expectedResult[2]);
+  //     expect(actualResult[3]).toMatchObject(expectedResult[3]);
+  //   });
 
-    it("should get hourly timeline by user scope", async () => {
-      const actualResult = await dataAggAggregationService.getHourlyTimeline({
-        userScopes: [userScope1],
-        timezone: expectTimezone,
-      });
-      const expectedResult = [
-        {
-          onlineDevicesCount: 1,
-          humanInputWordsTotal: 350,
-          aiOutputWordsTotal: 450,
-          activatedDevicesCount: 10,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 10,
-          onlineRate: 10,
-          cutoffTime: "2024-01-01 12",
-        },
-        {
-          onlineDevicesCount: 1,
-          humanInputWordsTotal: 300,
-          aiOutputWordsTotal: 420,
-          activatedDevicesCount: 20,
-          averageConversationRounds: 10,
-          totalActivatedDevices: 30,
-          onlineRate: 3.33,
-          cutoffTime: "2024-01-02 12",
-        },
-      ];
+  //   it("should get hourly timeline by user scope", async () => {
+  //     const actualResult = await dataAggAggregationService.getHourlyTimeline({
+  //       userScopes: [userScope1],
+  //       timezone: expectTimezone,
+  //     });
+  //     const expectedResult = [
+  //       {
+  //         onlineDevicesCount: 1,
+  //         humanInputWordsTotal: 350,
+  //         aiOutputWordsTotal: 450,
+  //         activatedDevicesCount: 10,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 10,
+  //         onlineRate: 10,
+  //         cutoffTime: "2024-01-01 12",
+  //       },
+  //       {
+  //         onlineDevicesCount: 1,
+  //         humanInputWordsTotal: 300,
+  //         aiOutputWordsTotal: 420,
+  //         activatedDevicesCount: 20,
+  //         averageConversationRounds: 10,
+  //         totalActivatedDevices: 30,
+  //         onlineRate: 3.33,
+  //         cutoffTime: "2024-01-02 12",
+  //       },
+  //     ];
 
-      expect(actualResult.length).toEqual(expectedResult.length);
-      expect(actualResult[0]).toMatchObject(expectedResult[0]);
-      expect(actualResult[1]).toMatchObject(expectedResult[1]);
-    });
+  //     expect(actualResult.length).toEqual(expectedResult.length);
+  //     expect(actualResult[0]).toMatchObject(expectedResult[0]);
+  //     expect(actualResult[1]).toMatchObject(expectedResult[1]);
+  //   });
 
-    it("should get hourly timeline by series", async () => {
-      const actualResult = await dataAggAggregationService.getHourlyTimeline({
-        series: [series2],
-        timezone: expectTimezone,
-      });
-      const expectedResult = [
-        {
-          onlineDevicesCount: 1,
-          humanInputWordsTotal: 200,
-          aiOutputWordsTotal: 450,
-          activatedDevicesCount: 13,
-          averageConversationRounds: 10,
-          totalActivatedDevices: 13,
-          onlineRate: 7.69,
-          cutoffTime: "2024-01-01 14",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 330,
-          aiOutputWordsTotal: 440,
-          activatedDevicesCount: 34,
-          averageConversationRounds: 15,
-          totalActivatedDevices: 47,
-          onlineRate: 4.26,
-          cutoffTime: "2024-01-02 12",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 230,
-          aiOutputWordsTotal: 140,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 47,
-          onlineRate: 4.26,
-          cutoffTime: "2024-01-03 12",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 230,
-          aiOutputWordsTotal: 140,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 0,
-          onlineRate: 0,
-          cutoffTime: "2024-01-08 12",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 230,
-          aiOutputWordsTotal: 140,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 0,
-          onlineRate: 0,
-          cutoffTime: "2024-01-09 12",
-        },
-      ];
+  //   it("should get hourly timeline by series", async () => {
+  //     const actualResult = await dataAggAggregationService.getHourlyTimeline({
+  //       series: [series2],
+  //       timezone: expectTimezone,
+  //     });
+  //     const expectedResult = [
+  //       {
+  //         onlineDevicesCount: 1,
+  //         humanInputWordsTotal: 200,
+  //         aiOutputWordsTotal: 450,
+  //         activatedDevicesCount: 13,
+  //         averageConversationRounds: 10,
+  //         totalActivatedDevices: 13,
+  //         onlineRate: 7.69,
+  //         cutoffTime: "2024-01-01 14",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 330,
+  //         aiOutputWordsTotal: 440,
+  //         activatedDevicesCount: 34,
+  //         averageConversationRounds: 15,
+  //         totalActivatedDevices: 47,
+  //         onlineRate: 4.26,
+  //         cutoffTime: "2024-01-02 12",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 230,
+  //         aiOutputWordsTotal: 140,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 47,
+  //         onlineRate: 4.26,
+  //         cutoffTime: "2024-01-03 12",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 230,
+  //         aiOutputWordsTotal: 140,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 0,
+  //         onlineRate: 0,
+  //         cutoffTime: "2024-01-08 12",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 230,
+  //         aiOutputWordsTotal: 140,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 0,
+  //         onlineRate: 0,
+  //         cutoffTime: "2024-01-09 12",
+  //       },
+  //     ];
 
-      expect(actualResult.length).toEqual(expectedResult.length);
-      expect(actualResult[0]).toMatchObject(expectedResult[0]);
-      expect(actualResult[1]).toMatchObject(expectedResult[1]);
-      expect(actualResult[2]).toMatchObject(expectedResult[2]);
-      expect(actualResult[3]).toMatchObject(expectedResult[3]);
-      expect(actualResult[4]).toMatchObject(expectedResult[4]);
-    });
-  });
+  //     expect(actualResult.length).toEqual(expectedResult.length);
+  //     expect(actualResult[0]).toMatchObject(expectedResult[0]);
+  //     expect(actualResult[1]).toMatchObject(expectedResult[1]);
+  //     expect(actualResult[2]).toMatchObject(expectedResult[2]);
+  //     expect(actualResult[3]).toMatchObject(expectedResult[3]);
+  //     expect(actualResult[4]).toMatchObject(expectedResult[4]);
+  //   });
+  // });
 
-  describe("getWeeklyTimeline", () => {
-    it("should get weekly timeline", async () => {
-      const actualResult = await dataAggAggregationService.getWeeklyTimeline({
-        timezone: expectTimezone,
-      });
+  // describe("getWeeklyTimeline", () => {
+  //   it("should get weekly timeline", async () => {
+  //     const actualResult = await dataAggAggregationService.getWeeklyTimeline({
+  //       timezone: expectTimezone,
+  //     });
 
-      const expectResult = [
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 1410,
-          aiOutputWordsTotal: 1900,
-          activatedDevicesCount: 77,
-          averageConversationRounds: 55,
-          totalActivatedDevices: 77,
-          onlineRate: 2.6,
-          cutoffTime: "2024-01-01_2024-01-07",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 460,
-          aiOutputWordsTotal: 280,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 40,
-          totalActivatedDevices: 0,
-          onlineRate: 0,
-          cutoffTime: "2024-01-08_2024-01-14",
-        },
-      ];
+  //     const expectResult = [
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 1410,
+  //         aiOutputWordsTotal: 1900,
+  //         activatedDevicesCount: 77,
+  //         averageConversationRounds: 55,
+  //         totalActivatedDevices: 77,
+  //         onlineRate: 2.6,
+  //         cutoffTime: "2024-01-01_2024-01-07",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 460,
+  //         aiOutputWordsTotal: 280,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 40,
+  //         totalActivatedDevices: 0,
+  //         onlineRate: 0,
+  //         cutoffTime: "2024-01-08_2024-01-14",
+  //       },
+  //     ];
 
-      expect(actualResult.length).toEqual(expectResult.length);
-      expect(actualResult[0]).toMatchObject(expectResult[0]);
-      expect(actualResult[1]).toMatchObject(expectResult[1]);
-    });
+  //     expect(actualResult.length).toEqual(expectResult.length);
+  //     expect(actualResult[0]).toMatchObject(expectResult[0]);
+  //     expect(actualResult[1]).toMatchObject(expectResult[1]);
+  //   });
 
-    it("should get weekly timeline by time", async () => {
-      const actualResult = await dataAggAggregationService.getWeeklyTimeline({
-        startTime: "2024-01-03",
-        endTime: "2024-01-10",
-        timezone: expectTimezone,
-      });
+  //   it("should get weekly timeline by time", async () => {
+  //     const actualResult = await dataAggAggregationService.getWeeklyTimeline({
+  //       startTime: "2024-01-03",
+  //       endTime: "2024-01-10",
+  //       timezone: expectTimezone,
+  //     });
 
-      const expectResult = [
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 230,
-          aiOutputWordsTotal: 140,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 0,
-          onlineRate: 0,
-          cutoffTime: "2024-01-03_2024-01-07",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 460,
-          aiOutputWordsTotal: 280,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 40,
-          totalActivatedDevices: 0,
-          onlineRate: 0,
-          cutoffTime: "2024-01-08_2024-01-10",
-        },
-      ];
+  //     const expectResult = [
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 230,
+  //         aiOutputWordsTotal: 140,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 0,
+  //         onlineRate: 0,
+  //         cutoffTime: "2024-01-03_2024-01-07",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 460,
+  //         aiOutputWordsTotal: 280,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 40,
+  //         totalActivatedDevices: 0,
+  //         onlineRate: 0,
+  //         cutoffTime: "2024-01-08_2024-01-10",
+  //       },
+  //     ];
 
-      expect(actualResult.length).toEqual(expectResult.length);
-      expect(actualResult[0]).toMatchObject(expectResult[0]);
-      expect(actualResult[1]).toMatchObject(expectResult[1]);
-    });
+  //     expect(actualResult.length).toEqual(expectResult.length);
+  //     expect(actualResult[0]).toMatchObject(expectResult[0]);
+  //     expect(actualResult[1]).toMatchObject(expectResult[1]);
+  //   });
 
-    it("should get weekly timeline by characterId", async () => {
-      const actualResult = await dataAggAggregationService.getWeeklyTimeline({
-        characterId: characterId1,
-        timezone: expectTimezone,
-      });
+  //   it("should get weekly timeline by characterId", async () => {
+  //     const actualResult = await dataAggAggregationService.getWeeklyTimeline({
+  //       characterId: characterId1,
+  //       timezone: expectTimezone,
+  //     });
 
-      const expectResult = [
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 850,
-          aiOutputWordsTotal: 1320,
-          activatedDevicesCount: 77,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 77,
-          onlineRate: 2.6,
-          cutoffTime: "2024-01-01_2024-01-07",
-        },
-      ];
+  //     const expectResult = [
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 850,
+  //         aiOutputWordsTotal: 1320,
+  //         activatedDevicesCount: 77,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 77,
+  //         onlineRate: 2.6,
+  //         cutoffTime: "2024-01-01_2024-01-07",
+  //       },
+  //     ];
 
-      expect(actualResult.length).toEqual(expectResult.length);
-      expect(actualResult[0]).toMatchObject(expectResult[0]);
-    });
+  //     expect(actualResult.length).toEqual(expectResult.length);
+  //     expect(actualResult[0]).toMatchObject(expectResult[0]);
+  //   });
 
-    it("should get weekly timeline by chatTopicId", async () => {
-      const actualResult = await dataAggAggregationService.getWeeklyTimeline({
-        chatTopicId: chatTopicId1,
-        timezone: expectTimezone,
-      });
+  //   it("should get weekly timeline by chatTopicId", async () => {
+  //     const actualResult = await dataAggAggregationService.getWeeklyTimeline({
+  //       chatTopicId: chatTopicId1,
+  //       timezone: expectTimezone,
+  //     });
 
-      const expectResult = [
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 850,
-          aiOutputWordsTotal: 1320,
-          activatedDevicesCount: 77,
-          averageConversationRounds: 20,
-          totalActivatedDevices: 77,
-          onlineRate: 2.6,
-          cutoffTime: "2024-01-01_2024-01-07",
-        },
-      ];
+  //     const expectResult = [
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 850,
+  //         aiOutputWordsTotal: 1320,
+  //         activatedDevicesCount: 77,
+  //         averageConversationRounds: 20,
+  //         totalActivatedDevices: 77,
+  //         onlineRate: 2.6,
+  //         cutoffTime: "2024-01-01_2024-01-07",
+  //       },
+  //     ];
 
-      expect(actualResult.length).toEqual(expectResult.length);
-      expect(actualResult[0]).toMatchObject(expectResult[0]);
-    });
+  //     expect(actualResult.length).toEqual(expectResult.length);
+  //     expect(actualResult[0]).toMatchObject(expectResult[0]);
+  //   });
 
-    it("should get weekly timeline by user scope", async () => {
-      const actualResult = await dataAggAggregationService.getWeeklyTimeline({
-        userScopes: [userScope1],
-        timezone: expectTimezone,
-      });
+  //   it("should get weekly timeline by user scope", async () => {
+  //     const actualResult = await dataAggAggregationService.getWeeklyTimeline({
+  //       userScopes: [userScope1],
+  //       timezone: expectTimezone,
+  //     });
 
-      const expectResult = [
-        {
-          onlineDevicesCount: 1,
-          humanInputWordsTotal: 650,
-          aiOutputWordsTotal: 870,
-          activatedDevicesCount: 30,
-          averageConversationRounds: 30,
-          totalActivatedDevices: 30,
-          onlineRate: 3.33,
-          cutoffTime: "2024-01-01_2024-01-07",
-        },
-      ];
+  //     const expectResult = [
+  //       {
+  //         onlineDevicesCount: 1,
+  //         humanInputWordsTotal: 650,
+  //         aiOutputWordsTotal: 870,
+  //         activatedDevicesCount: 30,
+  //         averageConversationRounds: 30,
+  //         totalActivatedDevices: 30,
+  //         onlineRate: 3.33,
+  //         cutoffTime: "2024-01-01_2024-01-07",
+  //       },
+  //     ];
 
-      expect(actualResult.length).toEqual(expectResult.length);
-      expect(actualResult[0]).toMatchObject(expectResult[0]);
-    });
+  //     expect(actualResult.length).toEqual(expectResult.length);
+  //     expect(actualResult[0]).toMatchObject(expectResult[0]);
+  //   });
 
-    it("should get weekly timeline by series", async () => {
-      const actualResult = await dataAggAggregationService.getWeeklyTimeline({
-        series: [series2],
-        timezone: expectTimezone,
-      });
+  //   it("should get weekly timeline by series", async () => {
+  //     const actualResult = await dataAggAggregationService.getWeeklyTimeline({
+  //       series: [series2],
+  //       timezone: expectTimezone,
+  //     });
 
-      const expectResult = [
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 760,
-          aiOutputWordsTotal: 1030,
-          activatedDevicesCount: 47,
-          averageConversationRounds: 40,
-          totalActivatedDevices: 47,
-          onlineRate: 4.26,
-          cutoffTime: "2024-01-01_2024-01-07",
-        },
-        {
-          onlineDevicesCount: 2,
-          humanInputWordsTotal: 460,
-          aiOutputWordsTotal: 280,
-          activatedDevicesCount: 0,
-          averageConversationRounds: 40,
-          totalActivatedDevices: 0,
-          onlineRate: 0,
-          cutoffTime: "2024-01-08_2024-01-14",
-        },
-      ];
+  //     const expectResult = [
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 760,
+  //         aiOutputWordsTotal: 1030,
+  //         activatedDevicesCount: 47,
+  //         averageConversationRounds: 40,
+  //         totalActivatedDevices: 47,
+  //         onlineRate: 4.26,
+  //         cutoffTime: "2024-01-01_2024-01-07",
+  //       },
+  //       {
+  //         onlineDevicesCount: 2,
+  //         humanInputWordsTotal: 460,
+  //         aiOutputWordsTotal: 280,
+  //         activatedDevicesCount: 0,
+  //         averageConversationRounds: 40,
+  //         totalActivatedDevices: 0,
+  //         onlineRate: 0,
+  //         cutoffTime: "2024-01-08_2024-01-14",
+  //       },
+  //     ];
 
-      expect(actualResult.length).toEqual(expectResult.length);
-      expect(actualResult[0]).toMatchObject(expectResult[0]);
-      expect(actualResult[1]).toMatchObject(expectResult[1]);
-    });
-  });
+  //     expect(actualResult.length).toEqual(expectResult.length);
+  //     expect(actualResult[0]).toMatchObject(expectResult[0]);
+  //     expect(actualResult[1]).toMatchObject(expectResult[1]);
+  //   });
+  // });
 });

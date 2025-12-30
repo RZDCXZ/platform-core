@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/haivivi/palapp/actions/workflows/ci.yml/badge.svg)](https://github.com/haivivi/palapp/actions/workflows/ci.yml)
 
-Haivivi palapp相关服务
+Haivivi palapp 相关服务
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
