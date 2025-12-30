@@ -44,7 +44,9 @@ export const useStoreColumns = () => {
     };
     try {
       const response = await updateStoreById(id, transformedData);
-      if (!response.success) {
+      if (response.success) {
+        toaster.success("店铺管理列表更新成功");
+      } else {
         toaster.error(response.message || "店铺管理列表更新失败");
       }
     } catch {
