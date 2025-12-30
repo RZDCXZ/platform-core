@@ -1,11 +1,22 @@
+"use client";
+
 import { createColumnHelper } from "@tanstack/react-table";
-import { useState } from "react";
+import { Trash2 } from "lucide-react";
+import { useCallback, useState } from "react";
 
-import { EditableCellInput, UpdateFieldDto } from "@/components/data-table";
+import {
+  EditableCellInput,
+  TableActions,
+  type TableAction,
+  UpdateFieldDto,
+} from "@/components/data-table";
+import { useConfirmDialog } from "@/components/dialog";
 import { DeviceSeries } from "@/features/device-series";
+import { usePermission } from "@/hooks/use-permission";
 import { useToast } from "@/hooks/use-toast";
+import { permissions } from "@/lib/route";
 
-import { updateDeviceSeriesAction } from "./action";
+import { deleteDeviceSeriesAction, updateDeviceSeriesAction } from "./action";
 import { editDeviceSeriesSchema } from "./schema";
 import { useDeviceSeries } from "./use-device-series";
 
@@ -14,6 +25,10 @@ const columnHelper = createColumnHelper<DeviceSeries>();
 export const useDeviceSeriesColumns = () => {
   const { deviceSeries } = useDeviceSeries();
   const toaster = useToast();
+  const { confirm } = useConfirmDialog();
+  const { hasPermission: canDelete } = usePermission({
+    requiredPermissions: [permissions.dcpam.deviceSeries.delete],
+  });
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   const handleUpdate = async ({
@@ -55,6 +70,32 @@ export const useDeviceSeriesColumns = () => {
       toaster.error("更新失败，请重试");
     }
   };
+
+  const handleDelete = useCallback(
+    async (deviceSerie: DeviceSeries) => {
+      await confirm({
+        title: "确认删除",
+        description: (
+          <div>
+            您即将删除设备系列 <b>{deviceSerie.seriesName}</b>。您确定要继续吗？
+          </div>
+        ),
+        onConfirm: async () => {
+          try {
+            const response = await deleteDeviceSeriesAction(deviceSerie.id);
+            if (response.success) {
+              toaster.success("设备系列删除成功");
+            } else {
+              toaster.error(response.message || "设备系列删除失败");
+            }
+          } catch {
+            toaster.error("删除失败，请重试");
+          }
+        },
+      });
+    },
+    [confirm, toaster],
+  );
 
   return [
     // 设备系列名称
@@ -116,5 +157,30 @@ export const useDeviceSeriesColumns = () => {
         return <span className="font-mono">{id}</span>;
       },
     }),
+
+    ...(canDelete
+      ? [
+        columnHelper.display({
+          id: "actions",
+          header: "操作",
+          meta: {
+            fixed: "right",
+          },
+          cell: ({ row }) => {
+            const actions: TableAction<DeviceSeries>[] = [
+              {
+                type: "button",
+                label: "删除",
+                icon: Trash2,
+                permissions: [permissions.dcpam.deviceSeries.delete],
+                handler: handleDelete,
+                className: "text-error/70! hover:bg-error/5!",
+              },
+            ];
+            return <TableActions actions={actions} data={row.original} />;
+          },
+        }),
+      ]
+      : []),
   ];
 };

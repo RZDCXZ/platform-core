@@ -109,3 +109,15 @@ export async function createDeviceSeries(
   });
   return toDeviceSeries(res.data);
 }
+
+/**
+ * 删除设备系列
+ * @param id - ID
+ */
+export async function deleteDeviceSeries(id: string): Promise<void> {
+  await pms.deleteDeviceSeries({
+    path: {
+      searchCriteria: id,
+    },
+  });
+}

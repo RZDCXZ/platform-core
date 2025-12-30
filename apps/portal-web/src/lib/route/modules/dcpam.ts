@@ -8,6 +8,7 @@ export const dcpamPermissions = {
     view: "dcpam:deviceSeries:view",
     create: "dcpam:deviceSeries:create",
     edit: "dcpam:deviceSeries:edit",
+    delete: "dcpam:deviceSeries:delete",
   },
 };
 
@@ -29,6 +30,7 @@ export const dcpamPermissionRoles = {
     "pt:hvv.dcpam:admin",
     "pt:hvv.dcpam:editor",
   ],
+  [dcpamPermissions.deviceSeries.delete]: ["pt:hvv.dcpam:admin"],
 };
 
 export const dcpamRoutes = {

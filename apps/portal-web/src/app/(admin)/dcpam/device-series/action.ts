@@ -6,6 +6,7 @@ import { deviceSeriesErrCodes } from "@/constants";
 import {
   createDeviceSeries,
   CreateDeviceSeriesDto,
+  deleteDeviceSeries,
   updateDeviceSeries,
   UpdateDeviceSeriesDto,
 } from "@/features/device-series";
@@ -48,5 +49,21 @@ export const createDeviceSeriesAction = makeAction(
       requiredPermissions: [permissions.dcpam.deviceSeries.create],
     },
     customErrorCodes: deviceSeriesErrCodes,
+  },
+);
+
+/**
+ * 删除设备系列
+ * @param id - ID
+ */
+export const deleteDeviceSeriesAction = makeAction(
+  async (id: string) => {
+    await deleteDeviceSeries(id);
+    revalidatePath(routes.apps.dcpam.deviceSeries.index.path, "layout");
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.dcpam.deviceSeries.delete],
+    },
   },
 );

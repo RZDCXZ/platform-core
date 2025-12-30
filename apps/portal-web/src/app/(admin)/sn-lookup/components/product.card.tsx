@@ -35,7 +35,7 @@ function ProductCard({
             <DescriptionItem label="销售渠道">
               {device?.seller?.sellerName}
             </DescriptionItem>
-            <DescriptionItem label="系列/型号">
+            <DescriptionItem label="设备系列">
               {device?.series?.seriesName}
             </DescriptionItem>
             <DescriptionItem label="SKU编码">{device?.sku}</DescriptionItem>
