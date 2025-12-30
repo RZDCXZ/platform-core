@@ -1,6 +1,6 @@
 import { Prop } from "@nestjs/mongoose";
 import { ApiProperty } from "@nestjs/swagger";
-import { IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
 
 import { AlbumAssets } from "./album-assets.entity";
 import { MongoBaseDoc } from "../../common/mongo/mongo.entity";
@@ -69,4 +69,17 @@ export class AlbumBaseDoc extends MongoBaseDoc {
     required: false,
   })
   suitableAge?: string;
+
+  /**
+   * 当前专辑数量
+   */
+  @IsNotEmpty()
+  @IsNumber()
+  @Prop({ default: 0 })
+  @ApiProperty({
+    type: Number,
+    description: "当前专辑数量",
+    required: true,
+  })
+  count!: number;
 }

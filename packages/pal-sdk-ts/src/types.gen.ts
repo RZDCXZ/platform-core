@@ -304,6 +304,10 @@ export type Album = {
      */
     suitableAge?: string;
     /**
+     * 当前专辑数量
+     */
+    count: number;
+    /**
      * Entity id
      */
     id: string;
@@ -1854,10 +1858,6 @@ export type CreatePlaylistDto = {
      * 用户 ID
      */
     userId: string;
-    /**
-     * 当前播放进度（单位：秒）
-     */
-    playbackDuration: number;
     playOrder?: PlayOrder;
     /**
      * 虚拟设备 ID
@@ -4079,10 +4079,6 @@ export type Playlist = {
      * 用户 ID
      */
     userId: string;
-    /**
-     * 当前播放进度（单位：秒）
-     */
-    playbackDuration: number;
     playOrder?: PlayOrder;
     /**
      * Entity id
@@ -5644,10 +5640,6 @@ export type UpdatePlaylistDto = {
      * 用户 ID
      */
     userId?: string;
-    /**
-     * 当前播放进度（单位：秒）
-     */
-    playbackDuration?: number;
     playOrder?: PlayOrder;
     /**
      * 虚拟设备 ID

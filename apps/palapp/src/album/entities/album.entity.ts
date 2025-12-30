@@ -21,6 +21,7 @@ export class PalAppAlbum extends IntersectionType(PalAppAlbumDoc, MongoEntity) {
     palappAlbum.updateBy = album.updateBy;
     palappAlbum.bgColor = album.bgColor;
     palappAlbum.suitableAge = album.suitableAge;
+    palappAlbum.count = album.count;
     return removeUndefinedProperties(palappAlbum);
   }
 }

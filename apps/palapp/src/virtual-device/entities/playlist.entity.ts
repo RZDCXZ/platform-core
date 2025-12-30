@@ -60,7 +60,6 @@ export class PalAppPlaylist extends IntersectionType(PlaylistDoc, MongoEntity) {
     const palAppPlaylist = new PalAppPlaylist();
     palAppPlaylist.id = playlist.id;
     palAppPlaylist.userId = playlist.userId;
-    palAppPlaylist.playbackDuration = playlist.playbackDuration;
     palAppPlaylist.playOrder = playlist.playOrder;
     palAppPlaylist.createAt = playlist.createAt;
     palAppPlaylist.virtualDevice = PalAppVirtualDevice.transToInstance(

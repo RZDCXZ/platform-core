@@ -12,7 +12,6 @@ const sortParams = getSortParams(PlaylistDoc);
 export class ListPlaylistQuery extends IntersectionType(
   OmitType(UpdatePlaylistDto, [
     "userId",
-    "playbackDuration",
     "album",
     "audioTrack",
     "virtualDevice",

@@ -559,6 +559,10 @@ export type PalAppAlbum = {
      */
     suitableAge?: string;
     /**
+     * 当前专辑数量
+     */
+    count: number;
+    /**
      * Entity id
      */
     id: string;
@@ -1605,10 +1609,6 @@ export type PalAppPlaylist = {
      * 用户 ID
      */
     userId: string;
-    /**
-     * 当前播放进度（单位：秒）
-     */
-    playbackDuration: number;
     playOrder?: PlayOrder;
     /**
      * Entity id

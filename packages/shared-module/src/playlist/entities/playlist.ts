@@ -4,7 +4,6 @@ import {
   IsEnum,
   IsMongoId,
   IsNotEmpty,
-  IsNumber,
   IsOptional,
 } from "class-validator";
 
@@ -30,19 +29,6 @@ export class PlaylistBaseDoc extends MongoBaseDoc {
     required: true,
   })
   userId!: string;
-
-  /**
-   * 当前播放进度（单位：秒）
-   */
-  @IsNotEmpty()
-  @IsNumber()
-  @Prop()
-  @ApiProperty({
-    type: Number,
-    description: "当前播放进度（单位：秒）",
-    required: true,
-  })
-  playbackDuration!: number;
 
   /**
    * 播放方式
