@@ -22,8 +22,10 @@ export const useDeviceSellerColumns = () => {
       const response = await updateDeviceSellerAction(id, {
         [columnId]: value,
       });
-      if (!response.success) {
-        toaster.error(response.message || "更新失败");
+      if (response.success) {
+        toaster.success("销售渠道更新成功");
+      } else {
+        toaster.error(response.message || "销售渠道更新失败");
       }
     } catch {
       toaster.error("更新失败，请重试");
@@ -85,6 +87,7 @@ export const useDeviceSellerColumns = () => {
             options: licenseTypeOptions,
             multiple: true,
             placeholder: "选择许可证类型",
+            searchAble: true,
           }}
         />
       ),
