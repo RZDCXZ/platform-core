@@ -27,7 +27,6 @@ import {
   HttpCode,
   NotFoundException,
   Post,
-  Query,
   Req,
   Request,
   UnauthorizedException,
@@ -39,7 +38,6 @@ import {
   ApiCreatedResponse,
   ApiOkResponse,
   ApiOperation,
-  ApiQuery,
   ApiTags,
 } from "@nestjs/swagger";
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
@@ -191,16 +189,10 @@ export class DeviceAuthController {
     description: "A ntp service.",
     type: PingResult,
   })
-  @ApiQuery({
-    name: "timestamp",
-    type: "number",
-    required: false,
-  })
   @Public()
   @Get("/ping")
   ping(
-    @Req() req: Request,
-    @Query("timestamp") timestamp?: number,
+    @Req() req: Request
   ): PingResult {
     const clientIp = get(req, "headers.x-client-ip", "") as string;
     const utc_offset_sec = this.geoipService.getTimezoneOffset(clientIp);
@@ -209,7 +201,6 @@ export class DeviceAuthController {
       recv_at: Date.now(),
       send_at: Date.now(),
       utc_offset_sec,
-      ...(timestamp >= 0 && { timestamp }),
     };
   }
 
