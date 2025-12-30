@@ -1,21 +1,11 @@
 "use client";
 
-import { Check, Eye, Loader2, PenLine, X } from "lucide-react";
+import { Eye, PenLine } from "lucide-react";
 import { useState } from "react";
 
 import { type TableType } from "@/components/data-table/types";
-import TextTruncate from "@/components/text-truncate/text-truncate";
+import { BaseDialog } from "@/components/dialog/base-dialog";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogBody,
-  DialogClose,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import {
   Tooltip,
   TooltipContent,
@@ -51,44 +41,57 @@ export function EditableCellCustomForm({
   hideView = false,
 }: EditableCellCustomFormProps) {
   const disableEdit = table?.options.meta?.context.disableEdit;
+  const [viewOpen, setViewOpen] = useState(false);
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  const handleEditOpenChange = (nextOpen: boolean) => {
+    setOpen(nextOpen);
+    onEdit?.();
+  };
+
+  const handleSubmit = async () => {
+    setIsLoading(true);
+    await new Promise<void>((resolve) => {
+      setTimeout(async () => {
+        const shouldClose = await onSubmit();
+        if (shouldClose) handleEditOpenChange(false);
+        resolve();
+      }, 500);
+    });
+    setIsLoading(false);
+  };
+
   return (
     <div className="size-full">
       <div className="flex items-center justify-start gap-1">
         {!hideView && (
-          <Dialog>
+          <>
             <Tooltip>
               <TooltipTrigger asChild>
-                <DialogTrigger asChild>
-                  <Button variant="ghost">
-                    <Eye size={16} />
-                  </Button>
-                </DialogTrigger>
+                <Button variant="ghost" onClick={() => setViewOpen(true)}>
+                  <Eye size={16} />
+                </Button>
               </TooltipTrigger>
               <TooltipContent>查看</TooltipContent>
             </Tooltip>
-            <DialogContent
-              className={cn(
-                "w-[800px]! max-w-[800px]! max-h-[90vh] overflow-y-auto px-0 pb-3 pt-4",
-                classNames?.viewContent,
-              )}
+            <BaseDialog
+              open={viewOpen}
+              onOpenChange={setViewOpen}
+              title={`查看${title}`}
+              classNames={{
+                content: cn(
+                  "w-[800px]! max-w-[800px]! max-h-[90vh] overflow-y-auto px-0 gap-4",
+                  classNames?.viewContent,
+                ),
+                header: "gap-0",
+                body: "p-0",
+                title: cn("text-sm font-medium leading-5", classNames?.title),
+              }}
             >
-              <DialogHeader className="gap-0">
-                <DialogTitle
-                  className={cn(
-                    "border-border border-b-[0.5px] px-5 pb-4 text-sm font-medium leading-5 pr-10",
-                    classNames?.title,
-                  )}
-                >
-                  <TextTruncate text={`查看${title}`} lines={1} />
-                </DialogTitle>
-              </DialogHeader>
-              <DialogBody className="p-0">
-                {renderView()}
-              </DialogBody>
-            </DialogContent>
-          </Dialog>
+              {renderView()}
+            </BaseDialog>
+          </>
         )}
 
         {!disableEdit && (
@@ -109,76 +112,28 @@ export function EditableCellCustomForm({
           </Tooltip>
         )}
       </div>
-      <Dialog
+      <BaseDialog
         open={open}
-        onOpenChange={(_open) => {
-          setOpen(_open);
-          onEdit?.();
+        onOpenChange={handleEditOpenChange}
+        title={`编辑${title}`}
+        classNames={{
+          content: cn(
+            "w-[800px]! max-w-[800px]! max-h-[90vh] overflow-y-auto px-0 gap-4",
+            classNames?.editContent,
+          ),
+          header: "gap-0",
+          body: "p-0",
+          title: cn("text-sm font-medium leading-5", classNames?.title),
+        }}
+        buttons={{
+          showConfirm: true,
+          showCancel: true,
+          confirmLoading: isLoading,
+          onConfirm: handleSubmit,
         }}
       >
-        <DialogContent
-          className={cn(
-            "w-[800px]! max-w-[800px]! max-h-[90vh] overflow-y-auto px-0 pb-3 pt-4",
-            classNames?.editContent,
-          )}
-        >
-          <DialogHeader className="gap-0">
-            <DialogTitle
-              className={cn(
-                "border-border border-b-[0.5px] px-5 pb-4 text-sm font-medium leading-5 pr-10",
-                classNames?.title,
-              )}
-            >
-              <TextTruncate text={`编辑${title}`} lines={1} />
-            </DialogTitle>
-          </DialogHeader>
-          <form
-            onSubmit={async (e) => {
-              setIsLoading(true);
-              e.preventDefault();
-              await new Promise<void>((resolve) => {
-                setTimeout(async () => {
-                  const shouldClose = await onSubmit();
-                  if (shouldClose) setOpen(false);
-                  resolve();
-                }, 500);
-              });
-              setIsLoading(false);
-            }}
-            className="contents"
-          >
-            <DialogBody className="p-0">
-              {renderEdit()}
-            </DialogBody>
-            <DialogFooter className="border-border border-t-[0.5px] px-5 pt-3">
-              <Button
-                data-cy="delete-confirmation"
-                size="sm"
-                type="submit"
-                className="gap-[6px] rounded-lg"
-              >
-                {isLoading ? (
-                  <Loader2 className="animate-spin" size={16} />
-                ) : (
-                  <Check size={16} />
-                )}
-                确定
-              </Button>
-              <DialogClose asChild>
-                <Button
-                  data-cy="delete-confirmation-cancel"
-                  size="sm"
-                  variant="outline"
-                  className="gap-[6px] rounded-lg"
-                >
-                  <X size={16} />
-                  取消
-                </Button>
-              </DialogClose>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
+        {renderEdit()}
+      </BaseDialog>
     </div>
   );
 }

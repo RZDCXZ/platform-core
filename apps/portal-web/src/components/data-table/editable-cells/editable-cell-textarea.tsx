@@ -63,9 +63,9 @@ export function EditableCellTextarea({
       updateField(
         valueTransForm
           ? {
-            ...props,
-            value: valueTransForm(props.value),
-          }
+              ...props,
+              value: valueTransForm(props.value),
+            }
           : props,
       );
       setIsLoading(false);
@@ -78,6 +78,15 @@ export function EditableCellTextarea({
     setValue(initialValue as string);
   }, [initialValue]);
 
+  useEffect(() => {
+    // 关闭模态框时重置状态
+    if (!open) {
+      reset();
+      setIsLoading(false);
+      setValue(initialValue as string);
+    }
+  }, [initialValue, open, reset]);
+
   const { className, ...rest } = editorProps || {};
 
   return (
@@ -87,10 +96,7 @@ export function EditableCellTextarea({
           <div className="flex items-center justify-start gap-1">
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  onClick={() => setViewOpen(true)}
-                >
+                <Button variant="ghost" onClick={() => setViewOpen(true)}>
                   <Eye size={16} />
                 </Button>
               </TooltipTrigger>
@@ -102,6 +108,7 @@ export function EditableCellTextarea({
                   <Button
                     onClick={() => {
                       reset();
+                      setValue(initialValue as string);
                       setOpen(true);
                       setIsLoading(false);
                     }}
@@ -120,9 +127,10 @@ export function EditableCellTextarea({
             onClick={
               !disableEdit
                 ? () => {
-                  reset();
-                  setOpen(true);
-                }
+                    reset();
+                    setValue(initialValue as string);
+                    setOpen(true);
+                  }
                 : undefined
             }
           >
@@ -144,11 +152,7 @@ export function EditableCellTextarea({
         }}
       >
         <div className={cn("whitespace-pre-line break-words", className)}>
-          {showLinks ? (
-            <AutoLinkText text={value} />
-          ) : (
-            <span>{value}</span>
-          )}
+          {showLinks ? <AutoLinkText text={value} /> : <span>{value}</span>}
         </div>
       </BaseDialog>
 
