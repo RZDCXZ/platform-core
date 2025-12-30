@@ -607,7 +607,7 @@ export class VirtualDeviceService {
               virtualDevice: virtualDeviceId,
               album: id,
             },
-            { $setOnInsert: { userId: vd.uid, playbackDuration: 0 } },
+            { $setOnInsert: { userId: vd.uid } },
             { upsert: true, new: true },
           )
           .exec();

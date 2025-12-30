@@ -1,5 +1,5 @@
 {
-  "hash": "82303040f1697ec0287fa10b6da85a9bc81db1134308e956380cb8cfcdad4239",
+  "hash": "31446a86d756170015712bfcb0b07e86c32d558c9eac86efb26f87e0e41d6d33",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -9901,6 +9901,10 @@
             "type": "string",
             "description": "适合年龄，值如：4 岁，16 岁+"
           },
+          "count": {
+            "type": "number",
+            "description": "当前专辑数量"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -9926,6 +9930,7 @@
         },
         "required": [
           "title",
+          "count",
           "id"
         ]
       },
@@ -10015,10 +10020,6 @@
             "type": "string",
             "description": "用户 ID"
           },
-          "playbackDuration": {
-            "type": "number",
-            "description": "当前播放进度（单位：秒）"
-          },
           "playOrder": {
             "$ref": "#/components/schemas/PlayOrder"
           },
@@ -10071,7 +10072,6 @@
         },
         "required": [
           "userId",
-          "playbackDuration",
           "id",
           "virtualDevice",
           "album"

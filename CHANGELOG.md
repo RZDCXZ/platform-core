@@ -1,5 +1,32 @@
 # Changelog
 
+## [1.61.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.60.0...platform-core-v1.61.0) (2025-12-26)
+
+
+### Features
+
+* add fields ([#1593](https://github.com/haivivi/platform-core/issues/1593)) ([a99e3f0](https://github.com/haivivi/platform-core/commit/a99e3f0966ab328afbf7dfbb9d0ac1ef67faf983))
+* milestone v30 ([ceae11d](https://github.com/haivivi/platform-core/commit/ceae11dff0e53e1b0cba7c4292d42594a7f140a5))
+* 专辑编辑上架相关权限问题 ([#1580](https://github.com/haivivi/platform-core/issues/1580)) ([74fa016](https://github.com/haivivi/platform-core/commit/74fa016077550f7e13287fe7f1a01d7988126594))
+* 为专辑的歌单列表增加表头 ([#1587](https://github.com/haivivi/platform-core/issues/1587)) ([b0d87e5](https://github.com/haivivi/platform-core/commit/b0d87e5aa50e7ab7b3a9271b18f87ef522cb502e))
+* 交互提示词查看显示改善 ([#1596](https://github.com/haivivi/platform-core/issues/1596)) ([37090fb](https://github.com/haivivi/platform-core/commit/37090fb5d9d3762c78b2b1c4e46174ca1fad4916))
+* 官网修改cocomate图片 ([#1590](https://github.com/haivivi/platform-core/issues/1590)) ([f66d62e](https://github.com/haivivi/platform-core/commit/f66d62e01f77d0eb4f0a9fd2c1f5790932ab4ab9))
+* 数字内容企业自管理-调整顺序中出现了没有上架的角色 ([#1574](https://github.com/haivivi/platform-core/issues/1574)) ([115c8b3](https://github.com/haivivi/platform-core/commit/115c8b37b4969d499fd653f3e6bce5d0c24a52c7))
+* 消息发送是错误信息不完善 ([#1579](https://github.com/haivivi/platform-core/issues/1579)) ([319ea57](https://github.com/haivivi/platform-core/commit/319ea57b9665ebd5f24b7672490631b9982b38b8))
+
+
+### Bug Fixes
+
+* album check ([#1578](https://github.com/haivivi/platform-core/issues/1578)) ([95f8761](https://github.com/haivivi/platform-core/commit/95f8761d17bb561be1b7d23d0e6e71b0475e6f01))
+* **portal-web:** batchCheckbox lang text ([6a2e8a5](https://github.com/haivivi/platform-core/commit/6a2e8a5aa1138da96c150f6608cdc1b668a4a5f6))
+* **portal-web:** batchCheckbox lang text ([359b046](https://github.com/haivivi/platform-core/commit/359b0460b4b6e30bf9165745eb807c5b2c08a831))
+* service api  ([#1573](https://github.com/haivivi/platform-core/issues/1573)) ([6f8c435](https://github.com/haivivi/platform-core/commit/6f8c4353ddae4c3b8682d36fa76879b0ec1d8032))
+* uploader error ([#1546](https://github.com/haivivi/platform-core/issues/1546)) ([0568d56](https://github.com/haivivi/platform-core/commit/0568d5644cfc40ab43eaf5c4038595fd0460ac12))
+* user point ([26eaf1d](https://github.com/haivivi/platform-core/commit/26eaf1d9ef8874b0bb7388b05f39125c9d02ab04))
+* 信息查询-日志中的内容有问题 ([#1581](https://github.com/haivivi/platform-core/issues/1581)) ([6b464de](https://github.com/haivivi/platform-core/commit/6b464de87e7635e58f731bf109369857e0b35975))
+* 编辑时促销名重复时error显示问题 ([#1585](https://github.com/haivivi/platform-core/issues/1585)) ([9e20633](https://github.com/haivivi/platform-core/commit/9e20633fe97e8b805c897dc475ab279a6c16fb45))
+* 角色编辑的Label管理删除显示问题 ([#1589](https://github.com/haivivi/platform-core/issues/1589)) ([a944592](https://github.com/haivivi/platform-core/commit/a9445926d05b60f6f1bed2d0857399ccae8c91a7))
+
 ## [1.60.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.59.3...platform-core-v1.60.0) (2025-12-10)
 
 

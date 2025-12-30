@@ -47,10 +47,12 @@ import { Public } from "@repo/shared-module/common/metadata";
 import { plainToInstance } from "class-transformer";
 import { validate } from "class-validator";
 import dayjs from "dayjs";
+import { get } from "lodash";
 import getRawBody from "raw-body";
 
 import { errCodes } from "src/common";
 import { settings } from "src/config";
+import { GeoipService } from "src/geoip";
 
 import { BindDeviceDto } from "./dto/bind-device.dto";
 import { ProjectSettings } from "./dto/project-settings.entity";
@@ -63,7 +65,10 @@ import { PingResult } from "./entities/ping-result";
 @ApiTags("device-auth")
 @Controller("")
 export class DeviceAuthController {
-  constructor(private readonly jwtService: JwtService) {}
+  constructor(
+    private readonly jwtService: JwtService,
+    private readonly geoipService: GeoipService,
+  ) {}
 
   /**
    * 认证和配置设备
@@ -193,10 +198,17 @@ export class DeviceAuthController {
   })
   @Public()
   @Get("/ping")
-  ping(@Query("timestamp") timestamp?: number): PingResult {
+  ping(
+    @Req() req: Request,
+    @Query("timestamp") timestamp?: number,
+  ): PingResult {
+    const clientIp = get(req, "headers.x-client-ip", "") as string;
+    const utc_offset_sec = this.geoipService.getTimezoneOffset(clientIp);
+
     return {
       recv_at: Date.now(),
       send_at: Date.now(),
+      utc_offset_sec,
       ...(timestamp >= 0 && { timestamp }),
     };
   }

@@ -40,6 +40,10 @@ export type PingResult = {
     timestamp: number;
     recv_at: number;
     send_at: number;
+    /**
+     * 所在时区相对于 UTC 的偏移量 (秒), 如 +8小时为 28800
+     */
+    utc_offset_sec: number;
 };
 
 export type ProjectSettings = {

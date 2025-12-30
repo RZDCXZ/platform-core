@@ -25,7 +25,6 @@ const mockPlaylist = (
   album,
   virtualDevice,
   audioTrack: new ObjectId().toString(),
-  playbackDuration: 50,
 });
 
 const mockAlbum = (title: string): CreateAlbumDto => ({

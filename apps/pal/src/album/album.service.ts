@@ -111,6 +111,12 @@ export class AlbumService {
       resource: addAlbumTrackDto.audioTrackId,
       displayOrder: dayjs().unix(),
     });
+    // 维护 count 字段
+    await this.AlbumModel.findByIdAndUpdate(
+      albumId,
+      { $inc: { count: 1 } },
+      { new: true },
+    ).exec();
     return result.audioTrack;
   }
 
@@ -121,5 +127,11 @@ export class AlbumService {
       ResourceType.AUDIO_TRACK,
       audioTrackId,
     );
+    // 维护 count 字段
+    await this.AlbumModel.findByIdAndUpdate(
+      albumId,
+      { $inc: { count: -1 } },
+      { new: true },
+    ).exec();
   }
 }

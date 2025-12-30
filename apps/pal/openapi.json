@@ -1,5 +1,5 @@
 {
-  "hash": "93a1a3ab76be843cfbe786df1760a0c4b565c72f9537d4dc68550486c8fba205",
+  "hash": "cc49756cdcbbc5d918e3d65d7a83d3ce0e397b060cac1bf3800d2c429f016e5d",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -32283,6 +32283,10 @@
             "type": "string",
             "description": "适合年龄，值如：4 岁，16 岁+"
           },
+          "count": {
+            "type": "number",
+            "description": "当前专辑数量"
+          },
           "id": {
             "type": "string",
             "description": "Entity id"
@@ -32315,6 +32319,7 @@
         },
         "required": [
           "title",
+          "count",
           "id"
         ]
       },
@@ -33636,10 +33641,6 @@
             "type": "string",
             "description": "用户 ID"
           },
-          "playbackDuration": {
-            "type": "number",
-            "description": "当前播放进度（单位：秒）"
-          },
           "playOrder": {
             "$ref": "#/components/schemas/PlayOrder"
           },
@@ -33658,7 +33659,6 @@
         },
         "required": [
           "userId",
-          "playbackDuration",
           "virtualDeviceId",
           "albumId",
           "audioTrackId"
@@ -33670,10 +33670,6 @@
           "userId": {
             "type": "string",
             "description": "用户 ID"
-          },
-          "playbackDuration": {
-            "type": "number",
-            "description": "当前播放进度（单位：秒）"
           },
           "playOrder": {
             "$ref": "#/components/schemas/PlayOrder"
@@ -33727,7 +33723,6 @@
         },
         "required": [
           "userId",
-          "playbackDuration",
           "id",
           "virtualDevice",
           "album"
@@ -33739,10 +33734,6 @@
           "userId": {
             "type": "string",
             "description": "用户 ID"
-          },
-          "playbackDuration": {
-            "type": "number",
-            "description": "当前播放进度（单位：秒）"
           },
           "playOrder": {
             "$ref": "#/components/schemas/PlayOrder"

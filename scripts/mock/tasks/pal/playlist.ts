@@ -40,8 +40,6 @@ export const cookPlaylists = async (count: number = 50) => {
       albumId: albumId!,
       virtualDeviceId: vdId!,
       audioTrackId,
-      playbackDuration: faker.number.int({ max: 600 }),
-      stopPlayDeadline: faker.date.future(),
     };
     await createPlaylist({ body: createDto });
   }

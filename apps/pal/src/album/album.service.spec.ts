@@ -256,6 +256,9 @@ describe("albumService", () => {
         }),
       );
       expect(result).toEqual(audioTrack);
+      // 验证 count 字段增加
+      const updatedAlbum = await albumService.get(created.id);
+      expect(updatedAlbum.count).toBe(1);
     });
 
     it("should still call create when already linked (current behavior)", async () => {
@@ -288,6 +291,8 @@ describe("albumService", () => {
   describe("removeAlbumTrack", () => {
     it("should delete access policy when exists", async () => {
       const created = await albumService.create(mockAlbum("album-title"));
+      // 先设置 count 为 1
+      await albumModel.findByIdAndUpdate(created.id, { $set: { count: 1 } });
       const audioTrackId = new ObjectId().toString();
       await albumService.removeTrack(created.id, audioTrackId);
 
@@ -299,6 +304,9 @@ describe("albumService", () => {
         ResourceType.AUDIO_TRACK,
         audioTrackId,
       );
+      // 验证 count 字段减少
+      const updatedAlbum = await albumService.get(created.id);
+      expect(updatedAlbum.count).toBe(0);
     });
 
     it("should do nothing when policy not found", async () => {
