@@ -122,7 +122,7 @@ export class InboxMessage extends IntersectionType(
     entity.messageId = data.message.id;
     entity.userId = data.userId;
     entity.language = language;
-    entity.title = data.message.title;
+    entity.title = get(channelConfig, "data", undefined) || data.message.title;
     entity.status = data.status === "READ" ? InboxStatus.READ : InboxStatus.UNREAD;
     entity.sendAt = data.sendAt;
     entity.readAt = data.readAt;
