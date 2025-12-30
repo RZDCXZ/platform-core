@@ -1,7 +1,6 @@
 import { forwardRef, Inject, Injectable, NotFoundException } from "@nestjs/common";
 import { OnEvent } from "@nestjs/event-emitter";
 import { InjectModel } from "@nestjs/mongoose";
-import { getDatesBetween } from "@repo/ts-utils/time";
 import { Model } from "mongoose";
 import { customAlphabet } from "nanoid";
 
@@ -459,7 +458,17 @@ export class MembershipService {
     }
 
     try {
-      const days = getDatesBetween(start, end);
+      // 使用 UTC 时间计算日期范围
+      // start 和 end 是 UTC 时间字符串，需要转换为 Date
+      const days: Date[] = [];
+      let current = dayjs.utc(start);
+      const last = dayjs.utc(end);
+
+      while (current.isBefore(last) || current.isSame(last, "day")) {
+        days.push(current.toDate());
+        current = current.add(1, "day");
+      }
+
       if (days.length === 0) {
         return membership;
       }
@@ -509,9 +518,11 @@ export class MembershipService {
 
     for (const chunk of chunks) {
       const promises = chunk.map(async (day) => {
-        const dayKey = dayjs(day).format("YYYY-MM-DD");
-        const dayStart = dayjs(day).startOf("day").toDate();
-        const dayEnd = dayjs(day).endOf("day").toDate();
+        // day 已经是 UTC 时间，格式化为 YYYY-MM-DD 用于 key
+        const dayKey = dayjs.utc(day).format("YYYY-MM-DD");
+        // 使用 UTC 时间，day 已经是 UTC 的 00:00:00，直接使用
+        const dayStart = dayjs.utc(day).startOf("day").toDate();
+        const dayEnd = dayjs.utc(day).endOf("day").toDate();
 
         try {
           // 只查询是否存在，使用 limit: 1 来提高查询效率
@@ -566,9 +577,11 @@ export class MembershipService {
 
     for (const chunk of chunks) {
       const promises = chunk.map(async (day) => {
-        const dayKey = dayjs(day).format("YYYY-MM-DD");
-        const dayStart = dayjs(day).startOf("day").toDate();
-        const dayEnd = dayjs(day).endOf("day").toDate();
+        // day 已经是 UTC 时间，格式化为 YYYY-MM-DD 用于 key
+        const dayKey = dayjs.utc(day).format("YYYY-MM-DD");
+        // 使用 UTC 时间，day 已经是 UTC 的 00:00:00，直接使用
+        const dayStart = dayjs.utc(day).startOf("day").toDate();
+        const dayEnd = dayjs.utc(day).endOf("day").toDate();
 
         try {
           const pointLogs = await this.deviceLogService.listByTimeline({
@@ -617,7 +630,8 @@ export class MembershipService {
     uid: string,
   ): Promise<void> {
     const promises = days.map(async (day) => {
-      const dayKey = dayjs(day).format("YYYY-MM-DD");
+      // day 已经是 UTC 时间，格式化为 YYYY-MM-DD 用于 key
+      const dayKey = dayjs.utc(day).format("YYYY-MM-DD");
       const aiotLog = aiotLogsMap.get(dayKey);
       const hasGearCheckInPoints = pointLogsMap.get(dayKey) || false;
 
@@ -633,7 +647,8 @@ export class MembershipService {
       }
 
       try {
-        const checkInAt = dayjs(dayKey).startOf("day").toDate();
+        // 使用 UTC 时间，day 已经是 UTC 的 00:00:00，直接使用
+        const checkInAt = dayjs.utc(day).startOf("day").toDate();
 
         // 使用 service 创建设备打卡记录（自动添加积分）
         const { created, virtualDevice } = await this.gearCheckInRecordService.create({

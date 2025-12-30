@@ -3017,13 +3017,13 @@ export type FigurineCardGenRecordStatus = 'DOING' | 'DONE' | 'ERROR';
 
 export type FixGearEventsPointsDto = {
     /**
-     * 开始时间
+     * 开始时间（必须为 UTC 时间，格式如：2024-01-01T00:00:00.000Z）
      */
-    start: Date;
+    start: string;
     /**
-     * 结束时间
+     * 结束时间（必须为 UTC 时间，格式如：2024-01-01T00:00:00.000Z）
      */
-    end: Date;
+    end: string;
 };
 
 export type FreePlanDoc = {

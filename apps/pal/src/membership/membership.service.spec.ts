@@ -654,8 +654,8 @@ describe("MembershipService", () => {
       uid: string = testUid,
       daysAgo: number = 7,
     ): FixGearEventsPointsDto => ({
-      start: dayjs().subtract(daysAgo, "day").toDate(),
-      end: dayjs().subtract(1, "day").toDate(),
+      start: dayjs.utc().subtract(daysAgo, "day").startOf("day").toISOString(),
+      end: dayjs.utc().subtract(1, "day").startOf("day").toISOString(),
     });
 
     it("should be defined", () => {
@@ -667,8 +667,8 @@ describe("MembershipService", () => {
       const membership = await membershipService.create(mockMembership([], testUid));
 
       const dto: FixGearEventsPointsDto = {
-        start: dayjs().toDate(),
-        end: dayjs().toDate(), // 同一天，会产生一个 day
+        start: dayjs.utc().startOf("day").toISOString(),
+        end: dayjs.utc().startOf("day").toISOString(), // 同一天，会产生一个 day
       };
 
       const result = await membershipService.fixGearEventsPoints(membership.id, dto, testUid);
@@ -698,8 +698,8 @@ describe("MembershipService", () => {
       const dto = mockFixGearEventsPointsDto(testUid, 2); // 测试 2 天
 
       // 填充真实的 AIOT 日志数据 - 2 天都有 AIOT 日志
-      const day1 = dayjs().subtract(2, "day");
-      const day2 = dayjs().subtract(1, "day");
+      const day1 = dayjs.utc().subtract(2, "day").startOf("day");
+      const day2 = dayjs.utc().subtract(1, "day").startOf("day");
 
       await deviceLogModel.create({
         source: DeviceLogSource.SYSTEM,
@@ -740,7 +740,7 @@ describe("MembershipService", () => {
       const initialBalance = membership.pointBalance;
 
       const dto = mockFixGearEventsPointsDto(testUid, 1); // 测试 1 天
-      const day1 = dayjs().subtract(1, "day");
+      const day1 = dayjs.utc().subtract(1, "day").startOf("day");
 
       // 填充 AIOT 日志
       await deviceLogModel.create({
@@ -788,9 +788,9 @@ describe("MembershipService", () => {
 
       const dto = mockFixGearEventsPointsDto(testUid, 3); // 测试 3 天
 
-      const day1 = dayjs().subtract(3, "day");
-      const day2 = dayjs().subtract(2, "day");
-      const day3 = dayjs().subtract(1, "day");
+      const day1 = dayjs.utc().subtract(3, "day").startOf("day");
+      const day2 = dayjs.utc().subtract(2, "day").startOf("day");
+      const day3 = dayjs.utc().subtract(1, "day").startOf("day");
 
       // 第1天有AIOT，没有积分日志
       await deviceLogModel.create({
@@ -867,7 +867,7 @@ describe("MembershipService", () => {
       const initialBalance = membership.pointBalance;
 
       const dto = mockFixGearEventsPointsDto(testUid, 1);
-      const day1 = dayjs().subtract(1, "day");
+      const day1 = dayjs.utc().subtract(1, "day").startOf("day");
 
       // 填充 AIOT 日志
       await deviceLogModel.create({
@@ -913,8 +913,8 @@ describe("MembershipService", () => {
       const dto = mockFixGearEventsPointsDto(testUid, 2); // 测试 2 天
 
       // 填充真实的 AIOT 日志数据 - 2 天都有 AIOT 日志
-      const day1 = dayjs().subtract(2, "day");
-      const day2 = dayjs().subtract(1, "day");
+      const day1 = dayjs.utc().subtract(2, "day").startOf("day");
+      const day2 = dayjs.utc().subtract(1, "day").startOf("day");
 
       await deviceLogModel.create({
         source: DeviceLogSource.SYSTEM,

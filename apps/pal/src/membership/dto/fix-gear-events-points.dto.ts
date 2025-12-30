@@ -1,23 +1,21 @@
-import { Type } from "class-transformer";
 import {
-  IsDate,
   IsNotEmpty,
 } from "class-validator";
 
+import { IsUTCDate } from "../validators/is-utc-date.validator";
+
 export class FixGearEventsPointsDto {
   /**
-   * 开始时间
+   * 开始时间（必须为 UTC 时间，格式如：2024-01-01T00:00:00.000Z）
    */
   @IsNotEmpty()
-  @IsDate()
-  @Type(() => Date)
-  start: Date;
+  @IsUTCDate()
+  start: string;
 
   /**
-   * 结束时间
+   * 结束时间（必须为 UTC 时间，格式如：2024-01-01T00:00:00.000Z）
    */
   @IsNotEmpty()
-  @IsDate()
-  @Type(() => Date)
-  end: Date;
+  @IsUTCDate()
+  end: string;
 }

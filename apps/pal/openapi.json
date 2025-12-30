@@ -1,5 +1,5 @@
 {
-  "hash": "cc49756cdcbbc5d918e3d65d7a83d3ce0e397b060cac1bf3800d2c429f016e5d",
+  "hash": "5f327f915110815b062cf122514c768310beec15e19f6dc30c05dd2a6f620c0b",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -28719,14 +28719,12 @@
         "type": "object",
         "properties": {
           "start": {
-            "format": "date-time",
             "type": "string",
-            "description": "开始时间"
+            "description": "开始时间（必须为 UTC 时间，格式如：2024-01-01T00:00:00.000Z）"
           },
           "end": {
-            "format": "date-time",
             "type": "string",
-            "description": "结束时间"
+            "description": "结束时间（必须为 UTC 时间，格式如：2024-01-01T00:00:00.000Z）"
           }
         },
         "required": [

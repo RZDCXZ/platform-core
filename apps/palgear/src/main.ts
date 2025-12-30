@@ -7,6 +7,7 @@ import { AllExceptionsFilter } from "@repo/shared-module/common/all-exceptions.f
 import { exceptionFactory } from "@repo/shared-module/common/exception-factory";
 import { json } from "body-parser";
 import compression from "compression";
+import { SHA256 } from "crypto-js";
 import basicAuth from "express-basic-auth";
 import * as sourceMapSupport from "source-map-support";
 
@@ -83,7 +84,11 @@ async function bootstrap() {
 
   // write openapi.json
   if (process.env.NODE_ENV === "development") {
-    fs.writeFileSync(openapiPath, JSON.stringify(document, null, 2));
+    const documentWithSha = {
+      hash: SHA256(JSON.stringify(document, null, 2)).toString(),
+      ...document,
+    };
+    fs.writeFileSync(openapiPath, JSON.stringify(documentWithSha, null, 2));
   }
 }
 
