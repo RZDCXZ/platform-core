@@ -1,4 +1,5 @@
 {
+  "hash": "a71d5440aa4c60ee473156b3535a24cd1aa1268aefffa306ec7a9b7320760a2c",
   "openapi": "3.0.0",
   "paths": {
     "/palgear/v1/hello": {
@@ -344,12 +345,17 @@
           "send_at": {
             "type": "number",
             "format": "epoch-millis"
+          },
+          "utc_offset_sec": {
+            "type": "number",
+            "description": "所在时区相对于 UTC 的偏移量 (秒), 如 +8小时为 28800"
           }
         },
         "required": [
           "timestamp",
           "recv_at",
-          "send_at"
+          "send_at",
+          "utc_offset_sec"
         ]
       },
       "ProjectSettings": {

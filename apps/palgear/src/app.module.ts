@@ -23,6 +23,7 @@ import { AuthModule } from "./auth";
 import { AuthClientModule } from "./auth-client/auth-client.module";
 import { settings } from "./config";
 import { DeviceAuthModule } from "./device-auth";
+import { GeoipModule } from "./geoip";
 import { HelloController } from "./hello.controller";
 import { PalClientModule } from "./pal-client";
 import { RedisModule } from "./redis";
@@ -61,6 +62,7 @@ import { RedisModule } from "./redis";
     EventEmitterModule.forRoot(),
     RedisModule,
     AccessControlModule,
+    GeoipModule,
   ],
   controllers: [HelloController],
   providers: [

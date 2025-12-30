@@ -176,10 +176,28 @@ describe("device-auth-setup (e2e)", () => {
     const refreshResult: DeviceAuth = refreshRes.body;
     expect(refreshResult.token).toBeDefined();
 
-    // 测试ping接口
+    // 测试ping接口 - 基础验证
     const pingRes = await request(app.getHttpServer()).get("/ping").expect(200);
     expect(pingRes.body.recv_at).toBeDefined();
     expect(pingRes.body.send_at).toBeDefined();
+    expect(pingRes.body.utc_offset_sec).toBeDefined();
+    expect(typeof pingRes.body.utc_offset_sec).toBe("number");
+
+    // 测试ping接口 - 美国 IP (Google DNS)
+    const pingUsRes = await request(app.getHttpServer())
+      .get("/ping")
+      .set("x-client-ip", "8.8.8.8")
+      .expect(200);
+    // America/Chicago, UTC-6 = -21600 秒
+    expect(pingUsRes.body.utc_offset_sec).toBe(-21600);
+
+    // 测试ping接口 - 中国 IP (阿里 DNS)
+    const pingCnRes = await request(app.getHttpServer())
+      .get("/ping")
+      .set("x-client-ip", "223.5.5.5")
+      .expect(200);
+    // Asia/Shanghai, UTC+8 = 28800 秒
+    expect(pingCnRes.body.utc_offset_sec).toBe(28800);
 
     // 解绑
     await unbindDevice({
