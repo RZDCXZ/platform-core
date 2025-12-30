@@ -1,5 +1,5 @@
 {
-  "hash": "979fc8d4de54c4af53bcc922b2a05b98827c085334f2948e7274dbbac064cd4c",
+  "hash": "8acbd6ca70d5d97cb798e66d382c326c568cc82af80bf05ee96c4765e74e71d1",
   "openapi": "3.0.0",
   "paths": {
     "/palgear/v1/hello": {
@@ -120,7 +120,16 @@
       "get": {
         "operationId": "ping",
         "summary": "",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "timestamp",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "A ntp service.",
@@ -325,6 +334,10 @@
       "PingResult": {
         "type": "object",
         "properties": {
+          "timestamp": {
+            "type": "number",
+            "format": "epoch-millis"
+          },
           "recv_at": {
             "type": "number",
             "format": "epoch-millis"
@@ -339,6 +352,7 @@
           }
         },
         "required": [
+          "timestamp",
           "recv_at",
           "send_at",
           "utc_offset_sec"
