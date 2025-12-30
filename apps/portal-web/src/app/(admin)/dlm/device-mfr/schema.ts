@@ -14,7 +14,12 @@ export const editDeviceMfrSchema = z.object({
 
 export const searchDeviceMfrSchema = z.object({
   mfrName_like: z.string().optional(),
-  mfrNo: z.string().optional(),
+  mfrNo: z
+    .string()
+    .optional()
+    .refine((val) => !val || /^\d+$/.test(val), {
+      message: "请输入有效的数字",
+    }),
   id: z.string().optional(),
 });
 

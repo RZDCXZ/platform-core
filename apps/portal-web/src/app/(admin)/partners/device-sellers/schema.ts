@@ -10,7 +10,12 @@ export const searchDeviceSellerSchema = z.object({
       message: "请输入有效的 ID",
     }),
   sellerName_like: z.string().optional(),
-  sellerNo: z.string().optional(),
+  sellerNo: z
+    .string()
+    .optional()
+    .refine((val) => !val || /^\d+$/.test(val), {
+      message: "请输入有效的数字",
+    }),
 });
 
 // 创建 Schema
