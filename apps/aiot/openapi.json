@@ -1,5 +1,5 @@
 {
-  "hash": "b3737ac6756ccfdaf277181ee3948d026bbe00fa97e2a38c909e96b125c991e1",
+  "hash": "9bda2a6a7c9ec3bb520737f145963f505bdd3d80914a97121f4ceced2dfd6a78",
   "openapi": "3.0.0",
   "paths": {
     "/aiot/v1/hello": {
@@ -302,6 +302,15 @@
             "required": false,
             "in": "query",
             "description": "关联用户 ID，用于过滤用户作为拥有者或协作者的项目",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "shortId",
+            "required": false,
+            "in": "query",
+            "description": "shortId",
             "schema": {
               "type": "string"
             }

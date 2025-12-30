@@ -5,6 +5,8 @@ import { type User } from "@/features/user";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 
+import { searchProjectSchema, SearchProjectSchemaType } from "./schema";
+
 interface HookProp {
   projects: Project[];
   total: number;
@@ -22,8 +24,18 @@ const useHook = ({
   total,
   allPartnerUsers,
 }: HookProp) => {
-  const searchList = useSearchList({
-    defaultValues: {},
+  const searchList = useSearchList<SearchProjectSchemaType>({
+    defaultValues: {
+      shortId: "",
+      name_like: "",
+      key: "",
+      id: "",
+      createAt: {
+        start: null,
+        end: null,
+      },
+    },
+    schema: searchProjectSchema,
     pageSize,
     pageIndex,
     sorting,
@@ -33,6 +45,9 @@ const useHook = ({
     ...searchList,
     projects,
     total,
+    pageSize,
+    pageIndex,
+    sorting,
     allPartnerUsers,
   };
 };

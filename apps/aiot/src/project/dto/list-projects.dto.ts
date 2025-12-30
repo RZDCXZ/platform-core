@@ -53,4 +53,11 @@ export class ListProjectsQuery extends IntersectionType(
   @IsString()
   @ApiProperty({ enum: sortParams })
   _sort?: (typeof sortParams)[number];
+
+  /**
+   * shortId
+   */
+  @IsOptional()
+  @IsString()
+  shortId?: string;
 }

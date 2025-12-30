@@ -4,10 +4,11 @@ import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container
 import { ListProjectQuery, listProjects } from "@/features/aiot/project";
 import { getMyInfo } from "@/features/auth/service";
 import { listUsers } from "@/features/user";
-import { parsePaginationParams } from "@/helpers/search";
+import { parsePaginationParams, parseTimeRange } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
 
+import ProjectSearchForm from "./project-search-form";
 import { ProjectTable } from "./project-table";
 import { ProjectProvider } from "./use-project";
 
@@ -17,16 +18,28 @@ export const metadata: Metadata = {
   title: "AIoT - 项目列表 - Portal",
 };
 
-const toQuery = (searchParams: SearchParamsType, relatedUserId?: string): ListProjectQuery => {
+const toQuery = (
+  searchParams: SearchParamsType,
+  relatedUserId?: string,
+): ListProjectQuery => {
   const { limit, offset } = parsePaginationParams({
     ...searchParams,
     pageSize: searchParams.pageSize || "10",
   });
+
+  const timeParams = parseTimeRange(searchParams);
+  const restParams = Object.fromEntries(
+    Object.entries(searchParams).filter(
+      ([key]) => !/(\.start|\.end)$/.test(key),
+    ),
+  );
   return {
     relatedUserId,
     offset,
     limit,
     sort: "-createAt",
+    ...restParams,
+    ...timeParams,
   };
 };
 
@@ -37,7 +50,9 @@ export default async function Page(props: {
   // 获取当前登录用户信息
   const myInfo = await getMyInfo();
   // 获取数据
-  const { result: projects, total } = await listProjects(toQuery(searchParams, myInfo.id));
+  const { result: projects, total } = await listProjects(
+    toQuery(searchParams, myInfo.id),
+  );
 
   // 根据当前用户的 scope（partner）查询该 partner 下的所有用户
   const { result: allPartnerUsers } = await listUsers({
@@ -71,7 +86,8 @@ export default async function Page(props: {
           isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
       >
-      <ProjectTable />
+        <ProjectSearchForm />
+        <ProjectTable />
       </ProjectProvider>
     </ContentContainer>
   );

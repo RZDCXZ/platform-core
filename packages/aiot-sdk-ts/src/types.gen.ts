@@ -708,6 +708,10 @@ export type ListProjectsData = {
          */
         relatedUserId?: string;
         /**
+         * shortId
+         */
+        shortId?: string;
+        /**
          * 更新时间大于该时间
          */
         updateAt_gt?: Date;
