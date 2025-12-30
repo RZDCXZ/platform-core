@@ -37,7 +37,6 @@ export type HealthCheckResult = {
 };
 
 export type PingResult = {
-    timestamp: number;
     recv_at: number;
     send_at: number;
     /**
@@ -107,12 +106,6 @@ export type RefreshDeviceTokenData = {
 export type RefreshDeviceTokenResponse = (DeviceAuth);
 
 export type RefreshDeviceTokenError = unknown;
-
-export type PingData = {
-    query?: {
-        timestamp?: number;
-    };
-};
 
 export type PingResponse = (PingResult);
 
