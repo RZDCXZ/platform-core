@@ -30,6 +30,7 @@ import { genderOptions, typeOptions } from "@/features/character/dto";
 import { PresetLabelKey } from "@/features/resource-label";
 import { usePermission } from "@/hooks/use-permission";
 import { useToast } from "@/hooks/use-toast";
+import { callActionWithIntercept } from "@/lib/action";
 import { permissions } from "@/lib/route";
 
 import { deleteCharacterAction } from "./action";
@@ -76,7 +77,13 @@ export const useCharacterColumns = () => {
           </div>
         ),
         onConfirm: async () => {
-          const response = await deleteCharacterAction(characterToDelete.id);
+          const response = await callActionWithIntercept(
+            () => deleteCharacterAction(characterToDelete.id),
+            { toast: toaster }
+          );
+
+          if (!response) return;
+
           if (response.success) {
             toaster.success("角色删除成功");
           } else {
@@ -398,25 +405,35 @@ export const useCharacterColumns = () => {
               createAble: true,
               onCreateOption: async (inputValue) => {
                 // 创建新label的逻辑
-                const newLabel = await createLabelAction(
-                  {
-                    name: inputValue.trim(),
-                    color: "#8c8c8c",
-                  },
-                  false, // 为了保证交互，不调用这里的revalidatePath，而是通过updateLabelAction的revalidatePath确保labelOptions的同步
+                const newLabel = await callActionWithIntercept(
+                  () => createLabelAction(
+                    {
+                      name: inputValue.trim(),
+                      color: "#8c8c8c",
+                    },
+                    false, // 为了保证交互，不调用这里的revalidatePath，而是通过updateLabelAction的revalidatePath确保labelOptions的同步
+                  ),
+                  { toast: toaster }
                 );
+
+                if (!newLabel || !newLabel.success) {
+                  // 如果创建失败，返回一个临时的选项
+                  return {
+                    value: "",
+                    label: inputValue.trim(),
+                    color: "#8c8c8c",
+                  };
+                }
+
                 //把新Label添加到labelOptions中
-                labelOptions.push({
-                  value: newLabel.data?.id ?? "",
-                  label: newLabel.data?.name ?? "",
-                  color: newLabel.data?.color ?? "#8c8c8c",
-                });
-                // 返回
-                return {
+                const option = {
                   value: newLabel.data?.id ?? "",
                   label: newLabel.data?.name ?? "",
                   color: newLabel.data?.color ?? "#8c8c8c",
                 };
+                labelOptions.push(option);
+                // 返回
+                return option;
               },
             }}
             dataFieldName="labels"

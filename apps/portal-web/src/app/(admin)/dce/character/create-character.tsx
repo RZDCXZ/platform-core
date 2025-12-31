@@ -1,7 +1,10 @@
+"use client";
+
 import { useFormDialog, FormDialog } from "@/components/dialog/form-dialog";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
 import { typeOptions } from "@/features/character/dto";
+import { callActionWithIntercept } from "@/lib/action";
 
 import { createCharacterAction } from "./action";
 import { createCharacterSchema, type CreateCharacterSchemaType } from "./schema";
@@ -25,26 +28,34 @@ export function CreateCharacterModal({
       data: CreateCharacterSchemaType,
       { toast, close, setError }
     ) {
-      try {
-        const response = await createCharacterAction(data);
-        if (response.success) {
-          toast.success("角色创建成功");
-          close(); // 重置表单
-          onOpenChange(false); // 关闭弹窗
-        } else if (response.errors) {
-          // 处理字段级错误
-          Object.entries(response.errors).forEach(([key, value]) => {
-            setError(key as keyof CreateCharacterSchemaType, {
-              message: value,
-            });
-          });
-        } else {
-          // 处理全局错误
-          toast.error(response.message || "角色创建失败");
-        }
-      } catch (error) {
-        toast.error("网络错误，请重试");
+      const response = await callActionWithIntercept(
+        () => createCharacterAction(data),
+        { toast }
+      );
+
+      // 如果返回 null，说明已经被拦截处理了（权限错误或404）
+      if (!response) return;
+
+      // 处理成功
+      if (response.success) {
+        toast.success("角色创建成功");
+        close();
+        onOpenChange(false);
+        return;
       }
+
+      // 处理字段级错误
+      if (response.errors) {
+        Object.entries(response.errors).forEach(([key, value]) => {
+          setError(key as keyof CreateCharacterSchemaType, {
+            message: value,
+          });
+        });
+        return;
+      }
+
+      // 处理其他错误
+      toast.error(response.message || "角色创建失败");
     },
   });
 

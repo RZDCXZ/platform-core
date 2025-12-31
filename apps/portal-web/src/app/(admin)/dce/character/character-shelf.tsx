@@ -7,6 +7,7 @@ import { type Character } from "@/features/character";
 import { Namespace } from "@/features/namespace";
 import { usePermission } from "@/hooks/use-permission";
 import { useToast } from "@/hooks/use-toast";
+import { callActionWithIntercept } from "@/lib/action";
 import { permissions } from "@/lib/route";
 
 import {
@@ -36,6 +37,7 @@ export function CharacterShelf({
   const [loading, setLoading] = useState(false);
   const [items, setItems] = useState<BatchCheckboxItem[]>([]);
   const [policies, setPolicies] = useState<AccessPolicyListResult[]>([]);
+  const [hasInterceptedError, setHasInterceptedError] = useState(false);
 
   /**
    * 获取所有 Scope 列表
@@ -98,17 +100,31 @@ export function CharacterShelf({
     );
     if (checkedOptions.includes(item.value) && !hasAccessPolicy) {
       // 创建访问策略
-      await createCharacterAccessPolicyForScopeAction(
-        character.id,
-        item.value,
-        dayjs().unix() - index / 1000,
+      const response = await callActionWithIntercept(
+        () => createCharacterAccessPolicyForScopeAction(
+          character.id,
+          item.value,
+          dayjs().unix() - index / 1000,
+        ),
+        { toast: toaster }
       );
+      if (!response) {
+        setHasInterceptedError(true);
+        throw new Error("INTERCEPTED");
+      }
     }
     if (!checkedOptions.includes(item.value) && hasAccessPolicy) {
       // 删除访问策略
       const policy = policies.find((p) => p.scope === item.value);
       if (policy && policy.id) {
-        await deleteCharacterAccessPolicyAction(policy.id);
+        const response = await callActionWithIntercept(
+          () => deleteCharacterAccessPolicyAction(policy.id!),
+          { toast: toaster }
+        );
+        if (!response) {
+          setHasInterceptedError(true);
+          throw new Error("INTERCEPTED");
+        }
       }
     }
   };
@@ -135,10 +151,14 @@ export function CharacterShelf({
     <BatchCheckbox
       open={open}
       onCancel={() => {
+        setHasInterceptedError(false);
         onOpenChange(false);
       }}
       onCompleted={() => {
-        toaster.success("角色上架成功");
+        if (!hasInterceptedError) {
+          toaster.success("角色上架成功");
+        }
+        setHasInterceptedError(false);
         onOpenChange(false);
       }}
       title="上架于 APP"

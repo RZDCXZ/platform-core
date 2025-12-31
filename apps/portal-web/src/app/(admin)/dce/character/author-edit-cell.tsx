@@ -21,6 +21,7 @@ import { FileTypeAlias } from "@/components/uploader/types";
 import type { Character } from "@/features/character";
 import { PresetLabelKey } from "@/features/resource-label";
 import { useToast } from "@/hooks/use-toast";
+import { callActionWithIntercept } from "@/lib/action";
 
 import { updateCharacterAction } from "./action";
 import { editCharacterAuthorInfoSchema } from "./schema";
@@ -105,18 +106,20 @@ export function AuthorInfoEditCell({
     designer?: Character["designer"];
     animator?: Character["animator"];
   }) => {
-    try {
-      const response = await updateCharacterAction(id, {
+    const response = await callActionWithIntercept(
+      () => updateCharacterAction(id, {
         designer,
         animator,
-      });
-      if (response.success) {
-        toaster.success("角色列表更新成功");
-      } else {
-        toaster.error(response.message || "角色列表更新失败");
-      }
-    } catch {
-      toaster.error("更新失败，请重试");
+      }),
+      { toast: toaster }
+    );
+
+    if (!response) return;
+
+    if (response.success) {
+      toaster.success("角色列表更新成功");
+    } else {
+      toaster.error(response.message || "角色列表更新失败");
     }
   };
 

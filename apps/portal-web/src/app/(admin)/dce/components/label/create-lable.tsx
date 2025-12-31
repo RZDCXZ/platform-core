@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
+import { callActionWithIntercept } from "@/lib/action";
 import { makeErrorSequence } from "@/lib/error";
 
 import { createLabelAction } from "./action";
@@ -52,10 +53,16 @@ export function CreateLabelModal({
   const handleCreateLabel = handleSubmitCreate(async (data) => {
     setIsLoading(true);
     try {
-      const response = await createLabelAction({
-        name: data.name.trim(),
-        color: "#8c8c8c",
-      });
+      const response = await callActionWithIntercept(
+        () => createLabelAction({
+          name: data.name.trim(),
+          color: "#8c8c8c",
+        }),
+        { toast: toaster }
+      );
+
+      if (!response) return;
+
       if (response.success) {
         toaster.success("标签创建成功");
         resetCreate();

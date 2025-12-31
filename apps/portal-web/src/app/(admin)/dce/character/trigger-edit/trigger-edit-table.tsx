@@ -10,6 +10,7 @@ import { useConfirmDialog } from "@/components/dialog";
 import { type Trigger } from "@/features/trigger";
 import { usePermission } from "@/hooks/use-permission";
 import { useToast } from "@/hooks/use-toast";
+import { callActionWithIntercept } from "@/lib/action";
 import { permissions } from "@/lib/route";
 
 import { getTriggerEditColumns } from "./trigger-column";
@@ -45,7 +46,13 @@ export function TriggerEditTable() {
             </div>
           ),
           onConfirm: async () => {
-            const response = await deleteTriggerAction(triggerToDelete.id);
+            const response = await callActionWithIntercept(
+              () => deleteTriggerAction(triggerToDelete.id),
+              { toast: toaster }
+            );
+
+            if (!response) return;
+
             if (response.success) {
               toaster.success("触发器删除成功");
               setTriggers((pre) =>

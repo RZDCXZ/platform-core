@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { Label } from "@/features/label/type";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
+import { callActionWithIntercept } from "@/lib/action";
 
 import { updateLabelAction } from "./action";
 
@@ -21,9 +22,13 @@ const useHook = ({ labels }: UseLabelProps) => {
     value: unknown,
   ) => {
     try {
-      const response = await updateLabelAction(id, {
-        [columnId]: value,
-      });
+      const response = await callActionWithIntercept(
+        () => updateLabelAction(id, { [columnId]: value }),
+        { toast: toaster }
+      );
+
+      if (!response) return;
+
       if (response.success) {
         toaster.success("Label列表更新成功");
       } else if (response.errors) {

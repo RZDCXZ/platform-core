@@ -14,6 +14,7 @@ import { useConfirmDialog } from "@/components/dialog";
 import type { Label } from "@/features/label";
 import { usePermission } from "@/hooks/use-permission";
 import { useToast } from "@/hooks/use-toast";
+import { callActionWithIntercept } from "@/lib/action";
 import { permissions } from "@/lib/route";
 
 import { deleteLabelAction } from "./action";
@@ -43,7 +44,13 @@ export const useLabelColumns = (onRefresh?: () => void) => {
             </div>
           ),
           onConfirm: async () => {
-            const response = await deleteLabelAction(labelToDelete.id);
+            const response = await callActionWithIntercept(
+              () => deleteLabelAction(labelToDelete.id),
+              { toast: toaster }
+            );
+
+            if (!response) return;
+
             if (response.success) {
               toaster.success("Label删除成功");
               onRefresh?.(); // 删除成功刷新数据

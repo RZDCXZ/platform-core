@@ -18,6 +18,7 @@ import { FormTextarea } from "@/components/forms/textarea";
 import { Form } from "@/components/ui/form";
 import { Character } from "@/features/character";
 import { useToast } from "@/hooks/use-toast";
+import { callActionWithIntercept } from "@/lib/action";
 import { cn } from "@/lib/utils.ts";
 
 import {editCharacterPromptsSchema, EditCharacterPromptsSchemaType} from "./schema";
@@ -88,17 +89,19 @@ export function CharacterPromptsEditCell({
     id: Character["id"];
     characterPrompts?: Character["characterPrompts"];
   }) => {
-    try {
-      const response = await updateCharacterAction(id, {
+    const response = await callActionWithIntercept(
+      () => updateCharacterAction(id, {
         characterPrompts,
-      });
-      if (response.success) {
-        toaster.success("触发器列表更新成功");
-      } else {
-        toaster.error(response.message || "触发器列表更新失败");
-      }
-    } catch {
-      toaster.error("更新失败，请重试");
+      }),
+      { toast: toaster }
+    );
+
+    if (!response) return;
+
+    if (response.success) {
+      toaster.success("触发器列表更新成功");
+    } else {
+      toaster.error(response.message || "触发器列表更新失败");
     }
   };
 

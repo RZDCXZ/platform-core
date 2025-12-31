@@ -5,6 +5,7 @@ import { BatchCheckbox, BatchCheckboxItem } from "@/components/batch-executor";
 import { TextTruncate } from "@/components/text-truncate";
 import { Character } from "@/features/character/types";
 import { useToast } from "@/hooks/use-toast";
+import { callActionWithIntercept } from "@/lib/action";
 
 import {
   characterSwitchVoiceAction,
@@ -25,6 +26,7 @@ export function CharacterSwitchVoice({
   const [loading, setLoading] = useState(false);
   const [allCharacters, setAllCharacters] = useState<Character[]>([]);
   const [items, setItems] = useState<BatchCheckboxItem[]>([]);
+  const [hasInterceptedError, setHasInterceptedError] = useState(false);
 
   /**
    * 将角色数组转换为BatchCheckboxItem数组
@@ -96,7 +98,14 @@ export function CharacterSwitchVoice({
     checkedOptions: string[],
   ) => {
     if (checkedOptions.includes(item.value)) {
-      await characterSwitchVoiceAction(item.value);
+      const response = await callActionWithIntercept(
+        () => characterSwitchVoiceAction(item.value),
+        { toast: toaster }
+      );
+      if (!response) {
+        setHasInterceptedError(true);
+        throw new Error("INTERCEPTED");
+      }
     }
   };
 
@@ -142,10 +151,14 @@ export function CharacterSwitchVoice({
     <BatchCheckbox
       open={open}
       onCancel={() => {
+        setHasInterceptedError(false);
         onOpenChange(false);
       }}
       onCompleted={() => {
-        toaster.success("切换声音成功");
+        if (!hasInterceptedError) {
+          toaster.success("切换声音成功");
+        }
+        setHasInterceptedError(false);
         onOpenChange(false);
       }}
       title="选择角色以切换声音"

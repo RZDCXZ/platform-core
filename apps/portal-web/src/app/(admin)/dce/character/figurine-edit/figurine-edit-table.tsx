@@ -9,6 +9,7 @@ import { useConfirmDialog } from "@/components/dialog";
 import { type Figurine } from "@/features/figurine";
 import { usePermission } from "@/hooks/use-permission";
 import { useToast } from "@/hooks/use-toast";
+import { callActionWithIntercept } from "@/lib/action";
 import { permissions } from "@/lib/route";
 
 import { getFigurineEditColumns } from "./figurine-column";
@@ -37,7 +38,13 @@ export function FigurineEditTable() {
             </div>
           ),
           onConfirm: async () => {
-            const response = await deleteFigurineAction(figurineToDelete.id);
+            const response = await callActionWithIntercept(
+              () => deleteFigurineAction(figurineToDelete.id),
+              { toast: toaster }
+            );
+
+            if (!response) return;
+
             if (response.success) {
               toaster.success("小塑像删除成功");
               setFigurines((pre) =>
