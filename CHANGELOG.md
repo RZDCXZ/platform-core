@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.62.1](https://github.com/haivivi/platform-core/compare/platform-core-v1.62.0...platform-core-v1.62.1) (2025-12-30)
+
+
+### Bug Fixes
+
+* **palapp:** inbox message title ([0df57ed](https://github.com/haivivi/platform-core/commit/0df57ed2cbec17eef631530cf787e11f7cbdf0e9))
+* **palapp:** inbox message title ([a4b3f03](https://github.com/haivivi/platform-core/commit/a4b3f0374bdaa86cf7b083395439235712c5a79d))
+* **palgear:** recover timestamp ([18fdf29](https://github.com/haivivi/platform-core/commit/18fdf29fb71af0cbb62e16f136349ffd53d8bbd8))
+
 ## [1.62.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.61.0...platform-core-v1.62.0) (2025-12-30)
 
 

@@ -38,6 +38,7 @@ import { FeedbackModule } from "./feedback";
 import { FigurineModule } from "./figurine";
 import { FigurineCardModule } from "./figurine-card";
 import { FigurineCardGenRecordModule } from "./figurine-card-gen-record";
+import { FirmwareModule } from "./firmware";
 import { GearCheckInRecordModule } from "./gear-check-in-record/gear-check-in-record.module";
 import { GeneralCampaignModule } from "./general-campaign";
 import { GicGenRecordModule } from "./gic-gen-record";
@@ -61,6 +62,7 @@ import { PublishMessageModule } from "./publish-message";
 import { RedisModule } from "./redis";
 import { RedisLruModule } from "./redis-lru";
 import { ReportModule } from "./report";
+import { SeriesModule } from "./series";
 import { SubscriptionModule } from "./subscription";
 import { TagModule } from "./tag/tag.module";
 import { TriggerModule } from "./trigger/trigger.module";
@@ -149,6 +151,8 @@ import { VoiceModule } from "./voice";
     GeneralCampaignModule,
     GiftCardModule,
     GicGenRecordModule,
+    FirmwareModule,
+    SeriesModule,
   ],
   controllers: [HelloController],
   providers: [

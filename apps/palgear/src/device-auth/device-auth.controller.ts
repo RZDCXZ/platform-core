@@ -8,6 +8,7 @@ import {
 } from "@haivivi/aiot-sdk-ts-fetch";
 import {
   deleteSession,
+  getUser,
   refreshSession,
   SessionWithToken,
 } from "@haivivi/auth-sdk-ts-fetch";
@@ -60,6 +61,7 @@ import { RefreshTokenDto } from "./dto/refresh-token.dto";
 import { RefreshReqDto, RefreshTokenResult } from "./dto/refresh.dto";
 import { SetupDeviceDto } from "./dto/setup-device.dto";
 import { DeviceAuth } from "./entities/device-auth.entity";
+import { InfoResult } from "./entities/info-result";
 import { PingResult } from "./entities/ping-result";
 
 @ApiTags("device-auth")
@@ -237,6 +239,77 @@ export class DeviceAuthController {
         mqtt: mqttConfig,
       }),
     };
+  }
+
+  /**
+   * 获取当前绑定用户的基本信息
+   */
+  @ApiBearerAuth()
+  @ApiOperation({ operationId: "getInfo" })
+  @ApiOkResponse({
+    description: "The basic info of current bound user.",
+    type: InfoResult,
+  })
+  @Get("/info")
+  async info(@Request() req: RequestWithPassport): Promise<InfoResult> {
+    const { uname: gearId } = req.user;
+
+    let virtualDevice: VirtualDevice;
+    try {
+      const virtualDeviceRes = await getVirtualDeviceByGearId({
+        path: { gearId },
+      });
+      virtualDevice = virtualDeviceRes.data;
+    } catch (error: any) {
+      if (error?.status === 404) {
+        throw new ForbiddenException({
+          code: errCodes.VIRTUAL_DEVICE_NOT_BIND,
+          message: "Cannot get info: no virtual device is bound.",
+          details: [
+            {
+              field: "gearId",
+              message: "No virtual device is bound to get info.",
+            },
+          ],
+        });
+      }
+      throw error;
+    }
+
+    const childName = virtualDevice.child?.name?.trim();
+    const vdName = virtualDevice.name?.trim();
+    let nickname = "BubblePal";
+    if (childName) {
+      nickname = vdName ? `${childName}'s ${vdName}` : `${childName}'s BubblePal`;
+    } else if (vdName) {
+      nickname = vdName;
+    }
+
+    try {
+      const userRes = await getUser({
+        path: { userId: virtualDevice.uid },
+      });
+      const user = userRes.data;
+      return {
+        nickname,
+        avatar: user.avatar || "",
+        username: user.username || "",
+      };
+    } catch (error: any) {
+      if (error?.status === 404) {
+        throw new NotFoundException({
+          code: errCodes.USER_NOT_FOUND,
+          message: `User ${virtualDevice.uid} not found`,
+          details: [
+            {
+              field: "uid",
+              message: `User ${virtualDevice.uid} not found`,
+            },
+          ],
+        });
+      }
+      throw error;
+    }
   }
 
   @ApiOperation({ operationId: "refreshToken" })

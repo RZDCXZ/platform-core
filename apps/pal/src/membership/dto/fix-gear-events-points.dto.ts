@@ -1,6 +1,4 @@
-import {
-  IsNotEmpty,
-} from "class-validator";
+import { IsNotEmpty } from "class-validator";
 
 import { IsUTCDate } from "../validators/is-utc-date.validator";
 

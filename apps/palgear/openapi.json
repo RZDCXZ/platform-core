@@ -1,5 +1,5 @@
 {
-  "hash": "8acbd6ca70d5d97cb798e66d382c326c568cc82af80bf05ee96c4765e74e71d1",
+  "hash": "98db43d6d881c77dfeb63b411d1baabf75b560264dceed7eae8e6c9201554443",
   "openapi": "3.0.0",
   "paths": {
     "/palgear/v1/hello": {
@@ -169,6 +169,34 @@
         ]
       }
     },
+    "/palgear/v1/info": {
+      "get": {
+        "operationId": "getInfo",
+        "summary": "",
+        "description": "获取当前绑定用户的基本信息",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The basic info of current bound user.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InfoResult"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "device-auth"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/palgear/v1/@refresh": {
       "post": {
         "operationId": "refreshToken",
@@ -243,6 +271,70 @@
         },
         "tags": [
           "device-auth"
+        ]
+      }
+    },
+    "/palgear/v1/chat-mode": {
+      "get": {
+        "operationId": "getChatMode",
+        "summary": "",
+        "description": "get chat mode of virtual device",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The chat mode of virtual device.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatMode"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "chat-mode"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "changeChatMode",
+        "summary": "",
+        "description": "change virtualDevice chat mode",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeChatModeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The virtual device chat mode changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatMode"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "chat-mode"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
         ]
       }
     }
@@ -370,6 +462,26 @@
           "data"
         ]
       },
+      "InfoResult": {
+        "type": "object",
+        "properties": {
+          "nickname": {
+            "type": "string",
+            "description": "virtual device name (child's name + virtual name)"
+          },
+          "avatar": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nickname",
+          "avatar",
+          "username"
+        ]
+      },
       "RefreshReqDto": {
         "type": "object",
         "properties": {
@@ -421,6 +533,48 @@
         "required": [
           "vid",
           "uat"
+        ]
+      },
+      "VirtualDeviceChatMode": {
+        "type": "string",
+        "description": "聊天模式",
+        "enum": [
+          "CHAT_TOPIC",
+          "POD",
+          "PODCAST",
+          "ALBUM"
+        ]
+      },
+      "ChatMode": {
+        "type": "object",
+        "properties": {
+          "chatMode": {
+            "$ref": "#/components/schemas/VirtualDeviceChatMode"
+          },
+          "resourceId": {
+            "type": "string",
+            "nullable": true,
+            "description": "对应的聊天模式资源 ID"
+          }
+        },
+        "required": [
+          "chatMode"
+        ]
+      },
+      "ChangeChatModeDto": {
+        "type": "object",
+        "properties": {
+          "chatMode": {
+            "$ref": "#/components/schemas/VirtualDeviceChatMode"
+          },
+          "resourceId": {
+            "type": "string",
+            "nullable": true,
+            "description": "对应的聊天模式资源 ID"
+          }
+        },
+        "required": [
+          "chatMode"
         ]
       }
     }

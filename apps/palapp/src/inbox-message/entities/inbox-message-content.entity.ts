@@ -41,7 +41,7 @@ export class InboxMessageContent extends InboxMessage {
     entity.messageId = data.message.id;
     entity.userId = data.userId;
     entity.language = language;
-    entity.title = data.message.title;
+    entity.title = get(channelConfig, "title", undefined) || data.message.title;
     entity.content = get(channelConfig, "content", undefined);
     entity.html = get(channelConfig, "html", undefined);
     entity.markdown = get(channelConfig, "markdown", undefined);

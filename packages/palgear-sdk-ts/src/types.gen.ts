@@ -11,6 +11,22 @@ export type BindDeviceDto = {
     uat: string;
 };
 
+export type ChangeChatModeDto = {
+    chatMode: VirtualDeviceChatMode;
+    /**
+     * 对应的聊天模式资源 ID
+     */
+    resourceId?: (string) | null;
+};
+
+export type ChatMode = {
+    chatMode: VirtualDeviceChatMode;
+    /**
+     * 对应的聊天模式资源 ID
+     */
+    resourceId?: (string) | null;
+};
+
 export type DeviceAuth = {
     /**
      * 为 Token 的 sub 字段
@@ -34,6 +50,15 @@ export type DeviceAuth = {
 
 export type HealthCheckResult = {
     message: string;
+};
+
+export type InfoResult = {
+    /**
+     * virtual device name (child's name + virtual name)
+     */
+    nickname: string;
+    avatar: string;
+    username: string;
 };
 
 export type PingResult = {
@@ -88,6 +113,11 @@ export type SetupDeviceDto = {
     eid: string;
 };
 
+/**
+ * 聊天模式
+ */
+export type VirtualDeviceChatMode = 'CHAT_TOPIC' | 'POD' | 'PODCAST' | 'ALBUM';
+
 export type HelloResponse = (HealthCheckResult);
 
 export type HelloError = unknown;
@@ -122,6 +152,10 @@ export type GetSettingsResponse = (ProjectSettings);
 
 export type GetSettingsError = unknown;
 
+export type GetInfoResponse = (InfoResult);
+
+export type GetInfoError = unknown;
+
 export type RefreshTokenData = {
     body: RefreshReqDto;
 };
@@ -141,3 +175,15 @@ export type BindError = unknown;
 export type UnbindResponse = (void);
 
 export type UnbindError = unknown;
+
+export type GetChatModeResponse = (ChatMode);
+
+export type GetChatModeError = unknown;
+
+export type ChangeChatModeData = {
+    body: ChangeChatModeDto;
+};
+
+export type ChangeChatModeResponse = (ChatMode);
+
+export type ChangeChatModeError = unknown;

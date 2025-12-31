@@ -28,7 +28,8 @@ export class IsUTCDateConstraint implements ValidatorConstraintInterface {
     if (typeof value === "string") {
       // 严格的 ISO 8601 格式正则：YYYY-MM-DDTHH:mm:ss.sssZ 或 YYYY-MM-DDTHH:mm:ssZ
       // 要求月、日、时、分、秒都是两位数
-      const strictIsoPattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/;
+      const strictIsoPattern =
+        /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/;
       if (!strictIsoPattern.test(value)) {
         return false;
       }
