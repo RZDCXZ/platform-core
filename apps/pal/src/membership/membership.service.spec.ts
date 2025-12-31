@@ -17,11 +17,21 @@ import {
   DeviceGiftCardSchema,
   DeviceGiftCardService,
 } from "src/device-gift-card";
-import { DeviceLogService, DeviceLogType, DeviceLogSource } from "src/device-log";
+import {
+  DeviceLogService,
+  DeviceLogSource,
+  DeviceLogType,
+} from "src/device-log";
 import { DeviceLogBackupService } from "src/device-log/device-log-backup.service";
 import { DeviceLogComplianceService } from "src/device-log/device-log-compliance.service";
-import { DeviceLogBackup, DeviceLogBackupSchema } from "src/device-log/entities/device-log-backup.entity";
-import { DeviceLog, DeviceLogSchema } from "src/device-log/entities/device-log.entity";
+import {
+  DeviceLogBackup,
+  DeviceLogBackupSchema,
+} from "src/device-log/entities/device-log-backup.entity";
+import {
+  DeviceLog,
+  DeviceLogSchema,
+} from "src/device-log/entities/device-log.entity";
 import { UserPointUpdateType } from "src/device-log/entities/payload-user-point-updated.entity";
 import { MembershipRenewedEvent } from "src/events";
 import { GearCheckInRecordService } from "src/gear-check-in-record/gear-check-in-record.service";
@@ -221,65 +231,75 @@ describe("MembershipService", () => {
     subscriptionService = module.get<SubscriptionService>(SubscriptionService);
     planService = module.get<PlanService>(PlanService);
 
-    const gearCheckInRecordService = module.get<GearCheckInRecordService>(GearCheckInRecordService);
-    const virtualDeviceService = module.get<VirtualDeviceService>(VirtualDeviceService);
+    const gearCheckInRecordService = module.get<GearCheckInRecordService>(
+      GearCheckInRecordService,
+    );
+    const virtualDeviceService =
+      module.get<VirtualDeviceService>(VirtualDeviceService);
 
     // Initialize the Set for tracking check-in records
     createdCheckInRecords = new Set<string>();
 
     // Mock VirtualDeviceService
-    (virtualDeviceService.getByGearId as jest.Mock).mockImplementation(async (gearId) => ({
-      id: "virtual-device-id",
-      gearId,
-      uid: "6711f5e3e7868fc9830285f5",
-      characterId: "character-1",
-      chatTopicId: "chat-topic-1",
-    }));
+    (virtualDeviceService.getByGearId as jest.Mock).mockImplementation(
+      async (gearId) => ({
+        id: "virtual-device-id",
+        gearId,
+        uid: "6711f5e3e7868fc9830285f5",
+        characterId: "character-1",
+        chatTopicId: "chat-topic-1",
+      }),
+    );
 
     // Mock GearCheckInRecordService to actually add points and track duplicates
-    (gearCheckInRecordService.create as jest.Mock).mockImplementation(async (dto) => {
-      // Create a unique key for this check-in record
-      const checkInKey = `${dto.gearId}-${dayjs(dto.checkInAt).format("YYYY-MM-DD")}`;
+    (gearCheckInRecordService.create as jest.Mock).mockImplementation(
+      async (dto) => {
+        // Create a unique key for this check-in record
+        const checkInKey = `${dto.gearId}-${dayjs(dto.checkInAt).format("YYYY-MM-DD")}`;
 
-      // Simulate duplicate key error if record already exists
-      if (createdCheckInRecords.has(checkInKey)) {
-        const error: any = new Error("E11000 duplicate key error");
-        error.code = 11000;
-        throw error;
-      }
+        // Simulate duplicate key error if record already exists
+        if (createdCheckInRecords.has(checkInKey)) {
+          const error: any = new Error("E11000 duplicate key error");
+          error.code = 11000;
+          throw error;
+        }
 
-      // Mark this record as created
-      createdCheckInRecords.add(checkInKey);
+        // Mark this record as created
+        createdCheckInRecords.add(checkInKey);
 
-      // Get the virtual device to find the uid
-      const device = await virtualDeviceService.getByGearId(dto.gearId);
+        // Get the virtual device to find the uid
+        const device = await virtualDeviceService.getByGearId(dto.gearId);
 
-      // Find the membership by uid and add points
-      const membership = await membershipModel.findOne({ uid: device.uid }).exec();
-      if (membership) {
-        await membershipModel.findByIdAndUpdate(
-          membership.id,
-          { $inc: { pointBalance: settings.checkInPoint } },
-        ).exec();
-      }
-      return {
-        created: {
-          id: new ObjectId().toString(),
-          gearId: dto.gearId,
-          virtualDeviceId: "virtual-device-id",
-          userId: membership?.uid || "6711f5e3e7868fc9830285f5",
-          type: dto.type,
-          checkInAt: dto.checkInAt,
-        },
-        virtualDevice: {
-          id: "virtual-device-id",
-          gearId: dto.gearId,
-          uid: membership?.uid || "6711f5e3e7868fc9830285f5",
-          characterId: "character-1",
-          chatTopicId: "chat-topic-1",
-        },
-      };
-    });
+        // Find the membership by uid and add points
+        const membership = await membershipModel
+          .findOne({ uid: device.uid })
+          .exec();
+        if (membership) {
+          await membershipModel
+            .findByIdAndUpdate(membership.id, {
+              $inc: { pointBalance: settings.checkInPoint },
+            })
+            .exec();
+        }
+        return {
+          created: {
+            id: new ObjectId().toString(),
+            gearId: dto.gearId,
+            virtualDeviceId: "virtual-device-id",
+            userId: membership?.uid || "6711f5e3e7868fc9830285f5",
+            type: dto.type,
+            checkInAt: dto.checkInAt,
+          },
+          virtualDevice: {
+            id: "virtual-device-id",
+            gearId: dto.gearId,
+            uid: membership?.uid || "6711f5e3e7868fc9830285f5",
+            characterId: "character-1",
+            chatTopicId: "chat-topic-1",
+          },
+        };
+      },
+    );
 
     (getUser as jest.Mock).mockResolvedValue({
       data: {
@@ -664,14 +684,20 @@ describe("MembershipService", () => {
 
     it("should create membership if not exists and return it when same day", async () => {
       // 创建会员
-      const membership = await membershipService.create(mockMembership([], testUid));
+      const membership = await membershipService.create(
+        mockMembership([], testUid),
+      );
 
       const dto: FixGearEventsPointsDto = {
         start: dayjs.utc().startOf("day").toISOString(),
         end: dayjs.utc().startOf("day").toISOString(), // 同一天，会产生一个 day
       };
 
-      const result = await membershipService.fixGearEventsPoints(membership.id, dto, testUid);
+      const result = await membershipService.fixGearEventsPoints(
+        membership.id,
+        dto,
+        testUid,
+      );
 
       expect(result).toBeDefined();
       expect(result.uid).toBe(testUid);
@@ -679,20 +705,28 @@ describe("MembershipService", () => {
 
     it("should not add points when there are no AIOT logs", async () => {
       // 创建会员
-      const membership = await membershipService.create(mockMembership([], testUid));
+      const membership = await membershipService.create(
+        mockMembership([], testUid),
+      );
       const initialBalance = membership.pointBalance;
 
       const dto = mockFixGearEventsPointsDto();
 
       // 不填充任何 AIOT 日志，所以不应该添加积分
-      const result = await membershipService.fixGearEventsPoints(membership.id, dto, testUid);
+      const result = await membershipService.fixGearEventsPoints(
+        membership.id,
+        dto,
+        testUid,
+      );
 
       expect(result.pointBalance).toBe(initialBalance);
     });
 
     it("should add points when AIOT logs exist but no gear check-in points", async () => {
       // 创建会员
-      const membership = await membershipService.create(mockMembership([], testUid));
+      const membership = await membershipService.create(
+        mockMembership([], testUid),
+      );
       const initialBalance = membership.pointBalance;
 
       const dto = mockFixGearEventsPointsDto(testUid, 2); // 测试 2 天
@@ -727,7 +761,11 @@ describe("MembershipService", () => {
         updateAt: day2.toDate(),
       });
 
-      const result = await membershipService.fixGearEventsPoints(membership.id, dto, testUid);
+      const result = await membershipService.fixGearEventsPoints(
+        membership.id,
+        dto,
+        testUid,
+      );
 
       // 应该添加 2 天的积分
       const expectedPoints = initialBalance + settings.checkInPoint * 2;
@@ -736,7 +774,9 @@ describe("MembershipService", () => {
 
     it("should not add points when gear check-in points already exist", async () => {
       // 创建会员
-      const membership = await membershipService.create(mockMembership([], testUid));
+      const membership = await membershipService.create(
+        mockMembership([], testUid),
+      );
       const initialBalance = membership.pointBalance;
 
       const dto = mockFixGearEventsPointsDto(testUid, 1); // 测试 1 天
@@ -775,7 +815,11 @@ describe("MembershipService", () => {
         updateAt: day1.toDate(),
       });
 
-      const result = await membershipService.fixGearEventsPoints(membership.id, dto, testUid);
+      const result = await membershipService.fixGearEventsPoints(
+        membership.id,
+        dto,
+        testUid,
+      );
 
       // 不应该添加积分，因为已经有设备打卡积分
       expect(result.pointBalance).toBe(initialBalance);
@@ -783,7 +827,9 @@ describe("MembershipService", () => {
 
     it("should handle partial days with mixed scenarios", async () => {
       // 创建会员
-      const membership = await membershipService.create(mockMembership([], testUid));
+      const membership = await membershipService.create(
+        mockMembership([], testUid),
+      );
       const initialBalance = membership.pointBalance;
 
       const dto = mockFixGearEventsPointsDto(testUid, 3); // 测试 3 天
@@ -838,7 +884,11 @@ describe("MembershipService", () => {
         updateAt: day3.toDate(),
       });
 
-      const result = await membershipService.fixGearEventsPoints(membership.id, dto, testUid);
+      const result = await membershipService.fixGearEventsPoints(
+        membership.id,
+        dto,
+        testUid,
+      );
 
       // 只有第1天应该加积分
       const expectedPoints = initialBalance + settings.checkInPoint;
@@ -847,13 +897,19 @@ describe("MembershipService", () => {
 
     it("should handle errors gracefully and still return membership", async () => {
       // 创建会员
-      const membership = await membershipService.create(mockMembership([], testUid));
+      const membership = await membershipService.create(
+        mockMembership([], testUid),
+      );
       const initialBalance = membership.pointBalance;
 
       const dto = mockFixGearEventsPointsDto();
 
       // 不填充数据，直接调用应该不会报错
-      const result = await membershipService.fixGearEventsPoints(membership.id, dto, testUid);
+      const result = await membershipService.fixGearEventsPoints(
+        membership.id,
+        dto,
+        testUid,
+      );
 
       // 应该返回会员
       expect(result).toBeDefined();
@@ -863,7 +919,9 @@ describe("MembershipService", () => {
 
     it("should handle invalid JSON payload gracefully", async () => {
       // 创建会员
-      const membership = await membershipService.create(mockMembership([], testUid));
+      const membership = await membershipService.create(
+        mockMembership([], testUid),
+      );
       const initialBalance = membership.pointBalance;
 
       const dto = mockFixGearEventsPointsDto(testUid, 1);
@@ -898,7 +956,11 @@ describe("MembershipService", () => {
         updateAt: day1.toDate(),
       });
 
-      const result = await membershipService.fixGearEventsPoints(membership.id, dto, testUid);
+      const result = await membershipService.fixGearEventsPoints(
+        membership.id,
+        dto,
+        testUid,
+      );
 
       // 应该当作没有设备打卡积分，添加积分
       const expectedPoints = initialBalance + settings.checkInPoint;
@@ -907,7 +969,9 @@ describe("MembershipService", () => {
 
     it("should not add points again when fixGearEventsPoints is called multiple times", async () => {
       // 创建会员
-      const membership = await membershipService.create(mockMembership([], testUid));
+      const membership = await membershipService.create(
+        mockMembership([], testUid),
+      );
       const initialBalance = membership.pointBalance;
 
       const dto = mockFixGearEventsPointsDto(testUid, 2); // 测试 2 天
@@ -943,19 +1007,30 @@ describe("MembershipService", () => {
       });
 
       // 第一次调用
-      const result1 = await membershipService.fixGearEventsPoints(membership.id, dto, testUid);
+      const result1 = await membershipService.fixGearEventsPoints(
+        membership.id,
+        dto,
+        testUid,
+      );
       const expectedPoints = initialBalance + settings.checkInPoint * 2;
       expect(result1.pointBalance).toBe(expectedPoints);
 
       // 第二次调用同样的修复
-      const result2 = await membershipService.fixGearEventsPoints(membership.id, dto, testUid);
+      const result2 = await membershipService.fixGearEventsPoints(
+        membership.id,
+        dto,
+        testUid,
+      );
       // 不应该再次添加积分，因为已经有设备打卡积分日志了
       expect(result2.pointBalance).toBe(expectedPoints);
 
       // 第三次调用，确保积分不会继续增加
-      const result3 = await membershipService.fixGearEventsPoints(membership.id, dto, testUid);
+      const result3 = await membershipService.fixGearEventsPoints(
+        membership.id,
+        dto,
+        testUid,
+      );
       expect(result3.pointBalance).toBe(expectedPoints);
     });
-
   });
 });

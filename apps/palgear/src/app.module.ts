@@ -21,6 +21,7 @@ import {
 import { AiotClientModule } from "./aiot-client";
 import { AuthModule } from "./auth";
 import { AuthClientModule } from "./auth-client/auth-client.module";
+import { ChatModeModule } from "./chat-mode";
 import { settings } from "./config";
 import { DeviceAuthModule } from "./device-auth";
 import { GeoipModule } from "./geoip";
@@ -63,6 +64,7 @@ import { RedisModule } from "./redis";
     RedisModule,
     AccessControlModule,
     GeoipModule,
+    ChatModeModule,
   ],
   controllers: [HelloController],
   providers: [

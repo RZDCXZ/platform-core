@@ -1,4 +1,9 @@
-import { forwardRef, Inject, Injectable, NotFoundException } from "@nestjs/common";
+import {
+  forwardRef,
+  Inject,
+  Injectable,
+  NotFoundException,
+} from "@nestjs/common";
 import { OnEvent } from "@nestjs/event-emitter";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
@@ -6,7 +11,12 @@ import { customAlphabet } from "nanoid";
 
 import { errCodes } from "src/common";
 import { settings } from "src/config";
-import { DeviceLogDocument, DeviceLogService, DeviceLogSource, DeviceLogType } from "src/device-log";
+import {
+  DeviceLogDocument,
+  DeviceLogService,
+  DeviceLogSource,
+  DeviceLogType,
+} from "src/device-log";
 import {
   DeviceLogPayloadUserPointUpdated,
   UserPointUpdateType,
@@ -440,7 +450,11 @@ export class MembershipService {
       .exec();
   }
 
-  async fixGearEventsPoints(membershipId: string, dto: FixGearEventsPointsDto, uid: string) {
+  async fixGearEventsPoints(
+    membershipId: string,
+    dto: FixGearEventsPointsDto,
+    uid: string,
+  ) {
     const { start, end } = dto;
     // 首先获取会员
     const membership = await this.get(membershipId);
@@ -493,7 +507,10 @@ export class MembershipService {
     } catch (error) {
       // 记录错误但不抛出异常，避免中断流程
       // 重要：出错时不添加积分，避免因错误导致用户获得不应该得到的积分
-      console.error(`Error fixing gear events points for membership ${membershipId}:`, error);
+      console.error(
+        `Error fixing gear events points for membership ${membershipId}:`,
+        error,
+      );
       // 仍然返回会员资格以维持API契约
       return membership;
     }
@@ -541,7 +558,7 @@ export class MembershipService {
 
           return {
             dayKey,
-            log: aiotLogs.length > 0 ? aiotLogs[0] : undefined
+            log: aiotLogs.length > 0 ? aiotLogs[0] : undefined,
           };
         } catch (error) {
           console.warn(`Failed to query AIOT logs for day ${dayKey}:`, error);
@@ -651,13 +668,14 @@ export class MembershipService {
         const checkInAt = dayjs.utc(day).startOf("day").toDate();
 
         // 使用 service 创建设备打卡记录（自动添加积分）
-        const { created, virtualDevice } = await this.gearCheckInRecordService.create({
-          gearId,
-          type: GearCheckInType.DAILY_FIRST_CHAT,
-          checkInAt,
-          userAgent: "SYSTEM",
-          checkInIp: "SYSTEM",
-        });
+        const { created, virtualDevice } =
+          await this.gearCheckInRecordService.create({
+            gearId,
+            type: GearCheckInType.DAILY_FIRST_CHAT,
+            checkInAt,
+            userAgent: "SYSTEM",
+            checkInIp: "SYSTEM",
+          });
 
         // 手动创建设备日志
         await this.deviceLogService.create({
@@ -681,10 +699,15 @@ export class MembershipService {
       } catch (error: any) {
         // 忽略重复键错误（记录可能已存在）
         if (error.code === 11000 || error.message?.includes("E11000")) {
-          console.warn(`Gear check-in record already exists for gearId: ${gearId} on ${dayKey}`);
+          console.warn(
+            `Gear check-in record already exists for gearId: ${gearId} on ${dayKey}`,
+          );
           return;
         }
-        console.error(`Error creating check-in record for gearId: ${gearId} on ${dayKey}:`, error);
+        console.error(
+          `Error creating check-in record for gearId: ${gearId} on ${dayKey}:`,
+          error,
+        );
       }
     });
 
