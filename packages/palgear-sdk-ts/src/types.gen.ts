@@ -52,6 +52,15 @@ export type HealthCheckResult = {
     message: string;
 };
 
+export type InfoResult = {
+    /**
+     * virtual device name (child's name + virtual name)
+     */
+    nickname: string;
+    avatar: string;
+    username: string;
+};
+
 export type PingResult = {
     timestamp: number;
     recv_at: number;
@@ -142,6 +151,10 @@ export type PingError = unknown;
 export type GetSettingsResponse = (ProjectSettings);
 
 export type GetSettingsError = unknown;
+
+export type GetInfoResponse = (InfoResult);
+
+export type GetInfoError = unknown;
 
 export type RefreshTokenData = {
     body: RefreshReqDto;

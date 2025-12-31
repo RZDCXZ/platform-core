@@ -153,6 +153,16 @@ describe("device-auth-setup (e2e)", () => {
     expect(deviceAuth.key).toBeDefined();
     expect(deviceAuth.token).toBeDefined();
 
+    // 获取当前绑定用户信息
+    const infoRes = await request(app.getHttpServer())
+      .get("/info")
+      .set("Authorization", `Bearer ${deviceAuth.token}`)
+      .set("Accept", "application/json")
+      .expect(200);
+    expect(infoRes.body.nickname).toBe("virtual-one");
+    expect(typeof infoRes.body.avatar).toBe("string");
+    expect(infoRes.body.username).toBe(user.username);
+
     // 校验 Device 的绑定情况
     const deviceAfterBindResp = await getProjectGear({
       path: {
@@ -203,6 +213,24 @@ describe("device-auth-setup (e2e)", () => {
     await unbindDevice({
       path: { virtualDeviceId: virtualDevice.id },
     });
+
+    // 确认解绑后 /info 应该失败
+    const infoResUnbind = await request(app.getHttpServer())
+      .get("/info")
+      .set("Authorization", `Bearer ${deviceAuth.token}`)
+      .set("Accept", "application/json")
+      .expect(403);
+    const expectedInfoResponse = {
+      code: "VIRTUAL_DEVICE_NOT_BIND",
+      message: "Cannot get info: no virtual device is bound.",
+      details: [
+        {
+          field: "gearId",
+          message: "No virtual device is bound to get info.",
+        },
+      ],
+    };
+    expect(infoResUnbind.body).toEqual(expectedInfoResponse);
 
     const deviceAfterUnbindResp = await getProjectGear({
       path: {
@@ -320,6 +348,24 @@ describe("device-auth-setup (e2e)", () => {
       ],
     };
     expect(refreshResUnbind.body).toEqual(expectedResponse);
+
+    // 确认解绑后 /info 应该失败
+    const infoResUnbind = await request(app.getHttpServer())
+      .get("/info")
+      .set("Authorization", `Bearer ${deviceAuth.token}`)
+      .set("Accept", "application/json")
+      .expect(403);
+    const expectedInfoResponse = {
+      code: "VIRTUAL_DEVICE_NOT_BIND",
+      message: "Cannot get info: no virtual device is bound.",
+      details: [
+        {
+          field: "gearId",
+          message: "No virtual device is bound to get info.",
+        },
+      ],
+    };
+    expect(infoResUnbind.body).toEqual(expectedInfoResponse);
 
     // 清理
     try {

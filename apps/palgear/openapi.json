@@ -1,5 +1,5 @@
 {
-  "hash": "e5c859d3e0c96b0f1be21e32e83a42dcd50825713ccb132188c248ee59eb9b26",
+  "hash": "98db43d6d881c77dfeb63b411d1baabf75b560264dceed7eae8e6c9201554443",
   "openapi": "3.0.0",
   "paths": {
     "/palgear/v1/hello": {
@@ -166,6 +166,34 @@
         },
         "tags": [
           "device-auth"
+        ]
+      }
+    },
+    "/palgear/v1/info": {
+      "get": {
+        "operationId": "getInfo",
+        "summary": "",
+        "description": "获取当前绑定用户的基本信息",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The basic info of current bound user.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InfoResult"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "device-auth"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
         ]
       }
     },
@@ -432,6 +460,26 @@
         },
         "required": [
           "data"
+        ]
+      },
+      "InfoResult": {
+        "type": "object",
+        "properties": {
+          "nickname": {
+            "type": "string",
+            "description": "virtual device name (child's name + virtual name)"
+          },
+          "avatar": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nickname",
+          "avatar",
+          "username"
         ]
       },
       "RefreshReqDto": {
