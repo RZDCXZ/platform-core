@@ -26,6 +26,10 @@ interface EditableCellInputProps extends EditableCellProps {
   className?: string;
   maxWidth?: number;
   displaySuffix?: React.ReactNode;
+  // 数据表中对应的字段名（用于 columnId 和字段名不一致的情况）
+  dataFieldName?: string;
+  // 将值转换为表格数据的函数（用于嵌套对象更新）
+  valueTransformForTable?: (value: unknown) => unknown;
 }
 
 export function EditableCellInput({
@@ -44,6 +48,8 @@ export function EditableCellInput({
   disableEdit: disableEditProp,
   maxWidth = 480,
   displaySuffix,
+  dataFieldName,
+  valueTransformForTable,
 }: EditableCellInputProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
@@ -66,8 +72,20 @@ export function EditableCellInput({
         return;
       }
 
+      // 使用 dataFieldName 或 columnId 作为更新字段名
+      const updateColumnId = dataFieldName || columnId;
+
+      // 转换值用于表格更新
+      const transformedValue = valueTransformForTable
+        ? valueTransformForTable(value)
+        : value;
+
       // 数据发生变化，更新表格数据
-      table.options.meta?.updateData(rowIndex, columnId, value);
+      table.options.meta?.updateData(
+        rowIndex,
+        updateColumnId,
+        transformedValue,
+      );
       setIsEditing(false);
       updateField(
         valueTransForm

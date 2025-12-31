@@ -260,6 +260,11 @@ export const useGeneralCampaignColumns = () => {
             table={table}
             updateField={handleUpdate}
             value={row.original.freePlan.quantity}
+            dataFieldName="freePlan"
+            valueTransformForTable={(value) => ({
+              id: row.original.freePlan.id,
+              quantity: value,
+            })}
             editorProps={{ classNames: { wrapper: "w-[120px]" } }}
             onlyNumber
           />
