@@ -1,5 +1,5 @@
 {
-  "hash": "5f327f915110815b062cf122514c768310beec15e19f6dc30c05dd2a6f620c0b",
+  "hash": "3cb5bfff09f20c610f63124fcc50d7088c1619f64d93c6df51ef0501815c7bfc",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -23678,6 +23678,337 @@
           }
         ]
       }
+    },
+    "/pal/v1/firmwares": {
+      "post": {
+        "operationId": "createFirmware",
+        "summary": "",
+        "description": "Create firmware",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFirmwareDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The firmware has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Firmware"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "firmwares"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listFirmwares",
+        "summary": "",
+        "description": "List firmwares",
+        "parameters": [
+          {
+            "name": "depot",
+            "required": false,
+            "in": "query",
+            "description": "构建源 示例:h200-s3",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "required": false,
+            "in": "query",
+            "description": "版本 示例:296_zh",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": false,
+            "in": "query",
+            "description": "按id筛选",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_offset",
+            "required": false,
+            "in": "query",
+            "description": "分页偏移",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "_count",
+            "required": false,
+            "in": "query",
+            "description": "是否查询总数",
+            "schema": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateAt_lte",
+            "required": false,
+            "in": "query",
+            "description": "更新时间小于等于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序参数",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt",
+                "updateAt",
+                "-updateAt"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paged array of firmwares.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Firmware"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "firmwares"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/firmwares/{firmwareId}": {
+      "get": {
+        "operationId": "getFirmware",
+        "summary": "",
+        "description": "Find firmware by id",
+        "parameters": [
+          {
+            "name": "firmwareId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The firmware with expected id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Firmware"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "firmwares"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateFirmware",
+        "summary": "",
+        "description": "Update firmware",
+        "parameters": [
+          {
+            "name": "firmwareId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateFirmwareDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The firmware updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Firmware"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "firmwares"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteFirmware",
+        "summary": "",
+        "description": "Delete firmware",
+        "parameters": [
+          {
+            "name": "firmwareId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "firmwares"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
     }
   },
   "info": {
@@ -33747,6 +34078,144 @@
           "audioTrackId": {
             "type": "string",
             "description": "歌曲 ID"
+          }
+        }
+      },
+      "CreateFirmwareDto": {
+        "type": "object",
+        "properties": {
+          "depot": {
+            "type": "string",
+            "description": "构建源 示例:h200-s3"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "version": {
+            "type": "string",
+            "description": "版本 示例:296_zh"
+          },
+          "imageMD5": {
+            "type": "string",
+            "description": "图片 MD5"
+          },
+          "dataFileMD5": {
+            "type": "string",
+            "description": "数据文件 MD5"
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "图片地址"
+          },
+          "dataFileUrl": {
+            "type": "string",
+            "description": "数据文件地址"
+          }
+        },
+        "required": [
+          "depot",
+          "version",
+          "imageMD5",
+          "dataFileMD5",
+          "imageUrl",
+          "dataFileUrl"
+        ]
+      },
+      "Firmware": {
+        "type": "object",
+        "properties": {
+          "depot": {
+            "type": "string",
+            "description": "构建源 示例:h200-s3"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "version": {
+            "type": "string",
+            "description": "版本 示例:296_zh"
+          },
+          "imageMD5": {
+            "type": "string",
+            "description": "图片 MD5"
+          },
+          "dataFileMD5": {
+            "type": "string",
+            "description": "数据文件 MD5"
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "图片地址"
+          },
+          "dataFileUrl": {
+            "type": "string",
+            "description": "数据文件地址"
+          },
+          "id": {
+            "type": "string",
+            "description": "Entity id"
+          },
+          "createAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity created at when"
+          },
+          "updateAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Entity updated at when"
+          },
+          "createBy": {
+            "type": "string",
+            "description": "Entity created by who"
+          },
+          "updateBy": {
+            "type": "string",
+            "description": "Entity updated by who"
+          }
+        },
+        "required": [
+          "depot",
+          "version",
+          "imageMD5",
+          "dataFileMD5",
+          "imageUrl",
+          "dataFileUrl",
+          "id"
+        ]
+      },
+      "UpdateFirmwareDto": {
+        "type": "object",
+        "properties": {
+          "depot": {
+            "type": "string",
+            "description": "构建源 示例:h200-s3"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "version": {
+            "type": "string",
+            "description": "版本 示例:296_zh"
+          },
+          "imageMD5": {
+            "type": "string",
+            "description": "图片 MD5"
+          },
+          "dataFileMD5": {
+            "type": "string",
+            "description": "数据文件 MD5"
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "图片地址"
+          },
+          "dataFileUrl": {
+            "type": "string",
+            "description": "数据文件地址"
           }
         }
       }

@@ -1515,6 +1515,37 @@ export type CreateFigurineDto = {
     name?: string;
 };
 
+export type CreateFirmwareDto = {
+    /**
+     * 构建源 示例:h200-s3
+     */
+    depot: string;
+    /**
+     * 描述
+     */
+    description?: string;
+    /**
+     * 版本 示例:296_zh
+     */
+    version: string;
+    /**
+     * 图片 MD5
+     */
+    imageMD5: string;
+    /**
+     * 数据文件 MD5
+     */
+    dataFileMD5: string;
+    /**
+     * 图片地址
+     */
+    imageUrl: string;
+    /**
+     * 数据文件地址
+     */
+    dataFileUrl: string;
+};
+
 export type CreateGearCheckInRecordDto = {
     type: GearCheckInType;
     /**
@@ -3014,6 +3045,57 @@ export type FigurineCardGenRecord = {
  * 生成状态
  */
 export type FigurineCardGenRecordStatus = 'DOING' | 'DONE' | 'ERROR';
+
+export type Firmware = {
+    /**
+     * 构建源 示例:h200-s3
+     */
+    depot: string;
+    /**
+     * 描述
+     */
+    description?: string;
+    /**
+     * 版本 示例:296_zh
+     */
+    version: string;
+    /**
+     * 图片 MD5
+     */
+    imageMD5: string;
+    /**
+     * 数据文件 MD5
+     */
+    dataFileMD5: string;
+    /**
+     * 图片地址
+     */
+    imageUrl: string;
+    /**
+     * 数据文件地址
+     */
+    dataFileUrl: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
 
 export type FixGearEventsPointsDto = {
     /**
@@ -5317,6 +5399,37 @@ export type UpdateFigurineDto = {
      * 小塑像名称
      */
     name?: string;
+};
+
+export type UpdateFirmwareDto = {
+    /**
+     * 构建源 示例:h200-s3
+     */
+    depot?: string;
+    /**
+     * 描述
+     */
+    description?: string;
+    /**
+     * 版本 示例:296_zh
+     */
+    version?: string;
+    /**
+     * 图片 MD5
+     */
+    imageMD5?: string;
+    /**
+     * 数据文件 MD5
+     */
+    dataFileMD5?: string;
+    /**
+     * 图片地址
+     */
+    imageUrl?: string;
+    /**
+     * 数据文件地址
+     */
+    dataFileUrl?: string;
 };
 
 export type UpdateGeneralCampaignDto = {
@@ -14415,6 +14528,114 @@ export type DeletePlaylistResponse = (void);
 
 export type DeletePlaylistError = unknown;
 
+export type CreateFirmwareData = {
+    body: CreateFirmwareDto;
+};
+
+export type CreateFirmwareResponse = (Firmware);
+
+export type CreateFirmwareError = unknown;
+
+export type ListFirmwaresData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 构建源 示例:h200-s3
+         */
+        depot?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+        /**
+         * 版本 示例:296_zh
+         */
+        version?: string;
+    };
+};
+
+export type ListFirmwaresResponse = (Array<Firmware>);
+
+export type ListFirmwaresError = unknown;
+
+export type GetFirmwareData = {
+    path: {
+        firmwareId: string;
+    };
+};
+
+export type GetFirmwareResponse = (Firmware);
+
+export type GetFirmwareError = unknown;
+
+export type UpdateFirmwareData = {
+    body: UpdateFirmwareDto;
+    path: {
+        firmwareId: string;
+    };
+};
+
+export type UpdateFirmwareResponse = (Firmware);
+
+export type UpdateFirmwareError = unknown;
+
+export type DeleteFirmwareData = {
+    path: {
+        firmwareId: string;
+    };
+};
+
+export type DeleteFirmwareResponse = (void);
+
+export type DeleteFirmwareError = unknown;
+
 export type CreateAchievementTypeResponseTransformer = (data: any) => Promise<CreateAchievementTypeResponse>;
 
 export type AchievementTypeModelResponseTransformer = (data: any) => AchievementType;
@@ -16822,5 +17043,47 @@ export type UpdatePlaylistResponseTransformer = (data: any) => Promise<UpdatePla
 
 export const UpdatePlaylistResponseTransformer: UpdatePlaylistResponseTransformer = async (data) => {
     PlaylistModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateFirmwareResponseTransformer = (data: any) => Promise<CreateFirmwareResponse>;
+
+export type FirmwareModelResponseTransformer = (data: any) => Firmware;
+
+export const FirmwareModelResponseTransformer: FirmwareModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateFirmwareResponseTransformer: CreateFirmwareResponseTransformer = async (data) => {
+    FirmwareModelResponseTransformer(data);
+    return data;
+};
+
+export type ListFirmwaresResponseTransformer = (data: any) => Promise<ListFirmwaresResponse>;
+
+export const ListFirmwaresResponseTransformer: ListFirmwaresResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(FirmwareModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetFirmwareResponseTransformer = (data: any) => Promise<GetFirmwareResponse>;
+
+export const GetFirmwareResponseTransformer: GetFirmwareResponseTransformer = async (data) => {
+    FirmwareModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateFirmwareResponseTransformer = (data: any) => Promise<UpdateFirmwareResponse>;
+
+export const UpdateFirmwareResponseTransformer: UpdateFirmwareResponseTransformer = async (data) => {
+    FirmwareModelResponseTransformer(data);
     return data;
 };
