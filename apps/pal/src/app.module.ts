@@ -62,6 +62,7 @@ import { PublishMessageModule } from "./publish-message";
 import { RedisModule } from "./redis";
 import { RedisLruModule } from "./redis-lru";
 import { ReportModule } from "./report";
+import { SeriesModule } from "./series";
 import { SubscriptionModule } from "./subscription";
 import { TagModule } from "./tag/tag.module";
 import { TriggerModule } from "./trigger/trigger.module";
@@ -151,6 +152,7 @@ import { VoiceModule } from "./voice";
     GiftCardModule,
     GicGenRecordModule,
     FirmwareModule,
+    SeriesModule,
   ],
   controllers: [HelloController],
   providers: [

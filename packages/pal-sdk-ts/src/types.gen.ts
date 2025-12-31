@@ -2078,6 +2078,25 @@ export type CreateReportDto = {
     virtualDeviceId: string;
 };
 
+export type CreateSeriesDto = {
+    /**
+     * 设备系列编号
+     */
+    seriesCode: number;
+    /**
+     * 构建源 示例:h200-s3
+     */
+    depot: string;
+    /**
+     * 最小支持版本
+     */
+    firmwareMin?: string;
+    /**
+     * 边缘版本
+     */
+    firmwareEdge?: string;
+};
+
 export type CreateSubscriptionDto = {
     /**
      * 用户id
@@ -4680,6 +4699,45 @@ export type ResourceType = 'CHARACTER' | 'VOICE' | 'CHAT_TOPIC' | 'CHARACTER_FIG
  */
 export type ScopeLevel = 'USER_SCOPE' | 'USER' | 'VIRTUAL_DEVICE' | 'DEVICE_SERIES_CODE' | 'DEVICE' | 'CHARACTER' | 'ALBUM';
 
+export type Series = {
+    /**
+     * 设备系列编号
+     */
+    seriesCode: number;
+    /**
+     * 构建源 示例:h200-s3
+     */
+    depot: string;
+    /**
+     * 最小支持版本
+     */
+    firmwareMin?: string;
+    /**
+     * 边缘版本
+     */
+    firmwareEdge?: string;
+    /**
+     * Entity id
+     */
+    id: string;
+    /**
+     * Entity created at when
+     */
+    createAt?: Date;
+    /**
+     * Entity updated at when
+     */
+    updateAt?: Date;
+    /**
+     * Entity created by who
+     */
+    createBy?: string;
+    /**
+     * Entity updated by who
+     */
+    updateBy?: string;
+};
+
 export type SetOwnerDto = {
     /**
      * 新的拥有者 ID
@@ -5911,6 +5969,25 @@ export type UpdateReportDto = {
      * 聊天时长(分钟)
      */
     chatMinutes?: number;
+};
+
+export type UpdateSeriesDto = {
+    /**
+     * 设备系列编号
+     */
+    seriesCode?: number;
+    /**
+     * 构建源 示例:h200-s3
+     */
+    depot?: string;
+    /**
+     * 最小支持版本
+     */
+    firmwareMin?: string;
+    /**
+     * 边缘版本
+     */
+    firmwareEdge?: string;
 };
 
 export type UpdateSubscriptionDto = {
@@ -14636,6 +14713,122 @@ export type DeleteFirmwareResponse = (void);
 
 export type DeleteFirmwareError = unknown;
 
+export type CreateSeriesData = {
+    body: CreateSeriesDto;
+};
+
+export type CreateSeriesResponse = (Series);
+
+export type CreateSeriesError = unknown;
+
+export type ListSeriesData = {
+    query?: {
+        /**
+         * 是否查询总数
+         */
+        _count?: boolean;
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 分页偏移
+         */
+        _offset?: number;
+        /**
+         * 排序参数
+         */
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间大于等于该时间
+         */
+        createAt_gte?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+        /**
+         * 创建时间小于等于该时间
+         */
+        createAt_lte?: Date;
+        /**
+         * 构建源 示例:h200-s3
+         */
+        depot?: string;
+        /**
+         * 边缘版本
+         */
+        firmwareEdge?: string;
+        /**
+         * 最小支持版本
+         */
+        firmwareMin?: string;
+        /**
+         * 按id筛选
+         */
+        id?: Array<(string)>;
+        /**
+         * 设备系列编号
+         */
+        seriesCode?: number;
+        /**
+         * 更新时间大于该时间
+         */
+        updateAt_gt?: Date;
+        /**
+         * 更新时间大于等于该时间
+         */
+        updateAt_gte?: Date;
+        /**
+         * 更新时间小于该时间
+         */
+        updateAt_lt?: Date;
+        /**
+         * 更新时间小于等于该时间
+         */
+        updateAt_lte?: Date;
+    };
+};
+
+export type ListSeriesResponse = (Array<Series>);
+
+export type ListSeriesError = unknown;
+
+export type GetSeriesData = {
+    path: {
+        seriesId: string;
+    };
+};
+
+export type GetSeriesResponse = (Series);
+
+export type GetSeriesError = unknown;
+
+export type UpdateSeriesData = {
+    body: UpdateSeriesDto;
+    path: {
+        seriesId: string;
+    };
+};
+
+export type UpdateSeriesResponse = (Series);
+
+export type UpdateSeriesError = unknown;
+
+export type DeleteSeriesData = {
+    path: {
+        seriesId: string;
+    };
+};
+
+export type DeleteSeriesResponse = (void);
+
+export type DeleteSeriesError = unknown;
+
 export type CreateAchievementTypeResponseTransformer = (data: any) => Promise<CreateAchievementTypeResponse>;
 
 export type AchievementTypeModelResponseTransformer = (data: any) => AchievementType;
@@ -17085,5 +17278,47 @@ export type UpdateFirmwareResponseTransformer = (data: any) => Promise<UpdateFir
 
 export const UpdateFirmwareResponseTransformer: UpdateFirmwareResponseTransformer = async (data) => {
     FirmwareModelResponseTransformer(data);
+    return data;
+};
+
+export type CreateSeriesResponseTransformer = (data: any) => Promise<CreateSeriesResponse>;
+
+export type SeriesModelResponseTransformer = (data: any) => Series;
+
+export const SeriesModelResponseTransformer: SeriesModelResponseTransformer = data => {
+    if (data?.createAt) {
+        data.createAt = new Date(data.createAt);
+    }
+    if (data?.updateAt) {
+        data.updateAt = new Date(data.updateAt);
+    }
+    return data;
+};
+
+export const CreateSeriesResponseTransformer: CreateSeriesResponseTransformer = async (data) => {
+    SeriesModelResponseTransformer(data);
+    return data;
+};
+
+export type ListSeriesResponseTransformer = (data: any) => Promise<ListSeriesResponse>;
+
+export const ListSeriesResponseTransformer: ListSeriesResponseTransformer = async (data) => {
+    if (Array.isArray(data)) {
+        data.forEach(SeriesModelResponseTransformer);
+    }
+    return data;
+};
+
+export type GetSeriesResponseTransformer = (data: any) => Promise<GetSeriesResponse>;
+
+export const GetSeriesResponseTransformer: GetSeriesResponseTransformer = async (data) => {
+    SeriesModelResponseTransformer(data);
+    return data;
+};
+
+export type UpdateSeriesResponseTransformer = (data: any) => Promise<UpdateSeriesResponse>;
+
+export const UpdateSeriesResponseTransformer: UpdateSeriesResponseTransformer = async (data) => {
+    SeriesModelResponseTransformer(data);
     return data;
 };
