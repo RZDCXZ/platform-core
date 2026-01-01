@@ -119,7 +119,7 @@ export const usePlanColumns = ({
         {
           id: "channels",
           header: "支付渠道",
-          maxSize: 480,
+          size: 400,
           cell: ({ row }) => {
             const tags = row.original.channels.map((channel) => ({
               value: channel,
