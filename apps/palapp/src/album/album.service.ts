@@ -82,6 +82,7 @@ export class AlbumService {
         scopes: [`ALBUM:${id}`],
         resourceType: "AUDIO_TRACK",
         populate: true,
+        _limit: 1000,
       },
     });
     const list = accessPoliciesRes.data.map(({ audioTrack }) =>

@@ -2841,6 +2841,25 @@ export type RedeemUFTByCodeDto = {
  */
 export type ReportStatus = 'CREATED' | 'GENERATED' | 'SKIPPED' | 'RELEASED';
 
+export type SetAudioTrackDto = {
+    /**
+     * Audio track ID
+     */
+    audioTrackId?: string;
+    /**
+     * 上一首
+     */
+    prev?: boolean;
+    /**
+     * 下一首
+     */
+    next?: boolean;
+    /**
+     * 随机播放
+     */
+    random?: boolean;
+};
+
 /**
  * 续订状态
  */
@@ -3779,6 +3798,19 @@ export type UpdatePlaylistSettingData = {
 export type UpdatePlaylistSettingResponse = (PalAppPlaylist);
 
 export type UpdatePlaylistSettingError = unknown;
+
+export type SetPlaylistAudioTrackData = {
+    body: SetAudioTrackDto;
+    path: {
+        virtualDeviceId: string;
+    };
+};
+
+export type SetPlaylistAudioTrackResponse = (PalAppPlaylist | {
+    [key: string]: unknown;
+});
+
+export type SetPlaylistAudioTrackError = unknown;
 
 export type GetChatTopicsData = {
     query?: {

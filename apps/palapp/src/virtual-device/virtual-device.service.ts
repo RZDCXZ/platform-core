@@ -18,6 +18,7 @@ import {
   getPodcast,
   getReport,
   getVirtualDevice,
+  listAccessPolicy,
   listAchievementProgress,
   listConversations,
   ListConversationsData,
@@ -40,6 +41,7 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
+  PreconditionFailedException,
 } from "@nestjs/common";
 import {
   ChangeVirtualDeviceChatModeDto,
@@ -58,6 +60,7 @@ import { PalAppListReportQuery } from "./dto/list-report.dto";
 import { PalAppListVirtualDeviceLogQuery } from "./dto/list-virtual-device-log.dto";
 import { PalAppListVirtualDeviceQuery } from "./dto/list-virtual-device.dto";
 import { PalAppRejectInviteVdFamilyMemberDto } from "./dto/reject-invite-family-member.dto";
+import { SetAudioTrackDto } from "./dto/set-audio-track.dto";
 import { PalAppUpdateVdFamilyMemberDto } from "./dto/update-family-member.dto";
 import { PalAppUpdatePlaylistSettingDto } from "./dto/update-playlist-setting.dto";
 import { PalAppUpdateVirtualDeviceDto } from "./dto/update-virtual-device.dto";
@@ -967,8 +970,8 @@ export class VirtualDeviceService {
     const res = await getPlaylist({
       path: {
         playlistId,
-      }
-    });;
+      },
+    });
     return PalAppPlaylist.transToInstance(res.data);
   }
 
@@ -977,7 +980,10 @@ export class VirtualDeviceService {
    * @param playlistId
    * @returns [PalAppPlaylist]
    */
-  async updatePlaylist(playlistId: string, dto: PalAppUpdatePlaylistSettingDto): Promise<PalAppPlaylist> {
+  async updatePlaylist(
+    playlistId: string,
+    dto: PalAppUpdatePlaylistSettingDto,
+  ): Promise<PalAppPlaylist> {
     const res = await updatePlaylist({
       path: {
         playlistId,
@@ -987,4 +993,109 @@ export class VirtualDeviceService {
     return PalAppPlaylist.transToInstance(res.data);
   }
 
+  /**
+   * Set audio track of playlist
+   * @param vid virtual device id
+   * @param dto set audio track dto
+   */
+  async setAudioTrack(vid: string, dto: SetAudioTrackDto) {
+    const virtualDevice = await this.get(vid);
+    const { playlistId } = virtualDevice;
+    // playlistId 不存在 则说明聊天模式不对 抛出异常
+    if (!playlistId) {
+      throw new PreconditionFailedException({
+        code: errCodes.VIRTUAL_DEVICE_PLAYLIST_REQUIRED,
+        message: `Virtual device ${vid} playlist is required but not set`,
+        details: [
+          {
+            field: "virtualDeviceId",
+            message: `Virtual device ${vid} playlist is required but not set`,
+          },
+          {
+            field: "playlistId",
+            message: `Virtual device ${vid} playlist is required but not set`,
+          },
+        ],
+      });
+    }
+
+    const { audioTrackId, next, prev } = dto;
+
+    // 如果传入了 audioTrackId 直接更新 playlist 并返回
+    if (audioTrackId) {
+      const result = await updatePlaylist({
+        path: { playlistId },
+        body: { audioTrackId },
+      });
+      return PalAppPlaylist.transToInstance(result.data);
+    }
+
+    // 查找 audio track 用于后续操作 如果没有 audio track 应该给异常
+    const playlist = await getPlaylist({ path: { playlistId } });
+    const {
+      audioTrack: curAudioTrack,
+      album: { id: albumId },
+    } = playlist.data;
+    const accessPoliciesRes = await listAccessPolicy({
+      query: {
+        scopes: [`ALBUM:${albumId}`],
+        resourceType: "AUDIO_TRACK",
+        populate: false,
+        _limit: 1000,
+        _sort: "displayOrder",
+      },
+    });
+    const allAudioTracks = accessPoliciesRes.data.map(
+      ({ resource }) => resource,
+    );
+    if (allAudioTracks.length === 0) {
+      throw new PreconditionFailedException({
+        code: errCodes.ALBUM_AUDIO_TRACK_REQUIRED,
+        message: "Album has no audio tracks",
+      });
+    }
+
+    let destiny: string;
+    // 如果 playlist 中没有 audio track 应该指定播放列表的第一首
+    if (!curAudioTrack) {
+      destiny = allAudioTracks[0];
+    }
+    // 下面处理 next/prev/random 逻辑
+    else {
+      const { id: curAudioTrackId } = curAudioTrack;
+      const curIndex =
+        allAudioTracks.indexOf(curAudioTrackId) < 0
+          ? 0
+          : allAudioTracks.indexOf(curAudioTrackId);
+
+      // 如果传入了 next 则寻找下一首 audio track
+      if (next) {
+        if (curIndex >= allAudioTracks.length) {
+          destiny = allAudioTracks[0];
+        } else {
+          destiny = allAudioTracks[curIndex + 1];
+        }
+      }
+      // 如果传入 prev 则寻找上一首
+      else if (prev) {
+        if (curIndex === 0) {
+          destiny = allAudioTracks[allAudioTracks.length - 1];
+        } else {
+          destiny = allAudioTracks[curIndex - 1];
+        }
+      }
+      // 没参数或者 random === true 则随机找一首
+      else {
+        destiny =
+          allAudioTracks[Math.floor(Math.random() * allAudioTracks.length)];
+      }
+    }
+
+    // 最终更新 playlist
+    const result = await updatePlaylist({
+      path: { playlistId },
+      body: { audioTrackId: destiny },
+    });
+    return PalAppPlaylist.transToInstance(result.data);
+  }
 }

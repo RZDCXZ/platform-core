@@ -1,4 +1,5 @@
 import { getUser } from "@haivivi/auth-sdk-ts-fetch";
+import { EventEmitter2 } from "@nestjs/event-emitter";
 import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
@@ -7,7 +8,11 @@ import { connect, Connection, Model } from "mongoose";
 import { AccessPolicyService } from "src/access-policy";
 import { Album, AlbumSchema, AlbumService } from "src/album";
 import { CreateAlbumDto } from "src/album/dto/create-album.dto";
-import { AudioTrack, AudioTrackSchema, AudioTrackService } from "src/audio-track";
+import {
+  AudioTrack,
+  AudioTrackSchema,
+  AudioTrackService,
+} from "src/audio-track";
 import { settings } from "src/config";
 import { Label, LabelSchema } from "src/label/entities/label.entity";
 import { UserService } from "src/user";
@@ -96,6 +101,7 @@ describe("PlaylistService", () => {
           useValue: accessPolicyService,
         },
         UserService,
+        EventEmitter2,
       ],
     }).compile();
 
