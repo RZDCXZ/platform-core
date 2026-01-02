@@ -1,5 +1,5 @@
 {
-  "hash": "98db43d6d881c77dfeb63b411d1baabf75b560264dceed7eae8e6c9201554443",
+  "hash": "f0e2ef4f3db06acaa9c4d4b3f0354c55a87150f54bcd10a34065e0e611b403fc",
   "openapi": "3.0.0",
   "paths": {
     "/palgear/v1/hello": {
@@ -337,6 +337,37 @@
           }
         ]
       }
+    },
+    "/palgear/v1/points/@consume": {
+      "post": {
+        "operationId": "consumePoint",
+        "summary": "",
+        "description": "Consume points",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsumePointDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Points have been consumed"
+          }
+        },
+        "tags": [
+          "points"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
     }
   },
   "info": {
@@ -575,6 +606,35 @@
         },
         "required": [
           "chatMode"
+        ]
+      },
+      "ConsumePointType": {
+        "type": "string",
+        "description": "消费类型，目前仅支持 GEAR_GAME_CONSUME",
+        "enum": [
+          "GEAR_GAME_CONSUME"
+        ]
+      },
+      "ConsumePointDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ConsumePointType"
+          },
+          "amount": {
+            "type": "number",
+            "description": "消耗积分数量（正整数）",
+            "example": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "消费描述，在积分记录中展示",
+            "example": "游戏消费"
+          }
+        },
+        "required": [
+          "type",
+          "amount"
         ]
       }
     }

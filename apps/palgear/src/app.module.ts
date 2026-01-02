@@ -27,6 +27,7 @@ import { DeviceAuthModule } from "./device-auth";
 import { GeoipModule } from "./geoip";
 import { HelloController } from "./hello.controller";
 import { PalClientModule } from "./pal-client";
+import { PointsModule } from "./points";
 import { RedisModule } from "./redis";
 @Module({
   imports: [
@@ -65,6 +66,7 @@ import { RedisModule } from "./redis";
     AccessControlModule,
     GeoipModule,
     ChatModeModule,
+    PointsModule,
   ],
   controllers: [HelloController],
   providers: [

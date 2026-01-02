@@ -1,5 +1,5 @@
 {
-  "hash": "abb9ce4101003e6341037839950d65afd047933eb0938f0714a69f2bc8bd95cb",
+  "hash": "6ca9d7c74f3261e7c6e3cf214798b57c3cea7be837e8c2b9449d84582acb7f52",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -29368,7 +29368,8 @@
         "enum": [
           "USER_CHECK_IN",
           "GEAR_CHECK_IN",
-          "ADJUST"
+          "ADJUST",
+          "GEAR_GAME_CONSUME"
         ]
       },
       "UpdatePointDto": {
@@ -29388,6 +29389,10 @@
           "gearCheckInRecordId": {
             "type": "string",
             "description": "设备打卡记录 id"
+          },
+          "description": {
+            "type": "string",
+            "description": "消费描述"
           }
         },
         "required": [

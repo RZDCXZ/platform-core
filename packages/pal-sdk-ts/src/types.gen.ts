@@ -4408,7 +4408,7 @@ export type PodType = 'INTERCOM' | 'CHAT';
 /**
  * 类型
  */
-export type PointUpdateType = 'USER_CHECK_IN' | 'GEAR_CHECK_IN' | 'ADJUST';
+export type PointUpdateType = 'USER_CHECK_IN' | 'GEAR_CHECK_IN' | 'ADJUST' | 'GEAR_GAME_CONSUME';
 
 export type PresetPrompt = {
     /**
@@ -5902,6 +5902,10 @@ export type UpdatePointDto = {
      * 设备打卡记录 id
      */
     gearCheckInRecordId?: string;
+    /**
+     * 消费描述
+     */
+    description?: string;
 };
 
 export type UpdatePresetPromptDto = {

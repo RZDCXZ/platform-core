@@ -701,6 +701,7 @@ export class MembershipController {
         ...(gearId && { gearId }),
         ...(virtualDeviceId && { virtualDeviceId }),
         amount: dto.amount,
+        ...(dto.description && { description: dto.description }),
       },
     };
     setDeviceLogContext(res, deviceLogContext);

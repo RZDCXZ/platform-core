@@ -27,6 +27,23 @@ export type ChatMode = {
     resourceId?: (string) | null;
 };
 
+export type ConsumePointDto = {
+    type: ConsumePointType;
+    /**
+     * 消耗积分数量（正整数）
+     */
+    amount: number;
+    /**
+     * 消费描述，在积分记录中展示
+     */
+    description?: string;
+};
+
+/**
+ * 消费类型，目前仅支持 GEAR_GAME_CONSUME
+ */
+export type ConsumePointType = 'GEAR_GAME_CONSUME';
+
 export type DeviceAuth = {
     /**
      * 为 Token 的 sub 字段
@@ -187,3 +204,11 @@ export type ChangeChatModeData = {
 export type ChangeChatModeResponse = (ChatMode);
 
 export type ChangeChatModeError = unknown;
+
+export type ConsumePointData = {
+    body: ConsumePointDto;
+};
+
+export type ConsumePointResponse = (unknown);
+
+export type ConsumePointError = unknown;
