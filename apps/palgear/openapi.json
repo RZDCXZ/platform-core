@@ -1,5 +1,5 @@
 {
-  "hash": "f0e2ef4f3db06acaa9c4d4b3f0354c55a87150f54bcd10a34065e0e611b403fc",
+  "hash": "2ffc37d9027a78474c64aa52faf29e289ee77432e370fe4f95df4e1df41bf3dd",
   "openapi": "3.0.0",
   "paths": {
     "/palgear/v1/hello": {
@@ -368,6 +368,44 @@
           }
         ]
       }
+    },
+    "/palgear/v1/firmwares/@latest": {
+      "get": {
+        "operationId": "getLatestVersion",
+        "summary": "",
+        "description": "Get latest version",
+        "parameters": [
+          {
+            "name": "sn",
+            "required": false,
+            "in": "query",
+            "description": "设备 SN",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The firmware of latest version for sn",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Firmware"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "firmwares"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
     }
   },
   "info": {
@@ -635,6 +673,38 @@
         "required": [
           "type",
           "amount"
+        ]
+      },
+      "Firmware": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "description": "版本 示例:296_zh"
+          },
+          "imageMD5": {
+            "type": "string",
+            "description": "图片 MD5"
+          },
+          "dataFileMD5": {
+            "type": "string",
+            "description": "数据文件 MD5"
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "图片地址"
+          },
+          "dataFileUrl": {
+            "type": "string",
+            "description": "数据文件地址"
+          }
+        },
+        "required": [
+          "version",
+          "imageMD5",
+          "dataFileMD5",
+          "imageUrl",
+          "dataFileUrl"
         ]
       }
     }

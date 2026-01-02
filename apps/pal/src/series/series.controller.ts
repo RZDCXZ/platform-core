@@ -69,24 +69,24 @@ export class SeriesController {
   }
 
   /**
-   * Find series by id
+   * Find series by expected condition
    */
   @ApiOperation({ operationId: "getSeries" })
   @ApiOkResponse({
-    description: "The series with expected id.",
+    description: "The series with expected condition.",
     type: Series,
   })
-  @Get(":seriesId")
-  async get(@Param("seriesId") seriesId: string) {
-    const series = await this.seriesService.get(seriesId);
+  @Get(":searchCriteria")
+  async get(@Param("searchCriteria") searchCriteria: string) {
+    const series = await this.seriesService.getIdOrCode(searchCriteria);
     if (!series) {
       throw new NotFoundException({
         code: errCodes.SERIES_NOT_FOUND,
-        message: `Series ${seriesId} not found.`,
+        message: `Series ${searchCriteria} not found.`,
         details: [
           {
-            field: "seriesId",
-            message: `Series ${seriesId} not found.`,
+            field: "searchCriteria",
+            message: `Series ${searchCriteria} not found.`,
           },
         ],
       });

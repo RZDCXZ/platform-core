@@ -1,5 +1,8 @@
 import { Gear, getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
-import { getMembershipByUser, membershipSubtractPoint } from "@haivivi/pal-sdk-ts-fetch";
+import {
+  getMembershipByUser,
+  membershipSubtractPoint,
+} from "@haivivi/pal-sdk-ts-fetch";
 import {
   Body,
   Controller,
@@ -42,7 +45,10 @@ export class PointsController {
   })
   @HttpCode(200)
   @Post("@consume")
-  async consume(@Request() req: RequestWithPassport, @Body() dto: ConsumePointDto) {
+  async consume(
+    @Request() req: RequestWithPassport,
+    @Body() dto: ConsumePointDto,
+  ) {
     const { uname: gearId } = req.user;
 
     // 1. 通过 gearId 获取 gear，并使用 gear.bindTo 作为 uid
@@ -104,4 +110,3 @@ export class PointsController {
     return result.data;
   }
 }
-

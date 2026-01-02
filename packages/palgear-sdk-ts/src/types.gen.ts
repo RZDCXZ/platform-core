@@ -65,6 +65,29 @@ export type DeviceAuth = {
     expiryUnixSec: number;
 };
 
+export type Firmware = {
+    /**
+     * 版本 示例:296_zh
+     */
+    version: string;
+    /**
+     * 图片 MD5
+     */
+    imageMD5: string;
+    /**
+     * 数据文件 MD5
+     */
+    dataFileMD5: string;
+    /**
+     * 图片地址
+     */
+    imageUrl: string;
+    /**
+     * 数据文件地址
+     */
+    dataFileUrl: string;
+};
+
 export type HealthCheckResult = {
     message: string;
 };
@@ -212,3 +235,16 @@ export type ConsumePointData = {
 export type ConsumePointResponse = (unknown);
 
 export type ConsumePointError = unknown;
+
+export type GetLatestVersionData = {
+    query?: {
+        /**
+         * 设备 SN
+         */
+        sn?: string;
+    };
+};
+
+export type GetLatestVersionResponse = (Firmware);
+
+export type GetLatestVersionError = unknown;

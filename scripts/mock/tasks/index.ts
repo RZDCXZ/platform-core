@@ -34,6 +34,7 @@ import { cookFeedbacks } from "./pal/feedback";
 import { cookFigurines } from "./pal/figurine";
 import { cookFigurineCards } from "./pal/figurine-card";
 import { cookFigurineCardGenRecords } from "./pal/figurine-card-gen-record";
+import { cookFirmware } from "./pal/firmware";
 import { cookGeneralCampaigns } from "./pal/general-campaigns";
 import { cookGiftCards } from "./pal/gift-card";
 import { cookGiftCardGenRecords } from "./pal/gift-card-gen-record";
@@ -48,6 +49,7 @@ import { cookPodMembers } from "./pal/pod-member";
 import { cookPodcasts } from "./pal/podcast";
 import { cookPresetPrompts } from "./pal/preset-prompt";
 import { cookReports } from "./pal/report";
+import { cookSeries } from "./pal/series";
 import { cookSubscriptions } from "./pal/subscription";
 import { cookUserFigurineTokens } from "./pal/user-figurine-token";
 import { cookVirtualDevices } from "./pal/virtual-device";
@@ -432,6 +434,8 @@ export const taskList: TaskType[] = [
     name: "初始化 Portal 设置",
     handle: cookPortalWebsiteConfig,
   },
+  { id: "init-firmware", name: "初始化固件", handle: cookFirmware },
+  { id: "init-series", name: "初始化系列", handle: cookSeries },
   {
     id: "init-push-projects",
     name: "初始化 PUSH 项目",

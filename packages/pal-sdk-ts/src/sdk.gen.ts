@@ -3425,12 +3425,12 @@ export const listSeries = <ThrowOnError extends boolean = true>(options?: Option
 };
 
 /**
- * Find series by id
+ * Find series by expected condition
  */
 export const getSeries = <ThrowOnError extends boolean = true>(options: OptionsLegacyParser<GetSeriesData, ThrowOnError>) => {
     return (options?.client ?? client).get<GetSeriesResponse, GetSeriesError, ThrowOnError>({
         ...options,
-        url: '/pal/v1/series/{seriesId}',
+        url: '/pal/v1/series/{searchCriteria}',
         responseTransformer: GetSeriesResponseTransformer
     });
 };

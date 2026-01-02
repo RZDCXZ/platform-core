@@ -1544,6 +1544,86 @@ export type CreateFirmwareDto = {
      * 数据文件地址
      */
     dataFileUrl: string;
+    /**
+     * 附加信息1地址
+     */
+    ext1Url?: string;
+    /**
+     * 附加信息1 MD5
+     */
+    ext1Md5?: string;
+    /**
+     * 附加信息2地址
+     */
+    ext2Url?: string;
+    /**
+     * 附加信息2 MD5
+     */
+    ext2Md5?: string;
+    /**
+     * 附加信息3地址
+     */
+    ext3Url?: string;
+    /**
+     * 附加信息3 MD5
+     */
+    ext3Md5?: string;
+    /**
+     * 附加信息4地址
+     */
+    ext4Url?: string;
+    /**
+     * 附加信息4 MD5
+     */
+    ext4Md5?: string;
+    /**
+     * 附加信息5地址
+     */
+    ext5Url?: string;
+    /**
+     * 附加信息5 MD5
+     */
+    ext5Md5?: string;
+    /**
+     * 附加信息6地址
+     */
+    ext6Url?: string;
+    /**
+     * 附加信息6 MD5
+     */
+    ext6Md5?: string;
+    /**
+     * 附加信息7地址
+     */
+    ext7Url?: string;
+    /**
+     * 附加信息7 MD5
+     */
+    ext7Md5?: string;
+    /**
+     * 附加信息8地址
+     */
+    ext8Url?: string;
+    /**
+     * 附加信息8 MD5
+     */
+    ext8Md5?: string;
+    /**
+     * 附加信息9地址
+     */
+    ext9Url?: string;
+    /**
+     * 附加信息9 MD5
+     */
+    ext9Md5?: string;
+    /**
+     * 附加信息10地址
+     */
+    ext10Url?: string;
+    /**
+     * 附加信息10 MD5
+     */
+    ext10Md5?: string;
 };
 
 export type CreateGearCheckInRecordDto = {
@@ -3094,6 +3174,86 @@ export type Firmware = {
      * 数据文件地址
      */
     dataFileUrl: string;
+    /**
+     * 附加信息1地址
+     */
+    ext1Url?: string;
+    /**
+     * 附加信息1 MD5
+     */
+    ext1Md5?: string;
+    /**
+     * 附加信息2地址
+     */
+    ext2Url?: string;
+    /**
+     * 附加信息2 MD5
+     */
+    ext2Md5?: string;
+    /**
+     * 附加信息3地址
+     */
+    ext3Url?: string;
+    /**
+     * 附加信息3 MD5
+     */
+    ext3Md5?: string;
+    /**
+     * 附加信息4地址
+     */
+    ext4Url?: string;
+    /**
+     * 附加信息4 MD5
+     */
+    ext4Md5?: string;
+    /**
+     * 附加信息5地址
+     */
+    ext5Url?: string;
+    /**
+     * 附加信息5 MD5
+     */
+    ext5Md5?: string;
+    /**
+     * 附加信息6地址
+     */
+    ext6Url?: string;
+    /**
+     * 附加信息6 MD5
+     */
+    ext6Md5?: string;
+    /**
+     * 附加信息7地址
+     */
+    ext7Url?: string;
+    /**
+     * 附加信息7 MD5
+     */
+    ext7Md5?: string;
+    /**
+     * 附加信息8地址
+     */
+    ext8Url?: string;
+    /**
+     * 附加信息8 MD5
+     */
+    ext8Md5?: string;
+    /**
+     * 附加信息9地址
+     */
+    ext9Url?: string;
+    /**
+     * 附加信息9 MD5
+     */
+    ext9Md5?: string;
+    /**
+     * 附加信息10地址
+     */
+    ext10Url?: string;
+    /**
+     * 附加信息10 MD5
+     */
+    ext10Md5?: string;
     /**
      * Entity id
      */
@@ -5488,6 +5648,86 @@ export type UpdateFirmwareDto = {
      * 数据文件地址
      */
     dataFileUrl?: string;
+    /**
+     * 附加信息1地址
+     */
+    ext1Url?: string;
+    /**
+     * 附加信息1 MD5
+     */
+    ext1Md5?: string;
+    /**
+     * 附加信息2地址
+     */
+    ext2Url?: string;
+    /**
+     * 附加信息2 MD5
+     */
+    ext2Md5?: string;
+    /**
+     * 附加信息3地址
+     */
+    ext3Url?: string;
+    /**
+     * 附加信息3 MD5
+     */
+    ext3Md5?: string;
+    /**
+     * 附加信息4地址
+     */
+    ext4Url?: string;
+    /**
+     * 附加信息4 MD5
+     */
+    ext4Md5?: string;
+    /**
+     * 附加信息5地址
+     */
+    ext5Url?: string;
+    /**
+     * 附加信息5 MD5
+     */
+    ext5Md5?: string;
+    /**
+     * 附加信息6地址
+     */
+    ext6Url?: string;
+    /**
+     * 附加信息6 MD5
+     */
+    ext6Md5?: string;
+    /**
+     * 附加信息7地址
+     */
+    ext7Url?: string;
+    /**
+     * 附加信息7 MD5
+     */
+    ext7Md5?: string;
+    /**
+     * 附加信息8地址
+     */
+    ext8Url?: string;
+    /**
+     * 附加信息8 MD5
+     */
+    ext8Md5?: string;
+    /**
+     * 附加信息9地址
+     */
+    ext9Url?: string;
+    /**
+     * 附加信息9 MD5
+     */
+    ext9Md5?: string;
+    /**
+     * 附加信息10地址
+     */
+    ext10Url?: string;
+    /**
+     * 附加信息10 MD5
+     */
+    ext10Md5?: string;
 };
 
 export type UpdateGeneralCampaignDto = {
@@ -14634,7 +14874,7 @@ export type ListFirmwaresData = {
         /**
          * 排序参数
          */
-        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+        _sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'version' | '-version';
         /**
          * 创建时间大于该时间
          */
@@ -14804,7 +15044,7 @@ export type ListSeriesError = unknown;
 
 export type GetSeriesData = {
     path: {
-        seriesId: string;
+        searchCriteria: string;
     };
 };
 
