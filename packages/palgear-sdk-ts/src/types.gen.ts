@@ -111,6 +111,28 @@ export type PingResult = {
     utc_offset_sec: number;
 };
 
+export type PointRecord = {
+    /**
+     * 积分变动标题
+     */
+    title: string;
+    /**
+     * 积分变动数量（正数为增加，负数为减少）
+     */
+    amount: number;
+};
+
+export type PointsResult = {
+    /**
+     * 当前总积分
+     */
+    total: number;
+    /**
+     * 积分明细列表
+     */
+    list: Array<PointRecord>;
+};
+
 export type ProjectSettings = {
     /**
      * Project settings
@@ -227,6 +249,31 @@ export type ChangeChatModeData = {
 export type ChangeChatModeResponse = (ChatMode);
 
 export type ChangeChatModeError = unknown;
+
+export type GetPointsData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 排序字段
+         */
+        _sort?: 'createAt' | '-createAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+    };
+};
+
+export type GetPointsResponse = (PointsResult);
+
+export type GetPointsError = unknown;
 
 export type ConsumePointData = {
     body: ConsumePointDto;

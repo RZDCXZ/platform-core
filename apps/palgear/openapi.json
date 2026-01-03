@@ -1,5 +1,5 @@
 {
-  "hash": "2ffc37d9027a78474c64aa52faf29e289ee77432e370fe4f95df4e1df41bf3dd",
+  "hash": "7366b5d6c7a690f896e06f08026059e950f2fdc1c03d3cab7f45756426bdf2a5",
   "openapi": "3.0.0",
   "paths": {
     "/palgear/v1/hello": {
@@ -338,6 +338,78 @@
         ]
       }
     },
+    "/palgear/v1/points": {
+      "get": {
+        "operationId": "getPoints",
+        "summary": "",
+        "description": "Get current points and point records",
+        "parameters": [
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序字段",
+            "example": "-createAt",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Points and records retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PointsResult"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "points"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/palgear/v1/points/@consume": {
       "post": {
         "operationId": "consumePoint",
@@ -644,6 +716,46 @@
         },
         "required": [
           "chatMode"
+        ]
+      },
+      "PointRecord": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "积分变动标题",
+            "example": "打卡获取"
+          },
+          "amount": {
+            "type": "number",
+            "description": "积分变动数量（正数为增加，负数为减少）",
+            "example": 5
+          }
+        },
+        "required": [
+          "title",
+          "amount"
+        ]
+      },
+      "PointsResult": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "description": "当前总积分",
+            "example": 100
+          },
+          "list": {
+            "description": "积分明细列表",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PointRecord"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "list"
         ]
       },
       "ConsumePointType": {

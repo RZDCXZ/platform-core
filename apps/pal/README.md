@@ -138,4 +138,4 @@ PR 构建完成之后，会发布一个 tag，比如 `sha-8498935`。如果当�
 +env:AIOT_TAG=sha-bdbf4a9
 ```
 
-上面的写法会将 PR 部署在这样的地址中：https://preview.uat.haivivi.com
+上面的写法会将 PR 部署在这样的地址中：http://portal.haivivi-preview.36node.com
