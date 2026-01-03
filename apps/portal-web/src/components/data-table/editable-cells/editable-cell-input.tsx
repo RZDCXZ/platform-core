@@ -178,7 +178,7 @@ export function EditableCellInput({
   );
 
   return (
-    <div className="relative size-full">
+    <div className={cn("relative size-full", isEditing && "z-10")}>
       {!disableEdit && isEditing ? (
         inputComponent
       ) : (
