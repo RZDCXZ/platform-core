@@ -40,7 +40,8 @@ jobs:
       needs.changes-detection.outputs.admin_web == 'true' ||
       needs.changes-detection.outputs.portal_web == 'true' ||
       needs.changes-detection.outputs.ui == 'true'
-    uses: ./.github/workflows/test.yml
+    # uses: ./.github/workflows/test.yml
+    uses: ./.github/workflows/test.arc.yml
     with:
       aiot_changed: ${{ needs.changes-detection.outputs.aiot }}
       auth_changed: ${{ needs.changes-detection.outputs.auth }}
@@ -55,138 +56,163 @@ jobs:
   aiot:
     needs: [changes-detection, test]
     if: ${{ needs.changes-detection.outputs.aiot == 'true' && needs.test.result != 'failure' }}
-    uses: ./.github/workflows/ci-app.yml
+    # uses: ./.github/workflows/ci-app.yml
+    uses: ./.github/workflows/ci-app.arc.yml
     with:
       tag_name: aiot_tag
       axios_sdk: "@haivivi/aiot-sdk-ts"
       docker_image: haivivi-aiot
       app_name: aiot
-      dockerfile_path: ./apps/aiot/Dockerfile
+      # dockerfile_path: ./apps/aiot/Dockerfile
+      dockerfile_path: ./apps/aiot/Dockerfile.ci
     secrets: inherit
 
   auth:
     needs: [changes-detection, test]
     if: ${{ needs.changes-detection.outputs.auth == 'true' && needs.test.result != 'failure' }}
-    uses: ./.github/workflows/ci-app.yml
+    # uses: ./.github/workflows/ci-app.yml
+    uses: ./.github/workflows/ci-app.arc.yml
     with:
       tag_name: auth_tag
       axios_sdk: "@haivivi/auth-sdk-ts"
       docker_image: haivivi-auth
       app_name: auth
-      dockerfile_path: ./apps/auth/Dockerfile
+      # dockerfile_path: ./apps/auth/Dockerfile
+      dockerfile_path: ./apps/auth/Dockerfile.ci
     secrets: inherit
 
   pal:
     needs: [changes-detection, test]
     if: ${{ needs.changes-detection.outputs.pal == 'true' && needs.test.result != 'failure' }}
-    uses: ./.github/workflows/ci-app.yml
+    # uses: ./.github/workflows/ci-app.yml
+    uses: ./.github/workflows/ci-app.arc.yml
     with:
       tag_name: pal_tag
       axios_sdk: "@haivivi/pal-sdk-ts"
       docker_image: haivivi-pal
       app_name: pal
-      dockerfile_path: ./apps/pal/Dockerfile
+      # dockerfile_path: ./apps/pal/Dockerfile
+      dockerfile_path: ./apps/pal/Dockerfile.ci
     secrets: inherit
 
   palapp:
     needs: [changes-detection, test]
     if: ${{ needs.changes-detection.outputs.palapp == 'true' && needs.test.result != 'failure' }}
-    uses: ./.github/workflows/ci-app.yml
+    # uses: ./.github/workflows/ci-app.yml
+    uses: ./.github/workflows/ci-app.arc.yml
     with:
       tag_name: palapp_tag
       axios_sdk: "@haivivi/palapp-sdk-ts"
       docker_image: haivivi-palapp
       app_name: palapp
-      dockerfile_path: ./apps/palapp/Dockerfile
+      # dockerfile_path: ./apps/palapp/Dockerfile
+      dockerfile_path: ./apps/palapp/Dockerfile.ci
     secrets: inherit
 
   palgear:
     needs: [changes-detection, test]
     if: ${{ needs.changes-detection.outputs.palgear == 'true' && needs.test.result != 'failure' }}
-    uses: ./.github/workflows/ci-app.yml
+    # uses: ./.github/workflows/ci-app.yml
+    uses: ./.github/workflows/ci-app.arc.yml
     with:
       tag_name: palgear_tag
       docker_image: haivivi-palgear
       app_name: palgear
-      dockerfile_path: ./apps/palgear/Dockerfile
+      # dockerfile_path: ./apps/palgear/Dockerfile
+      dockerfile_path: ./apps/palgear/Dockerfile.ci
     secrets: inherit
 
   pms:
     needs: [changes-detection, test]
     if: ${{ needs.changes-detection.outputs.pms == 'true' && needs.test.result != 'failure' }}
-    uses: ./.github/workflows/ci-app.yml
+    # uses: ./.github/workflows/ci-app.yml
+    uses: ./.github/workflows/ci-app.arc.yml
     with:
       tag_name: pms_tag
       axios_sdk: "@haivivi/pms-sdk-ts"
       docker_image: haivivi-pms
       app_name: pms
-      dockerfile_path: ./apps/pms/Dockerfile
+      # dockerfile_path: ./apps/pms/Dockerfile
+      dockerfile_path: ./apps/pms/Dockerfile.ci
     secrets: inherit
 
   portal:
     needs: [changes-detection, test]
     if: ${{ needs.changes-detection.outputs.portal == 'true' && needs.test.result != 'failure' }}
-    uses: ./.github/workflows/ci-app.yml
+    # uses: ./.github/workflows/ci-app.yml
+    uses: ./.github/workflows/ci-app.arc.yml
     with:
       tag_name: portal_tag
       docker_image: haivivi-portal
       app_name: portal
-      dockerfile_path: ./apps/portal/Dockerfile
+      # dockerfile_path: ./apps/portal/Dockerfile
+      dockerfile_path: ./apps/portal/Dockerfile.ci
     secrets: inherit
 
   push:
     needs: [changes-detection, test]
     if: ${{ needs.changes-detection.outputs.push == 'true' && needs.test.result != 'failure' }}
-    uses: ./.github/workflows/ci-app.yml
+    # uses: ./.github/workflows/ci-app.yml
+    uses: ./.github/workflows/ci-app.arc.yml
     with:
       tag_name: push_tag
       docker_image: haivivi-push
       app_name: push
-      dockerfile_path: ./apps/push/Dockerfile
+      # dockerfile_path: ./apps/push/Dockerfile
+      dockerfile_path: ./apps/push/Dockerfile.ci
     secrets: inherit
 
   www-web:
     needs: [changes-detection, test]
     if: ${{ needs.changes-detection.outputs.www_web == 'true' && needs.test.result != 'failure' }}
-    uses: ./.github/workflows/ci-app.yml
+    # uses: ./.github/workflows/ci-app.yml
+    uses: ./.github/workflows/ci-app.arc.yml
     with:
       app_name: www-web
       tag_name: www_tag
       docker_image: haivivi-www
-      dockerfile_path: ./apps/www-web/Dockerfile
+      # dockerfile_path: ./apps/www-web/Dockerfile
+      dockerfile_path: ./apps/www-web/Dockerfile.ci
     secrets: inherit
 
   www-com:
     needs: [changes-detection, test]
     if: ${{ needs.changes-detection.outputs.www_com == 'true' && needs.test.result != 'failure' }}
-    uses: ./.github/workflows/ci-app.yml
+    # uses: ./.github/workflows/ci-app.yml
+    uses: ./.github/workflows/ci-app.arc.yml
     with:
       app_name: www-com
       tag_name: www_com_tag
       docker_image: haivivi-www-com
-      dockerfile_path: ./apps/www-com/Dockerfile
+      # dockerfile_path: ./apps/www-com/Dockerfile
+      dockerfile_path: ./apps/www-com/Dockerfile.ci
     secrets: inherit
 
   admin-web:
     needs: [changes-detection, test]
     if: ${{ needs.changes-detection.outputs.admin_web == 'true' && needs.test.result != 'failure' }}
-    uses: ./.github/workflows/ci-app.yml
+    # uses: ./.github/workflows/ci-app.yml
+    uses: ./.github/workflows/ci-app.arc.yml
     with:
       app_name: admin-web
       tag_name: admin_web_tag
       docker_image: haivivi-admin-web
       dockerfile_path: ./apps/admin-web/Dockerfile
+      # dockerfile_path: ./apps/admin-web/Dockerfile.ci
+      build_in_ci: false
     secrets: inherit
 
   portal-web:
     needs: [changes-detection, test]
     if: ${{ needs.changes-detection.outputs.portal_web == 'true' && needs.test.result != 'failure' }}
-    uses: ./.github/workflows/ci-app.yml
+    # uses: ./.github/workflows/ci-app.yml
+    uses: ./.github/workflows/ci-app.arc.yml
     with:
       app_name: portal-web
       tag_name: portal_web_tag
       docker_image: haivivi-portal-web
-      dockerfile_path: ./apps/portal-web/Dockerfile
+      # dockerfile_path: ./apps/portal-web/Dockerfile
+      dockerfile_path: ./apps/portal-web/Dockerfile.ci
     secrets: inherit
 
   deploy:
@@ -207,7 +233,8 @@ jobs:
       ]
     if: |
       always() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
-    runs-on: self-hosted
+    # runs-on: ubuntu-latest
+    runs-on: arc-runners-haivivi
     timeout-minutes: 60
     outputs:
       api_endpoint: ${{ steps.assemble_endpoint.outputs.api_endpoint }}
@@ -352,7 +379,8 @@ jobs:
       always() &&
       github.event_name == 'pull_request' &&
       (needs.deploy.result == 'success' || needs.deploy.result == 'failure')
-    runs-on: self-hosted
+    runs-on: arc-runners-haivivi
+    # runs-on: ubuntu-latest
     steps:
       - name: Feishu Robot Message
         if: ${{ github.event_name == 'pull_request' && always() }}
@@ -393,7 +421,8 @@ jobs:
         (needs.portal.outputs.new_axios_sdk == 'true') ||
         (needs.push.outputs.new_axios_sdk == 'true')
       )
-    runs-on: self-hosted
+    runs-on: arc-runners-haivivi
+    # runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - name: Assemble Message

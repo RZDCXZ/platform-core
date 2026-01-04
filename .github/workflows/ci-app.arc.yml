@@ -1,0 +1,196 @@
+name: CI APP
+
+on:
+  workflow_call:
+    inputs:
+      app_name:
+        description: "App name"
+        type: string
+        required: true
+      tag_name:
+        description: "App Service tag"
+        type: string
+        required: true
+      axios_sdk:
+        description: "Axios SDK name without version"
+        type: string
+        required: false
+      docker_image:
+        description: "Docker image"
+        type: string
+        required: true
+      dockerfile_path:
+        description: "Dockerfile path"
+        type: string
+        required: true
+      build_in_ci:
+        description: "Whether to build application in CI"
+        type: boolean
+        required: false
+        default: true
+    outputs:
+      axios_sdk_name:
+        description: "New app axios sdk name"
+        value: ${{ jobs.gen-axios-sdk-ts.outputs.sdk_name }}
+      new_axios_sdk:
+        description: "Whether new axios sdk should be generated"
+        value: ${{ jobs.check-sdk.outputs.new_axios_sdk }}
+      docker_image_tag:
+        description: "Docker image tag"
+        value: ${{ jobs.build.outputs.docker_image_tag }}
+
+env:
+  DOCKER_IMAGE: ${{ secrets.HARBOR_REGISTRY }}/haivivi/${{ inputs.docker_image }}
+
+jobs:
+  check-sdk:
+    if: ${{ github.event_name == 'pull_request' && inputs.axios_sdk }}
+    runs-on: arc-runners-haivivi
+    timeout-minutes: 60
+    outputs:
+      new_fetch_sdk: ${{ steps.check-new-sdk.outputs.new_fetch_sdk }}
+      new_axios_sdk: ${{ steps.check-new-sdk.outputs.new_axios_sdk }}
+      sdk_version: ${{ steps.sdk-version.outputs.sdk_version }}
+      artifact_name: ${{ steps.artifact-name.outputs.artifact_name }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: '0'
+
+      - name: Set sdk version
+        id: sdk-version
+        run: |
+          CURRENT_VERSION=$(node -p "require('./packages/${{ inputs.app_name }}-sdk-ts/package.json').version")
+          PR_NUMBER=${{ github.event.pull_request.number }}
+          OPENAPI_HASH=$(node -p "require('./apps/${{ inputs.app_name }}/openapi.json').hash")
+          SHORT_HASH=$(echo $OPENAPI_HASH | cut -c1-10)
+          SDK_VERSION="$CURRENT_VERSION-pr-$PR_NUMBER-$SHORT_HASH"
+          echo "sdk_version=$SDK_VERSION" >> $GITHUB_OUTPUT
+
+      - name: Check if a new sdk should to be generated
+        id: check-new-sdk
+        run: |
+          if git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }} | grep 'apps/${{ inputs.app_name }}/openapi.json'; then
+            if [[ -n "${{inputs.axios_sdk}}" ]]; then
+              if npm view "${{inputs.axios_sdk}}@${{steps.sdk-version.outputs.sdk_version}}" time --json > /dev/null 2>&1; then
+                echo "new_axios_sdk=false" >> $GITHUB_OUTPUT
+              else
+                echo "new_axios_sdk=true" >> $GITHUB_OUTPUT
+              fi
+            else
+              echo "new_axios_sdk=false" >> $GITHUB_OUTPUT
+            fi
+          else
+            echo "new_fetch_sdk=false" >> $GITHUB_OUTPUT
+            echo "new_axios_sdk=false" >> $GITHUB_OUTPUT
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set artifact name
+        if: steps.check-new-sdk.outputs.new_axios_sdk == 'true'
+        id: artifact-name
+        run: |
+          SHORT_SHA=$(echo $(git rev-parse HEAD) | cut -c1-7)
+          PR_NUMBER=${{ github.event.pull_request.number}}
+          ARTIFACT_NAME="${{ inputs.app_name }}-openapi-$PR_NUMBER-$SHORT_SHA"
+          echo "artifact_name=$ARTIFACT_NAME" >> $GITHUB_OUTPUT
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        if: steps.check-new-sdk.outputs.new_axios_sdk == 'true'
+        id: upload-artifact
+        with:
+          name: ${{ steps.artifact-name.outputs.artifact_name }}
+          path: ./apps/${{ inputs.app_name }}/openapi.json
+
+  build:
+    runs-on: arc-runners-haivivi
+    timeout-minutes: 60
+    outputs:
+      docker_image_tag: ${{ steps.set-docker-tag.outputs.docker_image_tag }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Docker meta
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.DOCKER_IMAGE }}
+          tags: |
+            type=ref,event=branch
+            type=ref,event=pr
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}}
+            type=sha
+
+      - name: Login Harbor
+        uses: docker/login-action@v3
+        with:
+          registry: '${{ secrets.HARBOR_REGISTRY }}'
+          username: '${{ secrets.HARBOR_USERNAME }}'
+          password: '${{ secrets.HARBOR_PASSWORD }}'
+
+      # - name: Setup pnpm with Verdaccio for self-hosted runner
+      #   run: |
+      #     pnpm config set registry http://verdaccio.verdaccio.svc.cluster.local:4873/
+      #     pnpm config get registry
+
+      - name: Build application in CI
+        if: ${{ inputs.build_in_ci == true }}
+        run: |
+          npx turbo@latest prune @haivivi/${{ inputs.app_name }} --docker
+          cd out/json
+          pnpm install --ignore-scripts
+          cp -r ../full/. .
+          pnpm run build --filter=@haivivi/${{ inputs.app_name }}
+        env:
+          NODE_ENV: production
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v5
+        with:
+          file: ${{ inputs.dockerfile_path }}
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          secrets: |
+            "github_token=${{ secrets.GITHUB_TOKEN }}"
+      
+      - name: Set docker image tag
+        id: set-docker-tag
+        run: |
+          echo "docker_image_tag=sha-$(echo $GITHUB_SHA | cut -c1-7)" >> $GITHUB_OUTPUT
+
+  gen-axios-sdk-ts:
+    needs: [check-sdk]
+    if: needs.check-sdk.outputs.new_axios_sdk == 'true' && github.event_name == 'pull_request'
+    runs-on: arc-runners-haivivi
+    timeout-minutes: 60
+    outputs:
+      sdk_name: ${{ steps.sdk-name.outputs.sdk_name }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Trigger ts sdk generation workflow and wait
+        uses: convictional/trigger-workflow-and-wait@v1.6.1
+        id: sdk-ts-generation
+        with:
+          owner: haivivi
+          repo: ${{ inputs.app_name }}-sdk-ts
+          github_token: ${{ secrets.DISPATCH_TOKEN }}
+          workflow_file_name: generate-sdk.yml
+          ref: refs/heads/main
+          client_payload: '{"artifactName": "${{ needs.check-sdk.outputs.artifact_name }}","runId": "${{ github.run_id }}","version": "${{ needs.check-sdk.outputs.sdk_version }}","prNumber": "${{ github.event.pull_request.number }}","prTitle": "${{ github.event.pull_request.title }}","prHtmlUrl": "${{ github.event.pull_request.html_url }}"}'
+
+      - name: Set sdk name
+        id: sdk-name
+        run: |
+          echo "sdk_name=${{ inputs.axios_sdk }}@${{ needs.check-sdk.outputs.sdk_version }}" >> $GITHUB_OUTPUT

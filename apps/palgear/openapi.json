@@ -1,5 +1,5 @@
 {
-  "hash": "7366b5d6c7a690f896e06f08026059e950f2fdc1c03d3cab7f45756426bdf2a5",
+  "hash": "58c6aa45a60eb05d7b2bfd2c3a808ad76a10ab51cd6d7984069cf4b53865778e",
   "openapi": "3.0.0",
   "paths": {
     "/palgear/v1/hello": {

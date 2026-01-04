@@ -1,0 +1,15 @@
+FROM harbor.36node.com/common/node:22-alpine3.21 AS runner
+WORKDIR /app
+
+ENV NODE_ENV production
+
+# Copy built application and dependencies from CI
+COPY out/json/ .
+
+# Copy SSL certificates
+COPY ssl ./ssl
+
+EXPOSE 9527
+ENV PORT 9527
+
+CMD node apps/pal/dist/main
