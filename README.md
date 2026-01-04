@@ -1,4 +1,4 @@
-# Haivivi core service Turborepo
+# Haivivi platform core service Turborepo
 
 欢迎加入 Haivivi core service 项目！本项目包含多个子项目，下面是如何安装、运行和管理它们的说明。
 
