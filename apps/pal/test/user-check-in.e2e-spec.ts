@@ -97,6 +97,7 @@ describe("user check in (e2e)", () => {
   it("use check in", async () => {
     const membership = await membershipService.create({
       uid: user.id,
+      pointBalance: 500,
     });
 
     const createUserCheckInRecordDto = {
@@ -121,7 +122,7 @@ describe("user check in (e2e)", () => {
     });
 
     let membershipResult = await membershipService.get(membership.id);
-    expect(membershipResult.pointBalance).toStrictEqual(settings.checkInPoint);
+    expect(membershipResult.pointBalance).toStrictEqual(settings.checkInPoint + 500);
     await delay(1000);
     // 校验Log
     let logs = await deviceLogService.list({
@@ -175,7 +176,7 @@ describe("user check in (e2e)", () => {
     const subtractResult = subtractResp.body;
     expect(subtractResult).toBeDefined();
     expect(subtractResult.pointBalance).toStrictEqual(
-      settings.checkInPoint - 100,
+      (settings.checkInPoint + 500) - 100,
     );
     await delay(1000);
     // 校验Log
@@ -202,7 +203,7 @@ describe("user check in (e2e)", () => {
     expect(deleteResp.statusCode).toBe(200);
 
     membershipResult = await membershipService.get(membership.id);
-    expect(membershipResult.pointBalance).toStrictEqual(-100);
+    expect(membershipResult.pointBalance).toStrictEqual(400);
 
     await delay(1000);
     // 校验Log
