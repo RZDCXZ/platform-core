@@ -53,3 +53,24 @@ export interface ListPlansQuery {
   updateAt_lt?: Date;
   updateAt_lte?: Date;
 }
+export interface CreatePlanDto {
+  name: string;
+  channelItems: Array<PlanChannelItem>;
+  type: PlanType;
+  period: PlanPeriod;
+  originalPrice?: string;
+  discountPrice: string;
+  firsttimePrice?: string;
+  enableFirsttimePrice?: boolean;
+}
+
+export interface UpdatePlanDto {
+  name?: string;
+  channelItems?: Array<PlanChannelItem>;
+  type?: PlanType;
+  period?: PlanPeriod;
+  originalPrice?: string;
+  discountPrice?: string;
+  firsttimePrice?: string;
+  enableFirsttimePrice?: boolean;
+}

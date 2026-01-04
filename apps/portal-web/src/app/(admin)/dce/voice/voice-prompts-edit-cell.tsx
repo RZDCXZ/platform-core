@@ -48,11 +48,13 @@ export function VoicePromptsInfoEditCell({
   voicePrompts,
   row,
   table,
+  title,
 }: {
   id: Voice["id"];
   voicePrompts?: Voice["voicePrompts"];
   row?: { index: number };
   table?: TableType;
+  title: string;
 }) {
   const [formKey, setFormKey] = useState(0);
   const form = useForm<EditVoicePromptsInfoSchemaType>({
@@ -144,7 +146,7 @@ export function VoicePromptsInfoEditCell({
         </div>
       )}
       renderView={() => <VoicePromptsInfoView voicePrompts={voicePrompts} />}
-      title="交互提示词"
+      title={title}
     />
   );
 }

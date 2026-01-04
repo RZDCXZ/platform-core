@@ -255,6 +255,7 @@ const useHook = ({
     supplierOptions,
     archived,
     bomOptions,
+    boms,
     getFilteredBomOptions,
     handleUpdateBom,
     createDialogOpen,

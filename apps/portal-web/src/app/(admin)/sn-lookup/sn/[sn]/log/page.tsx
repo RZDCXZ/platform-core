@@ -1,11 +1,11 @@
 import Link from "next/link";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getGearIdBySn, listLogsAction } from "@/app/(admin)/sn-lookup/action";
 import { LogFilter } from "@/app/(admin)/sn-lookup/components/log-filter";
 import { LogTable } from "@/app/(admin)/sn-lookup/components/log-table";
 import { toLogQuery } from "@/app/(admin)/sn-lookup/helper";
 import { LogProvider } from "@/app/(admin)/sn-lookup/use-log";
-import { PageTitle } from "@/components/page-title";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
@@ -32,9 +32,9 @@ async function SnLogPage(props: {
     });
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "SN 检索",
             path: routes.apps.snLookup.sn.index.path,
@@ -47,9 +47,9 @@ async function SnLogPage(props: {
             label: "日志",
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <div className="flex min-h-0 flex-1 flex-col gap-y-6">
         <Tabs
           defaultValue="logs"
@@ -85,7 +85,7 @@ async function SnLogPage(props: {
           </div>
         </LogProvider>
       </div>
-    </div>
+    </ContentContainer>
   );
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { NakedCard } from "@/components/card-container";
+import { TableCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
 import { usePermission } from "@/hooks/use-permission";
@@ -29,23 +29,21 @@ function GeneralCampaignTable() {
   });
 
   return (
-    <NakedCard className="flex max-h-full w-full flex-col overflow-hidden bg-transparent">
-      <div className="bg-card grow overflow-auto">
-        <ControlledDataTable
-          columns={columns}
-          data={generalCampaigns}
-          onPageChange={handlePageChange}
-          onSortChange={handleSortChange}
-          pageIndex={pageIndex}
-          pageSize={pageSize}
-          sorting={sorting ? stringToSortingState(sorting) : []}
-          total={total}
-          showPagination={false}
-          toolbarComponent={GeneralCampaignTableToolbar}
-          context={{ disableEdit: !canEdit }}
-        />
-      </div>
-    </NakedCard>
+    <TableCard>
+      <ControlledDataTable
+        columns={columns}
+        data={generalCampaigns}
+        onPageChange={handlePageChange}
+        onSortChange={handleSortChange}
+        pageIndex={pageIndex}
+        pageSize={pageSize}
+        sorting={sorting ? stringToSortingState(sorting) : []}
+        total={total}
+        showPagination={false}
+        toolbarComponent={GeneralCampaignTableToolbar}
+        context={{ disableEdit: !canEdit }}
+      />
+    </TableCard>
   );
 }
 

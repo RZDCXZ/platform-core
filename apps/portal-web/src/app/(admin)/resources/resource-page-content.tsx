@@ -20,7 +20,7 @@ export function ResourcePageContent({ view }: ResourcePageContentProps) {
 
   return (
     <>
-      <div className="flex grow flex-col gap-y-6 overflow-hidden">
+      <div className="flex min-h-0 grow flex-col gap-y-6">
         {view === "list" ? (
           <ResourceTable />
         ) : (

@@ -381,16 +381,22 @@ export function ControlledCombobox({
       <div className="flex flex-1 items-center gap-2">
         {/* 用于测量宽度的隐藏 span */}
         <span className="pointer-events-none invisible absolute h-0 overflow-hidden">
-          {selectedOptions.map((opt, idx) => (
-            <span
-              key={opt.value}
-              ref={(el) => {
-                tagRefs.current[idx] = el;
-              }}
-            >
-              {opt.label}
-            </span>
-          ))}
+          {selectedOptions.map((opt, idx) => {
+            // 优先使用 getLabelByValue 获取标签显示文本
+            const displayLabel = getLabelByValue
+              ? getLabelByValue(String(opt.value))
+              : opt.label;
+            return (
+              <span
+                key={opt.value}
+                ref={(el) => {
+                  tagRefs.current[idx] = el;
+                }}
+              >
+                {displayLabel}
+              </span>
+            );
+          })}
           {/* 用于测量 +n 宽度的隐藏元素 */}
           <span
             ref={plusNRef}
@@ -399,26 +405,32 @@ export function ControlledCombobox({
             +0
           </span>
         </span>
-        {visibleTags.map((opt) => (
-          <div
-            key={opt.value}
-            className="bg-foreground/5 group flex flex-shrink-0 items-center rounded px-2 text-xs"
-            style={{
-              backgroundColor: opt.color ? `${opt.color}1A` : "",
-              color: opt.color || undefined,
-            }}
-            title={opt.label}
-          >
-            {opt.label}
-            <X
-              className="text-muted-foreground hover:text-destructive ml-2 h-3 w-3 flex-shrink-0 cursor-pointer opacity-60 group-hover:opacity-100"
-              onClick={(e) => {
-                handleRemoveTag(e, opt.value);
+        {visibleTags.map((opt) => {
+          // 优先使用 getLabelByValue 获取标签显示文本
+          const displayLabel = getLabelByValue
+            ? getLabelByValue(String(opt.value))
+            : opt.label;
+          return (
+            <div
+              key={opt.value}
+              className="bg-foreground/5 group flex flex-shrink-0 items-center rounded px-2 text-xs"
+              style={{
+                backgroundColor: opt.color ? `${opt.color}1A` : "",
+                color: opt.color || undefined,
               }}
-              aria-label="移除"
-            />
-          </div>
-        ))}
+              title={displayLabel}
+            >
+              {displayLabel}
+              <X
+                className="text-muted-foreground hover:text-destructive ml-2 h-3 w-3 flex-shrink-0 cursor-pointer opacity-60 group-hover:opacity-100"
+                onClick={(e) => {
+                  handleRemoveTag(e, opt.value);
+                }}
+                aria-label="移除"
+              />
+            </div>
+          );
+        })}
         {hiddenCount > 0 && (
           <span className="text-muted-foreground flex-shrink-0">+{hiddenCount}</span>
         )}

@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { settings } from "@/config";
 import { listApplicationContents } from "@/features/website-content/application/service";
 import { ApplicationPage } from "@/features/website-content/application/types";
@@ -34,9 +34,10 @@ export default async function Page() {
 
   return (
     <ApplicationProvider data={data} previewEndpoint={previewEndpoint}>
-      <div className="flex h-[calc(100vh-112px)] flex-col gap-y-6 overflow-hidden">
-        <PageTitle
-          breadCrumbItems={[
+      <ContentContainer
+        className="overflow-hidden"
+        pageTitle={{
+          breadCrumbItems: [
             {
               label: "官网配置",
               path: routes.apps.owc.index.path,
@@ -45,10 +46,11 @@ export default async function Page() {
               label: "应用下载",
               active: true,
             },
-          ]}
-        />
+          ],
+        }}
+      >
         <ApplicationForm />
-      </div>
+      </ContentContainer>
     </ApplicationProvider>
   );
 }

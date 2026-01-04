@@ -95,6 +95,7 @@ export const useVoiceColumns = () => {
       header: "已上架",
       meta: {
         fixed: "right",
+        tooltip: "上架后，该角色能够使用该声音",
       },
       cell: ({ row }) => (
         <Switch

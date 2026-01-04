@@ -1,11 +1,11 @@
 import { toShortMongoId } from "@repo/ts-utils/string";
 import { notFound } from "next/navigation";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import {
   getNamespaceByIdOrNs,
   getUserById,
 } from "@/app/(admin)/partner-profile/user-mgt/action";
-import { PageContainer } from "@/components/page-container";
 import { getMyInfo } from "@/features/auth";
 import type { User } from "@/features/user";
 import { routes } from "@/lib/route";
@@ -36,28 +36,30 @@ async function EditUserPage(props: { params: Promise<{ id: string }> }) {
   const { data: scope } = await getNamespaceByIdOrNs(myInfo.scope);
 
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "我的企业",
-          path: routes.apps.partnerProfile.info.path,
-        },
-        {
-          label: "用户管理",
-          path: routes.apps.partnerProfile.user.view.path,
-        },
-        {
-          label: toShortMongoId(params.id),
-          path: routes.apps.partnerProfile.user.show.path(params.id),
-        },
-        {
-          label: "编辑",
-          active: true,
-        },
-      ]}
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
+          {
+            label: "我的企业",
+            path: routes.apps.partnerProfile.info.path,
+          },
+          {
+            label: "用户管理",
+            path: routes.apps.partnerProfile.user.view.path,
+          },
+          {
+            label: toShortMongoId(params.id),
+            path: routes.apps.partnerProfile.user.show.path(params.id),
+          },
+          {
+            label: "编辑",
+            active: true,
+          },
+        ],
+      }}
     >
       <EditUser roles={scope?.registerDefaultRoles || []} user={user} />
-    </PageContainer>
+    </ContentContainer>
   );
 }
 

@@ -1,4 +1,4 @@
-import { Wifi, Wrench } from "lucide-react";
+import { Building2, Wifi, Wrench } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
@@ -26,6 +26,13 @@ const menuItems: IMenuItem[] = [
     url: routes.apps.dlm.production.index.path,
     permissions: routes.apps.dlm.production.index.permissions,
     icon: <Wrench size={16} />,
+  },
+  {
+    key: "dlm-device-mfr",
+    label: "制造商",
+    url: routes.apps.dlm.deviceMfr.index.path,
+    permissions: routes.apps.dlm.deviceMfr.index.permissions,
+    icon: <Building2 size={16} />,
   },
 ];
 

@@ -1,6 +1,6 @@
 // Features module exports
 export * from "./access-policy";
-export * from "./aiot";
+export * from "./aiot/gear";
 export * from "./audio-track";
 export * from "./auth";
 export * from "./campaign";
@@ -27,7 +27,6 @@ export * from "./feedback";
 export * from "./figurine";
 export * from "./figurine-card";
 export * from "./figurine-card-gen-record";
-export * from "./gear";
 export * from "./label";
 export * from "./license-import-records";
 export * from "./material";
@@ -57,3 +56,4 @@ export * from "./website-content";
 export * from "./tuned-llm";
 export * from "./subscription";
 export * from "./order";
+export * from "./aiot/project";

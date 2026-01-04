@@ -56,7 +56,7 @@ export function FormInput<T extends FieldValues>({
                   </TooltipTrigger>
                   <TooltipContent
                     side="top"
-                    className="w-fit max-w-[280px] whitespace-normal"
+                    className="w-fit max-w-[280px] whitespace-normal text-pretty break-words"
                   >
                     {labelTooltip}
                   </TooltipContent>

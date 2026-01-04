@@ -1,6 +1,6 @@
 import { isArray } from "lodash";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listFeedback } from "@/features/feedback";
 import { ListFeedbackQuery } from "@/features/feedback/type";
 import { parsePaginationParams, parseTimeRange } from "@/helpers/search";
@@ -24,7 +24,9 @@ const toQuery = (searchParams: SearchParamsType): ListFeedbackQuery => {
   });
   const timeParams = parseTimeRange(searchParams);
   const restParams = Object.fromEntries(
-    Object.entries(searchParams).filter(([key]) => !/(\.start|\.end)$/.test(key)),
+    Object.entries(searchParams).filter(
+      ([key]) => !/(\.start|\.end)$/.test(key),
+    ),
   );
   return {
     offset,
@@ -45,9 +47,10 @@ export default async function Page(props: {
   );
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "用户反馈",
             path: routes.apps.cf.index.path,
@@ -56,8 +59,9 @@ export default async function Page(props: {
             label: "不良行为报告",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <AbuseReportProvider
         abuseReports={abuseReports}
         total={total}
@@ -67,11 +71,9 @@ export default async function Page(props: {
           isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
-          <AbuseReportSearchBar />
-          <AbuseReportTable />
-        </div>
+        <AbuseReportSearchBar />
+        <AbuseReportTable />
       </AbuseReportProvider>
-    </div>
+    </ContentContainer>
   );
 }

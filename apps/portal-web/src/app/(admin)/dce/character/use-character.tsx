@@ -15,6 +15,7 @@ import type { Voice } from "@/features/voice";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 import { useToast } from "@/hooks/use-toast";
+import { callActionWithIntercept } from "@/lib/action";
 
 import {
   createAccessPolicyAction,
@@ -167,7 +168,13 @@ const useHook = ({
           : (columnId === "tunedLLMBackupId" || columnId === "voiceBackupId") && value === ""
             ? { [columnId]: null }
             : { [columnId]: value };
-      const response = await updateCharacterAction(characterId, updatePayload);
+      const response = await callActionWithIntercept(
+        () => updateCharacterAction(characterId, updatePayload),
+        { toast: toaster }
+      );
+
+      if (!response) return;
+
       if (response.success) {
         toaster.success("角色列表更新成功");
       } else {
@@ -206,14 +213,21 @@ const useHook = ({
     if (added.length > 0) {
       const createResults = await Promise.all(
         added.map((value, i) =>
-          createAccessPolicyAction({
-            ...createConfig(value, i),
-            displayOrder: baseOrder + i / 1000,
-          }),
+          callActionWithIntercept(
+            () => createAccessPolicyAction({
+              ...createConfig(value, i),
+              displayOrder: baseOrder + i / 1000,
+            }),
+            { toast: toaster }
+          ),
         ),
       );
-      // 检查是否有权限错误
-      const failedResult = createResults.find((result) => !result.success);
+      // 检查是否有权限错误或404错误（返回null）或其他失败
+      const hasIntercepted = createResults.some((result) => result === null);
+      if (hasIntercepted) {
+        throw new Error("INTERCEPTED"); // 被拦截，抛出特殊错误
+      }
+      const failedResult = createResults.find((result) => result && !result.success);
       if (failedResult) {
         throw new Error(failedResult.message);
       }
@@ -223,11 +237,18 @@ const useHook = ({
     if (removed.length > 0) {
       const deleteResults = await Promise.all(
         removed.map((shelfItem) =>
-          deleteAccessPolicyAction(shelfItem.accessPolicyId),
+          callActionWithIntercept(
+            () => deleteAccessPolicyAction(shelfItem.accessPolicyId),
+            { toast: toaster }
+          ),
         ),
       );
-      // 检查是否有权限错误
-      const failedResult = deleteResults.find((result) => !result.success);
+      // 检查是否有权限错误或404错误（返回null）或其他失败
+      const hasIntercepted = deleteResults.some((result) => result === null);
+      if (hasIntercepted) {
+        throw new Error("INTERCEPTED"); // 被拦截，抛出特殊错误
+      }
+      const failedResult = deleteResults.find((result) => result && !result.success);
       if (failedResult) {
         throw new Error(failedResult.message);
       }
@@ -330,6 +351,10 @@ const useHook = ({
       toaster.success("角色列表更新成功");
     } catch (error) {
       console.error(error);
+      // 如果是被拦截的错误，不显示额外的toast（已经在拦截时显示过了）
+      if (error instanceof Error && error.message === "INTERCEPTED") {
+        return;
+      }
       const errorMessage =
         error instanceof Error ? error.message : "更新失败，请重试";
       router.refresh();

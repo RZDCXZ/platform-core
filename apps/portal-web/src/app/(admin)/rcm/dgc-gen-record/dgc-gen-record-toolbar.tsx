@@ -4,7 +4,7 @@ import { Plus } from "lucide-react";
 import { useState } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { permissions } from "@/lib/route";
 
 import { CreateDgcGenRecord } from "./create-dgc-gen-record";
@@ -24,20 +24,21 @@ export function DgcGenRecordTableToolbar({
           <PermissionGuard
             requiredPermissions={[permissions.rcm.dgcGenRecord.create]}
           >
-            <Button
-              className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+            <ResponsiveButton
+              className="py-1.5! h-8 rounded-lg bg-transparent text-xs leading-[18px]"
               variant="outline"
+              icon={Plus}
+              label="批量创建"
               onClick={() => setShowCreateDialog(true)}
-            >
-              <Plus size={16} />
-              批量创建
-            </Button>
+            />
           </PermissionGuard>
         </div>
         <div className="ml-auto">{pagination}</div>
       </div>
-      <CreateDgcGenRecord open={showCreateDialog} onClose={() => setShowCreateDialog(false)} />
+      <CreateDgcGenRecord
+        open={showCreateDialog}
+        onClose={() => setShowCreateDialog(false)}
+      />
     </>
-
   );
 }

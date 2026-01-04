@@ -4,7 +4,7 @@ import { type Table } from "@tanstack/react-table";
 import { Plus } from "lucide-react";
 
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { type AccessPolicy } from "@/features/access-policy";
 import { permissions } from "@/lib/route";
 
@@ -26,17 +26,16 @@ export function AccessPolicyTableToolbar({
         <PermissionGuard
           requiredPermissions={[permissions.apc.accessPolicy.create]}
         >
-          <Button
-            className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+          <ResponsiveButton
+            className="py-1.5! h-8 rounded-lg bg-transparent text-xs leading-[18px]"
             variant="outline"
             size="sm"
             onClick={() => {
               setShowCreateModal(true);
             }}
-          >
-            <Plus size={16} />
-            <span className="text-xs">新建访问策略</span>
-          </Button>
+            icon={Plus}
+            label="新建访问策略"
+          />
         </PermissionGuard>
       </div>
       {pagination}

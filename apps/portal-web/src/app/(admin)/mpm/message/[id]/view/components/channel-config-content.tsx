@@ -28,11 +28,9 @@ export function ChannelConfigContent({
             {"title" in config && config.title && (
               <div className="space-y-6">
                 <DescriptionItem label="语言">
-                  {iso6391.getNativeName(config.language) || "-"}
+                  {iso6391.getNativeName(config.language)}
                 </DescriptionItem>
-                <DescriptionItem label="标题">
-                  {config.title || "-"}
-                </DescriptionItem>
+                <DescriptionItem label="标题">{config.title}</DescriptionItem>
 
                 {config.content && (
                   <DescriptionItem

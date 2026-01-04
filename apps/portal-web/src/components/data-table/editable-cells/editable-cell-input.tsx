@@ -25,6 +25,11 @@ interface EditableCellInputProps extends EditableCellProps {
   fieldError?: string | null;
   className?: string;
   maxWidth?: number;
+  displaySuffix?: React.ReactNode;
+  // 数据表中对应的字段名（用于 columnId 和字段名不一致的情况）
+  dataFieldName?: string;
+  // 将值转换为表格数据的函数（用于嵌套对象更新）
+  valueTransformForTable?: (value: unknown) => unknown;
 }
 
 export function EditableCellInput({
@@ -42,6 +47,9 @@ export function EditableCellInput({
   className,
   disableEdit: disableEditProp,
   maxWidth = 480,
+  displaySuffix,
+  dataFieldName,
+  valueTransformForTable,
 }: EditableCellInputProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
@@ -64,8 +72,20 @@ export function EditableCellInput({
         return;
       }
 
+      // 使用 dataFieldName 或 columnId 作为更新字段名
+      const updateColumnId = dataFieldName || columnId;
+
+      // 转换值用于表格更新
+      const transformedValue = valueTransformForTable
+        ? valueTransformForTable(value)
+        : value;
+
       // 数据发生变化，更新表格数据
-      table.options.meta?.updateData(rowIndex, columnId, value);
+      table.options.meta?.updateData(
+        rowIndex,
+        updateColumnId,
+        transformedValue,
+      );
       setIsEditing(false);
       updateField(
         valueTransForm
@@ -113,11 +133,11 @@ export function EditableCellInput({
           input: cn("", classNames?.input),
         }}
         onBlur={() => {
-          validateAndUpdate(value);
+          validateAndUpdate(Number(value));
         }}
         onKeyDown={(e) => {
           if (e.key === "Enter") {
-            validateAndUpdate(value);
+            validateAndUpdate(Number(value));
           }
         }}
         onChange={(val) => {
@@ -158,7 +178,7 @@ export function EditableCellInput({
   );
 
   return (
-    <div className="relative size-full">
+    <div className={cn("relative size-full", isEditing && "z-10")}>
       {!disableEdit && isEditing ? (
         inputComponent
       ) : (
@@ -175,7 +195,10 @@ export function EditableCellInput({
             setIsEditing(true);
           }}
         >
-          <TextTruncate text={String(value)} lines={1} />
+          <div className="flex items-center gap-1.5 min-w-0 flex-1">
+            <TextTruncate text={String(value)} lines={1} />
+            {displaySuffix && <span className="shrink-0">{displaySuffix}</span>}
+          </div>
         </div>
       )}
       {displayError ? (

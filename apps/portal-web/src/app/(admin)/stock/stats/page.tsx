@@ -1,15 +1,15 @@
 import { notFound } from "next/navigation";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import {
   getStats,
-  listAllMfrs,
   listAllResellers,
-  listAllSellers,
   listDeviceSeriesByPolicy,
+  listMfrsByPolicy,
+  listSellersByPolicy,
 } from "@/app/(admin)/stock/action";
 import { toStatsQuery } from "@/app/(admin)/stock/stats/helper";
-import { PageContainer } from "@/components/page-container";
 import dayjs from "@/dayjs-config";
 import type { StockTimeline } from "@/features/stock";
 import { routes } from "@/lib/route";
@@ -30,34 +30,39 @@ export default async function StockStatsPage(props: {
     return notFound();
   }
 
-  const { data: resellers = [] } = await listAllResellers();
-  const { data: sellers = [] } = await listAllSellers();
-  const { data: mfrs = [] } = await listAllMfrs();
-
   let stats: StockTimeline[] = [];
   let latestState: StockTimeline | undefined;
   const { data: series = [] } = await listDeviceSeriesByPolicy([
     partner.id || "",
   ]);
+  const { data: resellers = [] } = await listAllResellers();
+  const { data: sellers = [] } = await listSellersByPolicy([
+    partner.id || "",
+  ]);
+  const { data: mfrs = [] } = await listMfrsByPolicy([
+    partner.id || "",
+  ]);
 
-  if (series.length > 0) {
-    const timeLineResp = await getStats(toStatsQuery(searchParams, series));
+  if (series.length > 0 && sellers.length > 0 && mfrs.length > 0) {
+    const timeLineResp = await getStats(toStatsQuery(searchParams, series, sellers, mfrs));
     stats = timeLineResp.data || [];
     latestState = stats.shift();
   }
 
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "库存管理",
-          path: routes.apps.stock.index.path,
-        },
-        {
-          label: "概览",
-          active: true,
-        },
-      ]}
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
+          {
+            label: "库存管理",
+            path: routes.apps.stock.index.path,
+          },
+          {
+            label: "概览",
+            active: true,
+          },
+        ],
+      }}
     >
       <StockStatsProvider
         latestState={latestState}
@@ -69,11 +74,9 @@ export default async function StockStatsPage(props: {
           (a, b) => dayjs(a.cutoffTime).unix() - dayjs(b.cutoffTime).unix(),
         )}
       >
-        <div className="space-y-6">
-          <StockStatsSearchBar />
-          <StatsGrid />
-        </div>
+        <StockStatsSearchBar />
+        <StatsGrid />
       </StockStatsProvider>
-    </PageContainer>
+    </ContentContainer>
   );
 }

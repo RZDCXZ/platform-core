@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "src/app/(admin)/action";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import {
   DeviceMfr,
   DeviceSeller,
@@ -16,6 +16,7 @@ import {
   listGiftCards,
   suggestGiftCardTags,
 } from "@/features/gift-card";
+import { listPlans } from "@/features/plan";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
 
@@ -44,11 +45,18 @@ export default async function Page(props: {
   }
   const searchParams = await props.searchParams;
 
-  const generalCampaignResp = await listGeneralCampaigns({
-    limit: 1000,
-    count: false,
-  });
-  const tagResp = await suggestGiftCardTags();
+  const [generalCampaignResp, plansResp, tagResp] = await Promise.all([
+    listGeneralCampaigns({
+      limit: 1000,
+      count: false,
+    }),
+    listPlans({
+      limit: 1000,
+      channels: ["GIFT_CARD"],
+      sort: "-createAt",
+    }),
+    suggestGiftCardTags(),
+  ]);
 
   let giftCards: GiftCard[];
   let total: number;
@@ -92,9 +100,10 @@ export default async function Page(props: {
   }
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "兑换卡管理",
             path: routes.apps.rcm.index.path,
@@ -103,8 +112,9 @@ export default async function Page(props: {
             label: "通用礼品卡管理",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <GiftCardProvider
         generalCampaigns={generalCampaignResp.result ?? []}
         tags={tagResp || []}
@@ -117,12 +127,11 @@ export default async function Page(props: {
         total={total}
         mfrs={mfrs}
         sellers={sellers}
+        plans={plansResp.result ?? []}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
-          <GiftCardSearchForm />
-          <GiftCardTable />
-        </div>
+        <GiftCardSearchForm />
+        <GiftCardTable />
       </GiftCardProvider>
-    </div>
+    </ContentContainer>
   );
 }

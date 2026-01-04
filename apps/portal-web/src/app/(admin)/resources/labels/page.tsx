@@ -1,5 +1,5 @@
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
-import { PageTitle } from "@/components/page-title";
 import { listResourceLabel } from "@/features/resource-label/service";
 import type { ListResourceLabelQuery } from "@/features/resource-label/types";
 import { parsePaginationParams } from "@/helpers/search";
@@ -41,9 +41,10 @@ export default async function ResourceLabelsPage(props: {
   );
 
   return (
-    <div className="flex h-[calc(100vh-114px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "资源管理",
             path: routes.apps.resource.index.path,
@@ -52,9 +53,9 @@ export default async function ResourceLabelsPage(props: {
             label: "资源标签",
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <ResourceLabelProvider
         resourceLabels={resourceLabelsRes.result ?? []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -64,6 +65,6 @@ export default async function ResourceLabelsPage(props: {
       >
         <ResourceLabelTable />
       </ResourceLabelProvider>
-    </div>
+    </ContentContainer>
   );
 }

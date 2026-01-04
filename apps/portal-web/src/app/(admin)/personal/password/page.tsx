@@ -1,4 +1,4 @@
-import { PageContainer } from "@/components/page-container";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { routes } from "@/lib/route";
 
 import { UpdatePassword } from "./update-password";
@@ -11,20 +11,22 @@ export const metadata: Metadata = {
 
 function UpdatePasswordPage() {
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "我的设置",
-          path: routes.apps.personal.index.path,
-        },
-        {
-          label: "修改密码",
-          active: true,
-        },
-      ]}
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
+          {
+            label: "我的设置",
+            path: routes.apps.personal.index.path,
+          },
+          {
+            label: "修改密码",
+            active: true,
+          },
+        ],
+      }}
     >
       <UpdatePassword />
-    </PageContainer>
+    </ContentContainer>
   );
 }
 

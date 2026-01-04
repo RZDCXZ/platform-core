@@ -28,6 +28,8 @@ import {
   ACTION_GIC_GEN_RECORD,
   JOB_GIC_GEN_RECORD,
 } from "src/config/constants";
+import { GeneralCampaignService } from "src/general-campaign";
+import { PlanService } from "src/plan";
 
 import { CreateGicGenRecordDto } from "./dto/create-gic-gen-record.dto";
 import { ListGicGenRecordQuery } from "./dto/list-gic-gen-record.dto";
@@ -44,6 +46,8 @@ export class GicGenRecordController {
     private readonly gicGenRecordService: GicGenRecordService,
     @InjectQueue(JOB_GIC_GEN_RECORD)
     private readonly gicGenRecordQueue: Queue,
+    private readonly generalCampaignService: GeneralCampaignService,
+    private readonly planService: PlanService,
   ) {}
 
   /**
@@ -56,6 +60,32 @@ export class GicGenRecordController {
   })
   @Post()
   async create(@Body() createDto: CreateGicGenRecordDto) {
+    const generalCampaign = await this.generalCampaignService.get(createDto.generalCampaign);
+    if (!generalCampaign) {
+      throw new NotFoundException({
+        code: errCodes.GENERAL_CAMPAIGN_NOT_FOUND,
+        message: `General campaign ${createDto.generalCampaign} not found.`,
+        details: [
+          {
+            message: `General campaign ${createDto.generalCampaign} not found.`,
+            field: "generalCampaignId",
+          },
+        ],
+      });
+    }
+    const plan = await this.planService.get(generalCampaign.freePlan.id);
+    if (!plan) {
+      throw new NotFoundException({
+        code: errCodes.PLAN_NOT_FOUND,
+        message: `Plan ${generalCampaign.freePlan.id} not found.`,
+        details: [
+          {
+            message: `Plan ${generalCampaign.freePlan.id} not found.`,
+            field: "generalCampaignId",
+          },
+        ],
+      });
+    }
     const record = await this.gicGenRecordService.create(createDto);
 
     await this.gicGenRecordQueue.add(ACTION_GIC_GEN_RECORD, record.id);
@@ -123,6 +153,34 @@ export class GicGenRecordController {
     @Param("gicGenRecordId") gicGenRecordId: string,
     @Body() updateDto: UpdateGicGenRecordDto,
   ) {
+    if (updateDto.generalCampaign) {
+      const generalCampaign = await this.generalCampaignService.get(updateDto.generalCampaign);
+      if (!generalCampaign) {
+        throw new NotFoundException({
+          code: errCodes.GENERAL_CAMPAIGN_NOT_FOUND,
+          message: `General campaign ${updateDto.generalCampaign} not found.`,
+          details: [
+            {
+              message: `General campaign ${updateDto.generalCampaign} not found.`,
+              field: "generalCampaignId",
+            },
+          ],
+        });
+      }
+      const plan = await this.planService.get(generalCampaign.freePlan.id);
+      if (!plan) {
+        throw new NotFoundException({
+          code: errCodes.PLAN_NOT_FOUND,
+          message: `Plan ${generalCampaign.freePlan.id} not found.`,
+          details: [
+            {
+              message: `Plan ${generalCampaign.freePlan.id} not found.`,
+              field: "generalCampaignId",
+            },
+          ],
+        });
+      }
+    }
     const record = await this.gicGenRecordService.update(
       gicGenRecordId,
       updateDto,

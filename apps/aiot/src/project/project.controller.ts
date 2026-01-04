@@ -92,8 +92,8 @@ export class ProjectController {
     type: Project,
   })
   @Post()
-  create(@Req() req: RequestWithPassport, @Body() createDto: CreateProjectDto) {
-    const uid = req.user.subject;
+  create(@Req() req: Request, @Body() createDto: CreateProjectDto) {
+    const uid = req.get("run-as") || get(req, "user.subject");
     return this.projectService.create(uid, createDto);
   }
 

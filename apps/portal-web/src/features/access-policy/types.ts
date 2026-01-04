@@ -1,9 +1,9 @@
+import { Gear } from "../aiot/gear";
 import { Album } from "../album";
 import { AudioTrack } from "../audio-track";
 import { Character } from "../character";
 import { ChatTopic } from "../chat-topics";
 import { DeviceSeries } from "../device-series";
-import { Gear } from "../gear";
 import { Namespace } from "../namespace";
 import { Podcast } from "../podcast";
 import { User } from "../user";

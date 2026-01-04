@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getNamespaceByIdOrNs } from "@/app/(admin)/partner-profile/user-mgt/action";
-import { PageContainer } from "@/components/page-container";
 import { getMyInfo } from "@/features/auth";
 import { routes } from "@/lib/route";
 
@@ -28,27 +28,29 @@ async function CreateUserPage(props: {
   const { data: scope } = await getNamespaceByIdOrNs(myInfo.scope);
 
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "我的企业",
-          path: routes.apps.partnerProfile.info.path,
-        },
-        {
-          label: "用户管理",
-          path: routes.apps.partnerProfile.user.view.path,
-        },
-        {
-          label: "创建用户",
-          active: true,
-        },
-      ]}
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
+          {
+            label: "我的企业",
+            path: routes.apps.partnerProfile.info.path,
+          },
+          {
+            label: "用户管理",
+            path: routes.apps.partnerProfile.user.view.path,
+          },
+          {
+            label: "创建用户",
+            active: true,
+          },
+        ],
+      }}
     >
       <CreateUser
         ns={searchParams.ns}
         roles={scope?.registerDefaultRoles || []}
       />
-    </PageContainer>
+    </ContentContainer>
   );
 }
 

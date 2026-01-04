@@ -15,6 +15,7 @@ import { useCharacter } from "@/app/(admin)/dce/character/use-character";
 import { type Figurine } from "@/features/figurine";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
+import { callActionWithIntercept } from "@/lib/action";
 
 const useHook = () => {
   const { character } = useCharacter();
@@ -72,32 +73,35 @@ const useHook = () => {
   }) => {
     setIsLoading(true);
     const figurine = figurines[rowIndex];
-    try {
-      const response = await updateFigurineAction(figurine.id, {
+
+    const response = await callActionWithIntercept(
+      () => updateFigurineAction(figurine.id, {
         ...(columnId && { [columnId]: value }),
         ...data,
         characterId: character?.id,
-      });
+      }),
+      { toast: toaster }
+    );
 
-      if (response.success) {
-        const newFigurine = response.data;
-        setFigurines((pre) =>
-          pre.map((t) => {
-            if (t.id === newFigurine?.id) return newFigurine;
-            return t;
-          }),
-        );
-      } else if (response.errors && Object.keys(response.errors).length > 0) {
-        Object.entries(response.errors).forEach(([_key, _value]) => {
-          toaster.error(`小塑像列表更新失败: ${_value}`);
-        });
-      } else {
-        toaster.error("小塑像列表更新失败");
-      }
-    } catch {
-      toaster.error("更新失败，请重试");
-    } finally {
-      setIsLoading(false);
+    setIsLoading(false);
+
+    if (!response) return;
+
+    if (response.success) {
+      const newFigurine = response.data;
+      setFigurines((pre) =>
+        pre.map((t) => {
+          if (t.id === newFigurine?.id) return newFigurine;
+          return t;
+        }),
+      );
+      toaster.success("小塑像列表更新成功");
+    } else if (response.errors && Object.keys(response.errors).length > 0) {
+      Object.entries(response.errors).forEach(([_key, _value]) => {
+        toaster.error(`小塑像列表更新失败: ${_value}`);
+      });
+    } else {
+      toaster.error("小塑像列表更新失败");
     }
   };
 

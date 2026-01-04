@@ -110,6 +110,7 @@ export const useChatTopicColumns = () => {
       header: "已上架",
       meta: {
         fixed: "right",
+        tooltip: "上架后，该角色能够使用该聊天主题",
       },
       cell: ({ row }) => (
         <Switch

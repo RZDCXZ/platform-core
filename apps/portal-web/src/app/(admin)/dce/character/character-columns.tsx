@@ -30,6 +30,7 @@ import { genderOptions, typeOptions } from "@/features/character/dto";
 import { PresetLabelKey } from "@/features/resource-label";
 import { usePermission } from "@/hooks/use-permission";
 import { useToast } from "@/hooks/use-toast";
+import { callActionWithIntercept } from "@/lib/action";
 import { permissions } from "@/lib/route";
 
 import { deleteCharacterAction } from "./action";
@@ -76,7 +77,13 @@ export const useCharacterColumns = () => {
           </div>
         ),
         onConfirm: async () => {
-          const response = await deleteCharacterAction(characterToDelete.id);
+          const response = await callActionWithIntercept(
+            () => deleteCharacterAction(characterToDelete.id),
+            { toast: toaster }
+          );
+
+          if (!response) return;
+
           if (response.success) {
             toaster.success("角色删除成功");
           } else {
@@ -218,7 +225,7 @@ export const useCharacterColumns = () => {
                     value={mediaAssets}
                     table={table}
                     canView={false}
-                    title="多媒体资源"
+                    title={`角色"${row.original.name}"的多媒体资源`}
                     onUpdate={(data) => {
                       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
                       const norm = (v: any) =>
@@ -398,25 +405,35 @@ export const useCharacterColumns = () => {
               createAble: true,
               onCreateOption: async (inputValue) => {
                 // 创建新label的逻辑
-                const newLabel = await createLabelAction(
-                  {
-                    name: inputValue.trim(),
-                    color: "#8c8c8c",
-                  },
-                  false, // 为了保证交互，不调用这里的revalidatePath，而是通过updateLabelAction的revalidatePath确保labelOptions的同步
+                const newLabel = await callActionWithIntercept(
+                  () => createLabelAction(
+                    {
+                      name: inputValue.trim(),
+                      color: "#8c8c8c",
+                    },
+                    false, // 为了保证交互，不调用这里的revalidatePath，而是通过updateLabelAction的revalidatePath确保labelOptions的同步
+                  ),
+                  { toast: toaster }
                 );
+
+                if (!newLabel || !newLabel.success) {
+                  // 如果创建失败，返回一个临时的选项
+                  return {
+                    value: "",
+                    label: inputValue.trim(),
+                    color: "#8c8c8c",
+                  };
+                }
+
                 //把新Label添加到labelOptions中
-                labelOptions.push({
-                  value: newLabel.data?.id ?? "",
-                  label: newLabel.data?.name ?? "",
-                  color: newLabel.data?.color ?? "#8c8c8c",
-                });
-                // 返回
-                return {
+                const option = {
                   value: newLabel.data?.id ?? "",
                   label: newLabel.data?.name ?? "",
                   color: newLabel.data?.color ?? "#8c8c8c",
                 };
+                labelOptions.push(option);
+                // 返回
+                return option;
               },
             }}
             dataFieldName="labels"
@@ -517,7 +534,7 @@ export const useCharacterColumns = () => {
             columnId="intro"
             rowIndex={row.index}
             schema={editCharacterSchema.shape.intro}
-            title="角色介绍"
+            title={`角色"${row.original.name}"的角色介绍`}
             table={table}
             updateField={({ columnId, value }) =>
               handleUpdateCharacter(row.original.id, columnId, value)
@@ -535,7 +552,7 @@ export const useCharacterColumns = () => {
             columnId="story"
             rowIndex={row.index}
             schema={editCharacterSchema.shape.story}
-            title="角色故事"
+            title={`角色"${row.original.name}"的角色故事`}
             table={table}
             updateField={({ columnId, value }) =>
               handleUpdateCharacter(row.original.id, columnId, value)
@@ -555,6 +572,7 @@ export const useCharacterColumns = () => {
             id={row.original.id}
             row={row}
             table={table}
+            title={`角色"${row.original.name}"的作者信息`}
           />
         ),
       }),
@@ -626,7 +644,7 @@ export const useCharacterColumns = () => {
             columnId="prompt"
             rowIndex={row.index}
             schema={editCharacterSchema.shape.prompt}
-            title="提示词"
+            title={`角色"${row.original.name}"的提示词`}
             updateField={({ columnId, value }) =>
               handleUpdateCharacter(row.original.id, columnId, value)
             }
@@ -645,6 +663,7 @@ export const useCharacterColumns = () => {
             id={row.original.id}
             row={row}
             table={table}
+            title={`角色"${row.original.name}"的交互提示词`}
           />
         ),
       }),
@@ -715,7 +734,7 @@ export const useCharacterColumns = () => {
             columnId="parameter"
             rowIndex={row.index}
             schema={editCharacterSchema.shape.parameter}
-            title="拓展信息"
+            title={`角色"${row.original.name}"的拓展信息`}
             table={table}
             updateField={({ columnId, value }) =>
               handleUpdateCharacter(row.original.id, columnId, value)

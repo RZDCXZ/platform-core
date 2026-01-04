@@ -132,6 +132,7 @@ export const useCharacterColumnsInSeries = () => {
       header: "已上架",
       meta: {
         fixed: "right",
+        tooltip: "上架后，该设备系列的用户能够访问该角色",
       },
       cell: ({ row }) => (
         <Switch

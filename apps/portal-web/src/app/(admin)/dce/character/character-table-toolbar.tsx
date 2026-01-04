@@ -7,7 +7,7 @@ import { useState } from "react";
 
 import { LabelManageDialog } from "@/app/(admin)/dce/components/label";
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { type Character } from "@/features/character";
 import { permissions } from "@/lib/route";
 
@@ -39,52 +39,48 @@ export function CharacterTableToolbar({
     <div className="bg-card border-border-table flex flex-none flex-col border-b-[0.5px]">
       <div className="flex justify-start gap-3 p-4">
         <PermissionGuard requiredPermissions={[permissions.dce.create]}>
-          <Button
-            className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+          <ResponsiveButton
+            icon={Plus}
+            label="新增角色"
+            className="py-1.5! h-8 rounded-lg bg-transparent text-xs leading-[18px]"
             onClick={() => {
               setShowCreateModal(true);
             }}
             variant="outline"
-          >
-            <Plus size={16} />
-            新增角色
-          </Button>
+          />
         </PermissionGuard>
         <PermissionGuard requiredPermissions={[permissions.dce.label.view]}>
-          <Button
-            className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+          <ResponsiveButton
+            icon={Tag}
+            label="管理label"
+            className="py-1.5! h-8 rounded-lg bg-transparent text-xs leading-[18px]"
             onClick={() => {
               setShowLabelDialog(true);
             }}
             variant="outline"
-          >
-            <Tag size={16} />
-            管理label
-          </Button>
+          />
         </PermissionGuard>
         <PermissionGuard requiredPermissions={[permissions.dce.switch]}>
-          <Button
-            className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+          <ResponsiveButton
+            icon={Repeat}
+            label="切换模型"
+            className="py-1.5! h-8 rounded-lg bg-transparent text-xs leading-[18px]"
             onClick={() => {
               setShowSwitchModelDrawer(true);
             }}
             variant="outline"
-          >
-            <Repeat size={16} />
-            切换模型
-          </Button>
+          />
         </PermissionGuard>
         <PermissionGuard requiredPermissions={[permissions.dce.switch]}>
-          <Button
-            className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+          <ResponsiveButton
+            icon={Repeat}
+            label="切换声音"
+            className="py-1.5! h-8 rounded-lg bg-transparent text-xs leading-[18px]"
             onClick={() => {
               setShowSwitchVoiceDrawer(true);
             }}
             variant="outline"
-          >
-            <Repeat size={16} />
-            切换声音
-          </Button>
+          />
         </PermissionGuard>
         <div className="ml-auto">{pagination}</div>
       </div>

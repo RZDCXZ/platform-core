@@ -21,7 +21,7 @@ interface CreateGicGenRecordProps {
 }
 
 export function CreateGicGenRecord({ onClose, open }: CreateGicGenRecordProps) {
-  const { sellerOptions, mfrOptions } = useGicGenRecord();
+  const { sellerOptions, mfrOptions, planOptions } = useGicGenRecord();
   const { form, handleSubmit, isLoading, resetForm } = useFormDialog({
     schema: createGicGenRecordSchema,
     defaultValues: {
@@ -81,6 +81,8 @@ export function CreateGicGenRecord({ onClose, open }: CreateGicGenRecordProps) {
         placeholder="请选择促销"
         allowClear
         searchAble
+        planOptions={planOptions}
+        filterDeletedPlans={true}
       />
       <FormNumberInput
         name="quantity"

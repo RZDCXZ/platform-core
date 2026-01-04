@@ -1,7 +1,7 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/time";
-import { Trash2 } from "lucide-react";
+import { Info, Trash2 } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 
 import {
@@ -14,10 +14,16 @@ import {
   type UpdateFieldDto,
 } from "@/components/data-table";
 import { useConfirmDialog } from "@/components/dialog";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { type Campaign } from "@/features/campaign";
 import { usePermission } from "@/hooks/use-permission";
 import { useToast } from "@/hooks/use-toast";
 import { permissions } from "@/lib/route";
+import { cn } from "@/lib/utils";
 
 import {
   deleteCampaignAction,
@@ -122,22 +128,44 @@ export const useCampaignColumns = () => {
         id: "name",
         header: "促销名",
         meta: { fixed: "left", inlineEditing: true },
-        cell: ({ cell, row, table }) => (
-          <EditableCellInput
-            columnId="name"
-            rowIndex={row.index}
-            schema={editCampaignSchema.shape.name}
-            table={table}
-            updateField={handleUpdate}
-            value={cell.getValue()}
-            fieldError={fieldErrors[`${row.index}-name`]}
-            editorProps={{
-              classNames: {
-                input: "field-sizing-content",
-              },
-            }}
-          />
-        ),
+        cell: ({ cell, row, table }) => {
+          // 检查套餐是否被删除
+          const planExists = planOptions.some(
+            (item) => item.value === row.original.freePlan.id,
+          );
+          const infoIcon = !planExists ? (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Info className="shrink-0 cursor-pointer text-foreground" size={14} />
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>该促销的套餐已被删除</p>
+              </TooltipContent>
+            </Tooltip>
+          ) : null;
+
+          return (
+            <EditableCellInput
+              columnId="name"
+              rowIndex={row.index}
+              schema={editCampaignSchema.shape.name}
+              table={table}
+              updateField={handleUpdate}
+              value={cell.getValue()}
+              fieldError={fieldErrors[`${row.index}-name`]}
+              className={!planExists ? "text-destructive" : ""}
+              displaySuffix={infoIcon}
+              editorProps={{
+                classNames: {
+                  input: cn(
+                    "field-sizing-content",
+                    !planExists && "text-destructive",
+                  ),
+                },
+              }}
+            />
+          );
+        },
       }),
 
       // GTM标记
@@ -180,6 +208,10 @@ export const useCampaignColumns = () => {
           meta: { inlineEditing: true },
           size: 400,
           cell: ({ row, table }) => {
+            // 如果套餐不在选项中（被删除），则显示为空
+            const planExists = planOptions.some(
+              (item) => item.value === row.original.freePlan.id,
+            );
             return (
               <EditableCellCombobox
                 columnId="planId"
@@ -187,7 +219,17 @@ export const useCampaignColumns = () => {
                 schema={editCampaignSchema.shape.planId}
                 table={table}
                 updateField={handleUpdate}
-                value={row.original.freePlan.id}
+                value={planExists ? row.original.freePlan.id : ""}
+                fieldError={fieldErrors[`${row.index}-planId`]}
+                valueTransformForTable={(value) => {
+                  // 找到对应的 plan 对象
+                  const selectedPlan = planOptions.find((opt) => opt.value === value);
+                  return {
+                    id: value,
+                    name: selectedPlan?.label || "",
+                  };
+                }}
+                dataFieldName="freePlan"
                 editorProps={{
                   options: planOptions,
                   searchAble: true,
@@ -213,6 +255,11 @@ export const useCampaignColumns = () => {
             table={table}
             updateField={handleUpdate}
             value={row.original.freePlan.quantity}
+            dataFieldName="freePlan"
+            valueTransformForTable={(value) => ({
+              id: row.original.freePlan.id,
+              quantity: value,
+            })}
             editorProps={{ classNames: { wrapper: "w-[120px]" } }}
             onlyNumber
           />

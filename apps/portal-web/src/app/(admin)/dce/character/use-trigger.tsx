@@ -20,6 +20,7 @@ import {
 } from "@/features/trigger";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
+import { callActionWithIntercept } from "@/lib/action";
 
 const useHook = ({ wwwEndpoint }: { wwwEndpoint: string }) => {
   const { character } = useCharacter();
@@ -85,31 +86,33 @@ const useHook = ({ wwwEndpoint }: { wwwEndpoint: string }) => {
     setIsLoading(true);
     const trigger = triggers[rowIndex];
 
-    try {
-      const response = await updateTriggerAction(trigger.id, {
+    const response = await callActionWithIntercept(
+      () => updateTriggerAction(trigger.id, {
         [columnId]: value,
         target: character?.id,
-      });
+      }),
+      { toast: toaster }
+    );
 
-      if (response.success) {
-        const newTrigger = response.data;
-        setTriggers((pre) =>
-          pre.map((t) => {
-            if (t.id === newTrigger?.id) return newTrigger;
-            return t;
-          }),
-        );
-      } else if (response.errors && Object.keys(response.errors).length > 0) {
-        Object.entries(response.errors).forEach(([_key, _value]) => {
-          toaster.error(`触发器列表更新失败: ${_value}`);
-        });
-      } else {
-        toaster.error("触发器列表更新失败");
-      }
-    } catch {
-      toaster.error("更新失败，请重试");
-    } finally {
-      setIsLoading(false);
+    setIsLoading(false);
+
+    if (!response) return;
+
+    if (response.success) {
+      const newTrigger = response.data;
+      setTriggers((pre) =>
+        pre.map((t) => {
+          if (t.id === newTrigger?.id) return newTrigger;
+          return t;
+        }),
+      );
+      toaster.success("触发器列表更新成功");
+    } else if (response.errors && Object.keys(response.errors).length > 0) {
+      Object.entries(response.errors).forEach(([_key, _value]) => {
+        toaster.error(`触发器列表更新失败: ${_value}`);
+      });
+    } else {
+      toaster.error("触发器列表更新失败");
     }
   };
 

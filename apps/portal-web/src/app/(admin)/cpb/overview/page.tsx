@@ -1,12 +1,11 @@
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { routes } from "@/lib/route";
 
 import { CpbOverview } from "./cpb-overview";
 export default function CpbOverviewLayout() {
   return (
-    <div className="flex h-[calc(100vh-112px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer pageTitle={{
+        breadCrumbItems: [
           {
             label: "角色活跃度看板",
             path: routes.apps.cpb.index.path,
@@ -15,9 +14,9 @@ export default function CpbOverviewLayout() {
             label: "概览",
             active: true,
           },
-        ]}
-      />
+        ]
+    }}>
       <CpbOverview />
-    </div>
+    </ContentContainer>
   );
 }

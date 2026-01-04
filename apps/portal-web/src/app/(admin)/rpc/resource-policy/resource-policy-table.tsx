@@ -1,6 +1,6 @@
 "use client";
 
-import { NakedCard } from "@/components/card-container";
+import { TableCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
 
@@ -21,7 +21,7 @@ export function ResourcePolicyTable() {
 
   const resourcePolicyColumns = useResourcePolicyColumns();
   return (
-    <NakedCard className="flex size-full flex-col overflow-scroll bg-transparent">
+    <TableCard>
       <ControlledDataTable
         columns={resourcePolicyColumns}
         data={resourcePolicies}
@@ -36,6 +36,6 @@ export function ResourcePolicyTable() {
         showPagination={false}
         toolbarComponent={ResourcePolicyTableToolbar}
       />
-    </NakedCard>
+    </TableCard>
   );
 }

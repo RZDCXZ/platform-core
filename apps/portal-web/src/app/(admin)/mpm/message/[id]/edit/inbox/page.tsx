@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getMessageAction } from "@/app/(admin)/mpm/message/action";
 import { withKey } from "@/app/(admin)/mpm/utils";
-import { PageTitle } from "@/components/page-title";
 import { getPushProject } from "@/features/push/project";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
@@ -48,10 +48,11 @@ export default async function Page({ params, searchParams }: PageProps) {
   }
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col overflow-hidden">
-      <PageTitle
-        showBack={true}
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        showBack: true,
+        breadCrumbItems: [
           {
             label: "消息与推送管理",
             path: withKey(routes.apps.mpm.index.path, projectKey),
@@ -64,15 +65,14 @@ export default async function Page({ params, searchParams }: PageProps) {
             label: "编辑应用内消息",
             active: true,
           },
-        ]}
+        ],
+      }}
+    >
+      <InboxMessageEditForm
+        message={message}
+        projectId={projectId}
+        projectKey={projectKey}
       />
-      <div className="h-full flex-1 overflow-x-auto">
-        <InboxMessageEditForm
-          message={message}
-          projectId={projectId}
-          projectKey={projectKey}
-        />
-      </div>
-    </div>
+    </ContentContainer>
   );
 }

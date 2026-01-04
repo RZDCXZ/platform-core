@@ -23,7 +23,7 @@ export function MessageInfo({ message, title }: MessageInfoProps) {
 
       <Description className="space-y-6 p-5">
         <DescriptionItem label="消息标题">
-          {message.title || "-"}
+          {message.title}
         </DescriptionItem>
 
         {message.tags && message.tags.length > 0 && (
@@ -46,7 +46,7 @@ export function MessageInfo({ message, title }: MessageInfoProps) {
         </DescriptionItem>
 
         <DescriptionItem label="过期时间">
-          {message.expiresAt ? ymdhms(message.expiresAt) : "-"}
+          {message.expiresAt ? ymdhms(message.expiresAt) : null}
         </DescriptionItem>
 
         {message.scheduledAt && (
@@ -69,9 +69,7 @@ export function MessageInfo({ message, title }: MessageInfoProps) {
                 <div>已读: {message.statusSummary.readCount}</div>
                 <div>发送失败: {message.statusSummary.failedCount}</div>
               </div>
-            ) : (
-              "-"
-            )}
+            ) : null}
           </DescriptionItem>
         )}
 

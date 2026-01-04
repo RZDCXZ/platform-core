@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import {
   Tooltip,
   TooltipContent,
@@ -68,17 +68,16 @@ export function ResourceTableToolbar({
         </div>
 
         <PermissionGuard requiredPermissions={[permissions.resource.create]}>
-          <Button
-            className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+          <ResponsiveButton
+            icon={Plus}
+            label="新建资源"
+            className="py-1.5! h-8 rounded-lg bg-transparent text-xs leading-[18px]"
             variant="outline"
             size="sm"
             onClick={() => {
               setShowCreateModal(true);
             }}
-          >
-            <Plus size={16} />
-            新建资源
-          </Button>
+          />
         </PermissionGuard>
         <PermissionGuard
           requiredPermissions={
@@ -93,14 +92,13 @@ export function ResourceTableToolbar({
                 : routes.apps.resource.bulkCreateResource.path
             }
           >
-            <Button
-              className="py-1.5! flex h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+            <ResponsiveButton
+              icon={Upload}
+              label="批量新建"
+              className="py-1.5! flex h-8 rounded-lg bg-transparent text-xs leading-[18px]"
               variant="outline"
               size="sm"
-            >
-              <Upload size={16} />
-              批量新建
-            </Button>
+            />
           </Link>
         </PermissionGuard>
       </div>

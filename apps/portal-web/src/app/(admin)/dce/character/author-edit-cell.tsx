@@ -21,6 +21,7 @@ import { FileTypeAlias } from "@/components/uploader/types";
 import type { Character } from "@/features/character";
 import { PresetLabelKey } from "@/features/resource-label";
 import { useToast } from "@/hooks/use-toast";
+import { callActionWithIntercept } from "@/lib/action";
 
 import { updateCharacterAction } from "./action";
 import { editCharacterAuthorInfoSchema } from "./schema";
@@ -38,7 +39,7 @@ export function AuthorInfoView({
     <Description>
       <DescriptionContent className="flex flex-col gap-6 p-5">
         <DescriptionItem key="1" label="创作者">
-          {designer?.name || "--"}
+          {designer?.name}
         </DescriptionItem>
         <DescriptionItem key="2" label="创作者头像">
           {designer?.avatar ? (
@@ -46,12 +47,10 @@ export function AuthorInfoView({
               fileUrl={designer.avatar}
               size="md"
             />
-          ) : (
-            "--"
-          )}
+          ) : null}
         </DescriptionItem>
         <DescriptionItem key="3" label="动画作者">
-          {animator?.name || "--"}
+          {animator?.name}
         </DescriptionItem>
         <DescriptionItem key="4" label="动画作者头像">
           {animator?.avatar ? (
@@ -59,9 +58,7 @@ export function AuthorInfoView({
               fileUrl={animator.avatar}
               size="md"
             />
-          ) : (
-            "--"
-          )}
+          ) : null}
         </DescriptionItem>
       </DescriptionContent>
     </Description>
@@ -70,6 +67,7 @@ export function AuthorInfoView({
 
 export function AuthorInfoEditCell({
   id,
+  title,
   designer,
   animator,
   row,
@@ -80,6 +78,7 @@ export function AuthorInfoEditCell({
   animator?: Character["animator"];
   row?: { index: number };
   table?: TableType;
+  title: string;
 }) {
   // const [formKey, setFormKey] = useState(0);
   const form = useForm<EditCharacterAuthorInfoSchemaType>({
@@ -107,18 +106,20 @@ export function AuthorInfoEditCell({
     designer?: Character["designer"];
     animator?: Character["animator"];
   }) => {
-    try {
-      const response = await updateCharacterAction(id, {
+    const response = await callActionWithIntercept(
+      () => updateCharacterAction(id, {
         designer,
         animator,
-      });
-      if (response.success) {
-        toaster.success("角色列表更新成功");
-      } else {
-        toaster.error(response.message || "角色列表更新失败");
-      }
-    } catch {
-      toaster.error("更新失败，请重试");
+      }),
+      { toast: toaster }
+    );
+
+    if (!response) return;
+
+    if (response.success) {
+      toaster.success("角色列表更新成功");
+    } else {
+      toaster.error(response.message || "角色列表更新失败");
     }
   };
 
@@ -202,7 +203,7 @@ export function AuthorInfoEditCell({
       renderView={() => (
         <AuthorInfoView animator={animator} designer={designer} />
       )}
-      title="作者信息"
+      title={title}
     />
   );
 }

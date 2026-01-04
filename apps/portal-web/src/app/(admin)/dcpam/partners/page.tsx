@@ -1,10 +1,10 @@
 import { isArray } from "lodash";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listAllPartners } from "@/app/(admin)/dcpam/partners/action";
 import { PartnerTable } from "@/app/(admin)/dcpam/partners/partner-table";
 import PartnerSearchBar from "@/app/(admin)/dcpam/partners/partner.search";
 import { PartnersProvider } from "@/app/(admin)/dcpam/partners/use-partners";
-import { PageTitle } from "@/components/page-title";
 import type { ListPartnerQuery } from "@/features/partner";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -30,9 +30,10 @@ async function PartnerListPage(props: {
   const searchParams = await props.searchParams;
   const partnersResp = await listAllPartners(toQuery(searchParams));
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "企业访问权限管理",
             path: routes.apps.dcpam.index.path,
@@ -41,8 +42,9 @@ async function PartnerListPage(props: {
             label: "企业列表",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <PartnersProvider
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
@@ -52,12 +54,10 @@ async function PartnerListPage(props: {
         }
         total={partnersResp.data?.total || 0}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
-          <PartnerSearchBar />
-          <PartnerTable />
-        </div>
+        <PartnerSearchBar />
+        <PartnerTable />
       </PartnersProvider>
-    </div>
+    </ContentContainer>
   );
 }
 

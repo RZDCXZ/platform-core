@@ -134,7 +134,7 @@ export const usePodcastColumns = () => {
                     value={mediaAssets}
                     table={table}
                     canView={false}
-                    title="多媒体资源"
+                    title={`播客"${row.original.title}"的多媒体资源`}
                     onUpdate={(data) => {
                       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 这里受到返回值的问题，只能是 any
                       const norm = (v: any) =>
@@ -250,7 +250,7 @@ export const usePodcastColumns = () => {
             columnId="description"
             rowIndex={row.index}
             schema={editPodcastSchema.shape.description}
-            title="播客简介"
+            title={`播客"${row.original.title}"的播客简介`}
             table={table}
             updateField={({ columnId, value }) =>
               handleUpdate(row.original.id, columnId, value)
@@ -469,7 +469,7 @@ export const usePodcastColumns = () => {
             columnId="prompt"
             rowIndex={row.index}
             schema={editPodcastSchema.shape.prompt}
-            title="提示词"
+            title={`播客"${row.original.title}"的提示词`}
             table={table}
             updateField={({ columnId, value }) =>
               handleUpdate(row.original.id, columnId, value)

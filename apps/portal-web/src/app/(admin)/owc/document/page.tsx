@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { routes } from "@/lib/route";
 
 import { listDocumentAction } from "./action";
@@ -16,14 +16,15 @@ export const metadata: Metadata = {
 export default async function Page() {
   const documentsResult = await listDocumentAction({ limit: 1000 });
   const documents = documentsResult.success
-    ? (documentsResult.data?.result ?? [])
+    ? documentsResult.data?.result ?? []
     : [];
 
   return (
     <DocumentProvider documents={documents}>
-      <div className="flex h-[calc(100vh-112px)] flex-col overflow-hidden">
-        <PageTitle
-          breadCrumbItems={[
+      <ContentContainer
+        className="overflow-hidden"
+        pageTitle={{
+          breadCrumbItems: [
             {
               label: "官网配置",
               path: routes.apps.owc.index.path,
@@ -32,10 +33,11 @@ export default async function Page() {
               label: "文档设置",
               active: true,
             },
-          ]}
-        />
+          ],
+        }}
+      >
         <DocumentContent />
-      </div>
+      </ContentContainer>
     </DocumentProvider>
   );
 }

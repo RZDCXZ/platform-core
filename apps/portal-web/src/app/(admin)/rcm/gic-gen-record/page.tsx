@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { getPartnerByCurrentUser } from "src/app/(admin)/action";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import {
   DeviceMfr,
   DeviceSeller,
@@ -14,6 +14,7 @@ import {
   type GicGenRecord,
   ListGicGenRecordsQuery,
 } from "@/features/gic-gen-record";
+import { listPlans } from "@/features/plan";
 import { parsePaginationParams, parseTimeRange } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
@@ -105,6 +106,12 @@ export default async function GicGenRecordPage(props: {
     .map((item) => item.deviceSeller)
     .filter(Boolean) as unknown as DeviceSeller[];
 
+  const plansResp = await listPlans({
+    limit: 1000,
+    channels: ["GIFT_CARD"],
+    sort: "-createAt",
+  });
+
   if (!mfrs.length || !sellers.length) {
     gicGenRecords = [];
     total = 0;
@@ -122,9 +129,10 @@ export default async function GicGenRecordPage(props: {
   }
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "兑换卡管理",
             path: routes.apps.rcm.index.path,
@@ -133,8 +141,9 @@ export default async function GicGenRecordPage(props: {
             label: "通用礼品卡生成记录",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <GicGenRecordProvider
         gicGenRecords={gicGenRecords}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -145,12 +154,11 @@ export default async function GicGenRecordPage(props: {
         total={total}
         mfrs={mfrs}
         sellers={sellers}
+        plans={plansResp.result ?? []}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
-          <GicGenRecordSearchBar />
-          <GicGenRecordTable />
-        </div>
+        <GicGenRecordSearchBar />
+        <GicGenRecordTable />
       </GicGenRecordProvider>
-    </div>
+    </ContentContainer>
   );
 }

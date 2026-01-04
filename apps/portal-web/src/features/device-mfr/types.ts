@@ -15,3 +15,11 @@ export interface ListDeviceMfrQuery {
   mfrName_like?: string;
   mfrNo?: number;
 }
+
+export interface CreateDeviceMfrDto {
+  mfrName: string;
+}
+
+export interface UpdateDeviceMfrDto {
+  mfrName?: string;
+}

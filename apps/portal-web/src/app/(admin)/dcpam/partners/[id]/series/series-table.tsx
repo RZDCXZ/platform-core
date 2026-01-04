@@ -2,7 +2,7 @@
 
 import { useSeriesColumns } from "@/app/(admin)/dcpam/partners/[id]/series/series-columns";
 import { useSeries } from "@/app/(admin)/dcpam/partners/[id]/series/use-series";
-import { NakedCard } from "@/components/card-container";
+import { TableCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
 
@@ -27,24 +27,22 @@ function SeriesTable() {
 
   return (
     <>
-      <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
-        <div className="bg-card grow overflow-auto">
-          <ControlledDataTable
-            columns={seriesColumns}
-            data={deviceSeries}
-            loading={false}
-            onPageChange={handlePageChange}
-            onSortChange={handleSortChange}
-            pageIndex={pageIndex}
-            pageSize={pageSize}
-            sorting={sorting ? stringToSortingState(sorting) : []}
-            total={total}
-            tableScroll={false}
-            showPagination={false}
-            toolbarComponent={CharacterToolbar}
-          />
-        </div>
-      </NakedCard>
+      <TableCard>
+        <ControlledDataTable
+          columns={seriesColumns}
+          data={deviceSeries}
+          loading={false}
+          onPageChange={handlePageChange}
+          onSortChange={handleSortChange}
+          pageIndex={pageIndex}
+          pageSize={pageSize}
+          sorting={sorting ? stringToSortingState(sorting) : []}
+          total={total}
+          tableScroll={false}
+          showPagination={false}
+          toolbarComponent={CharacterToolbar}
+        />
+      </TableCard>
 
       <DeviceSeriesDetailDialog
         deviceSeries={deviceSeriesDetail}

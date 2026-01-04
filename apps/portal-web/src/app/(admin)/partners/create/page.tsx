@@ -1,5 +1,5 @@
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listAllScopes } from "@/app/(admin)/partners/action";
-import { PageContainer } from "@/components/page-container";
 import { routes } from "@/lib/route";
 
 import { CreatePartner } from "./create-partner";
@@ -14,22 +14,24 @@ export const metadata: Metadata = {
 async function CreatePartnerPage() {
   const { data: scopes = [] } = await listAllScopes();
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "合作伙伴管理",
-          path: routes.apps.partner.index.path,
-        },
-        {
-          label: "新建合作伙伴",
-          active: true,
-        },
-      ]}
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
+          {
+            label: "合作伙伴管理",
+            path: routes.apps.partner.index.path,
+          },
+          {
+            label: "新建合作伙伴",
+            active: true,
+          },
+        ]
+      }}
     >
       <CreatePartnerProvider scopes={scopes}>
         <CreatePartner />
       </CreatePartnerProvider>
-    </PageContainer>
+    </ContentContainer>
   );
 }
 

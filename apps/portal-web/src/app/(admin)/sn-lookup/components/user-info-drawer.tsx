@@ -1,10 +1,7 @@
 "use client";
 
 import { getFormattedPhoneNumber } from "@repo/ts-utils/phone";
-import {
-  formatTime,
-  toFriendlyTimeFormat,
-} from "@repo/ts-utils/time";
+import { formatTime, toFriendlyTimeFormat } from "@repo/ts-utils/time";
 import { X } from "lucide-react";
 import { useState } from "react";
 
@@ -63,7 +60,7 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
 
   // 添加辅助函数处理实名制状态显示
   const getVerificationStatus = (verified?: boolean) => {
-    if (verified === undefined) return "--";
+    if (verified === undefined) return null;
     return verified ? "是" : "否";
   };
 
@@ -78,7 +75,7 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
         <SheetContent className="left-auto right-0 top-0 mt-0 min-w-[460px] rounded-none">
           <div className="flex h-full flex-col">
             <Spin spinning={isLoading} className="flex-1">
-              <Description className="h-full">
+              <Description truncate className="h-full">
                 <DescriptionTitle
                   className="bg-transparent! border-border text-foreground/80 border-b px-5 py-4 font-medium"
                   title="所属用户信息"
@@ -88,10 +85,10 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
                     <DescriptionItem label="注册时间">
                       {userInfo.user?.createAt
                         ? toFriendlyTimeFormat(userInfo.user.createAt, {
-                          unit: "day",
-                          length: 30,
-                        })
-                        : "--"}
+                            unit: "day",
+                            length: 30,
+                          })
+                        : null}
                     </DescriptionItem>
                     <DescriptionItem label="手机号">
                       {userInfo.user?.phone ? (
@@ -124,9 +121,7 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
                             })}
                           </span>
                         )
-                      ) : (
-                        <span>--</span>
-                      )}
+                      ) : null}
                     </DescriptionItem>
                     <DescriptionItem label="虚拟设备总数">
                       {userInfo.virtualDeviceCount}
@@ -136,9 +131,8 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
                     </DescriptionItem>
                     <DescriptionItem label="GTM标签">
                       {userInfo.membership?.gtmLabels &&
-                        userInfo.membership.gtmLabels.length > 0
-                        ? userInfo.membership.gtmLabels.map(
-                          (label: string) => (
+                      userInfo.membership.gtmLabels.length > 0
+                        ? userInfo.membership.gtmLabels.map((label: string) => (
                             <Badge
                               className="bg-primary/10 text-primary rounded-lg border-none px-3 py-1 text-sm"
                               key={label}
@@ -146,17 +140,16 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
                             >
                               {label}
                             </Badge>
-                          ),
-                        )
-                        : "--"}
+                          ))
+                        : null}
                     </DescriptionItem>
                     <DescriptionItem label="会员有效期">
                       {userInfo.membership?.expireAt
                         ? formatTime(
-                          userInfo.membership.expireAt,
-                          "YYYY-MM-DD HH:mm:ss",
-                        )
-                        : "--"}
+                            userInfo.membership.expireAt,
+                            "YYYY-MM-DD HH:mm:ss",
+                          )
+                        : null}
                     </DescriptionItem>
                     <DescriptionItem label="注册 IP">
                       {userInfo.user?.registerIp ? (
@@ -170,14 +163,10 @@ export function UserInfoDrawer({ userId }: UserInfoDrawerProps) {
                         >
                           {userInfo.user.registerIp}
                         </span>
-                      ) : (
-                        "--"
-                      )}
+                      ) : null}
                     </DescriptionItem>
                     <DescriptionItem label="实名制">
-                      {getVerificationStatus(
-                        userInfo.user?.identity?.verified,
-                      )}
+                      {getVerificationStatus(userInfo.user?.identity?.verified)}
                     </DescriptionItem>
                   </DescriptionContent>
                 ) : (

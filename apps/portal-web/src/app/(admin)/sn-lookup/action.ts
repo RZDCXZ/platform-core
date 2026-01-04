@@ -5,7 +5,13 @@ import { PAGE_SIZE } from "@/app/(admin)/sn-lookup/constants";
 import { convertToLocalDateTime } from "@/app/(admin)/sn-lookup/helper";
 import { listDeviceSeriesByPolicy } from "@/app/(admin)/stock/action";
 import { settings } from "@/config/settings";
-import { getGearState } from "@/features/aiot";
+import {
+  countProjectGears,
+  getGearState,
+  getProjectGear,
+  listProjectGears
+} from "@/features/aiot/gear";
+import type { Gear } from "@/features/aiot/gear";
 import { type Device, getDeviceBySn } from "@/features/device";
 import {
   getDeviceGiftCard,
@@ -23,12 +29,6 @@ import {
   getFigurineCard,
   listFigurinesCard,
 } from "@/features/figurine-card";
-import type { Gear } from "@/features/gear";
-import {
-  countProjectGears,
-  getProjectGear,
-  listProjectGears,
-} from "@/features/gear/service";
 import { getMembershipByUser, type Membership } from "@/features/memberships";
 import { listPayments, type Payment } from "@/features/payments";
 import { getPlan } from "@/features/plan";

@@ -1,13 +1,18 @@
 "use client";
 
 import { ymdhms } from "@repo/ts-utils/time";
-import { FileSpreadsheet } from "lucide-react";
+import { FileSpreadsheet, Info } from "lucide-react";
 
 import {
   createColumnHelper,
   TableAction,
   TableActions,
 } from "@/components/data-table";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { DeviceGiftCard } from "@/features/device-gift-card";
 import { DgcGenRecord } from "@/features/dgc-gen-record";
 import { permissions } from "@/lib/route";
@@ -18,7 +23,7 @@ const columnHelper = createColumnHelper<DgcGenRecord>();
 const exportColumnHelper = createColumnHelper<DeviceGiftCard>();
 
 export const useDgcGenRecordColumns = () => {
-  const { setExportData, setExportVisible } = useDgcGenRecord();
+  const { setExportData, setExportVisible, planOptions, } = useDgcGenRecord();
   const handleDownload = (record: DgcGenRecord) => {
     setExportData({
       id: record.id,
@@ -33,6 +38,28 @@ export const useDgcGenRecordColumns = () => {
       header: "促销名",
       meta: {
         fixed: "left",
+      },
+      cell: ({ row }) => {
+        const isPlanDeleted = planOptions.length > 0 &&
+          !planOptions.some((plan) => plan.value === row.original.campaign.freePlan.id);
+
+        return (
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span className={`truncate block min-w-0 ${isPlanDeleted ? "text-destructive" : ""}`}>
+              {row.original.campaign.name}
+            </span>
+            {isPlanDeleted && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Info className="shrink-0" size={14} />
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>该促销的套餐已被删除</p>
+                </TooltipContent>
+              </Tooltip>
+            )}
+          </div>
+        );
       },
     }),
     columnHelper.accessor((row) => row.quantity, {

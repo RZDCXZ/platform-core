@@ -56,18 +56,18 @@ export const useUserColumns = () => {
     }),
     columnHelper.accessor("roles", {
       header: "许可角色",
-      maxSize: 480,
+      size: 480,
       cell: ({ row }) => (
-        <div className="py-4">
-          <SmartTagList
-            tags={(row.original.roles || []).map((role) => ({
-              value: role,
-              label: getRoleText(role),
-            }))}
-            renderType="tag"
-            className="w-full"
-            preferredWidth={480}
-          />
+        <div className="relative h-full min-h-[32px] max-w-[480px] overflow-hidden">
+          <div className="absolute inset-0 flex items-center">
+            <SmartTagList
+              tags={(row.original.roles || []).map((role) => ({
+                value: role,
+                label: getRoleText(role),
+              }))}
+              renderType="tag"
+            />
+          </div>
         </div>
       ),
     }),

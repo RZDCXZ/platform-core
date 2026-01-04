@@ -34,8 +34,8 @@ function PolicySettings() {
 
 export function PolicyContent() {
   return (
-    <div className="w-full grow overflow-hidden">
-      <NakedCard className="max-h-full w-full overflow-hidden">
+    <div className="min-h-0 w-full grow">
+      <NakedCard className="max-h-full min-h-0 w-full">
         <div className="w-full p-5">
           <PolicySettings />
         </div>

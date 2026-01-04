@@ -3,7 +3,7 @@
 import { pms } from "src/lib/sdk";
 
 import { settings } from "@/config/settings";
-import { listProjectGears } from "@/features/gear/service";
+import { listProjectGears } from "@/features/aiot/gear";
 import type { IResponsePaginated } from "@/types/actions";
 
 import { toDevice } from "./dto";

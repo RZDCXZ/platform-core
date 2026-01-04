@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { ExportModal } from "@/components/xlsx-export-modal";
 import { listGiftCards } from "@/features/gift-card";
 import { permissions } from "@/lib/route";
@@ -35,28 +35,26 @@ export function GiftCardTableToolbar({
           <PermissionGuard
             requiredPermissions={[permissions.rcm.giftCard.create]}
           >
-            <Button
-              className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+            <ResponsiveButton
+              icon={Plus}
+              label="新建礼品卡"
+              className="py-1.5! h-8 rounded-lg bg-transparent text-xs leading-[18px]"
               variant="outline"
               onClick={() => setShowCreateDialog(true)}
-            >
-              <Plus size={16} />
-              新建礼品卡
-            </Button>
+            />
           </PermissionGuard>
 
           <PermissionGuard
             requiredPermissions={[permissions.rcm.giftCard.export]}
           >
-            <Button
-              className="py-1.5! h-8 gap-1.5 rounded-lg bg-transparent text-xs leading-[18px]"
+            <ResponsiveButton
+              icon={Download}
+              label="导出"
+              className="py-1.5! h-8 rounded-lg bg-transparent text-xs leading-[18px]"
               variant="outline"
               onClick={() => setShowExportDialog(true)}
               disabled={giftCards.length === 0}
-            >
-              <Download size={16} />
-              导出
-            </Button>
+            />
           </PermissionGuard>
         </div>
         <div className="ml-auto">{pagination}</div>

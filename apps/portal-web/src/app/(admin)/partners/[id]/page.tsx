@@ -2,8 +2,8 @@ import { PenLine } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getPartnerById } from "@/app/(admin)/partners/action";
-import { PageTitle } from "@/components/page-title/page-title";
 import { PermissionGuard } from "@/components/permission-guard";
 import type { Partner } from "@/features/partner";
 import { routes } from "@/lib/route";
@@ -28,9 +28,9 @@ async function PartnerDetailPage(props: { params: Promise<{ id: string }> }) {
   }
 
   return (
-    <>
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "合作伙伴管理",
             path: routes.apps.partner.index.path,
@@ -39,8 +39,8 @@ async function PartnerDetailPage(props: { params: Promise<{ id: string }> }) {
             label: "合作伙伴详情",
             active: true,
           },
-        ]}
-        title={
+        ],
+        title: (
           <div className="flex items-center justify-start gap-3">
             <div>合作伙伴: {partner.loginNsKey}</div>
             <PermissionGuard
@@ -51,12 +51,11 @@ async function PartnerDetailPage(props: { params: Promise<{ id: string }> }) {
               </Link>
             </PermissionGuard>
           </div>
-        }
-      />
-      <div className="mt-6">
-        <PartnerDetail partner={partner} />
-      </div>
-    </>
+        ),
+      }}
+    >
+      <PartnerDetail partner={partner} />
+    </ContentContainer>
   );
 }
 

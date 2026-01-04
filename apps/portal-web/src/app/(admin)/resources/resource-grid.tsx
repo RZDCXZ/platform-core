@@ -1,7 +1,7 @@
 "use client";
 
-import { NakedCard } from "@/components/card-container";
 import { ControlledPagination } from "@/components/controlled-pagination";
+import { ResponsiveContainer } from "@/components/ui/responsive-container";
 
 import { CreateResourceModal } from "./create-resource";
 import { ResourceCard } from "./resource-card";
@@ -39,13 +39,15 @@ function ResourceGrid({
 
   return (
     <>
-      <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
-        <ToolbarComponent
-          pagination={paginationComponent}
-          labelId={initialLabelId || ""}
-        />
-        <div className="flex min-h-0 flex-1 flex-col">
-          <div className="bg-card relative h-full w-full overflow-auto">
+      <div className="bg-card border-border flex size-full min-h-0 flex-col gap-0 rounded-lg border-[0.5px] shadow-card">
+        <ResponsiveContainer>
+          <ToolbarComponent
+            pagination={paginationComponent}
+            labelId={initialLabelId || ""}
+          />
+        </ResponsiveContainer>
+        <div className="bg-card min-h-0 grow overflow-hidden">
+          <div className="h-full overflow-auto">
             <div className="p-6">
               {resource.length > 0 ? (
                 <div className="flex flex-wrap gap-6">
@@ -61,7 +63,7 @@ function ResourceGrid({
             </div>
           </div>
         </div>
-      </NakedCard>
+      </div>
       <CreateResourceModal />
     </>
   );

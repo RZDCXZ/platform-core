@@ -5,8 +5,8 @@ import { DocumentList } from "./document-list";
 
 export function DocumentContent() {
   return (
-    <div className="w-full flex-1 overflow-hidden">
-      <div className="bg-card border-border flex h-full w-full flex-row items-stretch overflow-hidden rounded-sm border">
+    <div className="min-h-0 w-full flex-1">
+      <div className="bg-card border-border shadow-card flex h-full min-h-0 w-full flex-row items-stretch rounded-sm border">
         {/* 左侧文档列表 */}
         <div className="flex w-[200px] flex-col">
           <DocumentList />

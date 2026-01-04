@@ -5,6 +5,7 @@ import { MongooseModule } from "@nestjs/mongoose";
 import { CampaignModule } from "src/campaign";
 import { JOB_DGC_GEN_RECORD } from "src/config/constants";
 import { DeviceGiftCardModule } from "src/device-gift-card";
+import { PlanModule } from "src/plan";
 
 import { DgcGenRecordController } from "./dgc-gen-record.controller";
 import { DgcGenRecordProcessor } from "./dgc-gen-record.processor";
@@ -26,6 +27,7 @@ import {
       name: JOB_DGC_GEN_RECORD,
     }),
     CampaignModule,
+    PlanModule,
     DeviceGiftCardModule,
   ],
   controllers: [DgcGenRecordController],

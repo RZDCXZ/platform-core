@@ -1,6 +1,6 @@
 import { isArray } from "lodash";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listCharacters } from "@/features/character";
 import { listFigurinesCard } from "@/features/figurine-card";
 import { routes } from "@/lib/route";
@@ -27,9 +27,10 @@ export default async function Page(props: {
   );
   const characters = (await listCharacters({ limit: 1000 })).result ?? [];
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "兑换卡管理",
             path: routes.apps.rcm.index.path,
@@ -38,8 +39,9 @@ export default async function Page(props: {
             label: "F 卡管理",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <FigurineCardProvider
         figurineCards={figurineCards}
         characters={characters}
@@ -50,12 +52,10 @@ export default async function Page(props: {
           isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
-          <FigurineCardSearchBar />
-          <FigurineCardTable />
-          <CreateFigurineCardDialog />
-        </div>
+        <FigurineCardSearchBar />
+        <FigurineCardTable />
+        <CreateFigurineCardDialog />
       </FigurineCardProvider>
-    </div>
+    </ContentContainer>
   );
 }

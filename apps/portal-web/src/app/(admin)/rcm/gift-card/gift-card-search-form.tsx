@@ -11,7 +11,7 @@ import { FormGiftCardTagSelect } from "@/features/gift-card/react";
 import { useGiftCard } from "./use-gift-card";
 
 export function GiftCardSearchForm() {
-  const { filterForm, reset, handleSearch, tags, mfrOptions, sellerOptions } =
+  const { filterForm, reset, handleSearch, tags, mfrOptions, sellerOptions, planOptions } =
     useGiftCard();
   const columns = [
     {
@@ -23,7 +23,7 @@ export function GiftCardSearchForm() {
           control={filterForm.control}
           id="code"
           name="code"
-          placeholder="请输入"
+          placeholder="请输入，以GIC开头"
           allowClear
           classNames={searchFormInputClassName}
         />
@@ -41,6 +41,7 @@ export function GiftCardSearchForm() {
           allowClear
           searchAble
           classNames="border-0 p-0 text-xs"
+          planOptions={planOptions}
         />
       ),
     },

@@ -62,14 +62,12 @@ function VoiceDetailDialog({
           </DescriptionItem>
           <DescriptionItem label="演示音频">
             {voice.showcaseAudio && (
-              <FileThumbnail fileUrl={voice.showcaseAudio}/>
+              <FileThumbnail fileUrl={voice.showcaseAudio} />
             )}
           </DescriptionItem>
-          <DescriptionItem label="声音作者">
-            {voice.voicer || "--"}
-          </DescriptionItem>
+          <DescriptionItem label="声音作者">{voice.voicer}</DescriptionItem>
           <DescriptionItem label="声音模型">
-            {voice.ttsModel?.name || "--"}
+            {voice.ttsModel?.name}
           </DescriptionItem>
         </DescriptionContent>
       </Description>

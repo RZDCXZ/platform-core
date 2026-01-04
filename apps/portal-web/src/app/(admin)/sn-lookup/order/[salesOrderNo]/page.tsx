@@ -1,4 +1,4 @@
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listDevice, type ListDeviceQuery } from "@/features/device";
 import { parsePaginationParams } from "@/helpers/search";
 import { type SearchParamsType } from "@/types/search";
@@ -33,15 +33,16 @@ async function SnListPage(props: {
 
   const snList = result.map((device) => ({ sn: device.sn }));
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "订单号检索",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <SnTable
         snList={snList}
         order={params.salesOrderNo}
@@ -49,7 +50,7 @@ async function SnListPage(props: {
         pageSize={Number(searchParams.pageSize ?? 10)}
         total={total}
       />
-    </div>
+    </ContentContainer>
   );
 }
 

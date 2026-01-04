@@ -1,7 +1,10 @@
 import { isArray } from "lodash";
 
-import { PageTitle } from "@/components/page-title";
-import type { Character, ListCharacterWithAccessPolicyQuery } from "@/features/character";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
+import type {
+  Character,
+  ListCharacterWithAccessPolicyQuery,
+} from "@/features/character";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
@@ -44,9 +47,10 @@ async function CharacterListPage(props: {
   );
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "角色数字内容配置",
             path: routes.apps.cdcc.index.path,
@@ -55,8 +59,9 @@ async function CharacterListPage(props: {
             label: "角色列表",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <CharactersProvider
         characters={charactersResp.data?.result as Character[]}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -66,12 +71,10 @@ async function CharacterListPage(props: {
         }
         total={charactersResp.data?.total || 0}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
-          <CharacterSearchBar />
-          <CharacterTable />
-        </div>
+        <CharacterSearchBar />
+        <CharacterTable />
       </CharactersProvider>
-    </div>
+    </ContentContainer>
   );
 }
 

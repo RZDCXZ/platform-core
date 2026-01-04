@@ -90,6 +90,7 @@ export const useSeriesColumns = () => {
       header: "上架",
       meta: {
         fixed: "right",
+        tooltip: "上架后，该企业在portal中能够访问该设备系列",
       },
       cell: ({ row }) => (
         <Switch

@@ -69,6 +69,13 @@ const menuItems: IMenuItem[] = [
     permissions: routes.apps.rcm.gicGenRecord.permissions,
     icon: <MenuSquare size={16} />,
   },
+  {
+    key: "rcm-plan",
+    label: "套餐管理",
+    url: routes.apps.rcm.plan.path,
+    permissions: routes.apps.rcm.plan.permissions,
+    icon: <MenuSquare size={16} />,
+  },
 ];
 
 interface AppLayoutLayoutProps {

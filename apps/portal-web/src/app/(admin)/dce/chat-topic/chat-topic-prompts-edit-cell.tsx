@@ -47,11 +47,13 @@ export function ChatTopicPromptsInfoEditCell({
   chatTopicPrompts,
   row,
   table,
+  title,
 }: {
   id: ChatTopic["id"];
   chatTopicPrompts?: ChatTopic["chatTopicPrompts"];
   row?: { index: number };
   table?: TableType;
+  title: string;
 }) {
   const [formKey, setFormKey] = useState(0);
   const form = useForm<EditChatTopicPromptsInfoSchemaType>({
@@ -143,7 +145,7 @@ export function ChatTopicPromptsInfoEditCell({
       renderView={() => (
         <ChatTopicPromptsInfoView chatTopicPrompts={chatTopicPrompts} />
       )}
-      title="交互提示词"
+      title={title}
     />
   );
 }

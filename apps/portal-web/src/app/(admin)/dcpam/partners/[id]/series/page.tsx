@@ -1,14 +1,12 @@
 import { isArray } from "lodash";
 
-import {
-  getPartnerScope,
-  listAllDeviceSeriesWithPolicy,
-} from "@/app/(admin)/dcpam/partners/[id]/series/action.ts";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
+import { listAllDeviceSeriesWithPolicy } from "@/app/(admin)/dcpam/partners/[id]/series/action.ts";
 import { SeriesTable } from "@/app/(admin)/dcpam/partners/[id]/series/series-table.tsx";
 import SeriesSearchBar from "@/app/(admin)/dcpam/partners/[id]/series/series.search.tsx";
 import { SeriesProvider } from "@/app/(admin)/dcpam/partners/[id]/series/use-series";
-import { PageTitle } from "@/components/page-title";
 import type { ListDeviceSeriesByPolicyQuery } from "@/features/device-series";
+import { getPartner } from "@/features/partner";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
@@ -37,15 +35,16 @@ async function SeriesListPage(props: {
 }) {
   const searchParams = await props.searchParams;
   const params = await props.params;
-  const { data: scope = "" } = await getPartnerScope(params.id);
+  const partner = await getPartner(params.id);
   const seriesResp = await listAllDeviceSeriesWithPolicy(
     toQuery([params.id], searchParams),
   );
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        showBack={true}
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        showBack: true,
+        breadCrumbItems: [
           {
             label: "企业访问权限管理",
             path: routes.apps.dcpam.index.path,
@@ -55,28 +54,27 @@ async function SeriesListPage(props: {
             path: routes.apps.dcpam.index.path,
           },
           {
-            label: "设备系列上下架",
+            label: `企业“${partner?.name || params.id}”的设备系列上下架`,
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <SeriesProvider
         deviceSeries={seriesResp.data?.result || []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         partnerId={params.id}
-        scope={scope}
+        scope={partner?.loginNsKey ?? ""}
         sorting={
           isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={seriesResp.data?.total || 0}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
-          <SeriesSearchBar />
-          <SeriesTable />
-        </div>
+        <SeriesSearchBar />
+        <SeriesTable />
       </SeriesProvider>
-    </div>
+    </ContentContainer>
   );
 }
 

@@ -77,6 +77,10 @@ export const VideoPreviewComponent: React.FC<VideoPreviewComponentProps> = ({
       "settings",
       "fullscreen"
     ],
+    fullscreen: {
+      enabled: true,
+      fallback: "force",
+    },
     ...options
   };
 

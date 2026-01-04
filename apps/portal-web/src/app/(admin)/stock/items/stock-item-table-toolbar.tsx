@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { listStockItem } from "@/app/(admin)/stock/action";
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { ExportModal } from "@/components/xlsx-export-modal";
 import { type Device, type ListDeviceQuery } from "@/features/device";
 import { permissions, routes } from "@/lib/route";
@@ -25,7 +25,7 @@ export function StockItemTableToolbar({ pagination }: StockItemToolbarProps) {
   const [orderSyncDrawerVisible, setOrderSyncDrawerVisible] = useState(false);
   const [exportVisible, setExportVisible] = useState(false);
 
-  const { sorting, filterForm, series, total } = useStockItem();
+  const { sorting, filterForm, series, total, sellers, mfrs } = useStockItem();
   const { watch } = filterForm;
 
   const stockItemColumns = useStockItemColumns();
@@ -55,17 +55,16 @@ export function StockItemTableToolbar({ pagination }: StockItemToolbarProps) {
             <PermissionGuard
               requiredPermissions={[permissions.stock.orderSync]}
             >
-              <Button
+              <ResponsiveButton
+                icon={LucideFileSymlink}
+                label="关联订单号"
                 className="rounded-lg border"
                 variant="ghost"
                 onClick={() => {
                   setOrderSyncDrawerVisible(true);
                 }}
                 size="sm"
-              >
-                <LucideFileSymlink size={16} />
-                关联订单号
-              </Button>
+              />
             </PermissionGuard>
             <PermissionGuard
               requiredPermissions={[permissions.stock.updateStatus]}
@@ -86,6 +85,8 @@ export function StockItemTableToolbar({ pagination }: StockItemToolbarProps) {
                     sorting,
                   },
                   series,
+                  sellers,
+                  mfrs,
                 )}
                 columns={stockItemColumns}
                 filename={`库存明细${dayjs().format("YYYY-MM-DD")}.xlsx`}
@@ -95,7 +96,9 @@ export function StockItemTableToolbar({ pagination }: StockItemToolbarProps) {
                 title="库存明细导出"
               />
             ) : null}
-            <Button
+            <ResponsiveButton
+              icon={Download}
+              label="导出"
               className="rounded-lg"
               color="ghost"
               onClick={() => {
@@ -103,10 +106,7 @@ export function StockItemTableToolbar({ pagination }: StockItemToolbarProps) {
               }}
               size="sm"
               disabled={total === 0}
-            >
-              <Download size={20} />
-              导出
-            </Button>
+            />
           </div>
         </PermissionGuard>
       </div>

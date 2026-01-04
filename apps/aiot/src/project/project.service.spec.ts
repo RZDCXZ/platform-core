@@ -112,6 +112,47 @@ describe("ProjectService", () => {
       const count = await service.count({});
       expect(count).toBe(1);
     });
+
+    it("should count projects by relatedUserId", async () => {
+      const owner1 = new Types.ObjectId().toString();
+      const owner2 = new Types.ObjectId().toString();
+      const collaborator = new Types.ObjectId().toString();
+
+      // owner1 创建项目1
+      await service.create(owner1, {
+        ...mockProject,
+        key: "project1",
+      });
+
+      // owner2 创建项目2，collaborator 作为协作者
+      await service.create(owner2, {
+        ...mockProject,
+        key: "project2",
+        collaborators: [collaborator],
+      });
+
+      // owner2 创建项目3
+      await service.create(owner2, {
+        ...mockProject,
+        key: "project3",
+      });
+
+      // 测试 owner1 的项目数量
+      let count = await service.count({ relatedUserId: owner1 });
+      expect(count).toBe(1);
+
+      // 测试 owner2 的项目数量
+      count = await service.count({ relatedUserId: owner2 });
+      expect(count).toBe(2);
+
+      // 测试 collaborator 的项目数量
+      count = await service.count({ relatedUserId: collaborator });
+      expect(count).toBe(1);
+
+      // 测试不带 relatedUserId 的情况
+      count = await service.count({});
+      expect(count).toBe(3);
+    });
   });
 
   describe("listProjects", () => {
@@ -140,6 +181,46 @@ describe("ProjectService", () => {
         updateAt_lte: dayjs().add(1, "hour").toDate(),
       });
       expect(projects).toHaveLength(2);
+    });
+
+    it("should filter projects by relatedUserId", async () => {
+      const owner1 = new Types.ObjectId().toString();
+      const owner2 = new Types.ObjectId().toString();
+      const collaborator = new Types.ObjectId().toString();
+
+      // owner1 创建项目1
+      await service.create(owner1, {
+        ...mockProject,
+        key: "project1",
+      });
+
+      // owner2 创建项目2，collaborator 作为协作者
+      await service.create(owner2, {
+        ...mockProject,
+        key: "project2",
+        collaborators: [collaborator],
+      });
+
+      // owner2 创建项目3
+      await service.create(owner2, {
+        ...mockProject,
+        key: "project3",
+      });
+
+      // 测试 owner1 只能看到自己的项目
+      let projects = await service.list({ relatedUserId: owner1 });
+      expect(projects).toHaveLength(1);
+      expect(projects[0].key).toBe("project1");
+
+      // 测试 owner2 能看到自己的两个项目
+      projects = await service.list({ relatedUserId: owner2 });
+      expect(projects).toHaveLength(2);
+      expect(projects.map(p => p.key).sort()).toEqual(["project2", "project3"]);
+
+      // 测试 collaborator 能看到作为协作者的项目
+      projects = await service.list({ relatedUserId: collaborator });
+      expect(projects).toHaveLength(1);
+      expect(projects[0].key).toBe("project2");
     });
   });
 
@@ -191,7 +272,7 @@ describe("ProjectService", () => {
   });
 
   describe("upsertProject", () => {
-    it.only("should upsert a project", async () => {
+    it("should upsert a project", async () => {
       const owner = new Types.ObjectId().toString();
       const key = "test-upsert";
       const project = await service.upsert(owner, {

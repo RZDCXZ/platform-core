@@ -210,11 +210,10 @@ export const useVoiceColumns = () => {
         cell: ({ row, getValue, table }) => (
           <EditableCellTextarea
             columnId="showcase"
-            editTrigger="text"
             rowIndex={row.index}
             schema={editVoiceSchema.shape.showcase}
             table={table}
-            title="演示文本"
+            title={`声音"${row.original.name}"的演示文本`}
             updateField={({ columnId, value }) =>
               handleUpdateVoice(row.original.id, columnId, value)
             }
@@ -349,7 +348,7 @@ export const useVoiceColumns = () => {
             columnId="parameter"
             rowIndex={row.index}
             schema={editVoiceSchema.shape.parameter}
-            title="参数配置"
+            title={`声音"${row.original.name}"的参数配置`}
             updateField={({ columnId, value }) =>
               handleUpdateVoice(row.original.id, columnId, value)
             }
@@ -369,6 +368,7 @@ export const useVoiceColumns = () => {
             id={row.original.id}
             row={row}
             table={table}
+            title={`声音"${row.original.name}"的交互提示词`}
           />
         ),
       }),

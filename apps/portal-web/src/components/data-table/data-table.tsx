@@ -16,6 +16,7 @@ import { useImperativeHandle, useState } from "react";
 
 import { ControlledPagination } from "@/components/controlled-pagination";
 import { Spin } from "@/components/loading";
+import { ResponsiveContainer } from "@/components/ui/responsive-container";
 import {
   Table,
   TableBody,
@@ -118,7 +119,9 @@ function DataTable({
   return (
     <div className={cn("flex h-full flex-col", className)}>
       {DataTableToolbar ? (
-        <DataTableToolbar table={table} pagination={paginationComponent} />
+        <ResponsiveContainer>
+          <DataTableToolbar table={table} pagination={paginationComponent} />
+        </ResponsiveContainer>
       ) : null}
       <div className="flex min-h-0 flex-1 flex-col overflow-x-auto">
         <Spin

@@ -28,6 +28,7 @@ import { Response } from "express";
 
 import { errCodes } from "src/common";
 import { GeneralCampaignService } from "src/general-campaign";
+import { PlanService } from "src/plan";
 
 import { CreateGiftCardDto } from "./dto/create-gift-card.dto";
 import { ListGiftCardQuery } from "./dto/list-gift-card.dto";
@@ -44,6 +45,7 @@ export class GiftCardController {
   constructor(
     private readonly giftCardService: GiftCardService,
     private readonly generalCampaignService: GeneralCampaignService,
+    private readonly planService: PlanService,
   ) {}
 
   /**
@@ -66,6 +68,18 @@ export class GiftCardController {
           {
             field: "generalCampaignId",
             message: `General campaign ${generalCampaign} not found.`,
+          },
+        ],
+      });
+    const plan = await this.planService.get(campaign.freePlan.id);
+    if (!plan)
+      throw new NotFoundException({
+        code: errCodes.PLAN_NOT_FOUND,
+        message: `Plan ${campaign.freePlan.id} not found.`,
+        details: [
+          {
+            field: "generalCampaignId",
+            message: `Plan ${campaign.freePlan.id} not found.`,
           },
         ],
       });
@@ -167,6 +181,18 @@ export class GiftCardController {
             {
               field: "generalCampaignId",
               message: `General campaign ${generalCampaign} not found.`,
+            },
+          ],
+        });
+      const plan = await this.planService.get(campaign.freePlan.id);
+      if (!plan)
+        throw new NotFoundException({
+          code: errCodes.PLAN_NOT_FOUND,
+          message: `Plan ${campaign.freePlan.id} not found.`,
+          details: [
+            {
+              field: "generalCampaignId",
+              message: `Plan ${campaign.freePlan.id} not found.`,
             },
           ],
         });

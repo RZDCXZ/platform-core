@@ -197,7 +197,7 @@ export const useProductColumns = () => {
           <EditableCellMediaAsset
             value={mediaAssets}
             table={table}
-            title="多媒体资源"
+            title={`产品"${row.original.name}"的多媒体资源`}
             onUpdate={(data) => {
               handleUpdateProduct({
                 rowIndex: row.index,

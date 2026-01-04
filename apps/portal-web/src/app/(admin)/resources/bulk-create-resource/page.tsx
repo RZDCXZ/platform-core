@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import { getResourceLabelById } from "@/app/(admin)/resources/labels/action";
-import { PageTitle } from "@/components/page-title/page-title";
 import { routes } from "@/lib/route";
 
 import { BulkCreateResource } from "./bulk-create-resource";
@@ -33,9 +33,10 @@ export default async function BulkCreateResourcePage(props: {
     label = rResourceLabel.data;
   }
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "资源管理",
             path: routes.apps.resource.index.path,
@@ -47,16 +48,15 @@ export default async function BulkCreateResourcePage(props: {
             label: "批量新建资源",
             active: true,
           },
-        ]}
-      />
-      <div className="flex grow flex-col gap-y-6 overflow-hidden">
-        <BulkCreateResourceProvider
+        ],
+      }}
+    >
+      <BulkCreateResourceProvider
           id={id}
           initialLabelId={label ? label.id : ""}
         >
           <BulkCreateResource />
         </BulkCreateResourceProvider>
-      </div>
-    </div>
+    </ContentContainer>
   );
 }

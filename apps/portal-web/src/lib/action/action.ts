@@ -40,6 +40,7 @@ export function makeAction<DataType = void, Args extends unknown[] = any[]>(
           return {
             success: false,
             message: "没有权限访问",
+            errorCode: "FORBIDDEN",
           };
         }
       }
@@ -60,6 +61,13 @@ export function makeAction<DataType = void, Args extends unknown[] = any[]>(
         message: err.message,
         success: false,
       };
+
+      // 拦截404错误，资源在操作过程中已被删除
+      if (err.status === 404 || err.code === "NOT_FOUND") {
+        result.message = "资源不存在或已被删除";
+        result.errorCode = "NOT_FOUND";
+        return result;
+      }
 
       if (err.code) {
         result.errorCode = err.code;

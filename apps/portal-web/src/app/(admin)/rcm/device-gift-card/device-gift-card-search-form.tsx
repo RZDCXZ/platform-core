@@ -10,7 +10,7 @@ import { FormDeviceGiftCardTagSelect } from "@/features/device-gift-card/react";
 import { useDeviceGiftCard } from "./use-device-gift-card";
 
 export function DeviceGiftCardSearchForm() {
-  const { filterForm, reset, handleSearch, tags } = useDeviceGiftCard();
+  const { filterForm, reset, handleSearch, tags, planOptions } = useDeviceGiftCard();
   const columns = [
     {
       label: "code",
@@ -21,7 +21,7 @@ export function DeviceGiftCardSearchForm() {
           control={filterForm.control}
           id="code"
           name="code"
-          placeholder="请输入"
+          placeholder="请输入，以DGC开头"
           allowClear
           classNames={searchFormInputClassName}
         />
@@ -39,6 +39,7 @@ export function DeviceGiftCardSearchForm() {
           allowClear
           searchAble
           classNames="border-0 p-0 text-xs"
+          planOptions={planOptions}
         />
       ),
     },
@@ -111,4 +112,3 @@ export function DeviceGiftCardSearchForm() {
     />
   );
 }
-

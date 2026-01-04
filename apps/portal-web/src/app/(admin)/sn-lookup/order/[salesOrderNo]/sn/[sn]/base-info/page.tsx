@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getAllCardInfo } from "@/app/(admin)/sn-lookup/action";
 import { AIoTStateCard } from "@/app/(admin)/sn-lookup/components/aiot-state.card";
 import { AIoTCard } from "@/app/(admin)/sn-lookup/components/aiot.card";
@@ -11,7 +12,6 @@ import { ProductCard } from "@/app/(admin)/sn-lookup/components/product.card";
 import { SnCard } from "@/app/(admin)/sn-lookup/components/sn.card";
 import { UserCard } from "@/app/(admin)/sn-lookup/components/user.card";
 import { VirtualDeviceCard } from "@/app/(admin)/sn-lookup/components/virtual-device-card.tsx";
-import { PageContainer } from "@/components/page-container";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { routes } from "@/lib/route";
 
@@ -41,22 +41,24 @@ async function SnBaseInfoPage(props: {
   } = data || {};
 
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "SN 检索",
-          path: routes.apps.snLookup.sn.index.path,
-        },
-        {
-          label: `设备 ${params.sn.slice(-6)}`,
-          path: routes.apps.snLookup.sn.baseInfo.path(params.sn),
-        },
-        {
-          label: "基本信息",
-          active: true,
-        },
-      ]}
-      contentClassName="bg-background p-0!"
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
+          {
+            label: "SN 检索",
+            path: routes.apps.snLookup.sn.index.path,
+          },
+          {
+            label: `设备 ${params.sn.slice(-6)}`,
+            path: routes.apps.snLookup.sn.baseInfo.path(params.sn),
+          },
+          {
+            label: "基本信息",
+            active: true,
+          },
+        ],
+      }}
     >
       <div className="space-y-6">
         <Tabs
@@ -99,7 +101,7 @@ async function SnBaseInfoPage(props: {
           <VirtualDeviceCard virtualDevice={virtualDevice} />
         </div>
       </div>
-    </PageContainer>
+    </ContentContainer>
   );
 }
 

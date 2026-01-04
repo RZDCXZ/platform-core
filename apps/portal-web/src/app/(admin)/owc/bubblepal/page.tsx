@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { settings } from "@/config";
 import { getProductDetailPageList } from "@/features/website-content/service";
 import { ProductDetailPage } from "@/features/website-content/types";
@@ -33,9 +33,10 @@ export default async function Page() {
 
   return (
     <BubblePalProvider data={data} wwwEndpoint={settings.www.endpoint}>
-      <div className="flex h-[calc(100vh-112px)] flex-col gap-y-6 overflow-hidden">
-        <PageTitle
-          breadCrumbItems={[
+      <ContentContainer
+        className="overflow-hidden"
+        pageTitle={{
+          breadCrumbItems: [
             {
               label: "官网配置",
               path: routes.apps.owc.index.path,
@@ -44,10 +45,11 @@ export default async function Page() {
               label: "BubblePal 产品详情",
               active: true,
             },
-          ]}
-        />
+          ],
+        }}
+      >
         <BubblepalForm />
-      </div>
+      </ContentContainer>
     </BubblePalProvider>
   );
 }

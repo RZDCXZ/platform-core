@@ -1,4 +1,4 @@
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getMyInfo } from "@/features/auth";
 import { routes } from "@/lib/route";
 
@@ -26,9 +26,10 @@ async function WdtWarehouselicationPage() {
   const id = result?.id || "";
 
   return (
-    <div className="flex h-[calc(100vh-104px)] flex-col gap-y-4 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "库存管理",
             path: routes.apps.stock.index.path,
@@ -41,13 +42,13 @@ async function WdtWarehouselicationPage() {
             label: "仓库",
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <WdtWarehouseListProvider id={id} warehouseList={warehouseList}>
         <WdtWarehouseTable />
       </WdtWarehouseListProvider>
-    </div>
+    </ContentContainer>
   );
 }
 

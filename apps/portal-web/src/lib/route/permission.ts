@@ -1,4 +1,5 @@
 // 定义权限标识
+import { aiotPermissionRoles, aiotPermissions } from "./modules/aiot";
 import { apcPermissions, apcPermissionRoles } from "./modules/apc";
 import { bmPermissions, bmPermissionRoles } from "./modules/bm";
 import { cdccPermissions, cdccPermissionRoles } from "./modules/cdcc";
@@ -68,6 +69,8 @@ export const permissions = {
   cf: cfPermissions,
   // 兑换卡管理
   rcm: rcmPermissions,
+  // AIoT
+  aiot: aiotPermissions,
 };
 
 // 定义权限所需的角色
@@ -98,6 +101,7 @@ const permissionRoles: Record<string, string[]> = {
   ...bmPermissionRoles,
   ...cfPermissionRoles,
   ...rcmPermissionRoles,
+  ...aiotPermissionRoles,
 };
 
 //角色
@@ -150,11 +154,11 @@ export const checkPermission = ({
   // 检查权限匹配
   const hasPermission = matchAll
     ? requiredPermissions.every((permission) =>
-        userPermissions.includes(permission),
-      )
+      userPermissions.includes(permission),
+    )
     : requiredPermissions.some((permission) =>
-        userPermissions.includes(permission),
-      );
+      userPermissions.includes(permission),
+    );
 
   return hasPermission;
 };

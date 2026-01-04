@@ -1,11 +1,12 @@
 import { isArray } from "lodash";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import {
   DgcGenRecord,
   listDgcGenRecords,
   ListDgcGenRecordsQuery,
 } from "@/features/dgc-gen-record";
+import { listPlans } from "@/features/plan";
 import { parsePaginationParams, parseTimeRange } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
@@ -45,12 +46,20 @@ export default async function DgcGenRecordPage(props: {
   searchParams: Promise<SearchParamsType>;
 }) {
   const searchParams = await props.searchParams;
-  const dgcGenRecords = await listDgcGenRecords(toQuery(searchParams));
+  const [dgcGenRecords, plansResp] = await Promise.all([
+    listDgcGenRecords(toQuery(searchParams)),
+    listPlans({
+      limit: 1000,
+      channels: ["DEVICE_GIFT_CARD"],
+      sort: "-createAt",
+    }),
+  ]);
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "兑换卡管理",
             path: routes.apps.rcm.index.path,
@@ -59,8 +68,9 @@ export default async function DgcGenRecordPage(props: {
             label: "设备礼品卡生成记录",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <DgcGenRecordProvider
         dgcGenRecords={(dgcGenRecords.result as DgcGenRecord[]) || []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -69,12 +79,11 @@ export default async function DgcGenRecordPage(props: {
           isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={dgcGenRecords.total || 0}
+        plans={plansResp.result ?? []}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
-          <DgcGenRecordSearchBar />
-          <DgcGenRecordTable />
-        </div>
+        <DgcGenRecordSearchBar />
+        <DgcGenRecordTable />
       </DgcGenRecordProvider>
-    </div>
+    </ContentContainer>
   );
 }

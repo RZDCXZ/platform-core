@@ -1,11 +1,11 @@
 import Link from "next/link";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getAccountCardsInfo } from "@/app/(admin)/sn-lookup/action";
 import { DeviceGiftCardForAccount } from "@/app/(admin)/sn-lookup/components/device-gift-card.account";
 import { FigurineCard } from "@/app/(admin)/sn-lookup/components/figurine-card";
 import { PaymentCard } from "@/app/(admin)/sn-lookup/components/payment.card";
 import { UserInfoCard } from "@/app/(admin)/sn-lookup/components/user-info.card";
-import { PageTitle } from "@/components/page-title";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { routes } from "@/lib/route";
 
@@ -23,9 +23,9 @@ async function AccountBaseInfoPage(props: {
   const { userInfo, paymentsInfo, deviceGiftCardInfo, figurineCardsInfo } =
     (await getAccountCardsInfo(account)).data || {};
   return (
-    <div className="flex flex-col gap-y-6">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "信息检索",
             path: routes.apps.snLookup.index.path,
@@ -38,8 +38,9 @@ async function AccountBaseInfoPage(props: {
             label: `用户: ${userInfo?.user?.phone}`,
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <div className="w-full space-y-6">
         <Tabs
           defaultValue="base-info"
@@ -70,7 +71,7 @@ async function AccountBaseInfoPage(props: {
           <FigurineCard figurineCardInfo={figurineCardsInfo} />
         </div>
       </div>
-    </div>
+    </ContentContainer>
   );
 }
 

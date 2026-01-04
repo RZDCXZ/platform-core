@@ -26,7 +26,7 @@ function UserInfoCard({ info }: { info?: AccountSearchUserInfoType }) {
   const { addSnHistory } = useSnLookup();
   return (
     <ContentCard>
-      <Description>
+      <Description truncate>
         <DescriptionTitle
           className="bg-card text-foreground/60 border-border mb-0 border-b px-5 py-4"
           title="用户信息"
@@ -36,7 +36,7 @@ function UserInfoCard({ info }: { info?: AccountSearchUserInfoType }) {
             <DescriptionItem label="注册时间">
               {info?.user?.createAt
                 ? toFriendlyTimeFormat(info.user.createAt)
-                : "--"}
+                : null}
             </DescriptionItem>
             <DescriptionItem label="手机号">
               {getFormattedPhoneNumber({
@@ -67,9 +67,7 @@ function UserInfoCard({ info }: { info?: AccountSearchUserInfoType }) {
                     </Tooltip>
                   ))}
                 </div>
-              ) : (
-                "--"
-              )}
+              ) : null}
             </DescriptionItem>
             <DescriptionItem label="GTM标签">
               {info?.membership?.gtmLabels &&
@@ -81,24 +79,20 @@ function UserInfoCard({ info }: { info?: AccountSearchUserInfoType }) {
                     </Badge>
                   ))}
                 </div>
-              ) : (
-                "--"
-              )}
+              ) : null}
             </DescriptionItem>
             <DescriptionItem label="会员有效期">
               {info?.membership?.expireAt
                 ? ymdhms(info?.membership?.expireAt)
-                : "--"}
+                : null}
             </DescriptionItem>
             <DescriptionItem label="会员注册 IP">
-              {info?.user?.registerIp || "--"}
+              {info?.user?.registerIp}
             </DescriptionItem>
             <DescriptionItem label="实名制">
               {info?.user?.identity?.verified ? "是" : "否"}
             </DescriptionItem>
-            <DescriptionItem label="用户ID">
-              {info?.user?.id ?? "--"}
-            </DescriptionItem>
+            <DescriptionItem label="用户ID">{info?.user?.id}</DescriptionItem>
           </DescriptionContent>
         ) : (
           <div className="text-foreground/60 gap-4.5 min-h-75 flex flex-col items-center justify-center">

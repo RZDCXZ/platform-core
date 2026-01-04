@@ -52,12 +52,14 @@ interface EditableCellComboboxProps
     | "validateCreateValue"
     | "renderOption"
     | "renderValue"
+    | "getLabelByValue"
   >;
   renderType?: "tag" | "text";
   // 数据表中对应的字段名（用于 columnId 和字段名不一致的情况）
   dataFieldName?: string;
   // 转换表格中对应的值
   valueTransformForTable?: (value: unknown) => unknown;
+  fieldError?: string | null;
 }
 
 export function EditableCellCombobox({
@@ -76,9 +78,12 @@ export function EditableCellCombobox({
   // cva 变体 props
   state: _state = "default",
   disableEdit: disableEditProp,
+  fieldError,
 }: EditableCellComboboxProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
+  const [displayError, setDisplayError] = useState<string | null>(null);
+  const [localFieldError, setLocalFieldError] = useState<string | null>(fieldError || null);
   const disableEdit = disableEditProp || table.options.meta?.context.disableEdit;
   const containerRef = useRef<HTMLDivElement>(null);
   const [popoverOpened, setPopoverOpened] = useState(false);
@@ -93,7 +98,9 @@ export function EditableCellCombobox({
       // 检查数据是否发生变化
       if (JSON.stringify(value) === JSON.stringify(initialValue)) {
         // 数据没有变化，直接关闭编辑状态，不触发更新
-        setIsEditing(false);
+        if (!fieldError) {
+          setIsEditing(false);
+        }
         return;
       }
 
@@ -123,6 +130,19 @@ export function EditableCellCombobox({
   useEffect(() => {
     setValue(initialValue);
   }, [initialValue]);
+
+  // 同步外部 fieldError 到本地状态
+  useEffect(() => {
+    setLocalFieldError(fieldError || null);
+  }, [fieldError]);
+
+  useEffect(() => {
+    const _error = localFieldError || error;
+    if (_error) {
+      setIsEditing(true);
+    }
+    setDisplayError(_error || null);
+  }, [localFieldError, error]);
 
   // 监听点击外部事件
   useEffect(() => {
@@ -180,7 +200,13 @@ export function EditableCellCombobox({
         color: val as string,
       }));
     // 合并选中的选项和新建的选项
-    const allSelectedOptions = [...selectedOptionsFromList, ...createdOptions];
+    // 如果提供了getLabelByValue，使用它来获取标签显示的label
+    const allSelectedOptions = [...selectedOptionsFromList, ...createdOptions].map((opt) => ({
+      ...opt,
+      label: comboboxProps.getLabelByValue
+        ? comboboxProps.getLabelByValue(String(opt.value))
+        : opt.label,
+    }));
 
     displayContent = (
       <SmartTagList
@@ -220,12 +246,14 @@ export function EditableCellCombobox({
             classNames={cn(
               // 应用 cva 样式变体
               editableCellComboboxVariants({
-                state: error ? "error" : "default",
+                state: displayError ? "error" : "default",
               }),
               comboboxProps.classNames,
             )}
             onChange={(v) => {
               setValue(v);
+              // 用户选择时清除后端错误，确保前端校验可以正常工作
+              setLocalFieldError(null);
               // 在单选模式下立即验证，多选模式下等待手动关闭
               if (!comboboxProps.multiple) {
                 validateAndUpdate(v);
@@ -252,9 +280,9 @@ export function EditableCellCombobox({
           {displayContent}
         </div>
       )}
-      {error ? (
+      {displayError ? (
         <div className="text-error absolute bottom-[-24px] whitespace-nowrap text-sm">
-          {error}
+          {displayError}
         </div>
       ) : null}
     </div>

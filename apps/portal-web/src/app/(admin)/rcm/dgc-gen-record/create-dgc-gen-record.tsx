@@ -10,6 +10,7 @@ import {
   CreateDgcGenRecordSchemaType,
   createDgcGenRecordSchema,
 } from "./schema";
+import { useDgcGenRecord } from "./use-dgc-gen-record";
 
 interface CreateDgcGenRecordProps {
   onClose: () => void;
@@ -17,6 +18,7 @@ interface CreateDgcGenRecordProps {
 }
 
 export function CreateDgcGenRecord({ onClose, open }: CreateDgcGenRecordProps) {
+  const { planOptions } = useDgcGenRecord();
   const { form, handleSubmit, isLoading, resetForm } = useFormDialog({
     schema: createDgcGenRecordSchema,
     defaultValues: {
@@ -73,6 +75,8 @@ export function CreateDgcGenRecord({ onClose, open }: CreateDgcGenRecordProps) {
         placeholder="请选择促销"
         allowClear
         searchAble
+        planOptions={planOptions}
+        filterDeletedPlans={true}
       />
       <FormNumberInput
         name="quantity"

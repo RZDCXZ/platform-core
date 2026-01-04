@@ -2,7 +2,7 @@
 
 import { Upload, X } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 
 import { useBulkUploadAudioTrack } from "./use-bulk-upload-audio-track";
 
@@ -16,25 +16,23 @@ export function AudioTrackTableToolbar() {
         <div>确定后请点击导入按钮</div>
       </div>
       <div className="flex justify-end gap-2">
-        <Button
-          className="h-[32px] w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
+        <ResponsiveButton
+          className="h-[32px] w-[70px] rounded-lg text-xs leading-[18px]"
           disabled={isLoading || !audioTracksToBeCreated.length}
           onClick={handleCreate}
-        >
-          <Upload size={16} />
-          导入
-        </Button>
-        <Button
+          icon={Upload}
+          label="导入"
+        />
+        <ResponsiveButton
           disabled={isLoading}
-          className="h-[32px] w-[70px] gap-1.5 rounded-lg text-xs leading-[18px]"
+          className="h-[32px] w-[70px] rounded-lg text-xs leading-[18px]"
           onClick={() => {
             setStage("file-picker");
           }}
           variant="outline"
-        >
-          <X size={16} />
-          取消
-        </Button>
+          icon={X}
+          label="取消"
+        />
       </div>
     </div>
   );

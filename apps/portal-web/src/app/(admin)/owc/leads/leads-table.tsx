@@ -21,8 +21,8 @@ function LeadsTable() {
 
   const columns = useLeadsColumns();
   return (
-    <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
-      <div className="bg-card grow overflow-hidden">
+    <NakedCard className="flex size-full min-h-0 flex-col bg-transparent">
+      <div className="bg-card min-h-0 grow">
         <ControlledDataTable
           columns={columns}
           data={leads}

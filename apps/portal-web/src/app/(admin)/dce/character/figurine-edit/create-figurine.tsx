@@ -10,6 +10,7 @@ import { useFigurine } from "@/app/(admin)/dce/character/use-figurine";
 import { FormDialog } from "@/components/dialog/form-dialog/form-dialog";
 import { useFormDialog } from "@/components/dialog/form-dialog/use-form-dialog";
 import { FormInput } from "@/components/forms/input";
+import { callActionWithIntercept } from "@/lib/action";
 
 interface CreateFigurineModalProps {
   open: boolean;
@@ -35,10 +36,15 @@ export function CreateFigurineModal({
         return;
       }
 
-      const response = await createFigurineAction({
-        ...data,
-        characterId: character.id,
-      });
+      const response = await callActionWithIntercept(
+        () => createFigurineAction({
+          ...data,
+          characterId: character.id,
+        }),
+        { toast }
+      );
+
+      if (!response) return;
 
       if (response.success) {
         toast.success("小塑像创建成功");

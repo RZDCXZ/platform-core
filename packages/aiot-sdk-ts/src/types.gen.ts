@@ -704,6 +704,14 @@ export type ListProjectsData = {
          */
         name_like?: string;
         /**
+         * 关联用户 ID，用于过滤用户作为拥有者或协作者的项目
+         */
+        relatedUserId?: string;
+        /**
+         * shortId
+         */
+        shortId?: string;
+        /**
          * 更新时间大于该时间
          */
         updateAt_gt?: Date;

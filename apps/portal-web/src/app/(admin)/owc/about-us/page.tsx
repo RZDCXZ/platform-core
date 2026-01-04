@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { settings } from "@/config";
 import { listAboutUsContents } from "@/features/website-content/about-us/service";
 import { AboutUsPage } from "@/features/website-content/about-us/types";
@@ -31,9 +31,10 @@ export default async function Page() {
   );
   return (
     <AboutUsProvider data={data} previewEndpoint={previewEndpoint}>
-      <div className="flex h-[calc(100vh-112px)] flex-col gap-y-6 overflow-hidden">
-        <PageTitle
-          breadCrumbItems={[
+      <ContentContainer
+        className="overflow-hidden"
+        pageTitle={{
+          breadCrumbItems: [
             {
               label: "官网配置",
               path: routes.apps.owc.index.path,
@@ -42,10 +43,11 @@ export default async function Page() {
               label: "关于我们",
               active: true,
             },
-          ]}
-        />
+          ],
+        }}
+      >
         <AboutUsForm />
-      </div>
+      </ContentContainer>
     </AboutUsProvider>
   );
 }

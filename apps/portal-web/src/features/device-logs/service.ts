@@ -1,7 +1,7 @@
 "use server";
 
 import { settings } from "@/config/settings";
-import { listProjectGears } from "@/features/gear/service";
+import { listProjectGears } from "@/features/aiot/gear";
 import { listUsers } from "@/features/user/service";
 import type { User } from "@/features/user/types";
 import { pal } from "@/lib/sdk";

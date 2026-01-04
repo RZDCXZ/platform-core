@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getDeliveryRecordAction } from "@/app/(admin)/mpm/delivery-record/action";
 import { withKey } from "@/app/(admin)/mpm/utils";
 import { NakedCard } from "@/components/card-container";
-import { PageTitle } from "@/components/page-title";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
@@ -29,9 +29,11 @@ export default async function Page(props: {
     notFound();
   }
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        showBack: true,
+        breadCrumbItems: [
           {
             label: "消息与推送管理",
             path: withKey(routes.apps.mpm.index.path, projectKey),
@@ -47,13 +49,13 @@ export default async function Page(props: {
             label: "查看投递记录",
             active: true,
           },
-        ]}
-        showBack={true}
-      />
-      <NakedCard className="bg-card flex size-full flex-row overflow-hidden">
+        ],
+      }}
+    >
+      <NakedCard className="bg-card flex size-full min-h-0 flex-row">
         <DeliveryRecordInfo deliveryRecord={deliveryRecord} />
         <DeliveryRecordMessages deliveryRecord={deliveryRecord} />
       </NakedCard>
-    </div>
+    </ContentContainer>
   );
 }

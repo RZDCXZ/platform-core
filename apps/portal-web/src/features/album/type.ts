@@ -35,6 +35,7 @@ export interface Album {
   title: string;
   description?: string;
   albumAssets?: AlbumMediaAssets;
+  suitableAge?: string;
   bgColor?: string;
   id: string;
   createAt?: Date;
@@ -48,6 +49,7 @@ export interface CreateAlbumDto {
   description?: string;
   albumAssets?: AlbumMediaAssets;
   bgColor?: string;
+  suitableAge?: string;
 }
 
 export interface UpdateAlbumDto {
@@ -55,5 +57,6 @@ export interface UpdateAlbumDto {
   description?: string;
   albumAssets?: AlbumMediaAssets;
   bgColor?: string;
+  suitableAge?: string;
 }
 

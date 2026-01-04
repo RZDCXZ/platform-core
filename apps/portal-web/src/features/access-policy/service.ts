@@ -3,10 +3,10 @@ import { pal, auth, aiot, pms } from "@/lib/sdk";
 import type { IResponsePaginated } from "@/types/actions";
 
 import { toAccessPolicy } from "./dto";
+import { Gear } from "../aiot/gear";
 import { Album } from "../album";
 import { Character } from "../character";
 import { DeviceSeries } from "../device-series";
-import { Gear } from "../gear";
 import { Namespace } from "../namespace";
 import { User } from "../user";
 import { VirtualDeviceWithChar } from "../virtual-devices";

@@ -39,7 +39,7 @@ function StockStatsSearchBar() {
             valueProp="sellerNo"
           />
           <CheckboxList
-            label="产品系列"
+            label="设备系列"
             labelProp="seriesName"
             onChange={(value) => {
               setValue("seriesNo", value.map(String));

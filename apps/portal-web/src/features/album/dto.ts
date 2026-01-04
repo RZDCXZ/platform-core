@@ -8,6 +8,7 @@ export function toAlbum(album: BaseAlbum): Album {
     description: album.description,
     albumAssets: album.albumAssets,
     bgColor: album.bgColor,
+    suitableAge: album.suitableAge,
     id: album.id,
     createAt: album.createAt,
     updateAt: album.updateAt,

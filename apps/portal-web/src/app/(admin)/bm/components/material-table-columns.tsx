@@ -53,6 +53,7 @@ export const useMaterialColumns = () => {
     supplierOptions,
     archived,
     getFilteredBomOptions,
+    boms,
   } = useMaterial();
 
   const { confirm } = useConfirmDialog();
@@ -140,6 +141,12 @@ export const useMaterialColumns = () => {
 
   // 是否为已存档模式
   const isArchivedMode = archived;
+
+  // 创建物料映射（用于子物料数据转换）
+  const bomMaterialMap = useMemo(
+    () => new Map(boms.map((m) => [m.id, m])),
+    [boms],
+  );
 
   const columns = useMemo(
     () => [
@@ -272,7 +279,7 @@ export const useMaterialColumns = () => {
             columnId="description"
             rowIndex={row.index}
             schema={editMaterialSchema.shape.description}
-            title="规格描述"
+            title={`物料"${row.original.name}"的规格描述`}
             table={table}
             updateField={isArchivedMode ? () => {} : handleUpdateMaterial}
             value={getValue() || ""}
@@ -370,7 +377,7 @@ export const useMaterialColumns = () => {
             columnId="remark"
             rowIndex={row.index}
             schema={editMaterialSchema.shape.remark}
-            title="备注"
+            title={`物料"${row.original.name}"的备注`}
             table={table}
             updateField={isArchivedMode ? () => {} : handleUpdateMaterial}
             value={getValue() || ""}
@@ -431,12 +438,11 @@ export const useMaterialColumns = () => {
                   ?.filter((item) => item && item.material && item.material.id)
                   .map((item) => item.material.id) || []
               }
-              valueTransformForTable={(value: unknown) => {
-                if (Array.isArray(value)) {
-                  return value.map((id: unknown) => ({ id }));
-                }
-                return value;
-              }}
+              valueTransformForTable={(value: unknown) =>
+                Array.isArray(value)
+                  ? value.map((id) => ({ material: bomMaterialMap.get(id) }))
+                  : value
+              }
             />
           );
         },

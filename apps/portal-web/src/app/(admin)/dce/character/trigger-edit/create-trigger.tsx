@@ -11,6 +11,7 @@ import { FormDialog } from "@/components/dialog/form-dialog/form-dialog";
 import { useFormDialog } from "@/components/dialog/form-dialog/use-form-dialog";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
+import { callActionWithIntercept } from "@/lib/action";
 
 interface CreateTriggerModalProps {
   open: boolean;
@@ -39,10 +40,15 @@ export function CreateTriggerModal({
         return;
       }
 
-      const response = await createTriggerAction({
-        ...data,
-        target: character.id,
-      });
+      const response = await callActionWithIntercept(
+        () => createTriggerAction({
+          ...data,
+          target: character.id,
+        }),
+        { toast }
+      );
+
+      if (!response) return;
 
       if (response.success) {
         toast.success("触发器创建成功");

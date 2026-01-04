@@ -19,14 +19,13 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { settings } from "@/config/settings";
+import { Gear, listProjectGears } from "@/features/aiot/gear";
 import { Album } from "@/features/album";
 import { listAlbums } from "@/features/album/service";
 import { Character } from "@/features/character";
 import { listCharacters } from "@/features/character/service";
 import { DeviceSeries } from "@/features/device-series";
 import { listDeviceSeries } from "@/features/device-series/service";
-import { Gear } from "@/features/gear";
-import { listProjectGears } from "@/features/gear/service";
 import { listScopes, Namespace } from "@/features/namespace";
 import { User } from "@/features/user";
 import { listUsers } from "@/features/user/service";

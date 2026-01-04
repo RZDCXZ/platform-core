@@ -7,9 +7,9 @@ import {
   type DeviceStatus,
   searchDeviceWithGearInfo,
 } from "@/features/device";
-import { listDeviceMfrs } from "@/features/device-mfr";
-import { listDeviceSellers } from "@/features/device-seller";
-import { listDeviceSeries, type DeviceSeries } from "@/features/device-series";
+import { type DeviceMfr } from "@/features/device-mfr";
+import {type DeviceSeller } from "@/features/device-seller";
+import { type DeviceSeries } from "@/features/device-series";
 import { listReseller } from "@/features/reseller";
 import {
   listResourcePolicy,
@@ -40,11 +40,64 @@ export const getStats = makeAction(
     },
   },
 );
-// 设备列表
-type ResourcePolicyWithDeviceSeries = ResourcePolicyListResult & {
-  deviceSeries: DeviceSeries;
-};
 
+// 根据资源访问策略取得销售渠道
+type ResourcePolicyWithDeviceSeller = ResourcePolicyListResult & {
+  deviceSeller: DeviceSeller;
+}
+export const listSellersByPolicy = makeAction(
+  async (partnerIds: string[], resource?: string) => {
+    const offset = 0;
+
+    const policiesRes = await listResourcePolicy({
+      scopes: partnerIds.map((v) => `PARTNER:${v}`),
+      resourceType: "DEVICE_SELLER",
+      populate: true,
+      limit: 1000,
+      offset,
+      resource: resource ? resource : undefined,
+    });
+    const result = policiesRes.result
+      .filter((policy): policy is ResourcePolicyWithDeviceSeller =>
+        Boolean(policy.deviceSeller),
+      )
+      .map((policy) => ({
+        ...policy.deviceSeller,
+      }));
+    return result;
+  },
+  { permission: { requiredPermissions: [permissions.stock.view] } },
+);
+
+// 根据资源访问策略取得制造商
+type ResourcePolicyWithDeviceMfr = ResourcePolicyListResult & {
+  deviceMfr: DeviceMfr;
+}
+export const listMfrsByPolicy = makeAction(
+  async (partnerIds: string[], resource?: string) => {
+    const offset = 0;
+
+    const policiesRes = await listResourcePolicy({
+      scopes: partnerIds.map((v) => `PARTNER:${v}`),
+      resourceType: "DEVICE_MFR",
+      populate: true,
+      limit: 1000,
+      offset,
+      resource: resource ? resource : undefined,
+    });
+    const result = policiesRes.result
+      .filter((policy): policy is ResourcePolicyWithDeviceMfr =>
+        Boolean(policy.deviceMfr),
+      )
+      .map((policy) => ({
+        ...policy.deviceMfr,
+      }));
+    return result;
+  },
+  { permission: { requiredPermissions: [permissions.stock.view] } },
+);
+
+//获取全部的经销商列表
 export const listAllResellers = makeAction(
   async () => {
     const res = await listReseller({ limit: 1000 });
@@ -57,34 +110,10 @@ export const listAllResellers = makeAction(
   },
 );
 
-export const listAllSellers = makeAction(
-  async () => {
-    const res = await listDeviceSellers({ limit: 1000 });
-    return res.result;
-  },
-  {
-    permission: {
-      requiredPermissions: [permissions.stock.view],
-    },
-  },
-);
-
-export const listAllSeries = makeAction(
-  async (bu: string) => {
-    const res = await listDeviceSeries({
-      limit: 1000,
-      bu,
-    });
-    return res.result;
-  },
-  {
-    permission: {
-      requiredPermissions: [permissions.stock.view],
-    },
-  },
-);
-
 //根据资源访问策略取得设备系列
+type ResourcePolicyWithDeviceSeries = ResourcePolicyListResult & {
+  deviceSeries: DeviceSeries;
+};
 export const listDeviceSeriesByPolicy = makeAction(
   async (partnerIds: string[], resource?: string) => {
     const offset = 0;
@@ -107,18 +136,6 @@ export const listDeviceSeriesByPolicy = makeAction(
     return result;
   },
   { permission: { requiredPermissions: [permissions.stock.view] } },
-);
-
-export const listAllMfrs = makeAction(
-  async () => {
-    const res = await listDeviceMfrs({ limit: 1000 });
-    return res.result;
-  },
-  {
-    permission: {
-      requiredPermissions: [permissions.stock.view],
-    },
-  },
 );
 
 export const listStockItem = makeAction(

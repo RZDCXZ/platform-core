@@ -1,7 +1,7 @@
 "use client";
 
 import { DeviceSeriesDetailDialog } from "@/app/(admin)/dcpam/partners/[id]/series/series-detail-dialog";
-import { NakedCard } from "@/components/card-container";
+import { TableCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 import { stringToSortingState } from "@/helpers/search";
 
@@ -27,24 +27,22 @@ function SeriesTable() {
 
   return (
     <>
-      <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
-        <div className="bg-card grow overflow-auto">
-          <ControlledDataTable
-            columns={seriesColumns}
-            data={series}
-            loading={false}
-            onPageChange={handlePageChange}
-            onSortChange={handleSortChange}
-            pageIndex={pageIndex}
-            pageSize={pageSize}
-            sorting={sorting ? stringToSortingState(sorting) : []}
-            total={total}
-            tableScroll
-            showPagination={false}
-            toolbarComponent={SeriesTableToolbar}
-          />
-        </div>
-      </NakedCard>
+      <TableCard>
+        <ControlledDataTable
+          columns={seriesColumns}
+          data={series}
+          loading={false}
+          onPageChange={handlePageChange}
+          onSortChange={handleSortChange}
+          pageIndex={pageIndex}
+          pageSize={pageSize}
+          sorting={sorting ? stringToSortingState(sorting) : []}
+          total={total}
+          tableScroll
+          showPagination={false}
+          toolbarComponent={SeriesTableToolbar}
+        />
+      </TableCard>
       <DeviceSeriesDetailDialog
         deviceSeries={deviceSeriesDetail}
         open={showDetailDialog}

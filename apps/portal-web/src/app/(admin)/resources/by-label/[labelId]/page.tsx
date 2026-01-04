@@ -1,6 +1,7 @@
 import { isArray } from "lodash";
 import { notFound } from "next/navigation";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
 import {
   listAllResource,
@@ -8,7 +9,6 @@ import {
 } from "@/app/(admin)/resources/action";
 import { ResourcePageContent } from "@/app/(admin)/resources/resource-page-content";
 import { ResourceProvider } from "@/app/(admin)/resources/use-resource";
-import { PageTitle } from "@/components/page-title";
 import type { ListResourceQuery } from "@/features/resource";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -75,9 +75,10 @@ async function ResourceByLabelPage(props: {
   );
 
   return (
-    <div className="flex h-full flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "资源管理",
             path: routes.apps.resource.index.path,
@@ -89,9 +90,9 @@ async function ResourceByLabelPage(props: {
             label: currentLabel.name,
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <ResourceProvider
         labels={labels}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -111,7 +112,7 @@ async function ResourceByLabelPage(props: {
         <ResourceSearchBar />
         <ResourcePageContent view={searchParams.view as string} />
       </ResourceProvider>
-    </div>
+    </ContentContainer>
   );
 }
 

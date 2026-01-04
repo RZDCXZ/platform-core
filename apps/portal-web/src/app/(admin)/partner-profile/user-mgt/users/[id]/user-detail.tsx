@@ -15,7 +15,7 @@ function UserDetail({ user }: { user: User }) {
         <Description>
           <DescriptionContent>
             <DescriptionItem key="1" label="邮箱:">
-              {user.email || "--"}
+              {user.email}
             </DescriptionItem>
             <DescriptionItem key="2" label="角色:">
               {user.roles?.length
@@ -28,7 +28,7 @@ function UserDetail({ user }: { user: User }) {
                       {getRoleText(role)}
                     </Badge>
                   ))
-                : "--"}
+                : null}
             </DescriptionItem>
           </DescriptionContent>
         </Description>

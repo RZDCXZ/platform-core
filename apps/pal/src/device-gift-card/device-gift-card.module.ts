@@ -2,6 +2,7 @@ import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
 import { CampaignModule } from "src/campaign";
+import { PlanModule } from "src/plan";
 import { UserModule } from "src/user";
 
 import { DeviceGiftCardController } from "./device-gift-card.controller";
@@ -20,6 +21,7 @@ import {
       },
     ]),
     CampaignModule,
+    PlanModule,
     UserModule,
   ],
   controllers: [DeviceGiftCardController],

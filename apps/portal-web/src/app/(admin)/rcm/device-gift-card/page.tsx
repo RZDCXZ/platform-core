@@ -1,8 +1,12 @@
 import { isArray } from "lodash";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listCampaigns } from "@/features/campaign";
-import { listDeviceGiftCards, suggestDeviceGiftCardTags } from "@/features/device-gift-card";
+import {
+  listDeviceGiftCards,
+  suggestDeviceGiftCardTags,
+} from "@/features/device-gift-card";
+import { listPlans } from "@/features/plan";
 import { routes } from "@/lib/route";
 import { SearchParamsType } from "@/types/search";
 
@@ -22,14 +26,23 @@ export default async function Page(props: {
 }) {
   const searchParams = await props.searchParams;
 
-  const deviceGiftCardsResp = await listDeviceGiftCards(toQuery(searchParams));
-  const campaignResp = await listCampaigns({ limit: 1000, count: false });
-  const tagResp = await suggestDeviceGiftCardTags();
+  const [deviceGiftCardsResp, campaignResp, plansResp, tagResp] =
+    await Promise.all([
+      listDeviceGiftCards(toQuery(searchParams)),
+      listCampaigns({ limit: 1000, count: false }),
+      listPlans({
+        limit: 1000,
+        channels: ["DEVICE_GIFT_CARD"],
+        sort: "-createAt",
+      }),
+      suggestDeviceGiftCardTags(),
+    ]);
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "兑换卡管理",
             path: routes.apps.rcm.index.path,
@@ -38,8 +51,9 @@ export default async function Page(props: {
             label: "设备礼品卡管理",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <DeviceGiftCardProvider
         campaigns={campaignResp.result ?? []}
         tags={tagResp || []}
@@ -50,12 +64,11 @@ export default async function Page(props: {
           isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={deviceGiftCardsResp.total || 0}
+        plans={plansResp.result ?? []}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
-          <DeviceGiftCardSearchForm />
-          <DeviceGiftCardTable />
-        </div>
+        <DeviceGiftCardSearchForm />
+        <DeviceGiftCardTable />
       </DeviceGiftCardProvider>
-    </div>
+    </ContentContainer>
   );
 }

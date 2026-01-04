@@ -34,8 +34,8 @@ export function OWCContent({
   const selected = externalSelected || internalSelected;
   const setSelected = onSelectedChange || setInternalSelected;
   return (
-    <div className="w-full grow overflow-hidden">
-      <NakedCard className="max-h-full w-full flex-row items-stretch overflow-hidden">
+    <div className="min-h-0 w-full grow">
+      <NakedCard className="max-h-full min-h-0 w-full flex-row items-stretch">
         <div
           className={cn("flex w-[200px] flex-col gap-y-1 p-5", menuClassName)}
         >

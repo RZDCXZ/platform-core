@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
-import {updateTriggerAction} from "@/app/(admin)/dce/character/action.ts";
+import { updateTriggerAction } from "@/app/(admin)/dce/character/action.ts";
 import {
   EditableCellCustomForm,
   type TableType,
@@ -45,11 +45,13 @@ export function TriggerPromptsEditCell({
   triggerPrompts,
   row,
   table,
+  title,
 }: {
   id: Trigger["id"];
   triggerPrompts?: Trigger["triggerPrompts"];
   row?: { index: number };
   table?: TableType;
+  title: string;
 }) {
   const [formKey, setFormKey] = useState(0);
   const form = useForm<EditTriggerPromptsSchemaType>({
@@ -114,7 +116,7 @@ export function TriggerPromptsEditCell({
       }}
       renderEdit={() => (
         <div className="flex flex-col gap-3 p-5">
-           <Form {...form}>
+          <Form {...form}>
             <FormTextarea
               className={cn(
                 "focus:outline-0! ring-0! w-full border p-2",
@@ -133,7 +135,7 @@ export function TriggerPromptsEditCell({
       renderView={() => (
         <TriggerPromptsView triggerPrompts={triggerPrompts} />
       )}
-      title="触发器提示词"
+      title={title}
     />
   );
 }

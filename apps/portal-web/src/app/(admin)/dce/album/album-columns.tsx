@@ -133,6 +133,29 @@ export const useAlbumColumns = ({
           <MediaAssetPreview key={row.original.id} assets={row.original.albumAssets?.cover} />
         ),
       }),
+      columnHelper.accessor("suitableAge", {
+        id: "suitableAge",
+        header: "适合年龄",
+        meta: { tabs: ["base-info"], inlineEditing: true },
+        cell: ({ cell, row, table }) => (
+          <EditableCellInput
+            columnId="suitableAge"
+            onlyNumber
+            rowIndex={row.index}
+            schema={editAlbumSchema.shape.suitableAge}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdateAlbum(row.original.id, columnId, String(value))
+            }
+            editorProps={{
+              classNames: {
+                input: "field-sizing-content",
+              },
+            }}
+            value={cell.getValue() || ""}
+          />
+        ),
+      }),
 
       ...(canEdit ? [
         columnHelper.accessor("albumAssets", {
@@ -155,7 +178,7 @@ export const useAlbumColumns = ({
                 value={mediaAssets}
                 table={table}
                 canView={false}
-                title="多媒体资源"
+                title={`专辑"${row.original.title}"的多媒体资源`}
                 onUpdate={(data) => {
                   handleUpdateAlbum(row.original.id, "albumAssets", data);
                 }}
@@ -173,7 +196,7 @@ export const useAlbumColumns = ({
             columnId="description"
             rowIndex={row.index}
             schema={editAlbumSchema.shape.description}
-            title="专辑介绍"
+            title={`专辑"${row.original.title}"的专辑介绍`}
             table={table}
             updateField={({ columnId, value }) =>
               handleUpdateAlbum(row.original.id, columnId, value)

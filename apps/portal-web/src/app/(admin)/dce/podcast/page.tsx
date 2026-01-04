@@ -1,8 +1,8 @@
 import { isArray } from "lodash";
 import { type Metadata } from "next";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listLabelsAction } from "@/app/(admin)/dce/components/label/action.ts";
-import { PageTitle } from "@/components/page-title";
 import { listCharacters } from "@/features/character";
 import { listDeviceSeries } from "@/features/device-series";
 import { listScopes } from "@/features/namespace";
@@ -10,10 +10,7 @@ import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import { type SearchParamsType } from "@/types/search";
 
-import {
-  listAllTunedLlm,
-  listAllPodcasts,
-} from "./action";
+import { listAllTunedLlm, listAllPodcasts } from "./action";
 import { PodcastSearchBar } from "./podcast-search";
 import { PodcastTable } from "./podcast-table";
 import { PodcastProvider } from "./use-podcast";
@@ -58,21 +55,19 @@ export default async function PodcastPage(props: {
   searchParams: Promise<SearchParamsType>;
 }) {
   const searchParams = await props.searchParams;
-  const podcastRes = await listAllPodcasts(
-    toQuery(searchParams),
-  );
+  const podcastRes = await listAllPodcasts(toQuery(searchParams));
   const tunedLlms = (await listAllTunedLlm({})).data ?? [];
-  const labels = (await listLabelsAction({sort: "-createAt"})).data ?? [];
+  const labels = (await listLabelsAction({ sort: "-createAt" })).data ?? [];
   const scopes = (await listScopes({ limit: 1000, count: false })).result ?? [];
-  const deviceSeries = (
-    await listDeviceSeries({ limit: 1000, count: false })
-  ).result ?? [];
+  const deviceSeries =
+    (await listDeviceSeries({ limit: 1000, count: false })).result ?? [];
   const characters = (await listCharacters({ limit: 1000 })).result ?? [];
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "数字内容编辑",
             path: routes.apps.dce.index.path,
@@ -81,19 +76,15 @@ export default async function PodcastPage(props: {
             label: "播客编辑",
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <PodcastProvider
         podcasts={podcastRes.data?.result ?? []}
-        pageIndex={
-          searchParams.pageIndex ? Number(searchParams.pageIndex) : 0
-        }
+        pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 10}
         sorting={
-          isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={podcastRes.data?.total || 0}
         tunedLlms={tunedLlms}
@@ -102,11 +93,9 @@ export default async function PodcastPage(props: {
         deviceSeries={deviceSeries}
         characters={characters}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
-          <PodcastSearchBar />
-          <PodcastTable />
-        </div>
+        <PodcastSearchBar />
+        <PodcastTable />
       </PodcastProvider>
-    </div>
+    </ContentContainer>
   );
 }

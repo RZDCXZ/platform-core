@@ -11,7 +11,11 @@ import {
 } from "@/components/description";
 import { BaseDialog } from "@/components/dialog";
 import { Badge } from "@/components/ui/badge";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { DeviceGiftCard } from "@/features/device-gift-card/type";
 import { Order } from "@/features/order";
 import { useToast } from "@/hooks/use-toast";
@@ -43,10 +47,13 @@ function DeviceGiftCardDetailDialog({
               <div className="break-all text-sm">{deviceGiftCard.code}</div>
               <Tooltip>
                 <TooltipTrigger asChild className="flex items-center">
-                  <Copy className="size-4 cursor-pointer text-primary" onClick={() => {
-                    copyToClipboard(deviceGiftCard.code);
-                    toaster.success("CODE已复制到剪贴板");
-                  }} />
+                  <Copy
+                    className="text-primary size-4 cursor-pointer"
+                    onClick={() => {
+                      copyToClipboard(deviceGiftCard.code);
+                      toaster.success("CODE已复制到剪贴板");
+                    }}
+                  />
                 </TooltipTrigger>
                 <TooltipContent>复制</TooltipContent>
               </Tooltip>
@@ -66,60 +73,57 @@ function DeviceGiftCardDetailDialog({
           <DescriptionItem label="兑换截止时间">
             {deviceGiftCard.campaign?.expireAt
               ? ymdhms(deviceGiftCard.campaign.expireAt)
-              : "--"}
+              : null}
           </DescriptionItem>
 
           <DescriptionItem label="标签">
             <div className="flex flex-wrap gap-2">
               {deviceGiftCard?.tags?.length
                 ? deviceGiftCard.tags.map((tag, index) => (
-                  <Badge
-                    key={`tag-${index + 1}`}
-                    className="bg-foreground/10 text-foreground rounded-lg font-normal"
-                  >
-                    {tag}
-                  </Badge>
-                ))
+                    <Badge
+                      key={`tag-${index + 1}`}
+                      className="bg-foreground/10 text-foreground rounded-lg font-normal"
+                    >
+                      {tag}
+                    </Badge>
+                  ))
                 : "--"}
             </div>
           </DescriptionItem>
 
           <DescriptionItem label="创建日期">
-            {deviceGiftCard.createAt
-              ? ymdhms(deviceGiftCard.createAt)
-              : "--"}
+            {deviceGiftCard.createAt ? ymdhms(deviceGiftCard.createAt) : null}
           </DescriptionItem>
 
           <DescriptionItem label="使用日期">
-            {deviceGiftCard.useAt
-              ? ymdhms(deviceGiftCard.useAt)
-              : "--"}
+            {deviceGiftCard.useAt ? ymdhms(deviceGiftCard.useAt) : null}
           </DescriptionItem>
 
           <DescriptionItem label="使用者ID">
-            {deviceGiftCard.uid || "--"}
+            {deviceGiftCard.uid}
           </DescriptionItem>
 
           <DescriptionItem label="使用者设备SN">
-            {deviceGiftCard.sn || "--"}
+            {deviceGiftCard.sn}
           </DescriptionItem>
 
           <DescriptionItem label="使用者虚拟设备ID">
-            {deviceGiftCard?.virtualDevice?.id || "--"}
+            {deviceGiftCard?.virtualDevice?.id}
           </DescriptionItem>
 
           <DescriptionItem label="订单ID">
             <div className="break-all text-sm">
               {deviceGiftCard?.orders && deviceGiftCard.orders.length > 0
-                ? deviceGiftCard.orders.map((order: Order) => order.id).join("; ")
+                ? deviceGiftCard.orders
+                    .map((order: Order) => order.id)
+                    .join("; ")
                 : "--"}
             </div>
           </DescriptionItem>
 
           <DescriptionItem label="订阅ID">
-            {deviceGiftCard.subscription?.id || "--"}
+            {deviceGiftCard.subscription?.id}
           </DescriptionItem>
-
         </DescriptionContent>
       </Description>
     </BaseDialog>

@@ -1,4 +1,4 @@
-import { PageContainer } from "@/components/page-container";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { routes } from "@/lib/route";
 
 import { DeviceGiftCardSearch } from "./device-gift-card-search";
@@ -13,21 +13,22 @@ export const metadata: Metadata = {
 
 function SnSearchPage() {
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "信息检索",
-          path: routes.apps.snLookup.index.path,
-        },
-        {
-          label: "设备礼品卡检索",
-          active: true,
-        },
-      ]}
-      className="h-full"
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
+          {
+            label: "信息检索",
+            path: routes.apps.snLookup.index.path,
+          },
+          {
+            label: "设备礼品卡检索",
+            active: true,
+          },
+        ],
+      }}
     >
       <DeviceGiftCardSearch />
-    </PageContainer>
+    </ContentContainer>
   );
 }
 

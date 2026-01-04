@@ -11,6 +11,7 @@ import {
   ChevronsUpDownIcon,
   ChevronUpIcon,
   GripVertical,
+  Info,
 } from "lucide-react";
 import {
   useCallback,
@@ -25,6 +26,7 @@ import { ControlledPagination } from "@/components/controlled-pagination";
 import { Spin } from "@/components/loading";
 import { TextTruncate } from "@/components/text-truncate";
 import { Button } from "@/components/ui/button";
+import { ResponsiveContainer } from "@/components/ui/responsive-container";
 import {
   Table,
   TableBody,
@@ -65,6 +67,7 @@ declare module "@tanstack/react-table" {
     ellipsis?: boolean; // 是否启用文本省略，默认 false
     inlineEditing?: boolean; // 是否为行内编辑列，用于调整表头对齐
     exportHeader?: string; // 导出时使用的表头名称
+    tooltip?: string;
   }
 }
 
@@ -521,12 +524,9 @@ function ControlledDataTable({
   return (
     <div className={cn("flex h-full flex-col", className)}>
       {DataTableToolbar ? (
-        <div className="overflow-x-auto">
-          <DataTableToolbar
-            table={table}
-            pagination={paginationComponent}
-          />
-        </div>
+        <ResponsiveContainer>
+          <DataTableToolbar table={table} pagination={paginationComponent} />
+        </ResponsiveContainer>
       ) : null}
       <div
         className="flex min-h-0 flex-1 flex-col overflow-y-auto"
@@ -579,6 +579,8 @@ function ControlledDataTable({
                       // 检查当前列是否包含行内编辑组件
                       const hasInlineEditing =
                         header.column.columnDef.meta?.inlineEditing || false;
+                      const headerTooltip =
+                        header.column.columnDef.meta?.tooltip;
                       return (
                         <TableHead
                           ref={(el) => {
@@ -607,12 +609,37 @@ function ControlledDataTable({
                                 : () => null
                             }
                           >
-                            {header.isPlaceholder
-                              ? null
-                              : flexRender(
-                                  header.column.columnDef.header,
-                                  header.getContext(),
-                                )}
+                            <span className="inline-flex items-center gap-1">
+                              {header.isPlaceholder
+                                ? null
+                                : flexRender(
+                                    header.column.columnDef.header,
+                                    header.getContext(),
+                                  )}
+                              {headerTooltip ? (
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <span
+                                      className="text-muted-foreground inline-flex items-center"
+                                      onClick={(event) =>
+                                        event.stopPropagation()
+                                      }
+                                      onMouseDown={(event) =>
+                                        event.stopPropagation()
+                                      }
+                                    >
+                                      <Info size={14} />
+                                    </span>
+                                  </TooltipTrigger>
+                                  <TooltipContent
+                                    className="text-xs"
+                                    side="top"
+                                  >
+                                    {headerTooltip}
+                                  </TooltipContent>
+                                </Tooltip>
+                              ) : null}
+                            </span>
                             {header.column.getCanSort() &&
                               header.column.columnDef.enableSorting === true &&
                               (() => {

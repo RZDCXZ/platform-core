@@ -2,8 +2,8 @@ import { PenLine } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getAd } from "@/app/(admin)/portal-website-config/action";
-import { PageContainer } from "@/components/page-container";
 import { PermissionGuard } from "@/components/permission-guard";
 import { Card, CardContent } from "@/components/ui/card";
 import { routes } from "@/lib/route";
@@ -18,36 +18,37 @@ async function PortalAdPage() {
   const ads = await getAd();
 
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "Portal 设置",
-          path: routes.apps.portalWebsiteConfig.index.path,
-        },
-        {
-          label: "广告图片",
-          active: true,
-        },
-      ]}
-      title={
-        <div className="flex items-center justify-start gap-2">
-          <div>广告图片</div>
-          <PermissionGuard
-            requiredPermissions={
-              routes.apps.portalWebsiteConfig.ad.edit.permissions
-            }
-          >
-            <Link href={routes.apps.portalWebsiteConfig.ad.edit.path}>
-              <PenLine
-                className="text-primary cursor-pointer"
-                size={20}
-                data-cy="ad-edit-button"
-              />
-            </Link>
-          </PermissionGuard>
-        </div>
-      }
-      contentClassName="bg-transparent"
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
+          {
+            label: "Portal 设置",
+            path: routes.apps.portalWebsiteConfig.index.path,
+          },
+          {
+            label: "广告图片",
+            active: true,
+          },
+        ],
+        title: (
+          <div className="flex items-center justify-start gap-2">
+            <div>广告图片</div>
+            <PermissionGuard
+              requiredPermissions={
+                routes.apps.portalWebsiteConfig.ad.edit.permissions
+              }
+            >
+              <Link href={routes.apps.portalWebsiteConfig.ad.edit.path}>
+                <PenLine
+                  className="text-primary cursor-pointer"
+                  size={20}
+                  data-cy="ad-edit-button"
+                />
+              </Link>
+            </PermissionGuard>
+          </div>
+        ),
+      }}
     >
       <Card className="w-[744px] rounded border-[0.5px] p-5">
         <CardContent className="flex flex-col gap-5 p-0">
@@ -64,7 +65,7 @@ async function PortalAdPage() {
           ))}
         </CardContent>
       </Card>
-    </PageContainer>
+    </ContentContainer>
   );
 }
 

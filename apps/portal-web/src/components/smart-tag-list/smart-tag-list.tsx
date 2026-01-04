@@ -38,6 +38,7 @@ export function SmartTagList({
   const [isInitialized, setIsInitialized] = useState<boolean>(false);
   const [idealWidth, setIdealWidth] = useState<number | undefined>(undefined);
   const tagRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const lastWidthRef = useRef<number>(0);
 
   // 监听容器宽度变化（首帧前拿到初始宽度，减少闪动）
   useLayoutEffect(() => {
@@ -46,6 +47,7 @@ export function SmartTagList({
     // 立即获取初始宽度
     const initialWidth = containerRef.current.offsetWidth;
     if (initialWidth > 0) {
+      lastWidthRef.current = initialWidth;
       setContainerWidth(initialWidth);
       setIsInitialized(true);
     }
@@ -53,19 +55,21 @@ export function SmartTagList({
     const resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
         const newWidth = entry.contentRect.width;
-        if (newWidth > 0) {
+        // 只在宽度真正变化时更新（使用阈值避免浮点误差）
+        if (newWidth > 0 && Math.abs(newWidth - lastWidthRef.current) > 0.5) {
+          lastWidthRef.current = newWidth;
           setContainerWidth(newWidth);
-          if (!isInitialized) {
-            setIsInitialized(true);
-          }
+          setIsInitialized(true);
         }
       }
     });
+
     resizeObserver.observe(containerRef.current);
+
     return () => {
       resizeObserver.disconnect();
     };
-  }, [isInitialized]);
+  }, []);
 
   // 测量每个标签的宽度
   useLayoutEffect(() => {
@@ -79,14 +83,22 @@ export function SmartTagList({
 
     const apply = (w: number[]) => {
       if (w.every((x) => x > 0)) {
-        setTagWidths(w);
-        if (preferredWidth && w.length === tags.length) {
-          const gapWidth = 8; // gap-2 = 8px
-          const totalTagsWidth = w.reduce(
-            (sum, width, index) => sum + width + (index > 0 ? gapWidth : 0),
-            0,
-          );
-          setIdealWidth(Math.min(totalTagsWidth, preferredWidth));
+        // 只在宽度真正变化时更新状态
+        const hasChanged =
+          w.length !== tagWidths.length ||
+          w.some((width, i) => width !== tagWidths[i]);
+
+        if (hasChanged) {
+          setTagWidths(w);
+
+          if (preferredWidth && w.length === tags.length) {
+            const gapWidth = 8; // gap-2 = 8px
+            const totalTagsWidth = w.reduce(
+              (sum, width, index) => sum + width + (index > 0 ? gapWidth : 0),
+              0,
+            );
+            setIdealWidth(Math.min(totalTagsWidth, preferredWidth));
+          }
         }
         return true;
       }
@@ -100,7 +112,7 @@ export function SmartTagList({
       });
       return () => cancelAnimationFrame(rafId);
     }
-  }, [tags, containerWidth, preferredWidth, isInitialized]);
+  }, [tags, preferredWidth, isInitialized, tagWidths]);
 
   // 计算可见标签
   const { visibleTags, hiddenCount } = (() => {

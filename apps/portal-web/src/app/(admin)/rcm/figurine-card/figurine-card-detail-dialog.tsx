@@ -69,7 +69,7 @@ export function FigurineCardDetailDialog({
           </DescriptionItem>
 
           <DescriptionItem label="小塑像ID">
-              {figurineCard.figurine?.id || "--"}
+              {figurineCard.figurine?.id}
           </DescriptionItem>
 
           <DescriptionItem label="小塑像形象">
@@ -78,13 +78,11 @@ export function FigurineCardDetailDialog({
                 fileUrl={figurineCard.figurineAsset.url}
                 type={figurineCard.figurineAsset.mimeType}
               />
-            ) : (
-              "--"
-            )}
+            ) : null}
           </DescriptionItem>
 
           <DescriptionItem label="角色名称">
-            {figurineCard.figurine?.character?.name || "--"}
+            {figurineCard.figurine?.character?.name}
           </DescriptionItem>
 
           <DescriptionItem label="角色头像">
@@ -93,35 +91,33 @@ export function FigurineCardDetailDialog({
                 fileUrl={figurineCard.characterAvatarAsset.url}
                 type={figurineCard.characterAvatarAsset.mimeType}
               />
-            ) : (
-              "--"
-            )}
+            ) : null}
           </DescriptionItem>
 
           <DescriptionItem label="UFT ID">
-              {figurineCard.uftId || "--"}
+              {figurineCard.uftId}
           </DescriptionItem>
 
           <DescriptionItem label="兑换用户ID">
-              {figurineCard.useBy || "--"}
+              {figurineCard.useBy}
           </DescriptionItem>
 
           <DescriptionItem label="兑换时间">
             {figurineCard.useAt
               ? ymdhms(figurineCard.useAt)
-              : "--"}
+              : null}
           </DescriptionItem>
 
           <DescriptionItem label="创建时间">
             {figurineCard.createAt
               ? ymdhms(figurineCard.createAt)
-              : "--"}
+              : null}
           </DescriptionItem>
 
           <DescriptionItem label="更新时间">
             {figurineCard.updateAt
               ? ymdhms(figurineCard.updateAt)
-              : "--"}
+              : null}
           </DescriptionItem>
         </DescriptionContent>
       </Description>

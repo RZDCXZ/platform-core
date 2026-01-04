@@ -1,6 +1,6 @@
 import { isArray } from "lodash";
 
-import { PageTitle } from "@/components/page-title";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listCharacters } from "@/features/character";
 import { listFigurineCardGenRecords } from "@/features/figurine-card-gen-record";
 import { ListFigurineCardGenRecordQuery } from "@/features/figurine-card-gen-record/types";
@@ -27,7 +27,9 @@ const toQuery = (
   });
   const timeParams = parseTimeRange(searchParams);
   const restParams = Object.fromEntries(
-    Object.entries(searchParams).filter(([key]) => !/(\.start|\.end)$/.test(key)),
+    Object.entries(searchParams).filter(
+      ([key]) => !/(\.start|\.end)$/.test(key),
+    ),
   );
 
   return {
@@ -47,9 +49,10 @@ export default async function Page(props: {
     await listFigurineCardGenRecords(toQuery(searchParams));
   const characters = (await listCharacters({ limit: 1000 })).result ?? [];
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "兑换卡管理",
             path: routes.apps.rcm.index.path,
@@ -58,8 +61,9 @@ export default async function Page(props: {
             label: "F 卡生成记录",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <FigurineCardGenRecordProvider
         figurineCardGenRecords={figurineCardGenRecords}
         characters={characters}
@@ -70,11 +74,9 @@ export default async function Page(props: {
           isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
-          <FigurineCardGenRecordSearchBar />
-          <FigurineCardGenRecordTable />
-        </div>
+        <FigurineCardGenRecordSearchBar />
+        <FigurineCardGenRecordTable />
       </FigurineCardGenRecordProvider>
-    </div>
+    </ContentContainer>
   );
 }

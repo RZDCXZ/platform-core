@@ -8,7 +8,7 @@ import { FormCampaignSelect } from "@/features/campaign";
 import { useDgcGenRecord } from "./use-dgc-gen-record";
 
 export function DgcGenRecordSearchBar() {
-  const { filterForm, reset, handleSearch } = useDgcGenRecord();
+  const { filterForm, reset, handleSearch, planOptions } = useDgcGenRecord();
 
   const searchColumns = [
     {
@@ -23,6 +23,7 @@ export function DgcGenRecordSearchBar() {
           allowClear
           searchAble
           classNames="border-0 p-0 text-xs"
+          planOptions={planOptions}
         />
       ),
     },

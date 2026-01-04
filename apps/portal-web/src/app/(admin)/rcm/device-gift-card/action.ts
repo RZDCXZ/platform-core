@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
-import { deviceGiftCardErrCodes } from "@/constants";
+import { deviceGiftCardErrCodes, redeemDeviceGiftCardErrCodes } from "@/constants";
 import {
   createDeviceGiftCard,
   deleteDeviceGiftCard,
@@ -46,7 +46,7 @@ export const redeemDeviceGiftCardAction = makeAction(
     permission: {
       requiredPermissions: [permissions.rcm.deviceGiftCard.redeem],
     },
-    customErrorCodes: deviceGiftCardErrCodes,
+    customErrorCodes: redeemDeviceGiftCardErrCodes,
   },
 );
 

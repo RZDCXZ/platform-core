@@ -1,4 +1,4 @@
-import { PageContainer } from "@/components/page-container";
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getMyInfo } from "@/features/auth";
 import { routes } from "@/lib/route";
 
@@ -15,27 +15,28 @@ async function EditProfilePage() {
   const myInfo = await getMyInfo();
 
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "我的设置",
-          path: routes.apps.personal.index.path,
-        },
-        {
-          label: "个人信息",
-          path: routes.apps.personal.profile.index.path,
-        },
-        {
-          label: "编辑",
-          active: true,
-        },
-      ]}
-      contentClassName="bg-transparent"
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
+          {
+            label: "我的设置",
+            path: routes.apps.personal.index.path,
+          },
+          {
+            label: "个人信息",
+            path: routes.apps.personal.profile.index.path,
+          },
+          {
+            label: "编辑",
+            active: true,
+          },
+        ],
+      }}
     >
       <EditUserProfileProvider myInfo={myInfo}>
         <EditUserProfile />
       </EditUserProfileProvider>
-    </PageContainer>
+    </ContentContainer>
   );
 }
 

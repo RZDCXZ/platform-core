@@ -9,7 +9,6 @@ import {
   listAccessPolicies,
   updateAccessPolicy,
 } from "@/features/access-policy";
-import { getCharacter } from "@/features/character";
 import {
   listTTSModels,
   listVoicesWithAccessPolicy,
@@ -30,12 +29,6 @@ export const listAllVoiceWithPolicy = makeAction(
     },
   },
 );
-
-// 获取角色名称
-export const getCharacterName = makeAction(async (id: string) => {
-  const character = await getCharacter(id);
-  return character.name;
-});
 
 // 获取所有声音模型
 export const listAllTTSModels = makeAction(

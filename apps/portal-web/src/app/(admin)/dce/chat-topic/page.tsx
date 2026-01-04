@@ -1,8 +1,8 @@
 import { isArray } from "lodash";
 import { type Metadata } from "next";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listLabelsAction } from "@/app/(admin)/dce/components/label/action.ts";
-import { PageTitle } from "@/components/page-title";
 import { settings } from "@/config";
 import { listDeviceSeries } from "@/features/device-series";
 import { listScopes } from "@/features/namespace";
@@ -46,15 +46,20 @@ export default async function ChatTopicPage(props: {
 
   // 获取配置信息相关的数据
   const scopes = (await listScopes({ limit: 1000, count: false })).result ?? [];
-  const deviceSeries = (await listDeviceSeries({
-    limit: 1000, count: false
-  })).result ?? [];
+  const deviceSeries =
+    (
+      await listDeviceSeries({
+        limit: 1000,
+        count: false,
+      })
+    ).result ?? [];
   const characters = (await fetchAllCharactersAction()).data?.result ?? [];
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "数字内容编辑",
             path: routes.apps.dce.index.path,
@@ -63,19 +68,15 @@ export default async function ChatTopicPage(props: {
             label: "聊天主题编辑",
             active: true,
           },
-        ]}
-      />
-
+        ],
+      }}
+    >
       <ChatTopicProvider
         chatTopics={chatTopicRes.data?.result ?? []}
-        pageIndex={
-          searchParams.pageIndex ? Number(searchParams.pageIndex) : 0
-        }
+        pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
         pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
         sorting={
-          isArray(searchParams.sort)
-            ? searchParams.sort[0]
-            : searchParams.sort
+          isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
         }
         total={chatTopicRes.data?.total || 0}
         tunedLlms={tunedLlms}
@@ -85,13 +86,11 @@ export default async function ChatTopicPage(props: {
         characters={characters}
       >
         <TriggerProvider wwwEndpoint={settings.www.endpoint}>
-          <div className="flex grow flex-col gap-y-6 overflow-hidden">
-            <ChatTopicSearchBar />
-            <ChatTopicTable />
-            <TriggerInfoDrawer />
-          </div>
+          <ChatTopicSearchBar />
+          <ChatTopicTable />
+          <TriggerInfoDrawer />
         </TriggerProvider>
       </ChatTopicProvider>
-    </div>
+    </ContentContainer>
   );
 }

@@ -18,7 +18,7 @@ function CreatePartner() {
   return (
     <Form {...form}>
       <form onSubmit={onSubmit}>
-        <Card className="bg-card border-border w-[360px] rounded-lg border-[0.5px] py-5 shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.1),0px_1px_3px_0px_rgba(0,0,0,0.1)]">
+        <Card className="bg-card border-border w-[360px] rounded-lg border-[0.5px] py-5 shadow-card">
           <CardContent className="space-y-6 px-5">
             <FormInput
               label="名称"

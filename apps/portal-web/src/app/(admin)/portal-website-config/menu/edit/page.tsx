@@ -1,5 +1,5 @@
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getMenu } from "@/app/(admin)/portal-website-config/action";
-import { PageContainer } from "@/components/page-container";
 import { routes } from "@/lib/route";
 
 import { EditPortalMenu } from "./edit-menu";
@@ -14,24 +14,26 @@ async function EditPortalMenuPage() {
   const { data: menu } = await getMenu();
 
   return (
-    <PageContainer
-      breadCrumbItems={[
-        {
-          label: "Portal 设置",
-          path: routes.apps.portalWebsiteConfig.index.path,
-        },
-        {
-          label: "菜单",
-          path: routes.apps.portalWebsiteConfig.menu.index.path,
-        },
-        {
-          label: "编辑",
-          active: true,
-        },
-      ]}
+    <ContentContainer
+      pageTitle={{
+        breadCrumbItems: [
+          {
+            label: "Portal 设置",
+            path: routes.apps.portalWebsiteConfig.index.path,
+          },
+          {
+            label: "菜单",
+            path: routes.apps.portalWebsiteConfig.menu.index.path,
+          },
+          {
+            label: "编辑",
+            active: true,
+          },
+        ],
+      }}
     >
       <EditPortalMenu menuItems={menu?.items || []} />
-    </PageContainer>
+    </ContentContainer>
   );
 }
 

@@ -4,7 +4,7 @@ import { Plus } from "lucide-react";
 import { useState } from "react";
 
 import { PermissionGuard } from "@/components/permission-guard";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton } from "@/components/ui/responsive-button";
 import { permissions } from "@/lib/route";
 
 import { CreateFcGenRecord } from "./create-fc-gen-record";
@@ -18,20 +18,23 @@ export function FigurineCardGenRecordTableToolbar({
   return (
     <>
       <div className="bg-card border-border-table flex flex-none justify-start border-b-[0.5px] p-4">
-        <PermissionGuard requiredPermissions={[permissions.rcm.figurineCardGenRecord.create]}>
-          <Button
+        <PermissionGuard
+          requiredPermissions={[permissions.rcm.figurineCardGenRecord.create]}
+        >
+          <ResponsiveButton
             variant="outline"
             size="sm"
+            icon={Plus}
+            label="批量创建"
             onClick={() => setShowCreateDialog(true)}
-          >
-            <Plus className="h-4 w-4" />
-            批量创建
-          </Button>
+          />
         </PermissionGuard>
         <div className="ml-auto">{pagination}</div>
-      </div >
-      <CreateFcGenRecord open={showCreateDialog} onClose={() => setShowCreateDialog(false)} />
+      </div>
+      <CreateFcGenRecord
+        open={showCreateDialog}
+        onClose={() => setShowCreateDialog(false)}
+      />
     </>
   );
 }
-

@@ -97,7 +97,7 @@ const useHook = ({
         }>,
       ) => {
         const res = await listStockItem(
-          toQuery(buildSearchParams(formData, overrides), series)
+          toQuery(buildSearchParams(formData, overrides), series, sellers, mfrs)
         );
         setList(res.data?.result || []);
         setTotalState(res.data?.total || 0);
@@ -133,7 +133,7 @@ const useHook = ({
         }>,
       ) => {
         const res = await listStockItem(
-          toQuery(buildSearchParams(formData, overrides), series)
+          toQuery(buildSearchParams(formData, overrides), series, sellers, mfrs)
         );
         setList(res.data?.result || []);
         setTotalState(res.data?.total || 0);
@@ -171,7 +171,7 @@ const useHook = ({
         }>,
       ) => {
         const res = await listStockItem(
-          toQuery(buildSearchParams(formData, overrides), series)
+          toQuery(buildSearchParams(formData, overrides), series, sellers, mfrs)
         );
         setList(res.data?.result || []);
         setTotalState(res.data?.total || 0);

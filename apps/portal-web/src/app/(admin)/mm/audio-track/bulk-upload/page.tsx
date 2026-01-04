@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { getPartnerByCurrentUser } from "@/app/(admin)/action";
-import { PageTitle } from "@/components/page-title/page-title";
 import { routes } from "@/lib/route";
 
 import { BulkUploadAudioTrack } from "./bulk-upload-audio-track";
@@ -21,9 +21,10 @@ export default async function BulkUploadAudioTrackPage() {
   const id = result.id || "";
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "曲库",
             path: routes.apps.mm.audioTrack.index.path,
@@ -36,13 +37,12 @@ export default async function BulkUploadAudioTrackPage() {
             label: "上传音乐",
             active: true,
           },
-        ]}
-      />
-      <div className="flex grow flex-col gap-y-6 overflow-hidden">
-        <BulkUploadAudioTrackProvider id={id}>
-          <BulkUploadAudioTrack />
-        </BulkUploadAudioTrackProvider>
-      </div>
-    </div>
+        ],
+      }}
+    >
+      <BulkUploadAudioTrackProvider id={id}>
+        <BulkUploadAudioTrack />
+      </BulkUploadAudioTrackProvider>
+    </ContentContainer>
   );
 }

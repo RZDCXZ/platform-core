@@ -1,7 +1,7 @@
 import { isArray } from "lodash";
 
+import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { withKey } from "@/app/(admin)/mpm/utils";
-import { PageTitle } from "@/components/page-title";
 import type { ListMessagesQuery } from "@/features/push/message";
 import {
   parsePaginationParams,
@@ -58,9 +58,10 @@ async function MessageListPage(props: {
   });
 
   return (
-    <div className="flex h-[calc(100vh-124px)] flex-col gap-y-6 overflow-hidden">
-      <PageTitle
-        breadCrumbItems={[
+    <ContentContainer
+      className="overflow-hidden"
+      pageTitle={{
+        breadCrumbItems: [
           {
             label: "消息与推送管理",
             path: withKey(routes.apps.mpm.index.path, projectKey),
@@ -69,8 +70,9 @@ async function MessageListPage(props: {
             label: "消息列表",
             active: true,
           },
-        ]}
-      />
+        ],
+      }}
+    >
       <MessagesProvider
         messages={messagesResp.data?.result || []}
         pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
@@ -80,12 +82,10 @@ async function MessageListPage(props: {
         }
         total={messagesResp.data?.total || 0}
       >
-        <div className="flex grow flex-col gap-y-6 overflow-hidden">
-          <MessageSearchBar />
-          <MessageTable />
-        </div>
+        <MessageSearchBar />
+        <MessageTable />
       </MessagesProvider>
-    </div>
+    </ContentContainer>
   );
 }
 

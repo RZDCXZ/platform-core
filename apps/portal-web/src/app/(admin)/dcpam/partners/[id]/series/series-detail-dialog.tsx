@@ -62,7 +62,7 @@ function DeviceSeriesDetailDialog({
             </div>
           </DescriptionItem>
           <DescriptionItem label="系列编号">
-            {deviceSeries.seriesNo || "--"}
+            {deviceSeries.seriesNo}
           </DescriptionItem>
         </DescriptionContent>
       </Description>

@@ -1,6 +1,6 @@
 "use client";
 
-import { NakedCard } from "@/components/card-container";
+import { TableCard } from "@/components/card-container";
 import { ControlledDataTable } from "@/components/data-table";
 
 import { useStoreColumns } from "./store-columns";
@@ -13,19 +13,15 @@ export function StoreTable() {
   const columns = useStoreColumns();
 
   return (
-    <NakedCard className="flex size-full flex-col overflow-hidden bg-transparent">
-
-      <div className="bg-card grow overflow-auto">
-        <ControlledDataTable
-          columns={columns}
-          data={storeList}
-          showPagination={false}
-          tableScroll={false}
-          context={{ disableEdit: !canEdit }}
-          toolbarComponent={StoreTableToolbar}
-        />
-      </div>
-    </NakedCard>
+    <TableCard>
+      <ControlledDataTable
+        columns={columns}
+        data={storeList}
+        showPagination={false}
+        tableScroll={false}
+        context={{ disableEdit: !canEdit }}
+        toolbarComponent={StoreTableToolbar}
+      />
+    </TableCard>
   );
 }
-
