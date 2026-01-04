@@ -21,6 +21,7 @@
     "@haivivi/pal-sdk-ts-fetch": "workspace:*",
     "@haivivi/pms-sdk-ts-fetch": "workspace:*",
     "@haivivi/portal-sdk-ts-fetch": "workspace:*",
+    "@haivivi/push-sdk-ts-fetch": "workspace:*",
     "@hookform/resolvers": "^3.10.0",
     "@mdxeditor/editor": "^3.42.0",
     "@radix-ui/react-alert-dialog": "^1.1.14",

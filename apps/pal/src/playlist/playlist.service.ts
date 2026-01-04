@@ -1,9 +1,15 @@
 import { Inject, Injectable } from "@nestjs/common";
+import { EventEmitter2 } from "@nestjs/event-emitter";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 import { RedisClientType } from "redis";
 
 import { settings } from "src/config";
+import {
+  EVENT_PLAYLIST_CREATED,
+  EVENT_PLAYLIST_DELETED,
+  EVENT_PLAYLIST_UPDATED,
+} from "src/config/constants";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 import { UserService } from "src/user";
 
@@ -11,6 +17,11 @@ import { CreatePlaylistDto } from "./dto/create-playlist.dto";
 import { ListPlaylistQuery } from "./dto/list-playlist.dto";
 import { UpdatePlaylistDto } from "./dto/update-playlist.dto";
 import { Playlist, PlaylistDocument } from "./entities/playlist.entity";
+import {
+  PlaylistCreatedEvent,
+  PlaylistDeletedEvent,
+  PlaylistUpdatedEvent,
+} from "./playlist.events";
 
 @Injectable()
 export class PlaylistService {
@@ -18,7 +29,8 @@ export class PlaylistService {
     @InjectModel(Playlist.name)
     private readonly playlistModel: Model<PlaylistDocument>,
     private readonly userService: UserService,
-    @Inject("REDIS_CLIENT") private readonly redisClient: RedisClientType
+    @Inject("REDIS_CLIENT") private readonly redisClient: RedisClientType,
+    private readonly eventEmitter: EventEmitter2,
   ) {}
 
   private async setAccessPolicyCache(playlist: PlaylistDocument) {
@@ -40,6 +52,11 @@ export class PlaylistService {
     const toBeCreated = new this.playlistModel(createDto);
     const created = await toBeCreated.save();
     await this.setAccessPolicyCache(created);
+
+    this.eventEmitter.emit(
+      EVENT_PLAYLIST_CREATED,
+      new PlaylistCreatedEvent(created),
+    );
     return created;
   }
 
@@ -80,6 +97,11 @@ export class PlaylistService {
     if (updated) {
       await this.setAccessPolicyCache(updated);
     }
+
+    this.eventEmitter.emit(
+      EVENT_PLAYLIST_UPDATED,
+      new PlaylistUpdatedEvent(updated),
+    );
     return updated;
   }
 
@@ -88,6 +110,11 @@ export class PlaylistService {
     if (deleted) {
       await this.setAccessPolicyCache(deleted);
     }
+
+    this.eventEmitter.emit(
+      EVENT_PLAYLIST_DELETED,
+      new PlaylistDeletedEvent(id),
+    );
     return deleted;
   }
 }

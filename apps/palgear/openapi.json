@@ -1,5 +1,5 @@
 {
-  "hash": "98db43d6d881c77dfeb63b411d1baabf75b560264dceed7eae8e6c9201554443",
+  "hash": "58c6aa45a60eb05d7b2bfd2c3a808ad76a10ab51cd6d7984069cf4b53865778e",
   "openapi": "3.0.0",
   "paths": {
     "/palgear/v1/hello": {
@@ -337,6 +337,147 @@
           }
         ]
       }
+    },
+    "/palgear/v1/points": {
+      "get": {
+        "operationId": "getPoints",
+        "summary": "",
+        "description": "Get current points and point records",
+        "parameters": [
+          {
+            "name": "_limit",
+            "required": false,
+            "in": "query",
+            "description": "分页大小",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "createAt_gt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间大于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createAt_lt",
+            "required": false,
+            "in": "query",
+            "description": "创建时间小于该时间",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "_sort",
+            "required": false,
+            "in": "query",
+            "description": "排序字段",
+            "example": "-createAt",
+            "schema": {
+              "enum": [
+                "createAt",
+                "-createAt"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Points and records retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PointsResult"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "points"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palgear/v1/points/@consume": {
+      "post": {
+        "operationId": "consumePoint",
+        "summary": "",
+        "description": "Consume points",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsumePointDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Points have been consumed"
+          }
+        },
+        "tags": [
+          "points"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palgear/v1/firmwares/@latest": {
+      "get": {
+        "operationId": "getLatestVersion",
+        "summary": "",
+        "description": "Get latest version",
+        "parameters": [
+          {
+            "name": "sn",
+            "required": false,
+            "in": "query",
+            "description": "设备 SN",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The firmware of latest version for sn",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Firmware"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "firmwares"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
     }
   },
   "info": {
@@ -575,6 +716,107 @@
         },
         "required": [
           "chatMode"
+        ]
+      },
+      "PointRecord": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "积分变动标题",
+            "example": "打卡获取"
+          },
+          "amount": {
+            "type": "number",
+            "description": "积分变动数量（正数为增加，负数为减少）",
+            "example": 5
+          }
+        },
+        "required": [
+          "title",
+          "amount"
+        ]
+      },
+      "PointsResult": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "description": "当前总积分",
+            "example": 100
+          },
+          "list": {
+            "description": "积分明细列表",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PointRecord"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "list"
+        ]
+      },
+      "ConsumePointType": {
+        "type": "string",
+        "description": "消费类型，目前仅支持 GEAR_GAME_CONSUME",
+        "enum": [
+          "GEAR_GAME_CONSUME"
+        ]
+      },
+      "ConsumePointDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/ConsumePointType"
+          },
+          "amount": {
+            "type": "number",
+            "description": "消耗积分数量（正整数）",
+            "example": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "消费描述，在积分记录中展示",
+            "example": "游戏消费"
+          }
+        },
+        "required": [
+          "type",
+          "amount"
+        ]
+      },
+      "Firmware": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "description": "版本 示例:296_zh"
+          },
+          "imageMD5": {
+            "type": "string",
+            "description": "图片 MD5"
+          },
+          "dataFileMD5": {
+            "type": "string",
+            "description": "数据文件 MD5"
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "图片地址"
+          },
+          "dataFileUrl": {
+            "type": "string",
+            "description": "数据文件地址"
+          }
+        },
+        "required": [
+          "version",
+          "imageMD5",
+          "dataFileMD5",
+          "imageUrl",
+          "dataFileUrl"
         ]
       }
     }

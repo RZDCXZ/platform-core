@@ -11,6 +11,7 @@ export enum UserPointUpdateType {
   USER_CHECK_IN = "USER_CHECK_IN",
   GEAR_CHECK_IN = "GEAR_CHECK_IN",
   ADJUST = "ADJUST",
+  GEAR_GAME_CONSUME = "GEAR_GAME_CONSUME",
 }
 
 export class DeviceLogPayloadUserPointUpdated {
@@ -66,4 +67,10 @@ export class DeviceLogPayloadUserPointUpdated {
   @IsOptional()
   @IsNumber()
   amount: number;
+
+  /**
+   * 消费描述
+   */
+  @IsOptional()
+  description?: string;
 }

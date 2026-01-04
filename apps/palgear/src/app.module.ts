@@ -24,9 +24,11 @@ import { AuthClientModule } from "./auth-client/auth-client.module";
 import { ChatModeModule } from "./chat-mode";
 import { settings } from "./config";
 import { DeviceAuthModule } from "./device-auth";
+import { FirmwareModule } from "./firmware";
 import { GeoipModule } from "./geoip";
 import { HelloController } from "./hello.controller";
 import { PalClientModule } from "./pal-client";
+import { PointsModule } from "./points";
 import { RedisModule } from "./redis";
 @Module({
   imports: [
@@ -65,6 +67,8 @@ import { RedisModule } from "./redis";
     AccessControlModule,
     GeoipModule,
     ChatModeModule,
+    PointsModule,
+    FirmwareModule,
   ],
   controllers: [HelloController],
   providers: [

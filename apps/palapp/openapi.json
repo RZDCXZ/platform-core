@@ -1,5 +1,5 @@
 {
-  "hash": "31446a86d756170015712bfcb0b07e86c32d558c9eac86efb26f87e0e41d6d33",
+  "hash": "4e07ad83aac508aa32d2f16ac4537b293b990a103407481f36df6745450d53d3",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -2586,6 +2586,63 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PalAppPlaylist"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "virtual-devices"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/palapp/v1/virtual-devices/{virtualDeviceId}/playlist/@setAudioTrack": {
+      "post": {
+        "operationId": "setPlaylistAudioTrack",
+        "summary": "",
+        "description": "Set audio track for playlist",
+        "parameters": [
+          {
+            "name": "virtualDeviceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetAudioTrackDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The audio track of playlist has been set",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PalAppPlaylist"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
                 }
               }
             }
@@ -10082,6 +10139,27 @@
         "properties": {
           "playOrder": {
             "$ref": "#/components/schemas/PlayOrder"
+          }
+        }
+      },
+      "SetAudioTrackDto": {
+        "type": "object",
+        "properties": {
+          "audioTrackId": {
+            "type": "string",
+            "description": "Audio track ID"
+          },
+          "prev": {
+            "type": "boolean",
+            "description": "上一首"
+          },
+          "next": {
+            "type": "boolean",
+            "description": "下一首"
+          },
+          "random": {
+            "type": "boolean",
+            "description": "随机播放"
           }
         }
       },

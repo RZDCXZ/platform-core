@@ -72,3 +72,7 @@ export const JOB_HISTORICAL_COMPLIANCE_CHECK =
   "pal-job-historical-compliance-check";
 export const ACTION_HISTORICAL_COMPLIANCE_CHECK =
   "action-historical-compliance-check";
+
+export const EVENT_PLAYLIST_CREATED = "playlist.created";
+export const EVENT_PLAYLIST_UPDATED = "playlist.updated";
+export const EVENT_PLAYLIST_DELETED = "playlist.deleted";

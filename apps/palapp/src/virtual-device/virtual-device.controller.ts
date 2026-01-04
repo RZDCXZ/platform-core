@@ -22,7 +22,10 @@ import {
   ApiTags,
 } from "@nestjs/swagger";
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
-import { ChangeVirtualDeviceChatModeDto, VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-mode";
+import {
+  ChangeVirtualDeviceChatModeDto,
+  VirtualDeviceChatMode,
+} from "@repo/shared-module/virtual-device/dto/change-chat-mode";
 import { Response } from "express";
 import { has } from "lodash";
 
@@ -36,6 +39,7 @@ import { PalAppListReportQuery } from "./dto/list-report.dto";
 import { PalAppListVirtualDeviceLogQuery } from "./dto/list-virtual-device-log.dto";
 import { PalAppListVirtualDeviceQuery } from "./dto/list-virtual-device.dto";
 import { PalAppRejectInviteVdFamilyMemberDto } from "./dto/reject-invite-family-member.dto";
+import { SetAudioTrackDto } from "./dto/set-audio-track.dto";
 import { PalAppUpdateVdFamilyMemberDto } from "./dto/update-family-member.dto";
 import { PalAppUpdatePlaylistSettingDto } from "./dto/update-playlist-setting.dto";
 import { PalAppUpdateVirtualDeviceDto } from "./dto/update-virtual-device.dto";
@@ -134,13 +138,10 @@ export class VirtualDeviceController {
     this.virtualDeviceService.canUpdate(req.user.subject, virtualDevice);
     if (has(updateDto, "chatTopicId")) {
       // 兼容旧版本 APP，这里是切换聊天模式的逻辑
-      return await this.virtualDeviceService.changeChatMode(
-        virtualDeviceId,
-        {
-          chatMode: VirtualDeviceChatMode.CHAT_TOPIC,
-          id: updateDto.chatTopicId,
-        },
-      );
+      return await this.virtualDeviceService.changeChatMode(virtualDeviceId, {
+        chatMode: VirtualDeviceChatMode.CHAT_TOPIC,
+        id: updateDto.chatTopicId,
+      });
     }
     return await this.virtualDeviceService.update(virtualDeviceId, updateDto);
   }
@@ -170,7 +171,7 @@ export class VirtualDeviceController {
   @ApiOperation({
     operationId: "changeVirtualDeviceChatType",
     deprecated: true,
-    description: "This endpoint is deprecated. Use changeChatMode instead."
+    description: "This endpoint is deprecated. Use changeChatMode instead.",
   })
   @ApiOkResponse({
     description: "The virtualDevice chat type changed.",
@@ -735,10 +736,9 @@ export class VirtualDeviceController {
     if (!virtualDevice.playlistId) {
       return null;
     }
-    const playlist =
-      await this.virtualDeviceService.getVdPlaylist(
-        virtualDevice.playlistId,
-      );
+    const playlist = await this.virtualDeviceService.getVdPlaylist(
+      virtualDevice.playlistId,
+    );
     return playlist;
   }
 
@@ -762,10 +762,26 @@ export class VirtualDeviceController {
     if (!virtualDevice.playlistId) {
       return null;
     }
-    const playlist =
-      await this.virtualDeviceService.updatePlaylist(
-        virtualDevice.playlistId, dto
-      );
+    const playlist = await this.virtualDeviceService.updatePlaylist(
+      virtualDevice.playlistId,
+      dto,
+    );
     return playlist;
+  }
+
+  /**
+   * Set audio track for playlist
+   */
+  @ApiOperation({ operationId: "setPlaylistAudioTrack" })
+  @ApiOkResponse({
+    description: "The audio track of playlist has been set",
+    type: PalAppPlaylist,
+  })
+  @Post(":virtualDeviceId/playlist/@setAudioTrack")
+  async setAudioTrack(
+    @Param("virtualDeviceId") virtualDeviceId: string,
+    @Body() dto: SetAudioTrackDto,
+  ) {
+    return await this.virtualDeviceService.setAudioTrack(virtualDeviceId, dto);
   }
 }

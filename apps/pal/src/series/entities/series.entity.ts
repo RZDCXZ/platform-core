@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
   IsMongoId,
   IsNotEmpty,
@@ -19,6 +20,7 @@ export class SeriesDoc extends MongoBaseDoc {
    */
   @IsNotEmpty()
   @IsNumber()
+  @Type(() => Number)
   @Prop({ unique: true })
   @ApiProperty({
     description: "设备系列编号",

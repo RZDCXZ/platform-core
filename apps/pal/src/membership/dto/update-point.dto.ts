@@ -6,6 +6,7 @@ import {
   IsNotEmpty,
   IsNumber,
   IsOptional,
+  IsString,
 } from "class-validator";
 
 import { UserPointUpdateType } from "src/device-log/entities/payload-user-point-updated.entity";
@@ -43,4 +44,11 @@ export class UpdatePointDto {
   @IsOptional()
   @IsMongoId()
   gearCheckInRecordId?: string;
+
+  /**
+   * 消费描述
+   */
+  @IsOptional()
+  @IsString()
+  description?: string;
 }

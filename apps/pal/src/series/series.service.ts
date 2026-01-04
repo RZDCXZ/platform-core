@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
+import { isMongoId } from "class-validator";
 import { Model } from "mongoose";
 
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
@@ -36,8 +37,21 @@ export class SeriesService {
       .exec();
   }
 
-  async get(id: string): Promise<Series> {
-    return this.seriesModel.findById(id).exec();
+  async getIdOrCode(searchCriteria: string): Promise<Series> {
+    if (isMongoId(searchCriteria)) {
+      return this.seriesModel.findById(searchCriteria).exec();
+    } else {
+      const parts = searchCriteria.split(":");
+      if (parts.length === 2) {
+        const [prop, value] = parts;
+
+        const query =
+          prop === "seriesCode"
+            ? { seriesCode: Number(value) }
+            : { [prop as string]: value }; // 构造查询条件
+        return this.seriesModel.findOne(query).exec();
+      }
+    }
   }
 
   async update(id: string, updateDto: UpdateSeriesDto) {

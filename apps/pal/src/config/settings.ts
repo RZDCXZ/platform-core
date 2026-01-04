@@ -29,6 +29,10 @@ export const settings = env({
       topic: "svc-push/pal/chat-topic",
       enabled: false,
     },
+    playlistModified: {
+      topic: "svc-push/pal/playlist",
+      enabled: false,
+    },
   },
   mongo: {
     url: "mongodb://localhost:27017/haivivi-local",
@@ -153,6 +157,6 @@ export const settings = env({
       virtualDevice: "ACP:VIRTUAL_DEVICE:", // VIRTUAL_DEVICE scope 权限缓存键前缀
       device: "ACP:DEVICE:", // DEVICE scope 权限缓存键前缀
       playlistAlbum: "PLAYLIST_ALBUM:", // 播放列表专辑缓存键前缀
-    }
-  }
+    },
+  },
 });

@@ -1,0 +1,18 @@
+FROM harbor.36node.com/common/node:22-alpine3.21 AS runner
+WORKDIR /app
+
+ENV NODE_ENV production
+
+RUN addgroup --system --gid 1001 nodejs
+RUN adduser --system --uid 1001 nextjs
+USER nextjs
+
+# Copy built application and dependencies from CI
+COPY --chown=nextjs:nodejs out/json/apps/www-com/.next/standalone ./
+COPY --chown=nextjs:nodejs out/json/apps/www-com/.next/static ./apps/www-com/.next/static
+COPY --chown=nextjs:nodejs out/json/apps/www-com/public ./apps/www-com/public
+
+EXPOSE 3000
+ENV PORT 3000
+
+CMD HOSTNAME="0.0.0.0" node apps/www-com/server.js

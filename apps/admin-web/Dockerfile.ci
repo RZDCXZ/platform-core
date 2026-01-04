@@ -1,0 +1,8 @@
+FROM 36node/nginx-react:0.1.11 AS runner
+WORKDIR /app
+
+ENV DEBUG=off \
+  NODE_ENV=production
+
+# Copy built static files from CI
+COPY out/json/apps/admin-web/build /app

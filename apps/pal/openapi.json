@@ -1,5 +1,5 @@
 {
-  "hash": "abb9ce4101003e6341037839950d65afd047933eb0938f0714a69f2bc8bd95cb",
+  "hash": "a09ddb54210fdf33834708568769e7c12e7ddc269d8e07cbd059f27712d5f6a7",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -23869,7 +23869,9 @@
                 "createAt",
                 "-createAt",
                 "updateAt",
-                "-updateAt"
+                "-updateAt",
+                "version",
+                "-version"
               ],
               "type": "string"
             }
@@ -24249,14 +24251,14 @@
         ]
       }
     },
-    "/pal/v1/series/{seriesId}": {
+    "/pal/v1/series/{searchCriteria}": {
       "get": {
         "operationId": "getSeries",
         "summary": "",
-        "description": "Find series by id",
+        "description": "Find series by expected condition",
         "parameters": [
           {
-            "name": "seriesId",
+            "name": "searchCriteria",
             "required": true,
             "in": "path",
             "schema": {
@@ -24266,7 +24268,7 @@
         ],
         "responses": {
           "200": {
-            "description": "The series with expected id.",
+            "description": "The series with expected condition.",
             "content": {
               "application/json": {
                 "schema": {
@@ -24284,7 +24286,9 @@
             "bearer": []
           }
         ]
-      },
+      }
+    },
+    "/pal/v1/series/{seriesId}": {
       "patch": {
         "operationId": "updateSeries",
         "summary": "",
@@ -29368,7 +29372,8 @@
         "enum": [
           "USER_CHECK_IN",
           "GEAR_CHECK_IN",
-          "ADJUST"
+          "ADJUST",
+          "GEAR_GAME_CONSUME"
         ]
       },
       "UpdatePointDto": {
@@ -29388,6 +29393,10 @@
           "gearCheckInRecordId": {
             "type": "string",
             "description": "设备打卡记录 id"
+          },
+          "description": {
+            "type": "string",
+            "description": "消费描述"
           }
         },
         "required": [
@@ -34460,6 +34469,86 @@
           "dataFileUrl": {
             "type": "string",
             "description": "数据文件地址"
+          },
+          "ext1Url": {
+            "type": "string",
+            "description": "附加信息1地址"
+          },
+          "ext1Md5": {
+            "type": "string",
+            "description": "附加信息1 MD5"
+          },
+          "ext2Url": {
+            "type": "string",
+            "description": "附加信息2地址"
+          },
+          "ext2Md5": {
+            "type": "string",
+            "description": "附加信息2 MD5"
+          },
+          "ext3Url": {
+            "type": "string",
+            "description": "附加信息3地址"
+          },
+          "ext3Md5": {
+            "type": "string",
+            "description": "附加信息3 MD5"
+          },
+          "ext4Url": {
+            "type": "string",
+            "description": "附加信息4地址"
+          },
+          "ext4Md5": {
+            "type": "string",
+            "description": "附加信息4 MD5"
+          },
+          "ext5Url": {
+            "type": "string",
+            "description": "附加信息5地址"
+          },
+          "ext5Md5": {
+            "type": "string",
+            "description": "附加信息5 MD5"
+          },
+          "ext6Url": {
+            "type": "string",
+            "description": "附加信息6地址"
+          },
+          "ext6Md5": {
+            "type": "string",
+            "description": "附加信息6 MD5"
+          },
+          "ext7Url": {
+            "type": "string",
+            "description": "附加信息7地址"
+          },
+          "ext7Md5": {
+            "type": "string",
+            "description": "附加信息7 MD5"
+          },
+          "ext8Url": {
+            "type": "string",
+            "description": "附加信息8地址"
+          },
+          "ext8Md5": {
+            "type": "string",
+            "description": "附加信息8 MD5"
+          },
+          "ext9Url": {
+            "type": "string",
+            "description": "附加信息9地址"
+          },
+          "ext9Md5": {
+            "type": "string",
+            "description": "附加信息9 MD5"
+          },
+          "ext10Url": {
+            "type": "string",
+            "description": "附加信息10地址"
+          },
+          "ext10Md5": {
+            "type": "string",
+            "description": "附加信息10 MD5"
           }
         },
         "required": [
@@ -34501,6 +34590,86 @@
           "dataFileUrl": {
             "type": "string",
             "description": "数据文件地址"
+          },
+          "ext1Url": {
+            "type": "string",
+            "description": "附加信息1地址"
+          },
+          "ext1Md5": {
+            "type": "string",
+            "description": "附加信息1 MD5"
+          },
+          "ext2Url": {
+            "type": "string",
+            "description": "附加信息2地址"
+          },
+          "ext2Md5": {
+            "type": "string",
+            "description": "附加信息2 MD5"
+          },
+          "ext3Url": {
+            "type": "string",
+            "description": "附加信息3地址"
+          },
+          "ext3Md5": {
+            "type": "string",
+            "description": "附加信息3 MD5"
+          },
+          "ext4Url": {
+            "type": "string",
+            "description": "附加信息4地址"
+          },
+          "ext4Md5": {
+            "type": "string",
+            "description": "附加信息4 MD5"
+          },
+          "ext5Url": {
+            "type": "string",
+            "description": "附加信息5地址"
+          },
+          "ext5Md5": {
+            "type": "string",
+            "description": "附加信息5 MD5"
+          },
+          "ext6Url": {
+            "type": "string",
+            "description": "附加信息6地址"
+          },
+          "ext6Md5": {
+            "type": "string",
+            "description": "附加信息6 MD5"
+          },
+          "ext7Url": {
+            "type": "string",
+            "description": "附加信息7地址"
+          },
+          "ext7Md5": {
+            "type": "string",
+            "description": "附加信息7 MD5"
+          },
+          "ext8Url": {
+            "type": "string",
+            "description": "附加信息8地址"
+          },
+          "ext8Md5": {
+            "type": "string",
+            "description": "附加信息8 MD5"
+          },
+          "ext9Url": {
+            "type": "string",
+            "description": "附加信息9地址"
+          },
+          "ext9Md5": {
+            "type": "string",
+            "description": "附加信息9 MD5"
+          },
+          "ext10Url": {
+            "type": "string",
+            "description": "附加信息10地址"
+          },
+          "ext10Md5": {
+            "type": "string",
+            "description": "附加信息10 MD5"
           },
           "id": {
             "type": "string",
@@ -34565,6 +34734,86 @@
           "dataFileUrl": {
             "type": "string",
             "description": "数据文件地址"
+          },
+          "ext1Url": {
+            "type": "string",
+            "description": "附加信息1地址"
+          },
+          "ext1Md5": {
+            "type": "string",
+            "description": "附加信息1 MD5"
+          },
+          "ext2Url": {
+            "type": "string",
+            "description": "附加信息2地址"
+          },
+          "ext2Md5": {
+            "type": "string",
+            "description": "附加信息2 MD5"
+          },
+          "ext3Url": {
+            "type": "string",
+            "description": "附加信息3地址"
+          },
+          "ext3Md5": {
+            "type": "string",
+            "description": "附加信息3 MD5"
+          },
+          "ext4Url": {
+            "type": "string",
+            "description": "附加信息4地址"
+          },
+          "ext4Md5": {
+            "type": "string",
+            "description": "附加信息4 MD5"
+          },
+          "ext5Url": {
+            "type": "string",
+            "description": "附加信息5地址"
+          },
+          "ext5Md5": {
+            "type": "string",
+            "description": "附加信息5 MD5"
+          },
+          "ext6Url": {
+            "type": "string",
+            "description": "附加信息6地址"
+          },
+          "ext6Md5": {
+            "type": "string",
+            "description": "附加信息6 MD5"
+          },
+          "ext7Url": {
+            "type": "string",
+            "description": "附加信息7地址"
+          },
+          "ext7Md5": {
+            "type": "string",
+            "description": "附加信息7 MD5"
+          },
+          "ext8Url": {
+            "type": "string",
+            "description": "附加信息8地址"
+          },
+          "ext8Md5": {
+            "type": "string",
+            "description": "附加信息8 MD5"
+          },
+          "ext9Url": {
+            "type": "string",
+            "description": "附加信息9地址"
+          },
+          "ext9Md5": {
+            "type": "string",
+            "description": "附加信息9 MD5"
+          },
+          "ext10Url": {
+            "type": "string",
+            "description": "附加信息10地址"
+          },
+          "ext10Md5": {
+            "type": "string",
+            "description": "附加信息10 MD5"
           }
         }
       },

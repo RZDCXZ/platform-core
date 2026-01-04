@@ -27,6 +27,23 @@ export type ChatMode = {
     resourceId?: (string) | null;
 };
 
+export type ConsumePointDto = {
+    type: ConsumePointType;
+    /**
+     * 消耗积分数量（正整数）
+     */
+    amount: number;
+    /**
+     * 消费描述，在积分记录中展示
+     */
+    description?: string;
+};
+
+/**
+ * 消费类型，目前仅支持 GEAR_GAME_CONSUME
+ */
+export type ConsumePointType = 'GEAR_GAME_CONSUME';
+
 export type DeviceAuth = {
     /**
      * 为 Token 的 sub 字段
@@ -46,6 +63,29 @@ export type DeviceAuth = {
      * unix 时间戳，单位秒
      */
     expiryUnixSec: number;
+};
+
+export type Firmware = {
+    /**
+     * 版本 示例:296_zh
+     */
+    version: string;
+    /**
+     * 图片 MD5
+     */
+    imageMD5: string;
+    /**
+     * 数据文件 MD5
+     */
+    dataFileMD5: string;
+    /**
+     * 图片地址
+     */
+    imageUrl: string;
+    /**
+     * 数据文件地址
+     */
+    dataFileUrl: string;
 };
 
 export type HealthCheckResult = {
@@ -69,6 +109,28 @@ export type PingResult = {
      * 所在时区相对于 UTC 的偏移量 (秒), 如 +8小时为 28800
      */
     utc_offset_sec: number;
+};
+
+export type PointRecord = {
+    /**
+     * 积分变动标题
+     */
+    title: string;
+    /**
+     * 积分变动数量（正数为增加，负数为减少）
+     */
+    amount: number;
+};
+
+export type PointsResult = {
+    /**
+     * 当前总积分
+     */
+    total: number;
+    /**
+     * 积分明细列表
+     */
+    list: Array<PointRecord>;
 };
 
 export type ProjectSettings = {
@@ -187,3 +249,49 @@ export type ChangeChatModeData = {
 export type ChangeChatModeResponse = (ChatMode);
 
 export type ChangeChatModeError = unknown;
+
+export type GetPointsData = {
+    query?: {
+        /**
+         * 分页大小
+         */
+        _limit?: number;
+        /**
+         * 排序字段
+         */
+        _sort?: 'createAt' | '-createAt';
+        /**
+         * 创建时间大于该时间
+         */
+        createAt_gt?: Date;
+        /**
+         * 创建时间小于该时间
+         */
+        createAt_lt?: Date;
+    };
+};
+
+export type GetPointsResponse = (PointsResult);
+
+export type GetPointsError = unknown;
+
+export type ConsumePointData = {
+    body: ConsumePointDto;
+};
+
+export type ConsumePointResponse = (unknown);
+
+export type ConsumePointError = unknown;
+
+export type GetLatestVersionData = {
+    query?: {
+        /**
+         * 设备 SN
+         */
+        sn?: string;
+    };
+};
+
+export type GetLatestVersionResponse = (Firmware);
+
+export type GetLatestVersionError = unknown;

@@ -119,7 +119,7 @@ describe("SeriesService", () => {
     it("should return series", async () => {
       const toBeCreated = mockSeries(0);
       const series = await seriesService.create(toBeCreated);
-      const found = await seriesService.get(series.id);
+      const found = await seriesService.getIdOrCode(series.id);
       expect(found).toBeDefined();
     });
   });
