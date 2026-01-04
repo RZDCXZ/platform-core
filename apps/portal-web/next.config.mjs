@@ -113,7 +113,7 @@ const redirectsConfig = [
     permanent: true, // 如果这是一个永久重定向，请设置为 true
   },
   {
-    source: "/aiot",
+    source: "/am",
     destination: "/aiot/project",
     permanent: true, // 如果这是一个永久重定向，请设置为 true
   },
