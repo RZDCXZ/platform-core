@@ -153,7 +153,7 @@ describe("points (e2e)", () => {
     const membershipRes = await createMembership({
       body: {
         uid: userMoked.user.id,
-        pointBalance: 0,
+        pointBalance: 100,
       },
     });
     membershipId = membershipRes.data.id;
