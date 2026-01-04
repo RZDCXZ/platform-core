@@ -95,8 +95,8 @@ export const ptAppTextList = [
     text: "兑换卡管理",
   },
   {
-    value: "hvv.aiot",
-    text: "AIoT",
+    value: "hvv.am",
+    text: "AIoT 管理",
   },
 ];
 

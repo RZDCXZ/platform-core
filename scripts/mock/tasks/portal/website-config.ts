@@ -210,11 +210,11 @@ export const cookPortalWebsiteConfig = async () => {
     },
     {
       icon: faker.image.personPortrait(),
-      name: "AIoT",
-      notes: "Artificial Intelligence of Things",
-      appId: "com.haivivi.artificial_intelligence_of_things",
-      appPermId: "hvv.aiot",
-      runParams: "/aiot",
+      name: "AIoT 管理",
+      notes: "AIoT Management",
+      appId: "com.haivivi.aiot_management",
+      appPermId: "hvv.am",
+      runParams: "/am",
       showInList: true,
     },
   ];

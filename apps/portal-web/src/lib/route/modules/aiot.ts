@@ -11,13 +11,13 @@ export const aiotPermissions = {
 
 export const aiotPermissionRoles = {
   [aiotPermissions.project.view]: [
-    "pt:hvv.aiot:admin",
-    "pt:hvv.aiot:editor",
-    "pt:hvv.aiot:viewer",
+    "pt:hvv.am:admin",
+    "pt:hvv.am:editor",
+    "pt:hvv.am:viewer",
   ],
-  [aiotPermissions.project.create]: ["pt:hvv.aiot:admin"],
-  [aiotPermissions.project.edit]: ["pt:hvv.aiot:admin", "pt:hvv.aiot:editor"],
-  [aiotPermissions.project.delete]: ["pt:hvv.aiot:admin"],
+  [aiotPermissions.project.create]: ["pt:hvv.am:admin"],
+  [aiotPermissions.project.edit]: ["pt:hvv.am:admin", "pt:hvv.am:editor"],
+  [aiotPermissions.project.delete]: ["pt:hvv.am:admin"],
 };
 
 export const aiotRoutes = {
