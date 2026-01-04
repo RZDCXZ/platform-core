@@ -88,7 +88,7 @@ export function FeatureCard({
       {iconSrc && (
         <div
           className={
-            "-translate-y-15 absolute right-[12%] -top-[25%] aspect-square w-[28%]"
+            "-translate-y-15 absolute -top-[25%] right-[12%] aspect-square w-[28%]"
           }
         >
           <Image

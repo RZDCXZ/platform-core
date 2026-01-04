@@ -22,7 +22,7 @@ export interface UseFormDialogOptions<TSchema extends ZodTypeAny> {
       close: () => void;
       setError: UseFormReturn<z.infer<TSchema>>["setError"];
       reset: UseFormReturn<z.infer<TSchema>>["reset"];
-    }
+    },
   ) => Promise<void>;
   /** 依赖数组，用于重置表单 */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 允许用户传入任意依赖
@@ -43,7 +43,7 @@ export interface UseFormDialogReturn<TSchema extends ZodTypeAny> {
 }
 
 export function useFormDialog<TSchema extends ZodTypeAny>(
-  options: UseFormDialogOptions<TSchema>
+  options: UseFormDialogOptions<TSchema>,
 ): UseFormDialogReturn<TSchema> {
   const { schema, defaultValues, onSubmit, deps = [] } = options;
 

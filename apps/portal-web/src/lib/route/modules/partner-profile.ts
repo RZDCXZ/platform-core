@@ -55,8 +55,7 @@ export const partnerProfileRoutes = {
       permissions: [partnerProfilePermissions.create],
     },
     edit: {
-      path: (id: string) =>
-        `/partner-profile/user-mgt/namespaces/${id}/edit`,
+      path: (id: string) => `/partner-profile/user-mgt/namespaces/${id}/edit`,
       permissions: [partnerProfilePermissions.edit],
     },
   },

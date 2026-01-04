@@ -1,14 +1,14 @@
-import { Card, Descriptions, Image, message, Spin } from 'antd';
-import { useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { Card, Descriptions, Image, message, Spin } from "antd";
+import { useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import defaultPicture from 'src/assets/no-image.png';
-import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { InfoDescriptions } from 'src/components/info-descriptions';
-import { useAchievement } from 'src/features/achievements';
-import { ymdhms } from 'src/lib/lang/time';
-import { pal } from 'src/services';
+import defaultPicture from "src/assets/no-image.png";
+import DetailLayout, { DeleteOperator, OperatorProps } from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { InfoDescriptions } from "src/components/info-descriptions";
+import { useAchievement } from "src/features/achievements";
+import { ymdhms } from "src/lib/lang/time";
+import { pal } from "src/services";
 
 const AchievementInfoPage = () => {
   const { id } = useParams();
@@ -26,15 +26,15 @@ const AchievementInfoPage = () => {
 
   const handleDelete = (id: string) => {
     pal.deleteAchievement({ achievementId: id }).then(() => {
-      message.success('删除成功');
-      navigate('/pal/setting/achievements');
+      message.success("删除成功");
+      navigate("/pal/setting/achievements");
     });
   };
 
   const operators: OperatorProps[] = [
     {
       url: `/pal/setting/achievements/edit/${id}`,
-      label: '编辑',
+      label: "编辑",
     },
     {
       customOp: <DeleteOperator func={() => handleDelete(id)} />,
@@ -58,20 +58,20 @@ const AchievementInfoPage = () => {
 
       <Card title="基本信息">
         <InfoDescriptions column={1}>
-          <Descriptions.Item label="成就 ID">{achievement?.id || '--'}</Descriptions.Item>
+          <Descriptions.Item label="成就 ID">{achievement?.id || "--"}</Descriptions.Item>
 
-          <Descriptions.Item label="成就">{achievement?.name || '--'}</Descriptions.Item>
+          <Descriptions.Item label="成就">{achievement?.name || "--"}</Descriptions.Item>
 
-          <Descriptions.Item label="成就分类">{achievement?.achievementType.name || '--'}</Descriptions.Item>
+          <Descriptions.Item label="成就分类">{achievement?.achievementType.name || "--"}</Descriptions.Item>
 
           <Descriptions.Item label="匹配提示词" className="multi-line-text">
-            {achievement?.matchingPrompt || '--'}
+            {achievement?.matchingPrompt || "--"}
           </Descriptions.Item>
 
-          <Descriptions.Item label="简要介绍">{achievement?.summary || '--'}</Descriptions.Item>
+          <Descriptions.Item label="简要介绍">{achievement?.summary || "--"}</Descriptions.Item>
 
           <Descriptions.Item label="详细介绍" className="multi-line-text">
-            {achievement?.detail || '--'}
+            {achievement?.detail || "--"}
           </Descriptions.Item>
 
           <Descriptions.Item label="徽章图片-完成">

@@ -1,6 +1,6 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
+import { fakerZH_CN as faker } from "@faker-js/faker";
 
-import { createDigitalContentDraft, CreateDigitalContentDraftDto } from 'src/features/digital-content-draft';
+import { createDigitalContentDraft, CreateDigitalContentDraftDto } from "src/features/digital-content-draft";
 
 function generateMockLyrics(paragraphCount = 3, linesPerParagraph = 4): string {
   const paragraphs: string[] = [];
@@ -9,9 +9,9 @@ function generateMockLyrics(paragraphCount = 3, linesPerParagraph = 4): string {
     for (let j = 0; j < linesPerParagraph; j++) {
       lines.push(faker.lorem.sentence());
     }
-    paragraphs.push(lines.join('\n'));
+    paragraphs.push(lines.join("\n"));
   }
-  return paragraphs.join('\n\n');
+  return paragraphs.join("\n\n");
 }
 export const cookDigitalContentDraft = async (count: number = 20) => {
   const durationMillisec = faker.number.int({ min: 0, max: 300000 });
@@ -20,17 +20,17 @@ export const cookDigitalContentDraft = async (count: number = 20) => {
   await Promise.all(
     Array.from({ length: count }).map(async () => {
       const dto: CreateDigitalContentDraftDto = {
-        type: faker.helpers.arrayElement(['AUDIO_TRACK']),
+        type: faker.helpers.arrayElement(["AUDIO_TRACK"]),
         title: faker.music.songName(),
         url: faker.helpers.arrayElement([
-          'https://s3.z-aliyun-stage.36node.com/haivivi-dev/v23/resource/1752037587637_e275e394.mp3',
-          'https://s3.z-aliyun-stage.36node.com/haivivi-dev/v23/resource/1752037643247_96ec93a9.mp3',
+          "https://s3.z-aliyun-stage.36node.com/haivivi-dev/v23/resource/1752037587637_e275e394.mp3",
+          "https://s3.z-aliyun-stage.36node.com/haivivi-dev/v23/resource/1752037643247_96ec93a9.mp3",
         ]),
         audioTrackMetadata: {
           title: faker.music.songName(),
           author: faker.person.fullName(),
           lyrics: generateMockLyrics(4, 5),
-          genre: faker.helpers.arrayElement(['流行', '摇滚', '爵士', '古典', '电子', '民谣', '说唱', '乡村']),
+          genre: faker.helpers.arrayElement(["流行", "摇滚", "爵士", "古典", "电子", "民谣", "说唱", "乡村"]),
           coverUrl: faker.image.url(),
           publishTime: faker.date.past().toISOString(),
           albumName: faker.music.songName(),

@@ -19,7 +19,7 @@ export function PolicyToolbar() {
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
     wwwEndpoint,
-    canEdit
+    canEdit,
   } = usePolicy();
   const toast = useToast();
 

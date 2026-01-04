@@ -39,7 +39,10 @@ export function ProductKnowledgeDesktop() {
         </div>
         <div
           className="flex size-full flex-col items-center justify-end"
-          style={{ transform: `scale(${scale})`, transformOrigin: "bottom center" }}
+          style={{
+            transform: `scale(${scale})`,
+            transformOrigin: "bottom center",
+          }}
         >
           <div
             className={`flex w-[1616px] flex-col ${lang === LANGUAGES.ZH ? "h-[279px]" : "h-[310px]"}`}

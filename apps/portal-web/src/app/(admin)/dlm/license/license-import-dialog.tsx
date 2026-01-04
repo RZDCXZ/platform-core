@@ -21,11 +21,7 @@ import { useLicense } from "./use-license";
 export function LicenseImportDialog() {
   const toaster = useToast();
   const router = useRouter();
-  const {
-    filePickerVisible,
-    setFilePickerVisible,
-    partnerId,
-  } = useLicense();
+  const { filePickerVisible, setFilePickerVisible, partnerId } = useLicense();
 
   const [fileUrl, setFileUrl] = useState<string>("");
   const [fileName, setFileName] = useState<string>("");
@@ -137,7 +133,7 @@ export function LicenseImportDialog() {
                 if (result.url) {
                   setFileUrl(result.url);
                   setFileName(result.name || "");
-                }else{
+                } else {
                   toaster.error("上传失败");
                 }
               },

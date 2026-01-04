@@ -91,7 +91,7 @@ function NotificationButton() {
             />
             <div className="grow">
               <p className="text-sm">
-                { }
+                {}
                 Product 'ABC123' is running low in stock.
               </p>
               <p className="text-base-content/60 text-xs">1 Hour ago</p>

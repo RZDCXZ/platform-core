@@ -1,8 +1,8 @@
-import { useMemo, useReducer } from 'react';
+import { useMemo, useReducer } from "react";
 
-import { makeAction, PayloadAction, PayloadActionCreator, PayloadActionMaybeCreator } from './action';
-import bindActionCreators from './bind-action-creators';
-import { CaseReducers, makeReducer, Reducer } from './reducer';
+import { makeAction, PayloadAction, PayloadActionCreator, PayloadActionMaybeCreator } from "./action";
+import bindActionCreators from "./bind-action-creators";
+import { CaseReducers, makeReducer, Reducer } from "./reducer";
 
 type ActionCreatorForCaseReducer<CR> = CR extends (state: any) => any
   ? CR extends (state: any, payload: infer P) => any

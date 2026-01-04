@@ -87,7 +87,7 @@ export function EditableCellUploader({
           selectorConfigs: {
             media: {
               size: "xs",
-            }
+            },
           },
           ...editorProps?.layout,
           readonly: disableEdit || editorProps?.layout?.readonly,

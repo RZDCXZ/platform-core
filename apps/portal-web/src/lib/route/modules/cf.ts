@@ -25,7 +25,10 @@ export const cfPermissionRoles = {
 export const cfRoutes = {
   index: {
     path: "/cf",
-    permissions: [cfPermissions.appWishList.view, cfPermissions.abuseReport.view],
+    permissions: [
+      cfPermissions.appWishList.view,
+      cfPermissions.abuseReport.view,
+    ],
   },
   appWishList: {
     path: "/cf/app-wish-list",
@@ -34,5 +37,5 @@ export const cfRoutes = {
   abuseReport: {
     path: "/cf/abuse-report",
     permissions: [cfPermissions.abuseReport.view],
-  }
+  },
 };

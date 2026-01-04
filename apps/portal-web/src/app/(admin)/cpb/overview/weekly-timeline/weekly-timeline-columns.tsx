@@ -6,13 +6,10 @@ const exportColumnHelper = createColumnHelper<WeeklyTimeline>();
 
 export const useWeeklyTimelineExportColumns = () => {
   return [
-    exportColumnHelper.accessor(
-      (row) => row.cutoffTime.replace("_", "~"),
-      {
-        id: "cutoffTime",
-        header: "日期",
-      },
-    ),
+    exportColumnHelper.accessor((row) => row.cutoffTime.replace("_", "~"), {
+      id: "cutoffTime",
+      header: "日期",
+    }),
     exportColumnHelper.accessor("onlineDevicesCount", {
       header: "在线设备数总数",
     }),

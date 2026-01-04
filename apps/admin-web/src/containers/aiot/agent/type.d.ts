@@ -1,4 +1,4 @@
-import { Agent, Project } from '@haivivi/aiot-sdk-ts';
+import { Agent, Project } from "@haivivi/aiot-sdk-ts";
 
 export interface OutletContextData {
   project: Project;

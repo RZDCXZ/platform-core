@@ -60,11 +60,13 @@ export const ResourcePickerAdapter: React.FC<ResourcePickerAdapterProps> = ({
 
   const handleSelected = (url: string, resource?: Resource) => {
     if (resource) {
-      onFilesChange([{
-        url: url,
-        name: resource.name,
-        type: resource.contentType,
-      }]);
+      onFilesChange([
+        {
+          url: url,
+          name: resource.name,
+          type: resource.contentType,
+        },
+      ]);
       handleClose();
     }
   };

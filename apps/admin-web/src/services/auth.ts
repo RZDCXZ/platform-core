@@ -1,23 +1,23 @@
-import { CoreAPIClient, LoginRequest, SessionWithToken, User } from '@haivivi/auth-sdk-ts';
-import axios, { AxiosResponse } from 'axios';
-import { get, isEmpty } from 'lodash';
+import { CoreAPIClient, LoginRequest, SessionWithToken, User } from "@haivivi/auth-sdk-ts";
+import axios, { AxiosResponse } from "axios";
+import { get, isEmpty } from "lodash";
 
-import { AUTH_ENDPOINT } from 'src/config';
-import { paramsSerializer } from 'src/lib/url';
-import { ApiError, PassApiError } from 'src/services/error';
-import { errorHandler, injectToken } from 'src/services/helpers';
+import { AUTH_ENDPOINT } from "src/config";
+import { paramsSerializer } from "src/lib/url";
+import { ApiError, PassApiError } from "src/services/error";
+import { errorHandler, injectToken } from "src/services/helpers";
 
-const SESSION_KEY = 'session_key';
-const SESSION = 'session';
+const SESSION_KEY = "session_key";
+const SESSION = "session";
 
 export const getSessionKey = () => sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
 export const saveSessionKey = (sessionKey: string) => localStorage.setItem(SESSION_KEY, sessionKey);
 export const removeSessionKey = () => localStorage.removeItem(SESSION_KEY);
 
 export const saveSession = (session: SessionWithToken) => sessionStorage.setItem(SESSION, JSON.stringify(session));
-export const getSession = (): SessionWithToken | null => JSON.parse(sessionStorage.getItem(SESSION) || 'null');
+export const getSession = (): SessionWithToken | null => JSON.parse(sessionStorage.getItem(SESSION) || "null");
 export const removeSession = () => sessionStorage.removeItem(SESSION);
-export const getToken = () => get(getSession(), 'token');
+export const getToken = () => get(getSession(), "token");
 
 const authInstance = axios.create({ baseURL: AUTH_ENDPOINT, paramsSerializer });
 authInstance.interceptors.request.use(injectToken(getToken));
@@ -50,7 +50,7 @@ export const passAuthApiErrors = (err: ApiError, map: { [key: string]: { [key: s
   const cacheKeys = [];
   if (!details.length || isEmpty(details)) return err;
   details.forEach(({ field, message }) => {
-    field.split(',').forEach((key) => {
+    field.split(",").forEach((key) => {
       cacheKeys.push(key);
       if (map[code]?.[String(key)]) {
         messageObj[key] = map[code]?.[String(key)];
@@ -82,7 +82,7 @@ export const listUsersByIds = async (ids: string[]) => {
 
   let res: AxiosResponse<User[]> = resps[0] as any;
   res.data = resps.map((r) => r.data);
-  res.headers['x-total-count'] = ids.length;
+  res.headers["x-total-count"] = ids.length;
 
   return res;
 };

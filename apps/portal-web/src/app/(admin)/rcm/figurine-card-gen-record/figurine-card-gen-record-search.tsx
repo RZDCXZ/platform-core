@@ -9,7 +9,8 @@ import { SearchForm } from "@/components/search-form";
 import { useFigurineCardGenRecord } from "./use-figurine-card-gen-record";
 
 export function FigurineCardGenRecordSearchBar() {
-  const { filterForm, reset, handleSearch, characterOptions } = useFigurineCardGenRecord();
+  const { filterForm, reset, handleSearch, characterOptions } =
+    useFigurineCardGenRecord();
   const columns = [
     {
       label: "角色",
@@ -80,4 +81,3 @@ export function FigurineCardGenRecordSearchBar() {
     />
   );
 }
-

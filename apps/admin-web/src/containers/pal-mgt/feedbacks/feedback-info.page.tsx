@@ -1,10 +1,10 @@
-import { Card, Descriptions } from 'antd';
-import { useOutletContext } from 'react-router-dom';
-import styled from 'styled-components';
+import { Card, Descriptions } from "antd";
+import { useOutletContext } from "react-router-dom";
+import styled from "styled-components";
 
-import { toFeedbackTypeText } from 'src/features/feedback';
+import { toFeedbackTypeText } from "src/features/feedback";
 
-import { OutletContextData } from './type';
+import { OutletContextData } from "./type";
 
 const FeedbackInfoPage: React.FC = () => {
   const { feedback } = useOutletContext<OutletContextData>();

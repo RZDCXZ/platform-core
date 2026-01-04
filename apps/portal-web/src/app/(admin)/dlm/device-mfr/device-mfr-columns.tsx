@@ -2,10 +2,7 @@
 
 import { useCallback, useMemo } from "react";
 
-import {
-  createColumnHelper,
-  EditableCellInput,
-} from "@/components/data-table";
+import { createColumnHelper, EditableCellInput } from "@/components/data-table";
 import type { DeviceMfr } from "@/features/device-mfr";
 import { useToast } from "@/hooks/use-toast";
 
@@ -68,7 +65,9 @@ export const useDeviceMfrColumns = () => {
       }),
       columnHelper.accessor("id", {
         header: "制造商 ID",
-        cell: ({ cell }) => <span className="font-mono">{cell.getValue()}</span>,
+        cell: ({ cell }) => (
+          <span className="font-mono">{cell.getValue()}</span>
+        ),
       }),
     ],
     [handleUpdate],
@@ -76,4 +75,3 @@ export const useDeviceMfrColumns = () => {
 
   return columns;
 };
-

@@ -1,11 +1,6 @@
 import { Prop, Schema } from "@nestjs/mongoose";
 import { ApiProperty } from "@nestjs/swagger";
-import {
-  IsEnum,
-  IsMongoId,
-  IsNotEmpty,
-  IsOptional,
-} from "class-validator";
+import { IsEnum, IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
 
 import { MongoBaseDoc } from "../../common/mongo/mongo.entity";
 

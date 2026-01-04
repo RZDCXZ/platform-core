@@ -1,6 +1,6 @@
-import type { ResourceLabel as BaseResourceLabel } from '@haivivi/portal-sdk-ts-fetch';
+import type { ResourceLabel as BaseResourceLabel } from "@haivivi/portal-sdk-ts-fetch";
 
-import { ResourceLabel } from './types';
+import { ResourceLabel } from "./types";
 
 /**
  * 转换标签

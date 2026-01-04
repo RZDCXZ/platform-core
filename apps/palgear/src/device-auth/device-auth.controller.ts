@@ -280,7 +280,9 @@ export class DeviceAuthController {
     const vdName = virtualDevice.name?.trim();
     let nickname = "BubblePal";
     if (childName) {
-      nickname = vdName ? `${childName}'s ${vdName}` : `${childName}'s BubblePal`;
+      nickname = vdName
+        ? `${childName}'s ${vdName}`
+        : `${childName}'s BubblePal`;
     } else if (vdName) {
       nickname = vdName;
     }

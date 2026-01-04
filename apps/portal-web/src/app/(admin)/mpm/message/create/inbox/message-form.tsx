@@ -91,9 +91,7 @@ export function InboxMessageForm({
     });
     if (result.success) {
       toaster.success("应用内消息创建成功");
-      router.push(
-        withKey(routes.apps.mpm.message.index.path, projectKey),
-      );
+      router.push(withKey(routes.apps.mpm.message.index.path, projectKey));
     } else {
       if (result.errors && Object.keys(result.errors).length > 0) {
         Object.entries(result.errors).forEach(([key, message]) => {

@@ -20,18 +20,24 @@ const errorHanding = (error: unknown) => {
 
 type Client = typeof aiotClient;
 
-const injectFetchToken = (token?: string, isPalClient?: boolean) => async (request: Request) => {
-  if (!request.headers.has("Authorization")) {
-    request.headers.set("Authorization", `Bearer ${token}`);
-  }
-  // 为 pal client 添加 X-Source header
-  if (isPalClient && !request.headers.has("X-Source")) {
-    request.headers.set("X-Source", "palapp");
-  }
-  return request;
-};
+const injectFetchToken =
+  (token?: string, isPalClient?: boolean) => async (request: Request) => {
+    if (!request.headers.has("Authorization")) {
+      request.headers.set("Authorization", `Bearer ${token}`);
+    }
+    // 为 pal client 添加 X-Source header
+    if (isPalClient && !request.headers.has("X-Source")) {
+      request.headers.set("X-Source", "palapp");
+    }
+    return request;
+  };
 
-export function initService(client: Client, baseUrl: string, token: string, isPalClient = false) {
+export function initService(
+  client: Client,
+  baseUrl: string,
+  token: string,
+  isPalClient = false,
+) {
   const config = client.getConfig();
   if (!config.baseUrl) {
     client.setConfig({

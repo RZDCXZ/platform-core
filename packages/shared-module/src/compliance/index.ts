@@ -1,10 +1,7 @@
 // 内容合规检查公共模块导出
 
 // 接口和类型
-export {
-  ContentType,
-  ComplianceStatus,
-} from "./types";
+export { ContentType, ComplianceStatus } from "./types";
 
 export type {
   ContentFieldWithValue,

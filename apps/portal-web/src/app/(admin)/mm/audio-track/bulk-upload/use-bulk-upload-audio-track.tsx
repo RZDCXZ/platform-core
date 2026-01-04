@@ -11,7 +11,11 @@ import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useToast } from "@/hooks/use-toast";
 import { routes } from "@/lib/route";
 
-import { AudioTrackCreationState, AudioTrackToBeCreated, BulkUploadStage } from "./types";
+import {
+  AudioTrackCreationState,
+  AudioTrackToBeCreated,
+  BulkUploadStage,
+} from "./types";
 
 const limit = pLimit(5);
 
@@ -26,12 +30,15 @@ const useHook = ({ id: _id }: HookProp) => {
 
   const [stage, setStage] = useState<BulkUploadStage>("file-picker");
   const [isLoading, setIsLoading] = useState(false);
-  const [audioTracksToBeCreated,
-    setAudioTracksToBeCreated] = useState<AudioTrackToBeCreated[]>([]);
+  const [audioTracksToBeCreated, setAudioTracksToBeCreated] = useState<
+    AudioTrackToBeCreated[]
+  >([]);
 
   const updateState = (
-    index: number, state: AudioTrackCreationState,
-    errors?: Record<string, string>) => {
+    index: number,
+    state: AudioTrackCreationState,
+    errors?: Record<string, string>,
+  ) => {
     setAudioTracksToBeCreated((prevList) => {
       const newList = [...prevList];
       newList[index] = {
@@ -90,7 +97,9 @@ const useHook = ({ id: _id }: HookProp) => {
         updateState(index, AudioTrackCreationState.SUCCESS);
       } else {
         updateState(index, AudioTrackCreationState.FAILED);
-        return await Promise.reject(new Error(createResp.message || "创建失败"));
+        return await Promise.reject(
+          new Error(createResp.message || "创建失败"),
+        );
       }
     } catch (error: unknown) {
       updateState(index, AudioTrackCreationState.FAILED);
@@ -144,7 +153,7 @@ const useHook = ({ id: _id }: HookProp) => {
   };
 };
 
-const [useBulkUploadAudioTrack,
-  BulkUploadAudioTrackProvider] = createHookedContext(useHook);
+const [useBulkUploadAudioTrack, BulkUploadAudioTrackProvider] =
+  createHookedContext(useHook);
 
 export { useBulkUploadAudioTrack, BulkUploadAudioTrackProvider };

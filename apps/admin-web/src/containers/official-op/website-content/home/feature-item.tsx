@@ -1,10 +1,10 @@
-import { Button, Form, Input } from 'antd';
-import { isEmpty, isEqual } from 'lodash';
-import React, { useContext, useEffect } from 'react';
+import { Button, Form, Input } from "antd";
+import { isEmpty, isEqual } from "lodash";
+import React, { useContext, useEffect } from "react";
 
-import { HomeContext } from 'src/containers/official-op/website-content/context';
-import LanguageSelector from 'src/containers/official-op/website-content/language-selector';
-import { langOptions } from 'src/features/website-content';
+import { HomeContext } from "src/containers/official-op/website-content/context";
+import LanguageSelector from "src/containers/official-op/website-content/language-selector";
+import { langOptions } from "src/features/website-content";
 
 const renderImage = ({ width, height, title, content, style = {} }) => (
   <div className="content-image" style={{ width, height, ...style }}>
@@ -32,8 +32,8 @@ export function HomeFeatureItem() {
   const handleFinished = (values) => {
     const body = { imageWebUrls: [], imageMobileUrls: [] };
     for (let i = 0; i < 4; i++) {
-      body.imageWebUrls.push(values[`webUrl_${i + 1}`] || '');
-      body.imageMobileUrls.push(values[`mobileUrl_${i + 1}`] || '');
+      body.imageWebUrls.push(values[`webUrl_${i + 1}`] || "");
+      body.imageMobileUrls.push(values[`mobileUrl_${i + 1}`] || "");
     }
     upsertHomeContent({
       langCode: selectedlang,
@@ -110,13 +110,13 @@ export function HomeFeatureItem() {
                 {renderImage({
                   width: 70,
                   height: 70,
-                  title: '图片1',
-                  content: '388*388',
-                  style: { alignSelf: 'flex-end' },
+                  title: "图片1",
+                  content: "388*388",
+                  style: { alignSelf: "flex-end" },
                 })}
-                {renderImage({ width: 78, height: 157, title: '图片2', content: '388*650' })}
-                {renderImage({ width: 78, height: 157, title: '图片3', content: '388*650' })}
-                {renderImage({ width: 70, height: 70, title: '图片4', content: '388*388' })}
+                {renderImage({ width: 78, height: 157, title: "图片2", content: "388*650" })}
+                {renderImage({ width: 78, height: 157, title: "图片3", content: "388*650" })}
+                {renderImage({ width: 70, height: 70, title: "图片4", content: "388*388" })}
               </div>
             </div>
           </div>

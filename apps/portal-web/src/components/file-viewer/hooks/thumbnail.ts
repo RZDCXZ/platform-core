@@ -44,7 +44,7 @@ export const useThumbnailGeneration = ({
     }
     if (fileUrl instanceof File) {
       return fileUrl;
-    };
+    }
     return generateFilePreview(fileUrl);
   }, [fileUrl]);
 
@@ -243,7 +243,7 @@ export const useRiveOptions = ({
       onThumbnailError?.(error);
       riveOptions?.onRiveError?.(error);
     },
-    [onThumbnailError, riveOptions]
+    [onThumbnailError, riveOptions],
   );
 
   const handleRiveLoaded = useCallback(() => {
@@ -256,6 +256,6 @@ export const useRiveOptions = ({
       onRiveError: handleRiveError,
       onRiveLoaded: handleRiveLoaded,
     }),
-    [riveOptions, handleRiveError, handleRiveLoaded]
+    [riveOptions, handleRiveError, handleRiveLoaded],
   );
 };

@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
-import {updateCharacterAction} from "@/app/(admin)/dce/character/action.ts";
+import { updateCharacterAction } from "@/app/(admin)/dce/character/action.ts";
 import {
   EditableCellCustomForm,
   type TableType,
@@ -21,7 +21,10 @@ import { useToast } from "@/hooks/use-toast";
 import { callActionWithIntercept } from "@/lib/action";
 import { cn } from "@/lib/utils.ts";
 
-import {editCharacterPromptsSchema, EditCharacterPromptsSchemaType} from "./schema";
+import {
+  editCharacterPromptsSchema,
+  EditCharacterPromptsSchemaType,
+} from "./schema";
 
 export function CharacterPromptsView({
   characterPrompts,
@@ -30,7 +33,7 @@ export function CharacterPromptsView({
 }) {
   return (
     <Description>
-      <DescriptionContent className="flex flex-col gap-6 p-5 max-h-[calc(90vh-240px)] overflow-y-auto">
+      <DescriptionContent className="flex max-h-[calc(90vh-240px)] flex-col gap-6 overflow-y-auto p-5">
         <DescriptionItem key="1" label="欢迎语提示词">
           <div className="whitespace-pre-line">
             {characterPrompts?.hello || "--"}
@@ -90,10 +93,11 @@ export function CharacterPromptsEditCell({
     characterPrompts?: Character["characterPrompts"];
   }) => {
     const response = await callActionWithIntercept(
-      () => updateCharacterAction(id, {
-        characterPrompts,
-      }),
-      { toast: toaster }
+      () =>
+        updateCharacterAction(id, {
+          characterPrompts,
+        }),
+      { toast: toaster },
     );
 
     if (!response) return;
@@ -132,15 +136,16 @@ export function CharacterPromptsEditCell({
         return formState.isValid;
       }}
       classNames={{
-        viewContent: "min-w-[460px]! max-w-[460]! min-h-[240]! w-auto! overflow-visible",
+        viewContent:
+          "min-w-[460px]! max-w-[460]! min-h-[240]! w-auto! overflow-visible",
         editContent: "min-w-[460px]! max-w-[460]! min-h-[240]! w-auto!",
       }}
       renderEdit={() => (
         <div className="flex flex-col gap-6 p-5">
-           <Form {...form}>
+          <Form {...form}>
             <FormTextarea
               className={cn(
-                  "focus:outline-0! ring-0! w-full border p-2 h-[90]",
+                "focus:outline-0! ring-0! h-[90] w-full border p-2",
               )}
               key={`${formKey}-hello`} // 强制重置
               label="欢迎语提示词"
@@ -148,36 +153,36 @@ export function CharacterPromptsEditCell({
               control={form.control}
               placeholder="请输入"
             />
-             <FormTextarea
-               className={cn(
-                 "focus:outline-0! ring-0! w-full border p-2 h-[90]",
-               )}
-               key={`${formKey}-redeem`} // 强制重置
-               label="F卡兑换成功提示词"
-               name="redeem"
-               control={form.control}
-               placeholder="请输入"
-             />
-             <FormTextarea
-               className={cn(
-                 "focus:outline-0! ring-0! w-full border p-2 h-[90]",
-               )}
-               key={`${formKey}-wakeUp`} // 强制重置
-               label="摇一摇唤醒提示词"
-               name="wakeUp"
-               control={form.control}
-               placeholder="请输入"
-             />
-             <FormTextarea
-               className={cn(
-                 "focus:outline-0! ring-0! w-full border p-2 h-[90]",
-               )}
-               key={`${formKey}-lowBattery`} // 强制重置
-               label="电量低提示词"
-               name="lowBattery"
-               control={form.control}
-               placeholder="请输入"
-             />
+            <FormTextarea
+              className={cn(
+                "focus:outline-0! ring-0! h-[90] w-full border p-2",
+              )}
+              key={`${formKey}-redeem`} // 强制重置
+              label="F卡兑换成功提示词"
+              name="redeem"
+              control={form.control}
+              placeholder="请输入"
+            />
+            <FormTextarea
+              className={cn(
+                "focus:outline-0! ring-0! h-[90] w-full border p-2",
+              )}
+              key={`${formKey}-wakeUp`} // 强制重置
+              label="摇一摇唤醒提示词"
+              name="wakeUp"
+              control={form.control}
+              placeholder="请输入"
+            />
+            <FormTextarea
+              className={cn(
+                "focus:outline-0! ring-0! h-[90] w-full border p-2",
+              )}
+              key={`${formKey}-lowBattery`} // 强制重置
+              label="电量低提示词"
+              name="lowBattery"
+              control={form.control}
+              placeholder="请输入"
+            />
           </Form>
         </div>
       )}

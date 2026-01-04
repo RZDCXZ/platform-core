@@ -104,9 +104,12 @@ export class MaterialService {
   }
 
   list(query: ListMaterialQuery): Promise<MaterialDocument[]> {
-    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(
-      changeSupplierDto(query)
-    );
+    const {
+      limit = 10,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(changeSupplierDto(query));
     return this.materialModel
       .find(filter)
       .sort(sort)

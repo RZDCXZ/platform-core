@@ -46,7 +46,7 @@ export const useLabelColumns = (onRefresh?: () => void) => {
           onConfirm: async () => {
             const response = await callActionWithIntercept(
               () => deleteLabelAction(labelToDelete.id),
-              { toast: toaster }
+              { toast: toaster },
             );
 
             if (!response) return;

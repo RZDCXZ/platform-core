@@ -8,7 +8,12 @@ import { IResponsePaginated } from "@/types/actions";
 
 import { toAlbum } from "./dto";
 
-import type { ListAlbumQuery, Album, UpdateAlbumDto, CreateAlbumDto } from "./type";
+import type {
+  ListAlbumQuery,
+  Album,
+  UpdateAlbumDto,
+  CreateAlbumDto,
+} from "./type";
 
 export async function listAlbums(
   query: ListAlbumQuery = {},

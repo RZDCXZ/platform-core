@@ -58,7 +58,7 @@ export function FormChannelSelect<T extends FieldValues>({
       <FormControl>
         <div
           className={cn(
-            "flex w-full min-w-0 flex-row items-center gap-2 h-9 border-border border-[0.5px] rounded-lg px-3",
+            "border-border flex h-9 w-full min-w-0 flex-row items-center gap-2 rounded-lg border-[0.5px] px-3",
             containerClassName,
           )}
         >
@@ -125,4 +125,3 @@ export function FormChannelSelect<T extends FieldValues>({
     </FormItem>
   );
 }
-

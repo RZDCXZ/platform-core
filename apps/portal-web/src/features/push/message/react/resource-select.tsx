@@ -88,7 +88,10 @@ const resourceConfig: ResourceConfigType = {
   },
 };
 
-const resourceTypeOptions: { label: string; value: DigitalContentResourceType }[] = [
+const resourceTypeOptions: {
+  label: string;
+  value: DigitalContentResourceType;
+}[] = [
   { label: "角色", value: "CHARACTOR" },
   { label: "聊天主题", value: "CHAT_TOPIC" },
 ];
@@ -96,9 +99,7 @@ const resourceTypeOptions: { label: string; value: DigitalContentResourceType }[
 /**
  * 使用异步选项 hook 加载 resource 数据
  */
-function useResourceAsyncOptions(
-  resourceType?: DigitalContentResourceType,
-) {
+function useResourceAsyncOptions(resourceType?: DigitalContentResourceType) {
   const config = resourceType ? resourceConfig[resourceType] : undefined;
 
   return useAsyncOptions({
@@ -213,4 +214,3 @@ export function FormResourceSelect<T extends FieldValues>({
     </FormItem>
   );
 }
-

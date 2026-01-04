@@ -41,7 +41,6 @@ export function DropIndicator({ edge, gap }: { edge: Edge; gap: string }) {
 
   return (
     <div
-
       className={`before:size-(--terminal-size) before:border-(length:--line-thickness) pointer-events-none absolute z-10 box-border bg-blue-700 before:absolute before:rounded-full before:border-solid before:border-blue-700 before:content-[''] ${orientationStyles[orientation]} ${[edgeStyles[edge]]}`}
       style={
         {

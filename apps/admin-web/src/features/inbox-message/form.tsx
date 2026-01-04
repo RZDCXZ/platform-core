@@ -1,6 +1,6 @@
-import { Select, SelectProps } from 'antd';
+import { Select, SelectProps } from "antd";
 
-import { inboxMessageStatusUiList } from './crud';
+import { inboxMessageStatusUiList } from "./crud";
 
 export const InboxMessageStatusSelector = (props: SelectProps) => (
   <Select placeholder="请选择状态" allowClear {...props}>

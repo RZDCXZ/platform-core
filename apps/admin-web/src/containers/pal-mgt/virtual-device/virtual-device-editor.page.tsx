@@ -1,25 +1,25 @@
-import { CreateVirtualDeviceDto, VirtualDevice } from '@haivivi/pal-sdk-ts';
+import { CreateVirtualDeviceDto, VirtualDevice } from "@haivivi/pal-sdk-ts";
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Button, DatePicker, Form, Input, message, Space, Spin } from 'antd';
-import { useForm } from 'antd/es/form/Form';
-import dayjs from 'dayjs';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { styled } from 'styled-components';
+import { Button, DatePicker, Form, Input, message, Space, Spin } from "antd";
+import { useForm } from "antd/es/form/Form";
+import dayjs from "dayjs";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { styled } from "styled-components";
 
-import EditModal, { EditFormItem, EditModalInput } from 'src/components/edit-modal';
-import ErrorBoundary from 'src/components/error-boundary';
-import { CommonUploader } from 'src/components/uploader/common-uploader';
-import { CharacterSelect, PresetPromptsSelect } from 'src/features/character';
-import { ChatTopicSelect } from 'src/features/chat-topic';
-import { GenderRadio } from 'src/features/gender';
-import { AsyncUserSelect } from 'src/features/pal-user';
-import { BooleanSelector, FamilyMemberRelationshipSelector, GenderSelector } from 'src/features/pal-virtual-device';
-import { useVirtualDevice, virtualDeviceApiErrorMap } from 'src/features/virtual-device';
-import { VoiceSelect } from 'src/features/voice';
-import { useSearch } from 'src/hook/search';
-import { useApi } from 'src/lib/react-api';
-import { useSlice } from 'src/lib/react-slice';
-import { ApiError, pal, passPalApiErrors } from 'src/services';
+import EditModal, { EditFormItem, EditModalInput } from "src/components/edit-modal";
+import ErrorBoundary from "src/components/error-boundary";
+import { CommonUploader } from "src/components/uploader/common-uploader";
+import { CharacterSelect, PresetPromptsSelect } from "src/features/character";
+import { ChatTopicSelect } from "src/features/chat-topic";
+import { GenderRadio } from "src/features/gender";
+import { AsyncUserSelect } from "src/features/pal-user";
+import { BooleanSelector, FamilyMemberRelationshipSelector, GenderSelector } from "src/features/pal-virtual-device";
+import { useVirtualDevice, virtualDeviceApiErrorMap } from "src/features/virtual-device";
+import { VoiceSelect } from "src/features/voice";
+import { useSearch } from "src/hook/search";
+import { useApi } from "src/lib/react-api";
+import { useSlice } from "src/lib/react-slice";
+import { ApiError, pal, passPalApiErrors } from "src/services";
 
 interface State {
   editModalInput?: EditModalInput & { custom?: string };
@@ -36,7 +36,7 @@ const VirtualDeviceEditorPage: React.FC = () => {
   const location = useLocation();
   const { id } = useParams();
 
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
 
   const [search] = useSearch<{ uid?: string }>();
 
@@ -48,12 +48,12 @@ const VirtualDeviceEditorPage: React.FC = () => {
   const [{ result: virtualDevice, fetched, error }] = useVirtualDevice(id);
 
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
 
     if (isEdit) {
       navigate(`/pal/virtual-devices/${id}`, { replace: true });
     } else {
-      navigate('/pal/virtual-devices', { replace: true });
+      navigate("/pal/virtual-devices", { replace: true });
     }
   };
 
@@ -92,9 +92,7 @@ const VirtualDeviceEditorPage: React.FC = () => {
       return <ErrorBoundary error={error} resourceName="虚拟设备" />;
     }
   }
-  console.log(uploadPaths.virtualDevice.child.avatar(
-                isEdit ? virtualDevice?.id : undefined
-              ));
+  console.log(uploadPaths.virtualDevice.child.avatar(isEdit ? virtualDevice?.id : undefined));
 
   const loading = createState.loading || updateState.loading;
   const initialValue: VirtualDevice & any = isEdit
@@ -111,7 +109,7 @@ const VirtualDeviceEditorPage: React.FC = () => {
   return (
     <div>
       <Header>
-        <div className="title">{isEdit ? '编辑虚拟设备' : '创建虚拟设备'}</div>
+        <div className="title">{isEdit ? "编辑虚拟设备" : "创建虚拟设备"}</div>
       </Header>
       <Body>
         <Form
@@ -128,7 +126,7 @@ const VirtualDeviceEditorPage: React.FC = () => {
             label="所属用户"
             name="uid"
             valuePropName="value"
-            rules={[{ required: true, message: '请选择用户' }]}
+            rules={[{ required: true, message: "请选择用户" }]}
           >
             <AsyncUserSelect placeholder="请输入用户 ID /手机号(不含区号)/邮箱" />
           </Form.Item>
@@ -147,7 +145,7 @@ const VirtualDeviceEditorPage: React.FC = () => {
           <EditFormItem
             field="story"
             label="角色故事"
-            onClick={(value: string) => dispatch.setEditModalInput({ title: '角色故事', text: value, custom: 'story' })}
+            onClick={(value: string) => dispatch.setEditModalInput({ title: "角色故事", text: value, custom: "story" })}
             required={false}
           />
           <Form.Item label="声音资源" name="voiceId">
@@ -163,39 +161,37 @@ const VirtualDeviceEditorPage: React.FC = () => {
           <Form.Item label="玩具名" name="name">
             <Input placeholder="请输入" />
           </Form.Item>
-          <Form.Item label="儿童姓名" name={['child', 'name']}>
+          <Form.Item label="儿童姓名" name={["child", "name"]}>
             <Input placeholder="请输入" />
           </Form.Item>
-          <Form.Item label="儿童头像" name={['child', 'avatarUrl']}>
+          <Form.Item label="儿童头像" name={["child", "avatarUrl"]}>
             <CommonUploader
-              dir={uploadPaths.virtualDevice.child.avatar(
-                isEdit ? virtualDevice?.id : undefined
-              )}
+              dir={uploadPaths.virtualDevice.child.avatar(isEdit ? virtualDevice?.id : undefined)}
               maxFiles={1}
             />
           </Form.Item>
 
-          <Form.Item label="儿童生日" name={['child', 'birthday']}>
+          <Form.Item label="儿童生日" name={["child", "birthday"]}>
             <DatePicker
               placeholder="请选择"
               disabledDate={(current) => {
-                return current && current >= dayjs().startOf('day');
+                return current && current >= dayjs().startOf("day");
               }}
             />
           </Form.Item>
-          <Form.Item label="儿童性别" name={['child', 'gender']}>
+          <Form.Item label="儿童性别" name={["child", "gender"]}>
             <GenderSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="与儿童关系" name={['child', 'relationship']}>
+          <Form.Item label="与儿童关系" name={["child", "relationship"]}>
             <FamilyMemberRelationshipSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="回复使用语言" name={['chatSettings', 'replyLanguage']}>
+          <Form.Item label="回复使用语言" name={["chatSettings", "replyLanguage"]}>
             <Input placeholder="请输入回复使用语言" />
           </Form.Item>
           <Form.Item
             label="回复速度系数"
-            name={['chatSettings', 'replySpeedFactor']}
-            normalize={(value) => (value === '' || value == null ? undefined : value)} // 将空值转为 undefined
+            name={["chatSettings", "replySpeedFactor"]}
+            normalize={(value) => (value === "" || value == null ? undefined : value)} // 将空值转为 undefined
             // rules={[
             //   {
             //     type: 'number',
@@ -206,43 +202,43 @@ const VirtualDeviceEditorPage: React.FC = () => {
           >
             <Input placeholder="请输入速度系数" />
           </Form.Item>
-          <Form.Item label="连网搜索开启状态" name={['chatSettings', 'automaticSearchInternet']}>
+          <Form.Item label="连网搜索开启状态" name={["chatSettings", "automaticSearchInternet"]}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="语音点播音频" name={['chatSettings', 'voicePlayAudio']}>
+          <Form.Item label="语音点播音频" name={["chatSettings", "voicePlayAudio"]}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="语音点播专辑" name={['chatSettings', 'voicePlayAlbum']}>
+          <Form.Item label="语音点播专辑" name={["chatSettings", "voicePlayAlbum"]}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="语音切换角色" name={['chatSettings', 'voiceSwitchCharacter']}>
+          <Form.Item label="语音切换角色" name={["chatSettings", "voiceSwitchCharacter"]}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="语音切换聊天主题" name={['chatSettings', 'voiceSwitchChatTopic']}>
+          <Form.Item label="语音切换聊天主题" name={["chatSettings", "voiceSwitchChatTopic"]}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="语音控制设备" name={['chatSettings', 'voiceControlDevice']}>
+          <Form.Item label="语音控制设备" name={["chatSettings", "voiceControlDevice"]}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="语音修改回复参数" name={['chatSettings', 'autoChangeReplyParams']}>
+          <Form.Item label="语音修改回复参数" name={["chatSettings", "autoChangeReplyParams"]}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="咿呀学语模式" name={['chatSettings', 'babblingMode']}>
+          <Form.Item label="咿呀学语模式" name={["chatSettings", "babblingMode"]}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="语音自动更新使用者信息" name={['chatSettings', 'autoUpdateSpeakerInfo']}>
+          <Form.Item label="语音自动更新使用者信息" name={["chatSettings", "autoUpdateSpeakerInfo"]}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="不生成周报" name={['privacySettings', 'notGenerateWeeklyReport']}>
+          <Form.Item label="不生成周报" name={["privacySettings", "notGenerateWeeklyReport"]}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="不长期保存聊天记录" name={['privacySettings', 'notLongTermSaveChatHistory']}>
+          <Form.Item label="不长期保存聊天记录" name={["privacySettings", "notLongTermSaveChatHistory"]}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="不生成称号" name={['privacySettings', 'notGenerateEpithet']}>
+          <Form.Item label="不生成称号" name={["privacySettings", "notGenerateEpithet"]}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="不计算评分" name={['privacySettings', 'notCalculateScores']}>
+          <Form.Item label="不计算评分" name={["privacySettings", "notCalculateScores"]}>
             <BooleanSelector placeholder="请选择" />
           </Form.Item>
 
@@ -258,7 +254,7 @@ const VirtualDeviceEditorPage: React.FC = () => {
                   if (isEdit) {
                     navigate(`/pal/virtual-devices/${id}`, { replace: true });
                   } else {
-                    navigate('/pal/virtual-devices', { replace: true });
+                    navigate("/pal/virtual-devices", { replace: true });
                   }
                 }}
                 disabled={loading}
@@ -271,7 +267,7 @@ const VirtualDeviceEditorPage: React.FC = () => {
       </Body>
       {state.editModalInput && (
         <EditModal
-          rules={[{ required: true, message: '请填写' }]}
+          rules={[{ required: true, message: "请填写" }]}
           input={state.editModalInput}
           onClose={() => {
             dispatch.setEditModalInput(undefined);

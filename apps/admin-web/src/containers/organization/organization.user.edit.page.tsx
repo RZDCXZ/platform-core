@@ -1,18 +1,18 @@
-import { CreateUserDto } from '@haivivi/auth-sdk-ts';
+import { CreateUserDto } from "@haivivi/auth-sdk-ts";
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Button, Form, Input, message, Space, Spin } from 'antd';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { styled } from 'styled-components';
+import { Button, Form, Input, message, Space, Spin } from "antd";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { styled } from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { MultiSourceUploader, MultiSourceUploadFile } from 'src/components/uploader';
-import { UserApiErrorMap, useUser } from 'src/features/admin-user';
-import { NamespaceCascaderSelect } from 'src/features/namespace';
-import { PhoneNumber, PhoneNumberInput } from 'src/features/phone';
-import { RoleSelect } from 'src/features/role';
-import { useSearch } from 'src/hook/search';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, auth, passAuthApiErrors } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { MultiSourceUploader, MultiSourceUploadFile } from "src/components/uploader";
+import { UserApiErrorMap, useUser } from "src/features/admin-user";
+import { NamespaceCascaderSelect } from "src/features/namespace";
+import { PhoneNumber, PhoneNumberInput } from "src/features/phone";
+import { RoleSelect } from "src/features/role";
+import { useSearch } from "src/hook/search";
+import { useApi } from "src/lib/react-api";
+import { ApiError, auth, passAuthApiErrors } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -41,24 +41,24 @@ const OrganizationUserEditPage: React.FC = () => {
   const [search] = useSearch<any>();
   const [{ result: user, fetched, error }] = useUser(params.id);
 
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
 
   const initialValues = isEdit
     ? {
         ...user,
         phoneNumber: { dialingPrefix: user?.dialingPrefix, phone: user?.phone } as PhoneNumber,
-        ns_scope: user?.ns.split('/')[0],
+        ns_scope: user?.ns.split("/")[0],
       }
     : { phoneNumber: { dialingPrefix: undefined, phone: undefined } as PhoneNumber, ns_scope: search.ns_scope };
 
   const onSuccess = () => {
     if (isEdit) {
-      message.success('编辑成功');
+      message.success("编辑成功");
       nav(`/organization/user/${params.id}/info`, {
         replace: true,
       });
     } else {
-      message.success('创建成功');
+      message.success("创建成功");
       nav(
         `/organization?scope=${initialValues.ns_scope}&ns_scope=${initialValues.ns_scope}&ns=${initialValues.ns_scope}`,
         { replace: true }
@@ -88,12 +88,12 @@ const OrganizationUserEditPage: React.FC = () => {
     if (values?.phoneNumber?.dialingPrefix) {
       requestParams.dialingPrefix = values.phoneNumber.dialingPrefix;
     } else {
-      requestParams.dialingPrefix = '';
+      requestParams.dialingPrefix = "";
     }
     if (values?.phoneNumber?.phone) {
       requestParams.phone = values.phoneNumber.phone;
     } else {
-      requestParams.phone = '';
+      requestParams.phone = "";
     }
     delete requestParams.phoneNumber;
     if (isEdit) {
@@ -122,7 +122,7 @@ const OrganizationUserEditPage: React.FC = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑用户' : '创建用户'}</div>
+        <div className="title">{isEdit ? "编辑用户" : "创建用户"}</div>
       </Header>
       <Body>
         <Form
@@ -138,7 +138,7 @@ const OrganizationUserEditPage: React.FC = () => {
             label={
               <>
                 <>头像</>
-                <div style={{ marginLeft: 4, color: 'rgba(0,0,0,0.25' }}>(选填)</div>
+                <div style={{ marginLeft: 4, color: "rgba(0,0,0,0.25" }}>(选填)</div>
               </>
             }
             name="avatar"
@@ -149,7 +149,7 @@ const OrganizationUserEditPage: React.FC = () => {
                 message.warning(error);
               }}
               onChange={(newValue: MultiSourceUploadFile) => {
-                form.setFieldsValue({ avatar: newValue ? newValue.url : '' });
+                form.setFieldsValue({ avatar: newValue ? newValue.url : "" });
               }}
               dir={uploadPaths.userProfile.avatar(params.id)}
               maxFiles={1}
@@ -160,7 +160,7 @@ const OrganizationUserEditPage: React.FC = () => {
             label={
               <>
                 <>用户名</>
-                <div style={{ marginLeft: 4, color: 'rgba(0,0,0,0.25' }}>(选填)</div>
+                <div style={{ marginLeft: 4, color: "rgba(0,0,0,0.25" }}>(选填)</div>
               </>
             }
             name="username"
@@ -170,7 +170,7 @@ const OrganizationUserEditPage: React.FC = () => {
                   if (!value || /^[a-zA-Z][a-zA-Z0-9_.-]{2,63}$/.test(value)) {
                     return Promise.resolve();
                   }
-                  return Promise.reject('必须英文字母开头，可以包含数字和下划线');
+                  return Promise.reject("必须英文字母开头，可以包含数字和下划线");
                 },
               },
             ]}
@@ -181,7 +181,7 @@ const OrganizationUserEditPage: React.FC = () => {
             label={
               <>
                 <>昵称</>
-                <div style={{ marginLeft: 4, color: 'rgba(0,0,0,0.25' }}>(选填)</div>
+                <div style={{ marginLeft: 4, color: "rgba(0,0,0,0.25" }}>(选填)</div>
               </>
             }
             name="nickname"
@@ -192,7 +192,7 @@ const OrganizationUserEditPage: React.FC = () => {
             label={
               <>
                 <>手机号</>
-                <div style={{ marginLeft: 4, color: 'rgba(0,0,0,0.25' }}>(选填)</div>
+                <div style={{ marginLeft: 4, color: "rgba(0,0,0,0.25" }}>(选填)</div>
               </>
             }
             name="phoneNumber"
@@ -200,29 +200,29 @@ const OrganizationUserEditPage: React.FC = () => {
               ({ getFieldValue }) => ({
                 validator(_, value) {
                   if (value.dialingPrefix && !/^\+\d{1,4}$/.test(value.dialingPrefix)) {
-                    return Promise.reject(new Error('区号格式不正确！'));
+                    return Promise.reject(new Error("区号格式不正确！"));
                   }
                   if (value.phone && !/^[0-9]+$/i.test(value.phone)) {
-                    return Promise.reject(new Error('手机号格式不正确！'));
+                    return Promise.reject(new Error("手机号格式不正确！"));
                   }
                   if (!value.phone && value.dialingPrefix) {
-                    return Promise.reject(new Error('请填写手机号'));
+                    return Promise.reject(new Error("请填写手机号"));
                   }
                   if (!value.dialingPrefix && value.phone) {
-                    return Promise.reject(new Error('请填写区号'));
+                    return Promise.reject(new Error("请填写区号"));
                   }
                   return Promise.resolve();
                 },
               }),
             ]}
           >
-            <PhoneNumberInput placeholder={['区号', '请填写手机号']} />
+            <PhoneNumberInput placeholder={["区号", "请填写手机号"]} />
           </Form.Item>
           <Form.Item
             label={
               <>
                 <>邮箱</>
-                <div style={{ marginLeft: 4, color: 'rgba(0,0,0,0.25' }}>(选填)</div>
+                <div style={{ marginLeft: 4, color: "rgba(0,0,0,0.25" }}>(选填)</div>
               </>
             }
             name="email"
@@ -230,7 +230,7 @@ const OrganizationUserEditPage: React.FC = () => {
               {
                 validator: (_, value) => {
                   if (value && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(value)) {
-                    return Promise.reject('邮箱格式不正确！');
+                    return Promise.reject("邮箱格式不正确！");
                   }
                   return Promise.resolve();
                 },
@@ -243,7 +243,7 @@ const OrganizationUserEditPage: React.FC = () => {
             label={
               <>
                 <>密码</>
-                <div style={{ marginLeft: 4, color: 'rgba(0,0,0,0.25' }}>(选填)</div>
+                <div style={{ marginLeft: 4, color: "rgba(0,0,0,0.25" }}>(选填)</div>
               </>
             }
             name="password"
@@ -254,35 +254,35 @@ const OrganizationUserEditPage: React.FC = () => {
             label={
               <>
                 <>确认密码</>
-                <div style={{ marginLeft: 4, color: 'rgba(0,0,0,0.25' }}>(选填)</div>
+                <div style={{ marginLeft: 4, color: "rgba(0,0,0,0.25" }}>(选填)</div>
               </>
             }
             name="checkPassword"
-            dependencies={['password']}
+            dependencies={["password"]}
             rules={[
               ({ getFieldValue }) => ({
                 validator(_, value) {
-                  if (!getFieldValue('password')) {
+                  if (!getFieldValue("password")) {
                     return Promise.resolve();
                   }
-                  if (getFieldValue('password') === value) {
+                  if (getFieldValue("password") === value) {
                     return Promise.resolve();
                   }
-                  return Promise.reject(new Error('两次输入的密码不一致'));
+                  return Promise.reject(new Error("两次输入的密码不一致"));
                 },
               }),
             ]}
           >
             <Input.Password placeholder="请再次输入密码" autoComplete="off" allowClear />
           </Form.Item>
-          <Form.Item label="分组" name="ns" rules={[{ required: true, message: '请选择所属分组' }]}>
+          <Form.Item label="分组" name="ns" rules={[{ required: true, message: "请选择所属分组" }]}>
             <NamespaceCascaderSelect parentScope={[initialValues.ns_scope]} placeholder="请选择分组" />
           </Form.Item>
           <Form.Item
             label={
               <>
                 <>角色</>
-                <div style={{ marginLeft: 4, color: 'rgba(0,0,0,0.25' }}>(选填)</div>
+                <div style={{ marginLeft: 4, color: "rgba(0,0,0,0.25" }}>(选填)</div>
               </>
             }
             name="roles"

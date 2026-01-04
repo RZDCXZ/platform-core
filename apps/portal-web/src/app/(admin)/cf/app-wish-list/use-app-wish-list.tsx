@@ -44,4 +44,3 @@ const useHook = ({
 
 const [useAppWishList, AppWishListProvider] = createHookedContext(useHook);
 export { AppWishListProvider, useAppWishList };
-

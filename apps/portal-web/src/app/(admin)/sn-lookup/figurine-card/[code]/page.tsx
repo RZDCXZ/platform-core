@@ -30,5 +30,4 @@ export default async function FigurineCardResultPage(props: {
       <FigurineCardInfo data={data?.figurineCardInfo || []} />
     </ContentContainer>
   );
-
 }

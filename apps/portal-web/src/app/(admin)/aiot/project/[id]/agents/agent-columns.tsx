@@ -129,11 +129,6 @@ export const useAgentColumns = () => {
         ),
       }),
     ],
-    [
-      handleUpdateAgent,
-      setDebugAgentId,
-      setShowDebugDialog,
-    ],
+    [handleUpdateAgent, setDebugAgentId, setShowDebugDialog],
   );
 };
-

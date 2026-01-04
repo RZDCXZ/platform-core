@@ -60,11 +60,7 @@ export function Spin({
           color="hsl(var(--primary))"
           loading={true}
         />
-        {tip && (
-          <div className="text-sm text-muted-foreground">
-            {tip}
-          </div>
-        )}
+        {tip && <div className="text-muted-foreground text-sm">{tip}</div>}
       </div>
     ) : null;
   }
@@ -75,7 +71,7 @@ export function Spin({
       {children}
       {isVisible && (
         <div
-          className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-background/60"
+          className="bg-background/60 absolute inset-0 z-10 flex flex-col items-center justify-center"
           data-testid="spin-overlay"
         >
           <div className="flex flex-col items-center gap-2">
@@ -84,11 +80,7 @@ export function Spin({
               color="hsl(var(--primary))"
               loading={true}
             />
-            {tip && (
-              <div className="text-sm text-muted-foreground">
-                {tip}
-              </div>
-            )}
+            {tip && <div className="text-muted-foreground text-sm">{tip}</div>}
           </div>
         </div>
       )}

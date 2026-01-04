@@ -1,7 +1,7 @@
-import { ListProjectAgentsRequest } from '@haivivi/aiot-sdk-ts';
+import { ListProjectAgentsRequest } from "@haivivi/aiot-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { aiot } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { aiot } from "src/services";
 
 export const useAgentsList = (req: ListProjectAgentsRequest) => {
   const [state, listAgents] = useQuery(aiot.listProjectAgents, req);

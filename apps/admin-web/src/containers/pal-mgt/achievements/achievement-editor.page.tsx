@@ -1,14 +1,14 @@
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Button, Form, Input, InputNumber, message, Space, Spin } from 'antd';
-import { useMemo } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { Button, Form, Input, InputNumber, message, Space, Spin } from "antd";
+import { useMemo } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { CommonUploader } from 'src/components/uploader';
-import { AchievementTypeSelect, useAchievement } from 'src/features/achievements';
-import { useApi } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { CommonUploader } from "src/components/uploader";
+import { AchievementTypeSelect, useAchievement } from "src/features/achievements";
+import { useApi } from "src/lib/react-api";
+import { pal } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -34,7 +34,7 @@ const AchievementEditorPage = () => {
   const localtion = useLocation();
   const params = useParams();
 
-  const isEdit = !localtion.pathname.endsWith('new');
+  const isEdit = !localtion.pathname.endsWith("new");
 
   const [form] = Form.useForm();
 
@@ -42,14 +42,14 @@ const AchievementEditorPage = () => {
     if (isEdit && params.id) {
       return `/pal/setting/achievements/${params.id}`;
     } else {
-      return '/pal/setting/achievements';
+      return "/pal/setting/achievements";
     }
   }, [isEdit, params.id]);
 
   const [{ result: achievement, fetched, error }] = useAchievement(params.id);
 
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
     navigate(backTo, { replace: true });
   };
   const onFailure = (err) => {
@@ -67,8 +67,8 @@ const AchievementEditorPage = () => {
           body: { ...achievement, displayOrder: achievement.displayOrder || 0 },
         });
       } else {
-        const badge = achievement.badge === undefined ? '' : achievement.badge;
-        const badgeInactive = achievement.badgeInactive === undefined ? '' : achievement.badgeInactive;
+        const badge = achievement.badge === undefined ? "" : achievement.badge;
+        const badgeInactive = achievement.badgeInactive === undefined ? "" : achievement.badgeInactive;
         await updateAchievement({
           achievementId: params.id,
           body: {
@@ -106,7 +106,7 @@ const AchievementEditorPage = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑成就' : '新建成就'}</div>
+        <div className="title">{isEdit ? "编辑成就" : "新建成就"}</div>
       </Header>
       <div style={{ marginTop: 12 }} />
 
@@ -121,32 +121,32 @@ const AchievementEditorPage = () => {
           disabled={loading}
           onFinish={handleFinished}
         >
-          <Form.Item label="成就" name="name" rules={[{ required: true, message: '请填写成就' }]}>
+          <Form.Item label="成就" name="name" rules={[{ required: true, message: "请填写成就" }]}>
             <Input placeholder="请填写" />
           </Form.Item>
-          <Form.Item name="achievementTypeId" label="成就分类" rules={[{ required: true, message: '请选择成就分类' }]}>
+          <Form.Item name="achievementTypeId" label="成就分类" rules={[{ required: true, message: "请选择成就分类" }]}>
             <AchievementTypeSelect placeholder="请选择" />
           </Form.Item>
-          <Form.Item label="匹配提示词" name="matchingPrompt" rules={[{ required: true, message: '请输入匹配提示词' }]}>
+          <Form.Item label="匹配提示词" name="matchingPrompt" rules={[{ required: true, message: "请输入匹配提示词" }]}>
             <Input.TextArea autoSize={{ minRows: 4 }} placeholder="请输入匹配提示词，用以判断是否满足达成成就的条件" />
           </Form.Item>
-          <Form.Item label="简要介绍" name="summary" rules={[{ required: true, message: '请填写简要介绍' }]}>
+          <Form.Item label="简要介绍" name="summary" rules={[{ required: true, message: "请填写简要介绍" }]}>
             <Input placeholder="输入简要介绍，用于在获得成就时的弹窗上展示" />
           </Form.Item>
-          <Form.Item label="详细介绍" name="detail" rules={[{ required: true, message: '请输入详细介绍' }]}>
+          <Form.Item label="详细介绍" name="detail" rules={[{ required: true, message: "请输入详细介绍" }]}>
             <Input.TextArea autoSize={{ minRows: 4 }} placeholder="请输入详细介绍，用于在已获得的成就详情页上展示" />
           </Form.Item>
           <Form.Item
             label="徽章图片-完成"
             name="badge"
-            rules={[{ required: true, message: '请上传成就激活时的徽章图片' }]}
+            rules={[{ required: true, message: "请上传成就激活时的徽章图片" }]}
           >
             <CommonUploader dir={uploadPaths.achievement.badge(isEdit ? achievement?.id : undefined)} maxFiles={1} />
           </Form.Item>
           <Form.Item
             label="徽章图片-未完成"
             name="badgeInactive"
-            rules={[{ required: true, message: '请上传成就未激活时的徽章图片' }]}
+            rules={[{ required: true, message: "请上传成就未激活时的徽章图片" }]}
           >
             <CommonUploader
               dir={uploadPaths.achievement.badgeInactive(isEdit ? achievement?.id : undefined)}

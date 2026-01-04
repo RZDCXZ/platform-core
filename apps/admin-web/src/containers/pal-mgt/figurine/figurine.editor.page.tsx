@@ -1,15 +1,15 @@
-import { CreateFigurineDto } from '@haivivi/pal-sdk-ts';
+import { CreateFigurineDto } from "@haivivi/pal-sdk-ts";
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Button, Form, Input, message, Space, Spin } from 'antd';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { Button, Form, Input, message, Space, Spin } from "antd";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { MediaAssetsUploader } from 'src/components/uploader';
-import { figurineApiErrorMap, useFigurine } from 'src/features/figurine';
-import { useApi } from 'src/lib/react-api';
-import { validateMongoId } from 'src/lib/validate';
-import { ApiError, pal, passPalApiErrors } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { MediaAssetsUploader } from "src/components/uploader";
+import { figurineApiErrorMap, useFigurine } from "src/features/figurine";
+import { useApi } from "src/lib/react-api";
+import { validateMongoId } from "src/lib/validate";
+import { ApiError, pal, passPalApiErrors } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -35,17 +35,17 @@ const FigurineEditorPage = () => {
   const location = useLocation();
   const params = useParams();
 
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
 
   const [{ result: figurine, fetched, error }] = useFigurine(params.id);
 
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
 
     if (isEdit) {
       navigate(`/pal/setting/characters/figurines/${params.id}`, { replace: true });
     } else {
-      navigate('/pal/setting/characters/figurines', { replace: true });
+      navigate("/pal/setting/characters/figurines", { replace: true });
     }
   };
   const onFailure = (err: ApiError) => {
@@ -63,11 +63,11 @@ const FigurineEditorPage = () => {
     if (isEdit) {
       updateFigurine({
         figurineId: params.id,
-        body: { ...values, figure: form.getFieldValue(['figure']) },
+        body: { ...values, figure: form.getFieldValue(["figure"]) },
       });
     } else {
       createFigurine({
-        body: { ...values, figure: form.getFieldValue(['figure']) },
+        body: { ...values, figure: form.getFieldValue(["figure"]) },
       });
     }
   };
@@ -93,7 +93,7 @@ const FigurineEditorPage = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑小塑像' : '创建小塑像'}</div>
+        <div className="title">{isEdit ? "编辑小塑像" : "创建小塑像"}</div>
       </Header>
       <Body>
         <Form
@@ -110,8 +110,8 @@ const FigurineEditorPage = () => {
               label="角色 ID"
               name="characterId"
               rules={[
-                { required: true, message: '请填写角色 ID' },
-                { validator: validateMongoId, message: '请输入有效的角色 ID' },
+                { required: true, message: "请填写角色 ID" },
+                { validator: validateMongoId, message: "请输入有效的角色 ID" },
               ]}
             >
               <Input placeholder="请填写角色 ID" />
@@ -120,9 +120,24 @@ const FigurineEditorPage = () => {
           <Form.Item label="小塑像名称:" name="name">
             <Input placeholder="请输入小塑像名称" allowClear />
           </Form.Item>
-          <MediaAssetsUploader dir={uploadPaths.figurine.mediaAsset.figure(params.id)} label="小塑像形象" fieldName={['figure']} form={form} />
-          <MediaAssetsUploader dir={uploadPaths.figurine.mediaAsset.cover(params.id)} label="小塑像封面" fieldName={['cover']} form={form} />
-          <MediaAssetsUploader dir={uploadPaths.figurine.mediaAsset.avatar(params.id)} label="小塑像头像" fieldName={['avatar']} form={form} />
+          <MediaAssetsUploader
+            dir={uploadPaths.figurine.mediaAsset.figure(params.id)}
+            label="小塑像形象"
+            fieldName={["figure"]}
+            form={form}
+          />
+          <MediaAssetsUploader
+            dir={uploadPaths.figurine.mediaAsset.cover(params.id)}
+            label="小塑像封面"
+            fieldName={["cover"]}
+            form={form}
+          />
+          <MediaAssetsUploader
+            dir={uploadPaths.figurine.mediaAsset.avatar(params.id)}
+            label="小塑像头像"
+            fieldName={["avatar"]}
+            form={form}
+          />
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>
               <Button type="primary" htmlType="submit" loading={loading}>
@@ -137,7 +152,7 @@ const FigurineEditorPage = () => {
                   if (isEdit) {
                     navigate(`/pal/setting/characters/figurines/${params.id}`, { replace: true });
                   } else {
-                    navigate('/pal/setting/characters/figurines', { replace: true });
+                    navigate("/pal/setting/characters/figurines", { replace: true });
                   }
                 }}
               >

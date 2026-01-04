@@ -1,39 +1,39 @@
-import { Card, Menu, message, Spin } from 'antd';
-import React from 'react';
+import { Card, Menu, message, Spin } from "antd";
+import React from "react";
 
-import ErrorBoundary from 'src/components/error-boundary';
+import ErrorBoundary from "src/components/error-boundary";
 import {
   ContentLanguage,
   useGiztoyApplicationContentList,
   WebsiteContentApiErrorMap,
-} from 'src/features/website-content';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, passPalApiErrors, pms } from 'src/services';
+} from "src/features/website-content";
+import { useApi } from "src/lib/react-api";
+import { ApiError, passPalApiErrors, pms } from "src/services";
 
-import { ApplicationDownloadItem } from './application/download-item';
-import { ApplicationQrItem } from './application/qr-item';
-import { ApplicationSloganItem } from './application/slogan-item';
-import { ApplicationContext } from './context';
-import { ContentContainer, PageContainer } from './style';
+import { ApplicationDownloadItem } from "./application/download-item";
+import { ApplicationQrItem } from "./application/qr-item";
+import { ApplicationSloganItem } from "./application/slogan-item";
+import { ApplicationContext } from "./context";
+import { ContentContainer, PageContainer } from "./style";
 
 enum GiztoyApplicationPageKey {
-  QR = 'qr',
-  DOWNLOAD = 'download',
-  SLOGAN = 'slogan',
+  QR = "qr",
+  DOWNLOAD = "download",
+  SLOGAN = "slogan",
 }
 
 const items = [
   {
     key: GiztoyApplicationPageKey.QR,
-    label: '扫描二维码',
+    label: "扫描二维码",
   },
   {
     key: GiztoyApplicationPageKey.DOWNLOAD,
-    label: '下载地址',
+    label: "下载地址",
   },
   {
     key: GiztoyApplicationPageKey.SLOGAN,
-    label: 'Slogan',
+    label: "Slogan",
   },
 ];
 
@@ -47,7 +47,7 @@ export function GiztoyApplicationPage() {
   };
 
   const onSuccess = () => {
-    message.success('保存成功');
+    message.success("保存成功");
     list(request);
   };
   const onFailure = (err: ApiError) => {
@@ -68,7 +68,7 @@ export function GiztoyApplicationPage() {
     <PageContainer>
       <Menu
         onClick={onClick}
-        style={{ width: 160, marginRight: 24, padding: '24px 0' }}
+        style={{ width: 160, marginRight: 24, padding: "24px 0" }}
         defaultSelectedKeys={[selectedKey]}
         mode="inline"
         items={items}

@@ -1,6 +1,6 @@
-import type { Project as BaseProject } from '@haivivi/push-sdk-ts-fetch';
+import type { Project as BaseProject } from "@haivivi/push-sdk-ts-fetch";
 
-import type { PushProject, PushProjectStatus } from './types';
+import type { PushProject, PushProjectStatus } from "./types";
 
 export function toProject(project: BaseProject): PushProject {
   return {
@@ -21,8 +21,8 @@ export function toProject(project: BaseProject): PushProject {
 }
 
 export const pushProjectStatusUiList = [
-  { value: 'ENABLED', text: '启用' },
-  { value: 'DISABLED', text: '禁用' },
+  { value: "ENABLED", text: "启用" },
+  { value: "DISABLED", text: "禁用" },
 ];
 export const toPushProjectStatusText = (status: PushProjectStatus) =>
   pushProjectStatusUiList.find((item) => item.value === status)?.text;

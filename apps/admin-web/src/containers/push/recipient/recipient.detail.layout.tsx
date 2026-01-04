@@ -1,11 +1,11 @@
-import { message, Spin } from 'antd';
-import { useEffect, useState } from 'react';
-import { Outlet, UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
+import { message, Spin } from "antd";
+import { useEffect, useState } from "react";
+import { Outlet, UIMatch, useMatches, useNavigate, useParams } from "react-router-dom";
 
-import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import { deleteRecipient, getRecipient, Recipient, restoreRecipient } from 'src/features/push/recipient';
-import { ymdhms } from 'src/lib/lang/time';
-import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
+import DetailLayout, { DeleteOperator, OperatorProps } from "src/components/detail-layout";
+import { deleteRecipient, getRecipient, Recipient, restoreRecipient } from "src/features/push/recipient";
+import { ymdhms } from "src/lib/lang/time";
+import { Entry, getMenuItems, RouteHandle } from "src/lib/react-sitemap";
 
 type PushRecipientDetailLayoutProps = {
   entities: Entry[];
@@ -28,24 +28,24 @@ const RecipientDetailLayout: React.FC<PushRecipientDetailLayoutProps> = ({ entit
   }, []);
   // 找到match的pathname中包含id的第一个match
   const findMatch = matches.find((match) => match.pathname.includes(id));
-  const menuItems = getMenuItems(entities, findMatch.pathname + '/');
+  const menuItems = getMenuItems(entities, findMatch.pathname + "/");
 
   // 请求未结束
   if (loading) return <Spin />;
   const handleAction = async (id: string) => {
     if (data.deleteAt) {
       await restoreRecipient(id);
-      message.success('恢复删除成功');
+      message.success("恢复删除成功");
     } else {
       await deleteRecipient(id);
-      message.success('删除成功');
+      message.success("删除成功");
     }
-    navigate('/push/recipients');
+    navigate("/push/recipients");
   };
   const operators: OperatorProps[] = [
     {
       url: `/push/recipients/edit/${id}`,
-      label: '编辑',
+      label: "编辑",
     },
     {
       customOp: <DeleteOperator func={() => handleAction(id)} isDeleted={data.deleteAt ? true : false} />,
@@ -56,7 +56,7 @@ const RecipientDetailLayout: React.FC<PushRecipientDetailLayoutProps> = ({ entit
       <DetailLayout
         menuItems={menuItems}
         title={{
-          content: '收件人 ' + data.id.toString(),
+          content: "收件人 " + data.id.toString(),
         }}
         time={{
           createAt: data.createAt && ymdhms(data.createAt),

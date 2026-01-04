@@ -6,7 +6,10 @@ import {
 } from "@haivivi/push-sdk-ts-fetch";
 import { Injectable } from "@nestjs/common";
 
-import { InboxMessageContentQuery, InboxMessageQuery } from "./dto/list-inbox-message.dto";
+import {
+  InboxMessageContentQuery,
+  InboxMessageQuery,
+} from "./dto/list-inbox-message.dto";
 import { InboxMessageContent } from "./entities/inbox-message-content.entity";
 import { InboxMessage, InboxStatus } from "./entities/inbox-message.entity";
 
@@ -39,7 +42,9 @@ export class InboxMessageService {
       },
     } as ListDeliveryRecordData);
 
-    const list = res.data.map((item) => InboxMessage.transToInstance(item, query.language));
+    const list = res.data.map((item) =>
+      InboxMessage.transToInstance(item, query.language),
+    );
     if (query._count) {
       const count = Number(res.response.headers.get("x-total-count"));
       return {
@@ -50,7 +55,10 @@ export class InboxMessageService {
     return { list };
   }
 
-  async get(id: string, query: InboxMessageContentQuery): Promise<InboxMessageContent> {
+  async get(
+    id: string,
+    query: InboxMessageContentQuery,
+  ): Promise<InboxMessageContent> {
     const res = await getDeliveryRecord({
       path: {
         deliveryRecordId: id,

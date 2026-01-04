@@ -1,7 +1,11 @@
 import fs from "fs";
 
 import { faker } from "@faker-js/faker";
-import { createProjectGear, deleteProjectGear, Gear } from "@haivivi/aiot-sdk-ts-fetch";
+import {
+  createProjectGear,
+  deleteProjectGear,
+  Gear,
+} from "@haivivi/aiot-sdk-ts-fetch";
 import { Namespace, refreshSession } from "@haivivi/auth-sdk-ts-fetch";
 import {
   bindDevice,

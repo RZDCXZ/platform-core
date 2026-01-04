@@ -4,7 +4,11 @@
  * 提供文件大小格式化、预览生成、URL解析等通用文件处理功能。
  */
 
-import { FileUploadStatus, type UploadFileInfo, type InitialFileInfo } from "@/components/uploader/types";
+import {
+  FileUploadStatus,
+  type UploadFileInfo,
+  type InitialFileInfo,
+} from "@/components/uploader/types";
 import { getFileNameFromUrl } from "@/lib/file/format";
 import { getFileExtension, getMimeTypeFromFilename } from "@/lib/file/types";
 
@@ -18,17 +22,16 @@ import { getFileExtension, getMimeTypeFromFilename } from "@/lib/file/types";
 export function convertToUploadFileInfo(
   fileData: string | InitialFileInfo,
   idPrefix: string = "converted",
-  index?: number
+  index?: number,
 ): UploadFileInfo {
   // 处理字符串 URL 或文件信息对象
   const fileInfo = typeof fileData === "string" ? { url: fileData } : fileData;
 
   const fileName =
-    fileInfo.name ||
-    getFileNameFromUrl(fileInfo.url) ||
-    "未命名文件";
+    fileInfo.name || getFileNameFromUrl(fileInfo.url) || "未命名文件";
 
-  const fileId = fileInfo.id ||
+  const fileId =
+    fileInfo.id ||
     `${idPrefix}-${index !== undefined ? index : Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
 
   // 从 URL 本身推断文件类型，而不是用户输入的文件名
@@ -38,7 +41,8 @@ export function convertToUploadFileInfo(
   return {
     id: fileId,
     name: fileName,
-    nameWithoutExtension: fileInfo.nameWithoutExtension || fileName.replace(/\.[^/.]+$/, ""),
+    nameWithoutExtension:
+      fileInfo.nameWithoutExtension || fileName.replace(/\.[^/.]+$/, ""),
     extension: fileInfo.extension || getFileExtension(urlBasedFileName), // 从URL推断扩展名
     size: fileInfo.size || 0,
     type: fileInfo.type || inferredType, // 从URL推断MIME类型
@@ -46,7 +50,6 @@ export function convertToUploadFileInfo(
     progress: 100,
     file: null, // 通过URL添加的文件没有原始 File 对象
     url: fileInfo.url,
-    metadata: fileInfo.metadata || {}
+    metadata: fileInfo.metadata || {},
   };
 }
-

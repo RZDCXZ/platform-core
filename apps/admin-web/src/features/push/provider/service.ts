@@ -1,10 +1,10 @@
-import type { Provider as BaseProvider } from '@haivivi/push-sdk-ts-fetch';
+import type { Provider as BaseProvider } from "@haivivi/push-sdk-ts-fetch";
 
-import { pushClient } from 'src/lib/sdk';
-import { IResponsePaginated } from 'src/types/actions';
+import { pushClient } from "src/lib/sdk";
+import { IResponsePaginated } from "src/types/actions";
 
-import { toProvider } from './dto';
-import { CreateProviderDto, ListProviderQuery, Provider, UpdateProviderDto, UpdateProviderStatusDto } from './types';
+import { toProvider } from "./dto";
+import { CreateProviderDto, ListProviderQuery, Provider, UpdateProviderDto, UpdateProviderStatusDto } from "./types";
 
 /**
  * 列出提供商
@@ -14,7 +14,7 @@ import { CreateProviderDto, ListProviderQuery, Provider, UpdateProviderDto, Upda
 export async function listProviders(query: ListProviderQuery = {}): Promise<IResponsePaginated<Provider>> {
   const { limit = 10, offset = 0, sort, ...filter } = query;
   const res = await pushClient.get<BaseProvider[]>({
-    url: '/providers',
+    url: "/providers",
     query: {
       _limit: limit,
       _offset: offset,
@@ -22,7 +22,7 @@ export async function listProviders(query: ListProviderQuery = {}): Promise<IRes
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   const data = res.data as BaseProvider[];
   return {
     result: data.map(toProvider),
@@ -41,7 +41,7 @@ export async function createProvider(dto: CreateProviderDto): Promise<Provider> 
     });
     return toProvider(res.data);
   } catch (error) {
-    console.error('Failed to create provider:', error);
+    console.error("Failed to create provider:", error);
     throw error;
   }
 }
@@ -60,7 +60,7 @@ export async function deleteProvider(id: string): Promise<void> {
     });
     console.log(`Provider with ID ${id} deleted successfully.`);
   } catch (error) {
-    console.error('Failed to delete Provider:', error);
+    console.error("Failed to delete Provider:", error);
     throw error;
   }
 }
@@ -78,7 +78,7 @@ export async function restoreProvider(id: string): Promise<void> {
     });
     console.log(`Provider with ID ${id} restore successfully.`);
   } catch (error) {
-    console.error('Failed to delete Provider:', error);
+    console.error("Failed to delete Provider:", error);
     throw error;
   }
 }
@@ -99,7 +99,7 @@ export async function updateProvider(id: string, dto: UpdateProviderDto): Promis
     });
     return toProvider(res.data);
   } catch (error) {
-    console.error('Failed to update Provider:', error);
+    console.error("Failed to update Provider:", error);
     throw error;
   }
 }
@@ -138,9 +138,9 @@ export async function updateProviderStatus(id: string, dto: UpdateProviderStatus
 }
 export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   PROJECT_DELETED: {
-    projectId: '所属项目已被删除',
+    projectId: "所属项目已被删除",
   },
   DUPLICATE: {
-    key: '提供商key已存在',
+    key: "提供商key已存在",
   },
 };

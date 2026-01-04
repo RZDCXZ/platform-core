@@ -1,11 +1,11 @@
-import { MenuProps } from 'antd';
-import { isEmpty } from 'lodash';
+import { MenuProps } from "antd";
+import { isEmpty } from "lodash";
 
-import { Entry } from './entry';
+import { Entry } from "./entry";
 
 // 有 title 会渲染在菜单上
 // leaf 节点一定需要 path，并且上下游的 [path] 穿起来作为菜单的 key
-export function getMenuItems(entires: Entry[], base = ''): MenuProps['items'] {
+export function getMenuItems(entires: Entry[], base = ""): MenuProps["items"] {
   const menu = entires
     .filter((entry) => {
       if (entry.index) return false;
@@ -18,7 +18,7 @@ export function getMenuItems(entires: Entry[], base = ''): MenuProps['items'] {
     })
     .map((entry) => {
       const { path, title, icon, isLeaf } = entry;
-      const nextBase = `${base}${path ? `${path}/` : ''}`;
+      const nextBase = `${base}${path ? `${path}/` : ""}`;
 
       const children = !isEmpty(entry.children) && !isLeaf ? getMenuItems(entry.children, nextBase) : undefined;
 

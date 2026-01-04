@@ -4,7 +4,10 @@
 
 import React from "react";
 
-import type { ButtonsLayoutConfig, CustomButtonConfig } from "@/components/file-viewer/types/thumbnail";
+import type {
+  ButtonsLayoutConfig,
+  CustomButtonConfig,
+} from "@/components/file-viewer/types/thumbnail";
 import {
   getButtonsLayoutClass,
   getNameLimitClass,
@@ -31,7 +34,8 @@ export const HoverButtons: React.FC<HoverButtonsProps> = ({
   if (buttons.length === 0) return null;
 
   // 判断是否应该在悬停蒙版上显示文件名
-  const shouldShowFileName = (showFileName === "hover" || showFileName === "both") && name;
+  const shouldShowFileName =
+    (showFileName === "hover" || showFileName === "both") && name;
   const nameLimitClass = getNameLimitClass(nameLines);
 
   return (
@@ -45,7 +49,7 @@ export const HoverButtons: React.FC<HoverButtonsProps> = ({
       {shouldShowFileName && (
         <div
           className={cn(
-            "font-semibold break-all text-sm h-9 leading-9 items-center text-white",
+            "h-9 items-center break-all text-sm font-semibold leading-9 text-white",
             nameLimitClass,
           )}
           title={name}
@@ -70,9 +74,7 @@ export const HoverButtons: React.FC<HoverButtonsProps> = ({
               title={button.title}
             >
               <IconComponent className="h-4 w-4 transition-transform duration-200 hover:scale-110" />
-              {button.label && (
-                <span className="text-xs">{button.label}</span>
-              )}
+              {button.label && <span className="text-xs">{button.label}</span>}
             </button>
           );
         })}

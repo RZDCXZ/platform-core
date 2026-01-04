@@ -83,10 +83,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       <AlertDialogContent className={DIALOG_STYLES.content}>
         <AlertDialogHeader className={DIALOG_STYLES.header}>
           <AlertDialogTitle className={DIALOG_STYLES.title}>
-            <TextTruncate
-              text={title}
-              lines={maxTitleLines}
-            />
+            <TextTruncate text={title} lines={maxTitleLines} />
           </AlertDialogTitle>
         </AlertDialogHeader>
         <AlertDialogDescription
@@ -99,10 +96,11 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
           <AlertDialogAction
             onClick={handleConfirm}
             disabled={loading}
-            className={`h-[32px] w-[70px] gap-1.5 rounded-lg text-xs leading-[18px] ${variant === "destructive"
+            className={`h-[32px] w-[70px] gap-1.5 rounded-lg text-xs leading-[18px] ${
+              variant === "destructive"
                 ? "bg-destructive text-destructive-foreground hover:bg-destructive/90"
                 : ""
-              }`}
+            }`}
           >
             {loading ? (
               <Loader2 className="animate-spin" size={16} />

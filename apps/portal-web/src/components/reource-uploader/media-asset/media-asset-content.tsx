@@ -7,7 +7,10 @@ import { Check } from "lucide-react";
 import { useCallback, useEffect, useState, useRef } from "react";
 
 import { MediaAssets } from "@/features";
-import { Asset, MediaAssetResourceType } from "@/features/common/media-asset/type";
+import {
+  Asset,
+  MediaAssetResourceType,
+} from "@/features/common/media-asset/type";
 
 import { AssetCell } from "./media-asset-cell";
 import { MediaAssetField, MediaAssetMode } from "./types";
@@ -59,10 +62,10 @@ export function MediaAssetContent({
     }
 
     const mediaAssets: Record<string, MediaAssets> = {};
-    localFields.forEach(field => {
-      const hasAnyValidAsset = field.value && Object.values(field.value).some(
-        asset => asset && asset.url
-      );
+    localFields.forEach((field) => {
+      const hasAnyValidAsset =
+        field.value &&
+        Object.values(field.value).some((asset) => asset && asset.url);
 
       mediaAssets[field.id] = hasAnyValidAsset ? field.value! : {};
     });
@@ -71,7 +74,12 @@ export function MediaAssetContent({
   }, [localFields, mode, onUpdate]);
 
   const handleAssetUpdate = useCallback(
-    (fieldId: string, type: MediaAssetResourceType, asset?: Asset, hasError?: boolean) => {
+    (
+      fieldId: string,
+      type: MediaAssetResourceType,
+      asset?: Asset,
+      hasError?: boolean,
+    ) => {
       /**
        * 区分资源数据更新和错误状态更新
        *
@@ -87,7 +95,7 @@ export function MediaAssetContent({
 
       // 更新资源数据
       if (hasError === undefined) {
-        setLocalFields(prevFields => {
+        setLocalFields((prevFields) => {
           const newFields = prevFields.map((field) => {
             if (field.id === fieldId) {
               const currentValue = field.value || {};
@@ -127,7 +135,9 @@ export function MediaAssetContent({
          * .some() 检查数组中是否至少有一个 true（有错误）
          * 只要任意一个上传器有错误，就禁用确认按钮
          */
-        const hasAnyError = Array.from(errorStatesRef.current.values()).some(v => v);
+        const hasAnyError = Array.from(errorStatesRef.current.values()).some(
+          (v) => v,
+        );
 
         /**
          * 通知上层组件更新确认按钮状态
@@ -138,7 +148,7 @@ export function MediaAssetContent({
         onErrorStateChange?.(hasAnyError);
       }
     },
-    [onErrorStateChange]
+    [onErrorStateChange],
   );
 
   return (
@@ -152,24 +162,41 @@ export function MediaAssetContent({
         <div className="col-span-1 text-center">已填</div>
       </div>
       {localFields.map((field) => (
-        <div
-          key={field.id}
-          className="grid grid-cols-6 gap-4 border-b py-3"
-        >
+        <div key={field.id} className="grid grid-cols-6 gap-4 border-b py-3">
           <div className="col-span-1 flex items-center justify-center text-sm font-normal leading-5">
             {field.label}
           </div>
           <div className="col-span-1 flex items-center justify-center">
-            <AssetCell field={field} assetType="image" mode={mode} onAssetUpdate={handleAssetUpdate} />
+            <AssetCell
+              field={field}
+              assetType="image"
+              mode={mode}
+              onAssetUpdate={handleAssetUpdate}
+            />
           </div>
           <div className="col-span-1 flex items-center justify-center">
-            <AssetCell field={field} assetType="gif" mode={mode} onAssetUpdate={handleAssetUpdate} />
+            <AssetCell
+              field={field}
+              assetType="gif"
+              mode={mode}
+              onAssetUpdate={handleAssetUpdate}
+            />
           </div>
           <div className="col-span-1 flex items-center justify-center">
-            <AssetCell field={field} assetType="riv" mode={mode} onAssetUpdate={handleAssetUpdate} />
+            <AssetCell
+              field={field}
+              assetType="riv"
+              mode={mode}
+              onAssetUpdate={handleAssetUpdate}
+            />
           </div>
           <div className="col-span-1 flex items-center justify-center">
-            <AssetCell field={field} assetType="mp4" mode={mode} onAssetUpdate={handleAssetUpdate} />
+            <AssetCell
+              field={field}
+              assetType="mp4"
+              mode={mode}
+              onAssetUpdate={handleAssetUpdate}
+            />
           </div>
           <div className="col-span-1 flex items-center justify-center">
             {hasAnyAsset(field.value) ? <Check size={20} /> : null}

@@ -1,20 +1,20 @@
-import { CreateDeviceMfrDto } from '@haivivi/pms-sdk-ts';
+import { CreateDeviceMfrDto } from "@haivivi/pms-sdk-ts";
 
-import { pms } from 'src/services';
+import { pms } from "src/services";
 
 export const cookDeviceMfrs = async () => {
   const mfrs: CreateDeviceMfrDto[] = [
     {
-      mfrName: 'ztron',
+      mfrName: "ztron",
     },
     {
-      mfrName: 'mfr 1',
+      mfrName: "mfr 1",
     },
     {
-      mfrName: 'mfr 2',
+      mfrName: "mfr 2",
     },
     {
-      mfrName: 'mfr 3',
+      mfrName: "mfr 3",
     },
   ];
 

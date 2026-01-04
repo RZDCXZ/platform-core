@@ -124,9 +124,7 @@ function DataTable({
         </ResponsiveContainer>
       ) : null}
       <div className="flex min-h-0 flex-1 flex-col overflow-x-auto">
-        <Spin
-          spinning={loading}
-        >
+        <Spin spinning={loading}>
           <Table className="rounded-box min-w-full">
             <TableHeader
               className={cn(
@@ -151,13 +149,12 @@ function DataTable({
                         {header.isPlaceholder
                           ? null
                           : flexRender(
-                            header.column.columnDef.header,
-                            header.getContext(),
-                          )}
+                              header.column.columnDef.header,
+                              header.getContext(),
+                            )}
                         {header.column.getCanSort() &&
                           header.column.columnDef.enableSorting === true &&
                           (() => {
-
                             switch (header.column.getIsSorted()) {
                               case "asc":
                                 return (

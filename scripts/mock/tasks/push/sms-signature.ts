@@ -24,5 +24,7 @@ export const cookSMSSignatures = async () => {
     await createSmsSignature({ body: dto });
   };
 
-  await Promise.all(providers.map((provider) => limit(() => createSignature(provider))));
+  await Promise.all(
+    providers.map((provider) => limit(() => createSignature(provider))),
+  );
 };

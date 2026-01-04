@@ -1,15 +1,15 @@
-import { AchievementType, ListAchievementTypeRequest } from '@haivivi/pal-sdk-ts';
-import { Button, message, Space } from 'antd';
+import { AchievementType, ListAchievementTypeRequest } from "@haivivi/pal-sdk-ts";
+import { Button, message, Space } from "antd";
 
-import { AdColumnsType, AdTable } from 'src/components/antd/ad-table';
-import ChangeDisplayOrderModal from 'src/components/change-display-order-modal';
-import { useAchievementTypeExtra } from 'src/features/achievements';
-import { useSearch } from 'src/hook/search';
-import { useApi } from 'src/lib/react-api';
-import { useSlice } from 'src/lib/react-slice';
-import { AchievementTypeWithExtra, ApiError, pal } from 'src/services';
+import { AdColumnsType, AdTable } from "src/components/antd/ad-table";
+import ChangeDisplayOrderModal from "src/components/change-display-order-modal";
+import { useAchievementTypeExtra } from "src/features/achievements";
+import { useSearch } from "src/hook/search";
+import { useApi } from "src/lib/react-api";
+import { useSlice } from "src/lib/react-slice";
+import { AchievementTypeWithExtra, ApiError, pal } from "src/services";
 
-import AchievementTypeDrawer from './achievement-type.drawer';
+import AchievementTypeDrawer from "./achievement-type.drawer";
 
 interface State {
   // 修改displayOrder的记录
@@ -80,20 +80,20 @@ const AchievementTypeListPage = () => {
 
   const [, updateAchievementType] = useApi(pal.updateAchievementType, {
     onSuccess: () => {
-      message.success('排序修改成功');
+      message.success("排序修改成功");
       handleRefresh();
       dispatch.setChangeDisplayOrderRecord(undefined);
     },
     onFailure: (err: ApiError) => {
       console.error(err);
-      message.error('排序修改失败');
+      message.error("排序修改失败");
     },
   });
 
   const columns: AdColumnsType<AchievementTypeWithExtra> = [
     {
-      title: '成就分类',
-      dataIndex: 'name',
+      title: "成就分类",
+      dataIndex: "name",
       render: (val, record) => (
         <Button
           type="link"
@@ -107,16 +107,16 @@ const AchievementTypeListPage = () => {
       ),
     },
     {
-      title: '成就分类 ID',
-      dataIndex: 'id',
+      title: "成就分类 ID",
+      dataIndex: "id",
     },
     {
-      title: '成就数量',
-      dataIndex: 'achievementCount',
+      title: "成就数量",
+      dataIndex: "achievementCount",
     },
     {
-      title: '排序',
-      dataIndex: 'displayOrder',
+      title: "排序",
+      dataIndex: "displayOrder",
       render: (val, record) => (
         <Button
           type="link"
@@ -129,10 +129,10 @@ const AchievementTypeListPage = () => {
         </Button>
       ),
       sorter: true,
-      defaultSortOrder: search?._sort?.includes('displayOrder')
-        ? search._sort === '-displayOrder'
-          ? 'descend'
-          : 'ascend'
+      defaultSortOrder: search?._sort?.includes("displayOrder")
+        ? search._sort === "-displayOrder"
+          ? "descend"
+          : "ascend"
         : null,
     },
   ];

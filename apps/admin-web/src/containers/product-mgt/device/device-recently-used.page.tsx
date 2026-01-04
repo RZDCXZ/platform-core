@@ -1,13 +1,13 @@
-import { UpdateLastSeenDto } from '@haivivi/pms-sdk-ts';
-import { Button, DatePicker, Form, Input, message, Space, Spin } from 'antd';
-import dayjs from 'dayjs';
-import { useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { UpdateLastSeenDto } from "@haivivi/pms-sdk-ts";
+import { Button, DatePicker, Form, Input, message, Space, Spin } from "antd";
+import dayjs from "dayjs";
+import { useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { deviceApiErrorMap, useDevice } from 'src/features/pms-device';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, passPalApiErrors, pms } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { deviceApiErrorMap, useDevice } from "src/features/pms-device";
+import { useApi } from "src/lib/react-api";
+import { ApiError, passPalApiErrors, pms } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -35,7 +35,7 @@ const DeviceRecentlyUsed = () => {
   const [{ result: device, fetched, error }] = useDevice(params.id);
 
   const onSuccess = () => {
-    message.success('修改成功');
+    message.success("修改成功");
 
     navigate(`/product-mgt/devices/devices-list/${params.id}/info`, { replace: true });
   };
@@ -69,7 +69,7 @@ const DeviceRecentlyUsed = () => {
   if (initialValue.lastSeenAt) initialValue.lastSeenAt = dayjs(initialValue.lastSeenAt) as any;
 
   const disabledDate = (current) => {
-    return current && dayjs(current) > dayjs().endOf('day');
+    return current && dayjs(current) > dayjs().endOf("day");
   };
   return (
     <>
@@ -90,7 +90,7 @@ const DeviceRecentlyUsed = () => {
             <DatePicker
               disabledDate={disabledDate}
               format="YYYY-MM-DD HH:mm"
-              style={{ width: '100%' }}
+              style={{ width: "100%" }}
               allowClear
               showTime
               placeholder="请选择"

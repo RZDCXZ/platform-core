@@ -6,7 +6,10 @@ import { LANGUAGES, useLang } from "src/lib/i18n";
 
 export function ApplicationMobile() {
   const lang = useLang();
-  const imageUrl = lang === LANGUAGES.EN ? "/assets/cocomate/application-mobile-en.png" : "/assets/cocomate/application-mobile-zh.png";
+  const imageUrl =
+    lang === LANGUAGES.EN
+      ? "/assets/cocomate/application-mobile-en.png"
+      : "/assets/cocomate/application-mobile-zh.png";
 
   return (
     <div className="flex w-full flex-col items-center justify-center bg-gradient-to-b from-[#eff9ff] to-[#fffbe0] pb-0 pt-[min(13.06vw,120px)] sm:hidden">

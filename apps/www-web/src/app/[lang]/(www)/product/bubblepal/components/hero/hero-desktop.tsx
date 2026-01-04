@@ -55,9 +55,7 @@ export function ProductHeroDesktop({ videoUrl }: ComponentProps) {
         >
           <div className="text-center">
             <VideoDialog url={videoUrl || ""}>
-              <WatchVideo
-                className="h-[80px] w-[264px] text-[22px] leading-8"
-              />
+              <WatchVideo className="h-[80px] w-[264px] text-[22px] leading-8" />
             </VideoDialog>
           </div>
           <div

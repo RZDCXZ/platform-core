@@ -1,6 +1,6 @@
-import { Select, SelectProps, Tag } from 'antd';
+import { Select, SelectProps, Tag } from "antd";
 
-import { ROLES } from 'src/config';
+import { ROLES } from "src/config";
 
 export function RoleSelect(props: SelectProps) {
   const tagRender = ({ label, closable, onClose }) => {

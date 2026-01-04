@@ -1,10 +1,10 @@
-import { Card, Descriptions, Space, Spin } from 'antd';
-import { Link, useOutletContext } from 'react-router-dom';
-import styled from 'styled-components';
+import { Card, Descriptions, Space, Spin } from "antd";
+import { Link, useOutletContext } from "react-router-dom";
+import styled from "styled-components";
 
-import { InfoDescriptions } from 'src/components/info-descriptions';
+import { InfoDescriptions } from "src/components/info-descriptions";
 
-import { OutletContextData } from './type';
+import { OutletContextData } from "./type";
 
 const DeviceLogResourcePage: React.FC = () => {
   const { deviceLog } = useOutletContext<OutletContextData>();

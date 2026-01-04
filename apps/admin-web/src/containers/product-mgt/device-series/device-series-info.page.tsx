@@ -1,14 +1,14 @@
-import { ProductOutlined } from '@ant-design/icons';
-import { Card, Descriptions, message, Spin } from 'antd';
-import { useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { ProductOutlined } from "@ant-design/icons";
+import { Card, Descriptions, message, Spin } from "antd";
+import { useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { InfoDescriptions } from 'src/components/info-descriptions';
-import { useDeviceSeries } from 'src/features/device-series';
-import { ymdhms } from 'src/lib/lang/time';
-import { pms } from 'src/services';
+import DetailLayout, { DeleteOperator, OperatorProps } from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { InfoDescriptions } from "src/components/info-descriptions";
+import { useDeviceSeries } from "src/features/device-series";
+import { ymdhms } from "src/lib/lang/time";
+import { pms } from "src/services";
 
 const DeviceSeriesInfoPage = () => {
   const { id } = useParams();
@@ -25,15 +25,15 @@ const DeviceSeriesInfoPage = () => {
 
   const handleDelete = (id: string) => {
     pms.deleteDeviceSeries({ searchCriteria: id }).then(() => {
-      message.success('删除成功');
-      navigate('/product-mgt/settings/series');
+      message.success("删除成功");
+      navigate("/product-mgt/settings/series");
     });
   };
 
   const operators: OperatorProps[] = [
     {
       url: `/product-mgt/settings/series/edit/${id}`,
-      label: '编辑',
+      label: "编辑",
       disabled: !Boolean(id),
     },
     {
@@ -44,7 +44,7 @@ const DeviceSeriesInfoPage = () => {
   return (
     <PageBox>
       <DetailLayout
-        style={{ padding: '0 24px 24px 0' }}
+        style={{ padding: "0 24px 24px 0" }}
         icon={<ProductOutlined />}
         title={{
           content: deviceSeries?.seriesName,

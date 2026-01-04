@@ -36,30 +36,33 @@ export function CreateResourcePolicyModal() {
   const isOpen = showCreateModal || showEditModal;
 
   // 根据模式选择对应的 schema 和默认值
-  const schema = isEditMode ? editResourcePolicySchema : createResourcePolicySchema;
-  const defaultValues = isEditMode && currentPolicy
-    ? {
-        scopeLevel: "PARTNER" as const,
-        resourceType: currentPolicy.resourceType,
-        displayName: currentPolicy.displayName || "",
-        title: currentPolicy.title || "",
-        scope: currentPolicy.scope.split(":")[0] || "",
-        resource: currentPolicy.resource || "",
-        displayOrder: currentPolicy.displayOrder,
-        description: currentPolicy.description || "",
-        thumbnail: currentPolicy.thumbnail || "",
-      }
-    : {
-        scopeLevel: "PARTNER" as const,
-        resourceType: undefined,
-        displayName: "",
-        title: "",
-        scope: "",
-        resource: "",
-        displayOrder: undefined,
-        description: "",
-        thumbnail: "",
-      };
+  const schema = isEditMode
+    ? editResourcePolicySchema
+    : createResourcePolicySchema;
+  const defaultValues =
+    isEditMode && currentPolicy
+      ? {
+          scopeLevel: "PARTNER" as const,
+          resourceType: currentPolicy.resourceType,
+          displayName: currentPolicy.displayName || "",
+          title: currentPolicy.title || "",
+          scope: currentPolicy.scope.split(":")[0] || "",
+          resource: currentPolicy.resource || "",
+          displayOrder: currentPolicy.displayOrder,
+          description: currentPolicy.description || "",
+          thumbnail: currentPolicy.thumbnail || "",
+        }
+      : {
+          scopeLevel: "PARTNER" as const,
+          resourceType: undefined,
+          displayName: "",
+          title: "",
+          scope: "",
+          resource: "",
+          displayOrder: undefined,
+          description: "",
+          thumbnail: "",
+        };
 
   const { form, handleSubmit, isLoading, resetForm } = useFormDialog({
     schema,
@@ -82,7 +85,9 @@ export function CreateResourcePolicyModal() {
           }
         } else {
           // 创建模式
-          response = await createResourcePolicyAction(data as CreateResourcePolicySchemaType);
+          response = await createResourcePolicyAction(
+            data as CreateResourcePolicySchemaType,
+          );
           if (response.success) {
             toast.success("资源访问策略创建成功");
             close();
@@ -95,8 +100,9 @@ export function CreateResourcePolicyModal() {
           if (response.errors) {
             Object.entries(response.errors).forEach(([key, value]) => {
               setError(
-                key as keyof (CreateResourcePolicySchemaType & EditResourcePolicySchemaType),
-                { message: value }
+                key as keyof (CreateResourcePolicySchemaType &
+                  EditResourcePolicySchemaType),
+                { message: value },
               );
             });
           } else {

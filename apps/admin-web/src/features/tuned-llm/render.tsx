@@ -1,9 +1,9 @@
-import { GetTunedLlmRequest, TunedLLM } from '@haivivi/pal-sdk-ts';
-import { type JSX } from 'react';
+import { GetTunedLlmRequest, TunedLLM } from "@haivivi/pal-sdk-ts";
+import { type JSX } from "react";
 
-import { ApiState } from 'src/lib/react-api';
+import { ApiState } from "src/lib/react-api";
 
-import { useTunedLLM } from './crud';
+import { useTunedLLM } from "./crud";
 
 export const TunedLLMProvider: React.FC<{
   id: string;

@@ -1,13 +1,13 @@
-import { InboxMessage } from '@haivivi/pal-sdk-ts';
-import { Card, Descriptions } from 'antd';
-import { get } from 'lodash';
-import { Link, useOutletContext } from 'react-router-dom';
-import styled from 'styled-components';
+import { InboxMessage } from "@haivivi/pal-sdk-ts";
+import { Card, Descriptions } from "antd";
+import { get } from "lodash";
+import { Link, useOutletContext } from "react-router-dom";
+import styled from "styled-components";
 
-import { InfoDescriptions } from 'src/components/info-descriptions';
-import { MarkdownPreview } from 'src/components/markdown-editor/preview';
-import { toInboxMessageStatusText } from 'src/features/inbox-message';
-import { toPublishMessageResourceTypeText, toPublishMessageTypeText } from 'src/features/publish-message';
+import { InfoDescriptions } from "src/components/info-descriptions";
+import { MarkdownPreview } from "src/components/markdown-editor/preview";
+import { toInboxMessageStatusText } from "src/features/inbox-message";
+import { toPublishMessageResourceTypeText, toPublishMessageTypeText } from "src/features/publish-message";
 
 interface OutletContextData {
   inboxMessage: InboxMessage;
@@ -33,11 +33,11 @@ const InboxMessageInfoPage: React.FC = () => {
               <Descriptions.Item label="副标题">{inboxMessage.subtitle}</Descriptions.Item>
               {publishMessage && (
                 <>
-                  <Descriptions.Item label="通知内容(txt)">{get(publishMessage, 'contentTxt', '--')}</Descriptions.Item>
+                  <Descriptions.Item label="通知内容(txt)">{get(publishMessage, "contentTxt", "--")}</Descriptions.Item>
                   <Descriptions.Item label="通知内容(md)">
                     {publishMessage.contentMd ? <MarkdownPreview value={publishMessage.contentMd} /> : <>--</>}
                   </Descriptions.Item>
-                  <Descriptions.Item label="URL">{get(publishMessage, 'url', '--')}</Descriptions.Item>
+                  <Descriptions.Item label="URL">{get(publishMessage, "url", "--")}</Descriptions.Item>
                   <Descriptions.Item label="资源" contentStyle={{}}>
                     {publishMessage.resources && publishMessage.resources.length !== 0 ? (
                       <InfoDescriptions column={1} colon={false}>
@@ -50,7 +50,7 @@ const InboxMessageInfoPage: React.FC = () => {
                         ))}
                       </InfoDescriptions>
                     ) : (
-                      '--'
+                      "--"
                     )}
                   </Descriptions.Item>
                 </>

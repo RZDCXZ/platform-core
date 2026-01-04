@@ -133,10 +133,12 @@ export const cookAchievements = async () => {
   ];
 
   await Promise.all(
-    achievements.map((item) => limit(async () =>
-      createAchievement({
-        body: item,
-      }),
-    )),
+    achievements.map((item) =>
+      limit(async () =>
+        createAchievement({
+          body: item,
+        }),
+      ),
+    ),
   );
 };

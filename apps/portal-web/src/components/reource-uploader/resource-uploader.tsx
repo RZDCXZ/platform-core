@@ -13,7 +13,10 @@ import type { PresetLabelKey } from "@/features/resource-label";
 
 import { FileInfoEditor } from "./media-asset/file-info-editor";
 import { createSyncResourceProcessor } from "./processors/sync-resource-processor";
-import { ResourcePickerAdapter, type ResourceSelectType } from "./resource-picker";
+import {
+  ResourcePickerAdapter,
+  type ResourceSelectType,
+} from "./resource-picker";
 
 export interface ResourceUploaderProps extends UploaderProps {
   /** 是否启用资源库选择功能 */
@@ -78,7 +81,7 @@ export function ResourceUploader({
 
       // 检查是否已存在相同的 key，避免重复添加
       const hasResourcePicker = existingInputs.some(
-        input => input.key === resourcePickerInput.key
+        (input) => input.key === resourcePickerInput.key,
       );
 
       if (!hasResourcePicker) {
@@ -100,7 +103,7 @@ export function ResourceUploader({
 
       // 检查是否已存在相同的 key，避免重复添加
       const hasFileInfoEditor = existingInputs.some(
-        input => input.key === fileInfoEditorInput.key
+        (input) => input.key === fileInfoEditorInput.key,
       );
 
       if (!hasFileInfoEditor) {
@@ -113,7 +116,7 @@ export function ResourceUploader({
     enableResourcePicker,
     enableFileInfoEditor,
     resourcePickerConfig,
-    layout?.customInputs
+    layout?.customInputs,
   ]);
 
   // 合并 layout 配置
@@ -137,34 +140,39 @@ export function ResourceUploader({
 
     // 只有 syncResource 时才添加同步处理器
     if (syncResource) {
-      processors.push(createSyncResourceProcessor({
-        labelKeys: resourcePickerConfig?.presetLabelKeys,
-      }));
+      processors.push(
+        createSyncResourceProcessor({
+          labelKeys: resourcePickerConfig?.presetLabelKeys,
+        }),
+      );
     }
 
     const processorConfig = {
       processors,
       parallel: false, // MD5 计算串行执行
-      timeout: 30000 // 30秒超时
+      timeout: 30000, // 30秒超时
     };
 
     return {
       ...context,
-      processorConfig: context?.processorConfig ? {
-        ...context.processorConfig,
-        processors: [
-          ...(context.processorConfig.processors || []),
-          ...processorConfig.processors,
-        ],
-      } : processorConfig,
+      processorConfig: context?.processorConfig
+        ? {
+            ...context.processorConfig,
+            processors: [
+              ...(context.processorConfig.processors || []),
+              ...processorConfig.processors,
+            ],
+          }
+        : processorConfig,
     };
-  }, [enableHash, syncResource, resourcePickerConfig?.presetLabelKeys, context]);
+  }, [
+    enableHash,
+    syncResource,
+    resourcePickerConfig?.presetLabelKeys,
+    context,
+  ]);
 
   return (
-    <Uploader
-      {...rest}
-      layout={enhancedLayout}
-      context={enhancedContext}
-    />
+    <Uploader {...rest} layout={enhancedLayout} context={enhancedContext} />
   );
 }

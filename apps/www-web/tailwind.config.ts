@@ -33,7 +33,7 @@ const config: Config = {
         screenMobile: { max: "640px" },
         // 添加新的断点
         sm: "26.938rem", // 431px
-        md: "52.563rem", // 841px 
+        md: "52.563rem", // 841px
         lg: "120.063rem", // 1921px
         mobile: "45rem", // 720px
         tablet: "60rem", // 960px
@@ -45,12 +45,12 @@ const config: Config = {
       },
       keyframes: {
         shrinkHeight: {
-          '0%': { height: '100vh' },
-          '100%': { height: '0' },
+          "0%": { height: "100vh" },
+          "100%": { height: "0" },
         },
       },
       animation: {
-        shrinkHeight: 'shrinkHeight 1s ease-in-out',
+        shrinkHeight: "shrinkHeight 1s ease-in-out",
       },
     },
   },

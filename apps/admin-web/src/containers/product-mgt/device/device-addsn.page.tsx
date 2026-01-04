@@ -1,13 +1,13 @@
-import { Button, Col, Form, Input, InputNumber, message, Row, Space } from 'antd';
-import { padStart } from 'lodash';
-import { useNavigate } from 'react-router-dom';
-import styled from 'styled-components';
+import { Button, Col, Form, Input, InputNumber, message, Row, Space } from "antd";
+import { padStart } from "lodash";
+import { useNavigate } from "react-router-dom";
+import styled from "styled-components";
 
-import { apiErrorMap } from 'src/features/device-gen-record';
-import { useApi } from 'src/lib/react-api';
-import { useSlice } from 'src/lib/react-slice';
-import { validateMongoId } from 'src/lib/validate';
-import { passPmsApiErrors, pms } from 'src/services';
+import { apiErrorMap } from "src/features/device-gen-record";
+import { useApi } from "src/lib/react-api";
+import { useSlice } from "src/lib/react-slice";
+import { validateMongoId } from "src/lib/validate";
+import { passPmsApiErrors, pms } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -60,8 +60,8 @@ const DeviceAddSnPage = () => {
     }
   };
   const onSuccess = () => {
-    message.success('创建成功');
-    navigate('/product-mgt/devices/gen-record', { replace: true });
+    message.success("创建成功");
+    navigate("/product-mgt/devices/gen-record", { replace: true });
   };
   const [{ error }, createDeviceGenRecord] = useApi(pms.createDeviceGenRecord, { onSuccess, onFailure });
 
@@ -70,7 +70,7 @@ const DeviceAddSnPage = () => {
       await form.validateFields();
       dispatch.openLoading();
       const { year, week, ...rest } = values;
-      const mfrWeek = `${year}${padStart(String(week), 2, '0')}`;
+      const mfrWeek = `${year}${padStart(String(week), 2, "0")}`;
       await createDeviceGenRecord({
         body: {
           ...rest,
@@ -103,8 +103,8 @@ const DeviceAddSnPage = () => {
             label="制造商Id"
             name="mfrId"
             rules={[
-              { required: true, message: '请输入制造商 Id' },
-              { validator: validateMongoId, message: '请输入有效制造商 Id' },
+              { required: true, message: "请输入制造商 Id" },
+              { validator: validateMongoId, message: "请输入有效制造商 Id" },
             ]}
           >
             <Input placeholder="请输入制造商 Id" />
@@ -113,8 +113,8 @@ const DeviceAddSnPage = () => {
             label="销售渠道 Id"
             name="sellerId"
             rules={[
-              { required: true, message: '请输入销售渠道 Id' },
-              { validator: validateMongoId, message: '请输入有效销售渠道 Id' },
+              { required: true, message: "请输入销售渠道 Id" },
+              { validator: validateMongoId, message: "请输入有效销售渠道 Id" },
             ]}
           >
             <Input placeholder="请输入销售渠道 Id" />
@@ -123,58 +123,58 @@ const DeviceAddSnPage = () => {
             label="系列 Id"
             name="seriesId"
             rules={[
-              { required: true, message: '请输入系列 Id' },
-              { validator: validateMongoId, message: '请输入有效系列 Id' },
+              { required: true, message: "请输入系列 Id" },
+              { validator: validateMongoId, message: "请输入有效系列 Id" },
             ]}
           >
             <Input placeholder="请输入系列 Id" />
           </Form.Item>
-          <Form.Item label="SKU" name="sku" rules={[{ required: true, message: '请输入 SKU' }]}>
+          <Form.Item label="SKU" name="sku" rules={[{ required: true, message: "请输入 SKU" }]}>
             <Input placeholder="请填写 SKU" />
           </Form.Item>
-          <Row style={{ marginLeft: '4px' }}>
+          <Row style={{ marginLeft: "4px" }}>
             <Col span={13}>
               <Form.Item
                 name="year"
                 label="生产时间"
                 labelCol={{ span: 9 }}
                 rules={[
-                  { required: true, message: '请填写生产年份' },
+                  { required: true, message: "请填写生产年份" },
                   {
-                    type: 'integer',
+                    type: "integer",
                     min: minYear,
                     max: maxYear,
                     message: `生产年份必须介于${minYear}到${maxYear}之间`,
                   },
                 ]}
               >
-                <InputNumber placeholder="请填写生产年份, 如2028" style={{ width: '100%' }} />
+                <InputNumber placeholder="请填写生产年份, 如2028" style={{ width: "100%" }} />
               </Form.Item>
             </Col>
-            &nbsp;&nbsp;<span style={{ marginTop: '4px' }}>年</span>&nbsp;&nbsp;
+            &nbsp;&nbsp;<span style={{ marginTop: "4px" }}>年</span>&nbsp;&nbsp;
             <Col span={8}>
               <Form.Item
                 name="week"
                 wrapperCol={{ span: 24 }}
                 rules={[
-                  { required: true, message: '请填写生产周数' },
-                  { type: 'integer', min: 1, max: 52, message: '生产周数必须介于1到52之间' },
+                  { required: true, message: "请填写生产周数" },
+                  { type: "integer", min: 1, max: 52, message: "生产周数必须介于1到52之间" },
                 ]}
               >
-                <InputNumber placeholder="请填写生产周数" style={{ width: '100%' }} />
+                <InputNumber placeholder="请填写生产周数" style={{ width: "100%" }} />
               </Form.Item>
             </Col>
-            &nbsp;&nbsp;<span style={{ marginTop: '4px' }}>周</span>
+            &nbsp;&nbsp;<span style={{ marginTop: "4px" }}>周</span>
           </Row>
           <Form.Item
             label="生成数量"
             name="quantity"
-            rules={[{ required: true, message: '请填写数量' }, { type: 'integer' }]}
+            rules={[{ required: true, message: "请填写数量" }, { type: "integer" }]}
           >
-            <InputNumber type="number" placeholder="请填写数量, 如: 1000" style={{ width: '100%' }} />
+            <InputNumber type="number" placeholder="请填写数量, 如: 1000" style={{ width: "100%" }} />
           </Form.Item>
-          <Form.Item label="保修天数" name="guaranteeDays" rules={[{ type: 'integer' }]}>
-            <InputNumber type="number" placeholder="请填写天数, 如: 365" style={{ width: '100%' }} />
+          <Form.Item label="保修天数" name="guaranteeDays" rules={[{ type: "integer" }]}>
+            <InputNumber type="number" placeholder="请填写天数, 如: 365" style={{ width: "100%" }} />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>
@@ -187,7 +187,7 @@ const DeviceAddSnPage = () => {
                 type="default"
                 danger
                 onClick={() => {
-                  navigate('/product-mgt/devices/gen-record', { replace: true });
+                  navigate("/product-mgt/devices/gen-record", { replace: true });
                 }}
               >
                 取消

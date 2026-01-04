@@ -72,13 +72,21 @@ const createCampaignEditorProps = (
           : undefined,
       }))
       .filter((opt) => {
-        const deleted = isCampaignPlanDeleted(opt.value, campaigns, planOptions);
+        const deleted = isCampaignPlanDeleted(
+          opt.value,
+          campaigns,
+          planOptions,
+        );
         return !deleted || opt.value === currentCampaignId;
       }),
     searchAble: true,
     placeholder: "请选择促销",
     renderOption: (option: { label: string; color?: string }) => (
-      <span className={option.color === "text-destructive" ? "text-destructive" : ""}>
+      <span
+        className={
+          option.color === "text-destructive" ? "text-destructive" : ""
+        }
+      >
         {option.label}
       </span>
     ),
@@ -87,7 +95,7 @@ const createCampaignEditorProps = (
       const deleted = isCampaignPlanDeleted(value, campaigns, planOptions);
 
       return (
-        <div className="flex items-center gap-1.5 min-w-0">
+        <div className="flex min-w-0 items-center gap-1.5">
           <span className={`truncate ${deleted ? "text-destructive" : ""}`}>
             {campaignName}
           </span>
@@ -198,7 +206,10 @@ export const useDeviceGiftCardColumns = () => {
           updateField={handleUpdate}
           value={cell.getValue()}
           fieldError={fieldErrors[`${row.index}-code`]}
-          disableEdit={!!row.original.sn || row.original.createType === DeviceGiftCardCreateType.BATCH}
+          disableEdit={
+            !!row.original.sn ||
+            row.original.createType === DeviceGiftCardCreateType.BATCH
+          }
           className="font-mono"
           maxWidth={200}
           editorProps={{
@@ -226,7 +237,9 @@ export const useDeviceGiftCardColumns = () => {
           fieldError={fieldErrors[`${row.index}-campaignId`]}
           valueTransformForTable={(value) => {
             // 找到对应的 campaign 对象
-            const selectedCampaign = campaignOptions.find((opt) => opt.value === value);
+            const selectedCampaign = campaignOptions.find(
+              (opt) => opt.value === value,
+            );
             return {
               id: value,
               name: selectedCampaign?.label || "",

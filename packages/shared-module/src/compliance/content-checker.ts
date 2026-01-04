@@ -128,10 +128,12 @@ export class ContentChecker {
    */
   private validateConfig(): void {
     const requiredFields = ["accessKeyId", "secretKey", "appId", "accountId"];
-    const missingFields = requiredFields.filter(field => !this[field]);
+    const missingFields = requiredFields.filter((field) => !this[field]);
 
     if (missingFields.length > 0) {
-      throw new Error(`Missing required config fields: ${missingFields.join(", ")}`);
+      throw new Error(
+        `Missing required config fields: ${missingFields.join(", ")}`,
+      );
     }
   }
 
@@ -147,8 +149,13 @@ export class ContentChecker {
 
     // 输入验证
     if (!value || typeof value !== "string") {
-      this.logger.warn(`Invalid text content for field ${fieldName}: empty or non-string value`);
-      return this.createErrorResult(fieldName, "Invalid text content: empty or non-string value");
+      this.logger.warn(
+        `Invalid text content for field ${fieldName}: empty or non-string value`,
+      );
+      return this.createErrorResult(
+        fieldName,
+        "Invalid text content: empty or non-string value",
+      );
     }
 
     this.logger.debug(
@@ -157,12 +164,15 @@ export class ContentChecker {
 
     try {
       const res = await this.executeWithRetry(() =>
-        this.doTextCheckRequest({ content: value, bizType })
+        this.doTextCheckRequest({ content: value, bizType }),
       );
 
       return this.createSuccessResult(fieldName, res);
     } catch (error) {
-      this.logger.error(`Failed to check text content for field ${fieldName}:`, error);
+      this.logger.error(
+        `Failed to check text content for field ${fieldName}:`,
+        error,
+      );
       return this.createErrorResult(fieldName, this.getErrorMessage(error));
     }
   }
@@ -179,8 +189,13 @@ export class ContentChecker {
 
     // 输入验证
     if (!value || typeof value !== "string") {
-      this.logger.warn(`Invalid image content for field ${fieldName}: empty or non-string value`);
-      return this.createErrorResult(fieldName, "Invalid image content: empty or non-string value");
+      this.logger.warn(
+        `Invalid image content for field ${fieldName}: empty or non-string value`,
+      );
+      return this.createErrorResult(
+        fieldName,
+        "Invalid image content: empty or non-string value",
+      );
     }
 
     // URL 格式验证
@@ -189,16 +204,21 @@ export class ContentChecker {
       return this.createErrorResult(fieldName, "Invalid image URL format");
     }
 
-    this.logger.debug(`Checking image content for field ${fieldName}: ${value}`);
+    this.logger.debug(
+      `Checking image content for field ${fieldName}: ${value}`,
+    );
 
     try {
       const res = await this.executeWithRetry(() =>
-        this.doImageCheckRequest({ content: value, bizType })
+        this.doImageCheckRequest({ content: value, bizType }),
       );
 
       return this.createSuccessResult(fieldName, res);
     } catch (error) {
-      this.logger.error(`Failed to check image content for field ${fieldName}:`, error);
+      this.logger.error(
+        `Failed to check image content for field ${fieldName}:`,
+        error,
+      );
       return this.createErrorResult(fieldName, this.getErrorMessage(error));
     }
   }
@@ -215,7 +235,7 @@ export class ContentChecker {
     if (!fieldName || !contentType) {
       return this.createErrorResult(
         fieldName || "unknown",
-        "Missing required field name or content type"
+        "Missing required field name or content type",
       );
     }
 
@@ -228,7 +248,7 @@ export class ContentChecker {
         default:
           return this.createErrorResult(
             fieldName,
-            `Unsupported content type: ${contentType}`
+            `Unsupported content type: ${contentType}`,
           );
       }
     } catch (error) {
@@ -245,7 +265,7 @@ export class ContentChecker {
    */
   async checkFields(
     fields: ContentFieldWithValue[],
-    options: { concurrency?: number; stopOnError?: boolean } = {}
+    options: { concurrency?: number; stopOnError?: boolean } = {},
   ): Promise<FieldCheckResult[]> {
     const { concurrency = 10, stopOnError = false } = options;
 
@@ -254,7 +274,9 @@ export class ContentChecker {
       return [];
     }
 
-    this.logger.debug(`Starting batch check for ${fields.length} fields with concurrency: ${concurrency}`);
+    this.logger.debug(
+      `Starting batch check for ${fields.length} fields with concurrency: ${concurrency}`,
+    );
 
     const results: FieldCheckResult[] = [];
     const errors: Error[] = [];
@@ -265,7 +287,7 @@ export class ContentChecker {
 
       try {
         const batchResults = await Promise.allSettled(
-          batch.map(field => this.checkContent(field))
+          batch.map((field) => this.checkContent(field)),
         );
 
         for (const result of batchResults) {
@@ -281,7 +303,10 @@ export class ContentChecker {
             results.push(errorResult);
 
             if (stopOnError) {
-              this.logger.error("Stopping batch processing due to error:", result.reason);
+              this.logger.error(
+                "Stopping batch processing due to error:",
+                result.reason,
+              );
               break;
             }
           }
@@ -299,7 +324,7 @@ export class ContentChecker {
     }
 
     this.logger.debug(
-      `Batch check completed. Processed: ${results.length}, Errors: ${errors.length}`
+      `Batch check completed. Processed: ${results.length}, Errors: ${errors.length}`,
     );
 
     return results;
@@ -311,11 +336,18 @@ export class ContentChecker {
    * @param response API响应
    * @returns 检查结果
    */
-  private createSuccessResult(fieldName: string, response: ApiResponse): FieldCheckResult {
-    this.logger.debug(`Content check successful for field ${fieldName}:`, response);
-    const status = response.data?.Decision !== "BLOCK" ?
-      ComplianceStatus.PASS :
-      ComplianceStatus.REJECT;
+  private createSuccessResult(
+    fieldName: string,
+    response: ApiResponse,
+  ): FieldCheckResult {
+    this.logger.debug(
+      `Content check successful for field ${fieldName}:`,
+      response,
+    );
+    const status =
+      response.data?.Decision !== "BLOCK"
+        ? ComplianceStatus.PASS
+        : ComplianceStatus.REJECT;
 
     return {
       fieldName,
@@ -330,7 +362,10 @@ export class ContentChecker {
    * @param errorMessage 错误信息
    * @returns 检查结果
    */
-  private createErrorResult(fieldName: string, errorMessage: string): FieldCheckResult {
+  private createErrorResult(
+    fieldName: string,
+    errorMessage: string,
+  ): FieldCheckResult {
     return {
       fieldName,
       status: ComplianceStatus.ERROR,
@@ -372,7 +407,7 @@ export class ContentChecker {
    */
   private async executeWithRetry<T>(
     operation: () => Promise<T>,
-    retryConfig?: RetryConfig
+    retryConfig?: RetryConfig,
   ): Promise<T> {
     const config = {
       maxRetries: this.MAX_RETRIES,
@@ -390,14 +425,19 @@ export class ContentChecker {
         lastError = error instanceof Error ? error : new Error(String(error));
 
         if (attempt === config.maxRetries) {
-          this.logger.error(`Operation failed after ${config.maxRetries + 1} attempts:`, lastError);
+          this.logger.error(
+            `Operation failed after ${config.maxRetries + 1} attempts:`,
+            lastError,
+          );
           throw lastError;
         }
 
-        const delay = config.backoff ? config.delay * Math.pow(2, attempt) : config.delay;
+        const delay = config.backoff
+          ? config.delay * Math.pow(2, attempt)
+          : config.delay;
         this.logger.warn(
           `Operation failed (attempt ${attempt + 1}/${config.maxRetries + 1}), retrying in ${delay}ms:`,
-          lastError.message
+          lastError.message,
         );
 
         await this.sleep(delay);
@@ -412,7 +452,7 @@ export class ContentChecker {
    * @param ms 毫秒数
    */
   private sleep(ms: number): Promise<void> {
-    return new Promise(resolve => setTimeout(resolve, ms));
+    return new Promise((resolve) => setTimeout(resolve, ms));
   }
 
   /**
@@ -450,7 +490,9 @@ export class ContentChecker {
   /**
    * 生成模拟文本检查响应
    */
-  private generateMockTextResponse(parameters: Record<string, any>): ApiResponse {
+  private generateMockTextResponse(
+    parameters: Record<string, any>,
+  ): ApiResponse {
     const text = parameters.text || "";
     const bizType = parameters.biztype || "unknown";
 
@@ -478,7 +520,9 @@ export class ContentChecker {
   /**
    * 生成模拟图片检查响应
    */
-  private generateMockImageResponse(parameters: Record<string, any>): ApiResponse {
+  private generateMockImageResponse(
+    parameters: Record<string, any>,
+  ): ApiResponse {
     const url = parameters.url || "";
     const bizType = parameters.biztype || "unknown";
 
@@ -568,7 +612,10 @@ export class ContentChecker {
     };
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), this.REQUEST_TIMEOUT);
+    const timeoutId = setTimeout(
+      () => controller.abort(),
+      this.REQUEST_TIMEOUT,
+    );
 
     try {
       this.logger.debug(`Making request to ${url} with service ${service}`);
@@ -586,8 +633,13 @@ export class ContentChecker {
       clearTimeout(timeoutId);
 
       if (!response.ok) {
-        const errorText = await response.text().catch(() => "Failed to read error response");
-        this.logger.error(`HTTP Error ${response.status}: ${response.statusText}`, errorText);
+        const errorText = await response
+          .text()
+          .catch(() => "Failed to read error response");
+        this.logger.error(
+          `HTTP Error ${response.status}: ${response.statusText}`,
+          errorText,
+        );
         throw new Error(`HTTP ${response.status}: ${response.statusText}`);
       }
 
@@ -599,7 +651,9 @@ export class ContentChecker {
         parsedResult = parsedResponse.Result;
       } catch (jsonError) {
         this.logger.error("Failed to parse JSON response:", responseText);
-        throw new Error(`Invalid JSON response: ${this.getErrorMessage(jsonError)}`);
+        throw new Error(
+          `Invalid JSON response: ${this.getErrorMessage(jsonError)}`,
+        );
       }
 
       // 检查API层面的错误
@@ -615,7 +669,6 @@ export class ContentChecker {
         data: parsedResult?.Data,
         message: parsedResult?.Message,
       };
-
     } catch (error) {
       clearTimeout(timeoutId);
 
@@ -637,7 +690,10 @@ export class ContentChecker {
    * @param params 请求参数
    * @returns 请求结果
    */
-  private async doTextCheckRequest(params: { content: string; bizType: string }): Promise<ApiResponse> {
+  private async doTextCheckRequest(params: {
+    content: string;
+    bizType: string;
+  }): Promise<ApiResponse> {
     const { content, bizType } = params;
 
     // 参数验证
@@ -646,7 +702,8 @@ export class ContentChecker {
     }
 
     // 内容长度限制检查
-    if (content.length > 6000) { // 假设6000字符为限制
+    if (content.length > 6000) {
+      // 假设6000字符为限制
       throw new Error("Text content exceeds maximum length limit");
     }
 
@@ -668,7 +725,10 @@ export class ContentChecker {
    * @param params 请求参数
    * @returns 请求结果
    */
-  private async doImageCheckRequest(params: { content: string; bizType: string }): Promise<ApiResponse> {
+  private async doImageCheckRequest(params: {
+    content: string;
+    bizType: string;
+  }): Promise<ApiResponse> {
     const { content, bizType } = params;
 
     // 参数验证
@@ -720,7 +780,9 @@ export class ContentChecker {
       return signature;
     } catch (error) {
       this.logger.error("Failed to generate signature:", error);
-      throw new Error(`Signature generation failed: ${this.getErrorMessage(error)}`);
+      throw new Error(
+        `Signature generation failed: ${this.getErrorMessage(error)}`,
+      );
     }
   }
 }

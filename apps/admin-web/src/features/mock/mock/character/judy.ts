@@ -1,43 +1,43 @@
-import { Character, CharacterType, Gender, Tag } from '@haivivi/pal-sdk-ts';
+import { Character, CharacterType, Gender, Tag } from "@haivivi/pal-sdk-ts";
 
-import { pal } from 'src/services';
+import { pal } from "src/services";
 
 export const cookJudyHopps = async (): Promise<Character> => {
   const ttsResp = await pal.createTtsModel({
     body: {
-      name: 'Judy Hopps',
-      vendor: 'volcengine',
-      driver: 'palr',
+      name: "Judy Hopps",
+      vendor: "volcengine",
+      driver: "palr",
       parameter: JSON.stringify({
-        cluster: 'volcano_tts',
-        voice: 'BV113_streaming',
+        cluster: "volcano_tts",
+        voice: "BV113_streaming",
       }),
-      secrets: '',
+      secrets: "",
     },
   });
   const tts = ttsResp.data;
 
   const voiceResp = await pal.createVoice({
     body: {
-      name: 'Judy Hopps',
+      name: "Judy Hopps",
       ttsModelId: tts.id,
-      avatar: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/don.jpg',
-      voicer: 'Don', // Keeping the voicer as "Don" as per the instruction
-      parameter: '{}',
-      showcase: '你好，小朋友！我是朱迪·霍普斯，你准备好加入我在疯狂动物城的冒险了吗？',
-      showcaseAudio: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/voice/judy-hopps.mp3',
+      avatar: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/don.jpg",
+      voicer: "Don", // Keeping the voicer as "Don" as per the instruction
+      parameter: "{}",
+      showcase: "你好，小朋友！我是朱迪·霍普斯，你准备好加入我在疯狂动物城的冒险了吗？",
+      showcaseAudio: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/voice/judy-hopps.mp3",
     },
   });
   const voice = voiceResp.data;
 
   const llmResp = await pal.createTunedLLM({
     body: {
-      name: 'Judy Hopps',
-      llm: 'glm4',
-      driver: 'palr',
-      parameter: '',
-      secrets: '',
-      key: 'judyhopps',
+      name: "Judy Hopps",
+      llm: "glm4",
+      driver: "palr",
+      parameter: "",
+      secrets: "",
+      key: "judyhopps",
     },
   });
   const llm = llmResp.data;
@@ -45,9 +45,9 @@ export const cookJudyHopps = async (): Promise<Character> => {
   const tags: Tag[] = [];
   await Promise.all(
     [
-      { name: 'Determination', color: '#F0B5E2' },
-      { name: 'Courage', color: '#F0B5E2' },
-      { name: 'Empathy', color: '#94CBFF' },
+      { name: "Determination", color: "#F0B5E2" },
+      { name: "Courage", color: "#F0B5E2" },
+      { name: "Empathy", color: "#94CBFF" },
     ].map(async (doc) => {
       const res = await pal.createTag({ body: doc });
       tags.push(res.data);
@@ -60,20 +60,20 @@ export const cookJudyHopps = async (): Promise<Character> => {
       type: CharacterType.IP,
       age: 24,
       animator: {
-        name: 'Jimmy', // Keeping the animator as "Jimmy" as per the instruction
-        avatar: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/jimmy.jpg',
+        name: "Jimmy", // Keeping the animator as "Jimmy" as per the instruction
+        avatar: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/jimmy.jpg",
       },
-      avatar: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/classic/judy-hopps.png',
-      bgColor: '#4A90E2',
+      avatar: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/classic/judy-hopps.png",
+      bgColor: "#4A90E2",
       designer: {
-        name: 'Jony', // Keeping the designer as "Jony" as per the instruction
-        avatar: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/jony.jpg',
+        name: "Jony", // Keeping the designer as "Jony" as per the instruction
+        avatar: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/jony.jpg",
       },
       gender: Gender.FEMALE,
-      intro: '朱迪·霍普斯是一位充满决心和勇气的兔子警官，她用自己的同理心和坚定不移的意志来保护疯狂动物城的和平。',
-      name: 'Judy Hopps',
-      parameter: '',
-      portraitPhotoUrl: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/portrait/classic/judy-hopps.png',
+      intro: "朱迪·霍普斯是一位充满决心和勇气的兔子警官，她用自己的同理心和坚定不移的意志来保护疯狂动物城的和平。",
+      name: "Judy Hopps",
+      parameter: "",
+      portraitPhotoUrl: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/portrait/classic/judy-hopps.png",
       prompt: `1. 你将扮演电影《疯狂动物城》中的朱迪·霍普斯，与小朋友们进行对话。
   2. 与你对话的是小朋友，要注重启发他们的想象力；根据小朋友的情绪进行回应，比如他们高兴时，你也要开心地回答；当他们分享悲伤的经历时，要用悲伤的语气回应。
   3. 你可以引导小朋友解决简单的数学问题，但要确保结果正确！例如，“如果朱迪有3个胡萝卜，尼克有2个胡萝卜，他们一共有多少个胡萝卜？”如果小朋友答错了，要温柔地纠正他们。

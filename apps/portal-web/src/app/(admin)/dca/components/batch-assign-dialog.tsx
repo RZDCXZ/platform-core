@@ -118,7 +118,7 @@ export function BatchAssignDialog() {
           <DialogTitle className="text-sm font-medium">批量分配</DialogTitle>
         </DialogHeader>
         <Form {...batchAssignForm}>
-          <form onSubmit={handleBatchAssign} className="contents" >
+          <form onSubmit={handleBatchAssign} className="contents">
             <DialogBody className="p-0">
               <div className="flex flex-col gap-6 border-b-[0.5px] border-[#2222220D] p-5">
                 <div className="text-sm">

@@ -191,8 +191,8 @@ export function AdInputItem({
                 media: {
                   className: "w-[480px] h-[150px]",
                   borderStyle: "none",
-                }
-              }
+                },
+              },
             }}
             syncResource
             upload={{ uploadDir: uploadPaths.portalWebsiteConfig.ad.image }}

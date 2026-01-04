@@ -1,10 +1,10 @@
-import { Button, Descriptions, Form, Input, Modal, Typography } from 'antd';
-import { useState } from 'react';
-import { styled } from 'styled-components';
+import { Button, Descriptions, Form, Input, Modal, Typography } from "antd";
+import { useState } from "react";
+import { styled } from "styled-components";
 
-import { deviceApiErrorMap } from 'src/features/pms-device';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, passPmsApiErrors, pms } from 'src/services';
+import { deviceApiErrorMap } from "src/features/pms-device";
+import { useApi } from "src/lib/react-api";
+import { ApiError, passPmsApiErrors, pms } from "src/services";
 
 type UpdateDeviceProvistionModalProps = {
   onClose: () => void;
@@ -45,10 +45,10 @@ export const UpdateDeviceProvistionModal = ({ onClose, onFinish, title }: Update
 
   const onFailure = (error: ApiError) => {
     const ne = passPmsApiErrors(error, deviceApiErrorMap);
-    let errorMessage = '';
+    let errorMessage = "";
 
     if (ne.keys) {
-      errorMessage = ne.keys.map((key) => ne.message[key]).join(';');
+      errorMessage = ne.keys.map((key) => ne.message[key]).join(";");
     } else {
       errorMessage = ne.message as string;
     }
@@ -98,7 +98,7 @@ export const UpdateDeviceProvistionModal = ({ onClose, onFinish, title }: Update
             rules={[
               {
                 required: true,
-                message: '请输入批量生成记录 ID',
+                message: "请输入批量生成记录 ID",
               },
             ]}
           >
@@ -109,7 +109,7 @@ export const UpdateDeviceProvistionModal = ({ onClose, onFinish, title }: Update
             rules={[
               {
                 required: true,
-                message: '请输入IMEI',
+                message: "请输入IMEI",
               },
             ]}
           >
@@ -137,14 +137,14 @@ export const UpdateDeviceProvistionModal = ({ onClose, onFinish, title }: Update
                   </Typography.Paragraph>
                 </Descriptions.Item>
                 <Descriptions.Item label="入网许可号">
-                  <Typography.Paragraph copyable={{ text: queryState.result.miitLicenses.join(', ') }}>
-                    {queryState.result.miitLicenses.join(', ')}
+                  <Typography.Paragraph copyable={{ text: queryState.result.miitLicenses.join(", ") }}>
+                    {queryState.result.miitLicenses.join(", ")}
                   </Typography.Paragraph>
                 </Descriptions.Item>
               </>
             ) : (
               <Descriptions.Item>
-                <span style={{ color: '#D51E1E' }}>{queryState.error}</span>
+                <span style={{ color: "#D51E1E" }}>{queryState.error}</span>
               </Descriptions.Item>
             )}
           </Descriptions>

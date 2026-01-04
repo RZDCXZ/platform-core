@@ -1,12 +1,12 @@
-import { Button, Form, Input, message, Space, Spin } from 'antd';
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { styled } from 'styled-components';
+import { Button, Form, Input, message, Space, Spin } from "antd";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { styled } from "styled-components";
 
-import { LanguageSelector } from 'src/features/push/common';
-import { ProjectSelect } from 'src/features/push/project';
-import { apiErrorMap, createRecipient, getRecipient, Recipient, updateRecipient } from 'src/features/push/recipient';
-import { ApiError, passPushApiErrors } from 'src/services';
+import { LanguageSelector } from "src/features/push/common";
+import { ProjectSelect } from "src/features/push/project";
+import { apiErrorMap, createRecipient, getRecipient, Recipient, updateRecipient } from "src/features/push/recipient";
+import { ApiError, passPushApiErrors } from "src/services";
 
 const RecipientEditor: React.FC = () => {
   const navigate = useNavigate();
@@ -15,7 +15,7 @@ const RecipientEditor: React.FC = () => {
   const [data, setData] = useState<Recipient>();
 
   const [loading, setLoading] = useState<boolean>(false);
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
 
   const getRecipientDetail = async () => {
     setLoading(true);
@@ -27,19 +27,19 @@ const RecipientEditor: React.FC = () => {
     isEdit && getRecipientDetail();
   }, []);
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
 
     if (isEdit) {
       navigate(`/push/recipients/${params.id}/info`, { replace: true });
     } else {
-      navigate('/push/recipients', { replace: true });
+      navigate("/push/recipients", { replace: true });
     }
   };
   const onFailure = (err: ApiError) => {
     const ne = passPushApiErrors(err, apiErrorMap);
     if (ne.keys) {
       ne.keys.forEach((key) =>
-        form.setFields([{ name: key.includes('.') ? key.split('.') : key, errors: [ne.message[key]] }])
+        form.setFields([{ name: key.includes(".") ? key.split(".") : key, errors: [ne.message[key]] }])
       );
     } else {
       message.error(ne.message as string);
@@ -50,7 +50,7 @@ const RecipientEditor: React.FC = () => {
       ...values,
     };
     if (isEdit) {
-      if (processedValues.email === '') {
+      if (processedValues.email === "") {
         processedValues.email = null;
       }
       try {
@@ -83,7 +83,7 @@ const RecipientEditor: React.FC = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑收件人' : '创建收件人'}</div>
+        <div className="title">{isEdit ? "编辑收件人" : "创建收件人"}</div>
       </Header>
       <Body>
         <Form
@@ -95,10 +95,10 @@ const RecipientEditor: React.FC = () => {
           onFinish={handleFinished}
           initialValues={initialValue}
         >
-          <Form.Item label="所属项目" name="projectId" rules={[{ required: true, message: '请选择所属项目' }]}>
+          <Form.Item label="所属项目" name="projectId" rules={[{ required: true, message: "请选择所属项目" }]}>
             <ProjectSelect placeholder="请选择" allowClear />
           </Form.Item>
-          <Form.Item label="用户 ID" name="userId" rules={[{ required: true, message: '请输入用户 ID' }]}>
+          <Form.Item label="用户 ID" name="userId" rules={[{ required: true, message: "请输入用户 ID" }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item
@@ -112,7 +112,7 @@ const RecipientEditor: React.FC = () => {
                   }
                   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                   if (!emailPattern.test(value)) {
-                    return Promise.reject('请输入有效的邮箱地址');
+                    return Promise.reject("请输入有效的邮箱地址");
                   }
                   return Promise.resolve();
                 },
@@ -141,7 +141,7 @@ const RecipientEditor: React.FC = () => {
                   if (isEdit) {
                     navigate(`/push/recipients/${params.id}/info`, { replace: true });
                   } else {
-                    navigate('/push/recipients', { replace: true });
+                    navigate("/push/recipients", { replace: true });
                   }
                 }}
               >

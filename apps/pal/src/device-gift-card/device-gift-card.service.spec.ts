@@ -622,9 +622,7 @@ describe("DeviceGiftCardService", () => {
     });
 
     it("should return null for invalid searchCriteria during restore", async () => {
-      const restored = await deviceGiftCardService.restoreByIdOrCode(
-        "invalid",
-      );
+      const restored = await deviceGiftCardService.restoreByIdOrCode("invalid");
       expect(restored).toBeNull();
     });
   });

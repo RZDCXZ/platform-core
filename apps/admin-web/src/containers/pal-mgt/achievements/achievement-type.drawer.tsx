@@ -1,8 +1,8 @@
-import { AchievementType } from '@haivivi/pal-sdk-ts';
-import { Button, Drawer, Flex, Form, Input, InputNumber, message, Popconfirm } from 'antd';
+import { AchievementType } from "@haivivi/pal-sdk-ts";
+import { Button, Drawer, Flex, Form, Input, InputNumber, message, Popconfirm } from "antd";
 
-import { useApi } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import { useApi } from "src/lib/react-api";
+import { pal } from "src/services";
 
 interface DrawerProps {
   handleClose: () => void;
@@ -15,7 +15,7 @@ const AchievementTypeDrawer = (props: DrawerProps) => {
   const [updateState, updateAchievementType] = useApi(pal.updateAchievementType);
   const [deleteState, deleteAchievementType] = useApi(pal.deleteAchievementType, {
     onSuccess: () => {
-      message.success('删除成功');
+      message.success("删除成功");
       props.handleClose();
       props.onRefresh();
     },
@@ -65,7 +65,7 @@ const AchievementTypeDrawer = (props: DrawerProps) => {
   return (
     <Drawer
       open
-      title={isAddNew ? '新建分类' : '编辑分类'}
+      title={isAddNew ? "新建分类" : "编辑分类"}
       width={600}
       closeIcon={false}
       placement="right"
@@ -105,7 +105,7 @@ const AchievementTypeDrawer = (props: DrawerProps) => {
         autoComplete="off"
         disabled={loading}
       >
-        <Form.Item label="成就分类" name="name" rules={[{ required: true, message: '请填写' }]}>
+        <Form.Item label="成就分类" name="name" rules={[{ required: true, message: "请填写" }]}>
           <Input placeholder="请填写" />
         </Form.Item>
         <Form.Item label="展示顺序" name="displayOrder">

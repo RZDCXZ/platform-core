@@ -1,8 +1,8 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { CreatePlanDto, PlanChannel, PlanChannelItem, PlanPeriod, PlanType } from '@haivivi/pal-sdk-ts';
-import { random, range } from 'lodash';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { CreatePlanDto, PlanChannel, PlanChannelItem, PlanPeriod, PlanType } from "@haivivi/pal-sdk-ts";
+import { random, range } from "lodash";
 
-import { pal } from 'src/services';
+import { pal } from "src/services";
 
 const cookChannels = (): PlanChannelItem[] => {
   const channels = Object.values(PlanChannel).filter((c) => c !== PlanChannel.DEVICE_FIRST_BIND);

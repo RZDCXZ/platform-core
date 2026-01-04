@@ -1,24 +1,24 @@
-import { Form, Input, message } from 'antd';
+import { Form, Input, message } from "antd";
 
-import { MarkdownEditor } from 'src/components/markdown-editor/editor';
-import { CommonUploader } from 'src/components/uploader/common-uploader';
+import { MarkdownEditor } from "src/components/markdown-editor/editor";
+import { CommonUploader } from "src/components/uploader/common-uploader";
 
 const EmailForm: React.FC = ({ parentField }: any) => {
   return (
     <>
-      <Form.Item label="邮件标题" name={[parentField, 'title']} rules={[{ required: true, message: '请输入邮件标题' }]}>
+      <Form.Item label="邮件标题" name={[parentField, "title"]} rules={[{ required: true, message: "请输入邮件标题" }]}>
         <Input placeholder="请输入" allowClear />
       </Form.Item>
       <Form.Item
         label="邮件内容"
-        name={[parentField, 'content']}
-        rules={[{ required: true, message: '请输入邮件内容' }]}
+        name={[parentField, "content"]}
+        rules={[{ required: true, message: "请输入邮件内容" }]}
       >
         <MarkdownEditor placeholder="请输入内容" />
       </Form.Item>
       <Form.Item
         label="附件"
-        name={[parentField, 'attachments']}
+        name={[parentField, "attachments"]}
         rules={[
           {
             validator: (_, value) => {
@@ -28,7 +28,7 @@ const EmailForm: React.FC = ({ parentField }: any) => {
 
               // 检查文件数量限制
               if (value.length > 10) {
-                return Promise.reject(new Error('附件最多10个'));
+                return Promise.reject(new Error("附件最多10个"));
               }
 
               // 计算总文件大小
@@ -39,7 +39,7 @@ const EmailForm: React.FC = ({ parentField }: any) => {
 
               const totalSizeMB = totalSize / (1024 * 1024);
               if (totalSizeMB > 15) {
-                return Promise.reject(new Error('附件总大小不能超过15MB'));
+                return Promise.reject(new Error("附件总大小不能超过15MB"));
               }
 
               return Promise.resolve();
@@ -48,7 +48,7 @@ const EmailForm: React.FC = ({ parentField }: any) => {
         ]}
       >
         <CommonUploader
-          name={['channelConfig', parentField, 'attachments']}
+          name={["channelConfig", parentField, "attachments"]}
           fileType="file"
           maxFiles={10}
           maxSize={10}
@@ -74,13 +74,13 @@ const EmailForm: React.FC = ({ parentField }: any) => {
           }}
         />
       </Form.Item>
-      <Form.Item label="发件人名称" name={[parentField, 'fromName']}>
+      <Form.Item label="发件人名称" name={[parentField, "fromName"]}>
         <Input placeholder="如：张三" allowClear />
       </Form.Item>
       <Form.Item
         label="回复地址"
-        name={[parentField, 'replyTo']}
-        rules={[{ type: 'email', message: '请输入有效的邮箱地址' }]}
+        name={[parentField, "replyTo"]}
+        rules={[{ type: "email", message: "请输入有效的邮箱地址" }]}
       >
         <Input placeholder="如：reply@example.com" allowClear />
       </Form.Item>

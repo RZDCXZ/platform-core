@@ -222,7 +222,7 @@ describe("Podcast (e2e)", () => {
     const virtualDevice = virtualDeviceResp.data;
     const playPodcastResp = await request(app.getHttpServer())
       .post(`/virtual-devices/${virtualDevice.id}/@changeChatType`)
-      .send({ id: podcast.id, chatMode: VirtualDeviceChatMode.PODCAST, })
+      .send({ id: podcast.id, chatMode: VirtualDeviceChatMode.PODCAST })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")

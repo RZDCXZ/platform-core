@@ -1,19 +1,19 @@
-import { ListDeviceLogsRequest } from '@haivivi/pal-sdk-ts';
-import { FormInstance } from 'antd';
-import dayjs from 'dayjs';
-import { isArray, isString } from 'lodash';
-import { useRef } from 'react';
+import { ListDeviceLogsRequest } from "@haivivi/pal-sdk-ts";
+import { FormInstance } from "antd";
+import dayjs from "dayjs";
+import { isArray, isString } from "lodash";
+import { useRef } from "react";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { AudioPlayerModal } from 'src/components/audio-player-modal';
-import { DeviceLogModeration, useDeviceLogList } from 'src/features/device-log';
-import { useSearch } from 'src/hook/search';
-import { hasKeysWithValues } from 'src/lib/lang/object';
-import { useSlice } from 'src/lib/react-slice';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { AudioPlayerModal } from "src/components/audio-player-modal";
+import { DeviceLogModeration, useDeviceLogList } from "src/features/device-log";
+import { useSearch } from "src/hook/search";
+import { hasKeysWithValues } from "src/lib/lang/object";
+import { useSlice } from "src/lib/react-slice";
 
-import { getDeviceLogColumns } from './device-log.column';
-import { deviceLogSearchItems } from './device-log.search';
+import { getDeviceLogColumns } from "./device-log.column";
+import { deviceLogSearchItems } from "./device-log.search";
 
 type SearchValues = {
   createAt?: any;
@@ -29,8 +29,8 @@ const defaultQuery: SearchValues = { _limit: 10, _offset: 0, _sort: ListDeviceLo
 const toQuery = (values: SearchValues): ListDeviceLogsRequest => {
   const { createAt, types, moderation, ...rest } = values;
   if (createAt && isArray(createAt) && createAt[0] && createAt[1]) {
-    rest.createAt_gt = dayjs(createAt[0].toISOString()).startOf('minute').toISOString();
-    rest.createAt_lt = dayjs(createAt[1].toISOString()).endOf('minute').toISOString();
+    rest.createAt_gt = dayjs(createAt[0].toISOString()).startOf("minute").toISOString();
+    rest.createAt_lt = dayjs(createAt[1].toISOString()).endOf("minute").toISOString();
   } else if (createAt === null) {
     rest.createAt_gt = undefined;
     rest.createAt_lt = undefined;
@@ -44,22 +44,22 @@ const toQuery = (values: SearchValues): ListDeviceLogsRequest => {
   switch (moderation) {
     case DeviceLogModeration.NOT_EXIST:
       rest.moderation_exists = false;
-      rest['moderation.flagged'] = undefined;
+      rest["moderation.flagged"] = undefined;
       break;
 
     case DeviceLogModeration.YES:
-      rest['moderation.flagged'] = true;
+      rest["moderation.flagged"] = true;
       rest.moderation_exists = true;
       break;
 
     case DeviceLogModeration.NO:
-      rest['moderation.flagged'] = false;
+      rest["moderation.flagged"] = false;
       rest.moderation_exists = true;
       break;
 
     default:
       rest.moderation_exists = undefined;
-      rest['moderation.flagged'] = undefined;
+      rest["moderation.flagged"] = undefined;
       break;
   }
 
@@ -93,7 +93,7 @@ const DeviceLogListPage: React.FC = () => {
   const [{ audioPlayerVisible, audio }, dispatch] = useSlice(reducers, initState);
   const searchFormRef = useRef<FormInstance>(null);
 
-  const handleSearch: SearchFormProps['onSearch'] = (values: SearchValues) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values: SearchValues) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -130,14 +130,14 @@ const DeviceLogListPage: React.FC = () => {
         loading={listDeviceLogsState.loading}
         formRef={searchFormRef}
         searchDefaultExpand={hasKeysWithValues(search, [
-          'source',
-          'userIds',
-          'virtualDeviceIds',
-          'gearIds',
-          'characterIds',
-          'achievementIds',
-          'achievementTypeIds',
-          'achievementProgressIds',
+          "source",
+          "userIds",
+          "virtualDeviceIds",
+          "gearIds",
+          "characterIds",
+          "achievementIds",
+          "achievementTypeIds",
+          "achievementProgressIds",
         ])}
       />
       <AdTable

@@ -215,7 +215,10 @@ describe("ProjectService", () => {
       // 测试 owner2 能看到自己的两个项目
       projects = await service.list({ relatedUserId: owner2 });
       expect(projects).toHaveLength(2);
-      expect(projects.map(p => p.key).sort()).toEqual(["project2", "project3"]);
+      expect(projects.map((p) => p.key).sort()).toEqual([
+        "project2",
+        "project3",
+      ]);
 
       // 测试 collaborator 能看到作为协作者的项目
       projects = await service.list({ relatedUserId: collaborator });

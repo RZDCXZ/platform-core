@@ -1,21 +1,21 @@
-import { CreateResellerDto, ListResellerRequest, StockTxn } from '@haivivi/pms-sdk-ts';
-import { AxiosError } from 'axios';
-import dayjs from 'dayjs';
-import { isArray } from 'lodash';
+import { CreateResellerDto, ListResellerRequest, StockTxn } from "@haivivi/pms-sdk-ts";
+import { AxiosError } from "axios";
+import dayjs from "dayjs";
+import { isArray } from "lodash";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { ImportModal } from 'src/components/xlsx-import-modal';
-import { resellerApiErrorMap, useResellerList } from 'src/features/reseller';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
-import { ApiError, passPmsApiErrors, pms } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { ImportModal } from "src/components/xlsx-import-modal";
+import { resellerApiErrorMap, useResellerList } from "src/features/reseller";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
+import { ApiError, passPmsApiErrors, pms } from "src/services";
 
-import ResellerAddDrawer from './reseller-add.drawer';
-import { exportColumns, getResellerColumns, importColumns } from './reseller.column';
-import ResellerDrawer from './reseller.drawer';
-import { resellerSearchFormItem } from './reseller.search';
+import ResellerAddDrawer from "./reseller-add.drawer";
+import { exportColumns, getResellerColumns, importColumns } from "./reseller.column";
+import ResellerDrawer from "./reseller.drawer";
+import { resellerSearchFormItem } from "./reseller.search";
 
 type SearchValues = ListResellerRequest;
 
@@ -72,8 +72,8 @@ const defaultQuery: ListResellerRequest = { _limit: 10, _offset: 0, _sort: ListR
 const toQuery = (props: SearchValues): ListResellerRequest => {
   const { lastOutboundAt, ...rest } = props;
   if (lastOutboundAt && isArray(lastOutboundAt) && lastOutboundAt[0] && lastOutboundAt[1]) {
-    rest.lastOutboundAt_gt = dayjs(lastOutboundAt[0].toISOString()).startOf('minute').toISOString();
-    rest.lastOutboundAt_lt = dayjs(lastOutboundAt[1].toISOString()).endOf('minute').toISOString();
+    rest.lastOutboundAt_gt = dayjs(lastOutboundAt[0].toISOString()).startOf("minute").toISOString();
+    rest.lastOutboundAt_lt = dayjs(lastOutboundAt[1].toISOString()).endOf("minute").toISOString();
   } else if (lastOutboundAt === null) {
     rest.lastOutboundAt_gt = undefined;
     rest.lastOutboundAt_lt = undefined;
@@ -90,7 +90,7 @@ const ResellerListPage: React.FC = () => {
     initState
   );
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -127,7 +127,7 @@ const ResellerListPage: React.FC = () => {
         columns={columns}
         title="经销商管理"
         loading={listResellersState.loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={listResellersState.result}
         onAddNew={dispatch.openAddNewDrawer}
         onChange={handleSearch}
@@ -145,7 +145,7 @@ const ResellerListPage: React.FC = () => {
           api={pms.listReseller}
           args={listResellersState.request}
           columns={exportColumns}
-          filename={`BubblePal经销商列表-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePal经销商列表-${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal经销商导出"
           total={listResellersState.total}

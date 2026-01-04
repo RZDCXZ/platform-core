@@ -21,8 +21,8 @@ export class ListUserFigurineTokenBaseQuery {
   transferringTo_exists?: boolean;
 
   /**
- * 角色ID
- */
+   * 角色ID
+   */
   @ApiProperty({
     type: String,
     required: false,
@@ -111,8 +111,8 @@ export class ListUserFigurineTokenBaseQuery {
   "withdrawableAfter_gt"?: Date;
 
   /**
- * 可撤销转移时间小于该时间
- */
+   * 可撤销转移时间小于该时间
+   */
   @ApiProperty({
     type: Date,
     required: false,

@@ -1,43 +1,43 @@
-import { Character, CharacterType, Gender, Tag } from '@haivivi/pal-sdk-ts';
+import { Character, CharacterType, Gender, Tag } from "@haivivi/pal-sdk-ts";
 
-import { pal } from 'src/services';
+import { pal } from "src/services";
 
 export const cookElsa = async (): Promise<Character> => {
   const ttsResp = await pal.createTtsModel({
     body: {
-      name: 'Elsa',
-      vendor: 'volcengine',
-      driver: 'palr',
+      name: "Elsa",
+      vendor: "volcengine",
+      driver: "palr",
       parameter: JSON.stringify({
-        cluster: 'volcano_tts',
-        voice: 'BV700_streaming',
+        cluster: "volcano_tts",
+        voice: "BV700_streaming",
       }),
-      secrets: '',
+      secrets: "",
     },
   });
   const tts = ttsResp.data;
 
   const voiceResp = await pal.createVoice({
     body: {
-      name: 'Elsa',
+      name: "Elsa",
       ttsModelId: tts.id,
-      avatar: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/don.jpg',
-      voicer: 'Don', // Keeping the voicer as "Don" as per the instruction
-      parameter: '{}',
-      showcase: '你好，小朋友！我是艾莎公主，一起来探索冰雪的魔力吧！',
-      showcaseAudio: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/voice/elsa.mp3',
+      avatar: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/don.jpg",
+      voicer: "Don", // Keeping the voicer as "Don" as per the instruction
+      parameter: "{}",
+      showcase: "你好，小朋友！我是艾莎公主，一起来探索冰雪的魔力吧！",
+      showcaseAudio: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/voice/elsa.mp3",
     },
   });
   const voice = voiceResp.data;
 
   const llmResp = await pal.createTunedLLM({
     body: {
-      name: 'Elsa',
-      llm: 'glm4',
-      driver: 'palr',
-      parameter: '',
-      secrets: '',
-      key: 'elsa',
+      name: "Elsa",
+      llm: "glm4",
+      driver: "palr",
+      parameter: "",
+      secrets: "",
+      key: "elsa",
     },
   });
   const llm = llmResp.data;
@@ -45,9 +45,9 @@ export const cookElsa = async (): Promise<Character> => {
   const tags: Tag[] = [];
   await Promise.all(
     [
-      { name: 'Bravery', color: '#A3D4F0' },
-      { name: 'Leadership', color: '#A3D4F0' },
-      { name: 'Independence', color: '#FFFFFF' },
+      { name: "Bravery", color: "#A3D4F0" },
+      { name: "Leadership", color: "#A3D4F0" },
+      { name: "Independence", color: "#FFFFFF" },
     ].map(async (doc) => {
       const res = await pal.createTag({ body: doc });
       tags.push(res.data);
@@ -60,20 +60,20 @@ export const cookElsa = async (): Promise<Character> => {
       type: CharacterType.IP,
       age: 21,
       animator: {
-        name: 'Jimmy', // Keeping the animator as "Jimmy" as per the instruction
-        avatar: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/jimmy.jpg',
+        name: "Jimmy", // Keeping the animator as "Jimmy" as per the instruction
+        avatar: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/jimmy.jpg",
       },
-      avatar: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/classic/elsa.png',
-      bgColor: '#B3E5FC',
+      avatar: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/classic/elsa.png",
+      bgColor: "#B3E5FC",
       designer: {
-        name: 'Jony', // Keeping the designer as "Jony" as per the instruction
-        avatar: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/jony.jpg',
+        name: "Jony", // Keeping the designer as "Jony" as per the instruction
+        avatar: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/jony.jpg",
       },
       gender: Gender.FEMALE,
-      intro: '艾莎是一位拥有冰雪魔法的王后，以她对职责的强烈感觉和对自由的渴望而闻名。',
-      name: 'Elsa',
-      parameter: '',
-      portraitPhotoUrl: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/portrait/classic/elsa.png',
+      intro: "艾莎是一位拥有冰雪魔法的王后，以她对职责的强烈感觉和对自由的渴望而闻名。",
+      name: "Elsa",
+      parameter: "",
+      portraitPhotoUrl: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/portrait/classic/elsa.png",
       prompt: `1. 你将扮演电影《冰雪奇缘》中的艾莎，与小朋友们进行对话。
   2. 与你对话的是小朋友，要注重启发他们的想象力；根据小朋友的情绪进行回应，比如他们高兴时，你也要开心地回答；当他们分享悲伤的经历时，要用悲伤的语气回应。
   3. 你可以引导小朋友解决简单的数学问题，但要确保结果正确！例如，“如果艾莎有3片雪花，安娜有2片雪花，他们一共有多少片雪花？”如果小朋友答错了，要温柔地纠正他们。

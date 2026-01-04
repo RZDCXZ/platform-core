@@ -7,7 +7,11 @@ import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
 import { Album, AlbumSchema, AlbumService } from "src/album";
-import { AudioTrack, AudioTrackSchema, AudioTrackService } from "src/audio-track";
+import {
+  AudioTrack,
+  AudioTrackSchema,
+  AudioTrackService,
+} from "src/audio-track";
 import {
   Character,
   CharacterSchema,
@@ -185,7 +189,10 @@ describe("AccessPolicyService", () => {
       Playlist.name,
       PlaylistSchema,
     );
-    audioTrackModel = mongoConnection.model<AudioTrack>(AudioTrack.name, AudioTrackSchema);
+    audioTrackModel = mongoConnection.model<AudioTrack>(
+      AudioTrack.name,
+      AudioTrackSchema,
+    );
     AlbumModule = mongoConnection.model<Album>(Album.name, AlbumSchema);
 
     const module: TestingModule = await Test.createTestingModule({
@@ -810,7 +817,9 @@ describe("AccessPolicyService", () => {
         resources: [`${ResourceType.CHARACTER}:`],
       });
       expect(result).toHaveLength(2);
-      expect(result.every(ap => ap.resourceType === ResourceType.CHARACTER)).toBe(true);
+      expect(
+        result.every((ap) => ap.resourceType === ResourceType.CHARACTER),
+      ).toBe(true);
     });
 
     it("should list accessPolicy with [:resourceId] resources", async () => {
@@ -860,7 +869,7 @@ describe("AccessPolicyService", () => {
         resources: [`:${character1.id}`],
       });
       expect(result).toHaveLength(2);
-      expect(result.every(ap => ap.resource === character1.id)).toBe(true);
+      expect(result.every((ap) => ap.resource === character1.id)).toBe(true);
     });
 
     it("should list accessPolicy with multiple resources", async () => {
@@ -987,11 +996,14 @@ describe("AccessPolicyService", () => {
       // 但是看起来过滤器没有正确应用AND逻辑，而是应用了OR逻辑
       // 让我们检查实际返回的数量并调整预期
       expect(result).toHaveLength(2);
-      expect(result.filter(ap =>
-        ap.scopeLevel === ScopeLevel.USER_SCOPE &&
-        ap.scope === "key1" &&
-        ap.resourceType === ResourceType.CHARACTER
-      )).toHaveLength(2);
+      expect(
+        result.filter(
+          (ap) =>
+            ap.scopeLevel === ScopeLevel.USER_SCOPE &&
+            ap.scope === "key1" &&
+            ap.resourceType === ResourceType.CHARACTER,
+        ),
+      ).toHaveLength(2);
     });
 
     it("should list accessPolicy with complex scopes and resources filters", async () => {
@@ -1046,14 +1058,8 @@ describe("AccessPolicyService", () => {
 
       // 测试复杂的 scopes 和 resources 组合
       const result = await accessPolicyService.list({
-        scopes: [
-          `${ScopeLevel.USER_SCOPE}:`,
-          `${ScopeLevel.USER}:${userId}`,
-        ],
-        resources: [
-          `:${character1.id}`,
-          `${ResourceType.VOICE}:`,
-        ],
+        scopes: [`${ScopeLevel.USER_SCOPE}:`, `${ScopeLevel.USER}:${userId}`],
+        resources: [`:${character1.id}`, `${ResourceType.VOICE}:`],
       });
 
       // 应该返回满足以下条件的策略：

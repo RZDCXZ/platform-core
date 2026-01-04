@@ -1,7 +1,7 @@
-import { Select } from 'antd';
-import { SelectProps } from 'antd/lib';
+import { Select } from "antd";
+import { SelectProps } from "antd/lib";
 
-import { feedbackTypeUiList } from './crud';
+import { feedbackTypeUiList } from "./crud";
 
 /**
  * 反馈类别选择

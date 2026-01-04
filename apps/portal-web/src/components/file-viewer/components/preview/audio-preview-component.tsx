@@ -27,7 +27,7 @@ export const AudioPreviewComponent: React.FC<AudioPreviewComponentProps> = ({
   className,
   name: _name,
   onError,
-  options = {}
+  options = {},
 }) => {
   const [audioUrl, setAudioUrl] = useState<string>("");
 
@@ -64,9 +64,9 @@ export const AudioPreviewComponent: React.FC<AudioPreviewComponentProps> = ({
       "current-time",
       "mute",
       "volume",
-      "settings"
+      "settings",
     ],
-    ...options
+    ...options,
   };
 
   if (!audioUrl) {

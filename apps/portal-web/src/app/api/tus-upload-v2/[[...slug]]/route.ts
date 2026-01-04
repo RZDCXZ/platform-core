@@ -130,11 +130,7 @@ async function handleTusUploadMigration(
   if (dir || originalName) {
     // 构建目标路径
     const targetFileName = generateUniqueFileName(originalName);
-    const targetKey = buildObjectPath(
-      settings.oss.prefix,
-      dir,
-      targetFileName
-    );
+    const targetKey = buildObjectPath(settings.oss.prefix, dir, targetFileName);
     // 删除临时文件 *.info
     try {
       await deleteObject(originalUrl + ".info");
@@ -185,7 +181,9 @@ async function handleUploadFinish(
 
     // 构建响应数据
     const responseData: Record<string, unknown> = {
-      name: upload.metadata?.filename ? decodeURIComponent(upload.metadata.filename) : "",
+      name: upload.metadata?.filename
+        ? decodeURIComponent(upload.metadata.filename)
+        : "",
       url: migrationResult.finalUrl,
     };
 

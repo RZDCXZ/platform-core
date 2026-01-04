@@ -140,7 +140,7 @@ export const useVoiceColumns = () => {
               enableResourcePicker: true,
               resourcePickerConfig: {
                 allowedTypes: ["image", "gif"],
-                presetLabelKeys: [PresetLabelKey.AUTHOR_AVATAR]
+                presetLabelKeys: [PresetLabelKey.AUTHOR_AVATAR],
               },
               syncResource: true,
             }}
@@ -244,7 +244,7 @@ export const useVoiceColumns = () => {
               enableResourcePicker: true,
               resourcePickerConfig: {
                 allowedTypes: ["audio"],
-                presetLabelKeys: [PresetLabelKey.ORIGINAL_VOICE]
+                presetLabelKeys: [PresetLabelKey.ORIGINAL_VOICE],
               },
               syncResource: true,
             }}
@@ -331,7 +331,7 @@ export const useVoiceColumns = () => {
               enableResourcePicker: true,
               resourcePickerConfig: {
                 allowedTypes: ["audio"],
-                presetLabelKeys: [PresetLabelKey.VOICE_SHOWCASE_AUDIO]
+                presetLabelKeys: [PresetLabelKey.VOICE_SHOWCASE_AUDIO],
               },
               syncResource: true,
             }}

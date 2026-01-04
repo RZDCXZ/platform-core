@@ -1,9 +1,9 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { HourlyAggregationType } from '@haivivi/pal-sdk-ts';
-import { range } from 'lodash';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { HourlyAggregationType } from "@haivivi/pal-sdk-ts";
+import { range } from "lodash";
 
-import { PAL_USER_SCOPES } from 'src/config';
-import { pal, pms } from 'src/services';
+import { PAL_USER_SCOPES } from "src/config";
+import { pal, pms } from "src/services";
 
 export const cookHourlyCharAgg = async (count: number = 30) => {
   const characters = await pal.listCharacters({});
@@ -24,7 +24,7 @@ export const cookHourlyCharAgg = async (count: number = 30) => {
       aiOutputWordsTotal: faker.number.int({ min: 10, max: 1000 }),
       conversationCount: faker.number.int({ min: 1, max: 10 }),
       humanInputWordsTotal: faker.number.int({ min: 10, max: 1000 }),
-      userScope: faker.helpers.arrayElement(PAL_USER_SCOPES.split(',')),
+      userScope: faker.helpers.arrayElement(PAL_USER_SCOPES.split(",")),
       series: faker.helpers.arrayElement(seriesNoList),
     };
   });
@@ -38,7 +38,7 @@ export const cookHourlyCharAgg = async (count: number = 30) => {
       endTime: endTime.toISOString(),
       type: HourlyAggregationType.GEAR_ACTIVE,
       activeDevicesCount: faker.number.int({ min: 1, max: 5 }),
-      userScope: faker.helpers.arrayElement(PAL_USER_SCOPES.split(',')),
+      userScope: faker.helpers.arrayElement(PAL_USER_SCOPES.split(",")),
       series: faker.helpers.arrayElement(seriesNoList),
     };
   });

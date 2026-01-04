@@ -1,3 +1,1 @@
-export {
-  listResourcesWithPolicy
-} from "./policy";
+export { listResourcesWithPolicy } from "./policy";

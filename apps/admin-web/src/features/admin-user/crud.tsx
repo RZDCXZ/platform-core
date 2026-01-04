@@ -1,7 +1,7 @@
-import { ListUsersRequest } from '@haivivi/auth-sdk-ts';
+import { ListUsersRequest } from "@haivivi/auth-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { auth, listUsersByIds } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { auth, listUsersByIds } from "src/services";
 
 type UseUserListOptions = {
   withExtra?: boolean;

@@ -160,27 +160,27 @@ export const useDeviceSeriesColumns = () => {
 
     ...(canDelete
       ? [
-        columnHelper.display({
-          id: "actions",
-          header: "操作",
-          meta: {
-            fixed: "right",
-          },
-          cell: ({ row }) => {
-            const actions: TableAction<DeviceSeries>[] = [
-              {
-                type: "button",
-                label: "删除",
-                icon: Trash2,
-                permissions: [permissions.dcpam.deviceSeries.delete],
-                handler: handleDelete,
-                className: "text-error/70! hover:bg-error/5!",
-              },
-            ];
-            return <TableActions actions={actions} data={row.original} />;
-          },
-        }),
-      ]
+          columnHelper.display({
+            id: "actions",
+            header: "操作",
+            meta: {
+              fixed: "right",
+            },
+            cell: ({ row }) => {
+              const actions: TableAction<DeviceSeries>[] = [
+                {
+                  type: "button",
+                  label: "删除",
+                  icon: Trash2,
+                  permissions: [permissions.dcpam.deviceSeries.delete],
+                  handler: handleDelete,
+                  className: "text-error/70! hover:bg-error/5!",
+                },
+              ];
+              return <TableActions actions={actions} data={row.original} />;
+            },
+          }),
+        ]
       : []),
   ];
 };

@@ -2,9 +2,7 @@
 
 import { useState } from "react";
 
-import {
-  updateBomAction,
-} from "@/app/(admin)/bm/action";
+import { updateBomAction } from "@/app/(admin)/bm/action";
 import { useMaterial } from "@/app/(admin)/bm/context";
 import { type BomItem } from "@/features/material";
 import { createHookedContext } from "@/hooks/create-hooked-context";
@@ -43,7 +41,7 @@ const useHook = () => {
     handleUpdateBom,
     showCreateModal,
     setShowCreateModal,
-    setCurrentMaterial
+    setCurrentMaterial,
   };
 };
 

@@ -7,7 +7,10 @@ import { typeOptions } from "@/features/character/dto";
 import { callActionWithIntercept } from "@/lib/action";
 
 import { createCharacterAction } from "./action";
-import { createCharacterSchema, type CreateCharacterSchemaType } from "./schema";
+import {
+  createCharacterSchema,
+  type CreateCharacterSchemaType,
+} from "./schema";
 
 interface CreateCharacterModalProps {
   open: boolean;
@@ -22,15 +25,15 @@ export function CreateCharacterModal({
     schema: createCharacterSchema,
     defaultValues: {
       name: "",
-      type: undefined ,
+      type: undefined,
     },
     async onSubmit(
       data: CreateCharacterSchemaType,
-      { toast, close, setError }
+      { toast, close, setError },
     ) {
       const response = await callActionWithIntercept(
         () => createCharacterAction(data),
-        { toast }
+        { toast },
       );
 
       // 如果返回 null，说明已经被拦截处理了（权限错误或404）

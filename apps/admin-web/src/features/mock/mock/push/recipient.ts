@@ -1,10 +1,10 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { uniq } from 'lodash';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { uniq } from "lodash";
 
-import { listProviders } from 'src/features/push/provider';
-import { createRecipient } from 'src/features/push/recipient';
+import { listProviders } from "src/features/push/provider";
+import { createRecipient } from "src/features/push/recipient";
 
-import { getUsersWithToken } from '../..';
+import { getUsersWithToken } from "../..";
 
 export const cookRecipients = async () => {
   const { result: providers } = await listProviders({ limit: 1000 });

@@ -1,17 +1,17 @@
-import { App, Button, DatePicker, Form, Input, Space, Spin } from 'antd';
-import { isMongoId } from 'class-validator';
-import dayjs from 'dayjs';
-import { isArray } from 'lodash';
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { styled } from 'styled-components';
+import { App, Button, DatePicker, Form, Input, Space, Spin } from "antd";
+import { isMongoId } from "class-validator";
+import dayjs from "dayjs";
+import { isArray } from "lodash";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { styled } from "styled-components";
 
-import { apiErrorMap, createMessage, getMessage, Message, updateMessage } from 'src/features/push/message';
-import { ProjectSelect } from 'src/features/push/project';
-import { ApiError, passPushApiErrors } from 'src/services';
+import { apiErrorMap, createMessage, getMessage, Message, updateMessage } from "src/features/push/message";
+import { ProjectSelect } from "src/features/push/project";
+import { ApiError, passPushApiErrors } from "src/services";
 
-import MessageChannelsForm from './message.channels.form';
-import MessageSendModal from './message.sendModal';
+import MessageChannelsForm from "./message.channels.form";
+import MessageSendModal from "./message.sendModal";
 
 const MessageEditor: React.FC = () => {
   const { message } = App.useApp();
@@ -22,7 +22,7 @@ const MessageEditor: React.FC = () => {
   const [data, setData] = useState<Message>();
 
   const [loading, setLoading] = useState<boolean>(false);
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
 
   const getMessagesDetail = async () => {
     setLoading(true);
@@ -34,11 +34,11 @@ const MessageEditor: React.FC = () => {
     isEdit && getMessagesDetail();
   }, []);
   const onSuccess = (publish?: boolean) => {
-    message.success(publish ? '发布成功' : isEdit ? '编辑成功' : '创建成功');
+    message.success(publish ? "发布成功" : isEdit ? "编辑成功" : "创建成功");
     if (isEdit) {
       navigate(`/push/messages/${params.id}/info`, { replace: true });
     } else {
-      navigate('/push/messages', { replace: true });
+      navigate("/push/messages", { replace: true });
     }
   };
 
@@ -50,7 +50,7 @@ const MessageEditor: React.FC = () => {
       // Additional validation for channelConfig
       const values = form.getFieldsValue();
       if (!values.channelConfig || values.channelConfig.length === 0) {
-        message.error('请至少添加一个渠道类型');
+        message.error("请至少添加一个渠道类型");
         return;
       }
       setIsModalVisible(true);
@@ -71,7 +71,7 @@ const MessageEditor: React.FC = () => {
 
   // Extract error handling helpers
   const setFieldError = (fieldPath: string | string[], errorMessage: string) => {
-    const fieldName = Array.isArray(fieldPath) ? fieldPath : fieldPath.includes('.') ? fieldPath.split('.') : fieldPath;
+    const fieldName = Array.isArray(fieldPath) ? fieldPath : fieldPath.includes(".") ? fieldPath.split(".") : fieldPath;
     form.setFields([{ name: fieldName, errors: [errorMessage] }]);
   };
 
@@ -81,11 +81,11 @@ const MessageEditor: React.FC = () => {
 
   const parseFieldPath = (key: string): string[] => {
     // Handle array notation like channelConfig[0].signatureId
-    return key.replace(/\[(\d+)\]/g, '.$1').split('.');
+    return key.replace(/\[(\d+)\]/g, ".$1").split(".");
   };
 
   const handleChannelConfigError = (key: string, errorMessage: string) => {
-    if (key.includes('[') && key.includes(']')) {
+    if (key.includes("[") && key.includes("]")) {
       const fieldPath = parseFieldPath(key);
       setFieldError(fieldPath, errorMessage);
     } else {
@@ -95,23 +95,23 @@ const MessageEditor: React.FC = () => {
 
   const handleFieldError = (key: string, errorMessage: string) => {
     const fieldPath = parseFieldPath(key);
-    setFieldError(fieldPath, errorMessage || 'Validation failed');
+    setFieldError(fieldPath, errorMessage || "Validation failed");
   };
 
   const onFailure = (err: ApiError) => {
     const ne = passPushApiErrors(err, apiErrorMap);
     if (!ne.keys) {
       // No specific field errors, show general error
-      const errorMessage = (ne.message as string) || err.message || 'Operation failed, please try again';
+      const errorMessage = (ne.message as string) || err.message || "Operation failed, please try again";
       showGlobalError(errorMessage);
       return;
     }
     // Process specific field errors
     ne.keys.forEach((key) => {
       const errorMessage = ne.message[key] || err.message;
-      if (key.startsWith('channelConfig')) {
+      if (key.startsWith("channelConfig")) {
         handleChannelConfigError(key, errorMessage);
-      } else if (key === 'general') {
+      } else if (key === "general") {
         showGlobalError(ne.message[key]);
         handleFieldError(key, errorMessage);
       } else {
@@ -141,13 +141,13 @@ const MessageEditor: React.FC = () => {
     const processedValues = {
       ...rest,
       publish: publish,
-      tags: isArray(values.tags) ? values.tags : values.tags ? values.tags.split(',') : [],
-      recipient: isArray(values.recipient) ? values.recipient : values.recipient ? values.recipient.split(',') : [],
+      tags: isArray(values.tags) ? values.tags : values.tags ? values.tags.split(",") : [],
+      recipient: isArray(values.recipient) ? values.recipient : values.recipient ? values.recipient.split(",") : [],
       channelConfig,
     };
 
     if (!channelConfig || channelConfig.length === 0) {
-      message.error('请至少添加一个渠道类型');
+      message.error("请至少添加一个渠道类型");
       return;
     }
     if (isEdit) {
@@ -160,7 +160,7 @@ const MessageEditor: React.FC = () => {
     } else {
       setLoading(true);
       try {
-        await createMessage({ ...processedValues, publish, status: 'DRAFT' });
+        await createMessage({ ...processedValues, publish, status: "DRAFT" });
         onSuccess(publish);
       } catch (error) {
         onFailure(error as ApiError);
@@ -177,26 +177,26 @@ const MessageEditor: React.FC = () => {
   const initialValue = isEdit
     ? {
         ...data,
-        tags: data.tags ? data.tags.join(',') : undefined,
+        tags: data.tags ? data.tags.join(",") : undefined,
         scheduledAt: data.scheduledAt ? dayjs(data.scheduledAt) : undefined,
         expiresAt: dayjs(data.expiresAt),
         channelConfig: data.channelConfig?.map((item: any) => {
           // 根据渠道类型返回不同的配置结构
           const baseConfig = {
             channelType: item.channelType,
-            language: item.language || 'zh', // 默认语言为中文
+            language: item.language || "zh", // 默认语言为中文
           };
 
           switch (item.channelType) {
-            case 'SMS':
-            case 'MKTSMS':
+            case "SMS":
+            case "MKTSMS":
               return {
                 ...baseConfig,
                 signatureId: item.signatureId,
                 smsTemplateId: item.smsTemplateId,
               };
-            case 'EMAIL':
-            case 'MKTEMAIL':
+            case "EMAIL":
+            case "MKTEMAIL":
               return {
                 ...baseConfig,
                 title: item.title,
@@ -205,7 +205,7 @@ const MessageEditor: React.FC = () => {
                 fromName: item.fromName,
                 replyTo: item.replyTo,
               };
-            case 'APPPUSH':
+            case "APPPUSH":
               return {
                 ...baseConfig,
                 title: item.title,
@@ -214,7 +214,7 @@ const MessageEditor: React.FC = () => {
                 action: item.action,
                 actionContent: item.actionContent,
               };
-            case 'INBOX':
+            case "INBOX":
               return {
                 ...baseConfig,
                 title: item.title,
@@ -229,14 +229,14 @@ const MessageEditor: React.FC = () => {
           }
         }),
         projectId: data.project.id,
-        recipient: data.recipient ? data.recipient.join(',') : undefined,
+        recipient: data.recipient ? data.recipient.join(",") : undefined,
       }
     : {};
 
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑消息' : '创建消息'}</div>
+        <div className="title">{isEdit ? "编辑消息" : "创建消息"}</div>
       </Header>
       <Body>
         <Form
@@ -248,24 +248,24 @@ const MessageEditor: React.FC = () => {
           onFinish={(values) => handleFinished(values, false)}
           initialValues={initialValue}
         >
-          <Form.Item label="所属项目" name="projectId" rules={[{ required: true, message: '请选择所属项目' }]}>
+          <Form.Item label="所属项目" name="projectId" rules={[{ required: true, message: "请选择所属项目" }]}>
             <ProjectSelect placeholder="请选择" allowClear />
           </Form.Item>
-          <Form.Item label="标题" name="title" rules={[{ required: true, message: '请输入标题' }]}>
+          <Form.Item label="标题" name="title" rules={[{ required: true, message: "请输入标题" }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="消息标签" name="tags">
             <Input
               placeholder="请输入,允许输入多个,以英文逗号分割"
-              onChange={() => form.setFields([{ name: ['tags'], errors: null }])}
+              onChange={() => form.setFields([{ name: ["tags"], errors: null }])}
               allowClear
             />
           </Form.Item>
           <Form.Item label="计划发送时间" name="scheduledAt">
-            <DatePicker showTime placeholder="请选择" style={{ width: '100%' }} />
+            <DatePicker showTime placeholder="请选择" style={{ width: "100%" }} />
           </Form.Item>
-          <Form.Item label="过期时间" name="expiresAt" rules={[{ required: true, message: '请选择过期时间' }]}>
-            <DatePicker showTime placeholder="请选择" style={{ width: '100%' }} />
+          <Form.Item label="过期时间" name="expiresAt" rules={[{ required: true, message: "请选择过期时间" }]}>
+            <DatePicker showTime placeholder="请选择" style={{ width: "100%" }} />
           </Form.Item>
           <Form.Item
             label="收件人"
@@ -273,27 +273,27 @@ const MessageEditor: React.FC = () => {
             normalize={
               (value) =>
                 value
-                  ?.split(',') // 按逗号分割
+                  ?.split(",") // 按逗号分割
                   .map((id) => id.trim()) // 对每个ID去除两端空格
-                  .join(',') || '' // 重新拼接为字符串
+                  .join(",") || "" // 重新拼接为字符串
             }
             rules={[
               {
                 validator: (_, value) => {
-                  if (!value || value.trim() === '') {
+                  if (!value || value.trim() === "") {
                     return Promise.resolve();
                   }
                   // 处理输入值
                   const ids = value
-                    .split(',')
+                    .split(",")
                     .map((id) => id.trim())
-                    .filter((id) => id !== ''); // 过滤掉空值
+                    .filter((id) => id !== ""); // 过滤掉空值
 
                   // 检查每个ID是否符合MongoId格式
                   const invalidIds = ids.filter((id) => !isMongoId(id));
 
                   if (invalidIds.length > 0) {
-                    return Promise.reject(`以下ID格式无效: ${invalidIds.join(', ')}`);
+                    return Promise.reject(`以下ID格式无效: ${invalidIds.join(", ")}`);
                   }
 
                   return Promise.resolve();
@@ -303,7 +303,7 @@ const MessageEditor: React.FC = () => {
           >
             <Input.TextArea
               placeholder="请输入收件人ID,允许输入多个,以英文逗号分割。若不填写，视为发给所有人。"
-              onChange={() => form.setFields([{ name: ['recipient'], errors: null }])}
+              onChange={() => form.setFields([{ name: ["recipient"], errors: null }])}
               allowClear
               rows={4}
             />
@@ -324,8 +324,8 @@ const MessageEditor: React.FC = () => {
                 isModalVisible={isModalVisible}
                 onOk={() => handleOk()}
                 onCancel={handleCancel}
-                messageTitle={form.getFieldValue('title')}
-                sendTime={dayjs(form.getFieldValue('scheduledAt'))?.format('YYYY-MM-DD  HH:mm:ss').toString()}
+                messageTitle={form.getFieldValue("title")}
+                sendTime={dayjs(form.getFieldValue("scheduledAt"))?.format("YYYY-MM-DD  HH:mm:ss").toString()}
               />
             </div>
           </Form.Item>

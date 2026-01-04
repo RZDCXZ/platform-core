@@ -1,17 +1,17 @@
-import { MediaAssets } from '@haivivi/pal-sdk-ts';
-import React from 'react';
+import { MediaAssets } from "@haivivi/pal-sdk-ts";
+import React from "react";
 
-import { AssetDisplay } from './asset-display';
+import { AssetDisplay } from "./asset-display";
 
 interface MediaAssetsDisplayProps {
   assets?: MediaAssets; // 媒体资源对象
   showFirstOnly?: boolean; // 是否只展示优先级最高的一个
 }
 
-const priorityOrder = ['riv', 'mp4', 'gif', 'image'] as const; // 优先级顺序
+const priorityOrder = ["riv", "mp4", "gif", "image"] as const; // 优先级顺序
 
 export const MediaAssetsDisplay: React.FC<MediaAssetsDisplayProps> = ({ assets, showFirstOnly }) => {
-  const supportedTypes = ['image', 'gif', 'riv', 'mp4']; // 支持的媒体类型
+  const supportedTypes = ["image", "gif", "riv", "mp4"]; // 支持的媒体类型
   if (showFirstOnly) {
     // 查找第一个存在的 asset
     const firstAvailableType = priorityOrder.find((type) => assets?.[type]);
@@ -28,7 +28,7 @@ export const MediaAssetsDisplay: React.FC<MediaAssetsDisplayProps> = ({ assets, 
   return (
     <div>
       {assets ? (
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div style={{ display: "flex", gap: 10 }}>
           {supportedTypes.map((type) => {
             const asset = assets[type];
             return asset ? (

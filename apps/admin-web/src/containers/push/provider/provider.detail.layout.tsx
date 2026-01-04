@@ -1,11 +1,11 @@
-import { message, Spin } from 'antd';
-import { useEffect, useState } from 'react';
-import { Outlet, UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
+import { message, Spin } from "antd";
+import { useEffect, useState } from "react";
+import { Outlet, UIMatch, useMatches, useNavigate, useParams } from "react-router-dom";
 
-import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import { deleteProvider, getProvider, Provider, restoreProvider } from 'src/features/push/provider';
-import { ymdhms } from 'src/lib/lang/time';
-import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
+import DetailLayout, { DeleteOperator, OperatorProps } from "src/components/detail-layout";
+import { deleteProvider, getProvider, Provider, restoreProvider } from "src/features/push/provider";
+import { ymdhms } from "src/lib/lang/time";
+import { Entry, getMenuItems, RouteHandle } from "src/lib/react-sitemap";
 
 type ProviderDetailLayoutProps = {
   entities: Entry[];
@@ -28,28 +28,28 @@ const ProviderDetailLayout: React.FC<ProviderDetailLayoutProps> = ({ entities })
   }, []);
   // 找到match的pathname中包含id的第一个match
   const findMatch = matches.find((match) => match.pathname.includes(id));
-  const menuItems = getMenuItems(entities, findMatch.pathname + '/');
+  const menuItems = getMenuItems(entities, findMatch.pathname + "/");
 
   // 请求未结束
   if (loading) return <Spin />;
   const handleAction = async (id: string) => {
     if (data.deleteAt) {
       await restoreProvider(id);
-      message.success('恢复删除成功');
+      message.success("恢复删除成功");
     } else {
       await deleteProvider(id);
-      message.success('删除成功');
+      message.success("删除成功");
     }
-    navigate('/push/providers');
+    navigate("/push/providers");
   };
   const operators: OperatorProps[] = [
     {
       url: `/push/providers/edit/${id}`,
-      label: '编辑',
+      label: "编辑",
     },
     {
       url: `/push/providers/provider-status/${id}`,
-      label: '修改状态',
+      label: "修改状态",
     },
     {
       customOp: <DeleteOperator func={() => handleAction(id)} isDeleted={data.deleteAt ? true : false} />,
@@ -61,7 +61,7 @@ const ProviderDetailLayout: React.FC<ProviderDetailLayoutProps> = ({ entities })
       <DetailLayout
         menuItems={menuItems}
         title={{
-          label: '提供商',
+          label: "提供商",
           content: data.name,
         }}
         time={{

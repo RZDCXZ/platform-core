@@ -1,7 +1,7 @@
-import { ListDeviceSeriesRequest } from '@haivivi/pms-sdk-ts';
+import { ListDeviceSeriesRequest } from "@haivivi/pms-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { pms } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { pms } from "src/services";
 
 /**
  * 获取设备模型/系列列表

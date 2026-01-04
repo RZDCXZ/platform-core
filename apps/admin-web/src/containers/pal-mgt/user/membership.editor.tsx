@@ -1,12 +1,12 @@
-import { Button, Empty, Form, message, Space, Spin } from 'antd';
-import { useNavigate, useParams } from 'react-router-dom';
-import { styled } from 'styled-components';
+import { Button, Empty, Form, message, Space, Spin } from "antd";
+import { useNavigate, useParams } from "react-router-dom";
+import { styled } from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { GtmLabelsSelect } from 'src/features/campaigns';
-import { membershipApiErrorMap, useMembershipByUid } from 'src/features/membership';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, pal, passPalApiErrors } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { GtmLabelsSelect } from "src/features/campaigns";
+import { membershipApiErrorMap, useMembershipByUid } from "src/features/membership";
+import { useApi } from "src/lib/react-api";
+import { ApiError, pal, passPalApiErrors } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -33,7 +33,7 @@ const MembershipEditPage: React.FC = () => {
   const params = useParams();
 
   const onSuccess = () => {
-    message.success('编辑成功');
+    message.success("编辑成功");
 
     nav(`/pal/users/${params.id}/info`, { replace: true });
   };
@@ -71,7 +71,7 @@ const MembershipEditPage: React.FC = () => {
       updateMembership({
         membershipId: membership.id,
         body: {
-          gtmLabels: form.getFieldValue('gtmLabels'),
+          gtmLabels: form.getFieldValue("gtmLabels"),
         },
       });
     }

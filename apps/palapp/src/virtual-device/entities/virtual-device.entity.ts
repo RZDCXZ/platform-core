@@ -217,7 +217,8 @@ export class PalAppChatSettings extends ChatSettingsDoc {
     palAppChatSettings.useDoubaoRealtime = chatSettings.useDoubaoRealtime;
     palAppChatSettings.customWakeUpWords = chatSettings.customWakeUpWords;
     palAppChatSettings.customSleepWords = chatSettings.customSleepWords;
-    palAppChatSettings.shakeSensitivityLevel = chatSettings.shakeSensitivityLevel;
+    palAppChatSettings.shakeSensitivityLevel =
+      chatSettings.shakeSensitivityLevel;
     return removeUndefinedProperties(palAppChatSettings);
   }
 }

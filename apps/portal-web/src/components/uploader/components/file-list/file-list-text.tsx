@@ -25,16 +25,14 @@ export interface FileListTextProps {
  */
 const DefaultEmptyState: React.FC<{ text: string }> = ({ text }) => (
   <div className="flex items-center justify-center py-8 text-center">
-    <p className="text-sm text-muted-foreground">{text}</p>
+    <p className="text-muted-foreground text-sm">{text}</p>
   </div>
 );
 
 /**
  * 文件列表文本组件
  */
-export const FileListText: React.FC<FileListTextProps> = ({
-  className,
-}) => {
+export const FileListText: React.FC<FileListTextProps> = ({ className }) => {
   const { files } = useUpload();
   const { fileListTextConfig } = useLayout();
   const {
@@ -52,15 +50,12 @@ export const FileListText: React.FC<FileListTextProps> = ({
     <div className={cn("space-y-2", configClassName, className)}>
       {/* 文件项列表 */}
       {files.map((file) => (
-        <FileItemText
-          key={file.id}
-          fileId={file.id}
-        />
+        <FileItemText key={file.id} fileId={file.id} />
       ))}
       {/* 空状态 */}
-      {files.length === 0 && showEmptyState && (
-        emptyStateContent || <DefaultEmptyState text={emptyStateText} />
-      )}
+      {files.length === 0 &&
+        showEmptyState &&
+        (emptyStateContent || <DefaultEmptyState text={emptyStateText} />)}
     </div>
   );
 };

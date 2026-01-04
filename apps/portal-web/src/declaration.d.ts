@@ -6,7 +6,6 @@ import {
 declare module "nice-select2";
 
 declare module "apexcharts" {
-
   type ApexGrid = ApexGridType & {
     strokeDashArray?: number | number[];
   };

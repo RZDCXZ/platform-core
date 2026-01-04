@@ -33,8 +33,7 @@ export function ResponsiveContainer({
       )}
       {...props}
     >
-      <div className={cn("min-w-full w-max", innerClassName)}>{children}</div>
+      <div className={cn("w-max min-w-full", innerClassName)}>{children}</div>
     </div>
   );
 }
-

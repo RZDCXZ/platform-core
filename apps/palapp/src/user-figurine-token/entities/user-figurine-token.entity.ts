@@ -3,12 +3,7 @@ import { IntersectionType } from "@nestjs/swagger";
 import { UserFigurineTokenBaseDoc } from "@repo/shared-module/user-figurine-token/entities/user-figurine-token.entity";
 import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { Type } from "class-transformer";
-import {
-  IsDate,
-  IsMongoId,
-  IsNotEmpty,
-  IsOptional,
-} from "class-validator";
+import { IsDate, IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
 
 import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
@@ -18,7 +13,6 @@ import { PalAppFigurine } from "./figurine.entity";
 
 @SortFields(["obtainAt", "withdrawableAfter", "transferUnlockAt"])
 export class PalAppUserFigurineTokenDoc extends UserFigurineTokenBaseDoc {
-
   /**
    * 小塑像资源
    */

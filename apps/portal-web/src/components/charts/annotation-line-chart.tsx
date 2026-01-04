@@ -62,7 +62,6 @@ function AnnotationLineChart({
       },
       tooltip: {
         y: {
-
           formatter: (val) => `${currencyHelper.sign + val.toString()}K`,
         },
       },

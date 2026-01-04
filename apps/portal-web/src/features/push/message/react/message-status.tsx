@@ -33,15 +33,14 @@ const messageStatusOptions = [
 
 export type MessageStatusProps = Omit<ControlledComboboxProps, "options">;
 
-export function MessageStatusSelect({
-  ...comboboxProps
-}: MessageStatusProps) {
-  const options = useMemo(() =>
-    messageStatusOptions.map((status) => ({
-      label: status.text,
-      value: status.value,
-    })),
-    []
+export function MessageStatusSelect({ ...comboboxProps }: MessageStatusProps) {
+  const options = useMemo(
+    () =>
+      messageStatusOptions.map((status) => ({
+        label: status.text,
+        value: status.value,
+      })),
+    [],
   );
 
   return (

@@ -44,4 +44,3 @@ const useHook = ({
 
 const [useAbuseReport, AbuseReportProvider] = createHookedContext(useHook);
 export { AbuseReportProvider, useAbuseReport };
-

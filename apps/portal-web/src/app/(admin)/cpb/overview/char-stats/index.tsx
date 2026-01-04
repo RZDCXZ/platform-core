@@ -12,12 +12,8 @@ import { CharStatsTable, columns } from "./char-stats-table";
 import { CharStatsProvider, useCharStats } from "./use-char-stats";
 
 function CharStatsContent() {
-  const {
-    data,
-    handleExport,
-    exportVisible,
-    setExportVisible,
-  } = useCharStats();
+  const { data, handleExport, exportVisible, setExportVisible } =
+    useCharStats();
 
   return (
     <>

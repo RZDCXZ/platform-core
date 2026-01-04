@@ -1,9 +1,9 @@
-import JsonView from '@uiw/react-json-view';
-import { Card } from 'antd';
-import { useOutletContext } from 'react-router-dom';
-import styled from 'styled-components';
+import JsonView from "@uiw/react-json-view";
+import { Card } from "antd";
+import { useOutletContext } from "react-router-dom";
+import styled from "styled-components";
 
-import { ExpanSubscription } from 'src/features/subscription';
+import { ExpanSubscription } from "src/features/subscription";
 
 interface OutletContextData {
   subscription: ExpanSubscription;

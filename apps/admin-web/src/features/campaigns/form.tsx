@@ -1,7 +1,7 @@
-import { Select } from 'antd';
-import { SelectProps } from 'antd/lib';
+import { Select } from "antd";
+import { SelectProps } from "antd/lib";
 
-import { useCampaignsList } from './crud';
+import { useCampaignsList } from "./crud";
 
 /**
  * gtm标签选择器

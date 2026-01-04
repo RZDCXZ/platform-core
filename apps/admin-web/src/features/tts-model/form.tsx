@@ -1,8 +1,8 @@
-import { Select } from 'antd';
-import type { SelectProps } from 'antd';
-import { useId } from 'react';
+import { Select } from "antd";
+import type { SelectProps } from "antd";
+import { useId } from "react";
 
-import { useTTSModelList } from './crud';
+import { useTTSModelList } from "./crud";
 
 /**
  * 声音模型选择
@@ -14,12 +14,12 @@ export function TTSModelSelect(props: SelectProps) {
   const baseKey = useId();
   const _props: SelectProps & { key?: string } = {
     showSearch: true,
-    optionFilterProp: 'children',
+    optionFilterProp: "children",
     ...props,
     popupMatchSelectWidth: false,
     loading: !fetched || loading,
     disabled: !fetched,
-    placeholder: !fetched ? '加载中...' : props.placeholder || '语音模型',
+    placeholder: !fetched ? "加载中..." : props.placeholder || "语音模型",
     defaultValue: !fetched ? undefined : props.defaultValue,
     key: !fetched ? `${baseKey}_loading` : baseKey,
   };

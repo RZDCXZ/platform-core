@@ -13,7 +13,7 @@ interface UserProfileProps {
 
 export function UserProfile({ avatar, nickname }: UserProfileProps) {
   return (
-    <Card className="border-border h-[284px] w-[360px] rounded border-[0.5px] py-5 shadow-card">
+    <Card className="border-border shadow-card h-[284px] w-[360px] rounded border-[0.5px] py-5">
       <CardContent className="px-5">
         <Description>
           <DescriptionContent>

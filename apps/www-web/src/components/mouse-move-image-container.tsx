@@ -104,14 +104,18 @@ export default function MouseMoveImageContainer({
     window.addEventListener("wheel", handleWheel, { passive: true });
 
     const ancestors = getScrollableAncestors(ref.current);
-    ancestors.forEach((a) => a.addEventListener("scroll", handleScroll, { passive: true }));
+    ancestors.forEach((a) =>
+      a.addEventListener("scroll", handleScroll, { passive: true }),
+    );
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove as EventListener);
       window.removeEventListener("scroll", handleScroll as EventListener);
       window.removeEventListener("resize", handleResize as EventListener);
       window.removeEventListener("wheel", handleWheel as EventListener);
-      ancestors.forEach((a) => a.removeEventListener("scroll", handleScroll as EventListener));
+      ancestors.forEach((a) =>
+        a.removeEventListener("scroll", handleScroll as EventListener),
+      );
     };
   }, []);
   let content;

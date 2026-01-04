@@ -11,7 +11,10 @@ import { NetworkAnimation } from "./network-animation";
 
 export function NetworkDesktop() {
   const lang = useLang();
-  const imageUrl = lang === LANGUAGES.EN ? "/assets/cocomate/network-desktop-en.png" : "/assets/cocomate/network-desktop-zh.png";
+  const imageUrl =
+    lang === LANGUAGES.EN
+      ? "/assets/cocomate/network-desktop-en.png"
+      : "/assets/cocomate/network-desktop-zh.png";
   const { setIsShow, isShow } = useShopDialog();
   return (
     <div className="mx-auto hidden w-full max-w-[1920px] flex-col items-center justify-center py-[min(6.25vw,120px)] sm:flex">

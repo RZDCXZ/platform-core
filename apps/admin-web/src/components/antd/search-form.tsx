@@ -1,9 +1,9 @@
-import { DownOutlined, UpOutlined } from '@ant-design/icons';
-import { Button, Card, Col, Form, Grid, Row, Space, Typography } from 'antd';
-import { Rule } from 'antd/es/form';
-import { FormInstance } from 'antd/lib';
-import { concat, map } from 'lodash';
-import React, { MutableRefObject, useEffect } from 'react';
+import { DownOutlined, UpOutlined } from "@ant-design/icons";
+import { Button, Card, Col, Form, Grid, Row, Space, Typography } from "antd";
+import { Rule } from "antd/es/form";
+import { FormInstance } from "antd/lib";
+import { concat, map } from "lodash";
+import React, { MutableRefObject, useEffect } from "react";
 
 const { useBreakpoint } = Grid;
 
@@ -71,7 +71,7 @@ export function SearchForm<FormValues>({
 
   const handleClearForm = () => {
     let clearValues: any = {};
-    map(searchItems, 'name').forEach((field) => {
+    map(searchItems, "name").forEach((field) => {
       clearValues[field] = undefined;
     });
     form.setFieldsValue(clearValues);
@@ -84,7 +84,7 @@ export function SearchForm<FormValues>({
 
   useEffect(() => {
     let formValues: any = {};
-    map(searchItems, 'name').forEach((field) => {
+    map(searchItems, "name").forEach((field) => {
       formValues[field] = undefined;
     });
     form.setFieldsValue({
@@ -108,7 +108,7 @@ export function SearchForm<FormValues>({
         onFinish={onSearch}
         initialValues={initialValues as any}
       >
-        <Row style={{ width: '100%' }} gutter={8}>
+        <Row style={{ width: "100%" }} gutter={8}>
           {searchItems?.map((item, index) => {
             if (showExpand && !expand && index !== 0 && index >= itemsPerRow - 1) {
               return null;
@@ -119,7 +119,7 @@ export function SearchForm<FormValues>({
             }
 
             return (
-              <Col {...colLayout} key={item.name as string} style={item.hidden ? { display: 'none' } : {}}>
+              <Col {...colLayout} key={item.name as string} style={item.hidden ? { display: "none" } : {}}>
                 <Form.Item
                   label={<Typography.Text ellipsis={{ tooltip: item.label }}>{item.label}</Typography.Text>}
                   name={item.name as string}
@@ -147,7 +147,7 @@ export function SearchForm<FormValues>({
                       setExpand(true);
                     }}
                   >
-                    展开 <DownOutlined style={{ transform: 'translateY(-3px)' }} />
+                    展开 <DownOutlined style={{ transform: "translateY(-3px)" }} />
                   </Button>
                 )}
 
@@ -158,7 +158,7 @@ export function SearchForm<FormValues>({
                       setExpand(false);
                     }}
                   >
-                    收起 <UpOutlined style={{ transform: 'translateY(-3px)' }} />
+                    收起 <UpOutlined style={{ transform: "translateY(-3px)" }} />
                   </Button>
                 )}
               </Space>

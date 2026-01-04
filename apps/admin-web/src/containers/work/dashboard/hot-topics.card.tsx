@@ -1,22 +1,22 @@
-import { Col, Row, Table } from 'antd';
-import ReactECharts from 'echarts-for-react';
-import styled from 'styled-components';
+import { Col, Row, Table } from "antd";
+import ReactECharts from "echarts-for-react";
+import styled from "styled-components";
 
-import { fakedata } from './fakedata';
-import columns from './hot-topics.columns';
+import { fakedata } from "./fakedata";
+import columns from "./hot-topics.columns";
 
 const option1 = {
   title: {
-    text: '参与用户数',
-    subtext: '8,846',
+    text: "参与用户数",
+    subtext: "8,846",
     textStyle: {
-      color: '#aaa',
-      fontWeight: 'normal',
-      fontSize: '16px',
+      color: "#aaa",
+      fontWeight: "normal",
+      fontSize: "16px",
     },
     subtextStyle: {
-      fontSize: '24px',
-      color: '#333',
+      fontSize: "24px",
+      color: "#333",
     },
     left: 10,
   },
@@ -28,42 +28,42 @@ const option1 = {
   },
   xAxis: {
     show: false,
-    type: 'category',
-    data: ['1', '2', '3', '4', '5'],
+    type: "category",
+    data: ["1", "2", "3", "4", "5"],
   },
   yAxis: {
     show: false,
-    type: 'value',
-    boundaryGap: ['0', '2'],
+    type: "value",
+    boundaryGap: ["0", "2"],
   },
   graphic: [
     {
-      type: 'text',
-      left: 'center',
+      type: "text",
+      left: "center",
       top: 35,
       style: {
-        text: '17.1%',
-        textAlign: 'center',
-        fill: '#aaa',
-        fontSize: '16px',
+        text: "17.1%",
+        textAlign: "center",
+        fill: "#aaa",
+        fontSize: "16px",
       },
     },
   ],
   series: [
     {
-      type: 'line',
+      type: "line",
       smooth: true,
       lineStyle: {
         width: 2,
-        color: '#4096ff',
+        color: "#4096ff",
       },
       showSymbol: false,
       areaStyle: {
         opacity: 0.8,
-        color: '#bae0ff',
+        color: "#bae0ff",
       },
       emphasis: {
-        focus: 'series',
+        focus: "series",
       },
       data: [30, 232, 101, 264, 120],
     },
@@ -72,16 +72,16 @@ const option1 = {
 
 const option2 = {
   title: {
-    text: '人均参与话题',
-    subtext: '2.7',
+    text: "人均参与话题",
+    subtext: "2.7",
     textStyle: {
-      color: '#aaa',
-      fontWeight: 'normal',
-      fontSize: '16px',
+      color: "#aaa",
+      fontWeight: "normal",
+      fontSize: "16px",
     },
     subtextStyle: {
-      fontSize: '24px',
-      color: '#333',
+      fontSize: "24px",
+      color: "#333",
     },
     left: 10,
   },
@@ -93,43 +93,43 @@ const option2 = {
   },
   xAxis: {
     show: false,
-    type: 'category',
-    data: ['1', '2', '3', '4', '5'],
+    type: "category",
+    data: ["1", "2", "3", "4", "5"],
   },
   yAxis: {
     show: false,
-    type: 'value',
-    boundaryGap: ['0', '2'],
+    type: "value",
+    boundaryGap: ["0", "2"],
   },
   graphic: [
     {
-      type: 'text',
-      left: 'center',
+      type: "text",
+      left: "center",
       top: 35,
       style: {
-        text: '26.2',
-        textAlign: 'center',
-        fill: '#aaa',
-        fontSize: '16px',
+        text: "26.2",
+        textAlign: "center",
+        fill: "#aaa",
+        fontSize: "16px",
       },
     },
   ],
   series: [
     {
-      type: 'line',
+      type: "line",
       smooth: true,
-      smoothMonotone: 'x',
+      smoothMonotone: "x",
       lineStyle: {
         width: 2,
-        color: '#87e8de',
+        color: "#87e8de",
       },
       showSymbol: false,
       areaStyle: {
         opacity: 0.8,
-        color: '#e6fffb',
+        color: "#e6fffb",
       },
       emphasis: {
-        focus: 'series',
+        focus: "series",
       },
       data: [30, 232, 101, 264, 120],
     },
@@ -137,7 +137,7 @@ const option2 = {
 };
 
 const customRow = (record, index) => {
-  return 'custom-row';
+  return "custom-row";
 };
 
 export const HotTopicsCard = () => {
@@ -148,10 +148,10 @@ export const HotTopicsCard = () => {
       <div className="chart-table-box">
         <Row justify="space-between" gutter={24}>
           <Col span={12}>
-            <ReactECharts option={option1} style={{ width: '100%', height: '120px' }} />
+            <ReactECharts option={option1} style={{ width: "100%", height: "120px" }} />
           </Col>
           <Col span={12}>
-            <ReactECharts option={option2} style={{ width: '100%', height: '120px' }} />
+            <ReactECharts option={option2} style={{ width: "100%", height: "120px" }} />
           </Col>
         </Row>
         <div className="table">

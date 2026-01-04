@@ -1,18 +1,18 @@
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Button, Form, Input, InputNumber, message, Space, Spin } from 'antd';
-import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { Button, Form, Input, InputNumber, message, Space, Spin } from "antd";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import { CommonUploader } from 'src/components/uploader';
+import { CommonUploader } from "src/components/uploader";
 import {
   DigitalContentDraft,
   digitalContentDraftApiErrorMap,
   getDigitalContentDraft,
   updateDigitalContentDraft,
-} from 'src/features/digital-content-draft';
-import { msToParts, msToTimeString, partsToMs } from 'src/lib/lang/time';
-import { ApiError, passPalApiErrors } from 'src/services';
+} from "src/features/digital-content-draft";
+import { msToParts, msToTimeString, partsToMs } from "src/lib/lang/time";
+import { ApiError, passPalApiErrors } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -51,7 +51,7 @@ const DigitalContentDraftEditorPage = () => {
   }, []);
 
   const onSuccess = () => {
-    message.success('编辑成功');
+    message.success("编辑成功");
     navigate(`/portal/digital-content-draft/${params.id}`, { replace: true });
   };
   const onFailure = (err: ApiError) => {
@@ -59,26 +59,26 @@ const DigitalContentDraftEditorPage = () => {
     if (ne.keys) {
       ne.keys.forEach((key) => {
         // 针对 cutSuffixMillisec 的错误，分配到三个子字段
-        if (key === 'audioTrackMetadata.cutSuffixMillisec') {
-          ['cutSuffixMin', 'cutSuffixSec', 'cutSuffixMs'].forEach((subKey, idx) => {
+        if (key === "audioTrackMetadata.cutSuffixMillisec") {
+          ["cutSuffixMin", "cutSuffixSec", "cutSuffixMs"].forEach((subKey, idx) => {
             form.setFields([
               {
-                name: ['audioTrackMetadata', subKey],
-                errors: [idx === 0 ? ne.message[key] : ' '],
+                name: ["audioTrackMetadata", subKey],
+                errors: [idx === 0 ? ne.message[key] : " "],
               },
             ]);
           });
-        } else if (key === 'audioTrackMetadata.cutPrefixMillisec') {
-          ['cutPrefixMin', 'cutPrefixSec', 'cutPrefixMs'].forEach((subKey, idx) => {
+        } else if (key === "audioTrackMetadata.cutPrefixMillisec") {
+          ["cutPrefixMin", "cutPrefixSec", "cutPrefixMs"].forEach((subKey, idx) => {
             form.setFields([
               {
-                name: ['audioTrackMetadata', subKey],
-                errors: [idx === 0 ? ne.message[key] : ' '],
+                name: ["audioTrackMetadata", subKey],
+                errors: [idx === 0 ? ne.message[key] : " "],
               },
             ]);
           });
         } else {
-          form.setFields([{ name: key.split('.'), errors: [ne.message[key]] }]);
+          form.setFields([{ name: key.split("."), errors: [ne.message[key]] }]);
         }
       });
     } else {
@@ -139,7 +139,7 @@ const DigitalContentDraftEditorPage = () => {
   return (
     <>
       <Header>
-        <div className="title">{'编辑数字内容评审'}</div>
+        <div className="title">{"编辑数字内容评审"}</div>
       </Header>
       <Body>
         <Form
@@ -154,49 +154,49 @@ const DigitalContentDraftEditorPage = () => {
           <Form.Item label="数字内容名字" name="title">
             <Input placeholder="请输入数字内容名字" allowClear />
           </Form.Item>
-          <Form.Item label="封面图" name={['audioTrackMetadata', 'coverUrl']}>
+          <Form.Item label="封面图" name={["audioTrackMetadata", "coverUrl"]}>
             <CommonUploader dir={uploadPaths.digitalContentDraft.audioTrackMetadata.cover(params.id)} maxFiles={1} />
           </Form.Item>
 
-          <Form.Item label="文件名" name={['audioTrackMetadata', 'title']}>
+          <Form.Item label="文件名" name={["audioTrackMetadata", "title"]}>
             <Input placeholder="请输入文件名" allowClear />
           </Form.Item>
 
-          <Form.Item label="作者" name={['audioTrackMetadata', 'author']}>
+          <Form.Item label="作者" name={["audioTrackMetadata", "author"]}>
             <Input placeholder="请输入作者" allowClear />
           </Form.Item>
 
-          <Form.Item label="专辑名" name={['audioTrackMetadata', 'albumName']}>
+          <Form.Item label="专辑名" name={["audioTrackMetadata", "albumName"]}>
             <Input placeholder="请输入专辑名" allowClear />
           </Form.Item>
-          <Form.Item label="发行时间" name={['audioTrackMetadata', 'publishTime']}>
+          <Form.Item label="发行时间" name={["audioTrackMetadata", "publishTime"]}>
             <Input placeholder="请输入发行时间" allowClear />
           </Form.Item>
-          <Form.Item label="风格" name={['audioTrackMetadata', 'genre']}>
+          <Form.Item label="风格" name={["audioTrackMetadata", "genre"]}>
             <Input placeholder="请输入风格" allowClear />
           </Form.Item>
-          <Form.Item label="总时长" name={['audioTrackMetadata', 'durationMillisec']}>
+          <Form.Item label="总时长" name={["audioTrackMetadata", "durationMillisec"]}>
             {msToTimeString(data?.audioTrackMetadata?.durationMillisec)}
           </Form.Item>
           <Form.Item label="播放开始时间" required>
             <Space.Compact>
               <Form.Item
-                name={['audioTrackMetadata', 'cutPrefixMin']}
-                rules={[{ required: true, message: '请输入分钟' }]}
+                name={["audioTrackMetadata", "cutPrefixMin"]}
+                rules={[{ required: true, message: "请输入分钟" }]}
                 noStyle
               >
                 <InputNumber placeholder="分钟" addonAfter="分钟" max={59} min={0} />
               </Form.Item>
               <Form.Item
-                name={['audioTrackMetadata', 'cutPrefixSec']}
-                rules={[{ required: true, message: '请输入秒' }]}
+                name={["audioTrackMetadata", "cutPrefixSec"]}
+                rules={[{ required: true, message: "请输入秒" }]}
                 noStyle
               >
                 <InputNumber placeholder="秒" addonAfter="秒" max={59} min={0} />
               </Form.Item>
               <Form.Item
-                name={['audioTrackMetadata', 'cutPrefixMs']}
-                rules={[{ required: true, message: '请输入毫秒' }]}
+                name={["audioTrackMetadata", "cutPrefixMs"]}
+                rules={[{ required: true, message: "请输入毫秒" }]}
                 noStyle
               >
                 <InputNumber placeholder="毫秒" addonAfter="毫秒" max={999} min={0} />
@@ -206,29 +206,29 @@ const DigitalContentDraftEditorPage = () => {
           <Form.Item label="播放结束时间" required>
             <Space.Compact>
               <Form.Item
-                name={['audioTrackMetadata', 'cutSuffixMin']}
-                rules={[{ required: true, message: '请输入分钟' }]}
+                name={["audioTrackMetadata", "cutSuffixMin"]}
+                rules={[{ required: true, message: "请输入分钟" }]}
                 noStyle
               >
                 <InputNumber placeholder="分钟" addonAfter="分钟" max={59} min={0} />
               </Form.Item>
               <Form.Item
-                name={['audioTrackMetadata', 'cutSuffixSec']}
-                rules={[{ required: true, message: '请输入秒' }]}
+                name={["audioTrackMetadata", "cutSuffixSec"]}
+                rules={[{ required: true, message: "请输入秒" }]}
                 noStyle
               >
                 <InputNumber placeholder="秒" addonAfter="秒" max={59} min={0} />
               </Form.Item>
               <Form.Item
-                name={['audioTrackMetadata', 'cutSuffixMs']}
-                rules={[{ required: true, message: '请输入毫秒' }]}
+                name={["audioTrackMetadata", "cutSuffixMs"]}
+                rules={[{ required: true, message: "请输入毫秒" }]}
                 noStyle
               >
                 <InputNumber placeholder="毫秒" addonAfter="毫秒" max={999} min={0} />
               </Form.Item>
             </Space.Compact>
           </Form.Item>
-          <Form.Item label="歌词" name={['audioTrackMetadata', 'lyrics']}>
+          <Form.Item label="歌词" name={["audioTrackMetadata", "lyrics"]}>
             <Input.TextArea placeholder="请输入歌词" rows={6} />
           </Form.Item>
 

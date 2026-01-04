@@ -1,9 +1,9 @@
-import { isEmpty, pickBy } from 'lodash';
-import qs from 'qs';
+import { isEmpty, pickBy } from "lodash";
+import qs from "qs";
 
 function filter(value: any) {
-  if (typeof value === 'string' && value.trim() === '') return false;
-  if (typeof value === 'object' && isEmpty(value)) return false;
+  if (typeof value === "string" && value.trim() === "") return false;
+  if (typeof value === "object" && isEmpty(value)) return false;
   return true;
 }
 

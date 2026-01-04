@@ -10,8 +10,14 @@ import { FormGeneralCampaignSelect } from "@/features/general-campaign/react/cam
 import { useGicGenRecord } from "./use-gic-gen-record";
 
 export function GicGenRecordSearchBar() {
-  const { filterForm, reset, handleSearch, mfrOptions, sellerOptions, planOptions } =
-    useGicGenRecord();
+  const {
+    filterForm,
+    reset,
+    handleSearch,
+    mfrOptions,
+    sellerOptions,
+    planOptions,
+  } = useGicGenRecord();
 
   const searchColumns = [
     {
@@ -99,4 +105,3 @@ export function GicGenRecordSearchBar() {
     />
   );
 }
-

@@ -1,6 +1,6 @@
-import { Select, SelectProps } from 'antd';
+import { Select, SelectProps } from "antd";
 
-import { productCapatibilityUiList } from './crud';
+import { productCapatibilityUiList } from "./crud";
 
 export function ProductCapatibilitySelect(props: SelectProps) {
   return (

@@ -97,7 +97,9 @@ function NamespaceTree({ className }: NamespaceTreeProps) {
           const response = await deleteNamespaceById(namespace.id);
           if (response.success) {
             if (selectedNamespace?.id === namespace.id) {
-              const params = new URLSearchParams(searchParams?.toString() || "");
+              const params = new URLSearchParams(
+                searchParams?.toString() || "",
+              );
               params.delete("ns");
               router.push(`${pathname}?${params.toString()}`);
             }

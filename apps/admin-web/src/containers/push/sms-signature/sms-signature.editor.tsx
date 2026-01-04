@@ -1,17 +1,17 @@
-import { Button, Form, Input, message, Space, Spin } from 'antd';
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { styled } from 'styled-components';
+import { Button, Form, Input, message, Space, Spin } from "antd";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { styled } from "styled-components";
 
-import { ProjectSelect } from 'src/features/push/project';
+import { ProjectSelect } from "src/features/push/project";
 import {
   apiErrorMap,
   createSMSSignature,
   getSMSSignature,
   SMSSignature,
   updateSMSSignature,
-} from 'src/features/push/sms-signature';
-import { ApiError, passPushApiErrors } from 'src/services';
+} from "src/features/push/sms-signature";
+import { ApiError, passPushApiErrors } from "src/services";
 
 const SMSSignatureEditor: React.FC = () => {
   const navigate = useNavigate();
@@ -20,7 +20,7 @@ const SMSSignatureEditor: React.FC = () => {
   const [data, setData] = useState<SMSSignature>();
 
   const [loading, setLoading] = useState<boolean>(false);
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
 
   const getSMSSignaturesDetail = async () => {
     setLoading(true);
@@ -32,19 +32,19 @@ const SMSSignatureEditor: React.FC = () => {
     isEdit && getSMSSignaturesDetail();
   }, []);
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
 
     if (isEdit) {
       navigate(`/push/sms-signatures/${params.id}/info`, { replace: true });
     } else {
-      navigate('/push/sms-signatures', { replace: true });
+      navigate("/push/sms-signatures", { replace: true });
     }
   };
   const onFailure = (err: ApiError) => {
     const ne = passPushApiErrors(err, apiErrorMap);
     if (ne.keys) {
       ne.keys.forEach((key) =>
-        form.setFields([{ name: key.includes('.') ? key.split('.') : key, errors: [ne.message[key]] }])
+        form.setFields([{ name: key.includes(".") ? key.split(".") : key, errors: [ne.message[key]] }])
       );
     } else {
       message.error(ne.message as string);
@@ -86,7 +86,7 @@ const SMSSignatureEditor: React.FC = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑短信签名' : '创建短信签名'}</div>
+        <div className="title">{isEdit ? "编辑短信签名" : "创建短信签名"}</div>
       </Header>
       <Body>
         <Form
@@ -98,16 +98,16 @@ const SMSSignatureEditor: React.FC = () => {
           onFinish={handleFinished}
           initialValues={initialValue}
         >
-          <Form.Item label="所属项目" name="projectId" rules={[{ required: true, message: '请选择所属项目' }]}>
+          <Form.Item label="所属项目" name="projectId" rules={[{ required: true, message: "请选择所属项目" }]}>
             <ProjectSelect placeholder="请选择" allowClear />
           </Form.Item>
-          <Form.Item label="提供商 ID" name="providerId" rules={[{ required: true, message: '请输入提供商 ID' }]}>
+          <Form.Item label="提供商 ID" name="providerId" rules={[{ required: true, message: "请输入提供商 ID" }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="提供商签名 ID" name="signatureId">
             <Input placeholder="请输入" allowClear />
           </Form.Item>
-          <Form.Item label="签名名称" name="name" rules={[{ required: true, message: '请输入模版名称' }]}>
+          <Form.Item label="签名名称" name="name" rules={[{ required: true, message: "请输入模版名称" }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="签名描述" name="description">
@@ -127,7 +127,7 @@ const SMSSignatureEditor: React.FC = () => {
                   if (isEdit) {
                     navigate(`/push/sms-signatures/${params.id}/info`, { replace: true });
                   } else {
-                    navigate('/push/sms-signatures', { replace: true });
+                    navigate("/push/sms-signatures", { replace: true });
                   }
                 }}
               >

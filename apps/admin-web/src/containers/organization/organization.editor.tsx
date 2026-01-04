@@ -1,16 +1,16 @@
-import { Button, Drawer, Flex, Form, Input, message } from 'antd';
+import { Button, Drawer, Flex, Form, Input, message } from "antd";
 
-import { NamespaceApiErrorMap } from 'src/features/admin-user';
-import { RoleSelect } from 'src/features/role';
-import { useApi } from 'src/lib/react-api';
-import { passPalApiErrors } from 'src/services';
-import { auth } from 'src/services/auth';
+import { NamespaceApiErrorMap } from "src/features/admin-user";
+import { RoleSelect } from "src/features/role";
+import { useApi } from "src/lib/react-api";
+import { passPalApiErrors } from "src/services";
+import { auth } from "src/services/auth";
 
-import EmailOperator from './email/email.operator';
-import { EditNamespace } from './organization-list.page';
-import PhoneQuickAuthOperator from './phone-quick-auth/phone-quick-auth.operator';
-import SmsOperator from './sms/sms.operator';
-import SyncRecipientOperator from './sync-recipient/sync-recipient.operator';
+import EmailOperator from "./email/email.operator";
+import { EditNamespace } from "./organization-list.page";
+import PhoneQuickAuthOperator from "./phone-quick-auth/phone-quick-auth.operator";
+import SmsOperator from "./sms/sms.operator";
+import SyncRecipientOperator from "./sync-recipient/sync-recipient.operator";
 
 interface NamespaceEditorProps {
   namespace: EditNamespace;
@@ -22,19 +22,19 @@ const NamespaceEditor: React.FC<NamespaceEditorProps> = (props) => {
   const { ns, isEdit } = namespace;
   const [form] = Form.useForm();
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
     handleClose();
     handleFinish?.();
   };
   const onFailure = (err: any) => {
-    console.error('onFailure', err);
+    console.error("onFailure", err);
     const ne = passPalApiErrors(err, NamespaceApiErrorMap);
-    console.log('ne', ne);
+    console.log("ne", ne);
     const fieldMap = {
-      projectId: ['syncRecipient', 'pushProjectKey'],
+      projectId: ["syncRecipient", "pushProjectKey"],
     };
     if (ne.keys) {
-      console.log('ne.keys', ne.keys);
+      console.log("ne.keys", ne.keys);
       ne.keys.forEach((key) => {
         const name = fieldMap[key] || key;
         form.setFields([{ name, errors: [ne.message[key]] }]);
@@ -72,7 +72,7 @@ const NamespaceEditor: React.FC<NamespaceEditorProps> = (props) => {
 
   return (
     <Drawer
-      title={namespace.isScope ? '编辑组织' : isEdit ? '编辑分组' : '新建分组'}
+      title={namespace.isScope ? "编辑组织" : isEdit ? "编辑分组" : "新建分组"}
       open
       width={600}
       onClose={handleClose}
@@ -88,22 +88,22 @@ const NamespaceEditor: React.FC<NamespaceEditorProps> = (props) => {
     >
       <Form name="namespace-editor" labelCol={{ span: 6 }} wrapperCol={{ span: 18 }} autoComplete="off" form={form}>
         <Form.Item
-          label={namespace.isScope ? '组织ID' : '分组ID'}
+          label={namespace.isScope ? "组织ID" : "分组ID"}
           name="key"
           initialValue={isEdit ? ns.key : undefined}
           rules={[
-            { required: true, message: namespace.isScope ? '请填写组织ID' : '请填写分组ID' },
+            { required: true, message: namespace.isScope ? "请填写组织ID" : "请填写分组ID" },
             () => {
               if (!isEdit)
                 return {
                   pattern: /^[a-zA-Z][a-zA-Z0-9._-]{0,29}$/,
-                  message: '1至30位, 必须以英文字母开头，可以包含数字和以下符号(.-_)',
+                  message: "1至30位, 必须以英文字母开头，可以包含数字和以下符号(.-_)",
                 };
             },
           ]}
         >
           <Input
-            placeholder={`${namespace.isScope ? '组织ID' : '分组ID'}需以字母开头,可以包含数字和以下符号(.-_)`}
+            placeholder={`${namespace.isScope ? "组织ID" : "分组ID"}需以字母开头,可以包含数字和以下符号(.-_)`}
             autoComplete="off"
             allowClear
             disabled={isEdit}
@@ -111,9 +111,9 @@ const NamespaceEditor: React.FC<NamespaceEditorProps> = (props) => {
         </Form.Item>
         <Form.Item
           initialValue={isEdit ? ns.name : undefined}
-          label={namespace.isScope ? '组织名' : '分组名'}
+          label={namespace.isScope ? "组织名" : "分组名"}
           name="name"
-          rules={[{ required: true, message: '请填写姓名' }]}
+          rules={[{ required: true, message: "请填写姓名" }]}
         >
           <Input placeholder="请输入分组名" autoComplete="off" allowClear />
         </Form.Item>

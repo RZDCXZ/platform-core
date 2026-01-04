@@ -10,7 +10,11 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Form, FormLabel } from "@/components/ui/form";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useResponsiveCollapse } from "@/hooks";
 
 import type * as React from "react";
@@ -91,7 +95,7 @@ export function SearchForm({
       >
         <div
           ref={containerRef}
-          className="bg-card border-border flex flex-wrap justify-between items-start gap-2 rounded-lg border-[0.5px] p-5 shadow-card"
+          className="bg-card border-border shadow-card flex flex-wrap items-start justify-between gap-2 rounded-lg border-[0.5px] p-5"
         >
           <Collapsible
             open={!isCollapsed || !shouldShowCollapse}
@@ -137,7 +141,7 @@ export function SearchForm({
               {shouldShowCollapse && remainingItems.length > 0 && (
                 <CollapsibleContent>
                   <div
-                    className="grid items-start gap-3 mt-3"
+                    className="mt-3 grid items-start gap-3"
                     style={{
                       gridTemplateColumns: `repeat(${maxColumnsPerRow}, ${columnWidth}px)`,
                     }}
@@ -202,14 +206,20 @@ export function SearchForm({
               </Button>
               {/* 展开/收起按钮 */}
               {shouldShowCollapse && (
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <CollapsibleTrigger asChild>
-                        {isCollapsed ? <ChevronDown className="h-4 w-4 cursor-pointer" /> : <ChevronUp className="h-4 w-4 cursor-pointer" />}
-                      </CollapsibleTrigger>
-                    </TooltipTrigger>
-                    <TooltipContent>{isCollapsed ? "展开" : "收起"}</TooltipContent>
-                  </Tooltip>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <CollapsibleTrigger asChild>
+                      {isCollapsed ? (
+                        <ChevronDown className="h-4 w-4 cursor-pointer" />
+                      ) : (
+                        <ChevronUp className="h-4 w-4 cursor-pointer" />
+                      )}
+                    </CollapsibleTrigger>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    {isCollapsed ? "展开" : "收起"}
+                  </TooltipContent>
+                </Tooltip>
               )}
             </div>
           </Collapsible>

@@ -1,11 +1,11 @@
-import { Card, Descriptions } from 'antd';
-import { Link, useOutletContext } from 'react-router-dom';
-import styled from 'styled-components';
+import { Card, Descriptions } from "antd";
+import { Link, useOutletContext } from "react-router-dom";
+import styled from "styled-components";
 
-import { toUserCheckInRecordTypeText } from 'src/features/user-checkin';
-import { ymdhms } from 'src/lib/lang/time';
+import { toUserCheckInRecordTypeText } from "src/features/user-checkin";
+import { ymdhms } from "src/lib/lang/time";
 
-import { OutletContextData } from './type';
+import { OutletContextData } from "./type";
 
 const UserCheckInInfoPage: React.FC = () => {
   const { userCheckInRecord } = useOutletContext<OutletContextData>();
@@ -19,16 +19,16 @@ const UserCheckInInfoPage: React.FC = () => {
           </Descriptions.Item>
           <Descriptions.Item label="类型">{toUserCheckInRecordTypeText(userCheckInRecord.type)}</Descriptions.Item>
           <Descriptions.Item label="打卡时间">
-            {userCheckInRecord.checkInAt ? ymdhms(userCheckInRecord.checkInAt) : '--'}
+            {userCheckInRecord.checkInAt ? ymdhms(userCheckInRecord.checkInAt) : "--"}
           </Descriptions.Item>
           <Descriptions.Item label="用户来源">
-            {userCheckInRecord.userScope ? userCheckInRecord.userScope : '--'}
+            {userCheckInRecord.userScope ? userCheckInRecord.userScope : "--"}
           </Descriptions.Item>
           <Descriptions.Item label="客户端">
-            {userCheckInRecord.userAgent ? userCheckInRecord.userAgent : '--'}
+            {userCheckInRecord.userAgent ? userCheckInRecord.userAgent : "--"}
           </Descriptions.Item>
           <Descriptions.Item label="打卡IP">
-            {userCheckInRecord.checkInIp ? userCheckInRecord.checkInIp : '--'}
+            {userCheckInRecord.checkInIp ? userCheckInRecord.checkInIp : "--"}
           </Descriptions.Item>
         </Descriptions>
       </Card>

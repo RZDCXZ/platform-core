@@ -15,10 +15,7 @@ export function RedeemGiftCardDialog() {
     defaultValues: {
       uid: "",
     },
-    async onSubmit(
-      data: RedeemGiftCardSchemaType,
-      { toast, close, setError },
-    ) {
+    async onSubmit(data: RedeemGiftCardSchemaType, { toast, close, setError }) {
       if (!giftCard) {
         toast.error("未选择通用礼品卡");
         return;

@@ -117,10 +117,7 @@ export class RecipientController {
   @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(":recipientId")
-  async delete(
-    @Param("recipientId") recipientId: string,
-    @Req() req: Request,
-  ) {
+  async delete(@Param("recipientId") recipientId: string, @Req() req: Request) {
     const dto = req.body as BaseDeleteDto;
     await this.recipientService.delete(recipientId, dto);
   }

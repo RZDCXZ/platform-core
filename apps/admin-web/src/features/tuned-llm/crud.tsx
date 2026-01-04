@@ -1,14 +1,14 @@
-import { ListTunedLlmRequest } from '@haivivi/pal-sdk-ts';
+import { ListTunedLlmRequest } from "@haivivi/pal-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { pal } from "src/services";
 
 /**
  * Api Error
  */
 export const tunedLLMApiErrorMap: { [key: string]: { [key: string]: string } } = {
   DUPLICATE: {
-    key: 'key 已存在',
+    key: "key 已存在",
   },
 };
 

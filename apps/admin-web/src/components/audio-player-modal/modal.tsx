@@ -1,9 +1,9 @@
-import { Modal } from 'antd';
-import { AxiosResponse } from 'axios';
-import AudioPlayer from 'react-h5-audio-player';
-import { styled } from 'styled-components';
+import { Modal } from "antd";
+import { AxiosResponse } from "axios";
+import AudioPlayer from "react-h5-audio-player";
+import { styled } from "styled-components";
 
-import 'react-h5-audio-player/lib/styles.css';
+import "react-h5-audio-player/lib/styles.css";
 
 export type Response<T> = Promise<AxiosResponse<T>>;
 
@@ -16,7 +16,7 @@ export const AudioPlayerModal: React.FC<ModalAudioPlayerProps> = ({ url, onClose
   return (
     <Modal open maskClosable={false} footer={null} onCancel={onClose} destroyOnClose>
       <Container>
-        <AudioPlayer style={{ boxShadow: 'none' }} autoPlay src={url} loop={false} />
+        <AudioPlayer style={{ boxShadow: "none" }} autoPlay src={url} loop={false} />
       </Container>
     </Modal>
   );

@@ -1,8 +1,8 @@
-import { Select } from 'antd';
-import { useEffect, useState } from 'react';
+import { Select } from "antd";
+import { useEffect, useState } from "react";
 
-import { pushProjectStatusUiList } from './dto';
-import { listPushProjects } from './service';
+import { pushProjectStatusUiList } from "./dto";
+import { listPushProjects } from "./service";
 
 export function PushProjectStatusSelect({ ...props }) {
   return (
@@ -21,7 +21,7 @@ export function ProjectSelect({ ...props }) {
 
   useEffect(() => {
     const fetchResourceLabel = async () => {
-      const { result } = await listPushProjects({ sort: '-createAt', limit: 1000, withDeleted: true });
+      const { result } = await listPushProjects({ sort: "-createAt", limit: 1000, withDeleted: true });
       setprojects(result);
     };
     fetchResourceLabel();

@@ -32,7 +32,7 @@ const useHook = ({
     useState(false);
   const [pendingLanguage, setPendingLanguage] = useState<string | null>(null);
 
-  const { hasPermission: canEdit} = usePermission({
+  const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.owc.policy.edit],
   });
 
@@ -120,7 +120,7 @@ const useHook = ({
     switchLanguage,
     documentOptions,
     wwwEndpoint,
-    canEdit
+    canEdit,
   };
 };
 

@@ -1,9 +1,9 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
+import { fakerZH_CN as faker } from "@faker-js/faker";
 
-import { CreateDeliveryRecordDto, createPushDeliveryRecord } from 'src/features/push/delivery-record';
-import { collectMessageStatus, listMessages } from 'src/features/push/message';
-import { listProviders, Provider } from 'src/features/push/provider';
-import { getRecipient, listRecipients } from 'src/features/push/recipient';
+import { CreateDeliveryRecordDto, createPushDeliveryRecord } from "src/features/push/delivery-record";
+import { collectMessageStatus, listMessages } from "src/features/push/message";
+import { listProviders, Provider } from "src/features/push/provider";
+import { getRecipient, listRecipients } from "src/features/push/recipient";
 
 export const cookDeliveryRecords = async (count: number = 50) => {
   const { total: totalMessages } = await listMessages({ limit: 1000 });
@@ -35,14 +35,14 @@ export const cookDeliveryRecords = async (count: number = 50) => {
           const recipient = await getRecipient(recipientIds[index]);
           const dto: CreateDeliveryRecordDto = {
             status: faker.helpers.arrayElement([
-              'SENT',
-              'PENDING',
-              'SENDING',
-              'DELIVERED',
-              'READ',
-              'FAILED',
-              'REVOKED',
-              'EXPIRED',
+              "SENT",
+              "PENDING",
+              "SENDING",
+              "DELIVERED",
+              "READ",
+              "FAILED",
+              "REVOKED",
+              "EXPIRED",
             ]),
             projectId,
             messageId: message.id,
@@ -50,7 +50,7 @@ export const cookDeliveryRecords = async (count: number = 50) => {
             providerId: provider.id,
             userId: recipient.userId,
             providerMsgId: faker.string.uuid(),
-            errorCode: faker.internet.httpStatusCode({ types: ['clientError', 'serverError'] }).toString(),
+            errorCode: faker.internet.httpStatusCode({ types: ["clientError", "serverError"] }).toString(),
             errorMessage: faker.lorem.sentence(),
             sendAt: new Date(),
             deliveredAt: faker.date.soon(),

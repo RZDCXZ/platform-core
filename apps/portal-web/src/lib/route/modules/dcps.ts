@@ -30,8 +30,7 @@ export const dcpsRoutes = {
     },
     character: {
       view: {
-        path: (series: string): string =>
-          `/dcps/series/${series}/characters`,
+        path: (series: string): string => `/dcps/series/${series}/characters`,
         permission: [dcpsPermissions.view],
       },
     },

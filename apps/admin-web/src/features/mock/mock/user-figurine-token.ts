@@ -1,8 +1,8 @@
-import { faker } from '@faker-js/faker';
-import { CreateUserFigurineTokenDto } from '@haivivi/pal-sdk-ts';
-import { times } from 'lodash';
+import { faker } from "@faker-js/faker";
+import { CreateUserFigurineTokenDto } from "@haivivi/pal-sdk-ts";
+import { times } from "lodash";
 
-import { pal } from 'src/services';
+import { pal } from "src/services";
 
 export const cookUserFigurineTokens = async (count: number = 10) => {
   const figurinesResp = await pal.listFigurine({ _limit: 1000 });

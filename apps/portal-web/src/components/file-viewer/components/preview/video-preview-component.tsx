@@ -27,7 +27,7 @@ export const VideoPreviewComponent: React.FC<VideoPreviewComponentProps> = ({
   className,
   name: _name,
   onError,
-  options = {}
+  options = {},
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [volumeBarWidth, setVolumeBarWidth] = useState<number>(0);
@@ -75,13 +75,13 @@ export const VideoPreviewComponent: React.FC<VideoPreviewComponentProps> = ({
       "volume",
       "captions",
       "settings",
-      "fullscreen"
+      "fullscreen",
     ],
     fullscreen: {
       enabled: true,
       fallback: "force",
     },
-    ...options
+    ...options,
   };
 
   if (!videoUrl) {
@@ -99,7 +99,7 @@ export const VideoPreviewComponent: React.FC<VideoPreviewComponentProps> = ({
             : {}),
           width: "100%",
           maxWidth: "100%",
-          maxHeight: "80vh"
+          maxHeight: "80vh",
         } as CSSProperties
       }
     >

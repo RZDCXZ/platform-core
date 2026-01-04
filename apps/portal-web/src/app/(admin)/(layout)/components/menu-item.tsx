@@ -100,7 +100,10 @@ export function MenuItem({ item, activeKeys }: MenuItemProps) {
         disabled={item.disabled}
         className={`data-[active=true]:bg-sidebar-primary data-[active=true]:rounded-lg data-[active=true]:font-normal ${item.disabled ? "hover:bg-transparent focus:bg-transparent" : ""}`}
       >
-        <Link href={item.url || ""} className={`px-3 ${item.disabled ? "pointer-events-none" : ""}`}>
+        <Link
+          href={item.url || ""}
+          className={`px-3 ${item.disabled ? "pointer-events-none" : ""}`}
+        >
           {Icon ? Icon : null}
           <span>{item.label}</span>
         </Link>

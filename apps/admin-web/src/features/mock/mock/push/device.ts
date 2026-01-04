@@ -1,9 +1,9 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { times } from 'lodash';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { times } from "lodash";
 
-import { CreateDeviceDto, createPushDevice } from 'src/features/push/device';
-import { listProviders } from 'src/features/push/provider';
-import { listRecipients } from 'src/features/push/recipient';
+import { CreateDeviceDto, createPushDevice } from "src/features/push/device";
+import { listProviders } from "src/features/push/provider";
+import { listRecipients } from "src/features/push/recipient";
 
 export const cookPushDevices = async (count: number = 30) => {
   times(count).map(async (num) => {
@@ -20,7 +20,7 @@ export const cookPushDevices = async (count: number = 30) => {
         projectKey: provider[0].project.key,
         providerKey: provider[0].key,
         deviceToken: faker.string.alpha(5),
-        platform: faker.helpers.arrayElement(['iOS', 'Android', 'HarmonyOS']),
+        platform: faker.helpers.arrayElement(["iOS", "Android", "HarmonyOS"]),
         deviceModel: faker.string.alphanumeric(9).toUpperCase(),
         lastActiveTime: faker.date.soon(),
       };

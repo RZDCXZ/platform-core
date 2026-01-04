@@ -62,7 +62,7 @@ function TextTruncate({
     return isTruncatedByLength ? (
       <Tooltip>
         <TooltipTrigger asChild>{content}</TooltipTrigger>
-        <TooltipContent className="max-w-[400px] whitespace-normal break-words text-wrap">
+        <TooltipContent className="max-w-[400px] whitespace-normal text-wrap break-words">
           {text}
         </TooltipContent>
       </Tooltip>
@@ -95,7 +95,7 @@ function TextTruncate({
   return isTruncated ? (
     <Tooltip>
       <TooltipTrigger asChild>{content}</TooltipTrigger>
-      <TooltipContent className="max-w-[400px] whitespace-normal break-words text-wrap">
+      <TooltipContent className="max-w-[400px] whitespace-normal text-wrap break-words">
         {text}
       </TooltipContent>
     </Tooltip>

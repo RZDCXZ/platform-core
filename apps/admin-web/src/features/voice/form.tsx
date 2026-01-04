@@ -1,8 +1,8 @@
-import { Select } from 'antd';
-import { SelectProps } from 'antd/es/select';
-import { useId } from 'react';
+import { Select } from "antd";
+import { SelectProps } from "antd/es/select";
+import { useId } from "react";
 
-import { useVoiceList } from './crud';
+import { useVoiceList } from "./crud";
 
 /**
  * 声音资源选择
@@ -14,12 +14,12 @@ export const VoiceSelect: React.FC<SelectProps> = (props) => {
   const baseKey = useId();
   const _props: SelectProps & { key?: string } = {
     showSearch: true,
-    optionFilterProp: 'children',
+    optionFilterProp: "children",
     ...props,
     popupMatchSelectWidth: false,
     loading: !fetched || loading,
     disabled: !fetched,
-    placeholder: !fetched ? '加载中...' : props.placeholder || '声音资源',
+    placeholder: !fetched ? "加载中..." : props.placeholder || "声音资源",
     defaultValue: !fetched ? undefined : props.defaultValue,
     key: !fetched ? `${baseKey}_loading` : baseKey,
   };

@@ -10,7 +10,10 @@ import {
 export class FakeIdentityProvider implements IdentityProvider {
   constructor(private readonly config: FakeConfig) {}
 
-  async verify(name: string, identity: string): Promise<IdentityVerificationResult> {
+  async verify(
+    name: string,
+    identity: string,
+  ): Promise<IdentityVerificationResult> {
     if (!this.config.enabled) {
       return {
         success: false,

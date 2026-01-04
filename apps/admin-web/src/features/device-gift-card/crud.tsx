@@ -1,7 +1,7 @@
-import { ListDeviceGiftCardsRequest } from '@haivivi/pal-sdk-ts';
+import { ListDeviceGiftCardsRequest } from "@haivivi/pal-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { pal } from "src/services";
 
 /**
  * 获取设备礼品卡列表
@@ -28,6 +28,6 @@ export const useDeviceGiftCard = (searchCriteria: string) => {
  */
 export const deviceGiftCardApiErrorMap: { [key: string]: { [key: string]: string } } = {
   DUPLICATE: {
-    code: 'code已存在，请重新输入',
+    code: "code已存在，请重新输入",
   },
 };

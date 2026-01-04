@@ -1,13 +1,13 @@
-import { UserOutlined } from '@ant-design/icons';
-import { message, Spin } from 'antd';
-import { UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
+import { UserOutlined } from "@ant-design/icons";
+import { message, Spin } from "antd";
+import { UIMatch, useMatches, useNavigate, useParams } from "react-router-dom";
 
-import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { useUserCheckIn } from 'src/features/user-checkin';
-import { ymdhms } from 'src/lib/lang/time';
-import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
-import { pal } from 'src/services';
+import DetailLayout, { DeleteOperator, OperatorProps } from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { useUserCheckIn } from "src/features/user-checkin";
+import { ymdhms } from "src/lib/lang/time";
+import { Entry, getMenuItems, RouteHandle } from "src/lib/react-sitemap";
+import { pal } from "src/services";
 
 type UserCheckInDetailLayoutProps = {
   entities: Entry[];
@@ -20,7 +20,7 @@ const UserCheckInDetailLayout: React.FC<UserCheckInDetailLayoutProps> = ({ entit
 
   // 找到match的pathname中包含id的第一个match
   const findMatch = matches.find((match) => match.pathname.includes(id));
-  const menuItems = getMenuItems(entities, findMatch.pathname + '/');
+  const menuItems = getMenuItems(entities, findMatch.pathname + "/");
 
   const [userCheckInState] = useUserCheckIn(id);
 
@@ -28,8 +28,8 @@ const UserCheckInDetailLayout: React.FC<UserCheckInDetailLayoutProps> = ({ entit
 
   const handleDelete = (id: string) => {
     pal.deleteUserCheckInRecord({ userCheckInRecordId: id }).then(() => {
-      message.success('删除成功');
-      navigate('/pal/membership/user-checkin');
+      message.success("删除成功");
+      navigate("/pal/membership/user-checkin");
     });
   };
 
@@ -52,7 +52,7 @@ const UserCheckInDetailLayout: React.FC<UserCheckInDetailLayoutProps> = ({ entit
       <DetailLayout
         menuItems={menuItems}
         title={{
-          label: '打卡记录ID',
+          label: "打卡记录ID",
           content: userCheckInRecord?.id,
         }}
         icon={<UserOutlined />}

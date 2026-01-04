@@ -1,4 +1,4 @@
-import { isNil } from 'lodash';
+import { isNil } from "lodash";
 
 export function fixed(x: number | string, precision = 2) {
   if (isNil(x)) return x;
@@ -12,12 +12,12 @@ export function fixedN(x: number, precision = 2) {
 
 export function toPercent(x: number | string, precision = 1) {
   if (isNil(x)) return x;
-  return (Number.parseFloat(x as string) * 100).toFixed(precision) + '%';
+  return (Number.parseFloat(x as string) * 100).toFixed(precision) + "%";
 }
 
 export function withPercent(x: number | string, precision = 1) {
   if (isNil(x)) return x;
-  return Number.parseFloat(x as string).toFixed(precision) + '%';
+  return Number.parseFloat(x as string).toFixed(precision) + "%";
 }
 
 export const toFixed =
@@ -27,7 +27,7 @@ export const toFixed =
 
 export function scale(x: number | string | undefined, factor = 1) {
   if (isNil(x)) return x;
-  let decimalCount = factor.toString().split('.')[1]?.length || 0;
+  let decimalCount = factor.toString().split(".")[1]?.length || 0;
   return (Number.parseFloat(x as string) * factor).toFixed(decimalCount);
 }
 

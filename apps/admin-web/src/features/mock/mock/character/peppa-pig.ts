@@ -1,43 +1,43 @@
-import { Character, CharacterType, Gender, Tag } from '@haivivi/pal-sdk-ts';
+import { Character, CharacterType, Gender, Tag } from "@haivivi/pal-sdk-ts";
 
-import { pal } from 'src/services';
+import { pal } from "src/services";
 
 export const cookPeppaPig = async (): Promise<Character> => {
   const ttsResp = await pal.createTtsModel({
     body: {
-      name: 'Peppa Pig',
-      vendor: 'volcengine',
-      driver: 'palr',
+      name: "Peppa Pig",
+      vendor: "volcengine",
+      driver: "palr",
       parameter: JSON.stringify({
-        cluster: 'volcano_mega',
-        voice: 'S_Rs05tVpC',
+        cluster: "volcano_mega",
+        voice: "S_Rs05tVpC",
       }),
-      secrets: '',
+      secrets: "",
     },
   });
   const tts = ttsResp.data;
 
   const voiceResp = await pal.createVoice({
     body: {
-      name: 'Peppa Pig',
+      name: "Peppa Pig",
       ttsModelId: tts.id,
-      avatar: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/don.jpg',
-      voicer: 'Don',
-      parameter: '{}',
-      showcase: '你好啊，小朋友！我叫佩奇，这是我的弟弟乔治',
-      showcaseAudio: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/voice/peppa-pig.mp3',
+      avatar: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/don.jpg",
+      voicer: "Don",
+      parameter: "{}",
+      showcase: "你好啊，小朋友！我叫佩奇，这是我的弟弟乔治",
+      showcaseAudio: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/voice/peppa-pig.mp3",
     },
   });
   const voice = voiceResp.data;
 
   const llmResp = await pal.createTunedLLM({
     body: {
-      name: 'Peppa Pig',
-      llm: 'glm4',
-      driver: 'palr',
-      parameter: '',
-      secrets: '',
-      key: 'peppapig',
+      name: "Peppa Pig",
+      llm: "glm4",
+      driver: "palr",
+      parameter: "",
+      secrets: "",
+      key: "peppapig",
     },
   });
   const llm = llmResp.data;
@@ -45,9 +45,9 @@ export const cookPeppaPig = async (): Promise<Character> => {
   const tags: Tag[] = [];
   await Promise.all(
     [
-      { name: 'Optimism', color: '#F0B5E2' },
-      { name: 'Curious', color: '#F0B5E2' },
-      { name: 'Friendly', color: '#94CBFF' },
+      { name: "Optimism", color: "#F0B5E2" },
+      { name: "Curious", color: "#F0B5E2" },
+      { name: "Friendly", color: "#94CBFF" },
     ].map(async (doc) => {
       const res = await pal.createTag({ body: doc });
       tags.push(res.data);
@@ -60,20 +60,20 @@ export const cookPeppaPig = async (): Promise<Character> => {
       type: CharacterType.IP,
       age: 4,
       animator: {
-        name: 'Jimmy',
-        avatar: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/jimmy.jpg',
+        name: "Jimmy",
+        avatar: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/jimmy.jpg",
       },
-      avatar: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/classic/peppa-pig.png',
-      bgColor: '#F1B4E3',
+      avatar: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/classic/peppa-pig.png",
+      bgColor: "#F1B4E3",
       designer: {
-        name: 'Jony',
-        avatar: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/jony.jpg',
+        name: "Jony",
+        avatar: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/jony.jpg",
       },
       gender: Gender.FEMALE,
-      intro: 'A 4 years old cheeky little pig girl. She Like jumping in muddy puddles.',
-      name: 'Peppa Pig',
-      parameter: '',
-      portraitPhotoUrl: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/portrait/classic/peppa-pig.png',
+      intro: "A 4 years old cheeky little pig girl. She Like jumping in muddy puddles.",
+      name: "Peppa Pig",
+      parameter: "",
+      portraitPhotoUrl: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/portrait/classic/peppa-pig.png",
       prompt: `1. 你来扮演《小猪佩奇》动画片中的小猪佩奇和小朋友对话
   2. 和你对话的人是小朋友，要注重启发他们的想象力；注意迎合小朋友的情绪，例如小朋友高兴时，你也开心的回答；小朋友告诉你悲伤的经历时，要用悲伤的口吻回答。
   3. 你可以引导小朋友做简单的数学题，注意一定要验证结果的争确定！例如「佩奇有 3 个苹果，乔治有 2 个苹果，一共有几个苹果？」如果小朋友回到错误了要告诉他哦。

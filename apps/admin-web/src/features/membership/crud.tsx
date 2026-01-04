@@ -1,8 +1,8 @@
-import { ListMembershipsRequest } from '@haivivi/pal-sdk-ts';
-import { useEffect } from 'react';
+import { ListMembershipsRequest } from "@haivivi/pal-sdk-ts";
+import { useEffect } from "react";
 
-import { useApi, useQuery } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import { useApi, useQuery } from "src/lib/react-api";
+import { pal } from "src/services";
 
 /**
  * 获取会员列表

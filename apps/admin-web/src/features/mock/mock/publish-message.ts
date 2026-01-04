@@ -1,8 +1,8 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { CreatePublishMessageDto, MessageResourceType, MessageType } from '@haivivi/pal-sdk-ts';
-import { range } from 'lodash';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { CreatePublishMessageDto, MessageResourceType, MessageType } from "@haivivi/pal-sdk-ts";
+import { range } from "lodash";
 
-import { pal, pms } from 'src/services';
+import { pal, pms } from "src/services";
 
 export const cookPublishMessages = async (count: number = 30) => {
   const reportId = (await pal.listReports({ _limit: 1 })).data[0].id;

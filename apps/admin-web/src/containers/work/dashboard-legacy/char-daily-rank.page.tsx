@@ -1,22 +1,22 @@
-import { DownloadOutlined } from '@ant-design/icons';
-import { AggregateCharDailyRankRequest } from '@haivivi/pal-sdk-ts';
-import { Button, Card, Flex, Tooltip } from 'antd';
-import dayjs from 'dayjs';
-import timezone from 'dayjs/plugin/timezone';
-import utc from 'dayjs/plugin/utc';
-import { isArray, orderBy } from 'lodash';
-import { useMemo } from 'react';
+import { DownloadOutlined } from "@ant-design/icons";
+import { AggregateCharDailyRankRequest } from "@haivivi/pal-sdk-ts";
+import { Button, Card, Flex, Tooltip } from "antd";
+import dayjs from "dayjs";
+import timezone from "dayjs/plugin/timezone";
+import utc from "dayjs/plugin/utc";
+import { isArray, orderBy } from "lodash";
+import { useMemo } from "react";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { DashboardDatepicker, presetRangeValues } from 'src/components/dashboard-datepicker';
-import { PermissionControl } from 'src/components/permission-control';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { useDailyRank } from 'src/features/daily-dashboard';
-import { useSlice } from 'src/lib/react-slice';
-import { ListCharDailyRank } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { DashboardDatepicker, presetRangeValues } from "src/components/dashboard-datepicker";
+import { PermissionControl } from "src/components/permission-control";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { useDailyRank } from "src/features/daily-dashboard";
+import { useSlice } from "src/lib/react-slice";
+import { ListCharDailyRank } from "src/services";
 
-import { charDailyRankColumns } from './char-daily-rank.columns';
-import TitleContainer from './title-container';
+import { charDailyRankColumns } from "./char-daily-rank.columns";
+import TitleContainer from "./title-container";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -25,7 +25,7 @@ const Title = ({ onExportClick, onChangeDate }) => {
     <TitleContainer>
       <Flex align="center">
         <p>角色每日活跃度</p>
-        <PermissionControl requiredRoles={['biz:work-report-admin']}>
+        <PermissionControl requiredRoles={["biz:work-report-admin"]}>
           <Tooltip title="导出">
             <Button type="link" size="large" onClick={onExportClick}>
               <DownloadOutlined />
@@ -34,7 +34,7 @@ const Title = ({ onExportClick, onChangeDate }) => {
         </PermissionControl>
       </Flex>
       <DashboardDatepicker
-        pickerOptions={['yesterday', 'past7Days', 'past30Days', 'custom']}
+        pickerOptions={["yesterday", "past7Days", "past30Days", "custom"]}
         onChange={(e) => onChangeDate(e)}
         defaultValue="past30Days"
         format="YYYY-MM-DD"
@@ -44,8 +44,8 @@ const Title = ({ onExportClick, onChangeDate }) => {
 };
 
 const defaultQuery: AggregateCharDailyRankRequest = {
-  startTime: dayjs(presetRangeValues.past30Days[0]).format('YYYY-MM-DD'),
-  endTime: dayjs(presetRangeValues.past30Days[1]).format('YYYY-MM-DD'),
+  startTime: dayjs(presetRangeValues.past30Days[0]).format("YYYY-MM-DD"),
+  endTime: dayjs(presetRangeValues.past30Days[1]).format("YYYY-MM-DD"),
 };
 
 type Search = AggregateCharDailyRankRequest & {
@@ -71,7 +71,7 @@ const initState: State = {
   tableSearch: {
     _limit: 5,
     _offset: 0,
-    _sort: '-dailyConversationCountAgg',
+    _sort: "-dailyConversationCountAgg",
   },
 };
 
@@ -94,8 +94,8 @@ const toQuery = (values: Search, timezone): AggregateCharDailyRankRequest => {
   const { timeRange, ...rest } = values;
 
   if (timeRange && isArray(timeRange) && timeRange[0] && timeRange[1]) {
-    rest.startTime = dayjs(timeRange[0]).format('YYYY-MM-DD');
-    rest.endTime = dayjs(timeRange[1]).format('YYYY-MM-DD');
+    rest.startTime = dayjs(timeRange[0]).format("YYYY-MM-DD");
+    rest.endTime = dayjs(timeRange[1]).format("YYYY-MM-DD");
   } else {
     rest.startTime = defaultQuery.startTime;
     rest.endTime = defaultQuery.endTime;
@@ -113,21 +113,21 @@ export const CharDailyRankLegacyPage = () => {
     if (!listCharDailyRankState.result) return [];
 
     const _sort = tableSearch._sort || initState.tableSearch._sort;
-    const sortBy = _sort.startsWith('-') ? _sort.slice(1) : _sort;
-    const sortOrder = _sort.startsWith('-') ? 'desc' : 'asc';
+    const sortBy = _sort.startsWith("-") ? _sort.slice(1) : _sort;
+    const sortOrder = _sort.startsWith("-") ? "desc" : "asc";
 
     return orderBy(listCharDailyRankState.result, [sortBy], [sortOrder]);
   }, [listCharDailyRankState, tableSearch]);
 
-  let filenameSupplement = '';
+  let filenameSupplement = "";
   if (search.timeRange && isArray(search.timeRange) && search.timeRange[0] && search.timeRange[1]) {
-    const startDate = dayjs(search.timeRange[0]).format('YYYYMMDD');
-    const endDate = dayjs(search.timeRange[1]).format('YYYYMMDD');
+    const startDate = dayjs(search.timeRange[0]).format("YYYYMMDD");
+    const endDate = dayjs(search.timeRange[1]).format("YYYYMMDD");
     filenameSupplement = startDate === endDate ? endDate : `${startDate}-${endDate}`;
   }
   const filename = filenameSupplement
-    ? `角色活跃度排名_${filenameSupplement}_${dayjs().format('YYYY-MM-DD')}.xlsx`
-    : `角色活跃度排名_${dayjs().format('YYYY-MM-DD')}.xlsx`;
+    ? `角色活跃度排名_${filenameSupplement}_${dayjs().format("YYYY-MM-DD")}.xlsx`
+    : `角色活跃度排名_${dayjs().format("YYYY-MM-DD")}.xlsx`;
 
   return (
     <Card
@@ -143,7 +143,7 @@ export const CharDailyRankLegacyPage = () => {
         columns={charDailyRankColumns}
         showColumnsFilter={false}
         loading={listCharDailyRankState.loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={activityData}
         onChange={(props) => dispatch.setTableSearch({ ...tableSearch, ...props })}
         showHeader={false}

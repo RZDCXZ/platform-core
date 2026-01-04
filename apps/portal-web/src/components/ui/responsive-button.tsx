@@ -27,7 +27,7 @@ export function ResponsiveButton({
       <TooltipTrigger asChild>
         <Button className={cn("items-center gap-1.5", className)} {...props}>
           <Icon size={16} />
-          <span className="hidden @3xl:inline">{label}</span>
+          <span className="@3xl:inline hidden">{label}</span>
         </Button>
       </TooltipTrigger>
       <TooltipContent className="@3xl:hidden">{label}</TooltipContent>

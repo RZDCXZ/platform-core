@@ -1,23 +1,23 @@
-import { ListUsersRequest, User } from '@haivivi/auth-sdk-ts';
-import { Button, Flex, Form, Input, InputProps, Modal, Select, SelectProps } from 'antd';
-import { isMongoId } from 'class-validator';
-import { useEffect, useState } from 'react';
+import { ListUsersRequest, User } from "@haivivi/auth-sdk-ts";
+import { Button, Flex, Form, Input, InputProps, Modal, Select, SelectProps } from "antd";
+import { isMongoId } from "class-validator";
+import { useEffect, useState } from "react";
 
-import { AdColumnsType, AdTable } from 'src/components/antd/ad-table';
-import { PAL_USER_SCOPES } from 'src/config';
-import { useUserList } from 'src/features/admin-user/crud';
-import { getPhoneNumber } from 'src/features/phone/crud';
-import { useApi } from 'src/lib/react-api';
-import { auth } from 'src/services';
+import { AdColumnsType, AdTable } from "src/components/antd/ad-table";
+import { PAL_USER_SCOPES } from "src/config";
+import { useUserList } from "src/features/admin-user/crud";
+import { getPhoneNumber } from "src/features/phone/crud";
+import { useApi } from "src/lib/react-api";
+import { auth } from "src/services";
 
 export function AsyncUserSelect({ ...props }: InputProps) {
   const [, getUser] = useApi(auth.getUser);
   const [visible, setVisible] = useState(false);
-  const [displayValue, setDisplayValue] = useState('');
-  const [initialSearch, setInitialSearch] = useState('');
+  const [displayValue, setDisplayValue] = useState("");
+  const [initialSearch, setInitialSearch] = useState("");
 
   const handleSetDisplayValue = (user: User) => {
-    const phoneString = getPhoneNumber({ dialingPrefix: user.dialingPrefix, phone: user.phone, defaultValue: '' });
+    const phoneString = getPhoneNumber({ dialingPrefix: user.dialingPrefix, phone: user.phone, defaultValue: "" });
     const searchValue = phoneString ? user.phone : user.nickname;
     setInitialSearch(searchValue);
     return phoneString ? `${user.id.slice(-6)} (${phoneString})` : `${user.id.slice(-6)} (无手机号)`;
@@ -39,18 +39,18 @@ export function AsyncUserSelect({ ...props }: InputProps) {
         }
       });
     } else {
-      setDisplayValue('');
-      setInitialSearch('');
+      setDisplayValue("");
+      setInitialSearch("");
     }
   }, [props.value]);
 
   return (
-    <div style={{ position: 'relative' }}>
+    <div style={{ position: "relative" }}>
       <Input
         {...props}
         value={displayValue}
         onClick={() => setVisible(true)}
-        style={{ cursor: 'pointer' }}
+        style={{ cursor: "pointer" }}
         allowClear
       />
       {visible && (
@@ -69,7 +69,7 @@ interface ScopeSelectProps extends SelectProps {
 }
 
 export function ScopeSelect({ defaultFirst, ...props }: ScopeSelectProps) {
-  const scopes = PAL_USER_SCOPES.split(',');
+  const scopes = PAL_USER_SCOPES.split(",");
 
   useEffect(() => {
     if (defaultFirst && !props.value && scopes.length > 0) {
@@ -107,7 +107,7 @@ const defaultQuery: UserListSearchValues = {
   _limit: 10,
   _offset: 0,
   _sort: ListUsersRequest.Sort.CREATE_AT_DESC,
-  scope: PAL_USER_SCOPES.split(','),
+  scope: PAL_USER_SCOPES.split(","),
 };
 
 const toUserModalQuery = (search: UserListSearchValues): ListUsersRequest => {
@@ -140,40 +140,40 @@ export function UserModal({ onCancel, onSelectUser, initialValues }: UserModalPr
 
   const columns: AdColumnsType<User> = [
     {
-      title: '用户昵称',
-      dataIndex: 'nickname',
-      key: 'nickname',
+      title: "用户昵称",
+      dataIndex: "nickname",
+      key: "nickname",
       render: (text, record) => {
-        return text || '-';
+        return text || "-";
       },
     },
     {
-      title: '手机号',
-      dataIndex: 'phone',
-      key: 'phone',
+      title: "手机号",
+      dataIndex: "phone",
+      key: "phone",
       render: (_, record) => {
         return getPhoneNumber({
           dialingPrefix: record.dialingPrefix,
           phone: record.phone,
-          defaultValue: '无手机号',
+          defaultValue: "无手机号",
         });
       },
     },
     {
-      title: '邮箱',
-      dataIndex: 'email',
-      key: 'email',
-      render: (text) => text || '-',
+      title: "邮箱",
+      dataIndex: "email",
+      key: "email",
+      render: (text) => text || "-",
     },
     {
-      title: '用户来源',
-      dataIndex: 'scope',
-      key: 'scope',
-      render: (text) => text || '-',
+      title: "用户来源",
+      dataIndex: "scope",
+      key: "scope",
+      render: (text) => text || "-",
     },
     {
-      title: '操作',
-      key: 'action',
+      title: "操作",
+      key: "action",
       render: (_, record) => (
         <Button type="link" onClick={() => onSelectUser(record)}>
           选择
@@ -188,12 +188,12 @@ export function UserModal({ onCancel, onSelectUser, initialValues }: UserModalPr
         <Form
           form={form}
           layout="inline"
-          style={{ display: 'flex', alignItems: 'center' }}
+          style={{ display: "flex", alignItems: "center" }}
           onFinish={handleSearch}
           initialValues={search}
         >
           <Form.Item name="scope">
-            <ScopeSelect style={{ minWidth: '200px' }} placeholder="请选择用户来源" allowClear />
+            <ScopeSelect style={{ minWidth: "200px" }} placeholder="请选择用户来源" allowClear />
           </Form.Item>
           <Form.Item name="search">
             <Input style={{ width: 300 }} placeholder="请输入用户 ID /手机号(不含区号)/邮箱" allowClear />

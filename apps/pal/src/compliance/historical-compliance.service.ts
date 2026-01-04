@@ -30,7 +30,7 @@ export class HistoricalComplianceService {
 
   constructor(
     @InjectConnection()
-    private readonly connection: Connection
+    private readonly connection: Connection,
   ) {
     // 初始化内容检查器
     this.contentChecker = new ContentChecker({
@@ -49,9 +49,8 @@ export class HistoricalComplianceService {
    * @param customFilters 自定义过滤条件，key为集合名，value为MongoDB查询条件
    */
   async historicalComplianceCheck(
-    customFilters?: Record<string, any>
+    customFilters?: Record<string, any>,
   ): Promise<{ reportUrl?: string; totalRejects: number }> {
-
     try {
       // 初始化数据存储
       this.rejectData.clear();
@@ -74,7 +73,9 @@ export class HistoricalComplianceService {
       );
 
       this.logger.log("Historical compliance check completed for job");
-      this.logger.log("Excel report generated and uploaded to MinIO with separate sheets for each resource type");
+      this.logger.log(
+        "Excel report generated and uploaded to MinIO with separate sheets for each resource type",
+      );
       this.logger.log(`Total rejected fields: ${totalRejects}`);
 
       return {
@@ -90,7 +91,10 @@ export class HistoricalComplianceService {
   /**
    * 直接处理集合数据，不使用队列
    */
-  private async processCollectionDirectly(collectionName: string, filter?: any): Promise<void> {
+  private async processCollectionDirectly(
+    collectionName: string,
+    filter?: any,
+  ): Promise<void> {
     this.logger.log(
       `Starting direct processing for collection: ${collectionName}`,
     );
@@ -114,7 +118,9 @@ export class HistoricalComplianceService {
       );
 
       if (totalDocs === 0) {
-        this.logger.log(`No documents found in collection ${collectionName} with current filter`);
+        this.logger.log(
+          `No documents found in collection ${collectionName} with current filter`,
+        );
         return;
       }
 
@@ -144,10 +150,7 @@ export class HistoricalComplianceService {
           }
 
           // 直接处理批次合规检查
-          await this.processBatchComplianceCheck(
-            collectionName,
-            docs,
-          );
+          await this.processBatchComplianceCheck(collectionName, docs);
 
           this.logger.log(
             `Completed batch ${batchIndex + 1}/${totalBatches} for collection ${collectionName} with ${docs.length} documents`,
@@ -217,7 +220,12 @@ export class HistoricalComplianceService {
         }
 
         // 记录被拒绝的字段
-        await this.logRejectedFields(collectionName, doc._id.toString(), fieldResults, contentFields);
+        await this.logRejectedFields(
+          collectionName,
+          doc._id.toString(),
+          fieldResults,
+          contentFields,
+        );
 
         // 计算总体状态
         const hasViolation = fieldResults.some(
@@ -265,12 +273,36 @@ export class HistoricalComplianceService {
     switch (collectionName) {
       case "virtualdevices":
         return [
-          { name: "avatar", type: ContentType.IMAGE, bizType: "VIRTUAL_DEVICES_AVATAR" },
-          { name: "name", type: ContentType.TEXT, bizType: "VIRTUAL_DEVICES_NAME" },
-          { name: "prompt", type: ContentType.TEXT, bizType: "VIRTUAL_DEVICES_PROMPT" },
-          { name: "story", type: ContentType.TEXT, bizType: "VIRTUAL_DEVICES_STORY" },
-          { name: "child.name", type: ContentType.TEXT, bizType: "VIRTUAL_DEVICES_CHILD_NAME" },
-          { name: "child.avatarUrl", type: ContentType.IMAGE, bizType: "VIRTUAL_DEVICES_CHILD_AVATAR" },
+          {
+            name: "avatar",
+            type: ContentType.IMAGE,
+            bizType: "VIRTUAL_DEVICES_AVATAR",
+          },
+          {
+            name: "name",
+            type: ContentType.TEXT,
+            bizType: "VIRTUAL_DEVICES_NAME",
+          },
+          {
+            name: "prompt",
+            type: ContentType.TEXT,
+            bizType: "VIRTUAL_DEVICES_PROMPT",
+          },
+          {
+            name: "story",
+            type: ContentType.TEXT,
+            bizType: "VIRTUAL_DEVICES_STORY",
+          },
+          {
+            name: "child.name",
+            type: ContentType.TEXT,
+            bizType: "VIRTUAL_DEVICES_CHILD_NAME",
+          },
+          {
+            name: "child.avatarUrl",
+            type: ContentType.IMAGE,
+            bizType: "VIRTUAL_DEVICES_CHILD_AVATAR",
+          },
         ];
       case "pods":
         return [
@@ -278,14 +310,26 @@ export class HistoricalComplianceService {
         ];
       case "podmembers":
         return [
-          { name: "alias", type: ContentType.TEXT, bizType: "PODS_MEMBER_ALIAS" },
+          {
+            name: "alias",
+            type: ContentType.TEXT,
+            bizType: "PODS_MEMBER_ALIAS",
+          },
         ];
       case "users":
         return [
           { name: "avatar", type: ContentType.IMAGE, bizType: "USER_AVATAR" },
           { name: "intro", type: ContentType.TEXT, bizType: "USER_INTRO" },
-          { name: "nickname", type: ContentType.TEXT, bizType: "USER_NICKNAME" },
-          { name: "username", type: ContentType.TEXT, bizType: "USER_USERNAME" },
+          {
+            name: "nickname",
+            type: ContentType.TEXT,
+            bizType: "USER_NICKNAME",
+          },
+          {
+            name: "username",
+            type: ContentType.TEXT,
+            bizType: "USER_USERNAME",
+          },
         ];
       default:
         this.logger.warn(
@@ -412,13 +456,13 @@ export class HistoricalComplianceService {
             // 表头
             ["资源名称", "资源ID", "检查字段", "字段值", "检查结果"],
             // 数据行
-            ...data.map(record => [
+            ...data.map((record) => [
               record.资源名称,
               record.资源ID,
               record.检查字段,
               record.字段值,
-              record.检查结果
-            ])
+              record.检查结果,
+            ]),
           ];
 
           // 创建worksheet
@@ -430,12 +474,14 @@ export class HistoricalComplianceService {
             { wch: 20 }, // 资源ID
             { wch: 15 }, // 检查字段
             { wch: 30 }, // 字段值
-            { wch: 12 }  // 检查结果
+            { wch: 12 }, // 检查结果
           ];
 
           // 添加到工作簿，sheet名称使用资源类型
           XLSX.utils.book_append_sheet(workbook, worksheet, resourceName);
-          this.logger.log(`Added sheet for ${resourceName} with ${data.length} records`);
+          this.logger.log(
+            `Added sheet for ${resourceName} with ${data.length} records`,
+          );
         }
       }
 
@@ -444,7 +490,7 @@ export class HistoricalComplianceService {
         const summaryData = [
           ["合规检查结果汇总"],
           ["生成时间", new Date().toLocaleString("zh-CN")],
-          ["检查结果", "无拒绝记录"]
+          ["检查结果", "无拒绝记录"],
         ];
         const summarySheet = XLSX.utils.aoa_to_sheet(summaryData);
         XLSX.utils.book_append_sheet(workbook, summarySheet, "汇总");
@@ -455,10 +501,9 @@ export class HistoricalComplianceService {
           ["生成时间", new Date().toLocaleString("zh-CN")],
           [""],
           ["资源类型", "拒绝字段数量"],
-          ...Array.from(this.rejectData.entries()).map(([resourceName, data]) => [
-            resourceName,
-            data.length
-          ])
+          ...Array.from(this.rejectData.entries()).map(
+            ([resourceName, data]) => [resourceName, data.length],
+          ),
         ];
         const summarySheet = XLSX.utils.aoa_to_sheet(summaryData);
         summarySheet["!cols"] = [{ wch: 20 }, { wch: 15 }];
@@ -470,7 +515,9 @@ export class HistoricalComplianceService {
       XLSX.writeFile(workbook, excelFile);
 
       this.logger.log(`Generated Excel report: ${excelFile}`);
-      this.logger.log(`Excel report contains ${this.rejectData.size} sheets with data`);
+      this.logger.log(
+        `Excel report contains ${this.rejectData.size} sheets with data`,
+      );
 
       // 上传文件到MinIO
       try {
@@ -484,7 +531,9 @@ export class HistoricalComplianceService {
         });
 
         if (uploadResult.errCode === 0) {
-          this.logger.log(`Successfully uploaded Excel report to MinIO: ${uploadResult.url}`);
+          this.logger.log(
+            `Successfully uploaded Excel report to MinIO: ${uploadResult.url}`,
+          );
 
           // 删除本地文件以节省空间
           await fs.unlink(excelFile);
@@ -492,11 +541,17 @@ export class HistoricalComplianceService {
 
           return { reportUrl: uploadResult.url };
         } else {
-          this.logger.error("Failed to upload Excel report to MinIO:", uploadResult.error);
+          this.logger.error(
+            "Failed to upload Excel report to MinIO:",
+            uploadResult.error,
+          );
           return { reportUrl: undefined };
         }
       } catch (uploadError) {
-        this.logger.error("Error uploading Excel report to MinIO:", uploadError);
+        this.logger.error(
+          "Error uploading Excel report to MinIO:",
+          uploadError,
+        );
         return { reportUrl: undefined };
       }
     } catch (error) {
@@ -514,7 +569,7 @@ export class HistoricalComplianceService {
   async historicalComplianceCheckByTimeRange(
     startDate: Date,
     endDate: Date,
-    collections?: string[]
+    collections?: string[],
   ): Promise<{ reportUrl?: string; totalRejects: number }> {
     const timeFilter = {
       createdAt: {
@@ -524,7 +579,12 @@ export class HistoricalComplianceService {
     };
 
     const customFilters: Record<string, any> = {};
-    const targetCollections = collections || ["virtualdevices", "pods", "podmembers", "users"];
+    const targetCollections = collections || [
+      "virtualdevices",
+      "pods",
+      "podmembers",
+      "users",
+    ];
 
     // 为每个集合设置时间过滤
     for (const collection of targetCollections) {
@@ -542,7 +602,7 @@ export class HistoricalComplianceService {
    * @param userIds 要检查的用户ID列表
    */
   async historicalComplianceCheckByUsers(
-    userIds: string[]
+    userIds: string[],
   ): Promise<{ reportUrl?: string; totalRejects: number }> {
     const customFilters: Record<string, any> = {
       virtualdevices: {
@@ -552,10 +612,7 @@ export class HistoricalComplianceService {
         ],
       },
       users: {
-        $and: [
-          this.getFilterForCollection("users"),
-          { _id: { $in: userIds } },
-        ],
+        $and: [this.getFilterForCollection("users"), { _id: { $in: userIds } }],
       },
     };
 
@@ -569,7 +626,7 @@ export class HistoricalComplianceService {
    */
   async checkSingleCollection(
     collectionName: string,
-    customFilter?: any
+    customFilter?: any,
   ): Promise<{ reportUrl?: string; totalRejects: number }> {
     try {
       this.rejectData.clear();

@@ -25,5 +25,7 @@ export const cookSMSTemplates = async () => {
     await createSmsTemplate({ body: dto });
   };
 
-  await Promise.all(providers.map((provider) => limit(() => createTemplate(provider))));
+  await Promise.all(
+    providers.map((provider) => limit(() => createTemplate(provider))),
+  );
 };

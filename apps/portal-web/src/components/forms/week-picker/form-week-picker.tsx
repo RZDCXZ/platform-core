@@ -70,7 +70,10 @@ export function FormWeekPicker<T extends FieldValues>({
     }
 
     // 否则根据 minDate 和 maxDate 自动生成
-    return generateDefaultTooltip(weekPickerProps.minDate, weekPickerProps.maxDate);
+    return generateDefaultTooltip(
+      weekPickerProps.minDate,
+      weekPickerProps.maxDate,
+    );
   }, [tooltipContent, weekPickerProps.minDate, weekPickerProps.maxDate]);
 
   // 只有当 finalTooltip 有内容时才显示 tooltip

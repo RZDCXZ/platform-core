@@ -1,8 +1,8 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { CreateMIITLicenseDto } from '@haivivi/pms-sdk-ts';
-import { range } from 'lodash';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { CreateMIITLicenseDto } from "@haivivi/pms-sdk-ts";
+import { range } from "lodash";
 
-import { pms } from 'src/services';
+import { pms } from "src/services";
 
 const generateIMEI = (): string => {
   // 生成15位IMEI号码
@@ -11,7 +11,7 @@ const generateIMEI = (): string => {
 
 const generateLicenseNumber = (): string => {
   // 生成形如 "02-A123-201234" 的工信部入网许可证号
-  const prefix = faker.helpers.arrayElement(['02', '03', '04', '05']);
+  const prefix = faker.helpers.arrayElement(["02", "03", "04", "05"]);
   const middle = faker.string.alphanumeric(4).toUpperCase();
   const suffix = faker.string.numeric(6);
   return `${prefix}-${middle}-${suffix}`;
@@ -19,7 +19,7 @@ const generateLicenseNumber = (): string => {
 
 const generateModel = (): string => {
   // 生成设备型号
-  const brand = faker.helpers.arrayElement(['HAI', 'HVV', 'AIoT', 'SMART']);
+  const brand = faker.helpers.arrayElement(["HAI", "HVV", "AIoT", "SMART"]);
   const number = faker.string.numeric(3);
   return `${brand}-${number}`;
 };

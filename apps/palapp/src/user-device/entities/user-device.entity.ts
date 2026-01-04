@@ -1,12 +1,11 @@
 import { Device } from "@haivivi/push-sdk-ts-fetch";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
-import { DevicePlatform , UserDeviceBaseDoc } from "@repo/shared-module/user-device/entities/user-device.entity";
-import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import {
-  IsEnum,
-  IsNotEmpty,
-  IsString,
-} from "class-validator";
+  DevicePlatform,
+  UserDeviceBaseDoc,
+} from "@repo/shared-module/user-device/entities/user-device.entity";
+import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
+import { IsEnum, IsNotEmpty, IsString } from "class-validator";
 
 import { MongoEntity } from "src/mongo";
 

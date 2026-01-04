@@ -7,7 +7,10 @@ import { read, utils } from "xlsx";
 import { BaseDialog } from "@/components/dialog";
 import { ControlledCombobox } from "@/components/forms/combobox";
 import { Uploader } from "@/components/uploader";
-import { FileTypeAlias, FileValidationResult } from "@/components/uploader/types";
+import {
+  FileTypeAlias,
+  FileValidationResult,
+} from "@/components/uploader/types";
 import {
   erpSyncTemplateUiList,
   type ErpSyncTemplateOption,
@@ -77,7 +80,6 @@ export function FileSelectionDialog({
   const handleValidateFile = async (
     file: File,
   ): Promise<FileValidationResult> => {
-
     if (!file.name.endsWith(".xlsx")) {
       return {
         valid: false,
@@ -176,11 +178,11 @@ export function FileSelectionDialog({
                   if (result.url) {
                     setFileUrl(result.url);
                     setFileName(result.name || "");
-                  } else{
+                  } else {
                     toaster.error("上传失败");
                   }
-                }
-              }
+                },
+              },
             }}
             layout={{
               selector: "drag-drop",

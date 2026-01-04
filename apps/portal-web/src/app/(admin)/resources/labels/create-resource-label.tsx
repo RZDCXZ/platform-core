@@ -4,15 +4,14 @@ import { useFormDialog, FormDialog } from "@/components/dialog/form-dialog";
 import { FormInput } from "@/components/forms/input";
 
 import { createResourceLabelAction } from "./action";
-import { createResourceLabelSchema, CreateResourceLabelSchemaType } from "./schema";
+import {
+  createResourceLabelSchema,
+  CreateResourceLabelSchemaType,
+} from "./schema";
 import { useResourceLabel } from "./use-resource-label";
 
 export function CreateResourceLabel() {
-  const {
-    showCreateModal,
-    setShowCreateModal,
-    partnerId
-  } = useResourceLabel();
+  const { showCreateModal, setShowCreateModal, partnerId } = useResourceLabel();
 
   const { form, handleSubmit, isLoading, resetForm } = useFormDialog({
     schema: createResourceLabelSchema,
@@ -26,7 +25,7 @@ export function CreateResourceLabel() {
     deps: [partnerId], // 当 partnerId 变化时重置
     async onSubmit(
       data: CreateResourceLabelSchemaType,
-      { toast, close, setError }
+      { toast, close, setError },
     ) {
       try {
         // 过滤空字段

@@ -10,7 +10,6 @@ interface TokenCache {
 
 // 使用 Node.js 全局对象存储 token 缓存
 declare global {
-
   var tokenCache: TokenCache | undefined;
 }
 

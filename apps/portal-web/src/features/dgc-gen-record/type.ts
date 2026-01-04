@@ -22,4 +22,4 @@ export interface CreateDgcGenRecordDto {
   campaignId: string;
   tags?: string[];
   quantity: number;
-};
+}

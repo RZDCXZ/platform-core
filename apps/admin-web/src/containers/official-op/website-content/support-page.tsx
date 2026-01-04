@@ -1,18 +1,18 @@
-import { Flex, message, Row } from 'antd';
-import { useContext, useEffect, useRef } from 'react';
-import styled from 'styled-components';
+import { Flex, message, Row } from "antd";
+import { useContext, useEffect, useRef } from "react";
+import styled from "styled-components";
 
-import { ContentLanguage, langOptions, useFaqContent } from 'src/features/website-content';
-import { useApi } from 'src/lib/react-api';
-import { useSlice } from 'src/lib/react-slice';
-import { ApiError, pms } from 'src/services';
+import { ContentLanguage, langOptions, useFaqContent } from "src/features/website-content";
+import { useApi } from "src/lib/react-api";
+import { useSlice } from "src/lib/react-slice";
+import { ApiError, pms } from "src/services";
 
-import { SuppportContext } from './context';
-import LanguageSelector from './language-selector';
-import FaqItemList from './support/faq-item-list';
-import { FaqData } from './support/faq-title';
-import FaqTitleList from './support/faq-title-list';
-import SaveButton from './support/save-button';
+import { SuppportContext } from "./context";
+import LanguageSelector from "./language-selector";
+import FaqItemList from "./support/faq-item-list";
+import { FaqData } from "./support/faq-title";
+import FaqTitleList from "./support/faq-title-list";
+import SaveButton from "./support/save-button";
 
 interface EditorState {
   titleEditorVisible: boolean;
@@ -43,7 +43,7 @@ interface SupportPageState {
 const initSupportPageState: SupportPageState = {
   currentLang: ContentLanguage.ZH,
   faqData: [],
-  selectedKey: '',
+  selectedKey: "",
   isModified: false,
 };
 
@@ -77,7 +77,7 @@ export function SupportPage() {
   };
 
   const onSuccess = () => {
-    message.success('保存成功');
+    message.success("保存成功");
     supportPageActions.setFaqData(faqData);
   };
 
@@ -113,7 +113,7 @@ export function SupportPage() {
       : [];
 
     supportPageActions.setFaqData(source);
-    supportPageActions.setSelectedKey('');
+    supportPageActions.setSelectedKey("");
   }, [fetchState]);
 
   const contextValue = {
@@ -135,13 +135,13 @@ export function SupportPage() {
         justify="end"
         align="center"
         style={{
-          width: '100%',
+          width: "100%",
           height: 56,
           paddingTop: 8,
           paddingRight: 24,
           fontSize: 14,
-          color: 'rgba(0,0,0,0.25)',
-          borderBottom: '1px rgba(0,0,0,0.15) solid',
+          color: "rgba(0,0,0,0.25)",
+          borderBottom: "1px rgba(0,0,0,0.15) solid",
         }}
       >
         <Selector

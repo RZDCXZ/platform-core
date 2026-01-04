@@ -1,10 +1,7 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
 import { FigurineCardBaseDoc } from "@repo/shared-module/figurine-card/entities/figurine-card.entity";
-import {
-  IsMongoId,
-  IsNotEmpty,
-} from "class-validator";
+import { IsMongoId, IsNotEmpty } from "class-validator";
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 

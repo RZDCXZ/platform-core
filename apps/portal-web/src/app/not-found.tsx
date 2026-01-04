@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 function NotFoundPage() {
   return (
     <div className="flex h-screen w-screen flex-col items-center justify-center">
-      { }
+      {}
       <Image alt="error" src={error404Image} />
       <Button className="mt-5" color="primary">
         <Link href={routes.home.index.path}>返回首页</Link>

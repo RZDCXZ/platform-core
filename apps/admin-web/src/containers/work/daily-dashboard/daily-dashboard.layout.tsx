@@ -1,15 +1,15 @@
-import { Flex } from 'antd';
-import { Outlet } from 'react-router-dom';
+import { Flex } from "antd";
+import { Outlet } from "react-router-dom";
 
-import { Nav } from 'src/components/nav';
-import { getMenuItems } from 'src/lib/react-sitemap';
+import { Nav } from "src/components/nav";
+import { getMenuItems } from "src/lib/react-sitemap";
 
 export default function DailyDashboardLayout({ entities }) {
-  const menuItems = getMenuItems(entities, '/work/daily-dashboard/');
+  const menuItems = getMenuItems(entities, "/work/daily-dashboard/");
 
   return (
     <Flex vertical gap={24} style={{ paddingBottom: 24 }}>
-      {menuItems && <Nav mode="horizontal" items={menuItems} style={{ border: 'none' }} />}
+      {menuItems && <Nav mode="horizontal" items={menuItems} style={{ border: "none" }} />}
       <Outlet />
     </Flex>
   );

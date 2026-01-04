@@ -1,18 +1,18 @@
-import { EditOutlined, LogoutOutlined, ProfileOutlined, UserOutlined } from '@ant-design/icons';
-import { Avatar, Breadcrumb, Dropdown, Image, Layout, Space, Spin } from 'antd';
-import React from 'react';
-import { Link, NavLink, Outlet, UIMatch, useMatches, useNavigate } from 'react-router-dom';
-import styled from 'styled-components';
+import { EditOutlined, LogoutOutlined, ProfileOutlined, UserOutlined } from "@ant-design/icons";
+import { Avatar, Breadcrumb, Dropdown, Image, Layout, Space, Spin } from "antd";
+import React from "react";
+import { Link, NavLink, Outlet, UIMatch, useMatches, useNavigate } from "react-router-dom";
+import styled from "styled-components";
 
-import LogoImage from 'src/assets/logo.png';
-import { TITLE } from 'src/config';
-import { useMeInfo } from 'src/features/me';
-import { filterMenuByRoles } from 'src/features/role';
-import { useSession } from 'src/features/session';
-import { RouteHandle } from 'src/lib/react-sitemap';
-import { logout } from 'src/services';
+import LogoImage from "src/assets/logo.png";
+import { TITLE } from "src/config";
+import { useMeInfo } from "src/features/me";
+import { filterMenuByRoles } from "src/features/role";
+import { useSession } from "src/features/session";
+import { RouteHandle } from "src/lib/react-sitemap";
+import { logout } from "src/services";
 
-import { Nav } from '../components/nav';
+import { Nav } from "../components/nav";
 
 type MainLayoutProps = {
   menuItems: any[];
@@ -29,7 +29,7 @@ function itemRender(item, params, items, paths) {
     return <span>{item.title}</span>;
   }
 
-  return <Link to={paths.join('/')}>{item.title}</Link>;
+  return <Link to={paths.join("/")}>{item.title}</Link>;
 }
 
 export const RefreshMeInfo = React.createContext(undefined);
@@ -72,21 +72,21 @@ const MainLayout: React.FC<MainLayoutProps> = ({ menuItems }) => {
 
   const onLogout = () => {
     logout();
-    navigate('/login');
+    navigate("/login");
   };
 
   const goToModifyPassword = () => {
-    navigate('/personal/change-password');
+    navigate("/personal/change-password");
   };
 
   const userMenuItems = [
     {
-      key: 'me',
+      key: "me",
       icon: <ProfileOutlined />,
       label: <NavLink to="/personal/profile">个人资料</NavLink>,
     },
     {
-      key: 'modify-password',
+      key: "modify-password",
       icon: <EditOutlined />,
       label: (
         <a target="_blank" rel="noopener noreferrer" onClick={goToModifyPassword} onKeyDown={goToModifyPassword}>
@@ -95,7 +95,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ menuItems }) => {
       ),
     },
     {
-      key: 'logout',
+      key: "logout",
       icon: <LogoutOutlined />,
       label: (
         <a target="_blank" rel="noopener noreferrer" onClick={onLogout} onKeyDown={onLogout}>

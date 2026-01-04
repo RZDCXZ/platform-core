@@ -1,7 +1,7 @@
-import { ListChatTopicsRequest } from '@haivivi/pal-sdk-ts';
+import { ListChatTopicsRequest } from "@haivivi/pal-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { pal } from "src/services";
 
 /**
  * 获取聊天主题列表

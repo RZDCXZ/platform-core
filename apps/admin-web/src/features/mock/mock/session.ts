@@ -1,4 +1,4 @@
-import { CreateSessionDto } from '@haivivi/auth-sdk-ts';
+import { CreateSessionDto } from "@haivivi/auth-sdk-ts";
 
 export const cookAdminSession = (admins = []) => {
   return admins.map((admin): CreateSessionDto => {

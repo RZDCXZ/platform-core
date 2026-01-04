@@ -1,9 +1,9 @@
-import { GetTtsModelRequest, TtsModel } from '@haivivi/pal-sdk-ts';
-import { type JSX } from 'react';
+import { GetTtsModelRequest, TtsModel } from "@haivivi/pal-sdk-ts";
+import { type JSX } from "react";
 
-import { ApiState } from 'src/lib/react-api';
+import { ApiState } from "src/lib/react-api";
 
-import { useTTSModel } from './crud';
+import { useTTSModel } from "./crud";
 
 export const TTSModelProvider: React.FC<{
   id: string;

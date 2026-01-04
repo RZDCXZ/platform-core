@@ -1,22 +1,22 @@
-import { DownloadOutlined } from '@ant-design/icons';
-import { GetWeeklyTimelineRequest } from '@haivivi/pal-sdk-ts';
-import { Button, Card, Flex, Space, Spin, Tooltip } from 'antd';
-import dayjs from 'dayjs';
-import LineChart from 'echarts-for-react';
-import { isArray } from 'lodash';
+import { DownloadOutlined } from "@ant-design/icons";
+import { GetWeeklyTimelineRequest } from "@haivivi/pal-sdk-ts";
+import { Button, Card, Flex, Space, Spin, Tooltip } from "antd";
+import dayjs from "dayjs";
+import LineChart from "echarts-for-react";
+import { isArray } from "lodash";
 
-import { DashboardDatepicker, presetRangeValues } from 'src/components/dashboard-datepicker';
-import { PermissionControl } from 'src/components/permission-control';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { CharacterSelect } from 'src/features/character';
-import { ChatTopicSelect } from 'src/features/chat-topic';
-import { useWeeklyTimeline } from 'src/features/daily-dashboard';
-import { DeviceSeriesNoSelect } from 'src/features/daily-dashboard/form';
-import { ScopeSelect } from 'src/features/pal-user';
-import { useSlice } from 'src/lib/react-slice';
-import { pal } from 'src/services';
+import { DashboardDatepicker, presetRangeValues } from "src/components/dashboard-datepicker";
+import { PermissionControl } from "src/components/permission-control";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { CharacterSelect } from "src/features/character";
+import { ChatTopicSelect } from "src/features/chat-topic";
+import { useWeeklyTimeline } from "src/features/daily-dashboard";
+import { DeviceSeriesNoSelect } from "src/features/daily-dashboard/form";
+import { ScopeSelect } from "src/features/pal-user";
+import { useSlice } from "src/lib/react-slice";
+import { pal } from "src/services";
 
-import TitleContainer, { EchartsContainer } from './title-container';
+import TitleContainer, { EchartsContainer } from "./title-container";
 
 const Title = ({
   handleExport,
@@ -31,7 +31,7 @@ const Title = ({
       <TitleContainer>
         <Flex align="center">
           <p>每周报告</p>
-          <PermissionControl requiredRoles={['biz:work-report-admin']}>
+          <PermissionControl requiredRoles={["biz:work-report-admin"]}>
             <Tooltip title="导出">
               <Button type="link" size="large" onClick={handleExport}>
                 <DownloadOutlined />
@@ -40,19 +40,19 @@ const Title = ({
           </PermissionControl>
         </Flex>
         <Flex>
-          <Space size={16} align="center" style={{ padding: '10px 0' }}>
-            <CharacterSelect style={{ width: '150px' }} placeholder="角色" onChange={handleCharacterChange} />
+          <Space size={16} align="center" style={{ padding: "10px 0" }}>
+            <CharacterSelect style={{ width: "150px" }} placeholder="角色" onChange={handleCharacterChange} />
             <ScopeSelect
-              style={{ width: '200px' }}
+              style={{ width: "200px" }}
               placeholder="用户来源"
               onChange={handleScopeChange}
               maxTagCount={1}
               allowClear
             />
-            <DeviceSeriesNoSelect style={{ width: '180px' }} onChange={handleSeriesChange} />
-            <ChatTopicSelect style={{ width: '150px' }} placeholder="聊天主题" onChange={handleChatTopicChange} />
+            <DeviceSeriesNoSelect style={{ width: "180px" }} onChange={handleSeriesChange} />
+            <ChatTopicSelect style={{ width: "150px" }} placeholder="聊天主题" onChange={handleChatTopicChange} />
             <DashboardDatepicker
-              pickerOptions={['thisWeek', 'past5Weeks', 'past10Weeks', 'custom']}
+              pickerOptions={["thisWeek", "past5Weeks", "past10Weeks", "custom"]}
               onChange={(e) => handleDateChange(e)}
               defaultValue="past5Weeks"
             />
@@ -74,91 +74,91 @@ interface SeriesData {
 }
 const buildEChartsOption = (data: ChartData, legendSelected: Record<string, boolean>) => ({
   tooltip: {
-    trigger: 'axis',
+    trigger: "axis",
     formatter: (params) => {
       let res = params[0]?.name;
       params.forEach((item) => {
         let seriesIndex = item.seriesIndex;
         let yAxisIndex = data.seriesData[seriesIndex].yAxisIndex;
-        let valueSuffix = yAxisIndex === 1 ? '%' : '';
+        let valueSuffix = yAxisIndex === 1 ? "%" : "";
         res += `<br/>${item.marker}${item.seriesName}: ${item.value}${valueSuffix}`;
       });
       return res;
     },
   },
   legend: {
-    type: 'scroll',
-    orient: 'vertical',
-    right: '2%',
-    bottom: '20%',
+    type: "scroll",
+    orient: "vertical",
+    right: "2%",
+    bottom: "20%",
     itemWidth: 10,
     itemHeight: 10,
-    icon: 'circle',
+    icon: "circle",
     selected: legendSelected,
     data: data.seriesData.map((item) => item.name),
   },
   grid: {
-    right: '30%',
+    right: "30%",
   },
   xAxis: {
-    type: 'category',
+    type: "category",
     boundaryGap: false,
     data: data.xAxisData.map((date) => {
-      const [startT, endT] = date.split('_');
-      const start = dayjs(startT).format('MM/DD');
-      const end = dayjs(endT).format('MM/DD');
+      const [startT, endT] = date.split("_");
+      const start = dayjs(startT).format("MM/DD");
+      const end = dayjs(endT).format("MM/DD");
       return `${start} ~\n ${end}`;
     }),
     axisLabel: {
       interval: 0,
       formatter: function (value) {
-        return value.split('\n').join('\n');
+        return value.split("\n").join("\n");
       },
       rotate: 45,
     },
   },
   yAxis: [
     {
-      type: 'value',
-      position: 'left',
+      type: "value",
+      position: "left",
       axisLine: {
         show: true,
         lineStyle: {
-          color: '#8c8f98',
-          type: 'dashed',
+          color: "#8c8f98",
+          type: "dashed",
         },
       },
       axisLabel: {
-        formatter: '{value}',
+        formatter: "{value}",
       },
     },
     {
-      type: 'value',
-      position: 'right',
+      type: "value",
+      position: "right",
       axisLine: {
         show: true,
         lineStyle: {
-          color: '#8c8f98',
-          type: 'dashed',
+          color: "#8c8f98",
+          type: "dashed",
         },
       },
       axisLabel: {
-        formatter: '{value}%',
+        formatter: "{value}%",
       },
     },
   ],
   series: data.seriesData.map((series) => ({
     name: series.name,
-    type: 'line',
+    type: "line",
     smooth: true,
     data: series.data,
     yAxisIndex: series.yAxisIndex,
   })),
 });
 const defaultQuery: GetWeeklyTimelineRequest = {
-  startTime: dayjs(presetRangeValues.past5Weeks[0]).format('YYYY-MM-DD'),
-  endTime: dayjs(presetRangeValues.past5Weeks[1]).format('YYYY-MM-DD'),
-  characterId: '',
+  startTime: dayjs(presetRangeValues.past5Weeks[0]).format("YYYY-MM-DD"),
+  endTime: dayjs(presetRangeValues.past5Weeks[1]).format("YYYY-MM-DD"),
+  characterId: "",
   userScopes: [],
   series: [],
 };
@@ -184,7 +184,7 @@ const initState: State = {
     timeRange: presetRangeValues.past5Weeks,
   },
   character: {
-    characterId: '',
+    characterId: "",
   },
   userScopes: [],
   series: [],
@@ -225,8 +225,8 @@ const reducers = {
 const toQuery = (values): GetWeeklyTimelineRequest => {
   const { timeRange, characterId, timezone, userScopes, series, ...rest } = values;
   if (timeRange && isArray(timeRange) && timeRange[0] && timeRange[1]) {
-    rest.startTime = dayjs(timeRange[0]).format('YYYY-MM-DD');
-    rest.endTime = dayjs(timeRange[1]).format('YYYY-MM-DD');
+    rest.startTime = dayjs(timeRange[0]).format("YYYY-MM-DD");
+    rest.endTime = dayjs(timeRange[1]).format("YYYY-MM-DD");
     rest.characterId = characterId;
     rest.userScopes = userScopes;
     rest.series = series;
@@ -242,41 +242,41 @@ const toQuery = (values): GetWeeklyTimelineRequest => {
 };
 const weeklyTimelineColumns = [
   {
-    title: '日期',
-    dataIndex: 'cutoffTime',
-    compute: (val: any) => val.replace('_', '~'),
+    title: "日期",
+    dataIndex: "cutoffTime",
+    compute: (val: any) => val.replace("_", "~"),
   },
   {
-    title: '在线设备数总数',
-    dataIndex: 'onlineDevicesCount',
+    title: "在线设备数总数",
+    dataIndex: "onlineDevicesCount",
   },
   {
-    title: '激活设备',
-    dataIndex: 'activatedDevicesCount',
+    title: "激活设备",
+    dataIndex: "activatedDevicesCount",
   },
   {
-    title: '设备在线率',
-    dataIndex: 'onlineRate',
+    title: "设备在线率",
+    dataIndex: "onlineRate",
   },
   {
-    title: '总激活设备',
-    dataIndex: 'totalActivatedDevices',
+    title: "总激活设备",
+    dataIndex: "totalActivatedDevices",
   },
   {
-    title: '每设备平均对话轮次',
-    dataIndex: 'averageConversationRounds',
+    title: "每设备平均对话轮次",
+    dataIndex: "averageConversationRounds",
   },
   {
-    title: '人类输入字数和',
-    dataIndex: 'humanInputWordsTotal',
+    title: "人类输入字数和",
+    dataIndex: "humanInputWordsTotal",
   },
   {
-    title: 'AI输出字数和',
-    dataIndex: 'aiOutputWordsTotal',
+    title: "AI输出字数和",
+    dataIndex: "aiOutputWordsTotal",
   },
 ];
 export const WeeklyTimelinePage = () => {
-  console.log('week', [dayjs().startOf('week'), dayjs().endOf('week')]);
+  console.log("week", [dayjs().startOf("week"), dayjs().endOf("week")]);
   const [{ exportVisible, search, character, userScopes, series, legendSelected }, dispatch] = useSlice(
     reducers,
     initState
@@ -303,37 +303,37 @@ export const WeeklyTimelinePage = () => {
       xAxisData,
       seriesData: [
         {
-          name: '在线设备数总数',
+          name: "在线设备数总数",
           data: groupedData.onlineDevicesCount || [],
           yAxisIndex: 0,
         },
         {
-          name: '激活设备',
+          name: "激活设备",
           data: groupedData.activatedDevicesCount || [],
           yAxisIndex: 0,
         },
         {
-          name: '设备在线率',
+          name: "设备在线率",
           data: groupedData.onlineRate || [],
           yAxisIndex: 1,
         },
         {
-          name: '总激活设备',
+          name: "总激活设备",
           data: groupedData.totalActivatedDevices || [],
           yAxisIndex: 0,
         },
         {
-          name: '每设备平均对话轮次',
+          name: "每设备平均对话轮次",
           data: groupedData.averageConversationRounds || [],
           yAxisIndex: 0,
         },
         {
-          name: '人类输入字数和',
+          name: "人类输入字数和",
           data: groupedData.humanInputWordsTotal || [],
           yAxisIndex: 0,
         },
         {
-          name: 'AI输出字数和',
+          name: "AI输出字数和",
           data: groupedData.aiOutputWordsTotal || [],
           yAxisIndex: 0,
         },
@@ -341,15 +341,15 @@ export const WeeklyTimelinePage = () => {
     };
   }
 
-  let filenameSupplement = '';
+  let filenameSupplement = "";
   if (search.timeRange && isArray(search.timeRange) && search.timeRange[0] && search.timeRange[1]) {
-    const startDate = dayjs(search.timeRange[0]).format('YYYYMMDD');
-    const endDate = dayjs(search.timeRange[1]).format('YYYYMMDD');
+    const startDate = dayjs(search.timeRange[0]).format("YYYYMMDD");
+    const endDate = dayjs(search.timeRange[1]).format("YYYYMMDD");
     filenameSupplement = startDate === endDate ? endDate : `${startDate}-${endDate}`;
   }
   const exportFilename = filenameSupplement
-    ? `每周报告数据_${filenameSupplement}_${dayjs().format('YYYY-MM-DD')}.xlsx`
-    : `每周报告数据_${dayjs().format('YYYY-MM-DD')}.xlsx`;
+    ? `每周报告数据_${filenameSupplement}_${dayjs().format("YYYY-MM-DD")}.xlsx`
+    : `每周报告数据_${dayjs().format("YYYY-MM-DD")}.xlsx`;
 
   return (
     <Card

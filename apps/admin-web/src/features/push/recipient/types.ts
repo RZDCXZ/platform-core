@@ -1,4 +1,4 @@
-import { Project } from '@haivivi/push-sdk-ts-fetch';
+import { Project } from "@haivivi/push-sdk-ts-fetch";
 
 export interface Notification {
   /**
@@ -103,7 +103,7 @@ export interface ListRecipientQuery {
   projectId?: string;
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
 }
 export type UpdateRecipientDto = {
   phone?: string;

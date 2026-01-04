@@ -24,11 +24,10 @@ const useHook = () => {
   const [data, setData] = useState<WeeklyTimeline[]>([]);
   const [loading, setLoading] = useState(true);
   const [exportVisible, setExportVisible] = useState(false);
-  const { setValue, getValues, watch } = useForm<
-    WeeklyTimelineSearchSchemaType
-  >({
-    defaultValues,
-  });
+  const { setValue, getValues, watch } =
+    useForm<WeeklyTimelineSearchSchemaType>({
+      defaultValues,
+    });
 
   const handleSearch = useCallback(async () => {
     const { series, staticAt, ...rest } = getValues();
@@ -52,7 +51,12 @@ const useHook = () => {
       });
       setData(result);
       const endTime = Date.now();
-      console.warn("数据请求完成:", dayjs().format("YYYY-MM-DD HH:mm:ss"), `耗时: ${endTime - startTime}ms`, result);
+      console.warn(
+        "数据请求完成:",
+        dayjs().format("YYYY-MM-DD HH:mm:ss"),
+        `耗时: ${endTime - startTime}ms`,
+        result,
+      );
     } catch (error) {
       const endTime = Date.now();
       console.error("加载数据失败:", error, `耗时: ${endTime - startTime}ms`);
@@ -86,8 +90,6 @@ const useHook = () => {
   };
 };
 
-const [
-  useWeeklyTimeline,
-  WeeklyTimelineProvider
-] = createHookedContext(useHook);
+const [useWeeklyTimeline, WeeklyTimelineProvider] =
+  createHookedContext(useHook);
 export { WeeklyTimelineProvider, useWeeklyTimeline };

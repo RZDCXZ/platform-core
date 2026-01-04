@@ -19,7 +19,6 @@ export function buildTree(namespaces: Namespace[]): TreeData[] {
 
   // 组装树结构
   namespaces.forEach((ns) => {
-
     const node = nodeMap.get(ns.ns)!;
     if (ns.parent && allNs.has(ns.parent)) {
       // 如果 parent 存在于 ns 里，说明它不是根

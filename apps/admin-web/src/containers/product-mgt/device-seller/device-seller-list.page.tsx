@@ -1,18 +1,18 @@
-import { ListDeviceSellersRequest } from '@haivivi/pms-sdk-ts';
-import { Button } from 'antd';
-import dayjs from 'dayjs';
-import { useNavigate } from 'react-router-dom';
+import { ListDeviceSellersRequest } from "@haivivi/pms-sdk-ts";
+import { Button } from "antd";
+import dayjs from "dayjs";
+import { useNavigate } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { useDeviceSellerList } from 'src/features/device-seller';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
-import { pms } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { useDeviceSellerList } from "src/features/device-seller";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
+import { pms } from "src/services";
 
-import { getDeviceSellerColumns } from './device-seller.column';
-import { deviceSellerSearchItems } from './device-seller.search';
+import { getDeviceSellerColumns } from "./device-seller.column";
+import { deviceSellerSearchItems } from "./device-seller.search";
 
 type SearchValues = {} & ListDeviceSellersRequest;
 type SearchFormProps = {
@@ -55,7 +55,7 @@ const DeviceSellerListPage: React.FC = () => {
 
   const deviceSellerColumns = getDeviceSellerColumns;
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -85,7 +85,7 @@ const DeviceSellerListPage: React.FC = () => {
         }
         title="销售渠道配置"
         loading={listDeviceSellerState.loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={listDeviceSellerState.result}
         onChange={handleSearch}
         onExport={dispatch.openExport}
@@ -101,7 +101,7 @@ const DeviceSellerListPage: React.FC = () => {
           api={pms.listDeviceSellers}
           args={listDeviceSellerState.request}
           columns={deviceSellerColumns}
-          filename={`BubblePals设备销售渠道列表-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePals设备销售渠道列表-${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal设备销售渠道列表导出"
           total={listDeviceSellerState.total}

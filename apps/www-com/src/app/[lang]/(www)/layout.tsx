@@ -76,25 +76,27 @@ export default async function RootLayout(props: {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Product",
-              "name": "Haivivi BubblePal: The AI Toy | Official US Shop",
-              "image": "https://cdn.shopify.com/s/files/1/0717/2197/5975/files/banner.png?v=1761306288",
-              "description": "Meet BubblePal, AI companion toy that brings your child's favorite toy to life! Powered by Gemini & ChatGPT for safe, interactive learning.",
-              "brand": {
+              name: "Haivivi BubblePal: The AI Toy | Official US Shop",
+              image:
+                "https://cdn.shopify.com/s/files/1/0717/2197/5975/files/banner.png?v=1761306288",
+              description:
+                "Meet BubblePal, AI companion toy that brings your child's favorite toy to life! Powered by Gemini & ChatGPT for safe, interactive learning.",
+              brand: {
                 "@type": "Brand",
-                "name": "Haivivi"
+                name: "Haivivi",
               },
-              "url": "https://www.haivivi.com",
-              "offers": {
+              url: "https://www.haivivi.com",
+              offers: {
                 "@type": "Offer",
-                "url": "https://shops.haivivi.com",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "seller": {
+                url: "https://shops.haivivi.com",
+                priceCurrency: "USD",
+                availability: "https://schema.org/InStock",
+                seller: {
                   "@type": "Organization",
-                  "name": "Haivivi Store"
-                }
-              }
-            })
+                  name: "Haivivi Store",
+                },
+              },
+            }),
           }}
         />
       </head>

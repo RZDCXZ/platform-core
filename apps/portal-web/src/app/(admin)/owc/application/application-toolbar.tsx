@@ -46,7 +46,7 @@ export function ApplicationToolbar() {
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
     previewEndpoint,
-    canEdit
+    canEdit,
   } = useApplication();
   const toast = useToast();
   const previewUrl = `${previewEndpoint}/${language}/application?preview`;

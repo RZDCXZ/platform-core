@@ -1,21 +1,21 @@
-import { MDXEditor, MDXEditorMethods } from '@mdxeditor/editor';
-import i18next from 'i18next';
-import { forwardRef, useImperativeHandle, useRef } from 'react';
-import { initReactI18next } from 'react-i18next';
+import { MDXEditor, MDXEditorMethods } from "@mdxeditor/editor";
+import i18next from "i18next";
+import { forwardRef, useImperativeHandle, useRef } from "react";
+import { initReactI18next } from "react-i18next";
 
-import enTranslation from 'src/components/markdown-editor/locales/en.json';
-import zhCNTranslation from 'src/components/markdown-editor/locales/zh-cn.json';
-import { ALL_PLUGINS } from 'src/components/markdown-editor/plugin';
+import enTranslation from "src/components/markdown-editor/locales/en.json";
+import zhCNTranslation from "src/components/markdown-editor/locales/zh-cn.json";
+import { ALL_PLUGINS } from "src/components/markdown-editor/plugin";
 
-import '@mdxeditor/editor/style.css';
+import "@mdxeditor/editor/style.css";
 
 i18next.use(initReactI18next).init({
   resources: {
-    'en': { translation: enTranslation }, // 英文翻译文件
-    'zh-CN': { translation: zhCNTranslation }, // 简体中文翻译文件
+    "en": { translation: enTranslation }, // 英文翻译文件
+    "zh-CN": { translation: zhCNTranslation }, // 简体中文翻译文件
   },
-  lng: 'zh-CN',
-  fallbackLng: 'en',
+  lng: "zh-CN",
+  fallbackLng: "en",
   interpolation: {
     escapeValue: false,
   },
@@ -44,7 +44,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>
         ref={editorRef}
         placeholder={placeholder}
         className="markdown-editor" // 确保这个类名存在
-        markdown={value || ''}
+        markdown={value || ""}
         onChange={onChange}
         plugins={ALL_PLUGINS}
         translation={(key, defaultValue, interpolations) => String(i18next.t(key, defaultValue, interpolations))}
@@ -53,4 +53,4 @@ export const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>
   }
 );
 
-MarkdownEditor.displayName = 'MarkdownEditor';
+MarkdownEditor.displayName = "MarkdownEditor";

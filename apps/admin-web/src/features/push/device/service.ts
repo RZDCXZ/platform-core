@@ -1,10 +1,10 @@
-import { Device } from '@haivivi/push-sdk-ts-fetch';
+import { Device } from "@haivivi/push-sdk-ts-fetch";
 
-import { pushClient } from 'src/lib/sdk';
-import { IResponsePaginated } from 'src/types/actions';
+import { pushClient } from "src/lib/sdk";
+import { IResponsePaginated } from "src/types/actions";
 
-import { toDevice } from './dto';
-import { CreateDeviceDto, ListDeviceQuery, PushDevice, UpdateDeviceDto } from './types';
+import { toDevice } from "./dto";
+import { CreateDeviceDto, ListDeviceQuery, PushDevice, UpdateDeviceDto } from "./types";
 
 /**
  * 列出设备
@@ -14,7 +14,7 @@ import { CreateDeviceDto, ListDeviceQuery, PushDevice, UpdateDeviceDto } from '.
 export async function listDevices(query: ListDeviceQuery = {}): Promise<IResponsePaginated<PushDevice>> {
   const { limit = 10, offset = 0, sort, ...filter } = query;
   const res = await pushClient.get<Device[]>({
-    url: '/devices',
+    url: "/devices",
     query: {
       _limit: limit,
       _offset: offset,
@@ -23,7 +23,7 @@ export async function listDevices(query: ListDeviceQuery = {}): Promise<IRespons
     },
   });
 
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   const data = res.data as Device[];
   return {
     result: data.map(toDevice),
@@ -43,7 +43,7 @@ export async function createPushDevice(dto: CreateDeviceDto): Promise<PushDevice
     });
     return toDevice(res.data);
   } catch (error) {
-    console.error('Failed to create device:', error);
+    console.error("Failed to create device:", error);
     throw error;
   }
 }
@@ -62,7 +62,7 @@ export async function deleteDevice(id: string): Promise<void> {
     });
     console.log(`Device with ID ${id} deleted successfully.`);
   } catch (error) {
-    console.error('Failed to delete device:', error);
+    console.error("Failed to delete device:", error);
     throw error;
   }
 }
@@ -80,7 +80,7 @@ export async function restoreDevice(id: string): Promise<void> {
     });
     console.log(`Device with ID ${id} restore successfully.`);
   } catch (error) {
-    console.error('Failed to delete Device:', error);
+    console.error("Failed to delete Device:", error);
     throw error;
   }
 }
@@ -101,7 +101,7 @@ export async function updateDevice(id: string, dto: UpdateDeviceDto): Promise<Pu
     });
     return toDevice(res.data);
   } catch (error) {
-    console.error('Failed to update Device:', error);
+    console.error("Failed to update Device:", error);
     throw error;
   }
 }
@@ -122,18 +122,18 @@ export async function getDevice(id: string): Promise<PushDevice | undefined> {
 
 export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   PROJECT_NOT_MATCH: {
-    providerKey: '提供商与项目不匹配',
-    projectKey: '提供商与项目不匹配',
-    userId: '用户与项目不匹配',
+    providerKey: "提供商与项目不匹配",
+    projectKey: "提供商与项目不匹配",
+    userId: "用户与项目不匹配",
   },
   PROVIDER_NOT_FOUND: {
-    providerKey: '服务提供商未找到',
+    providerKey: "服务提供商未找到",
   },
   PROJECT_DELETED: {
-    key: '所属项目已被删除',
+    key: "所属项目已被删除",
   },
   VALIDATE_FAILED: {
-    userId: '用户 ID 无效',
-    code: '提供商 ID 无效',
+    userId: "用户 ID 无效",
+    code: "提供商 ID 无效",
   },
 };

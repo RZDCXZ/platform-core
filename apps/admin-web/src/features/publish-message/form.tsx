@@ -1,6 +1,6 @@
-import { Select, SelectProps } from 'antd';
+import { Select, SelectProps } from "antd";
 
-import { publishMessageResourceTypeUiList, publishMessageTypeUiList } from './crud';
+import { publishMessageResourceTypeUiList, publishMessageTypeUiList } from "./crud";
 
 export const PublishMessageTypeSelector = (props: SelectProps) => (
   <Select placeholder="请选择类型" allowClear {...props}>

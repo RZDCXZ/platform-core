@@ -1,6 +1,6 @@
-import { PushProject } from '../project/types';
+import { PushProject } from "../project/types";
 
-export type DevicePlatform = 'iOS' | 'Android' | 'HarmonyOS';
+export type DevicePlatform = "iOS" | "Android" | "HarmonyOS";
 
 export interface PushDevice {
   id?: string;
@@ -38,7 +38,7 @@ export interface ListDeviceQuery {
   createAt_lt?: string;
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
 }
 
 export interface CreateDeviceDto {

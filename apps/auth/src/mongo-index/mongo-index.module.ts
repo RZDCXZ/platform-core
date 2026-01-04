@@ -1,18 +1,12 @@
 import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
-import {
-  Captcha,
-  CaptchaSchema,
-} from "src/captcha/entities/captcha.entity";
+import { Captcha, CaptchaSchema } from "src/captcha/entities/captcha.entity";
 import {
   Namespace,
   NamespaceSchema,
 } from "src/namespace/entities/namespace.entity";
-import {
-  Session,
-  SessionSchema,
-} from "src/session/entities/session.entity";
+import { Session, SessionSchema } from "src/session/entities/session.entity";
 import { User, UserSchema } from "src/user/entities/user.entity";
 
 import { IndexSyncService } from "./index-sync.service";

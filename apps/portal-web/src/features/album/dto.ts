@@ -14,4 +14,3 @@ export function toAlbum(album: BaseAlbum): Album {
     updateAt: album.updateAt,
   };
 }
-

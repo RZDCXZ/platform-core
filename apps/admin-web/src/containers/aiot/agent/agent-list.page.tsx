@@ -1,19 +1,19 @@
-import { ListProjectAgentsRequest } from '@haivivi/aiot-sdk-ts';
-import dayjs from 'dayjs';
-import { isArray } from 'lodash';
-import React from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { ListProjectAgentsRequest } from "@haivivi/aiot-sdk-ts";
+import dayjs from "dayjs";
+import { isArray } from "lodash";
+import React from "react";
+import { useNavigate, useParams } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { useAgentsList } from 'src/features/aiot-agent';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
-import { aiot } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { useAgentsList } from "src/features/aiot-agent";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
+import { aiot } from "src/services";
 
-import { getAgentColumns, ListRequest, SearchValues } from './agent.column';
-import { agentSearchItems } from './agent.search';
+import { getAgentColumns, ListRequest, SearchValues } from "./agent.column";
+import { agentSearchItems } from "./agent.search";
 
 type SearchFormProps = {
   onSearch: (values: SearchValues) => void;
@@ -41,14 +41,14 @@ const defaultQuery: ListRequest = {
   _limit: 10,
   _offset: 0,
   _sort: ListProjectAgentsRequest.Sort.CREATE_AT_DESC,
-  projectSearchCriteria: '',
+  projectSearchCriteria: "",
 };
 
 const toQuery = (projectKey: string, props: SearchValues): ListProjectAgentsRequest => {
   const { createAt, ...rest } = props;
   if (createAt && isArray(createAt) && createAt[0] && createAt[1]) {
-    rest.createAt_gt = dayjs(props.createAt[0].toISOString()).startOf('minute').toISOString();
-    rest.createAt_lte = dayjs(props.createAt[1].toISOString()).endOf('minute').toISOString();
+    rest.createAt_gt = dayjs(props.createAt[0].toISOString()).startOf("minute").toISOString();
+    rest.createAt_lte = dayjs(props.createAt[1].toISOString()).endOf("minute").toISOString();
   } else if (props.createAt === null) {
     rest.createAt_gt = undefined;
     rest.createAt_lte = undefined;
@@ -70,7 +70,7 @@ const AgentListPage: React.FC = () => {
   const { _limit: limit = 10, _offset: offset = 0 } = listAgentsState.request || {};
   const [{ exportVisible }, dispatch] = useSlice(reducers, initState);
 
-  const handleSearch: SearchFormProps['onSearch'] = (props) => {
+  const handleSearch: SearchFormProps["onSearch"] = (props) => {
     setSearch({ ...search, _offset: 0, ...props });
   };
   const handleRefresh = () => listAgents(listAgentsState.request);
@@ -94,7 +94,7 @@ const AgentListPage: React.FC = () => {
         columns={columns}
         onAddNew={handleOpenEditor}
         loading={listAgentsState.loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={listAgentsState.result}
         onChange={handleSearch}
         onRefresh={handleRefresh}
@@ -110,7 +110,7 @@ const AgentListPage: React.FC = () => {
           api={aiot.listProjectAgents}
           args={listAgentsState.request}
           columns={columns}
-          filename={`BubblePal-Agents管理-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePal-Agents管理-${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal Agents管理导出"
           total={listAgentsState.total}

@@ -142,20 +142,15 @@ export class LicenseImportProcessor {
           settings.licenseImportTmp,
           `${licenseImportRecordId}_error.txt`,
         );
-        fs.writeFileSync(
-          errorPath,
-          JSON.stringify(errorDetails, null, 2),
-          {
-            encoding: "utf8",
-          },
-        );
+        fs.writeFileSync(errorPath, JSON.stringify(errorDetails, null, 2), {
+          encoding: "utf8",
+        });
 
         job.log("uploadErrorLog started");
-        const errorUrl =
-          await this.licenseImportScheduleService.uploadErrorLog(
-            licenseImportRecordId,
-            errorPath,
-          );
+        const errorUrl = await this.licenseImportScheduleService.uploadErrorLog(
+          licenseImportRecordId,
+          errorPath,
+        );
         job.log(`uploadErrorLog finished, errorUrl: ${errorUrl}`);
 
         job.log("updateLicenseImportRecord started");

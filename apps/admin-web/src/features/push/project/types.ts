@@ -1,4 +1,4 @@
-export type PushProjectStatus = 'ENABLED' | 'DISABLED';
+export type PushProjectStatus = "ENABLED" | "DISABLED";
 export interface PushProject {
   status: PushProjectStatus;
   key: string;
@@ -28,7 +28,7 @@ export interface ListPushProjectQuery {
   withDeleted?: boolean;
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
 }
 
 export interface CreatePushProjectDto {

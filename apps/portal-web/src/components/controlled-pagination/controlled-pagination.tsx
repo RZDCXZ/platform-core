@@ -122,7 +122,7 @@ function ControlledPagination({
           pages.map((page, index) => (
             <div
               key={`${index + 1}`}
-              className={mode === "auto" ? "hidden @5xl:block" : undefined}
+              className={mode === "auto" ? "@5xl:block hidden" : undefined}
             >
               <Button
                 color={current === Number(page) - 1 ? "primary" : undefined}
@@ -144,7 +144,7 @@ function ControlledPagination({
           ))}
         {/* 跳转页码输入框 - compact 模式不显示，auto 模式响应式显示 */}
         {mode !== "compact" && (
-          <div className={mode === "auto" ? "hidden @5xl:block" : undefined}>
+          <div className={mode === "auto" ? "@5xl:block hidden" : undefined}>
             <Input
               className="placeholder:text-placeholder! border-input/50 disabled:bg-muted-foreground/10 text-xs! focus-visible:border-input/50 h-8 w-16 rounded bg-transparent px-2 py-0 text-center shadow-none outline-none focus-visible:ring-0"
               placeholder="请输入"
@@ -194,7 +194,7 @@ function ControlledPagination({
 
       {/* 每页条数选择器 - compact 模式不显示，auto 模式响应式显示 */}
       {showSizeChanger && mode !== "compact" ? (
-        <div className={mode === "auto" ? "hidden @5xl:block" : undefined}>
+        <div className={mode === "auto" ? "@5xl:block hidden" : undefined}>
           <Select
             value={pageSize.toString()}
             onValueChange={(value) => {

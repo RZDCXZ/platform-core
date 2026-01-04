@@ -105,7 +105,10 @@ export class DataAggController {
   })
   @Cache(false, settings.cache.charStats) // 角色统计缓存，不使用用户ID
   @Get("@charStats")
-  async getCharStats(@Query() query: CharStatsQuery, @Res({ passthrough: true }) res: Response) {
+  async getCharStats(
+    @Query() query: CharStatsQuery,
+    @Res({ passthrough: true }) res: Response,
+  ) {
     const list = await this.dataAggAggregationService.getCharStats(query);
     const count = list.length;
     res.set({ "X-Total-Count": count.toString() });
@@ -122,7 +125,10 @@ export class DataAggController {
   })
   @Cache(false, settings.cache.charRank) // 角色排行缓存，不使用用户ID
   @Get("@charRank")
-  async charRank(@Query() query: CharRankQuery, @Res({ passthrough: true }) res: Response) {
+  async charRank(
+    @Query() query: CharRankQuery,
+    @Res({ passthrough: true }) res: Response,
+  ) {
     const list = await this.dataAggAggregationService.getCharRank(query);
     const count = list.length;
     res.set({ "X-Total-Count": count.toString() });

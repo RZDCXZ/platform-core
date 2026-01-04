@@ -7,11 +7,7 @@ import { SearchForm } from "@/components/search-form";
 import { useAgent } from "./use-agent";
 
 export function AgentSearchBar() {
-  const {
-    filterForm,
-    reset,
-    handleSearch,
-  } = useAgent();
+  const { filterForm, reset, handleSearch } = useAgent();
 
   const columns = [
     {
@@ -54,4 +50,3 @@ export function AgentSearchBar() {
     />
   );
 }
-

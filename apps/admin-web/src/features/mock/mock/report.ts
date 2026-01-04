@@ -1,11 +1,11 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { CreateReportDto, ReportStatus } from '@haivivi/pal-sdk-ts';
-import dayjs from 'dayjs';
-import { random, range } from 'lodash';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { CreateReportDto, ReportStatus } from "@haivivi/pal-sdk-ts";
+import dayjs from "dayjs";
+import { random, range } from "lodash";
 
-import { pal } from 'src/services';
+import { pal } from "src/services";
 
-import { getUsersWithToken } from '..';
+import { getUsersWithToken } from "..";
 
 export const cookReports = async (count: number = 10) => {
   const users = await getUsersWithToken();
@@ -14,12 +14,12 @@ export const cookReports = async (count: number = 10) => {
   });
   const virtuals = virtualDevicesResp.data;
   const randomReports: { dto: CreateReportDto; userId: string }[] = [];
-  let start = dayjs().subtract(count, 'week').startOf('week');
+  let start = dayjs().subtract(count, "week").startOf("week");
   for (const vd of virtuals.filter((item) => item.gearId)) {
     const user = faker.helpers.arrayElement(users);
 
     const dailyDuration = range(7).map((i) => ({
-      date: dayjs(start).add(i, 'day').toISOString(),
+      date: dayjs(start).add(i, "day").toISOString(),
       minutes: random(100, 300),
     }));
     randomReports.push({
@@ -28,9 +28,9 @@ export const cookReports = async (count: number = 10) => {
         subtitle: faker.lorem.sentence(),
         virtualDeviceId: vd.id,
         startAt: start.toISOString(),
-        endAt: dayjs(start).add(1, 'week').toISOString(),
+        endAt: dayjs(start).add(1, "week").toISOString(),
         summary: faker.helpers
-          .arrayElements(['睡眠', '饮食', '运动', '心情', '其他', '爱好'], random(3, 6))
+          .arrayElements(["睡眠", "饮食", "运动", "心情", "其他", "爱好"], random(3, 6))
           .map((title) => ({
             title,
             content: faker.lorem.sentence(),
@@ -42,7 +42,7 @@ export const cookReports = async (count: number = 10) => {
         chatMinutes: dailyDuration.reduce((a, b) => a + b.minutes, 0),
         wordsCount: random(10, 30),
         weekOnWeekPercent: parseFloat(faker.number.float({ min: -5, max: 10, multipleOf: 0.01 }).toFixed(2)),
-        emotionStat: faker.helpers.arrayElements(['Peace', 'Blue', 'Sad'], random(2, 3)).map((emotion) => ({
+        emotionStat: faker.helpers.arrayElements(["Peace", "Blue", "Sad"], random(2, 3)).map((emotion) => ({
           title: emotion,
           content: faker.lorem.sentence(),
           percent: random(20, 50),
@@ -50,7 +50,7 @@ export const cookReports = async (count: number = 10) => {
         })),
         highlightWord: range(random(1, 3)).map(() => ({
           word: faker.word.sample(),
-          unicodeIcon: faker.helpers.arrayElement(['⚽️', '💊', '📖']),
+          unicodeIcon: faker.helpers.arrayElement(["⚽️", "💊", "📖"]),
           iconUrl: faker.image.avatar(),
           color: faker.color.rgb(),
           percent: random(20, 50),
@@ -60,7 +60,7 @@ export const cookReports = async (count: number = 10) => {
       userId: user.id,
     });
 
-    start = dayjs(start).add(1, 'week');
+    start = dayjs(start).add(1, "week");
   }
 
   await Promise.all(

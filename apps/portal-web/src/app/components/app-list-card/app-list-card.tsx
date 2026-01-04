@@ -17,10 +17,7 @@ export function AppListCard({ className, apps }: AppListCardProps) {
   }
   return (
     <Card
-      className={cn(
-        "rounded-lg border-[0.5px] p-5 shadow-card",
-        className,
-      )}
+      className={cn("shadow-card rounded-lg border-[0.5px] p-5", className)}
       data-cy="app-list-card"
     >
       <CardContent className="p-0! grid grid-cols-3 gap-y-8 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7">

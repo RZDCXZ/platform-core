@@ -10,9 +10,7 @@ import React from "react";
 
 import { useUpload } from "@/components/uploader/hooks/use-upload";
 import { FileUploadStatus } from "@/components/uploader/types";
-import {
-  getStatusIcon,
-} from "@/components/uploader/utils";
+import { getStatusIcon } from "@/components/uploader/utils";
 import { getFileTypeIcon } from "@/lib/file";
 import { cn } from "@/lib/utils";
 
@@ -58,19 +56,18 @@ export const FileItemGrid: React.FC<FileItemGridProps> = ({
         <div className="flex w-full items-center justify-center gap-2">
           <div className="flex min-w-0 items-center gap-2">
             {getStatusIcon(status)}
-            <span className="truncate text-sm font-mediu">
-              {name}
-            </span>
+            <span className="font-mediu truncate text-sm">{name}</span>
           </div>
-          <Trash2 className="text-error w-4 h-4 cursor-pointer" onClick={() => removeFile(fileId)} />
+          <Trash2
+            className="text-error h-4 w-4 cursor-pointer"
+            onClick={() => removeFile(fileId)}
+          />
         </div>
 
         {/* 3. 错误信息 */}
         {error && status === FileUploadStatus.ERROR && (
           <div className="w-full text-center">
-            <span className="text-xs font-medium text-error">
-              {error}
-            </span>
+            <span className="text-error text-xs font-medium">{error}</span>
           </div>
         )}
       </div>

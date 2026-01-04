@@ -1,9 +1,9 @@
-import { StockTxn } from '@haivivi/pms-sdk-ts';
-import { Button, Descriptions, Drawer, Flex, Space } from 'antd';
-import { sortBy } from 'lodash';
+import { StockTxn } from "@haivivi/pms-sdk-ts";
+import { Button, Descriptions, Drawer, Flex, Space } from "antd";
+import { sortBy } from "lodash";
 
-import { toStockTxnExceptionText } from 'src/features/stock-txn';
-import { safeJSONParse } from 'src/lib/lang/string';
+import { toStockTxnExceptionText } from "src/features/stock-txn";
+import { safeJSONParse } from "src/lib/lang/string";
 
 export interface StockTxnExceptionsDrawerProps {
   stockTxn: StockTxn;
@@ -24,19 +24,19 @@ const StockTxnExceptionsorDrawer: React.FC<StockTxnExceptionsDrawerProps> = ({ s
       }
     >
       <Space direction="vertical">
-        {sortBy(stockTxn.exceptions, ['rowNumber']).map((excep, index) => (
+        {sortBy(stockTxn.exceptions, ["rowNumber"]).map((excep, index) => (
           <Descriptions key={index} title={`${toStockTxnExceptionText(excep.code)}`} column={1} size="small">
             {excep.rowNumber && <Descriptions.Item label="报错行">{excep.rowNumber}</Descriptions.Item>}
             {excep.rowData && (
               <Descriptions.Item label="数据">
-                <pre style={{ whiteSpace: 'pre-wrap' }}>
+                <pre style={{ whiteSpace: "pre-wrap" }}>
                   {JSON.stringify(safeJSONParse(excep.rowData) || excep.rowData, null, 2)}
                 </pre>
               </Descriptions.Item>
             )}
             {excep.message && (
               <Descriptions.Item label="错误描述">
-                <pre style={{ whiteSpace: 'pre-wrap' }}>
+                <pre style={{ whiteSpace: "pre-wrap" }}>
                   {JSON.stringify(safeJSONParse(excep.message) || excep.message, null, 2)}
                 </pre>
               </Descriptions.Item>

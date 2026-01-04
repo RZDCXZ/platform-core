@@ -1,18 +1,18 @@
-import { Col, Row } from 'antd';
-import React, { useState } from 'react';
-import styled from 'styled-components';
+import { Col, Row } from "antd";
+import React, { useState } from "react";
+import styled from "styled-components";
 
-import { Page } from 'src/components/page';
+import { Page } from "src/components/page";
 
-import { DashboardDatepicker } from './dashboard-datepicker';
-import DeviceUsagePage from './device-usage.card';
-import { HotTopicsCard } from './hot-topics.card';
-import RankChartPage from './rank-chart';
-import RankListPage from './rank-list';
-import ToysContentPage from './toys-content.card';
-import TotalToysPage from './toys-total.card';
-import UsageToysPage from './toys-usage.card';
-import { TypeRatioCard } from './type-ratio.card';
+import { DashboardDatepicker } from "./dashboard-datepicker";
+import DeviceUsagePage from "./device-usage.card";
+import { HotTopicsCard } from "./hot-topics.card";
+import RankChartPage from "./rank-chart";
+import RankListPage from "./rank-list";
+import ToysContentPage from "./toys-content.card";
+import TotalToysPage from "./toys-total.card";
+import UsageToysPage from "./toys-usage.card";
+import { TypeRatioCard } from "./type-ratio.card";
 
 const DashboardPage: React.FC = () => {
   const [rankDateInterval, setRankDateInterval] = useState<string[]>([]);

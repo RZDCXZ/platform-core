@@ -1,7 +1,7 @@
-import { Card, Descriptions } from 'antd';
-import { Link, useOutletContext } from 'react-router-dom';
+import { Card, Descriptions } from "antd";
+import { Link, useOutletContext } from "react-router-dom";
 
-import { OutletContextData } from './type';
+import { OutletContextData } from "./type";
 
 function SMSSignatureInfoPage() {
   const { smsSignature } = useOutletContext<OutletContextData>();
@@ -9,16 +9,16 @@ function SMSSignatureInfoPage() {
     <>
       <Card title="基本信息">
         <Descriptions column={1}>
-          <Descriptions.Item label="短信签名 ID">{smsSignature.id ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="短信签名 ID">{smsSignature.id ?? "--"}</Descriptions.Item>
           <Descriptions.Item label="所属项目">
             <Link to={`/push/projects/${smsSignature?.project?.id}/info`}>{smsSignature?.project?.name}</Link>
           </Descriptions.Item>
           <Descriptions.Item label="提供商 ID">
-            <Link to={`/push/providers/${smsSignature?.provider?.id}/info`}>{smsSignature?.provider?.id ?? '--'}</Link>
+            <Link to={`/push/providers/${smsSignature?.provider?.id}/info`}>{smsSignature?.provider?.id ?? "--"}</Link>
           </Descriptions.Item>
-          <Descriptions.Item label="提供商签名 ID">{smsSignature.signatureId ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="签名名称">{smsSignature.name ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="签名描述">{smsSignature.description ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="提供商签名 ID">{smsSignature.signatureId ?? "--"}</Descriptions.Item>
+          <Descriptions.Item label="签名名称">{smsSignature.name ?? "--"}</Descriptions.Item>
+          <Descriptions.Item label="签名描述">{smsSignature.description ?? "--"}</Descriptions.Item>
           <Descriptions.Item label="创建人">
             <Link to={`/organization/user/${smsSignature.createBy}/info`}>{smsSignature.createBy}</Link>
           </Descriptions.Item>

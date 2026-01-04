@@ -1,7 +1,7 @@
-import { GetOrderRequest, ListOrdersRequest, Order, PalUser } from '@haivivi/pal-sdk-ts';
-import { AxiosRequestConfig } from 'axios';
+import { GetOrderRequest, ListOrdersRequest, Order, PalUser } from "@haivivi/pal-sdk-ts";
+import { AxiosRequestConfig } from "axios";
 
-import { pal } from 'src/services';
+import { pal } from "src/services";
 
 export type ExpanOrder = Order & {
   user?: PalUser;

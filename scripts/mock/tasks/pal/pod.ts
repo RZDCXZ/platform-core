@@ -14,24 +14,26 @@ const limit = pLimit(settings.concurrency);
 export const cookPods = async (count: number = 50) => {
   const podTypes: PodType[] = ["INTERCOM", "CHAT"];
 
-  const virtualDevicesResp = await listVirtualDevices({ query: { _limit: 1000 } });
+  const virtualDevicesResp = await listVirtualDevices({
+    query: { _limit: 1000 },
+  });
   const virtualDevices = virtualDevicesResp.data;
   await Promise.all(
     times(count).map(() =>
       limit(async () => {
         const owner = faker.helpers.arrayElement(virtualDevices);
         const podType = faker.helpers.arrayElement(podTypes);
-        
+
         // 生成开放时间（可选）
         const hasOpenTime = faker.datatype.boolean({ probability: 0.3 });
         let openTime;
-        
+
         if (hasOpenTime) {
           const startHour = faker.number.int({ min: 8, max: 20 });
           const endHour = faker.number.int({ min: startHour + 1, max: 23 });
           openTime = {
-            start: `${startHour.toString().padStart(2, '0')}:00`,
-            end: `${endHour.toString().padStart(2, '0')}:00`,
+            start: `${startHour.toString().padStart(2, "0")}:00`,
+            end: `${endHour.toString().padStart(2, "0")}:00`,
           };
         }
 

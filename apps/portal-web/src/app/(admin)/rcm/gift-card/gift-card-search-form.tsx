@@ -11,8 +11,15 @@ import { FormGiftCardTagSelect } from "@/features/gift-card/react";
 import { useGiftCard } from "./use-gift-card";
 
 export function GiftCardSearchForm() {
-  const { filterForm, reset, handleSearch, tags, mfrOptions, sellerOptions, planOptions } =
-    useGiftCard();
+  const {
+    filterForm,
+    reset,
+    handleSearch,
+    tags,
+    mfrOptions,
+    sellerOptions,
+    planOptions,
+  } = useGiftCard();
   const columns = [
     {
       label: "code",

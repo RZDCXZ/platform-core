@@ -1,4 +1,4 @@
-import type { Linter } from 'eslint';
+import type { Linter } from "eslint";
 
 /**
  * 配置选项接口
@@ -32,22 +32,33 @@ export interface LibraryConfigOptions extends BaseConfigOptions {}
  * 配置类型枚举
  */
 export declare const CONFIG_TYPES: {
-  readonly NEXT: 'next';
-  readonly NESTJS: 'nestjs';
-  readonly REACT: 'react';
-  readonly LIBRARY: 'library';
+  readonly NEXT: "next";
+  readonly NESTJS: "nestjs";
+  readonly REACT: "react";
+  readonly LIBRARY: "library";
 };
 
-export type ConfigType = typeof CONFIG_TYPES[keyof typeof CONFIG_TYPES];
+export type ConfigType = (typeof CONFIG_TYPES)[keyof typeof CONFIG_TYPES];
 
 /**
  * 函数声明
  */
-export declare function createNextConfig(options?: NextConfigOptions): Linter.FlatConfig[];
-export declare function createNestJSConfig(options?: NestJSConfigOptions): Linter.FlatConfig[];
-export declare function createReactConfig(options?: ReactConfigOptions): Linter.FlatConfig[];
-export declare function createLibraryConfig(options?: LibraryConfigOptions): Linter.FlatConfig[];
-export declare function getConfigByType(type: ConfigType, options?: BaseConfigOptions): Linter.FlatConfig[];
+export declare function createNextConfig(
+  options?: NextConfigOptions,
+): Linter.FlatConfig[];
+export declare function createNestJSConfig(
+  options?: NestJSConfigOptions,
+): Linter.FlatConfig[];
+export declare function createReactConfig(
+  options?: ReactConfigOptions,
+): Linter.FlatConfig[];
+export declare function createLibraryConfig(
+  options?: LibraryConfigOptions,
+): Linter.FlatConfig[];
+export declare function getConfigByType(
+  type: ConfigType,
+  options?: BaseConfigOptions,
+): Linter.FlatConfig[];
 
 /**
  * 默认配置导出

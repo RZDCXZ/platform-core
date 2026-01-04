@@ -16,11 +16,25 @@ import { mmPermissions, mmPermissionRoles } from "./modules/mm";
 import { mpmPermissions, mpmPermissionRoles } from "./modules/mpm";
 import { owcPermissions, owcPermissionRoles } from "./modules/owc";
 import { partnerPermissions, partnerPermissionRoles } from "./modules/partner";
-import { partnerProfilePermissions, partnerProfilePermissionRoles } from "./modules/partner-profile";
-import { portalWebsiteConfigPermissions, portalWebsiteConfigPermissionRoles } from "./modules/portal-website-config";
+import {
+  partnerProfilePermissions,
+  partnerProfilePermissionRoles,
+} from "./modules/partner-profile";
+import {
+  portalWebsiteConfigPermissions,
+  portalWebsiteConfigPermissionRoles,
+} from "./modules/portal-website-config";
 import { rcmPermissions, rcmPermissionRoles } from "./modules/rcm";
-import { resellerPermissions, resellerPermissionRoles } from "./modules/reseller";
-import { resourcePermissions, resourcePermissionRoles, resourceLabelsPermissions, resourceLabelsPermissionRoles } from "./modules/resource";
+import {
+  resellerPermissions,
+  resellerPermissionRoles,
+} from "./modules/reseller";
+import {
+  resourcePermissions,
+  resourcePermissionRoles,
+  resourceLabelsPermissions,
+  resourceLabelsPermissionRoles,
+} from "./modules/resource";
 import { rpcPermissions, rpcPermissionRoles } from "./modules/rpc";
 import { snPermissions, snPermissionRoles } from "./modules/sn-lookup";
 import { stockPermissions, stockPermissionRoles } from "./modules/stock";
@@ -154,11 +168,11 @@ export const checkPermission = ({
   // 检查权限匹配
   const hasPermission = matchAll
     ? requiredPermissions.every((permission) =>
-      userPermissions.includes(permission),
-    )
+        userPermissions.includes(permission),
+      )
     : requiredPermissions.some((permission) =>
-      userPermissions.includes(permission),
-    );
+        userPermissions.includes(permission),
+      );
 
   return hasPermission;
 };

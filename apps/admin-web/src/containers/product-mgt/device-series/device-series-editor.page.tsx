@@ -1,12 +1,12 @@
-import { CreateDeviceSeriesDto } from '@haivivi/pms-sdk-ts';
-import { Button, Form, Input, message, Space, Spin } from 'antd';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { CreateDeviceSeriesDto } from "@haivivi/pms-sdk-ts";
+import { Button, Form, Input, message, Space, Spin } from "antd";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { deviceSeriesApiErrorMap, useDeviceSeries } from 'src/features/device-series';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, passPalApiErrors, pms } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { deviceSeriesApiErrorMap, useDeviceSeries } from "src/features/device-series";
+import { useApi } from "src/lib/react-api";
+import { ApiError, passPalApiErrors, pms } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -32,17 +32,17 @@ const DeviceSeriesEditorPage = () => {
   const location = useLocation();
   const params = useParams();
 
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
 
   const [{ result: deviceSeries, fetched, error }] = useDeviceSeries(params.id);
 
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
 
     if (isEdit) {
       navigate(`/product-mgt/settings/series/info/${params.id}`, { replace: true });
     } else {
-      navigate('/product-mgt/settings/series', { replace: true });
+      navigate("/product-mgt/settings/series", { replace: true });
     }
   };
   const onFailure = (err: ApiError) => {
@@ -86,7 +86,7 @@ const DeviceSeriesEditorPage = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑系列/模型' : '新建系列/模型'}</div>
+        <div className="title">{isEdit ? "编辑系列/模型" : "新建系列/模型"}</div>
       </Header>
       <Body>
         <Form
@@ -104,12 +104,12 @@ const DeviceSeriesEditorPage = () => {
           <Form.Item
             label="系列/模型名称"
             name="seriesName"
-            rules={[{ required: true, message: '请填写系列/模型名称' }]}
+            rules={[{ required: true, message: "请填写系列/模型名称" }]}
           >
             <Input placeholder="请填写系列/模型名称" />
           </Form.Item>
 
-          <Form.Item label="商业单位" name="bu" rules={[{ required: true, message: '请填写商业单位' }]}>
+          <Form.Item label="商业单位" name="bu" rules={[{ required: true, message: "请填写商业单位" }]}>
             <Input placeholder="请填写商业单位" />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>
@@ -126,7 +126,7 @@ const DeviceSeriesEditorPage = () => {
                   if (isEdit) {
                     navigate(`/product-mgt/settings/series/info/${params.id}`, { replace: true });
                   } else {
-                    navigate('/product-mgt/settings/series', { replace: true });
+                    navigate("/product-mgt/settings/series", { replace: true });
                   }
                 }}
               >

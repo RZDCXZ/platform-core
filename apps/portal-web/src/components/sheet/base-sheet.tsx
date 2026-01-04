@@ -60,21 +60,21 @@ export function BaseSheet({
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
-        className={cn("bg-background min-w-[460px] gap-0 pb-4", contentClassName)}
+        className={cn(
+          "bg-background min-w-[460px] gap-0 pb-4",
+          contentClassName,
+        )}
         side={side}
       >
         <SheetHeader className="border-b">
           <SheetTitle
             className={cn(
-              "text-foreground/80 border-border inline-flex items-center justify-between text-sm font-medium mr-6",
+              "text-foreground/80 border-border mr-6 inline-flex items-center justify-between text-sm font-medium",
               titleClassName,
             )}
           >
             {typeof title === "string" ? (
-              <TextTruncate
-                text={title}
-                lines={maxTitleLines}
-              />
+              <TextTruncate text={title} lines={maxTitleLines} />
             ) : (
               title
             )}

@@ -109,7 +109,7 @@ export function Topbar({
       )}
       data-cy="landing-page-topbar"
     >
-      <div className="mx-auto max-w-[1920px] px-6!">
+      <div className="px-6! mx-auto max-w-[1920px]">
         <div className="min-h-16! p-0! flex justify-between">
           <div className="flex items-center justify-start gap-2">
             <div className="flex-none lg:hidden">

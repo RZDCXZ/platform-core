@@ -13,7 +13,7 @@ import type { Partner } from "@/features/partner";
 
 function InfoDetail({ info }: { info: Partner | undefined }) {
   return (
-    <Card className="border-border w-[360px] rounded border-[0.5px] py-5 shadow-card">
+    <Card className="border-border shadow-card w-[360px] rounded border-[0.5px] py-5">
       <CardContent className="px-5">
         <Description>
           <DescriptionContent>
@@ -42,7 +42,11 @@ function InfoDetail({ info }: { info: Partner | undefined }) {
             </DescriptionItem>
             <DescriptionItem key="5" label="营业执照:">
               {info?.licensePic ? (
-                <FileThumbnail fileUrl={info.licensePic} className="h-[180px] w-[250px]" rounded="lg" />
+                <FileThumbnail
+                  fileUrl={info.licensePic}
+                  className="h-[180px] w-[250px]"
+                  rounded="lg"
+                />
               ) : (
                 <p className="text-base-content/80 text-sm">暂无</p>
               )}

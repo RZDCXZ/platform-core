@@ -1,13 +1,13 @@
-import { Card, Col, Descriptions, Flex, Image, Row, Space, Tag } from 'antd';
-import { useOutletContext } from 'react-router-dom';
+import { Card, Col, Descriptions, Flex, Image, Row, Space, Tag } from "antd";
+import { useOutletContext } from "react-router-dom";
 
-import defaultPicture from 'src/assets/no-image.png';
-import { InfoDescriptions } from 'src/components/info-descriptions';
-import { MediaAssetsDisplay } from 'src/components/uploader';
-import { toCharacterTypeText } from 'src/features/character';
-import { GenderTag } from 'src/features/gender';
+import defaultPicture from "src/assets/no-image.png";
+import { InfoDescriptions } from "src/components/info-descriptions";
+import { MediaAssetsDisplay } from "src/components/uploader";
+import { toCharacterTypeText } from "src/features/character";
+import { GenderTag } from "src/features/gender";
 
-import { OutletContextData } from './type';
+import { OutletContextData } from "./type";
 
 function CharacterInfoPage() {
   const { character } = useOutletContext<OutletContextData>();
@@ -22,53 +22,53 @@ function CharacterInfoPage() {
             column={3}
             items={[
               {
-                key: 'id',
-                label: '角色 ID',
-                children: character.id || '--',
+                key: "id",
+                label: "角色 ID",
+                children: character.id || "--",
                 span: 3,
               },
               {
-                key: '0',
-                label: '角色头像',
+                key: "0",
+                label: "角色头像",
                 children: character.avatar ? <Image src={character.avatar} alt="角色头像" width={100} /> : <div />,
               },
               {
-                key: '1',
-                label: '角色类型',
+                key: "1",
+                label: "角色类型",
                 children: toCharacterTypeText(character.type),
               },
               {
-                key: '2',
-                label: '角色性别',
-                children: character.gender ? <GenderTag gender={character.gender} /> : '--',
+                key: "2",
+                label: "角色性别",
+                children: character.gender ? <GenderTag gender={character.gender} /> : "--",
               },
               {
-                key: '3',
-                label: '自定义性别',
-                children: character.genderString || '--',
+                key: "3",
+                label: "自定义性别",
+                children: character.genderString || "--",
                 span: 1,
               },
               {
-                key: '4',
-                label: '角色年龄',
-                children: character.age || '--',
+                key: "4",
+                label: "角色年龄",
+                children: character.age || "--",
                 span: 1,
               },
               {
-                key: '5',
-                label: '自定义年龄',
-                children: character.ageString || '--',
+                key: "5",
+                label: "自定义年龄",
+                children: character.ageString || "--",
                 span: 1,
               },
               {
-                key: '6',
-                label: '搜索关键字',
-                children: character.keywords || '--',
+                key: "6",
+                label: "搜索关键字",
+                children: character.keywords || "--",
                 span: 1,
               },
               {
-                key: '7',
-                label: '角色标签',
+                key: "7",
+                label: "角色标签",
                 children: (
                   <Space>
                     {character.tags.map((tag, index: number) => (
@@ -78,27 +78,27 @@ function CharacterInfoPage() {
                     ))}
                   </Space>
                 ),
-                className: 'multi-line-text',
+                className: "multi-line-text",
                 span: 2,
               },
               {
-                key: '8',
-                label: '角色介绍',
-                children: character.intro || '--',
-                className: 'multi-line-text',
+                key: "8",
+                label: "角色介绍",
+                children: character.intro || "--",
+                className: "multi-line-text",
               },
               {
-                key: '9',
-                label: '角色故事',
-                children: character.story || '--',
-                className: 'multi-line-text',
+                key: "9",
+                label: "角色故事",
+                children: character.story || "--",
+                className: "multi-line-text",
                 span: 2,
               },
               {
-                key: '10',
-                label: '布局',
-                children: character.layout || '--',
-                className: 'multi-line-text',
+                key: "10",
+                label: "布局",
+                children: character.layout || "--",
+                className: "multi-line-text",
                 span: 3,
               },
             ]}
@@ -110,33 +110,33 @@ function CharacterInfoPage() {
           column={3}
           items={[
             {
-              key: 'tunnedLLM.name',
-              label: '预训练大模型',
-              children: character.tunedLLM?.name || '--',
+              key: "tunnedLLM.name",
+              label: "预训练大模型",
+              children: character.tunedLLM?.name || "--",
             },
             {
-              key: 'voice.name',
-              label: '声音资源',
-              children: character.voice?.name || '--',
+              key: "voice.name",
+              label: "声音资源",
+              children: character.voice?.name || "--",
               span: 2,
             },
             {
-              key: 'prompts',
-              label: '角色提示词',
-              children: character.prompt || '--',
-              className: 'multi-line-text',
+              key: "prompts",
+              label: "角色提示词",
+              children: character.prompt || "--",
+              className: "multi-line-text",
               span: 3,
             },
             {
-              key: 'parameter',
-              label: '扩展参数',
-              children: character.parameter || '--',
-              className: 'multi-line-text',
+              key: "parameter",
+              label: "扩展参数",
+              children: character.parameter || "--",
+              className: "multi-line-text",
               span: 3,
             },
             {
-              key: 'displayOrder',
-              label: '展示顺序',
+              key: "displayOrder",
+              label: "展示顺序",
               children: character.displayOrder || 0,
             },
           ]}
@@ -146,15 +146,15 @@ function CharacterInfoPage() {
         <Row justify="space-between">
           <Col span={8}>
             <Image height={100} src={character.designer?.avatar || defaultPicture} />
-            <div style={{ marginTop: '10px' }}>设计者：{character.designer?.name || '--'}</div>
+            <div style={{ marginTop: "10px" }}>设计者：{character.designer?.name || "--"}</div>
           </Col>
           <Col span={8}>
             <Image height={100} src={character.voice?.avatar || defaultPicture} />
-            <div style={{ marginTop: '10px' }}>声音作者：{character.voice?.voicer || '--'}</div>
+            <div style={{ marginTop: "10px" }}>声音作者：{character.voice?.voicer || "--"}</div>
           </Col>
           <Col span={8}>
             <Image height={100} src={character.animator?.avatar || defaultPicture} />
-            <div style={{ marginTop: '10px' }}>动画作者：{character.animator?.name || '--'}</div>
+            <div style={{ marginTop: "10px" }}>动画作者：{character.animator?.name || "--"}</div>
           </Col>
         </Row>
       </Card>

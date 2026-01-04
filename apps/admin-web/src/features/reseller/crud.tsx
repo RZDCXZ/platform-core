@@ -1,7 +1,7 @@
-import { ListResellerRequest, StockTxnMethod } from '@haivivi/pms-sdk-ts';
+import { ListResellerRequest, StockTxnMethod } from "@haivivi/pms-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { pms } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { pms } from "src/services";
 
 /**
  * 获取套餐列表
@@ -19,8 +19,8 @@ export const useReseller = (id: string) => {
 };
 
 export const stockTxnMethodUiList = [
-  { value: StockTxnMethod.DIRECT, text: '直接操作' },
-  { value: StockTxnMethod.BATCH, text: '批量操作' },
+  { value: StockTxnMethod.DIRECT, text: "直接操作" },
+  { value: StockTxnMethod.BATCH, text: "批量操作" },
 ];
 export const toStockTxnMethodText = (method: StockTxnMethod) =>
   stockTxnMethodUiList.find((item) => item.value === method)?.text;
@@ -30,7 +30,7 @@ export const toStockTxnMethodText = (method: StockTxnMethod) =>
  */
 export const resellerApiErrorMap: { [key: string]: { [key: string]: string } } = {
   DUPLICATE: {
-    name: '经销商名已存在,请重新输入',
-    bu: '经销商名已存在,请重新输入',
+    name: "经销商名已存在,请重新输入",
+    bu: "经销商名已存在,请重新输入",
   },
 };

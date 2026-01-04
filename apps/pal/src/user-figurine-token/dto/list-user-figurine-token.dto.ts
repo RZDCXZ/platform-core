@@ -5,14 +5,9 @@ import {
   PartialType,
   PickType,
 } from "@nestjs/swagger";
-import {ListUserFigurineTokenBaseQuery} from "@repo/shared-module/user-figurine-token/dto/list-user-figurine-token.dto";
+import { ListUserFigurineTokenBaseQuery } from "@repo/shared-module/user-figurine-token/dto/list-user-figurine-token.dto";
 import { Type } from "class-transformer";
-import {
-  IsDate,
-  IsMongoId,
-  IsOptional,
-  IsString,
-} from "class-validator";
+import { IsDate, IsMongoId, IsOptional, IsString } from "class-validator";
 
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
@@ -28,7 +23,6 @@ export class ListUserFigurineTokenQuery extends IntersectionType(
   PartialType(PickType(UserFigurineTokenDoc, ["transferringTo"])),
   OmitType(QueryDto, ["_sort"]),
 ) {
-
   /**
    * 用来查询与某个用户有关的数据， owner 或 transferringTo
    */

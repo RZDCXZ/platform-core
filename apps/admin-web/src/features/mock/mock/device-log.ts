@@ -1,8 +1,8 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { DeviceLog, DeviceLogSource, DeviceLogType } from '@haivivi/pal-sdk-ts';
-import { range } from 'lodash';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { DeviceLog, DeviceLogSource, DeviceLogType } from "@haivivi/pal-sdk-ts";
+import { range } from "lodash";
 
-import { getSession, pal } from 'src/services';
+import { getSession, pal } from "src/services";
 
 export const cookDeviceLogs = async (count: number = 1000) => {
   const virtualDevicesResp = await pal.listVirtualDevices({
@@ -31,10 +31,10 @@ export const cookDeviceLogs = async (count: number = 1000) => {
             payload: JSON.stringify({
               messageId: faker.string.uuid(),
               text: faker.lorem.sentence(10),
-              audioUrl: 'https://point-mall-1258660368.cos.ap-shanghai.myqcloud.com/test.mp3',
-              emotion: 'HAPPY',
-              deviceVersion: 'ztron/1/374',
-              agentVersion: 'com.haivivi.pal.agent/347',
+              audioUrl: "https://point-mall-1258660368.cos.ap-shanghai.myqcloud.com/test.mp3",
+              emotion: "HAPPY",
+              deviceVersion: "ztron/1/374",
+              agentVersion: "com.haivivi.pal.agent/347",
               gearId: vd.gearId,
               virtualDeviceId: vd.id,
             }),
@@ -55,10 +55,10 @@ export const cookDeviceLogs = async (count: number = 1000) => {
             payload: JSON.stringify({
               messageId: faker.string.uuid(),
               text: faker.lorem.sentence(10),
-              audioUrl: 'https://point-mall-1258660368.cos.ap-shanghai.myqcloud.com/test.mp3',
-              emotion: 'HAPPY',
+              audioUrl: "https://point-mall-1258660368.cos.ap-shanghai.myqcloud.com/test.mp3",
+              emotion: "HAPPY",
               responseToMessageId: faker.string.uuid(),
-              agentVersion: 'com.haivivi.pal.agent/347',
+              agentVersion: "com.haivivi.pal.agent/347",
               gearId: vd.gearId,
               virtualDeviceId: vd.id,
               virtualDeviceSnapshot: vd,
@@ -82,8 +82,8 @@ export const cookDeviceLogs = async (count: number = 1000) => {
               gearId: vd.gearId,
               virtualDeviceId: vd.id,
               text: faker.lorem.sentence(10),
-              deviceVersion: 'ztron/1/374',
-              agentVersion: 'com.haivivi.pal.agent/347',
+              deviceVersion: "ztron/1/374",
+              agentVersion: "com.haivivi.pal.agent/347",
             }),
           },
         });
@@ -105,7 +105,7 @@ export const cookDeviceLogs = async (count: number = 1000) => {
               virtualDeviceId: vd.id,
               text: faker.lorem.sentence(10),
               responseToMessageId: faker.string.uuid(),
-              agentVersion: 'com.haivivi.pal.agent/347',
+              agentVersion: "com.haivivi.pal.agent/347",
             }),
           },
         });

@@ -159,7 +159,7 @@ export interface BaseComplianceServiceConfig {
   /** 结果记录器配置（可选） */
   resultRecorderConfig?: Omit<ResultRecorderConfig, "serviceName" | "debug">;
   /** 内容检查器配置 */
-  contentCheckerConfig: Omit<ContentCheckerConfig, "serviceName" | "debug" >;
+  contentCheckerConfig: Omit<ContentCheckerConfig, "serviceName" | "debug">;
 }
 
 /**

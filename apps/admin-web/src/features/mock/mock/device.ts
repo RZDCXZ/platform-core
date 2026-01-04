@@ -1,10 +1,10 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { DeviceGenRecordStatus, StockTxnOutboundType } from '@haivivi/pms-sdk-ts';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { DeviceGenRecordStatus, StockTxnOutboundType } from "@haivivi/pms-sdk-ts";
 
-import { PAL_PROJECT_KEY } from 'src/config';
-import { listPartners } from 'src/features/partner';
-import { createResourcePolicy, CreateResourcePolicyDto, listResourcePolicys } from 'src/features/resource-policy';
-import { aiot, pms } from 'src/services';
+import { PAL_PROJECT_KEY } from "src/config";
+import { listPartners } from "src/features/partner";
+import { createResourcePolicy, CreateResourcePolicyDto, listResourcePolicys } from "src/features/resource-policy";
+import { aiot, pms } from "src/services";
 
 async function createMultipleDeviceGenRecords(count: number = 10) {
   const deviceMfrsResp = await pms.listDeviceMfrs({ _limit: 1000 });
@@ -29,17 +29,17 @@ async function createMultipleDeviceGenRecords(count: number = 10) {
     if (
       (
         await listResourcePolicys({
-          resourceType: 'DEVICE_SERIES',
+          resourceType: "DEVICE_SERIES",
           resource: series.id,
-          scopes: ['PARTNER:' + partner.id],
+          scopes: ["PARTNER:" + partner.id],
           limit: 1,
         })
       ).result.length === 0
     ) {
       //创建资源策略
       await createResourcePolicy({
-        scopeLevel: 'PARTNER',
-        resourceType: 'DEVICE_SERIES',
+        scopeLevel: "PARTNER",
+        resourceType: "DEVICE_SERIES",
         displayName: `合作伙伴${partner.id}的经销商${series.id}的访问策略`,
         title: faker.string.alphanumeric(10),
         scope: partner.id,
@@ -50,16 +50,16 @@ async function createMultipleDeviceGenRecords(count: number = 10) {
     if (
       (
         await listResourcePolicys({
-          resourceType: 'DEVICE_MFR',
+          resourceType: "DEVICE_MFR",
           resource: mfr.id,
-          scopes: ['PARTNER:' + partner.id],
+          scopes: ["PARTNER:" + partner.id],
           limit: 1,
         })
       ).result.length === 0
     ) {
       await createResourcePolicy({
-        scopeLevel: 'PARTNER',
-        resourceType: 'DEVICE_MFR',
+        scopeLevel: "PARTNER",
+        resourceType: "DEVICE_MFR",
         displayName: `合作伙伴${partner.id}的制造商${mfr.id}的访问策略`,
         title: faker.string.alphanumeric(10),
         scope: partner.id,
@@ -70,16 +70,16 @@ async function createMultipleDeviceGenRecords(count: number = 10) {
     if (
       (
         await listResourcePolicys({
-          resourceType: 'DEVICE_SELLER',
+          resourceType: "DEVICE_SELLER",
           resource: seller.id,
-          scopes: ['PARTNER:' + partner.id],
+          scopes: ["PARTNER:" + partner.id],
           limit: 1,
         })
       ).result.length === 0
     ) {
       await createResourcePolicy({
-        scopeLevel: 'PARTNER',
-        resourceType: 'DEVICE_SELLER',
+        scopeLevel: "PARTNER",
+        resourceType: "DEVICE_SELLER",
         displayName: `合作伙伴${partner.id}的销售渠道${seller.id}的访问策略`,
         title: faker.string.alphanumeric(10),
         scope: partner.id,

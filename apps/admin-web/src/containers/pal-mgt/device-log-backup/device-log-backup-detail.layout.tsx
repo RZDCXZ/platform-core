@@ -1,14 +1,14 @@
-import { ClockCircleOutlined } from '@ant-design/icons';
-import { DeviceLogBackupStatus } from '@haivivi/pal-sdk-ts';
-import { message, Popconfirm, Spin } from 'antd';
-import { UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
+import { ClockCircleOutlined } from "@ant-design/icons";
+import { DeviceLogBackupStatus } from "@haivivi/pal-sdk-ts";
+import { message, Popconfirm, Spin } from "antd";
+import { UIMatch, useMatches, useNavigate, useParams } from "react-router-dom";
 
-import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { useDeviceLogBackup } from 'src/features/device-log-backup';
-import { ymdhms } from 'src/lib/lang/time';
-import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
-import { pal } from 'src/services';
+import DetailLayout, { DeleteOperator, OperatorProps } from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { useDeviceLogBackup } from "src/features/device-log-backup";
+import { ymdhms } from "src/lib/lang/time";
+import { Entry, getMenuItems, RouteHandle } from "src/lib/react-sitemap";
+import { pal } from "src/services";
 
 type CharacterDetailLayoutProps = {
   entities: Entry[];
@@ -22,7 +22,7 @@ const DeviceLogBackupDetailLayout: React.FC<CharacterDetailLayoutProps> = ({ ent
 
   // 找到match的pathname中包含id的第一个match
   const findMatch = matches.find((match) => match.pathname.includes(id));
-  const menuItems = getMenuItems(entities, findMatch.pathname + '/');
+  const menuItems = getMenuItems(entities, findMatch.pathname + "/");
   // 请求未结束
   if (!fetched) return <Spin />;
   // 请求结束但没有数据
@@ -32,8 +32,8 @@ const DeviceLogBackupDetailLayout: React.FC<CharacterDetailLayoutProps> = ({ ent
 
   const handleDelete = (id: string) => {
     pal.deleteDeviceLogBackup({ deviceLogBackupId: id }).then(() => {
-      message.success('删除成功');
-      navigate('/pal/logs/device-log-backup');
+      message.success("删除成功");
+      navigate("/pal/logs/device-log-backup");
     });
   };
   const refreshDeviceLogBackup = () => {
@@ -43,11 +43,11 @@ const DeviceLogBackupDetailLayout: React.FC<CharacterDetailLayoutProps> = ({ ent
     pal
       .saveToDisk({ deviceLogBackupId: id })
       .then(() => {
-        message.success('保存成功');
+        message.success("保存成功");
         refreshDeviceLogBackup();
       })
       .catch((error) => {
-        message.error('保存失败');
+        message.error("保存失败");
       });
   };
   const operators: OperatorProps[] = [
@@ -65,7 +65,7 @@ const DeviceLogBackupDetailLayout: React.FC<CharacterDetailLayoutProps> = ({ ent
             onClick={(e) => {
               e.stopPropagation();
             }}
-            style={{ color: deviceLogBackup.status === DeviceLogBackupStatus.CLOSE ? '#bfbfbf' : '#000' }}
+            style={{ color: deviceLogBackup.status === DeviceLogBackupStatus.CLOSE ? "#bfbfbf" : "#000" }}
           >
             保存至硬盘
           </a>

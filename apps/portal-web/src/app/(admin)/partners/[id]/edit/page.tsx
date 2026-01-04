@@ -62,15 +62,15 @@ async function EditPartnerPage(props: { params: Promise<{ id: string }> }) {
       }}
     >
       <EditPartnerProvider
-          namespaces={namespaces}
-          partner={partner}
-          products={products}
-          roles={roles}
-          scopes={scopes}
-          selectedProducts={selectedProducts}
-        >
-          <EditPartner />
-        </EditPartnerProvider>
+        namespaces={namespaces}
+        partner={partner}
+        products={products}
+        roles={roles}
+        scopes={scopes}
+        selectedProducts={selectedProducts}
+      >
+        <EditPartner />
+      </EditPartnerProvider>
     </ContentContainer>
   );
 }

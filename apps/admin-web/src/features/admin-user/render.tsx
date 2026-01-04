@@ -1,9 +1,9 @@
-import { GetUserRequest, User } from '@haivivi/auth-sdk-ts';
-import { type JSX } from 'react';
+import { GetUserRequest, User } from "@haivivi/auth-sdk-ts";
+import { type JSX } from "react";
 
-import { ApiState } from 'src/lib/react-api';
+import { ApiState } from "src/lib/react-api";
 
-import { useUser } from './crud';
+import { useUser } from "./crud";
 
 export const UserProvider: React.FC<{
   id: string;

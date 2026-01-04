@@ -1,12 +1,12 @@
-import { PresetPrompt } from '@haivivi/pal-sdk-ts';
-import { Avatar, Button, Card, message, Typography } from 'antd';
-import { Link } from 'react-router-dom';
+import { PresetPrompt } from "@haivivi/pal-sdk-ts";
+import { Avatar, Button, Card, message, Typography } from "antd";
+import { Link } from "react-router-dom";
 
-import { AdColumnsType, AdTable, AdTableOnChangeOpts } from 'src/components/antd/ad-table';
-import ChangeDisplayOrderModal from 'src/components/change-display-order-modal';
-import { useApi } from 'src/lib/react-api';
-import { useSlice } from 'src/lib/react-slice';
-import { ApiError, pal } from 'src/services';
+import { AdColumnsType, AdTable, AdTableOnChangeOpts } from "src/components/antd/ad-table";
+import ChangeDisplayOrderModal from "src/components/change-display-order-modal";
+import { useApi } from "src/lib/react-api";
+import { useSlice } from "src/lib/react-slice";
+import { ApiError, pal } from "src/services";
 
 interface PromptTableProps {
   loading: boolean;
@@ -37,47 +37,47 @@ const reducers = {
 
 const PresetPromptTable: React.FC<PromptTableProps> = (props) => {
   const initState: State = {
-    operateKey: '',
+    operateKey: "",
   };
   const [state, dispatch] = useSlice(reducers, initState);
   const loading = props.loading;
   const [, updatePrompt] = useApi(pal.updatePresetPrompt, {
     onSuccess: () => {
-      message.success('排序修改成功');
+      message.success("排序修改成功");
       props.onRefresh && props.onRefresh();
       dispatch.setChangeDisplayOrderRecord(undefined);
     },
     onFailure: (err: ApiError) => {
       console.error(err);
-      message.error('排序修改失败');
+      message.error("排序修改失败");
     },
   });
 
   const promptColumns: AdColumnsType<PresetPrompt> = [
     {
-      title: '提示词 ID',
-      dataIndex: 'id',
+      title: "提示词 ID",
+      dataIndex: "id",
       render: (id) => <Link to={id}>{id.slice(-6)}</Link>,
     },
     {
-      title: '图标',
-      dataIndex: 'icon',
+      title: "图标",
+      dataIndex: "icon",
       render: (value) => <Card.Meta avatar={<Avatar src={value} alt={value} />} />,
     },
     {
-      title: '提示词标题',
-      dataIndex: 'title',
+      title: "提示词标题",
+      dataIndex: "title",
       render: (_, record) => (
-        <Typography.Text style={{ maxWidth: '350px', marginBottom: 0 }}>{record.title}</Typography.Text>
+        <Typography.Text style={{ maxWidth: "350px", marginBottom: 0 }}>{record.title}</Typography.Text>
       ),
     },
     {
-      title: '提示词内容',
-      dataIndex: 'prompt',
+      title: "提示词内容",
+      dataIndex: "prompt",
       render: (value) => (
         <Typography.Paragraph
           className="multi-line-text"
-          style={{ maxWidth: '350px', marginBottom: 0 }}
+          style={{ maxWidth: "350px", marginBottom: 0 }}
           ellipsis={{ rows: 3, tooltip: true }}
         >
           {value}
@@ -85,8 +85,8 @@ const PresetPromptTable: React.FC<PromptTableProps> = (props) => {
       ),
     },
     {
-      title: '排序',
-      dataIndex: 'displayOrder',
+      title: "排序",
+      dataIndex: "displayOrder",
       sorter: true,
       render: (val, record) => (
         <Button
@@ -99,10 +99,10 @@ const PresetPromptTable: React.FC<PromptTableProps> = (props) => {
           {val}
         </Button>
       ),
-      defaultSortOrder: props.search?._sort?.includes('displayOrder')
-        ? props.search._sort === '-displayOrder'
-          ? 'descend'
-          : 'ascend'
+      defaultSortOrder: props.search?._sort?.includes("displayOrder")
+        ? props.search._sort === "-displayOrder"
+          ? "descend"
+          : "ascend"
         : null,
     },
   ];

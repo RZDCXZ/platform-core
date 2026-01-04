@@ -70,7 +70,9 @@ export function TriggerWebsiteSettingModal({
   const [submitting, setSubmitting] = useState(false);
 
   // 用于存储媒体资源数据
-  const [currentMediaAssets, setCurrentMediaAssets] = useState<Record<string, MediaAssets>>({});
+  const [currentMediaAssets, setCurrentMediaAssets] = useState<
+    Record<string, MediaAssets>
+  >({});
 
   useEffect(() => {
     if (trigger && open) {
@@ -91,22 +93,25 @@ export function TriggerWebsiteSettingModal({
   }, [trigger, open]);
 
   // 准备 MediaAssetContent 所需的字段数据
-  const mediaAssetFields: MediaAssetField[] = useMemo(() => [
-    {
-      label: "头像",
-      id: "character",
-      value: setting?.h200?.character || {},
-      dir: uploadPaths.trigger.h200.mediaAsset.character(trigger?.id || ""),
-      presetLabelKeys: [PresetLabelKey.TRIGGER_H200_CHARACTER],
-    },
-    {
-      label: "签名",
-      id: "signature",
-      value: setting?.h200?.signature || {},
-      dir: uploadPaths.trigger.h200.mediaAsset.signature(trigger?.id || ""),
-      presetLabelKeys: [PresetLabelKey.TRIGGER_H200_SIGNATURE],
-    },
-  ], [setting?.h200?.character, setting?.h200?.signature, trigger?.id]);
+  const mediaAssetFields: MediaAssetField[] = useMemo(
+    () => [
+      {
+        label: "头像",
+        id: "character",
+        value: setting?.h200?.character || {},
+        dir: uploadPaths.trigger.h200.mediaAsset.character(trigger?.id || ""),
+        presetLabelKeys: [PresetLabelKey.TRIGGER_H200_CHARACTER],
+      },
+      {
+        label: "签名",
+        id: "signature",
+        value: setting?.h200?.signature || {},
+        dir: uploadPaths.trigger.h200.mediaAsset.signature(trigger?.id || ""),
+        presetLabelKeys: [PresetLabelKey.TRIGGER_H200_SIGNATURE],
+      },
+    ],
+    [setting?.h200?.character, setting?.h200?.signature, trigger?.id],
+  );
 
   const form = useForm<TriggerWebsiteSettingsSchemaType>({
     resolver: zodResolver(triggerWebsiteSettingsSchema),
@@ -137,9 +142,12 @@ export function TriggerWebsiteSettingModal({
   }, [setting, reset]);
 
   // 处理媒体资源更新
-  const handleMediaAssetsUpdate = useCallback((mediaAssets: Record<string, MediaAssets>) => {
-    setCurrentMediaAssets(mediaAssets);
-  }, []);
+  const handleMediaAssetsUpdate = useCallback(
+    (mediaAssets: Record<string, MediaAssets>) => {
+      setCurrentMediaAssets(mediaAssets);
+    },
+    [],
+  );
 
   const handleUpdate = handleSubmit(async (data) => {
     if (!trigger) return false;
@@ -231,7 +239,9 @@ export function TriggerWebsiteSettingModal({
               label="展示音频"
               enableResourcePicker
               syncResource
-              upload={{ uploadDir: uploadPaths.trigger.h200.audioUrl(trigger?.id || "") }}
+              upload={{
+                uploadDir: uploadPaths.trigger.h200.audioUrl(trigger?.id || ""),
+              }}
               resourcePickerConfig={{
                 presetLabelKeys: [PresetLabelKey.TRIGGER_H200_AUDIO],
                 allowedTypes: ["audio"],
@@ -276,9 +286,7 @@ export function TriggerWebsiteSettingModal({
             </DialogTitle>
           </DialogHeader>
           <DialogBody className="p-0">
-            <Spin spinning={loading}>
-              {renderViewContent()}
-            </Spin>
+            <Spin spinning={loading}>{renderViewContent()}</Spin>
           </DialogBody>
         </DialogContent>
       </Dialog>
@@ -316,9 +324,7 @@ export function TriggerWebsiteSettingModal({
           className="contents"
         >
           <DialogBody className="p-0">
-            <Spin spinning={loading}>
-              {renderEditContent()}
-            </Spin>
+            <Spin spinning={loading}>{renderEditContent()}</Spin>
           </DialogBody>
           <DialogFooter className="border-border border-t-[0.5px] px-5 pt-3">
             <Button

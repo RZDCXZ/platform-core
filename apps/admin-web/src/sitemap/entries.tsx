@@ -1,31 +1,31 @@
-import { UserOutlined } from '@ant-design/icons';
-import { Navigate } from 'react-router-dom';
+import { UserOutlined } from "@ant-design/icons";
+import { Navigate } from "react-router-dom";
 
 // import { DEBUG_ENABLED } from 'src/config';
 // import MockPage from 'src/containers/debug/mock/mock.page';
 // import DocumentsManagePage from 'src/containers/official-op/documents-manage/documents-manage.page';
 // import LeadsListPage from 'src/containers/official-op/leads/leads.page';
 // import WebsiteContentPage from 'src/containers/official-op/website-content/website-content.page';
-import OrganizationListPage from 'src/containers/organization/organization-list.page';
-import OrganizationLayoutTitle from 'src/containers/organization/organization.layout.title';
-import OrganizationUserDetailLayout from 'src/containers/organization/organization.user.detail.layout';
-import OrganizationUserEditPage from 'src/containers/organization/organization.user.edit.page';
-import OrganizationUserInfoPage from 'src/containers/organization/organization.user.info.page';
-import ChangePasswordPage from 'src/containers/personal/change-password.page';
-import ProfileEditPage from 'src/containers/personal/profile.edit.page';
-import { Entry } from 'src/lib/react-sitemap';
+import OrganizationListPage from "src/containers/organization/organization-list.page";
+import OrganizationLayoutTitle from "src/containers/organization/organization.layout.title";
+import OrganizationUserDetailLayout from "src/containers/organization/organization.user.detail.layout";
+import OrganizationUserEditPage from "src/containers/organization/organization.user.edit.page";
+import OrganizationUserInfoPage from "src/containers/organization/organization.user.info.page";
+import ChangePasswordPage from "src/containers/personal/change-password.page";
+import ProfileEditPage from "src/containers/personal/profile.edit.page";
+import { Entry } from "src/lib/react-sitemap";
 
-import { aiotEntries } from './aiot.entries';
-import { palMgtEntries } from './pal-mgt.entries';
-import { portalEntries } from './portal.entries';
-import { productMgtEntries } from './product-mgt.entries';
-import { pushEntries } from './push.entries';
-import { workEntries } from './work.entries';
+import { aiotEntries } from "./aiot.entries";
+import { palMgtEntries } from "./pal-mgt.entries";
+import { portalEntries } from "./portal.entries";
+import { productMgtEntries } from "./product-mgt.entries";
+import { pushEntries } from "./push.entries";
+import { workEntries } from "./work.entries";
 
 const organizationUsersEntries: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
   {
-    path: 'info',
+    path: "info",
     no_breadcrumb: true,
     element: <OrganizationUserInfoPage />,
   },
@@ -37,21 +37,21 @@ export const mainEntries: Entry[] = [
   ...workEntries,
   ...portalEntries,
   {
-    path: 'personal',
+    path: "personal",
     isLeaf: true,
     children: [
       {
-        title: '个人中心',
+        title: "个人中心",
         children: [
           { index: true, element: <Navigate to="change-password" replace /> },
           {
-            title: '修改密码',
-            path: 'change-password',
+            title: "修改密码",
+            path: "change-password",
             element: <ChangePasswordPage />,
           },
           {
-            title: '编辑用户信息',
-            path: 'profile',
+            title: "编辑用户信息",
+            path: "profile",
             element: <ProfileEditPage />,
           },
         ],
@@ -61,8 +61,8 @@ export const mainEntries: Entry[] = [
   ...aiotEntries,
   ...pushEntries,
   {
-    title: '用户管理',
-    path: 'organization',
+    title: "用户管理",
+    path: "organization",
     icon: <UserOutlined />,
     isLeaf: true,
     children: [
@@ -72,11 +72,11 @@ export const mainEntries: Entry[] = [
         customLayoutTitle: OrganizationLayoutTitle,
       },
       {
-        path: 'user',
+        path: "user",
         children: [
           {
-            path: ':id',
-            title: '用户详情',
+            path: ":id",
+            title: "用户详情",
             crumbRender: (params) => [
               {
                 title: `${params.id.slice(-6)}`,
@@ -90,15 +90,15 @@ export const mainEntries: Entry[] = [
             children: organizationUsersEntries,
           },
           {
-            path: 'new',
-            title: '新建',
+            path: "new",
+            title: "新建",
             element: <OrganizationUserEditPage />,
           },
           {
-            path: 'edit',
+            path: "edit",
             children: [
               {
-                path: ':id',
+                path: ":id",
                 crumbRender: (params) => [
                   {
                     title: `${params.id.slice(-6)}`,

@@ -71,18 +71,11 @@ function CharRankContent() {
         <div className="flex gap-6">
           {/* 左侧饼图 */}
           <div className="flex-shrink-0">
-            <PieChart
-              data={pieChartData}
-              total={total}
-              className="w-[400px]"
-            />
+            <PieChart data={pieChartData} total={total} className="w-[400px]" />
           </div>
           {/* 右侧数据表格 */}
-          <div className="flex-1 min-w-0 overflow-hidden h-[386px]">
-            <CharRankTable
-              data={charRankData}
-              loading={loading}
-            />
+          <div className="h-[386px] min-w-0 flex-1 overflow-hidden">
+            <CharRankTable data={charRankData} loading={loading} />
           </div>
         </div>
       </CpbTabContent>

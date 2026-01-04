@@ -12,7 +12,7 @@ import { getRoleText } from "@/features/role";
 function PartnerDetail({ partner }: { partner: Partner }) {
   return (
     <div className="grid grid-cols-2 gap-6">
-      <Card className="bg-card border-border gap-0 rounded-lg border-[0.5px] pb-5 pt-4 shadow-card">
+      <Card className="bg-card border-border shadow-card gap-0 rounded-lg border-[0.5px] pb-5 pt-4">
         <CardTitle className="text-foreground/60 border-separate border-b-[0.5px] px-5 pb-4 text-sm font-medium leading-5">
           配置信息
         </CardTitle>
@@ -100,7 +100,7 @@ function PartnerDetail({ partner }: { partner: Partner }) {
           </DescriptionItem>
         </CardContent>
       </Card>
-      <Card className="bg-card border-border gap-0 rounded-lg border-[0.5px] pb-5 pt-4 shadow-card">
+      <Card className="bg-card border-border shadow-card gap-0 rounded-lg border-[0.5px] pb-5 pt-4">
         <CardTitle className="text-foreground/60 border-separate border-b-[0.5px] px-5 pb-4 text-sm font-medium leading-5">
           业务信息
         </CardTitle>

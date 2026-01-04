@@ -1,6 +1,6 @@
-import { Select, SelectProps } from 'antd';
+import { Select, SelectProps } from "antd";
 
-import { stockStatusUiList, stockTypeUiList } from './crud';
+import { stockStatusUiList, stockTypeUiList } from "./crud";
 
 /**
  * DeviceStockStatusSelect

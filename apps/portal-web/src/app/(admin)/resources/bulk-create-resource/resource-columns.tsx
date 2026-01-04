@@ -2,7 +2,13 @@
 
 import { RotateCw, Trash2 } from "lucide-react";
 
-import { createColumnHelper, EditableCellInput, TableAction, TableActions, UpdateFieldDto } from "@/components/data-table";
+import {
+  createColumnHelper,
+  EditableCellInput,
+  TableAction,
+  TableActions,
+  UpdateFieldDto,
+} from "@/components/data-table";
 import { FileThumbnail } from "@/components/file-viewer";
 import {
   Tooltip,
@@ -40,10 +46,7 @@ export const ResourceCreationMap = {
 
 const columnHelper = createColumnHelper<ResourceWithCreationState>();
 export const useResourceCreationColumns = () => {
-  const {
-    retry,
-    setResourcesTobeCreate,
-  } = useBulkCreateResource();
+  const { retry, setResourcesTobeCreate } = useBulkCreateResource();
   const handleUpdateField = ({ rowIndex, columnId, value }: UpdateFieldDto) => {
     setResourcesTobeCreate((prevList) => {
       const newList = [...prevList];
@@ -74,7 +77,10 @@ export const useResourceCreationColumns = () => {
       meta: { inlineEditing: true },
       cell: ({ row }) => (
         <div className="flex items-center gap-3 pl-4">
-          <FileThumbnail fileUrl={row.original.file} type={row.original.contentType}/>
+          <FileThumbnail
+            fileUrl={row.original.file}
+            type={row.original.contentType}
+          />
           {row.original.errors?.file ? (
             <div className="flex h-[56px] w-[56px] items-center justify-center text-sm font-normal leading-5 text-[#1E2328]">
               {row.original.errors.file}
@@ -173,7 +179,6 @@ export const useResourceCreationColumns = () => {
         }
         return <TableActions actions={actions} data={row.original} />;
       },
-
     }),
   ];
 };

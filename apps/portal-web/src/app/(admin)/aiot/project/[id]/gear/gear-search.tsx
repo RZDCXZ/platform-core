@@ -7,11 +7,7 @@ import { SearchForm } from "@/components/search-form";
 import { useGear } from "./use-gear";
 
 export function GearSearchBar() {
-  const {
-    filterForm,
-    reset,
-    handleSearch,
-  } = useGear();
+  const { filterForm, reset, handleSearch } = useGear();
 
   const columns = [
     {
@@ -68,4 +64,3 @@ export function GearSearchBar() {
     />
   );
 }
-

@@ -1,14 +1,14 @@
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Button, Card, Form, Input, Space } from 'antd';
-import { useContext } from 'react';
-import { useNavigate } from 'react-router-dom';
-import styled from 'styled-components';
+import { Button, Card, Form, Input, Space } from "antd";
+import { useContext } from "react";
+import { useNavigate } from "react-router-dom";
+import styled from "styled-components";
 
-import { CommonUploader } from 'src/components/uploader';
-import { useMeInfo } from 'src/features/me';
-import { RefreshMeInfo } from 'src/layouts/main';
-import { useApi } from 'src/lib/react-api';
-import { auth } from 'src/services';
+import { CommonUploader } from "src/components/uploader";
+import { useMeInfo } from "src/features/me";
+import { RefreshMeInfo } from "src/layouts/main";
+import { useApi } from "src/lib/react-api";
+import { auth } from "src/services";
 
 function ProfileEditPage() {
   const [form] = Form.useForm();
@@ -40,8 +40,8 @@ function ProfileEditPage() {
         title="编辑用户信息"
         styles={{
           body: {
-            display: 'flex',
-            justifyContent: 'center',
+            display: "flex",
+            justifyContent: "center",
           },
         }}
       >
@@ -63,7 +63,7 @@ function ProfileEditPage() {
               rules={[
                 {
                   required: true,
-                  message: '请输入昵称',
+                  message: "请输入昵称",
                 },
               ]}
             >

@@ -44,7 +44,7 @@ export interface Md5Result {
  */
 export const calculateFileMd5 = async (
   file: File,
-  options: Md5Options = {}
+  options: Md5Options = {},
 ): Promise<Md5Result> => {
   const { chunkSize = 2 * 1024 * 1024, onProgress } = options; // 默认 2MB 分块
 
@@ -113,7 +113,7 @@ export const calculateFileMd5 = async (
  */
 export const calculateMultipleFilesMd5 = async (
   files: File[],
-  options: Md5Options = {}
+  options: Md5Options = {},
 ): Promise<Record<string, Md5Result>> => {
   const results: Record<string, Md5Result> = {};
 
@@ -137,7 +137,7 @@ export const calculateMultipleFilesMd5 = async (
 export const verifyFileMd5 = async (
   file: File,
   expectedMd5: string,
-  options: Md5Options = {}
+  options: Md5Options = {},
 ): Promise<boolean> => {
   const result = await calculateFileMd5(file, options);
   return result.success && result.md5 === expectedMd5.toLowerCase();
@@ -154,7 +154,7 @@ export const verifyFileMd5 = async (
 export const checkFileExists = async (
   file: File,
   existingMd5s: string[],
-  options: Md5Options = {}
+  options: Md5Options = {},
 ): Promise<{ exists: boolean; md5?: string }> => {
   const result = await calculateFileMd5(file, options);
 
@@ -163,7 +163,7 @@ export const checkFileExists = async (
   }
 
   const exists = existingMd5s.some(
-    (md5) => md5.toLowerCase() === result.md5!.toLowerCase()
+    (md5) => md5.toLowerCase() === result.md5!.toLowerCase(),
   );
 
   return {

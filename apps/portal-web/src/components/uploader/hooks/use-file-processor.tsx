@@ -10,7 +10,7 @@ import type {
   FileProcessor,
   FileProcessorConfig,
   FileProcessorContext,
-  FileProcessorResult
+  FileProcessorResult,
 } from "@/components/uploader/types/processors";
 
 import { useFileManager } from "./use-file-manager";
@@ -31,7 +31,7 @@ export const useFileProcessor = (options: UseFileProcessorOptions) => {
   const {
     config,
     enabled = true,
-    fileManager: { setProcessing, setSuccess, setError }
+    fileManager: { setProcessing, setSuccess, setError },
   } = options;
 
   // 存储处理器配置的引用
@@ -46,7 +46,10 @@ export const useFileProcessor = (options: UseFileProcessorOptions) => {
    * 执行单个处理器（带超时）
    */
   const executeProcessor = useCallback(
-    async (processor: FileProcessor, context: FileProcessorContext): Promise<FileProcessorResult> => {
+    async (
+      processor: FileProcessor,
+      context: FileProcessorContext,
+    ): Promise<FileProcessorResult> => {
       const timeout = configRef.current?.timeout;
 
       if (timeout) {
@@ -56,13 +59,13 @@ export const useFileProcessor = (options: UseFileProcessorOptions) => {
             setTimeout(() => {
               reject(new Error(`处理器 ${processor.name} 执行超时`));
             }, timeout);
-          })
+          }),
         ]);
       } else {
         return processor.process(context);
       }
     },
-    []
+    [],
   );
 
   // 处理文件
@@ -72,7 +75,9 @@ export const useFileProcessor = (options: UseFileProcessorOptions) => {
         return { success: true, data: {} };
       }
 
-      const enabledProcessors = configRef.current.processors.filter(p => p.enabled !== false);
+      const enabledProcessors = configRef.current.processors.filter(
+        (p) => p.enabled !== false,
+      );
 
       if (enabledProcessors.length === 0) {
         return { success: true, data: {} };
@@ -89,7 +94,7 @@ export const useFileProcessor = (options: UseFileProcessorOptions) => {
         try {
           const processorContext: FileProcessorContext = {
             ...context,
-            previousResults: { ...mergedData }
+            previousResults: { ...mergedData },
           };
 
           const result = await executeProcessor(processor, processorContext);
@@ -101,7 +106,8 @@ export const useFileProcessor = (options: UseFileProcessorOptions) => {
             return { success: false, error: result.error || "处理失败" };
           }
         } catch (error) {
-          const errorMessage = error instanceof Error ? error.message : "处理器执行异常";
+          const errorMessage =
+            error instanceof Error ? error.message : "处理器执行异常";
           console.error(`Processor ${processor.name} threw error:`, error);
           return { success: false, error: errorMessage };
         }
@@ -109,7 +115,7 @@ export const useFileProcessor = (options: UseFileProcessorOptions) => {
 
       return { success: true, data: mergedData };
     },
-    [enabled, executeProcessor]
+    [enabled, executeProcessor],
   );
 
   // 执行文件处理器（集成状态管理）
@@ -127,16 +133,19 @@ export const useFileProcessor = (options: UseFileProcessorOptions) => {
           setError?.(fileInfo.id, result.error || "处理失败");
         }
       } catch (error) {
-        const errorMessage = error instanceof Error ? error.message : "处理器执行异常";
+        const errorMessage =
+          error instanceof Error ? error.message : "处理器执行异常";
         setError?.(fileInfo.id, errorMessage);
         console.error("文件处理器执行失败:", error);
       }
     },
-    [enabled, processFile, setProcessing, setSuccess, setError]
+    [enabled, processFile, setProcessing, setSuccess, setError],
   );
 
   return {
     executeFileProcessors,
-    hasProcessors: !!configRef.current?.processors?.some((p: FileProcessor) => p.enabled !== false)
+    hasProcessors: !!configRef.current?.processors?.some(
+      (p: FileProcessor) => p.enabled !== false,
+    ),
   };
 };

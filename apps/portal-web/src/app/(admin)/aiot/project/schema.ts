@@ -34,6 +34,4 @@ export const searchProjectSchema = z.object({
     .optional(),
 });
 
-export type SearchProjectSchemaType = z.infer<
-  typeof searchProjectSchema
->;
+export type SearchProjectSchemaType = z.infer<typeof searchProjectSchema>;

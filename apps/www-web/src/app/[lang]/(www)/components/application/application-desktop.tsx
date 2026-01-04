@@ -28,7 +28,7 @@ export function ApplicationDesktop() {
       </div>
 
       <Link
-        className="hover:!bg-[#2CADE4] active:!bg-[#2CADE4] hover:!text-white active:!text-white !bg-black !text-white mb-[min(2.92vw,56px)] mt-[min(2.08vw,40px)] flex h-[min(4.06vw,78px)] min-w-[min(10.42vw,200px)] flex-nowrap items-center justify-center text-nowrap rounded-full px-[1em] text-[min(1.25vw,24px)] font-bold"
+        className="mb-[min(2.92vw,56px)] mt-[min(2.08vw,40px)] flex h-[min(4.06vw,78px)] min-w-[min(10.42vw,200px)] flex-nowrap items-center justify-center text-nowrap rounded-full !bg-black px-[1em] text-[min(1.25vw,24px)] font-bold !text-white hover:!bg-[#2CADE4] hover:!text-white active:!bg-[#2CADE4] active:!text-white"
         href={`/${lang}/application`}
       >
         {t`前往下载`}

@@ -1,11 +1,11 @@
-import { message, Spin } from 'antd';
-import React, { useEffect, useState } from 'react';
-import { Outlet, UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
+import { message, Spin } from "antd";
+import React, { useEffect, useState } from "react";
+import { Outlet, UIMatch, useMatches, useNavigate, useParams } from "react-router-dom";
 
-import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import { deleteMessage, getErrorMessage, getMessage, Message, recallMessage } from 'src/features/push/message';
-import { ymdhms } from 'src/lib/lang/time';
-import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
+import DetailLayout, { DeleteOperator, OperatorProps } from "src/components/detail-layout";
+import { deleteMessage, getErrorMessage, getMessage, Message, recallMessage } from "src/features/push/message";
+import { ymdhms } from "src/lib/lang/time";
+import { Entry, getMenuItems, RouteHandle } from "src/lib/react-sitemap";
 
 type MessageDetailLayoutProps = {
   entities: Entry[];
@@ -28,15 +28,15 @@ const MessageDetailLayout: React.FC<MessageDetailLayoutProps> = ({ entities }) =
   }, []);
   // 找到match的pathname中包含id的第一个match
   const findMatch = matches.find((match) => match.pathname.includes(id));
-  const menuItems = getMenuItems(entities, findMatch.pathname + '/');
+  const menuItems = getMenuItems(entities, findMatch.pathname + "/");
 
   // 请求未结束
   if (loading) return <Spin />;
   const handleAction = async (id: string) => {
     await deleteMessage(id);
-    message.success('删除成功');
+    message.success("删除成功");
 
-    navigate('/push/messages');
+    navigate("/push/messages");
   };
   //撤回消息
   const handleRecall = async (id: string) => {
@@ -44,23 +44,23 @@ const MessageDetailLayout: React.FC<MessageDetailLayoutProps> = ({ entities }) =
       // 执行异步操作
       await recallMessage(id);
       // 撤回成功后显示成功提示
-      message.success('撤回成功');
+      message.success("撤回成功");
       getMessagesDetail();
     } catch (error) {
       // 捕获错误并显示错误提示
-      const translatedErrors = getErrorMessage(error.code || '');
-      message.error(translatedErrors || '发送失败，请重试');
+      const translatedErrors = getErrorMessage(error.code || "");
+      message.error(translatedErrors || "发送失败，请重试");
     }
   };
 
-  const isStatusValidForDelete = ['DRAFT', 'EXPIRED', 'FAILED'].includes(data?.messageStatus ?? '');
-  const isStatusValidForRecall = ['SENDING', 'PENDING'].includes(data?.messageStatus ?? '');
+  const isStatusValidForDelete = ["DRAFT", "EXPIRED", "FAILED"].includes(data?.messageStatus ?? "");
+  const isStatusValidForRecall = ["SENDING", "PENDING"].includes(data?.messageStatus ?? "");
 
   const operators: OperatorProps[] = [
     {
       url: `/push/messages/edit/${id}`,
-      label: '编辑',
-      disabled: data.messageStatus !== 'DRAFT' || !!data.deleteAt,
+      label: "编辑",
+      disabled: data.messageStatus !== "DRAFT" || !!data.deleteAt,
     },
     {
       customOp: (
@@ -81,7 +81,7 @@ const MessageDetailLayout: React.FC<MessageDetailLayoutProps> = ({ entities }) =
       <DetailLayout
         menuItems={menuItems}
         title={{
-          label: '消息',
+          label: "消息",
           content: data.title,
         }}
         time={{

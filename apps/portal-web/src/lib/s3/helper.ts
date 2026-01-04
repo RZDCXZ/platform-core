@@ -78,7 +78,7 @@ export const buildObjectPath = (
 ): string => {
   return segments
     .filter(Boolean)
-    .map(segment => segment!.replace(/^\/+|\/+$/g, ""))
+    .map((segment) => segment!.replace(/^\/+|\/+$/g, ""))
     .filter(Boolean)
     .join("/");
 };
@@ -94,7 +94,7 @@ export const buildObjectUrl = (
   options: {
     domain: string;
     bucket: string;
-  }
+  },
 ): string => {
   const { domain, bucket } = options;
   return `${domain}/${bucket}/${key}`;

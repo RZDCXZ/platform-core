@@ -43,6 +43,6 @@ export interface CreateProjectDto {
 export interface UpdateProjectDto {
   name?: string;
   desc?: string;
-  collaborators?: Array<(string)>;
+  collaborators?: Array<string>;
   data?: string;
 }

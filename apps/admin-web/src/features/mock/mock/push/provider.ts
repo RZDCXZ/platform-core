@@ -1,7 +1,7 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
+import { fakerZH_CN as faker } from "@faker-js/faker";
 
-import { listPushProjects } from 'src/features/push/project';
-import { createProvider, CreateProviderDto, ProviderType } from 'src/features/push/provider';
+import { listPushProjects } from "src/features/push/project";
+import { createProvider, CreateProviderDto, ProviderType } from "src/features/push/provider";
 
 const generateChannelConfigAndExtras = (type: string) => {
   const smsEnabled = faker.datatype.boolean();
@@ -33,7 +33,7 @@ const generateChannelConfigAndExtras = (type: string) => {
     ACCESS_KEY_ID: faker.string.uuid(),
     SECRET_KEY: faker.lorem.words(5),
     ENCRYPTION_CONFIG_NAME: `ENC_CFG_${faker.string.alphanumeric(8).toUpperCase()}`,
-    ENCRYPTION_METHOD: faker.helpers.arrayElement(['AES256', 'RSA2048']),
+    ENCRYPTION_METHOD: faker.helpers.arrayElement(["AES256", "RSA2048"]),
     ENCRYPTION_KEY: faker.lorem.words(5),
     ENCRYPTION_SALT: faker.string.alphanumeric({ length: 16 }),
   });
@@ -50,7 +50,7 @@ const generateChannelConfigAndExtras = (type: string) => {
 
   // Postmark 配置
   const postmarkExtras = () => ({
-    API_TOKEN: faker.string.alphanumeric({ length: 32, casing: 'mixed' }),
+    API_TOKEN: faker.string.alphanumeric({ length: 32, casing: "mixed" }),
   });
   // 极光配置
   const jiguangExtras = () => ({
@@ -63,41 +63,41 @@ const generateChannelConfigAndExtras = (type: string) => {
   const channelMapping: Record<string, { config: () => any; extra: () => any; supportedProviders?: ProviderType[] }> = {
     sms: {
       config: () => ({ ...baseChannelConfig(smsEnabled), signatures: smsSignatures(2) }),
-      extra: type === 'ALIYUN' ? aliSmsExtras : huoShanSmsExtras,
-      supportedProviders: ['ALIYUN', 'HUOSHANYUN'],
+      extra: type === "ALIYUN" ? aliSmsExtras : huoShanSmsExtras,
+      supportedProviders: ["ALIYUN", "HUOSHANYUN"],
     },
     marketSms: {
       config: () => ({ ...baseChannelConfig(marketSmsEnabled), signatures: smsSignatures(3) }),
-      extra: type === 'ALIYUN' ? aliSmsExtras : huoShanSmsExtras,
-      supportedProviders: ['ALIYUN', 'HUOSHANYUN'],
+      extra: type === "ALIYUN" ? aliSmsExtras : huoShanSmsExtras,
+      supportedProviders: ["ALIYUN", "HUOSHANYUN"],
     },
     email: {
       config: () => ({
         ...baseChannelConfig(emailEnabled),
         outbox: faker.internet.email(),
       }),
-      extra: type === 'NODEMAILER' ? nodeMailerExtras : postmarkExtras,
-      supportedProviders: ['NODEMAILER', 'POSTMARK'],
+      extra: type === "NODEMAILER" ? nodeMailerExtras : postmarkExtras,
+      supportedProviders: ["NODEMAILER", "POSTMARK"],
     },
     marketEmail: {
       config: () => ({
         ...baseChannelConfig(marketEmailEnabled),
         outbox: faker.internet.email(),
       }),
-      extra: type === 'NODEMAILER' ? nodeMailerExtras : postmarkExtras,
-      supportedProviders: ['NODEMAILER', 'POSTMARK'],
+      extra: type === "NODEMAILER" ? nodeMailerExtras : postmarkExtras,
+      supportedProviders: ["NODEMAILER", "POSTMARK"],
     },
     appPush: {
       config: () => ({
         ...baseChannelConfig(appPushEnabled),
       }),
-      extra: type === 'JIGUANG' && jiguangExtras,
-      supportedProviders: ['JIGUANG'],
+      extra: type === "JIGUANG" && jiguangExtras,
+      supportedProviders: ["JIGUANG"],
     },
   };
 
   // 动态构建配置
-  ['sms', 'marketSms', 'email', 'marketEmail', 'appPush'].forEach((channel) => {
+  ["sms", "marketSms", "email", "marketEmail", "appPush"].forEach((channel) => {
     const flagMap = {
       sms: smsEnabled,
       marketSms: marketSmsEnabled,
@@ -126,15 +126,15 @@ export const cookPushProviders = async (count: number = 20) => {
   await Promise.all(
     Array.from({ length: count }).map(async () => {
       const type = faker.helpers.arrayElement([
-        'HUOSHANYUN',
-        'ALIYUN',
-        'NODEMAILER',
-        'POSTMARK',
-        'JIGUANG',
+        "HUOSHANYUN",
+        "ALIYUN",
+        "NODEMAILER",
+        "POSTMARK",
+        "JIGUANG",
       ]) as ProviderType;
       const dto: CreateProviderDto = {
         type,
-        status: faker.helpers.arrayElement(['ENABLED', 'DISABLED', 'ERROR']),
+        status: faker.helpers.arrayElement(["ENABLED", "DISABLED", "ERROR"]),
         projectId: faker.helpers.arrayElement(projectIds),
         name: faker.company.name(),
         key: faker.string.uuid(),

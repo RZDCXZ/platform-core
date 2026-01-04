@@ -7,7 +7,10 @@ import { LANGUAGES, useLang } from "src/lib/i18n";
 
 export function CertificationDesktop() {
   const lang = useLang();
-  const imageUrl = lang === LANGUAGES.EN ? "/assets/cocomate/certification-desktop-en.png" : "/assets/cocomate/certification-desktop-zh.png";
+  const imageUrl =
+    lang === LANGUAGES.EN
+      ? "/assets/cocomate/certification-desktop-en.png"
+      : "/assets/cocomate/certification-desktop-zh.png";
 
   return (
     <div className="mx-auto hidden w-full max-w-[1920px] flex-col items-center justify-center sm:flex">

@@ -24,7 +24,7 @@ export class SyncResourceProcessor implements FileProcessor {
   constructor(options: SyncResourceProcessorOptions = {}) {
     this.options = {
       labelKeys: [],
-      ...options
+      ...options,
     };
   }
 
@@ -34,7 +34,7 @@ export class SyncResourceProcessor implements FileProcessor {
       if (!fileInfo.url) {
         return {
           success: false,
-          error: "File URL is missing in fileInfo."
+          error: "File URL is missing in fileInfo.",
         };
       }
 
@@ -44,7 +44,8 @@ export class SyncResourceProcessor implements FileProcessor {
       if (!md5) {
         return {
           success: false,
-          error: "No MD5 found in previous processor results or file processing data."
+          error:
+            "No MD5 found in previous processor results or file processing data.",
         };
       }
 
@@ -57,7 +58,7 @@ export class SyncResourceProcessor implements FileProcessor {
       } else {
         return {
           success: false,
-          error: "Invalid MD5 format in processor results."
+          error: "Invalid MD5 format in processor results.",
         };
       }
 
@@ -73,16 +74,16 @@ export class SyncResourceProcessor implements FileProcessor {
       return {
         success: true,
         data: {
-          syncStatus: "success"
-        }
+          syncStatus: "success",
+        },
       };
     } catch (error) {
       return {
         success: false,
         error: error instanceof Error ? error.message : "资源同步失败",
         data: {
-          syncStatus: "error"
-        }
+          syncStatus: "error",
+        },
       };
     }
   }
@@ -91,6 +92,8 @@ export class SyncResourceProcessor implements FileProcessor {
 /**
  * 创建同步资源库处理器实例
  */
-export function createSyncResourceProcessor(options?: SyncResourceProcessorOptions): SyncResourceProcessor {
+export function createSyncResourceProcessor(
+  options?: SyncResourceProcessorOptions,
+): SyncResourceProcessor {
   return new SyncResourceProcessor(options);
 }

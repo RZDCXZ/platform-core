@@ -37,14 +37,12 @@ export const renderColorDisplay = (
     <div className="flex items-center gap-2">
       <div
         className={cn("size-4 flex-shrink-0 rounded-sm", {
-          "hidden": !toColorValue(colorCode as MaterialColor),
+          hidden: !toColorValue(colorCode as MaterialColor),
         })}
         style={{
           background: toColorValue(colorCode as MaterialColor),
           border:
-            colorCode === "W"
-              ? "1px solid rgba(30,35,40,0.2)"
-              : undefined,
+            colorCode === "W" ? "1px solid rgba(30,35,40,0.2)" : undefined,
         }}
       />
       <span className="text-sm">{toColorName(colorCode as MaterialColor)}</span>
@@ -57,14 +55,12 @@ export const renderColorOption = (option: ControlledComboboxOption) => (
   <div className="flex items-center gap-1">
     <div
       className={cn("size-4 flex-shrink-0 rounded-sm", {
-        "hidden": !option.color,
+        hidden: !option.color,
       })}
       style={{
         background: option.color,
         border:
-          option.value === "W"
-            ? "1px solid rgba(30,35,40,0.2)"
-            : undefined,
+          option.value === "W" ? "1px solid rgba(30,35,40,0.2)" : undefined,
       }}
     />
     <span className="text-sm">{option.label}</span>

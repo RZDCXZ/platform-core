@@ -23,7 +23,10 @@ import { Response } from "express";
 
 import { errCodes } from "src/common";
 
-import { InboxMessageContentQuery, InboxMessageQuery } from "./dto/list-inbox-message.dto";
+import {
+  InboxMessageContentQuery,
+  InboxMessageQuery,
+} from "./dto/list-inbox-message.dto";
 import { InboxMessageContent } from "./entities/inbox-message-content.entity";
 import { InboxMessage } from "./entities/inbox-message.entity";
 import { InboxMessageService } from "./inbox-message.service";
@@ -74,7 +77,10 @@ export class InboxMessageController {
     @Query() query: InboxMessageContentQuery,
     @Request() req: RequestWithPassport,
   ) {
-    const inBoxMessage = await this.inboxMessageService.get(inboxMessageId, query);
+    const inBoxMessage = await this.inboxMessageService.get(
+      inboxMessageId,
+      query,
+    );
     if (inBoxMessage.userId !== req.user.subject) {
       throw new ForbiddenException({
         code: errCodes.INBOX_MESSAGE_VIEW_FORBIDDEN,
@@ -95,7 +101,7 @@ export class InboxMessageController {
    */
   @ApiOperation({ operationId: "readInboxMessage" })
   @ApiNoContentResponse({
-    description: "The inbox message marked as read."
+    description: "The inbox message marked as read.",
   })
   @HttpCode(HttpStatus.NO_CONTENT)
   @Post(":inboxMessageId/@read")
@@ -103,7 +109,9 @@ export class InboxMessageController {
     @Param("inboxMessageId") inboxMessageId: string,
     @Request() req: RequestWithPassport,
   ) {
-    const inBoxMessage = await this.inboxMessageService.get(inboxMessageId, {language: "en"});
+    const inBoxMessage = await this.inboxMessageService.get(inboxMessageId, {
+      language: "en",
+    });
     if (inBoxMessage.userId !== req.user.subject) {
       throw new ForbiddenException({
         code: errCodes.INBOX_MESSAGE_READ_FORBIDDEN,

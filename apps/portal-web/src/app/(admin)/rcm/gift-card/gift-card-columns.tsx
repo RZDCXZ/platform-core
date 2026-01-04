@@ -69,22 +69,34 @@ const createGeneralCampaignEditorProps = (
           : undefined,
       }))
       .filter((opt) => {
-        const deleted = isGeneralCampaignPlanDeleted(opt.value, campaigns, planOptions);
+        const deleted = isGeneralCampaignPlanDeleted(
+          opt.value,
+          campaigns,
+          planOptions,
+        );
         return !deleted || opt.value === currentCampaignId;
       }),
     searchAble: true,
     placeholder: "请选择促销",
     renderOption: (option: { label: string; color?: string }) => (
-      <span className={option.color === "text-destructive" ? "text-destructive" : ""}>
+      <span
+        className={
+          option.color === "text-destructive" ? "text-destructive" : ""
+        }
+      >
         {option.label}
       </span>
     ),
     renderValue: (value: string | number) => {
       const campaignName = getCampaignName(value);
-      const deleted = isGeneralCampaignPlanDeleted(value, campaigns, planOptions);
+      const deleted = isGeneralCampaignPlanDeleted(
+        value,
+        campaigns,
+        planOptions,
+      );
 
       return (
-        <div className="flex items-center gap-1.5 min-w-0">
+        <div className="flex min-w-0 items-center gap-1.5">
           <span className={`truncate ${deleted ? "text-destructive" : ""}`}>
             {campaignName}
           </span>
@@ -251,7 +263,9 @@ export const useGiftCardColumns = () => {
           fieldError={fieldErrors[`${row.index}-generalCampaignId`]}
           valueTransformForTable={(value) => {
             // 找到对应的 campaign 对象
-            const selectedCampaign = generalCampaignOptions.find((opt) => opt.value === value);
+            const selectedCampaign = generalCampaignOptions.find(
+              (opt) => opt.value === value,
+            );
             return {
               id: value,
               name: selectedCampaign?.label || "",
@@ -460,23 +474,23 @@ export const useGiftCardColumns = () => {
             handler: (data) => showGiftCardRedeem(data),
             renderAction: isDisabled
               ? () => (
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <span className="inline-flex">
-                      <Button
-                        aria-label="兑换"
-                        variant="ghost"
-                        size="sm"
-                        disabled
-                        className="!h-4 cursor-not-allowed !p-0 opacity-50"
-                      >
-                        <Ticket size={16} />
-                      </Button>
-                    </span>
-                  </TooltipTrigger>
-                  <TooltipContent>已被禁用，不可兑换</TooltipContent>
-                </Tooltip>
-              )
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <span className="inline-flex">
+                        <Button
+                          aria-label="兑换"
+                          variant="ghost"
+                          size="sm"
+                          disabled
+                          className="!h-4 cursor-not-allowed !p-0 opacity-50"
+                        >
+                          <Ticket size={16} />
+                        </Button>
+                      </span>
+                    </TooltipTrigger>
+                    <TooltipContent>已被禁用，不可兑换</TooltipContent>
+                  </Tooltip>
+                )
               : undefined,
           });
         }

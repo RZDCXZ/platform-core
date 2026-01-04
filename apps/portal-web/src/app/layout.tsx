@@ -59,9 +59,7 @@ export default function RootLayout({
         >
           <AuthContextProvider>
             <TooltipProvider>
-              <ConfirmDialogProvider>
-                {children}
-              </ConfirmDialogProvider>
+              <ConfirmDialogProvider>{children}</ConfirmDialogProvider>
             </TooltipProvider>
           </AuthContextProvider>
           <Toaster className="toaster-container" richColors />

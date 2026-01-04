@@ -1,17 +1,17 @@
-import { ListCampaignRequest } from '@haivivi/pal-sdk-ts';
-import dayjs from 'dayjs';
-import { useNavigate } from 'react-router-dom';
+import { ListCampaignRequest } from "@haivivi/pal-sdk-ts";
+import dayjs from "dayjs";
+import { useNavigate } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { useCampaignsList } from 'src/features/campaigns';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
-import { listCampaignsExtra } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { useCampaignsList } from "src/features/campaigns";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
+import { listCampaignsExtra } from "src/services";
 
-import { CampaignsColumns } from './campaigns.column';
-import { campaignsSearchItems } from './campaigns.search';
+import { CampaignsColumns } from "./campaigns.column";
+import { campaignsSearchItems } from "./campaigns.search";
 
 type SearchValues = { planId?: string } & ListCampaignRequest;
 
@@ -50,7 +50,7 @@ const toQuery = (props: SearchValues): ListCampaignRequest => {
   };
 
   if (planId) {
-    query['freePlan.id'] = planId;
+    query["freePlan.id"] = planId;
   }
 
   return { ...defaultQuery, ...query };
@@ -62,7 +62,7 @@ const CampaignsListPage: React.FC = () => {
   const [listCampaignsState, listCampaigns] = useCampaignsList(toQuery(search));
   const { _limit: limit = 10, _offset: offset = 0 } = listCampaignsState.request || {};
   const [{ exportVisible }, dispatch] = useSlice(reducers, initState);
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -72,7 +72,7 @@ const CampaignsListPage: React.FC = () => {
   const handleRefresh = () => listCampaigns(listCampaignsState.request);
 
   const handleOpenEditor = () => {
-    nav('/pal/gtm/campaigns/new');
+    nav("/pal/gtm/campaigns/new");
   };
 
   const columns = CampaignsColumns({ search });
@@ -105,7 +105,7 @@ const CampaignsListPage: React.FC = () => {
           api={listCampaignsExtra}
           args={listCampaignsState.request}
           columns={columns}
-          filename={`BubblePal促销-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePal促销-${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal促销列表导出"
           total={listCampaignsState.total}

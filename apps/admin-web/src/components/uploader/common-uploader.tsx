@@ -1,14 +1,14 @@
-import { InboxOutlined, PlusOutlined, UploadOutlined } from '@ant-design/icons';
-import { UploadFile as PalUploadFile } from '@haivivi/pal-sdk-ts';
-import { Button, Form, message, Modal, Upload } from 'antd';
-import type { RcFile, UploadProps } from 'antd/es/upload';
-import type { UploadFile, UploadListType } from 'antd/es/upload/interface';
-import { isArray, isEqual } from 'lodash';
-import { ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { InboxOutlined, PlusOutlined, UploadOutlined } from "@ant-design/icons";
+import { UploadFile as PalUploadFile } from "@haivivi/pal-sdk-ts";
+import { Button, Form, message, Modal, Upload } from "antd";
+import type { RcFile, UploadProps } from "antd/es/upload";
+import type { UploadFile, UploadListType } from "antd/es/upload/interface";
+import { isArray, isEqual } from "lodash";
+import { ReactNode, useEffect, useId, useRef, useState } from "react";
 
-import { tusUploadFile } from 'src/services/tus-upload';
+import { tusUploadFile } from "src/services/tus-upload";
 
-type AcceptableFileType = 'image' | 'video' | 'file';
+type AcceptableFileType = "image" | "video" | "file";
 type FileOption = {
   type: AcceptableFileType;
   accept: string[];
@@ -19,27 +19,27 @@ type FileOption = {
 
 const fileOptions: FileOption[] = [
   {
-    type: 'image',
-    accept: ['.png', '.jpg', '.jpeg', '.gif', '.webp'],
+    type: "image",
+    accept: [".png", ".jpg", ".jpeg", ".gif", ".webp"],
     button: (
       <div>
         <PlusOutlined />
         <div style={{ marginTop: 8 }}>上传</div>
       </div>
     ),
-    listType: 'picture-card',
+    listType: "picture-card",
   },
   {
-    type: 'video',
-    accept: ['.mp4'],
+    type: "video",
+    accept: [".mp4"],
     button: <Button icon={<UploadOutlined />}>上传文件</Button>,
-    listType: 'text',
+    listType: "text",
   },
   {
-    type: 'file',
+    type: "file",
     accept: [],
     button: <Button icon={<UploadOutlined />}>上传文件</Button>,
-    listType: 'text',
+    listType: "text",
   },
 ];
 
@@ -77,7 +77,7 @@ export function CommonUploader({
   value,
   onlyUrl = true,
   dir,
-  fileType = 'image',
+  fileType = "image",
   dragger = false,
   style,
   listType,
@@ -86,7 +86,7 @@ export function CommonUploader({
   maxTotalSize,
   formatter,
   parser,
-  name = '',
+  name = "",
 }: UploaderProp) {
   const uniqueValue = useRef(useId());
 
@@ -95,7 +95,7 @@ export function CommonUploader({
     value !== uniqueValue.current &&
     ((maxFiles === 1 && isArray(value)) || (maxFiles > 1 && !isArray(value)))
   ) {
-    throw new Error('请传递正确的maxFiles和value！');
+    throw new Error("请传递正确的maxFiles和value！");
   }
 
   const [internalFileList, setInternalFileList] = useState<UploadFile[]>([]);
@@ -109,7 +109,7 @@ export function CommonUploader({
   const resultParser =
     parser ??
     ((file) => {
-      if (typeof file === 'string') {
+      if (typeof file === "string") {
         return { name: file, url: file };
       }
       return { name: file.name, url: file.url };
@@ -121,7 +121,7 @@ export function CommonUploader({
         (file, i) =>
           ({
             uid: i.toString(),
-            status: 'done',
+            status: "done",
             ...resultParser(file),
           }) as UploadFile
       );
@@ -181,8 +181,8 @@ export function CommonUploader({
   const fileOption = fileOptions.find((item) => item.type === fileType);
 
   const [previewVisible, setPreviewVisible] = useState(false);
-  const [previewImage, setPreviewImage] = useState('');
-  const [previewTitle, setPreviewTitle] = useState('');
+  const [previewImage, setPreviewImage] = useState("");
+  const [previewTitle, setPreviewTitle] = useState("");
   const handlePreview = async (file: UploadFile) => {
     if (!file.url && !file.preview) {
       file.preview = await getBase64(file.originFileObj as RcFile);
@@ -190,7 +190,7 @@ export function CommonUploader({
 
     setPreviewImage(file.url || (file.preview as string));
     setPreviewVisible(true);
-    setPreviewTitle(file.name || file.url!.substring(file.url!.lastIndexOf('/') + 1));
+    setPreviewTitle(file.name || file.url!.substring(file.url!.lastIndexOf("/") + 1));
   };
   const handleCancelPreview = () => setPreviewVisible(false);
 
@@ -209,7 +209,7 @@ export function CommonUploader({
     // 检查总文件大小限制
     if (maxTotalSize !== undefined && isAcceptable) {
       const currentTotalSize = internalFileList
-        .filter((existingFile) => existingFile.status === 'done')
+        .filter((existingFile) => existingFile.status === "done")
         .reduce((total, existingFile) => {
           return total + (existingFile.size || 0);
         }, 0);
@@ -242,22 +242,22 @@ export function CommonUploader({
         file.url = result.url;
         onSuccess(result, file);
       } else {
-        onError('上传失败');
+        onError("上传失败");
       }
     } catch (e) {
-      onError('上传失败');
+      onError("上传失败");
     }
   };
 
-  const handleChange: UploadProps['onChange'] = ({ fileList: newFileList }) => {
+  const handleChange: UploadProps["onChange"] = ({ fileList: newFileList }) => {
     setInternalFileList(newFileList);
 
-    const uploading = newFileList.some((file) => file.status === 'uploading');
-    const error = newFileList.find((file) => file.status === 'error')?.error;
+    const uploading = newFileList.some((file) => file.status === "uploading");
+    const error = newFileList.find((file) => file.status === "error")?.error;
 
     if (isUploading.current !== uploading) {
       isUploading.current = uploading;
-      if (!uploading && error && !newFileList.some((file) => file.status === 'done')) {
+      if (!uploading && error && !newFileList.some((file) => file.status === "done")) {
         setFieldError([error]);
       }
     }
@@ -268,7 +268,7 @@ export function CommonUploader({
       setFieldError([]);
     }
 
-    const successFileList = newFileList.filter((file) => file.status === 'done');
+    const successFileList = newFileList.filter((file) => file.status === "done");
     const newValue = successFileList.map((file) => file.url);
     if (isEqual(internalValue.current || [], newValue)) {
       return;
@@ -281,7 +281,7 @@ export function CommonUploader({
 
   const showUploadButton: boolean = internalFileList.length < maxFiles;
   const uploadButton = () => {
-    const acceptText = fileOption.accept.length ? fileOption.accept.join(', ') : '.rar, .zip, .doc, .docx, .pdf, .jpg';
+    const acceptText = fileOption.accept.length ? fileOption.accept.join(", ") : ".rar, .zip, .doc, .docx, .pdf, .jpg";
     if (dragger) {
       return (
         <>
@@ -302,18 +302,18 @@ export function CommonUploader({
       <UploadContainer
         listType={listType || fileOption.listType}
         fileList={internalFileList}
-        onPreview={fileOption.type === 'image' ? handlePreview : undefined}
+        onPreview={fileOption.type === "image" ? handlePreview : undefined}
         onChange={handleChange}
         beforeUpload={beforeUpload}
         customRequest={customRequest}
-        accept={fileOption.accept.join(',')}
+        accept={fileOption.accept.join(",")}
         multiple={multiple}
         style={style}
       >
         {showUploadButton ? uploadButton() : null}
       </UploadContainer>
       <Modal open={previewVisible} title={previewTitle} footer={null} onCancel={handleCancelPreview}>
-        <img alt="example" style={{ width: '100%' }} src={previewImage} />
+        <img alt="example" style={{ width: "100%" }} src={previewImage} />
       </Modal>
     </>
   );

@@ -1,5 +1,5 @@
-import { AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
-import { cloneDeep } from 'lodash';
+import { AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from "axios";
+import { cloneDeep } from "lodash";
 
 interface CacheEntry<T = any> {
   data: T;
@@ -21,8 +21,8 @@ interface CacheOptions {
 // 获取缓存的 key，可以根据请求的 URL 和参数生成唯一标识
 function generateCacheKey(config: AxiosRequestConfig): string {
   let { url, method, params, data } = config;
-  params = typeof params === 'string' ? JSON.parse(params) : params;
-  data = typeof data === 'string' ? JSON.parse(data) : data;
+  params = typeof params === "string" ? JSON.parse(params) : params;
+  data = typeof data === "string" ? JSON.parse(data) : data;
   return `${method}|${url}|${JSON.stringify(params)}|${JSON.stringify(data)}`;
 }
 
@@ -41,10 +41,8 @@ export const getRequestCacheManager = (options: CacheOptions) => {
     return null;
   }
   function checkCancelCache(map: Map<string, any>, routes: ApiCacheRoute[]) {
-
     map.forEach((_, key) => {
-
-      const [__, url] = key.split('|', 2);
+      const [__, url] = key.split("|", 2);
       // 遍历cancel列表，检查是否有匹配项
       for (const cancel of routes) {
         if (url.includes(cancel.path)) {
@@ -67,7 +65,7 @@ export const getRequestCacheManager = (options: CacheOptions) => {
       } else if (cacheRule) {
         const cacheKey = generateCacheKey(response.config);
 
-        const expiresHeader = response.headers['expires'];
+        const expiresHeader = response.headers["expires"];
         const expiresAt = expiresHeader ? Number(expiresHeader) : defaultCacheDuration * 1000;
 
         cache.set(cacheKey, {
@@ -94,7 +92,6 @@ export const getRequestCacheManager = (options: CacheOptions) => {
       const cacheEntry = cache.get(cacheKey);
       const cancelRequest = pendingRequests.has(cacheKey);
       if (cancelRequest && cacheRule) {
-
         return new Promise((_, reject) => {
           const queue = deferRequestsMap.get(cacheKey);
           if (!queue) {

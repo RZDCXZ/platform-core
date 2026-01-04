@@ -1,7 +1,7 @@
-import { GetPaymentRequest, ListPaymentsRequest, Membership, PalUser, Payment, Plan } from '@haivivi/pal-sdk-ts';
-import { AxiosRequestConfig } from 'axios';
+import { GetPaymentRequest, ListPaymentsRequest, Membership, PalUser, Payment, Plan } from "@haivivi/pal-sdk-ts";
+import { AxiosRequestConfig } from "axios";
 
-import { pal } from 'src/services';
+import { pal } from "src/services";
 
 export type ExpanPayment = Payment & {
   user?: PalUser;

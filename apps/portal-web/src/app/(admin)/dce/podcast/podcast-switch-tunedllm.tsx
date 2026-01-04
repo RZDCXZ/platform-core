@@ -34,9 +34,13 @@ export function PodcastSwitchTunedLLMS({
       return podcasts.map((podcast) => ({
         value: podcast.id,
         label: (
-          <div className="flex items-center gap-1 min-w-0 w-full">
-            <div className="flex-shrink-0 max-w-[120px]">
-              <TextTruncate text={podcast.title} lines={1} className="text-sm" />
+          <div className="flex w-full min-w-0 items-center gap-1">
+            <div className="max-w-[120px] flex-shrink-0">
+              <TextTruncate
+                text={podcast.title}
+                lines={1}
+                className="text-sm"
+              />
             </div>
             <span className="flex-shrink-0">:</span>
             <div className="text-foreground/35 max-w-[100px]">

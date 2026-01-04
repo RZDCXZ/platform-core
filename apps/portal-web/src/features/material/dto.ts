@@ -121,7 +121,7 @@ export const materialTypeText: Record<MaterialType, string> = {
  * 例如：硬胶件 → 2101
  */
 export const materialTypeNameToCode = new Map(
-  Object.entries(materialTypeText).map(([code, name]) => [name, code])
+  Object.entries(materialTypeText).map(([code, name]) => [name, code]),
 );
 
 export const toTextureName = (texture: MaterialTexture) => textureName[texture];
@@ -233,11 +233,11 @@ export const getMaterialTypeTreeOptions = () => {
     children: Array<{ label: string; value: string }>;
   }> = [];
   // 遍历所有大类
-Object.entries(materialCategoryText).forEach(
+  Object.entries(materialCategoryText).forEach(
     ([categoryKey, categoryLabel]) => {
       const children: Array<{ label: string; value: string }> = [];
       // 找到属于当前大类的所有小类
-   Object.entries(materialTypeText).forEach(([typeKey, typeLabel]) => {
+      Object.entries(materialTypeText).forEach(([typeKey, typeLabel]) => {
         if (typeKey.startsWith(categoryKey)) {
           children.push({
             label: typeLabel,

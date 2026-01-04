@@ -1,11 +1,11 @@
-import { Input } from 'antd';
-import { get, merge, pick, set } from 'lodash';
-import React, { ReactElement, TdHTMLAttributes } from 'react';
-import { styled } from 'styled-components';
+import { Input } from "antd";
+import { get, merge, pick, set } from "lodash";
+import React, { ReactElement, TdHTMLAttributes } from "react";
+import { styled } from "styled-components";
 
-import { CaseReducerActions, useSlice } from 'src/lib/react-slice';
+import { CaseReducerActions, useSlice } from "src/lib/react-slice";
 
-import './ad-editable-cell.css';
+import "./ad-editable-cell.css";
 
 interface State {
   editing: boolean;
@@ -90,8 +90,8 @@ export const EditableCell: React.FC<EditableCellProps> = ({ children, renderEdit
     ...restProps
   } = props;
 
-  const key = dataKey ? dataKey : Array.isArray(dataIndex) ? (dataIndex as string[]).join('.') : dataIndex;
-  const initialValue = typeof defaultValue === 'function' ? defaultValue(record) : (defaultValue ?? get(record, key));
+  const key = dataKey ? dataKey : Array.isArray(dataIndex) ? (dataIndex as string[]).join(".") : dataIndex;
+  const initialValue = typeof defaultValue === "function" ? defaultValue(record) : defaultValue ?? get(record, key);
 
   const initState: State = {
     editing: false,
@@ -108,8 +108,8 @@ export const EditableCell: React.FC<EditableCellProps> = ({ children, renderEdit
       updatedRecord = newValue;
     } else {
       const update = set({}, key, newValue ?? value);
-      if (key.includes('.')) {
-        const topField = key.split('.')[0];
+      if (key.includes(".")) {
+        const topField = key.split(".")[0];
         const partialRecord = pick(record, topField);
         updatedRecord = merge({}, partialRecord, update);
       } else {
@@ -131,7 +131,7 @@ export const EditableCell: React.FC<EditableCellProps> = ({ children, renderEdit
   };
 
   const onChange = (e: any) => {
-    dispatch.setValue(typeof e === 'object' && e.target ? e.target.value : e);
+    dispatch.setValue(typeof e === "object" && e.target ? e.target.value : e);
   };
 
   const editorProps: EditorProps = {

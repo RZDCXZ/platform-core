@@ -14,9 +14,12 @@ export class WindowAggregator {
 
   constructor(
     private readonly config: WindowAggregatorConfig,
-    private readonly onWindowTrigger: (tasks: ComplianceCheckTask[], windowId: string) => Promise<void>,
+    private readonly onWindowTrigger: (
+      tasks: ComplianceCheckTask[],
+      windowId: string,
+    ) => Promise<void>,
     private readonly redisClient: RedisClientType,
-    private readonly windowKey: string = "default"
+    private readonly windowKey: string = "default",
   ) {
     // 生成唯一的实例ID，用于分布式锁
     this.instanceId = `${process.pid}_${Date.now()}_${Math.random().toString(36).substring(7)}`;
@@ -47,7 +50,8 @@ export class WindowAggregator {
 
     // 检查是否已存在该任务
     const existingTaskJson = await this.redisClient.hGet(
-      windowDataKey, taskKey
+      windowDataKey,
+      taskKey,
     );
     if (existingTaskJson) {
       const existingTask = JSON.parse(existingTaskJson);
@@ -55,19 +59,25 @@ export class WindowAggregator {
       await this.redisClient.hSet(
         windowDataKey,
         taskKey,
-        JSON.stringify(mergedTask)
+        JSON.stringify(mergedTask),
       );
-      this.logger.debug(`Merged fields for existing task ${taskKey} in window ${this.windowKey}`);
+      this.logger.debug(
+        `Merged fields for existing task ${taskKey} in window ${this.windowKey}`,
+      );
     } else {
       await this.redisClient.hSet(windowDataKey, taskKey, JSON.stringify(task));
-      this.logger.debug(`Added new task ${taskKey} to window ${this.windowKey}`);
+      this.logger.debug(
+        `Added new task ${taskKey} to window ${this.windowKey}`,
+      );
     }
 
     // 检查任务数量是否达到阈值
     const taskCount = await this.redisClient.hLen(windowDataKey);
     if (taskCount >= this.config.maxTasks) {
       // 达到或超过阈值，立即触发当前窗口处理
-      this.logger.debug(`Window ${this.windowKey} reached threshold (${taskCount}/${this.config.maxTasks}), triggering window`);
+      this.logger.debug(
+        `Window ${this.windowKey} reached threshold (${taskCount}/${this.config.maxTasks}), triggering window`,
+      );
       await this.triggerWindow("count_threshold");
     }
   }
@@ -80,7 +90,7 @@ export class WindowAggregator {
    */
   private mergeTasks(
     existing: ComplianceCheckTask,
-    newTaskData: ComplianceCheckTask
+    newTaskData: ComplianceCheckTask,
   ): ComplianceCheckTask {
     // 直接使用 ComplianceCheckTask 类型
     const existingTask = existing;
@@ -99,8 +109,8 @@ export class WindowAggregator {
       const mergedFields = [
         ...existingTask.fields,
         ...newTask.fields.filter(
-          (fieldName: string) => !existingFieldNames.has(fieldName)
-        )
+          (fieldName: string) => !existingFieldNames.has(fieldName),
+        ),
       ];
 
       // 返回合并后的任务
@@ -142,14 +152,18 @@ export class WindowAggregator {
     // 设置窗口信息（不设置过期时间，由应用逻辑控制）
     await this.redisClient.set(windowInfoKey, JSON.stringify(windowInfo));
 
-    this.logger.debug(`Created new window ${windowId} with key ${this.windowKey}`);
+    this.logger.debug(
+      `Created new window ${windowId} with key ${this.windowKey}`,
+    );
     return windowInfo;
   }
 
   /**
    * 触发窗口处理
    */
-  private async triggerWindow(trigger: "count_threshold" | "time_threshold"): Promise<void> {
+  private async triggerWindow(
+    trigger: "count_threshold" | "time_threshold",
+  ): Promise<void> {
     const windowRedisKey = this.getWindowRedisKey(this.windowKey);
     const windowDataKey = `${windowRedisKey}:data`;
     const windowInfoKey = `${windowRedisKey}:info`;
@@ -158,7 +172,9 @@ export class WindowAggregator {
     // 尝试获取分布式锁，确保只有一个实例处理窗口
     const lockAcquired = await this.acquireWindowLock(lockKey);
     if (!lockAcquired) {
-      this.logger.debug(`Failed to acquire lock for window ${this.windowKey}, another instance is processing`);
+      this.logger.debug(
+        `Failed to acquire lock for window ${this.windowKey}, another instance is processing`,
+      );
       return;
     }
 
@@ -166,7 +182,9 @@ export class WindowAggregator {
       // 重新获取窗口信息（可能在等待锁期间被其他实例处理）
       const windowInfo = await this.getWindowInfo(windowInfoKey);
       if (!windowInfo || !windowInfo.windowId) {
-        this.logger.debug(`Window info not found for ${this.windowKey} after acquiring lock, already processed`);
+        this.logger.debug(
+          `Window info not found for ${this.windowKey} after acquiring lock, already processed`,
+        );
         return;
       }
 
@@ -174,28 +192,37 @@ export class WindowAggregator {
 
       // 获取所有任务
       const taskEntries = await this.redisClient.hGetAll(windowDataKey);
-      const tasks = Object.values(taskEntries)
-        .map(taskJson => JSON.parse(taskJson)) as ComplianceCheckTask[];
+      const tasks = Object.values(taskEntries).map((taskJson) =>
+        JSON.parse(taskJson),
+      ) as ComplianceCheckTask[];
 
       if (tasks.length === 0) {
-        this.logger.debug(`No tasks found in window ${windowId}, skipping processing`);
+        this.logger.debug(
+          `No tasks found in window ${windowId}, skipping processing`,
+        );
         return;
       }
 
-      this.logger.debug(`Triggering window ${this.windowKey} (${windowId}) by ${trigger}, processing ${tasks.length} tasks`);
+      this.logger.debug(
+        `Triggering window ${this.windowKey} (${windowId}) by ${trigger}, processing ${tasks.length} tasks`,
+      );
 
       // 先执行回调处理，再清理窗口数据
       try {
         // 执行回调处理，传递已存在的windowId
         await this.onWindowTrigger(tasks, windowId);
-        this.logger.debug(`Successfully processed window ${this.windowKey} (${windowId})`);
+        this.logger.debug(
+          `Successfully processed window ${this.windowKey} (${windowId})`,
+        );
       } catch (error) {
-        this.logger.error(`Failed to process window ${this.windowKey} (${windowId}):`, error);
+        this.logger.error(
+          `Failed to process window ${this.windowKey} (${windowId}):`,
+          error,
+        );
       } finally {
         // 无论处理成功还是失败，都要清理窗口数据
         await this.clearWindow();
       }
-
     } finally {
       // 释放分布式锁
       await this.releaseWindowLock(lockKey);
@@ -229,12 +256,14 @@ export class WindowAggregator {
       const windowInfo = JSON.parse(windowInfoJson);
       const taskCount = await this.redisClient.hLen(windowDataKey);
 
-      const stats = [{
-        windowKey: this.windowKey,
-        windowId: windowInfo.windowId,
-        taskCount,
-        age: Date.now() - windowInfo.createdAt,
-      }];
+      const stats = [
+        {
+          windowKey: this.windowKey,
+          windowId: windowInfo.windowId,
+          taskCount,
+          age: Date.now() - windowInfo.createdAt,
+        },
+      ];
 
       return {
         totalWindows: 1,
@@ -272,7 +301,7 @@ export class WindowAggregator {
    */
   private async acquireWindowLock(
     lockKey: string,
-    ttl: number = 30
+    ttl: number = 30,
   ): Promise<boolean> {
     try {
       // 使用 SET key value EX ttl NX 命令，原子性地设置锁
@@ -280,12 +309,14 @@ export class WindowAggregator {
       // EX: 设置过期时间
       const result = await this.redisClient.set(lockKey, this.instanceId, {
         EX: ttl,
-        NX: true
+        NX: true,
       });
 
       const acquired = result === "OK";
       if (acquired) {
-        this.logger.debug(`Acquired window lock ${lockKey} for instance ${this.instanceId}`);
+        this.logger.debug(
+          `Acquired window lock ${lockKey} for instance ${this.instanceId}`,
+        );
       }
       return acquired;
     } catch (error) {
@@ -311,13 +342,17 @@ export class WindowAggregator {
 
       const result = await this.redisClient.eval(luaScript, {
         keys: [lockKey],
-        arguments: [this.instanceId]
+        arguments: [this.instanceId],
       });
 
       if (result === 1) {
-        this.logger.debug(`Released window lock ${lockKey} for instance ${this.instanceId}`);
+        this.logger.debug(
+          `Released window lock ${lockKey} for instance ${this.instanceId}`,
+        );
       } else {
-        this.logger.warn(`Failed to release window lock ${lockKey}: not owned by instance ${this.instanceId}`);
+        this.logger.warn(
+          `Failed to release window lock ${lockKey}: not owned by instance ${this.instanceId}`,
+        );
       }
     } catch (error) {
       this.logger.error(`Failed to release window lock ${lockKey}:`, error);
@@ -356,7 +391,9 @@ export class WindowAggregator {
 
     const windowAge = Date.now() - windowInfo.createdAt;
     if (windowAge >= this.config.maxWindowTime) {
-      this.logger.debug(`Window ${windowInfo.windowId} expired (age: ${windowAge}ms), triggering by time`);
+      this.logger.debug(
+        `Window ${windowInfo.windowId} expired (age: ${windowAge}ms), triggering by time`,
+      );
       await this.triggerWindow("time_threshold");
     }
   }
@@ -387,5 +424,4 @@ export class WindowAggregator {
 
     this.logger.debug("WindowAggregator destroyed");
   }
-
 }

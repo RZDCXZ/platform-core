@@ -1,5 +1,5 @@
-import { Descriptions, DescriptionsProps } from 'antd';
-import styled from 'styled-components';
+import { Descriptions, DescriptionsProps } from "antd";
+import styled from "styled-components";
 
 const StyledDescriptions = styled(Descriptions)`
   .ant-descriptions-item-label {

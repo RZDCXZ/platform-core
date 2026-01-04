@@ -1,21 +1,21 @@
-import { CreateAccessPolicyDto } from '@haivivi/pal-sdk-ts';
+import { CreateAccessPolicyDto } from "@haivivi/pal-sdk-ts";
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Button, Form, Input, InputNumber, message, Space, Spin } from 'antd';
-import { isMongoId } from 'class-validator';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { Button, Form, Input, InputNumber, message, Space, Spin } from "antd";
+import { isMongoId } from "class-validator";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { CommonUploader } from 'src/components/uploader';
+import ErrorBoundary from "src/components/error-boundary";
+import { CommonUploader } from "src/components/uploader";
 import {
   accessPolicyApiErrorMap,
   toAccessPolicyResourceTypeText,
   toAccessPolicyScopeLevelText,
   useAccessPolicy,
-} from 'src/features/access-policy/crud';
-import { ResourceTypeSelector, ScopeLevelSelector } from 'src/features/access-policy/form';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, pal, passPalApiErrors } from 'src/services';
+} from "src/features/access-policy/crud";
+import { ResourceTypeSelector, ScopeLevelSelector } from "src/features/access-policy/form";
+import { useApi } from "src/lib/react-api";
+import { ApiError, pal, passPalApiErrors } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -41,16 +41,16 @@ const PolicyEditorPage = () => {
   const location = useLocation();
   const params = useParams();
 
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
 
   const [{ result: accessPolicy, fetched, error }] = useAccessPolicy(params.id);
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
 
     if (isEdit) {
       navigate(`/pal/access-policy/${params.id}`, { replace: true });
     } else {
-      navigate('/pal/access-policy', { replace: true });
+      navigate("/pal/access-policy", { replace: true });
     }
   };
   const onFailure = (err: ApiError) => {
@@ -96,7 +96,7 @@ const PolicyEditorPage = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑访问策略' : '创建访问策略'}</div>
+        <div className="title">{isEdit ? "编辑访问策略" : "创建访问策略"}</div>
       </Header>
       <Body>
         <Form
@@ -115,16 +115,16 @@ const PolicyEditorPage = () => {
           <Form.Item
             label="范围"
             name="scope"
-            dependencies={['scopeLevel']}
+            dependencies={["scopeLevel"]}
             rules={[
-              { required: true, message: '请输入范围' },
+              { required: true, message: "请输入范围" },
               ({ getFieldValue }) => ({
                 validator(_, value) {
-                  const scopeLevel = getFieldValue('scopeLevel');
+                  const scopeLevel = getFieldValue("scopeLevel");
                   if (!value) {
                     return Promise.resolve();
                   }
-                  if (scopeLevel === 'USER' || scopeLevel === 'VIRTUAL_DEVICE' || scopeLevel === 'DEVICE') {
+                  if (scopeLevel === "USER" || scopeLevel === "VIRTUAL_DEVICE" || scopeLevel === "DEVICE") {
                     if (!isMongoId(value)) {
                       return Promise.reject(new Error(`请输入有效的${toAccessPolicyScopeLevelText(scopeLevel)}ID`));
                     }
@@ -140,12 +140,12 @@ const PolicyEditorPage = () => {
           <Form.Item
             label="资源"
             name="resource"
-            dependencies={['resourceType']}
+            dependencies={["resourceType"]}
             rules={[
-              { required: true, message: '请输入资源' },
+              { required: true, message: "请输入资源" },
               ({ getFieldValue }) => ({
                 validator(_, value) {
-                  const resourceType = getFieldValue('resourceType');
+                  const resourceType = getFieldValue("resourceType");
                   if (!value) {
                     return Promise.resolve();
                   }
@@ -160,8 +160,8 @@ const PolicyEditorPage = () => {
             <Input addonBefore={ResourceTypeSelector(true)} placeholder="请输入资源" allowClear />
           </Form.Item>
 
-          <Form.Item label="展示顺序" name="displayOrder" rules={[{ required: true, message: '请输入展示顺序' }]}>
-            <InputNumber placeholder="请输入展示顺序" style={{ width: '100%' }} />
+          <Form.Item label="展示顺序" name="displayOrder" rules={[{ required: true, message: "请输入展示顺序" }]}>
+            <InputNumber placeholder="请输入展示顺序" style={{ width: "100%" }} />
           </Form.Item>
 
           {/* <Form.Item label="筛选参数" name="filters">
@@ -177,10 +177,7 @@ const PolicyEditorPage = () => {
           </Form.Item>
 
           <Form.Item label="缩略图" name="thumbnail">
-            <CommonUploader
-              dir={uploadPaths.accessPolicy.thumbnail(isEdit ? params?.id : undefined)}
-              maxFiles={1}
-            />
+            <CommonUploader dir={uploadPaths.accessPolicy.thumbnail(isEdit ? params?.id : undefined)} maxFiles={1} />
           </Form.Item>
 
           <Form.Item wrapperCol={{ offset: 5 }}>
@@ -197,7 +194,7 @@ const PolicyEditorPage = () => {
                   if (isEdit) {
                     navigate(`/pal/access-policy/${params.id}`, { replace: true });
                   } else {
-                    navigate('/pal/access-policy', { replace: true });
+                    navigate("/pal/access-policy", { replace: true });
                   }
                 }}
               >

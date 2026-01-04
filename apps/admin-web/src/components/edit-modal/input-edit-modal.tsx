@@ -1,6 +1,6 @@
-import { Button, Form, Input, Modal, Typography } from 'antd';
-import { Rule } from 'antd/es/form';
-import React, { useState } from 'react';
+import { Button, Form, Input, Modal, Typography } from "antd";
+import { Rule } from "antd/es/form";
+import React, { useState } from "react";
 
 export type EditModalInput = {
   text?: string;
@@ -42,7 +42,7 @@ const InputEditModal: React.FC<EditModalProps> = (props: EditModalProps) => {
       destroyOnClose
       confirmLoading={isLoading}
     >
-      <Form initialValues={{ text }} onFinish={handleFinish} form={modalForm} style={{ width: '100%', marginTop: 20 }}>
+      <Form initialValues={{ text }} onFinish={handleFinish} form={modalForm} style={{ width: "100%", marginTop: 20 }}>
         <Form.Item name="text" rules={rules}>
           <Input />
         </Form.Item>
@@ -59,7 +59,7 @@ export const EditFormItem = ({ field, label, onClick, required = true }) => (
         <Form.Item label={label} name={field} rules={required ? [{ required: true }] : []}>
           <div style={{ padding: value ? 6 : 0 }}>
             {value && (
-              <div style={{ marginBottom: 3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <div style={{ marginBottom: 3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                 {value}
               </div>
             )}
@@ -90,7 +90,7 @@ export function InputModalEditField<T>({
   onSave,
   fieldName,
   rows = 1,
-  title = '',
+  title = "",
 }: ModalEditFieldProps<T>) {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [isLoading, setisLoading] = useState(false);
@@ -115,12 +115,12 @@ export function InputModalEditField<T>({
       <Typography.Paragraph
         className="hover-link"
         style={{
-          maxWidth: '400px',
+          maxWidth: "400px",
           marginBottom: 0,
-          cursor: 'pointer',
-          whiteSpace: 'nowrap',
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
+          cursor: "pointer",
+          whiteSpace: "nowrap",
+          overflow: "hidden",
+          textOverflow: "ellipsis",
         }}
         ellipsis={{
           rows,
@@ -131,7 +131,7 @@ export function InputModalEditField<T>({
         }}
         onClick={handleEdit}
       >
-        {value || '--'}
+        {value || "--"}
       </Typography.Paragraph>
       {isModalVisible && (
         <InputEditModal

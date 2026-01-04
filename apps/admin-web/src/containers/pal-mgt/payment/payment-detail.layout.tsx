@@ -1,12 +1,12 @@
-import { PayCircleOutlined } from '@ant-design/icons';
-import { Spin } from 'antd';
-import { UIMatch, useMatches, useParams } from 'react-router-dom';
+import { PayCircleOutlined } from "@ant-design/icons";
+import { Spin } from "antd";
+import { UIMatch, useMatches, useParams } from "react-router-dom";
 
-import DetailLayout from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { usePayment } from 'src/features/payment';
-import { ymdhms } from 'src/lib/lang/time';
-import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
+import DetailLayout from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { usePayment } from "src/features/payment";
+import { ymdhms } from "src/lib/lang/time";
+import { Entry, getMenuItems, RouteHandle } from "src/lib/react-sitemap";
 
 type PaymentLayoutProps = {
   entities: Entry[];
@@ -17,7 +17,7 @@ const PaymentDetailLayout: React.FC<PaymentLayoutProps> = ({ entities }) => {
   const { id } = useParams();
 
   const findMatch = matches.find((match) => match.pathname.includes(id));
-  const menuItems = getMenuItems(entities, findMatch.pathname + '/');
+  const menuItems = getMenuItems(entities, findMatch.pathname + "/");
 
   const [paymentState] = usePayment(id);
   const { result: payment, fetched, error } = paymentState;
@@ -31,7 +31,7 @@ const PaymentDetailLayout: React.FC<PaymentLayoutProps> = ({ entities }) => {
   }
 
   const title = {
-    label: '支付流水号',
+    label: "支付流水号",
     content: payment?.txn,
   };
   return (

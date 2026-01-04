@@ -1,5 +1,5 @@
-import { Form, Input, Modal } from 'antd';
-import { FC } from 'react';
+import { Form, Input, Modal } from "antd";
+import { FC } from "react";
 
 interface QuickFilterViewEditorProps {
   onOk: (name: string) => void;
@@ -19,8 +19,8 @@ export const QuickFilterViewEditor: FC<QuickFilterViewEditorProps> = ({ onOk, on
 
   return (
     <Modal title="新视图命名" open onOk={handleOk} onCancel={onCancel} destroyOnClose>
-      <Form form={form} style={{ padding: '20px 20px' }}>
-        <Form.Item label="视图命名" name="name" rules={[{ required: true, message: '请输入视图名称' }]}>
+      <Form form={form} style={{ padding: "20px 20px" }}>
+        <Form.Item label="视图命名" name="name" rules={[{ required: true, message: "请输入视图名称" }]}>
           <Input placeholder="请输入" />
         </Form.Item>
       </Form>

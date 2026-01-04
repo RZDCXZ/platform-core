@@ -60,6 +60,8 @@ export const cookPresetPrompts = async () => {
     },
   ];
   await Promise.all(
-    presetPrompts.map((item) => limit(() => createPresetPrompt({ body: item }))),
+    presetPrompts.map((item) =>
+      limit(() => createPresetPrompt({ body: item })),
+    ),
   );
 };

@@ -55,4 +55,3 @@ const useHook = ({
 
 const [useAgent, AgentProvider] = createHookedContext(useHook);
 export { AgentProvider, useAgent };
-

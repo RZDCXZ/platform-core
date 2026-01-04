@@ -1,7 +1,7 @@
-import mqtt from 'mqtt/dist/mqtt';
-import { useContext, useEffect } from 'react';
+import mqtt from "mqtt/dist/mqtt";
+import { useContext, useEffect } from "react";
 
-import { MqttContext } from './context';
+import { MqttContext } from "./context";
 
 export type MqttHandler<T> = (payload: T) => void;
 
@@ -10,7 +10,7 @@ export interface UseMqttOptions<T> {
 }
 
 const sub2regex = (topic: string) => {
-  return new RegExp(`^${topic}$`.replaceAll('+', '[^/]*').replace('/#', '(|/.*)'));
+  return new RegExp(`^${topic}$`.replaceAll("+", "[^/]*").replace("/#", "(|/.*)"));
 };
 
 export const isPattern = (topic: string, pattern: string) => {
@@ -58,10 +58,10 @@ export function useMqtt<T>(topicOrPattern: string, options: UseMqttOptions<T>): 
       options.onMessage(payload.data);
     };
 
-    client.on('message', handler);
+    client.on("message", handler);
 
     return () => {
-      client.removeListener('message', handler);
+      client.removeListener("message", handler);
       if (subscribed) {
         client.unsubscribe(topicOrPattern);
       }

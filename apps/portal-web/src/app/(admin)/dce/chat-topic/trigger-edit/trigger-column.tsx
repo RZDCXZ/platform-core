@@ -1,7 +1,7 @@
 import { Trash2 } from "lucide-react";
 
 import { editTriggerInfoSchema } from "@/app/(admin)/dce/chat-topic/schema";
-import {TriggerPromptsEditCell} from "@/app/(admin)/dce/components/trigger-prompts-edit-cell/trigger-prompts-edit-cell";
+import { TriggerPromptsEditCell } from "@/app/(admin)/dce/components/trigger-prompts-edit-cell/trigger-prompts-edit-cell";
 import { TriggerWebsiteSettingEditCell } from "@/app/(admin)/dce/components/trigger-website-setting-cell";
 import {
   createColumnHelper,
@@ -120,7 +120,7 @@ export const getTriggerEditColumns = ({
         columnHelper.display({
           id: "actions",
           header: "操作",
-          meta: {fixed: "right"},
+          meta: { fixed: "right" },
           cell: ({ row }) => (
             <div className="inline-flex w-fit space-x-2">
               <Tooltip>

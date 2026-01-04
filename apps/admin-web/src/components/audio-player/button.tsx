@@ -1,8 +1,8 @@
-import { PlayCircleOutlined } from '@ant-design/icons';
-import React, { useState } from 'react';
-import styled from 'styled-components';
+import { PlayCircleOutlined } from "@ant-design/icons";
+import React, { useState } from "react";
+import styled from "styled-components";
 
-import { AudioPlayerModal } from '../audio-player-modal';
+import { AudioPlayerModal } from "../audio-player-modal";
 
 const AudioPlayerContainer = styled.div`
   display: flex;

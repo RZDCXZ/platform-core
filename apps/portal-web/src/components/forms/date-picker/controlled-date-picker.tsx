@@ -164,7 +164,7 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
   return (
     <div
       className={cn(
-        "flex h-9 items-center rounded-lg border-[0.5px] bg-transparent text-sm px-3 py-2",
+        "flex h-9 items-center rounded-lg border-[0.5px] bg-transparent px-3 py-2 text-sm",
         disabled && "cursor-not-allowed opacity-50",
         classNames?.wrapper,
         ariaInvalid && "border-destructive", // 添加错误样式
@@ -204,18 +204,18 @@ export function ControlledDatePicker(props: ControlledDatePickerProps) {
           align="start"
         >
           <div className="flex flex-col">
-          <div className="flex">
-            <Calendar
-              mode="single"
-              selected={tempDate ?? undefined}
-              onSelect={handleDateSelect}
-              // Ensure calendar opens on the selected month when reopening
-              defaultMonth={(tempDate ?? value) ?? undefined}
-              className={cn(classNames?.calendar, "bg-card pt-1.5! w-full")}
-              formatters={{
-                formatMonthDropdown: (date) => chineseMonths[date.getMonth()],
-                formatWeekdayName: (date) => chineseWeekdays[date.getDay()],
-              }}
+            <div className="flex">
+              <Calendar
+                mode="single"
+                selected={tempDate ?? undefined}
+                onSelect={handleDateSelect}
+                // Ensure calendar opens on the selected month when reopening
+                defaultMonth={tempDate ?? value ?? undefined}
+                className={cn(classNames?.calendar, "bg-card pt-1.5! w-full")}
+                formatters={{
+                  formatMonthDropdown: (date) => chineseMonths[date.getMonth()],
+                  formatWeekdayName: (date) => chineseWeekdays[date.getDay()],
+                }}
                 locale={zhCN}
                 disabled={[
                   ...(minDate ? [{ before: minDate }] : []),

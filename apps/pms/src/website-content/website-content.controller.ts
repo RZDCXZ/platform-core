@@ -10,7 +10,8 @@ import { Public } from "@repo/shared-module/common/metadata";
 import { ListWebsiteContentQuery } from "./dto/list.query";
 import {
   UpsertAboutUsPageDto,
-  UpsertApplicationPageDto, UpsertCocomatePageDto,
+  UpsertApplicationPageDto,
+  UpsertCocomatePageDto,
   UpsertFaqPageDto,
   UpsertGiztoyApplicationPageDto,
   UpsertHomePageDto,

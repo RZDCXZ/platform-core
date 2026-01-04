@@ -97,37 +97,26 @@ export function FormDialog({
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
-        className={cn(
-          DIALOG_STYLES.content,
-          classNames?.content
-        )}
+        className={cn(DIALOG_STYLES.content, classNames?.content)}
         onKeyDown={handleKeyDown}
       >
-        <DialogHeader className={cn(
-          DIALOG_STYLES.header,
-          classNames?.header
-        )}>
+        <DialogHeader className={cn(DIALOG_STYLES.header, classNames?.header)}>
           <DialogTitle className={DIALOG_STYLES.title}>
-            <TextTruncate
-              text={title}
-              lines={maxTitleLines}
-            />
+            <TextTruncate text={title} lines={maxTitleLines} />
           </DialogTitle>
         </DialogHeader>
 
         <Form {...form}>
           <form onSubmit={handleSubmit} className="contents">
-            <DialogBody className={cn(
-              DIALOG_STYLES.formBody,
-              classNames?.body
-            )}>
+            <DialogBody
+              className={cn(DIALOG_STYLES.formBody, classNames?.body)}
+            >
               {children}
             </DialogBody>
 
-            <DialogFooter className={cn(
-              DIALOG_STYLES.footer,
-              classNames?.footer
-            )}>
+            <DialogFooter
+              className={cn(DIALOG_STYLES.footer, classNames?.footer)}
+            >
               <Button
                 color="primary"
                 disabled={isLoading}

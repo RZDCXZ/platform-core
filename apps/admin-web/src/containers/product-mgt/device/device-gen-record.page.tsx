@@ -1,18 +1,18 @@
-import { ListDeviceGenRecordsRequest } from '@haivivi/pms-sdk-ts';
-import { Button } from 'antd';
-import dayjs from 'dayjs';
-import { useNavigate } from 'react-router-dom';
+import { ListDeviceGenRecordsRequest } from "@haivivi/pms-sdk-ts";
+import { Button } from "antd";
+import dayjs from "dayjs";
+import { useNavigate } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { useDeviceGenRecords } from 'src/features/device-gen-record/crud';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
-import { pms } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { useDeviceGenRecords } from "src/features/device-gen-record/crud";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
+import { pms } from "src/services";
 
-import { downloadColoumns, getDeviceGenRecordsColumns } from './device-gen-record.column';
-import { genRecordSearchItems } from './device-gen-record.search';
+import { downloadColoumns, getDeviceGenRecordsColumns } from "./device-gen-record.column";
+import { genRecordSearchItems } from "./device-gen-record.search";
 
 export type GenRecordListSearchValues = {} & ListDeviceGenRecordsRequest;
 type SearchFormProps = {
@@ -37,8 +37,8 @@ type State = {
 const initState: State = {
   downloadVisible: false,
 
-  genId: '',
-  genAt: '',
+  genId: "",
+  genAt: "",
   genTotal: 0,
 };
 
@@ -75,7 +75,7 @@ const DeviceGenRecordPage = () => {
 
   const handleRefresh = () => listDeviceGenRecords(request);
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -110,7 +110,7 @@ const DeviceGenRecordPage = () => {
         }
         onRefresh={handleRefresh}
         showColumnsFilter={false}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={records}
         onChange={handleSearch}
         pagination={{
@@ -125,7 +125,7 @@ const DeviceGenRecordPage = () => {
           api={pms.listDevices}
           args={{ genRecordId: genId }}
           columns={downloadColoumns}
-          filename={`BubblePal设备列表-${dayjs(genAt).format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePal设备列表-${dayjs(genAt).format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal设备导出"
           total={genTotal}

@@ -1,5 +1,5 @@
-import { useQuery } from 'src/lib/react-api';
-import { auth } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { auth } from "src/services";
 
 export const useMeInfo = () => {
   const [state, getMeInfo] = useQuery(auth.getMyInfo, {});

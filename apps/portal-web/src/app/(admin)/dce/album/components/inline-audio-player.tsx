@@ -99,11 +99,8 @@ export function InlineAudioPlayer({ src }: InlineAudioPlayerProps) {
             )}
           </button>
         </TooltipTrigger>
-        <TooltipContent>
-          {isPlaying ? "暂停" : "播放"}
-        </TooltipContent>
+        <TooltipContent>{isPlaying ? "暂停" : "播放"}</TooltipContent>
       </Tooltip>
     </div>
   );
 }
-

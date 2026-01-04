@@ -22,9 +22,7 @@ export function MessageInfo({ message, title }: MessageInfoProps) {
       </h2>
 
       <Description className="space-y-6 p-5">
-        <DescriptionItem label="消息标题">
-          {message.title}
-        </DescriptionItem>
+        <DescriptionItem label="消息标题">{message.title}</DescriptionItem>
 
         {message.tags && message.tags.length > 0 && (
           <DescriptionItem label="消息标签">

@@ -19,7 +19,7 @@ export function CocomateToolbar() {
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
     wwwEndpoint,
-    canEdit
+    canEdit,
   } = useCocomate();
   const toast = useToast();
 

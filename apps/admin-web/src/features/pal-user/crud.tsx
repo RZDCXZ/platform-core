@@ -1,14 +1,14 @@
-import { ListScopesRequest } from '@haivivi/auth-sdk-ts';
+import { ListScopesRequest } from "@haivivi/auth-sdk-ts";
 import {
   ListMembershipsRequest,
   ListPaymentsRequest,
   ListSubscriptionsRequest,
   ListUsersRequest,
-} from '@haivivi/pal-sdk-ts';
+} from "@haivivi/pal-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { auth, pal } from 'src/services';
-import { listExpanMemberships } from 'src/services/pal';
+import { useQuery } from "src/lib/react-api";
+import { auth, pal } from "src/services";
+import { listExpanMemberships } from "src/services/pal";
 
 type UseUserListOptions = {
   withExtra?: boolean;

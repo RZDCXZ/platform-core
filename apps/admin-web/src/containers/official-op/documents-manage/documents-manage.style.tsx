@@ -1,6 +1,6 @@
-import { DeleteOutlined } from '@ant-design/icons';
-import { List } from 'antd';
-import styled from 'styled-components';
+import { DeleteOutlined } from "@ant-design/icons";
+import { List } from "antd";
+import styled from "styled-components";
 
 export const LeftNav = styled.div`
   width: 183px;

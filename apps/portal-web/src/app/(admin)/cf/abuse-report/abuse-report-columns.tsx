@@ -20,10 +20,7 @@ export const useAbuseReportColumns = () => {
     }),
     columnHelper.accessor("uid", {
       header: "用户ID",
-      cell: ({ row }) => (
-        <span className="font-mono">{row.original.uid}</span>
-      ),
+      cell: ({ row }) => <span className="font-mono">{row.original.uid}</span>,
     }),
   ];
 };
-

@@ -42,11 +42,11 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
   useEffect(() => {
     if (initialFiles && initialFiles.length > 0) {
       const uploadFileInfos: UploadFileInfo[] = initialFiles.map(
-        (item, index) => convertToUploadFileInfo(item, "initial", index)
+        (item, index) => convertToUploadFileInfo(item, "initial", index),
       );
       setFiles(uploadFileInfos);
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- 这里仅需要在初始挂载时运行
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 这里仅需要在初始挂载时运行
   }, []);
 
   // 使用 Map 来快速查找文件信息
@@ -65,7 +65,7 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
     (id: string) => {
       return fileMap.get(id);
     },
-    [fileMap]
+    [fileMap],
   );
 
   /**
@@ -88,12 +88,14 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
         type: file.type || getMimeTypeFromFilename(file.name),
         status: FileUploadStatus.PENDING,
         progress: 0,
-        metadata: userData ? {
-          userData
-        } : undefined,
+        metadata: userData
+          ? {
+              userData,
+            }
+          : undefined,
       };
     },
-    []
+    [],
   );
 
   /**
@@ -101,67 +103,61 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
    * 支持可选的回调函数来处理更新后的逻辑
    */
   const updateFile = useCallback(
-    (
-      fileId: string,
-      updates: Partial<UploadFileInfo>,
-    ) => {
+    (fileId: string, updates: Partial<UploadFileInfo>) => {
       const fileInfo = getFileInfo(fileId);
       if (!fileInfo) return;
 
       setFiles((prevFiles) => {
         return prevFiles.map((f) =>
-          f.id === fileId ? { ...f, ...updates } : f
+          f.id === fileId ? { ...f, ...updates } : f,
         );
       });
     },
-    [getFileInfo]
+    [getFileInfo],
   );
 
   /**
    * 添加文件到列表
    * 支持可选的回调函数来处理添加后的逻辑
    */
-  const addFile = useCallback(
-    (
-      fileInfo: UploadFileInfo,
-      replace = false,
-    ) => {
-      setFiles((prevFiles) => {
-        const existingIndex = prevFiles.findIndex((f) => f.id === fileInfo.id);
-        let updatedFiles: UploadFileInfo[];
+  const addFile = useCallback((fileInfo: UploadFileInfo, replace = false) => {
+    setFiles((prevFiles) => {
+      const existingIndex = prevFiles.findIndex((f) => f.id === fileInfo.id);
+      let updatedFiles: UploadFileInfo[];
 
-        if (existingIndex !== -1) {
-          // 文件已存在
-          if (replace) {
-            // 替换现有文件信息
-            updatedFiles = [...prevFiles];
-            updatedFiles[existingIndex] = fileInfo;
-          } else {
-            // 不替换，保持原样
-            updatedFiles = prevFiles;
-          }
+      if (existingIndex !== -1) {
+        // 文件已存在
+        if (replace) {
+          // 替换现有文件信息
+          updatedFiles = [...prevFiles];
+          updatedFiles[existingIndex] = fileInfo;
         } else {
-          // 文件不存在，直接添加
-          updatedFiles = [...prevFiles, fileInfo];
+          // 不替换，保持原样
+          updatedFiles = prevFiles;
         }
+      } else {
+        // 文件不存在，直接添加
+        updatedFiles = [...prevFiles, fileInfo];
+      }
 
-        return updatedFiles;
-      });
-    },
-    []
-  );
+      return updatedFiles;
+    });
+  }, []);
 
-    /**
+  /**
    * 批次检查辅助函数
    * 检查是否应该触发批次成功回调
    */
   const checkAndTriggerBatchSuccess = useCallback(
     (updatedFiles: UploadFileInfo[]) => {
-      const hasUploading = updatedFiles.some((f) => f.status === FileUploadStatus.UPLOADING);
+      const hasUploading = updatedFiles.some(
+        (f) => f.status === FileUploadStatus.UPLOADING,
+      );
       const hasProcessing = updatedFiles.some(
-        (f) => f.status === FileUploadStatus.PENDING ||
-               f.status === FileUploadStatus.UPLOADED_PENDING_PROCESS ||
-               f.status === FileUploadStatus.PROCESSING
+        (f) =>
+          f.status === FileUploadStatus.PENDING ||
+          f.status === FileUploadStatus.UPLOADED_PENDING_PROCESS ||
+          f.status === FileUploadStatus.PROCESSING,
       );
 
       // 如果没有上传中或处理中的文件，触发批次完成
@@ -169,13 +165,15 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
         setGlobalUploading?.(false);
 
         // 获取所有成功的文件并触发批次成功回调
-        const successResults = updatedFiles.filter((f) => f.status === FileUploadStatus.SUCCESS);
+        const successResults = updatedFiles.filter(
+          (f) => f.status === FileUploadStatus.SUCCESS,
+        );
         if (successResults.length > 0) {
           callbacks?.onBatchSuccess?.(successResults);
         }
       }
     },
-    [setGlobalUploading, callbacks]
+    [setGlobalUploading, callbacks],
   );
 
   /**
@@ -188,7 +186,8 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
       let updatedFiles = [...files];
       if (update) {
         // 更新模式：需要获取现有文件信息并合并
-        const fileInfo = typeof fileData === "string" ? { url: fileData } : fileData;
+        const fileInfo =
+          typeof fileData === "string" ? { url: fileData } : fileData;
         const existingFile = fileInfo.id ? getFileInfo(fileInfo.id) : undefined;
         if (existingFile) {
           // 合并现有文件信息和新提供的信息，只更新用户提供的字段
@@ -198,20 +197,26 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
             ...(fileInfo.url !== undefined && { url: fileInfo.url }),
             ...(fileInfo.name !== undefined && {
               name: fileInfo.name,
-              nameWithoutExtension: fileInfo.nameWithoutExtension || fileInfo.name.replace(/\.[^/.]+$/, ""),
+              nameWithoutExtension:
+                fileInfo.nameWithoutExtension ||
+                fileInfo.name.replace(/\.[^/.]+$/, ""),
               extension: fileInfo.extension || getFileExtension(fileInfo.name),
             }),
-            ...(fileInfo.nameWithoutExtension !== undefined && { nameWithoutExtension: fileInfo.nameWithoutExtension }),
-            ...(fileInfo.extension !== undefined && { extension: fileInfo.extension }),
+            ...(fileInfo.nameWithoutExtension !== undefined && {
+              nameWithoutExtension: fileInfo.nameWithoutExtension,
+            }),
+            ...(fileInfo.extension !== undefined && {
+              extension: fileInfo.extension,
+            }),
             ...(fileInfo.size !== undefined && { size: fileInfo.size }),
             ...(fileInfo.type !== undefined && { type: fileInfo.type }),
             ...(fileInfo.error !== undefined && { error: fileInfo.error }),
             ...(fileInfo.metadata !== undefined && {
-              metadata: { ...existingFile.metadata, ...fileInfo.metadata }
+              metadata: { ...existingFile.metadata, ...fileInfo.metadata },
             }),
           };
           updatedFiles = [...files].map((f) =>
-            f.id === uploadFileInfo.id ? uploadFileInfo : f
+            f.id === uploadFileInfo.id ? uploadFileInfo : f,
           );
         } else {
           // 如果现有文件不存在，回退到创建新文件
@@ -231,7 +236,7 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
       checkAndTriggerBatchSuccess(updatedFiles);
       return uploadFileInfo;
     },
-    [addFile, callbacks, checkAndTriggerBatchSuccess, files, getFileInfo]
+    [addFile, callbacks, checkAndTriggerBatchSuccess, files, getFileInfo],
   );
 
   /**
@@ -241,11 +246,11 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
     (fileId: string) => {
       setFiles((prevFiles) => prevFiles.filter((f) => f.id !== fileId));
       const fileInfo = getFileInfo(fileId);
-      if (fileInfo){
+      if (fileInfo) {
         callbacks?.onRemove?.(fileInfo);
       }
     },
-    [callbacks, getFileInfo]
+    [callbacks, getFileInfo],
   );
 
   /**
@@ -268,7 +273,7 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
         progress: 0,
       });
     },
-    [updateFile]
+    [updateFile],
   );
 
   /**
@@ -278,14 +283,19 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
     (fileId: string, progress: number) => {
       updateFile(fileId, { progress });
     },
-    [updateFile]
+    [updateFile],
   );
 
   /**
    * 设置文件为上传成功状态
    */
   const setSuccess = useCallback(
-    (fileId: string, url?: string, additionalData?: Record<string, unknown>, shouldCallback = true) => {
+    (
+      fileId: string,
+      url?: string,
+      additionalData?: Record<string, unknown>,
+      shouldCallback = true,
+    ) => {
       const fileInfo = getFileInfo(fileId);
       if (!fileInfo) return;
 
@@ -319,7 +329,7 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
           // 不要让回调中的错误影响整个上传流程
         }
         const updatedFiles = files.map((f) =>
-          f.id === fileId ? { ...f, ...updates } : f
+          f.id === fileId ? { ...f, ...updates } : f,
         );
         try {
           checkAndTriggerBatchSuccess(updatedFiles);
@@ -328,7 +338,7 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
         }
       }
     },
-    [callbacks, checkAndTriggerBatchSuccess, files, getFileInfo, updateFile]
+    [callbacks, checkAndTriggerBatchSuccess, files, getFileInfo, updateFile],
   );
 
   /**
@@ -341,7 +351,7 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
         error,
       });
     },
-    [updateFile]
+    [updateFile],
   );
 
   /**
@@ -356,7 +366,7 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
         status: FileUploadStatus.PROCESSING,
       });
     },
-    [updateFile, getFileInfo]
+    [updateFile, getFileInfo],
   );
 
   /**
@@ -369,7 +379,7 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
         error: reason,
       });
     },
-    [updateFile]
+    [updateFile],
   );
 
   /**
@@ -382,7 +392,7 @@ export const useFileManager = (options: UseFileManagerOptions = {}) => {
         error,
       });
     },
-    [updateFile]
+    [updateFile],
   );
 
   return {

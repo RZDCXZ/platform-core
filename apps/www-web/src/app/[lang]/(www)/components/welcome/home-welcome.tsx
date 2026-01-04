@@ -66,7 +66,7 @@ export function HomeWelcome() {
     }, 1500);
   }, []);
   return (
-    <div className="z-[100] fixed left-0 top-0 flex h-screen w-full animate-[shrinkHeight_1000ms_forwards_1400ms] items-center justify-center">
+    <div className="fixed left-0 top-0 z-[100] flex h-screen w-full animate-[shrinkHeight_1000ms_forwards_1400ms] items-center justify-center">
       <div className="absolute left-0 top-0 h-full w-1/5 animate-[shrinkHeight_1000ms_forwards_1200ms] bg-[#2CADE4]" />
       <div className="absolute left-[20%] top-0 h-full w-1/5 animate-[shrinkHeight_1000ms_forwards_1250ms] bg-[#2CADE4]" />
       <div className="absolute left-[40%] top-0 flex h-full w-1/5 animate-[shrinkHeight_1000ms_forwards_1300ms] items-center justify-center bg-[#2CADE4]">

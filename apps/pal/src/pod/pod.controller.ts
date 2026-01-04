@@ -53,19 +53,13 @@ export class PodController {
     type: Pod,
   })
   @Post()
-  async create(
-    @Body() createDto: CreatePodDto,
-    @Req() req: Request,
-  ) {
+  async create(@Body() createDto: CreatePodDto, @Req() req: Request) {
     const data = await this.podService.create(createDto);
 
     // 只有来自 palapp 的请求才需要合规检查
     const source = req.headers["x-source"] || req.headers["X-Source"];
     if (source === "palapp") {
-      await this.complianceService.triggerComplianceCheck(
-        data.id,
-        createDto,
-      );
+      await this.complianceService.triggerComplianceCheck(data.id, createDto);
     }
 
     return data;
@@ -144,7 +138,10 @@ export class PodController {
         ],
       });
 
-    const podUpdated = await this.podService.updateByIdOrDigitalld(searchCriteria, updateDto);
+    const podUpdated = await this.podService.updateByIdOrDigitalld(
+      searchCriteria,
+      updateDto,
+    );
 
     // 只有来自 palapp 的请求才需要合规检查
     const source = req.headers["x-source"] || req.headers["X-Source"];

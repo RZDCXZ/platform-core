@@ -1,6 +1,6 @@
-import type { DigitalContentDraft as BaseDigitalContentDraft } from '@haivivi/portal-sdk-ts-fetch';
+import type { DigitalContentDraft as BaseDigitalContentDraft } from "@haivivi/portal-sdk-ts-fetch";
 
-import type { DigitalContentDraft, DigitalContentDraftStatus, DigitalContentDraftType } from './types';
+import type { DigitalContentDraft, DigitalContentDraftStatus, DigitalContentDraftType } from "./types";
 
 /**
  * 转换数字内容评审
@@ -24,21 +24,21 @@ export function toDigitalContentDraft(digitalContentDraft: BaseDigitalContentDra
   };
 }
 
-export const digitalContentDraftTypeUiList = [{ value: 'AUDIO_TRACK', text: '音轨' }];
+export const digitalContentDraftTypeUiList = [{ value: "AUDIO_TRACK", text: "音轨" }];
 
 export const toDigitalContentDraftTypeText = (type: DigitalContentDraftType) =>
   digitalContentDraftTypeUiList.find((item) => item.value === type)?.text;
 
 export const digitalContentDraftStatusUiList = [
-  { value: 'PENDING', text: '待定' },
-  { value: 'ASSIGNED', text: '未评审' },
-  { value: 'REJECTED', text: '拒绝入库' },
-  { value: 'APPROVED', text: '批准入库' },
+  { value: "PENDING", text: "待定" },
+  { value: "ASSIGNED", text: "未评审" },
+  { value: "REJECTED", text: "拒绝入库" },
+  { value: "APPROVED", text: "批准入库" },
 ];
 
 export const digitalContentDraftStatusSearchUiList = [
   ...digitalContentDraftStatusUiList,
-  { value: 'EMTPY', text: '无状态' },
+  { value: "EMTPY", text: "无状态" },
 ];
 
 export const toDigitalContentDraftStatusText = (status: DigitalContentDraftStatus) =>

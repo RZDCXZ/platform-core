@@ -103,7 +103,6 @@ export function SnTable({
           total={total}
           showPagination={false}
           onPageChange={handlePageChange}
-
           toolbarComponent={({ table, pagination }) => (
             <SnTableToolbar
               table={table}

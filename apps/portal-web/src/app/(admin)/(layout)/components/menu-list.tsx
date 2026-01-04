@@ -33,7 +33,10 @@ export function MenuList({ menuItems = [] }: MenuListProps) {
   const activeKeys = useMemo(
     () =>
       new Set(
-        menuHelper.getActivatedItemParentKeys(filteredMenuItems, pathname || ""),
+        menuHelper.getActivatedItemParentKeys(
+          filteredMenuItems,
+          pathname || "",
+        ),
       ),
     [filteredMenuItems, pathname],
   );

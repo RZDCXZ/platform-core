@@ -2,9 +2,9 @@
  * Api Error
  */
 
-import { Select, SelectProps } from 'antd';
+import { Select, SelectProps } from "antd";
 
-import { stockTxnMethodUiList, stockTxnStatusUiList, stockTxnTypeUiList } from './crud';
+import { stockTxnMethodUiList, stockTxnStatusUiList, stockTxnTypeUiList } from "./crud";
 
 /**
  * 出入库操作方法选择

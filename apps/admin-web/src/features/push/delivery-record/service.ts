@@ -1,10 +1,10 @@
-import type { DeliveryRecord as BaseDeliveryRecord } from '@haivivi/push-sdk-ts-fetch';
+import type { DeliveryRecord as BaseDeliveryRecord } from "@haivivi/push-sdk-ts-fetch";
 
-import { pushClient } from 'src/lib/sdk';
-import { IResponsePaginated } from 'src/types/actions';
+import { pushClient } from "src/lib/sdk";
+import { IResponsePaginated } from "src/types/actions";
 
-import { toDeliveryRecord } from './dto';
-import { CreateDeliveryRecordDto, ListDeliveryRecordQuery, PushDeliveryRecord } from './types';
+import { toDeliveryRecord } from "./dto";
+import { CreateDeliveryRecordDto, ListDeliveryRecordQuery, PushDeliveryRecord } from "./types";
 
 /**
  * 列出项目
@@ -16,7 +16,7 @@ export async function listDeliveryRecords(
 ): Promise<IResponsePaginated<PushDeliveryRecord>> {
   const { limit = 10, offset = 0, sort, count, ...filter } = query;
   const res = await pushClient.get<BaseDeliveryRecord[]>({
-    url: '/delivery-record',
+    url: "/delivery-record",
     query: {
       _limit: limit,
       _offset: offset,
@@ -26,7 +26,7 @@ export async function listDeliveryRecords(
     },
   });
 
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   const data = res.data as BaseDeliveryRecord[];
   return {
     result: data.map(toDeliveryRecord),
@@ -46,7 +46,7 @@ export async function createPushDeliveryRecord(dto: CreateDeliveryRecordDto): Pr
     });
     return toDeliveryRecord(res.data);
   } catch (error) {
-    console.error('Failed to create project:', error);
+    console.error("Failed to create project:", error);
     throw error;
   }
 }
@@ -65,7 +65,7 @@ export async function deleteDeliveryRecord(id: string): Promise<void> {
     });
     console.log(`DeliveryRecord with ID ${id} deleted successfully.`);
   } catch (error) {
-    console.error('Failed to delete delivery record:', error);
+    console.error("Failed to delete delivery record:", error);
     throw error;
   }
 }
@@ -84,7 +84,7 @@ export async function recallDeliveryRecord(id: string): Promise<void> {
     });
     console.log(`DeliveryRecord with ID ${id} recalled successfully.`);
   } catch (error) {
-    console.error('Failed to recall delivery record:', error);
+    console.error("Failed to recall delivery record:", error);
     throw error;
   }
 }
@@ -121,6 +121,6 @@ export async function getDeliveryRecord(id: string): Promise<PushDeliveryRecord 
 
 export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   DUPLICATE: {
-    key: '投递记录 KEY 重复',
+    key: "投递记录 KEY 重复",
   },
 };

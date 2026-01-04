@@ -1,10 +1,10 @@
-import { Card, ColorPicker, Descriptions, Image } from 'antd';
-import { useOutletContext } from 'react-router-dom';
-import styled from 'styled-components';
+import { Card, ColorPicker, Descriptions, Image } from "antd";
+import { useOutletContext } from "react-router-dom";
+import styled from "styled-components";
 
-import { MediaAssetsDisplay } from 'src/components/uploader';
+import { MediaAssetsDisplay } from "src/components/uploader";
 
-import { OutletContextData } from './type';
+import { OutletContextData } from "./type";
 
 const ChatTopicInfoPage: React.FC = () => {
   const { chatTopic } = useOutletContext<OutletContextData>();
@@ -16,7 +16,7 @@ const ChatTopicInfoPage: React.FC = () => {
           <Descriptions.Item label="聊天主题 ID">{chatTopic.id}</Descriptions.Item>
           <Descriptions.Item label="聊天主题头像">
             {chatTopic.avatarUrl ? (
-              <Image src={chatTopic.avatarUrl} alt="avatar" width={100} height={100} style={{ objectFit: 'cover' }} />
+              <Image src={chatTopic.avatarUrl} alt="avatar" width={100} height={100} style={{ objectFit: "cover" }} />
             ) : (
               <div />
             )}
@@ -28,18 +28,18 @@ const ChatTopicInfoPage: React.FC = () => {
                 alt="cover"
                 width={100}
                 height={100}
-                style={{ objectFit: 'cover' }}
+                style={{ objectFit: "cover" }}
               />
             ) : (
               <div />
             )}
           </Descriptions.Item>
-          <Descriptions.Item label="副标题">{chatTopic.subtitle ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="聊天主题简介">{chatTopic.description ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="虚拟设备数量">{chatTopic.virtualDeviceCount ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="提示词">{chatTopic.prompt ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="副标题">{chatTopic.subtitle ?? "--"}</Descriptions.Item>
+          <Descriptions.Item label="聊天主题简介">{chatTopic.description ?? "--"}</Descriptions.Item>
+          <Descriptions.Item label="虚拟设备数量">{chatTopic.virtualDeviceCount ?? "--"}</Descriptions.Item>
+          <Descriptions.Item label="提示词">{chatTopic.prompt ?? "--"}</Descriptions.Item>
           <Descriptions.Item label="预训练大模型">
-            {chatTopic.tunedLLM ? chatTopic.tunedLLM.name : '--'}
+            {chatTopic.tunedLLM ? chatTopic.tunedLLM.name : "--"}
           </Descriptions.Item>
           <Descriptions.Item label="主题颜色">
             <ColorPicker defaultValue={chatTopic.themeColor} showText disabled />

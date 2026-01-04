@@ -1,11 +1,11 @@
-import { DownOutlined } from '@ant-design/icons';
-import { Sms, SmsStatus } from '@haivivi/auth-sdk-ts';
-import { Button, Dropdown, Typography } from 'antd';
-import React, { useEffect, useState } from 'react';
-import styled from 'styled-components';
+import { DownOutlined } from "@ant-design/icons";
+import { Sms, SmsStatus } from "@haivivi/auth-sdk-ts";
+import { Button, Dropdown, Typography } from "antd";
+import React, { useEffect, useState } from "react";
+import styled from "styled-components";
 
-import SmsEditor from './sms.editor';
-import SmsViewer from './sms.viewer';
+import SmsEditor from "./sms.editor";
+import SmsViewer from "./sms.viewer";
 
 interface SmsOperatorProps {
   status?: SmsStatus;
@@ -50,19 +50,19 @@ const SmsOperator: React.FC<SmsOperatorProps> = ({ value, onChange, style }) => 
       case SmsStatus.OPEN:
         return [
           {
-            key: 'VIEW',
+            key: "VIEW",
             label: <LabelLink onClick={() => setViewOpen(true)}>查看</LabelLink>,
           },
           {
-            key: 'EDIT',
+            key: "EDIT",
             label: <LabelLink onClick={() => setEditOpen(true)}>编辑</LabelLink>,
           },
           {
-            key: 'PAUSE',
+            key: "PAUSE",
             label: <LabelLink onClick={() => changeStatus(SmsStatus.PAUSE)}>暂停</LabelLink>,
           },
           {
-            key: 'CLOSED',
+            key: "CLOSED",
             label: <LabelLink onClick={() => changeStatus(SmsStatus.CLOSED)}>关闭</LabelLink>,
           },
         ];
@@ -70,26 +70,26 @@ const SmsOperator: React.FC<SmsOperatorProps> = ({ value, onChange, style }) => 
       case SmsStatus.PAUSE:
         return [
           {
-            key: 'VIEW',
+            key: "VIEW",
             label: <LabelLink onClick={() => setViewOpen(true)}>查看</LabelLink>,
           },
           {
-            key: 'EDIT',
+            key: "EDIT",
             label: <LabelLink onClick={() => setEditOpen(true)}>编辑</LabelLink>,
           },
           {
-            key: 'OPEN',
+            key: "OPEN",
             label: <LabelLink onClick={() => changeStatus(SmsStatus.OPEN)}>启用</LabelLink>,
           },
           {
-            key: 'CLOSED',
+            key: "CLOSED",
             label: <LabelLink onClick={() => changeStatus(SmsStatus.CLOSED)}>关闭</LabelLink>,
           },
         ];
       default:
         return [
           {
-            key: 'OPEN',
+            key: "OPEN",
             label: <LabelLink onClick={() => setEditOpen(true)}>开启</LabelLink>,
           },
         ];
@@ -99,11 +99,11 @@ const SmsOperator: React.FC<SmsOperatorProps> = ({ value, onChange, style }) => 
   const statusText = React.useMemo(() => {
     switch (status) {
       case SmsStatus.OPEN:
-        return '开启中';
+        return "开启中";
       case SmsStatus.PAUSE:
-        return '暂停中';
+        return "暂停中";
       default:
-        return '未配置';
+        return "未配置";
     }
   }, [status]);
 

@@ -4,6 +4,4 @@ export const cocomatePageSchema = z.object({
   videoUrl: z.string().optional(),
 });
 
-export type CocomatePageSchemaType = z.infer<
-  typeof cocomatePageSchema
->;
+export type CocomatePageSchemaType = z.infer<typeof cocomatePageSchema>;

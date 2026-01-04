@@ -48,7 +48,10 @@ export class DataAggScheduleService {
       results.push(result);
     } else {
       // 默认行为：处理最近两个整点
-      let defaultStartTime = dayjs().subtract(1, "hour").startOf("hour").toDate();
+      let defaultStartTime = dayjs()
+        .subtract(1, "hour")
+        .startOf("hour")
+        .toDate();
       const result1 = await this.aggregateData(defaultStartTime);
       results.push(result1);
 
@@ -60,12 +63,14 @@ export class DataAggScheduleService {
     // 汇总所有结果
     const totalErrors = results.reduce(
       (acc, result) => acc.concat(result.errors),
-      [] as string[]
+      [] as string[],
     );
-    const successCount = results.filter(result => result.success).length;
+    const successCount = results.filter((result) => result.success).length;
 
     if (totalErrors.length > 0) {
-      console.warn(`Hourly aggregation completed: ${successCount}/${results.length} hours processed successfully, ${totalErrors.length} total errors`);
+      console.warn(
+        `Hourly aggregation completed: ${successCount}/${results.length} hours processed successfully, ${totalErrors.length} total errors`,
+      );
     }
 
     return {
@@ -108,7 +113,9 @@ export class DataAggScheduleService {
 
     // 如果有错误发生，记录但不抛出异常
     if (errors.length > 0) {
-      console.warn(`Aggregation completed with ${errors.length} error(s) for ${start.toISOString()}`);
+      console.warn(
+        `Aggregation completed with ${errors.length} error(s) for ${start.toISOString()}`,
+      );
     }
 
     return {
@@ -297,7 +304,9 @@ export class DataAggScheduleService {
         await this.hourlyAggregationModel.bulkWrite(hourlyAggregationBulkOps, {
           ordered: false, // 设置为无序，即使某些操作失败也会继续执行其他操作
         });
-        console.warn(`Successfully processed ${hourlyAggregationBulkOps.length} device log aggregation operations`);
+        console.warn(
+          `Successfully processed ${hourlyAggregationBulkOps.length} device log aggregation operations`,
+        );
       } catch (error: any) {
         // 处理 MongoDB 的 BulkWriteError
         if (error.name === "BulkWriteError" || error.code === 11000) {
@@ -306,12 +315,17 @@ export class DataAggScheduleService {
             (error.result?.nModified || 0) +
             (error.result?.nUpserted || 0);
           const errorCount = error.writeErrors?.length || 0;
-          console.warn(`Device log bulk write completed with ${successCount} successful operations and ${errorCount} errors`);
+          console.warn(
+            `Device log bulk write completed with ${successCount} successful operations and ${errorCount} errors`,
+          );
 
           // 记录具体的错误信息
           if (error.writeErrors) {
-            for (const writeError of error.writeErrors.slice(0, 5)) { // 只记录前5个错误
-              console.error(`Device log write error at index ${writeError.index}: ${writeError.errmsg}`);
+            for (const writeError of error.writeErrors.slice(0, 5)) {
+              // 只记录前5个错误
+              console.error(
+                `Device log write error at index ${writeError.index}: ${writeError.errmsg}`,
+              );
             }
           }
         } else {
@@ -377,7 +391,9 @@ export class DataAggScheduleService {
         await this.hourlyAggregationModel.bulkWrite(gearActiveBulkOps, {
           ordered: false, // 设置为无序，即使某些操作失败也会继续执行其他操作
         });
-        console.warn(`Successfully processed ${gearActiveBulkOps.length} AIoT aggregation operations`);
+        console.warn(
+          `Successfully processed ${gearActiveBulkOps.length} AIoT aggregation operations`,
+        );
       } catch (error: any) {
         // 处理 MongoDB 的 BulkWriteError
         if (error.name === "BulkWriteError" || error.code === 11000) {
@@ -386,12 +402,17 @@ export class DataAggScheduleService {
             (error.result?.nModified || 0) +
             (error.result?.nUpserted || 0);
           const errorCount = error.writeErrors?.length || 0;
-          console.warn(`AIoT bulk write completed with ${successCount} successful operations and ${errorCount} errors`);
+          console.warn(
+            `AIoT bulk write completed with ${successCount} successful operations and ${errorCount} errors`,
+          );
 
           // 记录具体的错误信息
           if (error.writeErrors) {
-            for (const writeError of error.writeErrors.slice(0, 5)) { // 只记录前5个错误
-              console.error(`AIoT write error at index ${writeError.index}: ${writeError.errmsg}`);
+            for (const writeError of error.writeErrors.slice(0, 5)) {
+              // 只记录前5个错误
+              console.error(
+                `AIoT write error at index ${writeError.index}: ${writeError.errmsg}`,
+              );
             }
           }
         } else {

@@ -1,11 +1,11 @@
-import { DownOutlined } from '@ant-design/icons';
-import { Email, EmailStatus } from '@haivivi/auth-sdk-ts';
-import { Button, Dropdown, Typography } from 'antd';
-import React, { useEffect, useState } from 'react';
-import styled from 'styled-components';
+import { DownOutlined } from "@ant-design/icons";
+import { Email, EmailStatus } from "@haivivi/auth-sdk-ts";
+import { Button, Dropdown, Typography } from "antd";
+import React, { useEffect, useState } from "react";
+import styled from "styled-components";
 
-import EmailEditor from './email.editor';
-import EmailViewer from './email.viewer';
+import EmailEditor from "./email.editor";
+import EmailViewer from "./email.viewer";
 
 interface EmailOperatorProps {
   status?: EmailStatus;
@@ -50,19 +50,19 @@ const EmailOperator: React.FC<EmailOperatorProps> = ({ value, onChange, style })
       case EmailStatus.OPEN:
         return [
           {
-            key: 'VIEW',
+            key: "VIEW",
             label: <LabelLink onClick={() => setViewOpen(true)}>查看</LabelLink>,
           },
           {
-            key: 'EDIT',
+            key: "EDIT",
             label: <LabelLink onClick={() => setEditOpen(true)}>编辑</LabelLink>,
           },
           {
-            key: 'PAUSE',
+            key: "PAUSE",
             label: <LabelLink onClick={() => changeStatus(EmailStatus.PAUSE)}>暂停</LabelLink>,
           },
           {
-            key: 'CLOSED',
+            key: "CLOSED",
             label: <LabelLink onClick={() => changeStatus(EmailStatus.CLOSED)}>关闭</LabelLink>,
           },
         ];
@@ -70,26 +70,26 @@ const EmailOperator: React.FC<EmailOperatorProps> = ({ value, onChange, style })
       case EmailStatus.PAUSE:
         return [
           {
-            key: 'VIEW',
+            key: "VIEW",
             label: <LabelLink onClick={() => setViewOpen(true)}>查看</LabelLink>,
           },
           {
-            key: 'EDIT',
+            key: "EDIT",
             label: <LabelLink onClick={() => setEditOpen(true)}>编辑</LabelLink>,
           },
           {
-            key: 'OPEN',
+            key: "OPEN",
             label: <LabelLink onClick={() => changeStatus(EmailStatus.OPEN)}>启用</LabelLink>,
           },
           {
-            key: 'CLOSED',
+            key: "CLOSED",
             label: <LabelLink onClick={() => changeStatus(EmailStatus.CLOSED)}>关闭</LabelLink>,
           },
         ];
       default:
         return [
           {
-            key: 'OPEN',
+            key: "OPEN",
             label: <LabelLink onClick={() => setEditOpen(true)}>开启</LabelLink>,
           },
         ];
@@ -99,11 +99,11 @@ const EmailOperator: React.FC<EmailOperatorProps> = ({ value, onChange, style })
   const statusText = React.useMemo(() => {
     switch (status) {
       case EmailStatus.OPEN:
-        return '开启中';
+        return "开启中";
       case EmailStatus.PAUSE:
-        return '暂停中';
+        return "暂停中";
       default:
-        return '未配置';
+        return "未配置";
     }
   }, [status]);
 

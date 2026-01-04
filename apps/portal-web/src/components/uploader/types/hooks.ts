@@ -6,7 +6,7 @@ import type {
   UploadFileInfo,
   SelectorType,
   ListType,
-  InitialFileInfo
+  InitialFileInfo,
 } from "./base";
 import type {
   ButtonSelectorConfig,
@@ -15,7 +15,7 @@ import type {
   FileListTextConfig,
   FileListMediaConfig,
   FileItemMediaConfig,
-  CustomInputConfig
+  CustomInputConfig,
 } from "./config";
 
 /**
@@ -35,7 +35,11 @@ export interface ExtendedUploadContextState {
   /** 获取文件信息 */
   getFileInfo: (id: string) => UploadFileInfo | undefined;
   /** 添加 URL 文件，可选择是否触发回调和是否更新现有文件 */
-  addFileAdvanced: (fileData: string | InitialFileInfo, update?: boolean, shouldCallback?: boolean) => UploadFileInfo;
+  addFileAdvanced: (
+    fileData: string | InitialFileInfo,
+    update?: boolean,
+    shouldCallback?: boolean,
+  ) => UploadFileInfo;
   /** 显示文件选择器进行文件替换 */
   showFileUploadForReplace: (targetFileId: string) => void;
 }
@@ -50,18 +54,27 @@ export interface LayoutState {
   /** 按钮选择器配置 */
   buttonConfig: Required<ButtonSelectorConfig>;
   /** 拖拽选择器配置 */
-  dragDropConfig: Omit<Required<DragDropSelectorConfig>, "placeholder" | "emptyStateContent"> & {
+  dragDropConfig: Omit<
+    Required<DragDropSelectorConfig>,
+    "placeholder" | "emptyStateContent"
+  > & {
     placeholder: React.ReactNode;
     emptyStateContent: React.ReactNode;
   };
   /** 媒体选择器配置 */
   mediaSelectorConfig: Required<MediaSelectorConfig>;
   /** 文件列表文本配置 */
-  fileListTextConfig: Omit<Required<FileListTextConfig>, "emptyStateContent"> & {
+  fileListTextConfig: Omit<
+    Required<FileListTextConfig>,
+    "emptyStateContent"
+  > & {
     emptyStateContent: React.ReactNode;
   };
   /** 文件列表媒体配置 */
-  fileListMediaConfig: Omit<Required<FileListMediaConfig>, "emptyStateContent"> & {
+  fileListMediaConfig: Omit<
+    Required<FileListMediaConfig>,
+    "emptyStateContent"
+  > & {
     emptyStateContent: React.ReactNode;
   };
   /** 文件项媒体配置 */

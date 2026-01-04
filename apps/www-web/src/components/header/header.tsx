@@ -6,12 +6,10 @@ import { DesktopHeader } from "./desktop-header";
 import { MobileHeader } from "./mobile-header";
 
 interface HeaderProps {
-
   initTextWhite?: boolean;
 }
 
 export function Header({ initTextWhite = true }: HeaderProps) {
-
   const searchParams = useSearchParams();
   const hideLayout = searchParams.get("hideLayout") === "true";
 
@@ -31,16 +29,8 @@ export function Header({ initTextWhite = true }: HeaderProps) {
     <header
       className={`pointer-events-none fixed left-0 top-0 z-50 w-full transition-all duration-200 ${initTextWhite ? "text-white" : "text-black"} `}
     >
-      <DesktopHeader
-
-        initTextWhite={initTextWhite}
-        opacity={opacity}
-      />
-      <MobileHeader
-
-        initTextWhite={initTextWhite}
-        opacity={opacity}
-      />
+      <DesktopHeader initTextWhite={initTextWhite} opacity={opacity} />
+      <MobileHeader initTextWhite={initTextWhite} opacity={opacity} />
     </header>
   );
 }

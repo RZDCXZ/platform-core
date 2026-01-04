@@ -1,10 +1,10 @@
-import { CloseCircleFilled, HolderOutlined } from '@ant-design/icons';
-import { useSortable } from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
-import { Button, Card, ConfigProvider, Input, Popconfirm } from 'antd';
-import { useState } from 'react';
+import { CloseCircleFilled, HolderOutlined } from "@ant-design/icons";
+import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import { Button, Card, ConfigProvider, Input, Popconfirm } from "antd";
+import { useState } from "react";
 
-import { FaqItemData } from './faq-title';
+import { FaqItemData } from "./faq-title";
 
 const SupportQaCard = ({
   id,
@@ -32,7 +32,7 @@ const SupportQaCard = ({
     <div style={style} ref={setNodeRef} {...attributes}>
       <Card
         styles={{
-          body: { position: 'relative', padding: 12, display: 'flex', justifyContent: 'start', alignItems: 'center' },
+          body: { position: "relative", padding: 12, display: "flex", justifyContent: "start", alignItems: "center" },
         }}
         onMouseEnter={() => {
           setShowIcon(true);
@@ -56,7 +56,7 @@ const SupportQaCard = ({
             }}
           >
             <CloseCircleFilled
-              style={{ fontSize: 24, position: 'absolute', zIndex: 10, top: -12, right: -12, cursor: 'pointer' }}
+              style={{ fontSize: 24, position: "absolute", zIndex: 10, top: -12, right: -12, cursor: "pointer" }}
             />
           </Popconfirm>
         )}
@@ -64,7 +64,7 @@ const SupportQaCard = ({
           type="text"
           size="small"
           icon={<HolderOutlined />}
-          style={{ cursor: 'move' }}
+          style={{ cursor: "move" }}
           ref={setActivatorNodeRef}
           {...listeners}
         />
@@ -73,8 +73,8 @@ const SupportQaCard = ({
             theme={{
               components: {
                 Input: {
-                  activeBorderColor: 'rgba(217, 217, 217, 1)',
-                  activeShadow: '0 0 0 1px rgba(217, 217, 217, 1)',
+                  activeBorderColor: "rgba(217, 217, 217, 1)",
+                  activeShadow: "0 0 0 1px rgba(217, 217, 217, 1)",
                 },
               },
             }}
@@ -83,11 +83,11 @@ const SupportQaCard = ({
               value={qa.question}
               styles={{
                 textarea: {
-                  border: 'none',
+                  border: "none",
                   borderRadius: 4,
-                  fontWeight: 'bold',
+                  fontWeight: "bold",
                   fontSize: 14,
-                  color: 'rgba(0, 186, 251, 1)',
+                  color: "rgba(0, 186, 251, 1)",
                 },
               }}
               autoSize
@@ -95,12 +95,12 @@ const SupportQaCard = ({
                 const updatedQa = { ...qa, question: e.target.value };
                 onValueChange(updatedQa, id - 1);
               }}
-              style={{ pointerEvents: 'auto' }}
+              style={{ pointerEvents: "auto" }}
             />
             <div style={{ height: 10 }}></div>
             <Input.TextArea
               value={qa.answer}
-              styles={{ textarea: { border: 'none', fontSize: 14 } }}
+              styles={{ textarea: { border: "none", fontSize: 14 } }}
               autoSize
               onChange={(e) => {
                 const updatedQa = { ...qa, answer: e.target.value };

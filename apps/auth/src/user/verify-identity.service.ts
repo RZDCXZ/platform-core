@@ -16,7 +16,9 @@ export class VerifyIdentityService {
   private readonly logger = new Logger(VerifyIdentityService.name);
   private readonly identityProvider: IdentityProvider;
 
-  constructor(private readonly identityProviderFactory: IdentityProviderFactory) {
+  constructor(
+    private readonly identityProviderFactory: IdentityProviderFactory,
+  ) {
     this.identityProvider = this.identityProviderFactory.createProvider(
       settings.identityVerify,
     );

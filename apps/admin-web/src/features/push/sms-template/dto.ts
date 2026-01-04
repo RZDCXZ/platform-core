@@ -1,6 +1,6 @@
-import type { SMSTemplate as BaseSMSTemplate } from '@haivivi/push-sdk-ts-fetch';
+import type { SMSTemplate as BaseSMSTemplate } from "@haivivi/push-sdk-ts-fetch";
 
-import type { SMSTemplate, SMSTemplateType } from './types';
+import type { SMSTemplate, SMSTemplateType } from "./types";
 
 export function toSMSTemplate(smsTemplate: BaseSMSTemplate): SMSTemplate {
   return {
@@ -21,8 +21,8 @@ export function toSMSTemplate(smsTemplate: BaseSMSTemplate): SMSTemplate {
   };
 }
 export const smsTemplateTypeUiList = [
-  { value: 'NOTIFICATION', text: '通知短信' },
-  { value: 'MARKETING', text: '营销短信' },
+  { value: "NOTIFICATION", text: "通知短信" },
+  { value: "MARKETING", text: "营销短信" },
 ];
 export const toSMSTemplateTypeText = (type: SMSTemplateType) =>
   smsTemplateTypeUiList.find((item) => item.value === type)?.text;

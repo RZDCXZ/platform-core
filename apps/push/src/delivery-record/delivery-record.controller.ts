@@ -155,7 +155,7 @@ export class DeliveryRecordController {
   @Delete(":deliveryRecordId")
   async delete(
     @Param("deliveryRecordId") deliveryRecordId: string,
-    @Req() req: Request
+    @Req() req: Request,
   ) {
     const dto = req.body as BaseDeleteDto;
     await this.deliveryRecordService.delete(deliveryRecordId, dto);

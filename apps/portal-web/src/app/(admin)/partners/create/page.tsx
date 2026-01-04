@@ -25,7 +25,7 @@ async function CreatePartnerPage() {
             label: "新建合作伙伴",
             active: true,
           },
-        ]
+        ],
       }}
     >
       <CreatePartnerProvider scopes={scopes}>

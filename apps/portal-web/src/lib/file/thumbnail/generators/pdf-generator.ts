@@ -4,7 +4,10 @@
 
 import * as pdfjsLib from "pdfjs-dist";
 
-import { PDFThumbnailOptions, ThumbnailResult } from "@/lib/file/thumbnail/types";
+import {
+  PDFThumbnailOptions,
+  ThumbnailResult,
+} from "@/lib/file/thumbnail/types";
 
 // 配置 PDF.js worker
 import "pdfjs-dist/build/pdf.worker.mjs";
@@ -18,13 +21,13 @@ import "pdfjs-dist/build/pdf.worker.mjs";
  */
 export async function generatePDFThumbnail(
   source: string | File,
-  options: PDFThumbnailOptions = {}
+  options: PDFThumbnailOptions = {},
 ): Promise<ThumbnailResult> {
   const {
     quality = 0.8,
     scale = 1.0,
     pageNumber = 1,
-    format = "png"
+    format = "png",
   } = options;
 
   try {
@@ -78,7 +81,8 @@ export async function generatePDFThumbnail(
       }
     }
   } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : "PDF缩略图生成失败";
+    const errorMessage =
+      error instanceof Error ? error.message : "PDF缩略图生成失败";
     return { url: null, error: errorMessage };
   }
 }

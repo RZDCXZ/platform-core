@@ -1,19 +1,19 @@
-import { FeedbackType, ListFeedbackRequest } from '@haivivi/pal-sdk-ts';
+import { FeedbackType, ListFeedbackRequest } from "@haivivi/pal-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { pal } from "src/services";
 
 /**
  * 反馈类别
  */
 export const feedbackTypeUiList = [
-  { value: FeedbackType.APP_WISH_LIST, text: 'APP心愿单' },
-  { value: FeedbackType.ABUSE_REPORT, text: '不当行为报告' },
+  { value: FeedbackType.APP_WISH_LIST, text: "APP心愿单" },
+  { value: FeedbackType.ABUSE_REPORT, text: "不当行为报告" },
 ];
 
 export const toFeedbackTypeText = (type: FeedbackType) => {
   const ui = feedbackTypeUiList.find((item) => item.value === type);
-  return ui?.text || '';
+  return ui?.text || "";
 };
 
 /**

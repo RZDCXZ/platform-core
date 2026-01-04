@@ -1,9 +1,10 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
-import { OrderBaseDoc, OrderStatus } from "@repo/shared-module/order/entities/order.entity";
 import {
-  IsNotEmpty, IsOptional, IsString,
-} from "class-validator";
+  OrderBaseDoc,
+  OrderStatus,
+} from "@repo/shared-module/order/entities/order.entity";
+import { IsNotEmpty, IsOptional, IsString } from "class-validator";
 import { Document } from "mongoose";
 
 import { helper } from "src/lib/mongoose-helper";

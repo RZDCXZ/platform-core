@@ -18,7 +18,7 @@ export function ApplicationMobile() {
           delay={0.05}
           fontSize={1}
           fromColor="black"
-         fontFamily="Noto Sans SC"
+          fontFamily="Noto Sans SC"
           lineHeight={40 / 30}
           unit="em"
           text={t`Haivivi APP`}
@@ -44,7 +44,7 @@ export function ApplicationMobile() {
       />
 
       <Link
-        className="hover:!bg-[#2CADE4] active:!bg-[#2CADE4] hover:!text-white active:!text-white !bg-black !text-white mt-[min(3.72vw,16px)] flex h-[min(13.95vw,60px)] min-w-[min(46.51vw,200px)] flex-nowrap items-center justify-center text-nowrap rounded-full px-[1em] text-[min(3.72vw,16px)] font-bold leading-[min(5.58vw,24px)]"
+        className="mt-[min(3.72vw,16px)] flex h-[min(13.95vw,60px)] min-w-[min(46.51vw,200px)] flex-nowrap items-center justify-center text-nowrap rounded-full !bg-black px-[1em] text-[min(3.72vw,16px)] font-bold leading-[min(5.58vw,24px)] !text-white hover:!bg-[#2CADE4] hover:!text-white active:!bg-[#2CADE4] active:!text-white"
         href={`/${lang}/application`}
       >
         {t`前往下载`}

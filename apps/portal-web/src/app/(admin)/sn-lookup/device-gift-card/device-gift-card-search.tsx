@@ -25,7 +25,9 @@ function DeviceGiftCardSearch() {
             await handleHistoricalSearchDeviceGiftCardCode(deviceGiftCardCode);
           } catch (error) {
             setIsError(true);
-            setErrorMessage(error instanceof Error ? error.message : "设备礼品卡code错误");
+            setErrorMessage(
+              error instanceof Error ? error.message : "设备礼品卡code错误",
+            );
           }
         }}
       >
@@ -44,7 +46,11 @@ function DeviceGiftCardSearch() {
             value={deviceGiftCardCode}
             prefix={<Search size={16} className="text-foreground" />}
           />
-          <Button className="rounded-lg text-xs" disabled={!deviceGiftCardCode} type="submit">
+          <Button
+            className="rounded-lg text-xs"
+            disabled={!deviceGiftCardCode}
+            type="submit"
+          >
             <Search size={16} />
             检索
           </Button>

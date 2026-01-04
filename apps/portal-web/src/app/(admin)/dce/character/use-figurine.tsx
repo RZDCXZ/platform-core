@@ -75,12 +75,13 @@ const useHook = () => {
     const figurine = figurines[rowIndex];
 
     const response = await callActionWithIntercept(
-      () => updateFigurineAction(figurine.id, {
-        ...(columnId && { [columnId]: value }),
-        ...data,
-        characterId: character?.id,
-      }),
-      { toast: toaster }
+      () =>
+        updateFigurineAction(figurine.id, {
+          ...(columnId && { [columnId]: value }),
+          ...data,
+          characterId: character?.id,
+        }),
+      { toast: toaster },
     );
 
     setIsLoading(false);

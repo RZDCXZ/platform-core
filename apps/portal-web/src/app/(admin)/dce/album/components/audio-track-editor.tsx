@@ -4,7 +4,10 @@ import { debounce } from "lodash";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { addAlbumTrackAction, removeAlbumTrackAction } from "@/app/(admin)/dce/album/action";
+import {
+  addAlbumTrackAction,
+  removeAlbumTrackAction,
+} from "@/app/(admin)/dce/album/action";
 import { BaseDialog } from "@/components/dialog/base-dialog";
 import { ControlledInput } from "@/components/forms/input/controlled-input";
 import { Spin } from "@/components/loading";
@@ -22,7 +25,7 @@ import { InlineAudioPlayer, pauseCurrentAudio } from "./inline-audio-player";
 
 // 空状态组件
 const EmptyState = () => (
-  <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
+  <div className="text-muted-foreground flex h-full items-center justify-center text-sm">
     暂无数据
   </div>
 );
@@ -116,10 +119,9 @@ export function AudioTrackEditor({
   useEffect(() => {
     if (open && albumId) {
       setLoading(true);
-      Promise.all([loadAlbumTracks(), loadAllTracks()])
-        .finally(() => {
-          setLoading(false);
-        });
+      Promise.all([loadAlbumTracks(), loadAllTracks()]).finally(() => {
+        setLoading(false);
+      });
     } else {
       // 关闭弹窗时清空数据
       setAlbumTracks([]);
@@ -334,8 +336,8 @@ export function AudioTrackEditor({
       <Spin spinning={loading}>
         <div className="flex h-[500px] gap-4">
           {/* 左侧：专辑内歌曲 */}
-          <Card className=" w-[320px] p-[4px_8px] gap-0 rounded-xs">
-            <div className="mb-2 flex items-center gap-2 h-10">
+          <Card className="rounded-xs w-[320px] gap-0 p-[4px_8px]">
+            <div className="mb-2 flex h-10 items-center gap-2">
               <Checkbox
                 checked={isAllAlbumTracksSelected}
                 onCheckedChange={handleSelectAllAlbumTracks}
@@ -352,7 +354,7 @@ export function AudioTrackEditor({
                   {albumTracks.map((track) => (
                     <div
                       key={track.id}
-                      className="flex items-center gap-4 py-2 border-b border-foreground/5 hover:bg-accent/50"
+                      className="border-foreground/5 hover:bg-accent/50 flex items-center gap-4 border-b py-2"
                     >
                       <Checkbox
                         checked={selectedAlbumTracks.has(track.id)}
@@ -391,8 +393,8 @@ export function AudioTrackEditor({
           </div>
 
           {/* 右侧：未入选歌曲 */}
-          <Card className=" w-[560px] p-[4px_8px] gap-0 rounded-xs">
-            <div className="mb-2 flex items-center gap-4 h-10">
+          <Card className="rounded-xs w-[560px] gap-0 p-[4px_8px]">
+            <div className="mb-2 flex h-10 items-center gap-4">
               <div className="flex items-center gap-2">
                 <Checkbox
                   checked={isAllTracksSelected}
@@ -409,7 +411,7 @@ export function AudioTrackEditor({
                   onChange={handleSearchChange}
                   suffix={
                     !searchKeyword ? (
-                      <Search className="h-4 w-4 text-muted-foreground" />
+                      <Search className="text-muted-foreground h-4 w-4" />
                     ) : undefined
                   }
                   allowClear
@@ -430,7 +432,7 @@ export function AudioTrackEditor({
                     return (
                       <div
                         key={track.id}
-                        className="grid grid-cols-[auto_50px_100px_1fr_90px] gap-4 items-center py-2 border-b border-foreground/5 hover:bg-accent/50"
+                        className="border-foreground/5 hover:bg-accent/50 grid grid-cols-[auto_50px_100px_1fr_90px] items-center gap-4 border-b py-2"
                       >
                         <Checkbox
                           checked={selectedAllTracks.has(track.id)}

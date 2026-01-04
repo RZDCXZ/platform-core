@@ -7,10 +7,7 @@ import { ApiProperty, IntersectionType, PickType } from "@nestjs/swagger";
 import { DeviceLogBaseDoc } from "@repo/shared-module/device-log/entities/device-log.entity";
 import { DeviceLogSource as PalAppConversationSource } from "@repo/shared-module/device-log/entities/enums";
 import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
-import {
-  IsEnum,
-  IsNotEmpty,
-} from "class-validator";
+import { IsEnum, IsNotEmpty } from "class-validator";
 
 import { MongoEntity } from "src/mongo";
 

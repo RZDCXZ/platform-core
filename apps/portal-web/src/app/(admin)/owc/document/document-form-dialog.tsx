@@ -24,10 +24,7 @@ export function DocumentFormDialog({
       name: defaultValue,
     },
     deps: [defaultValue], // 当 defaultValue 变化时自动重置
-    async onSubmit(
-      data: DocumentFormSchemaType,
-      { toast, close }
-    ) {
+    async onSubmit(data: DocumentFormSchemaType, { toast, close }) {
       const success = await onConfirm(data.name);
       if (success) {
         toast.success("创建文档成功");

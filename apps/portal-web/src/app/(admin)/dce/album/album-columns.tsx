@@ -56,47 +56,51 @@ export const useAlbumColumns = ({
   });
   const { confirm } = useConfirmDialog();
 
-  const handleUpdateAlbum = useCallback(async (
-    albumId: string,
-    columnId: string,
-    value: unknown,
-  ) => {
-    try {
-      const response = await updateAlbumAction(albumId, { [columnId]: value });
-      if (response.success) {
-        toaster.success("专辑更新成功");
-      } else {
-        toaster.error(response.message || "专辑更新失败");
-        router.refresh();
+  const handleUpdateAlbum = useCallback(
+    async (albumId: string, columnId: string, value: unknown) => {
+      try {
+        const response = await updateAlbumAction(albumId, {
+          [columnId]: value,
+        });
+        if (response.success) {
+          toaster.success("专辑更新成功");
+        } else {
+          toaster.error(response.message || "专辑更新失败");
+          router.refresh();
+        }
+      } catch {
+        toaster.error("更新失败，请重试");
       }
-    } catch {
-      toaster.error("更新失败，请重试");
-    }
-  }, [toaster, router]);
+    },
+    [toaster, router],
+  );
 
-  const handleDelete = useCallback(async (albumToDelete: Album) => {
-    try {
-      await confirm({
-        title: "确认删除",
-        description: (
-          <div>
-            您即将删除专辑 <b>{albumToDelete.title}</b>
-            。您确定要继续吗？
-          </div>
-        ),
-        onConfirm: async () => {
-          const response = await deleteAlbumAction(albumToDelete.id);
-          if (response.success) {
-            toaster.success("专辑删除成功");
-          } else {
-            toaster.error(response.message || "专辑删除失败");
-          }
-        },
-      });
-    } catch {
-      toaster.error("删除失败，请重试");
-    }
-  }, [confirm, toaster]);
+  const handleDelete = useCallback(
+    async (albumToDelete: Album) => {
+      try {
+        await confirm({
+          title: "确认删除",
+          description: (
+            <div>
+              您即将删除专辑 <b>{albumToDelete.title}</b>
+              。您确定要继续吗？
+            </div>
+          ),
+          onConfirm: async () => {
+            const response = await deleteAlbumAction(albumToDelete.id);
+            if (response.success) {
+              toaster.success("专辑删除成功");
+            } else {
+              toaster.error(response.message || "专辑删除失败");
+            }
+          },
+        });
+      } catch {
+        toaster.error("删除失败，请重试");
+      }
+    },
+    [confirm, toaster],
+  );
   const columns = useMemo(
     () => [
       columnHelper.accessor("title", {
@@ -130,7 +134,10 @@ export const useAlbumColumns = ({
         header: "封面",
         meta: { tabs: ["base-info"] },
         cell: ({ row }) => (
-          <MediaAssetPreview key={row.original.id} assets={row.original.albumAssets?.cover} />
+          <MediaAssetPreview
+            key={row.original.id}
+            assets={row.original.albumAssets?.cover}
+          />
         ),
       }),
       columnHelper.accessor("suitableAge", {
@@ -157,36 +164,38 @@ export const useAlbumColumns = ({
         ),
       }),
 
-      ...(canEdit ? [
-        columnHelper.accessor("albumAssets", {
-          id: "media-assets",
-          header: "多媒体资源",
-          meta: { tabs: ["base-info"] },
-          cell: ({ row, table }) => {
-            const mediaAssets: MediaAssetField[] = [
-              {
-                label: "封面",
-                id: "cover",
-                value: row.original.albumAssets?.cover || {},
-                presetLabelKeys: [PresetLabelKey.ALBUM_COVER],
-                dir: uploadPaths.album.mediaAssets.cover(row.original.id),
-              },
-            ];
+      ...(canEdit
+        ? [
+            columnHelper.accessor("albumAssets", {
+              id: "media-assets",
+              header: "多媒体资源",
+              meta: { tabs: ["base-info"] },
+              cell: ({ row, table }) => {
+                const mediaAssets: MediaAssetField[] = [
+                  {
+                    label: "封面",
+                    id: "cover",
+                    value: row.original.albumAssets?.cover || {},
+                    presetLabelKeys: [PresetLabelKey.ALBUM_COVER],
+                    dir: uploadPaths.album.mediaAssets.cover(row.original.id),
+                  },
+                ];
 
-            return (
-              <EditableCellMediaAsset
-                value={mediaAssets}
-                table={table}
-                canView={false}
-                title={`专辑"${row.original.title}"的多媒体资源`}
-                onUpdate={(data) => {
-                  handleUpdateAlbum(row.original.id, "albumAssets", data);
-                }}
-              />
-            );
-          },
-        }),
-      ] : []),
+                return (
+                  <EditableCellMediaAsset
+                    value={mediaAssets}
+                    table={table}
+                    canView={false}
+                    title={`专辑"${row.original.title}"的多媒体资源`}
+                    onUpdate={(data) => {
+                      handleUpdateAlbum(row.original.id, "albumAssets", data);
+                    }}
+                  />
+                );
+              },
+            }),
+          ]
+        : []),
       columnHelper.accessor("description", {
         id: "description",
         header: "专辑介绍",
@@ -217,24 +226,28 @@ export const useAlbumColumns = ({
           />
         ),
       }),
-      ...(canDelete ? [columnHelper.display({
-        id: "actions",
-        header: "操作",
-        meta: { fixed: "right", tabs: ["base-info"] },
-        cell: ({ row }) => {
-          const actions: TableAction<Album>[] = [
-            {
-              type: "button",
-              label: "删除",
-              icon: Trash2,
-              className: "text-error/70! hover:bg-error/5!",
-              permissions: [permissions.dce.delete],
-              handler: () => handleDelete(row.original),
-            },
-          ];
-          return <TableActions actions={actions} data={row.original} />;
-        },
-      }),] : []),
+      ...(canDelete
+        ? [
+            columnHelper.display({
+              id: "actions",
+              header: "操作",
+              meta: { fixed: "right", tabs: ["base-info"] },
+              cell: ({ row }) => {
+                const actions: TableAction<Album>[] = [
+                  {
+                    type: "button",
+                    label: "删除",
+                    icon: Trash2,
+                    className: "text-error/70! hover:bg-error/5!",
+                    permissions: [permissions.dce.delete],
+                    handler: () => handleDelete(row.original),
+                  },
+                ];
+                return <TableActions actions={actions} data={row.original} />;
+              },
+            }),
+          ]
+        : []),
       // 配置信息相关列
       columnHelper.accessor("shelfToScopes", {
         id: "shelfToScopes",
@@ -391,4 +404,3 @@ export const useAlbumColumns = ({
 
   return { columns, columnVisibility };
 };
-

@@ -1,6 +1,6 @@
 {
   "name": "@haivivi/platform-core",
-  "version": "1.63.0",
+  "version": "1.62.1",
   "description": "",
   "private": true,
   "author": "",
@@ -18,7 +18,7 @@
     "build:sdk": "turbo build --ui tui --concurrency=5 --filter=@haivivi/*-sdk-ts-fetch",
     "cache:clean": "node scripts/clean.mjs",
     "dev": "turbo dev --ui tui --concurrency=5",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\" --ignore-path .prettierignore",
     "gen:sdk": "turbo gen:sdk --ui tui --concurrency=5",
     "lint": "turbo lint --ui tui --concurrency=3",
     "mock": "tsx scripts/mock/index.ts",

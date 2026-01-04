@@ -33,7 +33,12 @@ import { VerifyIdentityService } from "./verify-identity.service";
     }),
   ],
   controllers: [UserController],
-  providers: [UserService, VerifyIdentityService, PhoneQuickAuthService, IdentityProviderFactory],
+  providers: [
+    UserService,
+    VerifyIdentityService,
+    PhoneQuickAuthService,
+    IdentityProviderFactory,
+  ],
   exports: [UserService, VerifyIdentityService, PhoneQuickAuthService],
 })
 export class UserModule implements NestModule {

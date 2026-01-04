@@ -15,7 +15,7 @@ function ForbiddenPage() {
 
   return (
     <div className="flex h-screen w-screen flex-col items-center justify-center">
-      { }
+      {}
       <Image alt="error" src={error403Image} />
       <Link href={routes.home.index.path}>
         <Button className="mt-5" color="primary">

@@ -1,10 +1,10 @@
-import type { Recipient as BaseRecipient } from '@haivivi/push-sdk-ts-fetch';
+import type { Recipient as BaseRecipient } from "@haivivi/push-sdk-ts-fetch";
 
-import { pushClient } from 'src/lib/sdk';
-import { IResponsePaginated } from 'src/types/actions';
+import { pushClient } from "src/lib/sdk";
+import { IResponsePaginated } from "src/types/actions";
 
-import { toRecipient } from './dto';
-import { CreateRecipientDto, ListRecipientQuery, Recipient, UpdateRecipientDto } from './types';
+import { toRecipient } from "./dto";
+import { CreateRecipientDto, ListRecipientQuery, Recipient, UpdateRecipientDto } from "./types";
 
 /**
  * 创建收件人
@@ -18,7 +18,7 @@ export async function createRecipient(dto: CreateRecipientDto): Promise<Recipien
     });
     return toRecipient(res.data);
   } catch (error) {
-    console.error('Failed to create recipient:', error);
+    console.error("Failed to create recipient:", error);
     throw error;
   }
 }
@@ -30,7 +30,7 @@ export async function createRecipient(dto: CreateRecipientDto): Promise<Recipien
 export async function listRecipients(query: ListRecipientQuery = {}): Promise<IResponsePaginated<Recipient>> {
   const { limit = 10, offset = 0, sort, ...filter } = query;
   const res = await pushClient.get<BaseRecipient[]>({
-    url: '/recipients',
+    url: "/recipients",
     query: {
       _limit: limit,
       _offset: offset,
@@ -38,7 +38,7 @@ export async function listRecipients(query: ListRecipientQuery = {}): Promise<IR
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   return {
     result: res.data.map(toRecipient),
     total: _total !== null ? Number(_total) : 0,
@@ -73,7 +73,7 @@ export async function deleteRecipient(id: string): Promise<void> {
     });
     console.log(`recipient with ID ${id} deleted successfully.`);
   } catch (error) {
-    console.error('Failed to delete recipient:', error);
+    console.error("Failed to delete recipient:", error);
     throw error;
   }
 }
@@ -91,7 +91,7 @@ export async function restoreRecipient(id: string): Promise<void> {
     });
     console.log(`recipient with ID ${id} restore successfully.`);
   } catch (error) {
-    console.error('Failed to delete recipient:', error);
+    console.error("Failed to delete recipient:", error);
     throw error;
   }
 }
@@ -112,18 +112,18 @@ export async function updateRecipient(id: string, dto: UpdateRecipientDto): Prom
     });
     return toRecipient(res.data);
   } catch (error) {
-    console.error('Failed to update recipient:', error);
+    console.error("Failed to update recipient:", error);
     throw error;
   }
 }
 export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   PROJECT_DELETED: {
-    projectId: 'project 不存在',
+    projectId: "project 不存在",
   },
   PROJECT_USER_ID_DUPLICATE: {
-    userId: '用户 ID 重复',
+    userId: "用户 ID 重复",
   },
   VALIDATE_FAILED: {
-    userId: '用户 ID 无效',
+    userId: "用户 ID 无效",
   },
 };

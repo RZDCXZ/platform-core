@@ -7,7 +7,11 @@ import { BaseDialog } from "@/components/dialog";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 
-import { BatchExecutorStatus, useBatchExecutor, type BatchExecutorOptions } from "./use-batch-executor";
+import {
+  BatchExecutorStatus,
+  useBatchExecutor,
+  type BatchExecutorOptions,
+} from "./use-batch-executor";
 
 export interface BatchProgressProps<T, R> extends BatchExecutorOptions<T, R> {
   open: boolean;
@@ -45,7 +49,7 @@ export function BatchProgress<T, R>({
 
   const { results, status, completed, total } = executor;
   const processing = status === BatchExecutorStatus.RUNNING;
-  const success = results.filter(result => !result.error).length;
+  const success = results.filter((result) => !result.error).length;
   const progressPercent = total > 0 ? (completed / total) * 100 : 0;
 
   // 当对话框打开时自动开始执行
@@ -109,22 +113,19 @@ export function BatchProgress<T, R>({
       title={title}
       footer={footer}
     >
-        <Progress
-          value={progressPercent}
-          className="w-full mb-2"
-        />
+      <Progress value={progressPercent} className="mb-2 w-full" />
 
-        <div className="text-muted-foreground text-sm">
-          {showSuccessCount ? (
-            <span>
-              操作{processing ? "中" : "完成"}：{success}/{total}
-            </span>
-          ) : (
-            <span>
-              进度：{completed}/{total}
-            </span>
-          )}
-        </div>
+      <div className="text-muted-foreground text-sm">
+        {showSuccessCount ? (
+          <span>
+            操作{processing ? "中" : "完成"}：{success}/{total}
+          </span>
+        ) : (
+          <span>
+            进度：{completed}/{total}
+          </span>
+        )}
+      </div>
     </BaseDialog>
   );
 }

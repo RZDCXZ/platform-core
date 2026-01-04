@@ -1,7 +1,7 @@
-import React, { type JSX } from 'react';
+import React, { type JSX } from "react";
 
-import { toFixed } from 'src/lib/lang/number';
-import { ymd, ymdhms } from 'src/lib/lang/time';
+import { toFixed } from "src/lib/lang/number";
+import { ymd, ymdhms } from "src/lib/lang/time";
 
 export interface FormatProps<T = any> {
   value: T | undefined;
@@ -14,16 +14,16 @@ export interface FormatProps<T = any> {
   children?: (result: string) => JSX.Element;
 }
 
-const isDefAndNotNull = (v: any) => typeof v !== 'undefined' && v !== null;
+const isDefAndNotNull = (v: any) => typeof v !== "undefined" && v !== null;
 
 export function Format<T>({
   value,
   isValid = isDefAndNotNull,
   defaultValue,
   formatter = String,
-  fallback = '--',
-  suffix = '',
-  prefix = '',
+  fallback = "--",
+  suffix = "",
+  prefix = "",
   children,
 }: FormatProps<NonNullable<T>>) {
   if (!isValid(value)) {

@@ -33,8 +33,15 @@ import { Character, CharacterDocument } from "./entities/character.entity";
 const changeDto = (
   obj: CreateCharacterDto | UpdateCharacterDto | ListCharacterQuery,
 ) => {
-  const { tunedLLMId, tunedLLMBackupId, voiceId, tagIds, labelIds, voiceBackupId, ...rest } =
-    obj;
+  const {
+    tunedLLMId,
+    tunedLLMBackupId,
+    voiceId,
+    tagIds,
+    labelIds,
+    voiceBackupId,
+    ...rest
+  } = obj;
   return {
     ...rest,
     ...(tunedLLMId && { tunedLLM: tunedLLMId }),

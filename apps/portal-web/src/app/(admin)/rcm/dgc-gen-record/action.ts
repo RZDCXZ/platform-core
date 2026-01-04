@@ -3,7 +3,10 @@
 import { revalidatePath } from "next/cache";
 
 import { createDgcGenRecordErrCodes } from "@/constants";
-import { createDgcGenRecord, CreateDgcGenRecordDto } from "@/features/dgc-gen-record";
+import {
+  createDgcGenRecord,
+  CreateDgcGenRecordDto,
+} from "@/features/dgc-gen-record";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
@@ -17,6 +20,6 @@ export const createDgcGenRecordAction = makeAction(
     permission: {
       requiredPermissions: [permissions.rcm.dgcGenRecord.create],
     },
-    customErrorCodes: createDgcGenRecordErrCodes
+    customErrorCodes: createDgcGenRecordErrCodes,
   },
 );

@@ -35,10 +35,7 @@ interface SearchListOption<T extends FieldValues> {
     pageIndex: number,
     pageSize: number,
   ) => void | Promise<void>;
-  onSortChange?: (
-    data: T,
-    sortingState: SortingState,
-  ) => void | Promise<void>;
+  onSortChange?: (data: T, sortingState: SortingState) => void | Promise<void>;
 }
 
 interface SearchListReturn<T extends FieldValues> {

@@ -1,6 +1,6 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
+import { fakerZH_CN as faker } from "@faker-js/faker";
 
-import { listPartners } from 'src/features/partner';
+import { listPartners } from "src/features/partner";
 import {
   createResourcePolicy,
   CreateResourcePolicyDto,
@@ -8,8 +8,8 @@ import {
   ResourcePolicyScopeLevel,
   toResourcePolicyResourceTypeText,
   toResourcePolicyScopeLevelText,
-} from 'src/features/resource-policy';
-import { pal, pms } from 'src/services';
+} from "src/features/resource-policy";
+import { pal, pms } from "src/services";
 
 export const cookResourcePolicy = async (count: number = 30) => {
   const characters = (await pal.listCharacters({ _limit: 100 })).data;
@@ -30,30 +30,30 @@ export const cookResourcePolicy = async (count: number = 30) => {
 
     let resource: string | undefined;
     const resourceType: ResourcePolicyResourceType = faker.helpers.arrayElement([
-      'DEVICE_SERIES',
-      'PRODUCT',
-      'RESELLER',
-      'CHARACTER',
-      'DEVICE_SELLER',
-      'DEVICE_MFR',
+      "DEVICE_SERIES",
+      "PRODUCT",
+      "RESELLER",
+      "CHARACTER",
+      "DEVICE_SELLER",
+      "DEVICE_MFR",
     ]);
-    if (resourceType === 'CHARACTER') {
+    if (resourceType === "CHARACTER") {
       resource = faker.helpers.arrayElement(characters).id;
-    } else if (resourceType === 'DEVICE_SERIES') {
+    } else if (resourceType === "DEVICE_SERIES") {
       resource = faker.helpers.arrayElement(deviceSeries).id;
-    } else if (resourceType === 'PRODUCT') {
+    } else if (resourceType === "PRODUCT") {
       resource = faker.helpers.arrayElement(products).id;
-    } else if (resourceType === 'RESELLER') {
+    } else if (resourceType === "RESELLER") {
       resource = faker.helpers.arrayElement(resellers).id;
-    } else if (resourceType === 'DEVICE_SELLER') {
+    } else if (resourceType === "DEVICE_SELLER") {
       resource = faker.helpers.arrayElement(deviceSellers).id;
-    } else if (resourceType === 'DEVICE_MFR') {
+    } else if (resourceType === "DEVICE_MFR") {
       resource = faker.helpers.arrayElement(deviceMfrs).id;
     }
 
     let scope: string | undefined;
-    const scopeLevel: ResourcePolicyScopeLevel = faker.helpers.arrayElement(['PARTNER']);
-    if (scopeLevel === 'PARTNER') {
+    const scopeLevel: ResourcePolicyScopeLevel = faker.helpers.arrayElement(["PARTNER"]);
+    if (scopeLevel === "PARTNER") {
       scope = faker.helpers.arrayElement(partners).id;
     }
 
@@ -89,7 +89,7 @@ export const cookResourcePolicy = async (count: number = 30) => {
         });
       } catch (error) {
         // Ignore duplicate errors, log others
-        if (error instanceof Error && !error.message.includes('duplicate')) {
+        if (error instanceof Error && !error.message.includes("duplicate")) {
           console.error(`Failed to create resource policy: ${error.message}`);
         }
       }

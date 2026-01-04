@@ -64,7 +64,11 @@ export const useAccessPolicyColumns = () => {
         "--";
       await confirm({
         title: "确认同步",
-        description: <div>您即将同步访问策略 <b>{displayName}</b>。您确定要继续吗？</div>,
+        description: (
+          <div>
+            您即将同步访问策略 <b>{displayName}</b>。您确定要继续吗？
+          </div>
+        ),
         onConfirm: async () => {
           const res = await syncAccessPolicyAction(accessPolicy.id);
           if (res?.success) {

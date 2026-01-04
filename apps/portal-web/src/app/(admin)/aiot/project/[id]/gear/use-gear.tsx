@@ -62,4 +62,3 @@ const useHook = ({
 
 const [useGear, GearProvider] = createHookedContext(useHook);
 export { GearProvider, useGear };
-

@@ -14,7 +14,6 @@ const createHookedContext = <T, E>(fn: (props: E) => T) => {
     ...other
   }: { children: ReactNode } & E) {
     return (
-
       <Context.Provider value={fn(other as E)}>{children}</Context.Provider>
     );
   }

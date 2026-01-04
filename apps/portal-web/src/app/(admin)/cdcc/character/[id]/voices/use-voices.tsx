@@ -41,9 +41,9 @@ const useHook = ({
   const [sortList, setSortList] =
     useState<AccessPolicyListResult[]>(accessPolicies);
 
-  const [voiceDetail, setVoiceDetail] = useState<
-    VoiceWithAccessPolicy | null
-  >(null);
+  const [voiceDetail, setVoiceDetail] = useState<VoiceWithAccessPolicy | null>(
+    null,
+  );
   const [showDetailDialog, setShowDetailDialog] = useState(false);
   useEffect(() => {
     setSortList(accessPolicies);

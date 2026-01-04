@@ -27,7 +27,11 @@ export class UserDeviceService {
     const bundleIdKey = dotToCamel(createDto.appBundleId);
     const userDeviceConfig = get(settings.userDevice, bundleIdKey, "");
     if (!userDeviceConfig) {
-      console.error(`Unknown app bundle id: ${createDto.appBundleId}`, bundleIdKey, userDeviceConfig);
+      console.error(
+        `Unknown app bundle id: ${createDto.appBundleId}`,
+        bundleIdKey,
+        userDeviceConfig,
+      );
       throw new BadRequestException({
         code: errCodes.UNKNOWN_APP_BUNDLE_ID,
         message: "Unknown app bundle id.",
@@ -112,7 +116,7 @@ export class UserDeviceService {
         projectId: project.data.id,
         providerId: provider.data.id,
         _limit: 1,
-        _count: false
+        _count: false,
       },
     } as ListDevicesData);
 

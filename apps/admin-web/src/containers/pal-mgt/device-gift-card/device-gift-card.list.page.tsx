@@ -1,18 +1,18 @@
-import { ListDeviceGiftCardsRequest } from '@haivivi/pal-sdk-ts';
-import { MenuProps } from 'antd';
-import dayjs from 'dayjs';
-import { useNavigate } from 'react-router-dom';
+import { ListDeviceGiftCardsRequest } from "@haivivi/pal-sdk-ts";
+import { MenuProps } from "antd";
+import dayjs from "dayjs";
+import { useNavigate } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { useDeviceGiftCardsList } from 'src/features/device-gift-card';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
-import { pal } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { useDeviceGiftCardsList } from "src/features/device-gift-card";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
+import { pal } from "src/services";
 
-import { deviceGiftCardColumns } from './device-gift-card.column';
-import { deviceGiftCardSearchItems } from './device-gift-card.search';
+import { deviceGiftCardColumns } from "./device-gift-card.column";
+import { deviceGiftCardSearchItems } from "./device-gift-card.search";
 
 type SearchValues = ListDeviceGiftCardsRequest;
 
@@ -53,7 +53,7 @@ const DeviceGiftCardsListPage: React.FC = () => {
   const [listDeviceGiftCardsState, listDeviceGiftCards] = useDeviceGiftCardsList(toQuery(search));
   const { _limit: limit = 10, _offset: offset = 0 } = listDeviceGiftCardsState.request || {};
   const [{ exportVisible }, dispatch] = useSlice(reducers, initState);
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -62,14 +62,14 @@ const DeviceGiftCardsListPage: React.FC = () => {
   };
   const handleRefresh = () => listDeviceGiftCards(listDeviceGiftCardsState.request);
 
-  const newItems: MenuProps['items'] = [
+  const newItems: MenuProps["items"] = [
     {
-      key: '1',
+      key: "1",
       label: (
         <a
           rel="noopener noreferrer"
           onClick={() => {
-            nav('/pal/gtm/device-gift-cards/new');
+            nav("/pal/gtm/device-gift-cards/new");
           }}
         >
           单条创建
@@ -77,12 +77,12 @@ const DeviceGiftCardsListPage: React.FC = () => {
       ),
     },
     {
-      key: '2',
+      key: "2",
       label: (
         <a
           rel="noopener noreferrer"
           onClick={() => {
-            nav('/pal/gtm/dgc-gen-records/new');
+            nav("/pal/gtm/dgc-gen-records/new");
           }}
         >
           批量创建
@@ -110,7 +110,7 @@ const DeviceGiftCardsListPage: React.FC = () => {
         onRefresh={handleRefresh}
         onChange={handleSearch}
         onExport={dispatch.openExport}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         pagination={{
           total: listDeviceGiftCardsState.total,
           current: offset / limit + 1,
@@ -122,7 +122,7 @@ const DeviceGiftCardsListPage: React.FC = () => {
           api={pal.listDeviceGiftCards}
           args={listDeviceGiftCardsState.request}
           columns={columns}
-          filename={`BubblePal设备礼品卡-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePal设备礼品卡-${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal设备礼品卡列表导出"
           total={listDeviceGiftCardsState.total}

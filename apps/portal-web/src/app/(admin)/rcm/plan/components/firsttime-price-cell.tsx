@@ -39,7 +39,7 @@ export function FirsttimePriceCell({
   };
 
   // 显示的值：开关打开时，有值显示 firsttimePrice，没有值显示 discountPrice
-  const displayValue = enabled ? (valueProp ?? discountPrice) : "";
+  const displayValue = enabled ? valueProp ?? discountPrice : "";
 
   return (
     <div className="flex items-center gap-2 pl-3">
@@ -49,7 +49,7 @@ export function FirsttimePriceCell({
         disabled={!canDisable}
       />
       {enabled && (
-        <div className="flex-1 min-w-0">
+        <div className="min-w-0 flex-1">
           <EditableCellInput
             columnId="firsttimePrice"
             rowIndex={rowIndex}
@@ -61,7 +61,6 @@ export function FirsttimePriceCell({
             editorProps={{
               classNames: {
                 input: "field-sizing-content",
-
               },
             }}
           />
@@ -70,4 +69,3 @@ export function FirsttimePriceCell({
     </div>
   );
 }
-

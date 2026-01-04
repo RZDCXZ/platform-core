@@ -1,14 +1,14 @@
-import { Button, Form, Input, message, Space, Spin } from 'antd';
-import { useForm } from 'antd/es/form/Form';
-import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import { styled } from 'styled-components';
+import { Button, Form, Input, message, Space, Spin } from "antd";
+import { useForm } from "antd/es/form/Form";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { styled } from "styled-components";
 
 import {
   DigitalContentDraft,
   getDigitalContentDraft,
   updateDigitalContentDraft,
-} from 'src/features/digital-content-draft';
+} from "src/features/digital-content-draft";
 
 export default function EditAnnotation() {
   const navigate = useNavigate();
@@ -30,13 +30,13 @@ export default function EditAnnotation() {
 
   const handleFinished = async (value) => {
     await updateDigitalContentDraft(id, value);
-    message.success('修改备注成功');
+    message.success("修改备注成功");
     navigate(`/portal/digital-content-draft/${id}`, { replace: true });
   };
   const [form] = useForm();
 
   const initialValue = {
-    annotation: data?.annotation ?? '',
+    annotation: data?.annotation ?? "",
   };
 
   if (loading || !data) return <Spin />;

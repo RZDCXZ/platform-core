@@ -38,4 +38,4 @@ export interface CreateFigurineCardGenRecordDto {
   figurineId: string;
   quantity: number;
   description?: string;
-};
+}

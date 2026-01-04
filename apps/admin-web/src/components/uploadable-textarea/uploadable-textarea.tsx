@@ -1,7 +1,7 @@
-import { UploadOutlined } from '@ant-design/icons';
-import { Button, Input, message, Upload } from 'antd';
-import React, { useEffect, useMemo, useState } from 'react';
-import * as XLSX from 'xlsx';
+import { UploadOutlined } from "@ant-design/icons";
+import { Button, Input, message, Upload } from "antd";
+import React, { useEffect, useMemo, useState } from "react";
+import * as XLSX from "xlsx";
 
 interface DrawerContentProps {
   label: string;
@@ -13,11 +13,11 @@ interface DrawerContentProps {
 
 export const UploadableTextarea: React.FC<DrawerContentProps> = ({ label, value, onChange, validate, onError }) => {
   // State variable to manage content
-  const [content, setContent] = useState<string>(Array.isArray(value) ? value.join('\n') : value || '');
+  const [content, setContent] = useState<string>(Array.isArray(value) ? value.join("\n") : value || "");
 
   // Update content when value prop changes
   useEffect(() => {
-    setContent(Array.isArray(value) ? value.join('\n') : value || '');
+    setContent(Array.isArray(value) ? value.join("\n") : value || "");
   }, [value]);
 
   const [validContent, invalidContent] = useMemo(() => {
@@ -26,8 +26,8 @@ export const UploadableTextarea: React.FC<DrawerContentProps> = ({ label, value,
     }
 
     return content
-      .split('\n')
-      .filter((item) => item.trim() !== '') // 过滤掉空白行
+      .split("\n")
+      .filter((item) => item.trim() !== "") // 过滤掉空白行
       .reduce(
         (acc, item) => {
           if (validate && !validate(item)) {
@@ -58,7 +58,7 @@ export const UploadableTextarea: React.FC<DrawerContentProps> = ({ label, value,
   };
 
   const readXlsx = (fileData: Uint8Array): string[] => {
-    const workbook = XLSX.read(fileData, { type: 'array' });
+    const workbook = XLSX.read(fileData, { type: "array" });
     const sheetName = workbook.SheetNames[0];
     const worksheet = workbook.Sheets[sheetName];
     const data = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
@@ -70,7 +70,7 @@ export const UploadableTextarea: React.FC<DrawerContentProps> = ({ label, value,
   const customRequest = async (options: any) => {
     const { file } = options;
     if (file.size === 0) {
-      message.error('上传的文件为空');
+      message.error("上传的文件为空");
       return;
     }
     const fileData = await readFile(file);
@@ -78,9 +78,9 @@ export const UploadableTextarea: React.FC<DrawerContentProps> = ({ label, value,
 
     // Merge with existing content and remove duplicates
     setContent((prevContent) => {
-      const existingValue = prevContent ? prevContent.split('\n').filter((line) => line.trim() !== '') : [];
+      const existingValue = prevContent ? prevContent.split("\n").filter((line) => line.trim() !== "") : [];
       const newValueArray = Array.from(new Set([...existingValue, ...rows]));
-      const newContent = newValueArray.join('\n');
+      const newContent = newValueArray.join("\n");
 
       // Call onChange with the new merged array
       onChange?.(newValueArray);
@@ -92,7 +92,7 @@ export const UploadableTextarea: React.FC<DrawerContentProps> = ({ label, value,
   // When the user modifies the textarea, update the state and call onChange
   const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const newContent = e.target.value;
-    const newValue = Array.from(new Set(newContent.split('\n').filter((line) => line.trim() !== '')));
+    const newValue = Array.from(new Set(newContent.split("\n").filter((line) => line.trim() !== "")));
     setContent(newContent);
     onChange?.(newValue);
   };
@@ -109,9 +109,9 @@ export const UploadableTextarea: React.FC<DrawerContentProps> = ({ label, value,
       />
       {invalidContent.length > 0 && (
         <div style={{ marginTop: 10 }}>
-          <span style={{ color: 'red', fontSize: '12px' }}>{label}格式错误,请检查后重新输入 :</span>
+          <span style={{ color: "red", fontSize: "12px" }}>{label}格式错误,请检查后重新输入 :</span>
           {invalidContent.map((item, index) => (
-            <p style={{ color: 'red', fontSize: '12px', margin: '5px 0' }} key={index}>
+            <p style={{ color: "red", fontSize: "12px", margin: "5px 0" }} key={index}>
               {item}
             </p>
           ))}
@@ -123,7 +123,7 @@ export const UploadableTextarea: React.FC<DrawerContentProps> = ({ label, value,
             <UploadOutlined />
             上传文件
           </Button>
-          <span style={{ fontSize: '12px', color: '#ababab' }}>支持excel文件,每行一个{label}</span>
+          <span style={{ fontSize: "12px", color: "#ababab" }}>支持excel文件,每行一个{label}</span>
         </Upload>
       </div>
     </>

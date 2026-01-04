@@ -19,7 +19,7 @@ export function BubblePalToolbar() {
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
     wwwEndpoint,
-    canEdit
+    canEdit,
   } = useBubblePal();
   const toast = useToast();
 

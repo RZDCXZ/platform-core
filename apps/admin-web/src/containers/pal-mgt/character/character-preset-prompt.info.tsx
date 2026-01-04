@@ -1,14 +1,14 @@
-import { Card, Descriptions, Image, message, Spin } from 'antd';
-import { useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { Card, Descriptions, Image, message, Spin } from "antd";
+import { useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import defaultPicture from 'src/assets/no-image.png';
-import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { InfoDescriptions } from 'src/components/info-descriptions';
-import { useCharacterPresetPrompt } from 'src/features/character';
-import { ymdhms } from 'src/lib/lang/time';
-import { pal } from 'src/services';
+import defaultPicture from "src/assets/no-image.png";
+import DetailLayout, { DeleteOperator, OperatorProps } from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { InfoDescriptions } from "src/components/info-descriptions";
+import { useCharacterPresetPrompt } from "src/features/character";
+import { ymdhms } from "src/lib/lang/time";
+import { pal } from "src/services";
 
 const CharacterPresetPromptInfo: React.FC = () => {
   const { id } = useParams();
@@ -26,15 +26,15 @@ const CharacterPresetPromptInfo: React.FC = () => {
 
   const handleDelete = (id: string) => {
     pal.deletePresetPrompt({ presetPromptId: id }).then(() => {
-      message.success('删除成功');
-      navigate('/pal/setting/characters/hints');
+      message.success("删除成功");
+      navigate("/pal/setting/characters/hints");
     });
   };
 
   const operators: OperatorProps[] = [
     {
       url: `/pal/setting/characters/hints/edit/${id}`,
-      label: '编辑',
+      label: "编辑",
     },
     {
       customOp: <DeleteOperator func={() => handleDelete(id)} />,
@@ -58,12 +58,12 @@ const CharacterPresetPromptInfo: React.FC = () => {
 
       <Card title="基本信息">
         <InfoDescriptions column={2}>
-          <Descriptions.Item label="提示词 ID">{prompt?.id || '--'}</Descriptions.Item>
+          <Descriptions.Item label="提示词 ID">{prompt?.id || "--"}</Descriptions.Item>
 
-          <Descriptions.Item label="提示词标题">{prompt?.title || '--'}</Descriptions.Item>
+          <Descriptions.Item label="提示词标题">{prompt?.title || "--"}</Descriptions.Item>
 
           <Descriptions.Item label="提示词内容" className="multi-line-text">
-            {prompt?.prompt || '--'}
+            {prompt?.prompt || "--"}
           </Descriptions.Item>
 
           <Descriptions.Item label="图标">

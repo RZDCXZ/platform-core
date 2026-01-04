@@ -1,14 +1,14 @@
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Button, Form, Input, InputNumber, message, Space, Spin } from 'antd';
-import { useMemo } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { Button, Form, Input, InputNumber, message, Space, Spin } from "antd";
+import { useMemo } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { CommonUploader } from 'src/components/uploader';
-import { useCharacterPresetPrompt } from 'src/features/character';
-import { useApi } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { CommonUploader } from "src/components/uploader";
+import { useCharacterPresetPrompt } from "src/features/character";
+import { useApi } from "src/lib/react-api";
+import { pal } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -33,7 +33,7 @@ const CharacterPresetPromptEditorPage = () => {
   const localtion = useLocation();
   const navigate = useNavigate();
   const params = useParams();
-  const isEdit = !localtion.pathname.endsWith('new');
+  const isEdit = !localtion.pathname.endsWith("new");
   const [form] = Form.useForm();
 
   const [{ result: characterPresetPrompt, fetched, error }] = useCharacterPresetPrompt(params.id);
@@ -42,7 +42,7 @@ const CharacterPresetPromptEditorPage = () => {
     if (isEdit && params.id) {
       return `/pal/setting/characters/hints/${params.id}`;
     } else {
-      return '/pal/setting/characters/hints';
+      return "/pal/setting/characters/hints";
     }
   }, [isEdit, params.id]);
 
@@ -68,7 +68,7 @@ const CharacterPresetPromptEditorPage = () => {
           },
         });
       } else {
-        const icon = prompt.icon === undefined ? '' : prompt.icon;
+        const icon = prompt.icon === undefined ? "" : prompt.icon;
         await updatePrompt({
           presetPromptId: params.id,
           body: {
@@ -84,8 +84,8 @@ const CharacterPresetPromptEditorPage = () => {
     }
   };
 
-  const [updateState, updatePrompt] = useApi(pal.updatePresetPrompt, { onSuccess: onSuccess('更新成功'), onFailure });
-  const [createState, createPrompt] = useApi(pal.createPresetPrompt, { onSuccess: onSuccess('创建成功'), onFailure });
+  const [updateState, updatePrompt] = useApi(pal.updatePresetPrompt, { onSuccess: onSuccess("更新成功"), onFailure });
+  const [createState, createPrompt] = useApi(pal.createPresetPrompt, { onSuccess: onSuccess("创建成功"), onFailure });
 
   if (isEdit) {
     // 请求未结束
@@ -106,7 +106,7 @@ const CharacterPresetPromptEditorPage = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑预设提示词' : '创建预设提示词'}</div>
+        <div className="title">{isEdit ? "编辑预设提示词" : "创建预设提示词"}</div>
       </Header>
 
       <div style={{ marginTop: 12 }} />
@@ -122,17 +122,15 @@ const CharacterPresetPromptEditorPage = () => {
           disabled={loading}
           onFinish={handleSubmit}
         >
-          <Form.Item label="提示词标题" name="title" rules={[{ required: true, message: '请填写提示词标题' }]}>
+          <Form.Item label="提示词标题" name="title" rules={[{ required: true, message: "请填写提示词标题" }]}>
             <Input placeholder="请填写提示词标题" />
           </Form.Item>
-          <Form.Item label="提示词内容" name="prompt" rules={[{ required: true, message: '请填写提示词内容' }]}>
+          <Form.Item label="提示词内容" name="prompt" rules={[{ required: true, message: "请填写提示词内容" }]}>
             <Input.TextArea rows={12} placeholder="请填写提示词内容" />
           </Form.Item>
           <Form.Item label="图标" name="icon">
             <CommonUploader
-              dir={uploadPaths.presetPrompt.icon(
-                isEdit ? characterPresetPrompt?.id : undefined
-              )}
+              dir={uploadPaths.presetPrompt.icon(isEdit ? characterPresetPrompt?.id : undefined)}
               maxFiles={1}
             />
           </Form.Item>

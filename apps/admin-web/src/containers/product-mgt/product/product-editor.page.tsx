@@ -1,15 +1,15 @@
-import { CreateProductDto } from '@haivivi/pms-sdk-ts';
+import { CreateProductDto } from "@haivivi/pms-sdk-ts";
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Button, ColorPicker, Form, Input, InputNumber, message, Space, Spin } from 'antd';
-import { Color } from 'antd/es/color-picker';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { Button, ColorPicker, Form, Input, InputNumber, message, Space, Spin } from "antd";
+import { Color } from "antd/es/color-picker";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { CommonUploader, MediaAssetsUploader } from 'src/components/uploader';
-import { productApiErrorMap, ProductCapatibilitySelect, useProduct } from 'src/features/product';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, passPalApiErrors, pms } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { CommonUploader, MediaAssetsUploader } from "src/components/uploader";
+import { productApiErrorMap, ProductCapatibilitySelect, useProduct } from "src/features/product";
+import { useApi } from "src/lib/react-api";
+import { ApiError, passPalApiErrors, pms } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -35,17 +35,17 @@ const ProductEditorPage = () => {
   const location = useLocation();
   const params = useParams();
 
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
 
   const [{ result: product, fetched, error }] = useProduct(params.id);
 
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
 
     if (isEdit) {
       navigate(`/product-mgt/products/info/${params.id}`, { replace: true });
     } else {
-      navigate('/product-mgt/products', { replace: true });
+      navigate("/product-mgt/products", { replace: true });
     }
   };
   const onFailure = (err: ApiError) => {
@@ -89,7 +89,7 @@ const ProductEditorPage = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑产品' : '新建产品'}</div>
+        <div className="title">{isEdit ? "编辑产品" : "新建产品"}</div>
       </Header>
       <Body>
         <Form
@@ -101,7 +101,7 @@ const ProductEditorPage = () => {
           onFinish={handleFinished}
           initialValues={initialValue}
         >
-          <Form.Item label="产品名" name="name" rules={[{ required: true, message: '请填写产品名' }]}>
+          <Form.Item label="产品名" name="name" rules={[{ required: true, message: "请填写产品名" }]}>
             <Input placeholder="请填写产品名" />
           </Form.Item>
 
@@ -109,7 +109,7 @@ const ProductEditorPage = () => {
             <Input placeholder="请填写SPU" />
           </Form.Item>
 
-          <Form.Item label="SKU" name="sku" rules={[{ required: true, message: '请填写SKU' }]}>
+          <Form.Item label="SKU" name="sku" rules={[{ required: true, message: "请填写SKU" }]}>
             <Input placeholder="请填写SKU" />
           </Form.Item>
 
@@ -130,7 +130,7 @@ const ProductEditorPage = () => {
           </Form.Item>
           <Form.Item label="主题颜色" name="themeCssColor">
             <ColorPicker
-              onChange={(color: Color) => form.setFieldValue('themeCssColor', color.toHexString())}
+              onChange={(color: Color) => form.setFieldValue("themeCssColor", color.toHexString())}
               showText
             />
           </Form.Item>
@@ -140,23 +140,46 @@ const ProductEditorPage = () => {
           <Form.Item
             label="保修天数"
             name="guaranteeDays"
-            rules={[
-              { type: 'integer', min: 1, message: '请输入正整数' }
-            ]}
+            rules={[{ type: "integer", min: 1, message: "请输入正整数" }]}
           >
-            <InputNumber
-              type="number"
-              placeholder="请填写保修天数，如：365"
-              style={{ width: '100%' }}
-              min={1}
-            />
+            <InputNumber type="number" placeholder="请填写保修天数，如：365" style={{ width: "100%" }} min={1} />
           </Form.Item>
-          <MediaAssetsUploader dir={uploadPaths.product.mediaAsset.focusIcon(params.id)} label="聚焦图标" fieldName={['media', 'focusIcon']} form={form} />
-          <MediaAssetsUploader dir={uploadPaths.product.mediaAsset.icon(params.id)} label="图标" fieldName={['media', 'icon']} form={form} />
-          <MediaAssetsUploader dir={uploadPaths.product.mediaAsset.greyIcon(params.id)} label="灰色图标" fieldName={['media', 'greyIcon']} form={form} />
-          <MediaAssetsUploader dir={uploadPaths.product.mediaAsset.portrait(params.id)} label="正面" fieldName={['media', 'portrait']} form={form} />
-          <MediaAssetsUploader dir={uploadPaths.product.mediaAsset.portraitAlt(params.id)} label="45°角" fieldName={['media', 'portraitAlt']} form={form} />
-          <MediaAssetsUploader dir={uploadPaths.product.mediaAsset.pairing(params.id)} label="配对" fieldName={['media', 'pairing']} form={form} />
+          <MediaAssetsUploader
+            dir={uploadPaths.product.mediaAsset.focusIcon(params.id)}
+            label="聚焦图标"
+            fieldName={["media", "focusIcon"]}
+            form={form}
+          />
+          <MediaAssetsUploader
+            dir={uploadPaths.product.mediaAsset.icon(params.id)}
+            label="图标"
+            fieldName={["media", "icon"]}
+            form={form}
+          />
+          <MediaAssetsUploader
+            dir={uploadPaths.product.mediaAsset.greyIcon(params.id)}
+            label="灰色图标"
+            fieldName={["media", "greyIcon"]}
+            form={form}
+          />
+          <MediaAssetsUploader
+            dir={uploadPaths.product.mediaAsset.portrait(params.id)}
+            label="正面"
+            fieldName={["media", "portrait"]}
+            form={form}
+          />
+          <MediaAssetsUploader
+            dir={uploadPaths.product.mediaAsset.portraitAlt(params.id)}
+            label="45°角"
+            fieldName={["media", "portraitAlt"]}
+            form={form}
+          />
+          <MediaAssetsUploader
+            dir={uploadPaths.product.mediaAsset.pairing(params.id)}
+            label="配对"
+            fieldName={["media", "pairing"]}
+            form={form}
+          />
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>
               <Button type="primary" htmlType="submit" loading={loading}>
@@ -171,7 +194,7 @@ const ProductEditorPage = () => {
                   if (isEdit) {
                     navigate(`/product-mgt/products/info/${params.id}`, { replace: true });
                   } else {
-                    navigate('/product-mgt/products', { replace: true });
+                    navigate("/product-mgt/products", { replace: true });
                   }
                 }}
               >

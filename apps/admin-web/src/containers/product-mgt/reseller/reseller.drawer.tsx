@@ -1,10 +1,10 @@
-import { StockTxn, StockTxnMethod } from '@haivivi/pms-sdk-ts';
-import { Button, Descriptions, Drawer, Flex } from 'antd';
+import { StockTxn, StockTxnMethod } from "@haivivi/pms-sdk-ts";
+import { Button, Descriptions, Drawer, Flex } from "antd";
 
-import { InfoDescriptions } from 'src/components/info-descriptions';
-import { useUser } from 'src/features/admin-user';
-import { toStockTxnMethodText } from 'src/features/reseller';
-import { ymdhms } from 'src/lib/lang/time';
+import { InfoDescriptions } from "src/components/info-descriptions";
+import { useUser } from "src/features/admin-user";
+import { toStockTxnMethodText } from "src/features/reseller";
+import { ymdhms } from "src/lib/lang/time";
 
 type ResellerDrawerProps = {
   onClose?: () => void;
@@ -32,8 +32,8 @@ const ResellerDrawer: React.FC<ResellerDrawerProps> = (props: ResellerDrawerProp
     >
       <InfoDescriptions column={1}>
         <Descriptions.Item label="出入库记录id">{detail.id}</Descriptions.Item>
-        <Descriptions.Item label="创建时间">{detail.createAt ? ymdhms(detail.createAt) : '--'}</Descriptions.Item>
-        <Descriptions.Item label="完成时间">{detail.completeAt ? ymdhms(detail.completeAt) : '--'}</Descriptions.Item>
+        <Descriptions.Item label="创建时间">{detail.createAt ? ymdhms(detail.createAt) : "--"}</Descriptions.Item>
+        <Descriptions.Item label="完成时间">{detail.completeAt ? ymdhms(detail.completeAt) : "--"}</Descriptions.Item>
         <Descriptions.Item label="操作员">{user?.nickname}</Descriptions.Item>
         <Descriptions.Item label="操作ip地址">{detail.operateIp}</Descriptions.Item>
         <Descriptions.Item label="操作方法">

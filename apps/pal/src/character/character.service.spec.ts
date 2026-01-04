@@ -262,7 +262,8 @@ describe("CharacterService", () => {
       const character = await characterService.create(toBeCreated);
       expect(character).toBeDefined();
 
-      const { voiceId, tunedLLMId, tunedLLMBackupId, voiceBackupId, ...rest } = toBeCreated;
+      const { voiceId, tunedLLMId, tunedLLMBackupId, voiceBackupId, ...rest } =
+        toBeCreated;
       delete rest.tagIds;
       expect(character).toMatchObject({
         ...rest,
@@ -296,7 +297,8 @@ describe("CharacterService", () => {
 
       const updated = await characterService.update(character.id, updateDoc);
       expect(updated).toBeDefined();
-      const { voiceId, tunedLLMId, tunedLLMBackupId, voiceBackupId, ...rest } = toBeCreated;
+      const { voiceId, tunedLLMId, tunedLLMBackupId, voiceBackupId, ...rest } =
+        toBeCreated;
       delete rest.tagIds;
 
       expect(character).toMatchObject({
@@ -430,7 +432,8 @@ describe("CharacterService", () => {
       const character = await characterService.create(toBeCreated);
       const found = await characterService.get(character.id);
       expect(found).toBeDefined();
-      const { voiceId, tunedLLMId, tunedLLMBackupId, voiceBackupId, ...rest } = toBeCreated;
+      const { voiceId, tunedLLMId, tunedLLMBackupId, voiceBackupId, ...rest } =
+        toBeCreated;
       delete rest.tagIds;
       expect(found).toMatchObject({
         ...rest,
@@ -463,7 +466,8 @@ describe("CharacterService", () => {
         expect.any(CharacterDeletedEvent),
       );
 
-      const { voiceId, tunedLLMId, tunedLLMBackupId, voiceBackupId, ...rest } = toBeCreated;
+      const { voiceId, tunedLLMId, tunedLLMBackupId, voiceBackupId, ...rest } =
+        toBeCreated;
       delete rest.tagIds;
       expect(deleted).toMatchObject({
         ...rest,

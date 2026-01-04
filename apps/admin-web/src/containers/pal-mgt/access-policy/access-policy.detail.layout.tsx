@@ -1,13 +1,13 @@
-import { ClockCircleOutlined } from '@ant-design/icons';
-import { message, Popconfirm, Spin } from 'antd';
-import { UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
+import { ClockCircleOutlined } from "@ant-design/icons";
+import { message, Popconfirm, Spin } from "antd";
+import { UIMatch, useMatches, useNavigate, useParams } from "react-router-dom";
 
-import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { useAccessPolicy } from 'src/features/access-policy/crud';
-import { ymdhms } from 'src/lib/lang/time';
-import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
-import { pal } from 'src/services';
+import DetailLayout, { DeleteOperator, OperatorProps } from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { useAccessPolicy } from "src/features/access-policy/crud";
+import { ymdhms } from "src/lib/lang/time";
+import { Entry, getMenuItems, RouteHandle } from "src/lib/react-sitemap";
+import { pal } from "src/services";
 
 type AccessPolicyDetailLayoutProps = {
   entities: Entry[];
@@ -20,7 +20,7 @@ const AccessPolicyDetailLayout: React.FC<AccessPolicyDetailLayoutProps> = ({ ent
 
   // 找到match的pathname中包含id的第一个match
   const findMatch = matches.find((match) => match.pathname.includes(id));
-  const menuItems = getMenuItems(entities, findMatch.pathname + '/');
+  const menuItems = getMenuItems(entities, findMatch.pathname + "/");
 
   const [accessPolicyState, getAccessPolicy] = useAccessPolicy(id);
 
@@ -28,14 +28,14 @@ const AccessPolicyDetailLayout: React.FC<AccessPolicyDetailLayoutProps> = ({ ent
 
   const handleDelete = (id: string) => {
     pal.deleteAccessPolicy({ accessPolicyId: id }).then(() => {
-      message.success('删除成功');
-      navigate('/pal/access-policy');
+      message.success("删除成功");
+      navigate("/pal/access-policy");
     });
   };
 
   const handleSync = (id: string) => {
     pal.syncAccessPolicy({ accessPolicyId: id }).then(() => {
-      message.success('同步成功');
+      message.success("同步成功");
       handleRefresh();
     });
   };
@@ -56,7 +56,7 @@ const AccessPolicyDetailLayout: React.FC<AccessPolicyDetailLayoutProps> = ({ ent
     },
     {
       url: `/pal/access-policy/edit/${id}`,
-      label: '编辑',
+      label: "编辑",
       disabled: !Boolean(id),
     },
     {

@@ -110,7 +110,7 @@ export class ProjectController {
   @Delete(":searchCriteria")
   async delete(
     @Param("searchCriteria") searchCriteria: string,
-    @Req() req: Request
+    @Req() req: Request,
   ) {
     const dto = req.body as BaseDeleteDto;
     await this.projectService.deleteByIdOrProjectKey(searchCriteria, dto);

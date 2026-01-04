@@ -1,8 +1,8 @@
-import { Sms, SmsStatus, SmsTransporter, SmsVolcEncryptType } from '@haivivi/auth-sdk-ts';
-import { Button, Col, Flex, Form, Input, Modal, Radio, Row, Select } from 'antd';
-import { useState } from 'react';
+import { Sms, SmsStatus, SmsTransporter, SmsVolcEncryptType } from "@haivivi/auth-sdk-ts";
+import { Button, Col, Flex, Form, Input, Modal, Radio, Row, Select } from "antd";
+import { useState } from "react";
 
-import { toSmsTransporterText } from 'src/features/namespace';
+import { toSmsTransporterText } from "src/features/namespace";
 
 interface SmsEditorProps {
   onClose?: () => void;
@@ -60,7 +60,7 @@ const SmsEditor = (props: SmsEditorProps) => {
       closeIcon={false}
     >
       <Row style={{ marginTop: 20 }}>
-        <Col span={6} style={{ textAlign: 'right', paddingRight: 8 }}>
+        <Col span={6} style={{ textAlign: "right", paddingRight: 8 }}>
           短信发送渠道:
         </Col>
         <Col span={18}>
@@ -87,7 +87,7 @@ const SmsEditor = (props: SmsEditorProps) => {
             label="accessKeyId"
             name="accessKeyId"
             required
-            rules={[{ required: true, message: '请输入accessKeyId' }]}
+            rules={[{ required: true, message: "请输入accessKeyId" }]}
           >
             <Input placeholder="请输入accessKeyId" />
           </Form.Item>
@@ -96,20 +96,20 @@ const SmsEditor = (props: SmsEditorProps) => {
             label="secretAccessKey"
             name="secretAccessKey"
             required
-            rules={[{ required: true, message: '请输入secretAccessKey' }]}
+            rules={[{ required: true, message: "请输入secretAccessKey" }]}
           >
             <Input placeholder="请输入secretAccessKey" />
           </Form.Item>
 
-          <Form.Item label="国内签名" name="sign" required rules={[{ required: true, message: '请输入短信签名' }]}>
+          <Form.Item label="国内签名" name="sign" required rules={[{ required: true, message: "请输入短信签名" }]}>
             <Input placeholder="请输入国内签名" />
           </Form.Item>
 
-          <Form.Item label="国际签名" name="intlSign" required rules={[{ required: true, message: '请输入短信签名' }]}>
+          <Form.Item label="国际签名" name="intlSign" required rules={[{ required: true, message: "请输入短信签名" }]}>
             <Input placeholder="请输入国际签名" />
           </Form.Item>
 
-          <Form.Item label="国内模板" name="template" required rules={[{ required: true, message: '请输入国内模板' }]}>
+          <Form.Item label="国内模板" name="template" required rules={[{ required: true, message: "请输入国内模板" }]}>
             <Input placeholder="请输入国内模板" />
           </Form.Item>
 
@@ -120,7 +120,7 @@ const SmsEditor = (props: SmsEditorProps) => {
             rules={[
               {
                 required: true,
-                message: '请输入国际模板',
+                message: "请输入国际模板",
               },
             ]}
           >
@@ -145,7 +145,7 @@ const SmsEditor = (props: SmsEditorProps) => {
             label="smsAccount"
             name="smsAccount"
             required
-            rules={[{ required: true, message: '请输入smsAccount' }]}
+            rules={[{ required: true, message: "请输入smsAccount" }]}
           >
             <Input placeholder="请输入smsAccount" />
           </Form.Item>
@@ -154,7 +154,7 @@ const SmsEditor = (props: SmsEditorProps) => {
             label="accessKeyId"
             name="accessKeyId"
             required
-            rules={[{ required: true, message: '请输入accessKeyId' }]}
+            rules={[{ required: true, message: "请输入accessKeyId" }]}
           >
             <Input placeholder="请输入accessKeyId" />
           </Form.Item>
@@ -162,19 +162,19 @@ const SmsEditor = (props: SmsEditorProps) => {
             label="secretKey"
             name="secretKey"
             required
-            rules={[{ required: true, message: '请输入secretKey' }]}
+            rules={[{ required: true, message: "请输入secretKey" }]}
           >
             <Input placeholder="请输入secretKey" />
           </Form.Item>
-          <Form.Item label="国内签名" name="sign" required rules={[{ required: true, message: '请输入短信签名' }]}>
+          <Form.Item label="国内签名" name="sign" required rules={[{ required: true, message: "请输入短信签名" }]}>
             <Input placeholder="请输入国内签名" />
           </Form.Item>
 
-          <Form.Item label="国际签名" name="intlSign" required rules={[{ required: true, message: '请输入短信签名' }]}>
+          <Form.Item label="国际签名" name="intlSign" required rules={[{ required: true, message: "请输入短信签名" }]}>
             <Input placeholder="请输入国际签名" />
           </Form.Item>
 
-          <Form.Item label="国内模板" name="template" required rules={[{ required: true, message: '请输入国内模板' }]}>
+          <Form.Item label="国内模板" name="template" required rules={[{ required: true, message: "请输入国内模板" }]}>
             <Input placeholder="请输入国内模板" />
           </Form.Item>
 
@@ -185,7 +185,7 @@ const SmsEditor = (props: SmsEditorProps) => {
             rules={[
               {
                 required: true,
-                message: '请输入国际模板',
+                message: "请输入国际模板",
               },
             ]}
           >
@@ -195,7 +195,7 @@ const SmsEditor = (props: SmsEditorProps) => {
             label="加密配置名称"
             name="encryptName"
             required
-            rules={[{ required: true, message: '请输入加密配置名称' }]}
+            rules={[{ required: true, message: "请输入加密配置名称" }]}
           >
             <Input placeholder="请输入加密配置名称" />
           </Form.Item>
@@ -203,7 +203,7 @@ const SmsEditor = (props: SmsEditorProps) => {
             label="加密方式"
             name="encryptType"
             required
-            rules={[{ required: true, message: '请选择加密方式' }]}
+            rules={[{ required: true, message: "请选择加密方式" }]}
           >
             <Select placeholder="请选择加密方式">
               {Object.keys(SmsVolcEncryptType).map((key) => (
@@ -217,7 +217,7 @@ const SmsEditor = (props: SmsEditorProps) => {
             label="加密秘钥"
             name="encryptSecret"
             required
-            rules={[{ required: true, message: '请输入加密秘钥' }]}
+            rules={[{ required: true, message: "请输入加密秘钥" }]}
           >
             <Input placeholder="请输入加密秘钥" />
           </Form.Item>
@@ -225,7 +225,7 @@ const SmsEditor = (props: SmsEditorProps) => {
             label="加密”盐“"
             name="encryptSalt"
             required
-            rules={[{ required: true, message: '请输入加密”盐“' }]}
+            rules={[{ required: true, message: "请输入加密”盐“" }]}
           >
             <Input placeholder="请输入加密”盐“" />
           </Form.Item>

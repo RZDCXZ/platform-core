@@ -25,7 +25,9 @@ export class MinioService {
       region: config.region,
     });
 
-    this.logger.log(`MinIO client initialized for endpoint: ${config.endpoint}`);
+    this.logger.log(
+      `MinIO client initialized for endpoint: ${config.endpoint}`,
+    );
   }
 
   /**
@@ -57,7 +59,7 @@ export class MinioService {
   async uploadObject(
     objectName: string,
     data: string | Buffer,
-    options: MinioUploadOptions = {}
+    options: MinioUploadOptions = {},
   ): Promise<string> {
     try {
       // 添加前缀
@@ -66,12 +68,13 @@ export class MinioService {
         : objectName;
 
       // 准备上传数据
-      const buffer = typeof data === "string" ? Buffer.from(data, "utf-8") : data;
+      const buffer =
+        typeof data === "string" ? Buffer.from(data, "utf-8") : data;
 
       // 设置元数据
       const metaData: Record<string, string> = {
         "Content-Type": options.contentType || "application/json",
-        ...options.metadata
+        ...options.metadata,
       };
 
       // 执行上传
@@ -80,7 +83,7 @@ export class MinioService {
         fullObjectName,
         buffer,
         buffer.length,
-        metaData
+        metaData,
       );
 
       this.logger.log(`Successfully uploaded object: ${fullObjectName}`);
@@ -88,7 +91,6 @@ export class MinioService {
       // 返回访问 URL
       const url = this.getObjectUrl(fullObjectName);
       return url;
-
     } catch (error) {
       this.logger.error(`Failed to upload object ${objectName}:`, error);
       throw error;
@@ -105,7 +107,9 @@ export class MinioService {
     }
 
     // 构建默认 URL
-    const protocol = this.config.endpoint.startsWith("https://") ? "https" : "http";
+    const protocol = this.config.endpoint.startsWith("https://")
+      ? "https"
+      : "http";
     const endpoint = this.extractEndpoint(this.config.endpoint);
     const port = this.extractPort(this.config.endpoint);
 
@@ -129,7 +133,7 @@ export class MinioService {
 
       const dataStream = await this.client.getObject(
         this.config.bucket,
-        fullObjectName
+        fullObjectName,
       );
 
       // 将流转换为 Buffer
@@ -139,7 +143,6 @@ export class MinioService {
         dataStream.on("end", () => resolve(Buffer.concat(chunks)));
         dataStream.on("error", reject);
       });
-
     } catch (error) {
       this.logger.error(`Failed to download object ${objectName}:`, error);
       throw error;
@@ -158,7 +161,6 @@ export class MinioService {
 
       await this.client.removeObject(this.config.bucket, fullObjectName);
       this.logger.log(`Successfully deleted object: ${fullObjectName}`);
-
     } catch (error) {
       this.logger.error(`Failed to delete object ${objectName}:`, error);
       throw error;
@@ -177,12 +179,19 @@ export class MinioService {
 
       await this.client.statObject(this.config.bucket, fullObjectName);
       return true;
-
     } catch (error) {
-      if (error && typeof error === "object" && "code" in error && error.code === "NotFound") {
+      if (
+        error &&
+        typeof error === "object" &&
+        "code" in error &&
+        error.code === "NotFound"
+      ) {
         return false;
       }
-      this.logger.error(`Failed to check object existence ${objectName}:`, error);
+      this.logger.error(
+        `Failed to check object existence ${objectName}:`,
+        error,
+      );
       throw error;
     }
   }
@@ -199,10 +208,9 @@ export class MinioService {
 
       const stat = await this.client.statObject(
         this.config.bucket,
-        fullObjectName
+        fullObjectName,
       );
       return stat;
-
     } catch (error) {
       this.logger.error(`Failed to get object info ${objectName}:`, error);
       throw error;

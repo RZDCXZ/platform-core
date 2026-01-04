@@ -9,7 +9,8 @@ import { SearchForm } from "@/components/search-form";
 import { useFigurineCard } from "./use-figurine-card";
 
 export function FigurineCardSearchBar() {
-  const { filterForm, reset, handleSearch, characterOptions } = useFigurineCard();
+  const { filterForm, reset, handleSearch, characterOptions } =
+    useFigurineCard();
   const columns = [
     {
       label: "code",

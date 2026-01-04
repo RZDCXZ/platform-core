@@ -1,7 +1,7 @@
-import { GearCheckInType, ListGearCheckInRecordsRequest } from '@haivivi/pal-sdk-ts';
+import { GearCheckInType, ListGearCheckInRecordsRequest } from "@haivivi/pal-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { pal } from "src/services";
 
 /**
  * 获取设备打卡记录列表
@@ -20,21 +20,21 @@ export const useGearCheckIn = (id: string) => {
 
 export const gearCheckInApiErrorMap: { [key: string]: { [key: string]: string } } = {
   DUPLICATE: {
-    gearId: '设备重复打卡',
-    type: '设备重复打卡',
-    checkInAt: '设备重复打卡',
+    gearId: "设备重复打卡",
+    type: "设备重复打卡",
+    checkInAt: "设备重复打卡",
   },
   GEAR_NOT_FOUND: {
-    gearId: '设备不存在',
+    gearId: "设备不存在",
   },
   VIRTUAL_DEVICE_NOT_FOUND: {
-    gearId: '设备未绑定',
+    gearId: "设备未绑定",
   },
 };
 
 export const gearCheckInRecordTypeList = [
-  { value: GearCheckInType.DAILY_FIRST_CHAT, text: '每日首次聊天' },
-  { value: GearCheckInType.DAILY_CHAT_30_MIN, text: '每日聊天30分钟' },
+  { value: GearCheckInType.DAILY_FIRST_CHAT, text: "每日首次聊天" },
+  { value: GearCheckInType.DAILY_CHAT_30_MIN, text: "每日聊天30分钟" },
 ];
 export const toGearCheckInRecordTypeText = (type: GearCheckInType) =>
   gearCheckInRecordTypeList.find((item) => item.value === type)?.text;

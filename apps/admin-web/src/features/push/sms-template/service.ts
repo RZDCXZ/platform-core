@@ -1,10 +1,10 @@
-import type { SMSTemplate as BaseSMSTemplate } from '@haivivi/push-sdk-ts-fetch';
+import type { SMSTemplate as BaseSMSTemplate } from "@haivivi/push-sdk-ts-fetch";
 
-import { pushClient } from 'src/lib/sdk';
-import { IResponsePaginated } from 'src/types/actions';
+import { pushClient } from "src/lib/sdk";
+import { IResponsePaginated } from "src/types/actions";
 
-import { toSMSTemplate } from './dto';
-import { CreateSMSTemplateDto, ListSMSTemplatesQuery, SMSTemplate, UpdateSMSTemplateDto } from './types';
+import { toSMSTemplate } from "./dto";
+import { CreateSMSTemplateDto, ListSMSTemplatesQuery, SMSTemplate, UpdateSMSTemplateDto } from "./types";
 
 /**
  * 列出短信模板
@@ -14,7 +14,7 @@ import { CreateSMSTemplateDto, ListSMSTemplatesQuery, SMSTemplate, UpdateSMSTemp
 export async function listSMSTemplates(query: ListSMSTemplatesQuery = {}): Promise<IResponsePaginated<SMSTemplate>> {
   const { limit = 10, offset = 0, sort, ...filter } = query;
   const res = await pushClient.get<BaseSMSTemplate[]>({
-    url: '/sms-templates',
+    url: "/sms-templates",
     query: {
       _limit: limit,
       _offset: offset,
@@ -22,7 +22,7 @@ export async function listSMSTemplates(query: ListSMSTemplatesQuery = {}): Promi
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   const data = res.data as BaseSMSTemplate[];
   return {
     result: data.map(toSMSTemplate),
@@ -42,7 +42,7 @@ export async function createSMSTemplate(dto: CreateSMSTemplateDto): Promise<SMST
     });
     return toSMSTemplate(res.data);
   } catch (error) {
-    console.error('Failed to create SMSTemplate:', error);
+    console.error("Failed to create SMSTemplate:", error);
     throw error;
   }
 }
@@ -61,7 +61,7 @@ export async function deleteSMSTemplate(id: string): Promise<void> {
     });
     console.log(`SMSTemplate with ID ${id} deleted successfully.`);
   } catch (error) {
-    console.error('Failed to delete SMSTemplate:', error);
+    console.error("Failed to delete SMSTemplate:", error);
     throw error;
   }
 }
@@ -79,7 +79,7 @@ export async function restoreSMSTemplate(id: string): Promise<void> {
     });
     console.log(`SMSTemplate with ID ${id} restore successfully.`);
   } catch (error) {
-    console.error('Failed to delete SMSTemplate:', error);
+    console.error("Failed to delete SMSTemplate:", error);
     throw error;
   }
 }
@@ -100,7 +100,7 @@ export async function updateSMSTemplate(id: string, dto: UpdateSMSTemplateDto): 
     });
     return toSMSTemplate(res.data);
   } catch (error) {
-    console.error('Failed to update SMSTemplate:', error);
+    console.error("Failed to update SMSTemplate:", error);
     throw error;
   }
 }
@@ -122,19 +122,19 @@ export async function getSMSTemplate(id: string): Promise<SMSTemplate | undefine
 
 export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   VALIDATE_FAILED: {
-    providerId: '提供商 ID 无效',
+    providerId: "提供商 ID 无效",
   },
   PROJECT_NOT_MATCH: {
-    providerId: '提供商与项目不匹配',
-    smsSignatureId: '短信签名与项目不匹配',
+    providerId: "提供商与项目不匹配",
+    smsSignatureId: "短信签名与项目不匹配",
   },
   PROJECT_DELETED: {
-    projectId: '所属项目已被删除',
+    projectId: "所属项目已被删除",
   },
   SMS_SIGNATURE_DELETED: {
-    smsSignatureId: '短信签名已被删除',
+    smsSignatureId: "短信签名已被删除",
   },
   SMS_SIGNATURE_NOT_FOUND: {
-    smsSignatureId: '短信签名不存在',
+    smsSignatureId: "短信签名不存在",
   },
 };

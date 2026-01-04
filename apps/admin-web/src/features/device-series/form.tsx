@@ -2,17 +2,17 @@
  * Api Error
  */
 
-import { Form, Select, SelectProps } from 'antd';
+import { Form, Select, SelectProps } from "antd";
 
-import { validateInteger } from 'src/lib/validate';
+import { validateInteger } from "src/lib/validate";
 
-import { useDeviceSeriesList } from './crud';
+import { useDeviceSeriesList } from "./crud";
 
 export const deviceSeriesApiErrorMap: { [key: string]: { [key: string]: string } } = {
   DUPLICATE: {
-    seriesName: '设备系列名不可重复',
-    bu: '设备系列名不可重复',
-    seriesNo: '模型/系列编号已存在',
+    seriesName: "设备系列名不可重复",
+    bu: "设备系列名不可重复",
+    seriesNo: "模型/系列编号已存在",
   },
 };
 
@@ -50,7 +50,7 @@ export function DeviceSeriesNoSelect(props: SelectProps) {
     />
   );
 }
-interface SeriesSelectProps extends Omit<SelectProps, 'onChange'> {
+interface SeriesSelectProps extends Omit<SelectProps, "onChange"> {
   name?: string;
   initialValue?: string;
   onBlur?: () => void;
@@ -63,21 +63,21 @@ export function SeriesSelect(props: SeriesSelectProps) {
   const handleBlur = () => {
     if (props.onBlur) {
       form
-        .validateFields(['series'])
+        .validateFields(["series"])
         .then(() => {
           props.onBlur();
         })
         .catch((error) => {
-          console.error('校验失败');
+          console.error("校验失败");
         });
     }
   };
 
   const rules = [];
   if (props.required) {
-    rules.push({ required: true, message: '请选择系列' });
+    rules.push({ required: true, message: "请选择系列" });
   }
-  rules.push({ validator: validateInteger, message: '请输入整数' });
+  rules.push({ validator: validateInteger, message: "请输入整数" });
 
   return (
     <Form form={form} initialValues={{ series: props.initialValue }}>

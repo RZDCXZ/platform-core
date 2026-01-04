@@ -1,16 +1,16 @@
-import { Select } from 'antd';
-import { useEffect, useState } from 'react';
+import { Select } from "antd";
+import { useEffect, useState } from "react";
 
-import { type DevicePlatform } from './types';
+import { type DevicePlatform } from "./types";
 
-import { listPushProjects } from '../project';
+import { listPushProjects } from "../project";
 
 export function ProjectSelect({ ...props }) {
   const [projects, setprojects] = useState([]);
 
   useEffect(() => {
     const fetchResourceLabel = async () => {
-      const { result } = await listPushProjects({ sort: '-createAt', limit: 1000, withDeleted: true });
+      const { result } = await listPushProjects({ sort: "-createAt", limit: 1000, withDeleted: true });
       setprojects(result);
     };
     fetchResourceLabel();
@@ -28,9 +28,9 @@ export function ProjectSelect({ ...props }) {
 
 export function PlatformSelect({ ...props }) {
   const platformOptions: { label: string; value: DevicePlatform }[] = [
-    { label: 'iOS', value: 'iOS' },
-    { label: 'Android', value: 'Android' },
-    { label: 'HarmonyOS', value: 'HarmonyOS' },
+    { label: "iOS", value: "iOS" },
+    { label: "Android", value: "Android" },
+    { label: "HarmonyOS", value: "HarmonyOS" },
   ];
 
   return (

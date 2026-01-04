@@ -13,7 +13,10 @@ import autopopulate from "mongoose-autopopulate";
 
 import { Campaign } from "src/campaign/entities/campaign.entity";
 import { helper } from "src/lib/mongoose-helper";
-import { MongoBaseDocWithSoftDelete, MongoEntityWithSoftDelete } from "src/mongo";
+import {
+  MongoBaseDocWithSoftDelete,
+  MongoEntityWithSoftDelete,
+} from "src/mongo";
 import { Order } from "src/order/entities/order.entity";
 import { VirtualDevice } from "src/virtual-device/entities/virtual-device.entity";
 

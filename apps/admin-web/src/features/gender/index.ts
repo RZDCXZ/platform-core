@@ -1,2 +1,2 @@
-export * from './gender';
-export * from './form';
+export * from "./gender";
+export * from "./form";

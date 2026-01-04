@@ -1,13 +1,13 @@
-import { Descriptions, Drawer, Spin } from 'antd';
+import { Descriptions, Drawer, Spin } from "antd";
 
-import { InfoDescriptions } from 'src/components/info-descriptions';
-import { DeviceSnProvider } from 'src/features/pms-device';
-import { ymd } from 'src/lib/lang/time';
-import { ExpanReport } from 'src/services';
+import { InfoDescriptions } from "src/components/info-descriptions";
+import { DeviceSnProvider } from "src/features/pms-device";
+import { ymd } from "src/lib/lang/time";
+import { ExpanReport } from "src/services";
 
-import ReportViewChart from './report.view.chart';
-import ReportCircleChart from './report.view.circle';
-import ReportPieChart from './report.view.pie';
+import ReportViewChart from "./report.view.chart";
+import ReportCircleChart from "./report.view.circle";
+import ReportPieChart from "./report.view.pie";
 
 interface ReportEditorProps {
   report?: ExpanReport;
@@ -31,7 +31,7 @@ export const ReportView: React.FC<ReportEditorProps> = ({ report, onClose: handl
         </Descriptions.Item>
       </InfoDescriptions>
 
-      <Descriptions column={1} title="本周话题" style={{ marginTop: '24px' }}>
+      <Descriptions column={1} title="本周话题" style={{ marginTop: "24px" }}>
         <Descriptions.Item>
           <ReportCircleChart data={report.highlightWord} />
         </Descriptions.Item>
@@ -42,7 +42,7 @@ export const ReportView: React.FC<ReportEditorProps> = ({ report, onClose: handl
           <Descriptions.Item
             key={index}
             label={item.title}
-            labelStyle={{ fontWeight: 'bold', color: item.color }}
+            labelStyle={{ fontWeight: "bold", color: item.color }}
             style={{ paddingBottom: 0 }}
           >
             {item.content}
@@ -50,14 +50,14 @@ export const ReportView: React.FC<ReportEditorProps> = ({ report, onClose: handl
         ))}
       </InfoDescriptions>
 
-      <InfoDescriptions column={2} title="对话时长" style={{ marginTop: '24px' }} labelStyle={{ color: 'black' }}>
+      <InfoDescriptions column={2} title="对话时长" style={{ marginTop: "24px" }} labelStyle={{ color: "black" }}>
         <Descriptions.Item label="总对话时长">{report.chatMinutes}分钟</Descriptions.Item>
         <Descriptions.Item label="同比">
           {report.weekOnWeekPercent
             ? report.weekOnWeekPercent > 0
               ? `+${report.weekOnWeekPercent}%`
               : `${report.weekOnWeekPercent}%`
-            : '--'}
+            : "--"}
         </Descriptions.Item>
         <Descriptions.Item span={2} label="总对话次数">
           {report.wordsCount || 0}次
@@ -75,7 +75,7 @@ export const ReportView: React.FC<ReportEditorProps> = ({ report, onClose: handl
           <Descriptions.Item
             key={index}
             label={item.title}
-            labelStyle={{ fontWeight: 'bold', color: item.color }}
+            labelStyle={{ fontWeight: "bold", color: item.color }}
             style={{ paddingBottom: 0 }}
           >
             {item.content}

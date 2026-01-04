@@ -53,7 +53,7 @@ export function calcImageOpacity(index: number, progress: number): number {
     progress < hotspot.highlightLower &&
     progress >=
       (index === 0
-        ? (hotspots.at(-1)?.highlightUpper ?? 0)
+        ? hotspots.at(-1)?.highlightUpper ?? 0
         : hotspots[index - 1].highlightUpper)
   ) {
     return 0.2;

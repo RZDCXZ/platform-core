@@ -1,7 +1,7 @@
-import { ListProjectsRequest } from '@haivivi/aiot-sdk-ts';
+import { ListProjectsRequest } from "@haivivi/aiot-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { aiot } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { aiot } from "src/services";
 
 export const useProjectsList = (req: ListProjectsRequest) => {
   const [state, listProjects] = useQuery(aiot.listProjects, req);
@@ -15,6 +15,6 @@ export const useProject = (key: string) => {
 
 export const ProjectApiErrorMap: { [key: string]: { [key: string]: string } } = {
   DUPLICATE: {
-    key: 'key已存在',
+    key: "key已存在",
   },
 };

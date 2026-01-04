@@ -9,9 +9,7 @@ import {
   deleteAccessPolicy,
   listAccessPolicies,
 } from "@/features/access-policy";
-import {
-  listCharacters,
-} from "@/features/character";
+import { listCharacters } from "@/features/character";
 import type {
   CreatePodcastDto,
   listPodcastQuery,
@@ -29,7 +27,11 @@ import { listTunedLlm, ListTunedLlmQuery } from "@/features/tuned-llm";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
-import { PodcastWithExpandInfo, ShelfItem, ListPodcastsExpandQuery } from "./types";
+import {
+  PodcastWithExpandInfo,
+  ShelfItem,
+  ListPodcastsExpandQuery,
+} from "./types";
 
 export const listAllTunedLlm = makeAction(
   async (query: ListTunedLlmQuery) => {
@@ -52,10 +54,7 @@ export const listAllPodcasts = makeAction(
     ...rest
   }: ListPodcastsExpandQuery) => {
     // 并发请求
-    const [
-      allPodcasts,
-      apWithPodcastResourceResp,
-    ] = await Promise.all([
+    const [allPodcasts, apWithPodcastResourceResp] = await Promise.all([
       listPodcast({ ...rest, limit: 1000 }),
       listAccessPolicies({
         scopes: ["USER_SCOPE:", "DEVICE_SERIES_CODE:", "CHARACTER:"],

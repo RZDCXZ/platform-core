@@ -1,11 +1,11 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { CreateSubscriptionDto, PlanChannel, PlanType } from '@haivivi/pal-sdk-ts';
-import dayjs from 'dayjs';
-import { includes, range } from 'lodash';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { CreateSubscriptionDto, PlanChannel, PlanType } from "@haivivi/pal-sdk-ts";
+import dayjs from "dayjs";
+import { includes, range } from "lodash";
 
-import { pal } from 'src/services';
+import { pal } from "src/services";
 
-import { getUsersWithToken } from '..';
+import { getUsersWithToken } from "..";
 
 export const cookSubscriptions = async (count = 30) => {
   const users = await getUsersWithToken();
@@ -25,7 +25,7 @@ export const cookSubscriptions = async (count = 30) => {
     return {
       uid: faker.helpers.arrayElement(users).id,
       planId: plan.id,
-      nextRenewAt: dayjs(orderAt).add(1, 'month').toISOString(),
+      nextRenewAt: dayjs(orderAt).add(1, "month").toISOString(),
       channel: PlanChannel[faker.helpers.arrayElement(plan.channels)],
       description: faker.lorem.lines(1),
     };

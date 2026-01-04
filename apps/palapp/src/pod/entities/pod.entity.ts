@@ -11,17 +11,15 @@ import { PodSetting as PodSettingBase } from "@repo/shared-module/pod/entities/p
 import { PodBaseDoc } from "@repo/shared-module/pod/entities/pod.entity";
 import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { Type } from "class-transformer";
-import {
-  IsEnum,
-  IsMongoId,
-  IsNotEmpty,
-  ValidateNested,
-} from "class-validator";
+import { IsEnum, IsMongoId, IsNotEmpty, ValidateNested } from "class-validator";
 
 import { MongoEntity } from "src/mongo";
 import { PalAppVirtualDevice } from "src/virtual-device";
 
-import { PalAppPodMember, PalAppPodMemberWithoutPod } from "./pod-member.entity";
+import {
+  PalAppPodMember,
+  PalAppPodMemberWithoutPod,
+} from "./pod-member.entity";
 export { PodType as PodTypeEnum };
 
 export class PalAppDateTimeRange extends OmitType(DateTimeRangeBase, [

@@ -44,19 +44,19 @@ interface SortListItemProps<T> {
 
 type ItemState =
   | {
-    type: "idle";
-  }
+      type: "idle";
+    }
   | {
-    type: "preview";
-    container: HTMLElement;
-  }
+      type: "preview";
+      container: HTMLElement;
+    }
   | {
-    type: "is-dragging";
-  }
+      type: "is-dragging";
+    }
   | {
-    type: "is-dragging-over";
-    closestEdge: Edge | null;
-  };
+      type: "is-dragging-over";
+      closestEdge: Edge | null;
+    };
 
 const stateStyles: Partial<
   Record<ItemState["type"], HTMLAttributes<HTMLDivElement>["className"]>
@@ -164,16 +164,21 @@ export function SortListItem<T>({
           if (source.element === element) {
             return false;
           }
-          return isItemData(source.data) &&
-            (source.data as TItemData).dragId === dragId;
+          return (
+            isItemData(source.data) &&
+            (source.data as TItemData).dragId === dragId
+          );
         },
         getData({ input, source }) {
           const closestEdge = extractClosestEdge(
-            attachClosestEdge({}, {
-              element,
-              input,
-              allowedEdges: ["top", "bottom"],
-            })
+            attachClosestEdge(
+              {},
+              {
+                element,
+                input,
+                allowedEdges: ["top", "bottom"],
+              },
+            ),
           );
           const sourceIndex = Number(source.data?.index);
 
@@ -210,9 +215,9 @@ export function SortListItem<T>({
   return (
     <div className="relative w-full">
       <div
-        className={`group flex w-full items-center justify-between gap-2 rounded-md p-2 hover:bg-black/10 ${stateStyles[state.type] ?? ""
-          } ${isSelected ? "bg-sidebar-accent" : ""
-          } ${itemClassName}`}
+        className={`group flex w-full items-center justify-between gap-2 rounded-md p-2 hover:bg-black/10 ${
+          stateStyles[state.type] ?? ""
+        } ${isSelected ? "bg-sidebar-accent" : ""} ${itemClassName}`}
         ref={ref}
       >
         {showDragHandle && (
@@ -221,17 +226,18 @@ export function SortListItem<T>({
           </div>
         )}
         <div
-          className="flex grow items-center cursor-pointer min-w-0"
+          className="flex min-w-0 grow cursor-pointer items-center"
           onClick={onSelect}
         >
-          <div className="flex items-center justify-start gap-2 flex-1 min-w-0">
+          <div className="flex min-w-0 flex-1 items-center justify-start gap-2">
             {renderItem ? (
               renderItem(item, index)
             ) : (
               <TextTruncate
-                text={typeof item === "object" && item !== null && "title" in item
-                  ? (item as { title: string }).title
-                  : String(item)
+                text={
+                  typeof item === "object" && item !== null && "title" in item
+                    ? (item as { title: string }).title
+                    : String(item)
                 }
                 lines={1}
                 className="text-sm leading-6"
@@ -241,7 +247,9 @@ export function SortListItem<T>({
         </div>
       </div>
       {state.type === "is-dragging-over" && state.closestEdge ? (
-        <div className={`absolute left-[6px] right-0 z-10 ${state.closestEdge === "top" ? "-top-1" : "top-full"}`}>
+        <div
+          className={`absolute left-[6px] right-0 z-10 ${state.closestEdge === "top" ? "-top-1" : "top-full"}`}
+        >
           <DropIndicator edge={state.closestEdge} gap="0px" />
         </div>
       ) : null}

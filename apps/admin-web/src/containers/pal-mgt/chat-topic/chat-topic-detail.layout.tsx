@@ -1,13 +1,13 @@
-import { ClockCircleOutlined } from '@ant-design/icons';
-import { message, Spin } from 'antd';
-import { UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
+import { ClockCircleOutlined } from "@ant-design/icons";
+import { message, Spin } from "antd";
+import { UIMatch, useMatches, useNavigate, useParams } from "react-router-dom";
 
-import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { useChatTopic } from 'src/features/chat-topic';
-import { ymdhms } from 'src/lib/lang/time';
-import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
-import { pal } from 'src/services';
+import DetailLayout, { DeleteOperator, OperatorProps } from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { useChatTopic } from "src/features/chat-topic";
+import { ymdhms } from "src/lib/lang/time";
+import { Entry, getMenuItems, RouteHandle } from "src/lib/react-sitemap";
+import { pal } from "src/services";
 
 type ChatTopicDetailLayoutProps = {
   entities: Entry[];
@@ -20,7 +20,7 @@ const ChatTopicDetailLayout: React.FC<ChatTopicDetailLayoutProps> = ({ entities 
 
   // 找到match的pathname中包含id的第一个match
   const findMatch = matches.find((match) => match.pathname.includes(id));
-  const menuItems = getMenuItems(entities, findMatch.pathname + '/');
+  const menuItems = getMenuItems(entities, findMatch.pathname + "/");
 
   const [chatTopicState, getChatTopic] = useChatTopic(id);
 
@@ -39,21 +39,21 @@ const ChatTopicDetailLayout: React.FC<ChatTopicDetailLayoutProps> = ({ entities 
   }
 
   const title = {
-    label: '聊天主题标题',
+    label: "聊天主题标题",
     content: chatTopic?.title,
   };
 
   const handleDelete = (id: string) => {
     pal.deleteChatTopic({ chatTopicId: id }).then(() => {
-      message.success('删除成功');
-      navigate('/pal/setting/characters/chat-topics');
+      message.success("删除成功");
+      navigate("/pal/setting/characters/chat-topics");
     });
   };
 
   const operators: OperatorProps[] = [
     {
       url: `/pal/setting/characters/chat-topics/edit/${id}`,
-      label: '编辑',
+      label: "编辑",
       disabled: !Boolean(id),
     },
     {

@@ -1,5 +1,5 @@
-import { HighlightWordDoc } from '@haivivi/pal-sdk-ts';
-import BubbleChart from '@testboxlab/react-bubble-chart-d3';
+import { HighlightWordDoc } from "@haivivi/pal-sdk-ts";
+import BubbleChart from "@testboxlab/react-bubble-chart-d3";
 
 interface PieProps {
   data: HighlightWordDoc[];

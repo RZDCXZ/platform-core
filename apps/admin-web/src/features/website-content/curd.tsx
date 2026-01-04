@@ -1,7 +1,7 @@
-import { GetAboutUsContentRequest } from '@haivivi/pms-sdk-ts';
+import { GetAboutUsContentRequest } from "@haivivi/pms-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { pms } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { pms } from "src/services";
 
 /**
  * 获取 about us 内容

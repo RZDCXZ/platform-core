@@ -86,7 +86,9 @@ export const RivePreviewComponent: React.FC<RivePreviewComponentProps> = ({
   }
 
   return (
-    <div className={`relative w-full min-h-[400px] max-h-[80vh] ${className || ""}`}>
+    <div
+      className={`relative max-h-[80vh] min-h-[400px] w-full ${className || ""}`}
+    >
       <RiveComponent className="absolute inset-0" />
     </div>
   );

@@ -110,10 +110,7 @@ export const mergeConfig = <
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- React 元素检查需要接受任意类型
 const isReactElement = (value: any): boolean => {
   return (
-    value &&
-    typeof value === "object" &&
-    "$$typeof" in value &&
-    "type" in value
+    value && typeof value === "object" && "$$typeof" in value && "type" in value
   );
 };
 
@@ -161,15 +158,11 @@ export const mergeMediaSelectorConfig = (
  * 合并文件列表文本配置
  */
 export const mergeFileListTextConfig = (
-  defaultConfig: Required<
-    Omit<FileListTextConfig, "emptyStateContent">
-  > & {
+  defaultConfig: Required<Omit<FileListTextConfig, "emptyStateContent">> & {
     emptyStateContent: React.ReactNode;
   },
   userConfig: FileListTextConfig = {},
-): Required<
-  Omit<FileListTextConfig, "emptyStateContent">
-> & {
+): Required<Omit<FileListTextConfig, "emptyStateContent">> & {
   emptyStateContent: React.ReactNode;
 } => {
   return mergeConfig(defaultConfig, userConfig);
@@ -179,15 +172,11 @@ export const mergeFileListTextConfig = (
  * 合并文件列表媒体配置
  */
 export const mergeFileListMediaConfig = (
-  defaultConfig: Required<
-    Omit<FileListMediaConfig, "emptyStateContent">
-  > & {
+  defaultConfig: Required<Omit<FileListMediaConfig, "emptyStateContent">> & {
     emptyStateContent: React.ReactNode;
   },
   userConfig: FileListMediaConfig = {},
-): Required<
-  Omit<FileListMediaConfig, "emptyStateContent">
-> & {
+): Required<Omit<FileListMediaConfig, "emptyStateContent">> & {
   emptyStateContent: React.ReactNode;
 } => {
   return mergeConfig(defaultConfig, userConfig);

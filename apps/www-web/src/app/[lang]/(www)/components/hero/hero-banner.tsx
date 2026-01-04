@@ -8,8 +8,10 @@ interface HeroBannerProps {
   hero?: HomeHero[];
 }
 export function HeroBanner({ hero }: HeroBannerProps) {
-  return <>
-    <HeroMobile hero={hero} />
-    <HeroDesktop hero={hero} />
-  </>;
+  return (
+    <>
+      <HeroMobile hero={hero} />
+      <HeroDesktop hero={hero} />
+    </>
+  );
 }

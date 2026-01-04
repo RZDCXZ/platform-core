@@ -92,31 +92,31 @@ export const settings = env({
     cnHaiviviBubblepal: {
       ios: {
         projectKey: "",
-        providerKey: ""
+        providerKey: "",
       },
       android: {
         projectKey: "",
-        providerKey: ""
+        providerKey: "",
       },
       harmonyos: {
         projectKey: "",
-        providerKey: ""
-      }
+        providerKey: "",
+      },
     },
     cnHaiviviPal: {
       ios: {
         projectKey: "",
-        providerKey: ""
+        providerKey: "",
       },
       android: {
         projectKey: "",
-        providerKey: ""
+        providerKey: "",
       },
       harmonyos: {
         projectKey: "",
-        providerKey: ""
-      }
-    }
+        providerKey: "",
+      },
+    },
   },
   virtualDeviceCheck: {
     enabled: false,
@@ -129,6 +129,6 @@ export const settings = env({
       virtualDevice: "ACP:VIRTUAL_DEVICE:", // VIRTUAL_DEVICE scope 权限缓存键前缀
       device: "ACP:DEVICE:", // DEVICE scope 权限缓存键前缀
       playlistAlbum: "PLAYLIST_ALBUM:", // 播放列表专辑缓存键前缀
-    }
-  }
+    },
+  },
 });

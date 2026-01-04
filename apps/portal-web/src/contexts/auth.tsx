@@ -1,7 +1,14 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 
 import { updatePersonalPassword } from "@/app/(admin)/personal/password/action";
 import { updateUserProfile } from "@/app/(admin)/personal/profile/edit/action";
@@ -23,7 +30,11 @@ import {
   getAuthCookie,
   updateAuthCookie,
 } from "@/lib/cookie/auth";
-import { getPermissionsByRoles, routes, findPermissionForPath } from "@/lib/route";
+import {
+  getPermissionsByRoles,
+  routes,
+  findPermissionForPath,
+} from "@/lib/route";
 import type { IResponse, IResponseValidationError } from "@/types/actions";
 
 // 定义用户信息接口
@@ -59,8 +70,13 @@ interface IAuthContext {
     oldPassword: string;
     newPassword: string;
   }) => Promise<ActionState<MyInfo>>;
-  updateProfile: (data: { avatar: string; nickname: string }) => Promise<ActionState<MyInfo>>;
-  forgotPassword: (data: { email: string }) => Promise<IResponse<string, IResponseValidationError>>;
+  updateProfile: (data: {
+    avatar: string;
+    nickname: string;
+  }) => Promise<ActionState<MyInfo>>;
+  forgotPassword: (data: {
+    email: string;
+  }) => Promise<IResponse<string, IResponseValidationError>>;
   resetPassword: (data: {
     password: string;
     confirmPassword: string;
@@ -227,14 +243,17 @@ export function AuthProvider({ children }: AuthProviderProps) {
   };
 
   // 更新用户资料函数
-  const updateProfile = async (data: { avatar: string; nickname: string }): Promise<ActionState<MyInfo>> => {
+  const updateProfile = async (data: {
+    avatar: string;
+    nickname: string;
+  }): Promise<ActionState<MyInfo>> => {
     const response = await updateUserProfile({
       avatar: data.avatar,
       nickname: data.nickname,
     });
     if (response.success && response.data) {
       const updatedUser = response.data;
-      setState(prevState => ({
+      setState((prevState) => ({
         user: {
           ...prevState.user,
           avatar: updatedUser.avatar,

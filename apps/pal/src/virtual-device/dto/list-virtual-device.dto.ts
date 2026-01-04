@@ -15,10 +15,7 @@ import { VirtualDeviceDoc } from "../entities/virtual-device.entity";
 
 const sortParams = getSortParams(VirtualDeviceDoc);
 export class ListVirtualDeviceQuery extends IntersectionType(
-  PickType(UpdateVirtualDeviceDto, [
-    "presetPromptIds",
-    "characterId",
-  ] as const),
+  PickType(UpdateVirtualDeviceDto, ["presetPromptIds", "characterId"] as const),
   PartialType(
     PickType(VirtualDeviceDoc, [
       "gearId",

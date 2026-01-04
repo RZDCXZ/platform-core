@@ -1,10 +1,10 @@
-import { Select } from 'antd';
+import { Select } from "antd";
 
 import {
   digitalContentDraftStatusSearchUiList,
   digitalContentDraftStatusUiList,
   digitalContentDraftTypeUiList,
-} from './dto';
+} from "./dto";
 
 export function DigitalContentDraftStatusSelect({ ...props }) {
   return (

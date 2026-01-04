@@ -27,7 +27,14 @@ import { useGear } from "./use-gear";
 const columnHelper = createColumnHelper<Gear>();
 
 export const useGearColumns = () => {
-  const { gears, projectId, setDebugGearId, setShowDebugDialog, setStateGearId, setShowStateDialog } = useGear();
+  const {
+    gears,
+    projectId,
+    setDebugGearId,
+    setShowDebugDialog,
+    setStateGearId,
+    setShowStateDialog,
+  } = useGear();
   const toaster = useToast();
   const router = useRouter();
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -129,7 +136,9 @@ export const useGearColumns = () => {
               table={table}
               updateField={handleUpdateGear}
               value={row.original.bindTo || ""}
-              editorProps={{ classNames: { input: "field-sizing-content font-mono" } }}
+              editorProps={{
+                classNames: { input: "field-sizing-content font-mono" },
+              }}
               fieldError={fieldErrors[fieldKey] || null}
               className="font-mono"
             />
@@ -138,9 +147,7 @@ export const useGearColumns = () => {
       }),
       columnHelper.accessor("id", {
         header: "设备 ID",
-        cell: ({ row }) => (
-          <span className="font-mono">{row.original.id}</span>
-        ),
+        cell: ({ row }) => <span className="font-mono">{row.original.id}</span>,
       }),
       columnHelper.accessor("data", {
         id: "data",
@@ -225,4 +232,3 @@ export const useGearColumns = () => {
     ],
   );
 };
-

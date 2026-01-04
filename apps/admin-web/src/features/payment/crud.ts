@@ -1,8 +1,8 @@
-import { ListPaymentsRequest } from '@haivivi/pal-sdk-ts';
+import { ListPaymentsRequest } from "@haivivi/pal-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
+import { useQuery } from "src/lib/react-api";
 
-import { getExpanPayment, listExpanPayment } from './services';
+import { getExpanPayment, listExpanPayment } from "./services";
 
 export const usePaymentsList = (req: ListPaymentsRequest = {}, options?) => {
   const [state, listOrders] = useQuery(listExpanPayment, req, options);

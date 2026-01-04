@@ -1,8 +1,8 @@
-import { Card, Descriptions } from 'antd';
-import iso6391 from 'iso-639-1';
-import { Link, useOutletContext } from 'react-router-dom';
+import { Card, Descriptions } from "antd";
+import iso6391 from "iso-639-1";
+import { Link, useOutletContext } from "react-router-dom";
 
-import { OutletContextData } from './type';
+import { OutletContextData } from "./type";
 
 export function RecipientInfoPage() {
   const { recipient } = useOutletContext<OutletContextData>();
@@ -13,16 +13,16 @@ export function RecipientInfoPage() {
           <Descriptions.Item label="所属项目">
             <Link to={`/push/projects/${recipient.project?.id}/info`}>{recipient.project?.name}</Link>
           </Descriptions.Item>
-          <Descriptions.Item label="用户 ID">{recipient.userId ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="电子邮箱">{recipient.email ?? '--'}</Descriptions.Item>
-          <Descriptions.Item label="手机号码">{recipient.phone ?? '--'}</Descriptions.Item>
+          <Descriptions.Item label="用户 ID">{recipient.userId ?? "--"}</Descriptions.Item>
+          <Descriptions.Item label="电子邮箱">{recipient.email ?? "--"}</Descriptions.Item>
+          <Descriptions.Item label="手机号码">{recipient.phone ?? "--"}</Descriptions.Item>
           <Descriptions.Item label="语言">
             {recipient?.lang
               ? recipient.lang
                   .map((langCode) => iso6391.getNativeName(langCode))
                   .filter((name) => name)
-                  .join(', ')
-              : '--'}
+                  .join(", ")
+              : "--"}
           </Descriptions.Item>
           <Descriptions.Item label="创建人">
             <Link to={`/organization/user/${recipient.createBy}/info`}>{recipient.createBy}</Link>

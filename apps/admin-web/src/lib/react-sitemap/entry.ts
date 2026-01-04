@@ -1,6 +1,6 @@
-import { ItemType } from 'antd/es/breadcrumb/Breadcrumb';
-import React from 'react';
-import { IndexRouteObject, NonIndexRouteObject } from 'react-router-dom';
+import { ItemType } from "antd/es/breadcrumb/Breadcrumb";
+import React from "react";
+import { IndexRouteObject, NonIndexRouteObject } from "react-router-dom";
 
 interface NonIndexEntry extends NonIndexRouteObject {
   title?: string;

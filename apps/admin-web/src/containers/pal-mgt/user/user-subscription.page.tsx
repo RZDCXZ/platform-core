@@ -1,11 +1,11 @@
-import { ListSubscriptionsRequest } from '@haivivi/pal-sdk-ts';
-import { useParams } from 'react-router-dom';
+import { ListSubscriptionsRequest } from "@haivivi/pal-sdk-ts";
+import { useParams } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { useSubscriptionList } from 'src/features/pal-user';
-import { useSearch } from 'src/hook/search';
+import { AdTable } from "src/components/antd/ad-table";
+import { useSubscriptionList } from "src/features/pal-user";
+import { useSearch } from "src/hook/search";
 
-import { getUserSubscriptionColumns } from './user-subscription.column';
+import { getUserSubscriptionColumns } from "./user-subscription.column";
 
 const defaultQuery: ListSubscriptionsRequest = {
   _limit: 10,
@@ -33,7 +33,7 @@ function UserSubscriptionPage() {
   });
   const { _limit: limit = 10, _offset: offset = 0 } = request || {};
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -49,7 +49,7 @@ function UserSubscriptionPage() {
         columns={columns}
         title="套餐订阅"
         loading={loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={subscription}
         onChange={handleSearch}
         pagination={{

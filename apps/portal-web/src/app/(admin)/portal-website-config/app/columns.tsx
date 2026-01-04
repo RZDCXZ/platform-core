@@ -116,7 +116,7 @@ export const usePortalAppEditColumns = () => {
             enableResourcePicker: true,
             resourcePickerConfig: {
               allowedTypes: ["image", "gif"],
-              presetLabelKeys: [PresetLabelKey.PORTAL_APP_ICON]
+              presetLabelKeys: [PresetLabelKey.PORTAL_APP_ICON],
             },
             syncResource: true,
           }}

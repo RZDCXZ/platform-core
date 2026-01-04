@@ -1,9 +1,9 @@
-import { Menu, MenuProps } from 'antd';
-import { last } from 'lodash';
-import React, { useEffect } from 'react';
-import { UIMatch, useMatches, useNavigate } from 'react-router-dom';
+import { Menu, MenuProps } from "antd";
+import { last } from "lodash";
+import React, { useEffect } from "react";
+import { UIMatch, useMatches, useNavigate } from "react-router-dom";
 
-import { RouteHandle } from 'src/lib/react-sitemap';
+import { RouteHandle } from "src/lib/react-sitemap";
 
 export type NavProps = MenuProps & {
   // 是否使用replace模式跳转

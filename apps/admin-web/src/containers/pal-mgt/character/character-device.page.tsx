@@ -1,10 +1,10 @@
-import { ListVirtualDevicesRequest } from '@haivivi/pal-sdk-ts';
-import { useParams } from 'react-router-dom';
+import { ListVirtualDevicesRequest } from "@haivivi/pal-sdk-ts";
+import { useParams } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { useVirtualDevicesList } from 'src/features/virtual-device';
+import { AdTable } from "src/components/antd/ad-table";
+import { useVirtualDevicesList } from "src/features/virtual-device";
 
-import { getDeviceColumns } from './character-device.column';
+import { getDeviceColumns } from "./character-device.column";
 
 const defaultQuery: ListVirtualDevicesRequest = { _limit: 10, _offset: 0 };
 
@@ -36,7 +36,7 @@ function CharacterDevicePage() {
         columns={columns}
         title="设备使用"
         loading={loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={devices}
         onChange={handleChange}
         pagination={{

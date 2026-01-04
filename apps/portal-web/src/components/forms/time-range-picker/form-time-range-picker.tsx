@@ -130,7 +130,7 @@ function TimeRangeInput({
           type="time"
           value={localValue.end || ""}
           onChange={(e) => handleEndTimeChange(e.target.value)}
-          className="h-[18px] flex-1 appearance-none border-none bg-transparent p-0 text-center！ text-sm shadow-none outline-none focus-visible:outline-none focus-visible:ring-0 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
+          className="text-center！ h-[18px] flex-1 appearance-none border-none bg-transparent p-0 text-sm shadow-none outline-none focus-visible:outline-none focus-visible:ring-0 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
           placeholder={placeholder.end}
         />
       </div>

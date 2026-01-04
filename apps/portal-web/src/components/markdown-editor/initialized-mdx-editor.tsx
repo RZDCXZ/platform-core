@@ -125,8 +125,8 @@ export default function InitializedMDXEditor({
   editorRef: ForwardedRef<MDXEditorMethods> | null;
   showToolbar?: boolean;
 } & MDXEditorProps & {
-  imageUploadHandler?: (file: File) => Promise<string>;
-}) {
+    imageUploadHandler?: (file: File) => Promise<string>;
+  }) {
   const editorContainerRef = useRef<HTMLDivElement>(null);
 
   // 预处理 markdown 内容
@@ -146,30 +146,30 @@ export default function InitializedMDXEditor({
         imageUploadHandler: props.imageUploadHandler
           ? props.imageUploadHandler
           : async (image: File) => {
-            try {
-              // 创建一个 FileReader 对象来读取文件
-              const reader = new FileReader();
+              try {
+                // 创建一个 FileReader 对象来读取文件
+                const reader = new FileReader();
 
-              // 返回一个 Promise 来处理异步读取
-              return new Promise((resolve, reject) => {
-                reader.onload = () => {
-                  // reader.result 包含了 base64 编码的图片
-                  resolve(reader.result as string);
-                };
+                // 返回一个 Promise 来处理异步读取
+                return new Promise((resolve, reject) => {
+                  reader.onload = () => {
+                    // reader.result 包含了 base64 编码的图片
+                    resolve(reader.result as string);
+                  };
 
-                reader.onerror = () => {
-                  console.error("图片转换为 base64 失败");
-                  reject(new Error("图片转换为 base64 失败"));
-                };
+                  reader.onerror = () => {
+                    console.error("图片转换为 base64 失败");
+                    reject(new Error("图片转换为 base64 失败"));
+                  };
 
-                // 读取文件内容为 DataURL (base64)
-                reader.readAsDataURL(image);
-              });
-            } catch (error) {
-              console.error("图片处理失败:", error);
-              throw error;
-            }
-          },
+                  // 读取文件内容为 DataURL (base64)
+                  reader.readAsDataURL(image);
+                });
+              } catch (error) {
+                console.error("图片处理失败:", error);
+                throw error;
+              }
+            },
       }),
       tablePlugin(),
       thematicBreakPlugin(),

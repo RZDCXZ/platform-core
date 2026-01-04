@@ -9,7 +9,7 @@ import {
   countProjectGears,
   getGearState,
   getProjectGear,
-  listProjectGears
+  listProjectGears,
 } from "@/features/aiot/gear";
 import type { Gear } from "@/features/aiot/gear";
 import { type Device, getDeviceBySn } from "@/features/device";

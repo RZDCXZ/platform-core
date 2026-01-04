@@ -116,7 +116,7 @@ const useHook = ({ data, previewEndpoint }: HookProp) => {
     handleSaveAndSwitch,
     switchLanguage,
     previewEndpoint,
-    canEdit
+    canEdit,
   };
 };
 

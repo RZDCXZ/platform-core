@@ -15,7 +15,9 @@ import { FigurineCardDoc } from "../entities/figurine-card.entity";
 
 const sortParams = getSortParams(FigurineCardDoc);
 
-export class ListFigurineCardQuery extends OmitType(QueryDtoWithSoftDelete, ["_sort"]) {
+export class ListFigurineCardQuery extends OmitType(QueryDtoWithSoftDelete, [
+  "_sort",
+]) {
   /**
    * 按Id筛选
    */

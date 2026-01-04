@@ -1,11 +1,11 @@
-import { Button, Form } from 'antd';
-import { isEqual } from 'lodash';
-import { useContext, useEffect, useState } from 'react';
+import { Button, Form } from "antd";
+import { isEqual } from "lodash";
+import { useContext, useEffect, useState } from "react";
 
-import { HomeContext } from 'src/containers/official-op/website-content/context';
-import LanguageSelector from 'src/containers/official-op/website-content/language-selector';
-import { AsyncDocumentSelect } from 'src/features/documents-manage';
-import { langOptions } from 'src/features/website-content';
+import { HomeContext } from "src/containers/official-op/website-content/context";
+import LanguageSelector from "src/containers/official-op/website-content/language-selector";
+import { AsyncDocumentSelect } from "src/features/documents-manage";
+import { langOptions } from "src/features/website-content";
 
 interface FormValues {
   policy: string;
@@ -51,8 +51,8 @@ export function DocItem() {
   };
 
   const handleFinished = (values: FormValues) => {
-    const privacyPolicyParams = buildParams({ ...values, selectedlang }, 'policy');
-    const userAgreementContentParams = buildParams({ ...values, selectedlang }, 'agreement');
+    const privacyPolicyParams = buildParams({ ...values, selectedlang }, "policy");
+    const userAgreementContentParams = buildParams({ ...values, selectedlang }, "agreement");
     upsertAgreementContent(privacyPolicyParams, userAgreementContentParams);
   };
 

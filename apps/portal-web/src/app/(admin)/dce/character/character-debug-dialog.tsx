@@ -7,7 +7,11 @@ import { useEffect, useState } from "react";
 import { BaseDialog } from "@/components/dialog/base-dialog";
 import { Spin } from "@/components/loading";
 import { TextTruncate } from "@/components/text-truncate";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type { Character } from "@/features/character";
 import { useToast } from "@/hooks/use-toast";
 
@@ -15,7 +19,12 @@ import { getCharacterDebugInfoAction } from "./action";
 import { useCharacter } from "./use-character";
 
 export function CharacterDebugDialog() {
-  const { showDebugDialog, debugCharacterId, setDebugCharacterId, setShowDebugDialog } = useCharacter();
+  const {
+    showDebugDialog,
+    debugCharacterId,
+    setDebugCharacterId,
+    setShowDebugDialog,
+  } = useCharacter();
   const [character, setCharacter] = useState<Character | null>(null);
   const [loading, setLoading] = useState(false);
   const toaster = useToast();
@@ -59,17 +68,18 @@ export function CharacterDebugDialog() {
       onOpenChange={handleOpenChange}
       title={
         <div className="flex items-center gap-2">
-          <TextTruncate text={`查看角色"${character?.name}"的调试信息`} lines={1} />
+          <TextTruncate
+            text={`查看角色"${character?.name}"的调试信息`}
+            lines={1}
+          />
           {character && (
             <Tooltip>
               <TooltipTrigger>
                 <Copy
-                  className="text-[#2962FF] cursor-pointer"
+                  className="cursor-pointer text-[#2962FF]"
                   onClick={() => {
-                      copyToClipboard(
-                        JSON.stringify(character, null, 2),
-                      );
-                      toaster.success("复制成功");
+                    copyToClipboard(JSON.stringify(character, null, 2));
+                    toaster.success("复制成功");
                   }}
                   size={14}
                 />
@@ -100,4 +110,3 @@ export function CharacterDebugDialog() {
     </BaseDialog>
   );
 }
-

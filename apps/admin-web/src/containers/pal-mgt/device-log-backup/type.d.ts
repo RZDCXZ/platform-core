@@ -1,4 +1,4 @@
-import { DeviceLog, DeviceLogBackup } from '@haivivi/pal-sdk-ts';
+import { DeviceLog, DeviceLogBackup } from "@haivivi/pal-sdk-ts";
 
 export interface OutletContextData {
   deviceLogBackup: DeviceLogBackup;

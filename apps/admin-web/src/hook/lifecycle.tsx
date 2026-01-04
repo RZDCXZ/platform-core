@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef } from "react";
 
 export const useComponentWillMount = (method: Function) => {
   const isMethodCalled = useRef(false);

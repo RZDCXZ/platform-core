@@ -28,8 +28,13 @@ const columnHelper = createColumnHelper<GicGenRecord>();
 const exportColumnHelper = createColumnHelper<GiftCard>();
 
 export const useGicGenRecordColumns = () => {
-  const { mfrOptions, sellerOptions, setExportData, setExportVisible, planOptions } =
-    useGicGenRecord();
+  const {
+    mfrOptions,
+    sellerOptions,
+    setExportData,
+    setExportVisible,
+    planOptions,
+  } = useGicGenRecord();
   const { confirm } = useConfirmDialog();
   const toaster = useToast();
 
@@ -77,12 +82,17 @@ export const useGicGenRecordColumns = () => {
         fixed: "left",
       },
       cell: ({ row }) => {
-        const isPlanDeleted = planOptions.length > 0 &&
-          !planOptions.some((plan) => plan.value === row.original.generalCampaign.freePlan.id);
+        const isPlanDeleted =
+          planOptions.length > 0 &&
+          !planOptions.some(
+            (plan) => plan.value === row.original.generalCampaign.freePlan.id,
+          );
 
         return (
-          <div className="flex items-center gap-1.5 min-w-0">
-            <span className={`truncate block min-w-0 ${isPlanDeleted ? "text-destructive" : ""}`}>
+          <div className="flex min-w-0 items-center gap-1.5">
+            <span
+              className={`block min-w-0 truncate ${isPlanDeleted ? "text-destructive" : ""}`}
+            >
               {row.original.generalCampaign.name}
             </span>
             {isPlanDeleted && (
@@ -167,23 +177,23 @@ export const useGicGenRecordColumns = () => {
             renderAction:
               inactiveCount === 0
                 ? () => (
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <span className="inline-flex">
-                        <Button
-                          aria-label="批量解禁"
-                          variant="ghost"
-                          size="sm"
-                          disabled
-                          className="!h-4 cursor-not-allowed !p-0 opacity-50"
-                        >
-                          <Unlock size={16} />
-                        </Button>
-                      </span>
-                    </TooltipTrigger>
-                    <TooltipContent>均处于解禁状态</TooltipContent>
-                  </Tooltip>
-                )
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <span className="inline-flex">
+                          <Button
+                            aria-label="批量解禁"
+                            variant="ghost"
+                            size="sm"
+                            disabled
+                            className="!h-4 cursor-not-allowed !p-0 opacity-50"
+                          >
+                            <Unlock size={16} />
+                          </Button>
+                        </span>
+                      </TooltipTrigger>
+                      <TooltipContent>均处于解禁状态</TooltipContent>
+                    </Tooltip>
+                  )
                 : undefined,
           },
           {

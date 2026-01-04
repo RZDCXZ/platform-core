@@ -41,11 +41,12 @@ export function CreateTriggerModal({
       }
 
       const response = await callActionWithIntercept(
-        () => createTriggerAction({
-          ...data,
-          target: character.id,
-        }),
-        { toast }
+        () =>
+          createTriggerAction({
+            ...data,
+            target: character.id,
+          }),
+        { toast },
       );
 
       if (!response) return;

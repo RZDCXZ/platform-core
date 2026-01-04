@@ -1,14 +1,14 @@
-import { Character, CharacterType } from '@haivivi/pal-sdk-ts';
-import { Empty, Select, Spin, Tag } from 'antd';
-import type { SelectProps } from 'antd';
-import { isMongoId } from 'class-validator';
-import { debounce } from 'lodash';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Character, CharacterType } from "@haivivi/pal-sdk-ts";
+import { Empty, Select, Spin, Tag } from "antd";
+import type { SelectProps } from "antd";
+import { isMongoId } from "class-validator";
+import { debounce } from "lodash";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 
-import { useApi } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import { useApi } from "src/lib/react-api";
+import { pal } from "src/services";
 
-import { characterTypeUiList, useCharactersList, useListPresetPrompts, useTagsList } from './crud';
+import { characterTypeUiList, useCharactersList, useListPresetPrompts, useTagsList } from "./crud";
 
 /**
  * 角色类型选择
@@ -59,7 +59,7 @@ export function CharacterTagSelect(props: SelectProps) {
     ...{
       loading: !fetched || loading,
       disabled: !fetched,
-      placeholder: !fetched ? '加载中...' : props.placeholder,
+      placeholder: !fetched ? "加载中..." : props.placeholder,
       defaultValue: !fetched ? [] : props.defaultValue,
       key: !fetched ? `${baseKey}_loading` : baseKey,
     },
@@ -120,7 +120,7 @@ export function PresetPromptsSelect(props: SelectProps) {
     <Select
       mode="tags"
       placeholder="预设提示词"
-      filterOption={(input, option) => ((option?.label ?? '') as string).includes(input)}
+      filterOption={(input, option) => ((option?.label ?? "") as string).includes(input)}
       {...props}
       options={presetPrompts.map((item) => ({ label: item.title, value: item.id }))}
     />
@@ -140,9 +140,9 @@ export function AsyncCharacterSelect({ debounceTimeout = 800, ...props }: Deboun
   const fetchRef = useRef(0);
   function validateInput(input: string) {
     if (isMongoId(input)) {
-      return 'id';
+      return "id";
     }
-    return 'name_like';
+    return "name_like";
   }
   const getOptions = (values: Character[]) => {
     return values.map((item) => ({

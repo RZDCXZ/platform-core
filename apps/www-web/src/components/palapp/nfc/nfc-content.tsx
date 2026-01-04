@@ -21,7 +21,7 @@ export default function NFCContent({
     <div className="flex flex-col items-center justify-center">
       <div className="flex flex-col items-center justify-center p-6 pb-8 [@media(min-aspect-ratio:430/816)]:p-0">
         {character ? (
-          <div className="h-64 w-64 relative">
+          <div className="relative h-64 w-64">
             <MediaDisplay assets={character} className="h-full w-full" />
           </div>
         ) : null}
@@ -35,7 +35,7 @@ export default function NFCContent({
           <div className="absolute bottom-2 right-1 z-10 h-20 w-20">
             <Image src="/assets/nfc/nfc-bow.png" alt="bow" fill />
           </div>
-          <div className="w-56 absolute left-4 top-4 z-20 flex h-12 text-center text-base font-normal text-black">
+          <div className="absolute left-4 top-4 z-20 flex h-12 w-56 text-center text-base font-normal text-black">
             <p className="absolute left-0 right-0 top-0 flex h-6 flex-row items-center justify-center gap-1 text-center leading-6">
               {lang === LANGUAGES.ZH ? "搭配" : "Pair with"}
               <Image
@@ -61,7 +61,7 @@ export default function NFCContent({
             <p className="text-center text-xl font-medium leading-6 text-black">
               {lang === LANGUAGES.ZH ? "你好呀，我是" : "HELLO, I AM"}
             </p>
-            <div className="w-64 relative h-20">
+            <div className="relative h-20 w-64">
               <MediaDisplay assets={signature} className="h-full w-full" />
             </div>
           </>

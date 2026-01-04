@@ -47,56 +47,53 @@ const useHook = (config: ExtendedLayoutConfig = {}): LayoutState => {
   // 合并各种配置
   const mergedButtonConfig = useMemo(
     () => mergeButtonConfig(DEFAULT_CONFIGS.button, selectorConfigs.button),
-    [selectorConfigs.button]
+    [selectorConfigs.button],
   );
 
   const mergedDragDropConfig = useMemo(
     () =>
       mergeDragDropConfig(DEFAULT_CONFIGS.dragDrop, selectorConfigs.dragDrop),
-    [selectorConfigs.dragDrop]
+    [selectorConfigs.dragDrop],
   );
 
   const mergedMediaSelectorConfig = useMemo(
     () =>
-      mergeMediaSelectorConfig(
-        DEFAULT_CONFIGS.media,
-        selectorConfigs.media
-      ),
-    [selectorConfigs.media]
+      mergeMediaSelectorConfig(DEFAULT_CONFIGS.media, selectorConfigs.media),
+    [selectorConfigs.media],
   );
 
   const mergedFileListTextConfig = useMemo(
     () =>
       mergeFileListTextConfig(
         DEFAULT_CONFIGS.fileListText,
-        listConfigs.fileListText
+        listConfigs.fileListText,
       ),
-    [listConfigs.fileListText]
+    [listConfigs.fileListText],
   );
 
   const mergedFileListMediaConfig = useMemo(
     () =>
       mergeFileListMediaConfig(
         DEFAULT_CONFIGS.fileListMedia,
-        listConfigs.fileListMedia
+        listConfigs.fileListMedia,
       ),
-    [listConfigs.fileListMedia]
+    [listConfigs.fileListMedia],
   );
 
   const mergedFileItemMediaConfig = useMemo(
     () =>
       mergeFileItemMediaConfig(
         DEFAULT_CONFIGS.fileItemMedia,
-        listConfigs.fileItemMedia
+        listConfigs.fileItemMedia,
       ),
-    [listConfigs.fileItemMedia]
+    [listConfigs.fileItemMedia],
   );
 
   // 智能合并 customInputs，确保默认 URL 输入组件始终存在
   const mergedCustomInputs: CustomInputConfig[] = useMemo(() => {
     // 检查用户配置中是否已存在 URL 输入组件
     const hasUrlInput = customInputs.some(
-      (input) => input.key === DEFAULT_URL_INPUT_CONFIG.key
+      (input) => input.key === DEFAULT_URL_INPUT_CONFIG.key,
     );
 
     // 如果用户没有配置 URL 输入组件，则在开头添加默认的
@@ -111,14 +108,20 @@ const useHook = (config: ExtendedLayoutConfig = {}): LayoutState => {
   // 为选择器过滤的 customInputs（location 为 "selector" 或 "both"）
   const selectorCustomInputs: CustomInputConfig[] = useMemo(() => {
     return mergedCustomInputs.filter(
-      (input) => !input.location || input.location === "selector" || input.location === "both"
+      (input) =>
+        !input.location ||
+        input.location === "selector" ||
+        input.location === "both",
     );
   }, [mergedCustomInputs]);
 
   // 为文件项过滤的 customInputs（location 为 "item" 或 "both"）
   const itemCustomInputs: CustomInputConfig[] = useMemo(() => {
     return mergedCustomInputs.filter(
-      (input) => !input.location || input.location === "item" || input.location === "both"
+      (input) =>
+        !input.location ||
+        input.location === "item" ||
+        input.location === "both",
     );
   }, [mergedCustomInputs]);
 

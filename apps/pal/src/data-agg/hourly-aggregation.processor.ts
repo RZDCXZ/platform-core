@@ -64,10 +64,14 @@ export class HourlyAggregationProcessor implements OnModuleInit {
         );
 
       // 记录聚合结果
-      job.log(`Aggregation completed: ${aggregationResult.successfulHours}/${aggregationResult.processedHours} hours processed successfully`);
+      job.log(
+        `Aggregation completed: ${aggregationResult.successfulHours}/${aggregationResult.processedHours} hours processed successfully`,
+      );
 
       if (aggregationResult.totalErrors > 0) {
-        job.log(`Warning: ${aggregationResult.totalErrors} errors occurred during aggregation`);
+        job.log(
+          `Warning: ${aggregationResult.totalErrors} errors occurred during aggregation`,
+        );
         result.message = `Completed with ${aggregationResult.totalErrors} errors`;
         result.data = aggregationResult;
       } else {

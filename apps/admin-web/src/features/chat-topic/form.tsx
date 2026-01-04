@@ -1,13 +1,13 @@
-import { ChatTopic } from '@haivivi/pal-sdk-ts';
-import { Empty, Select, SelectProps, Spin } from 'antd';
-import { isMongoId } from 'class-validator';
-import { debounce } from 'lodash';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { ChatTopic } from "@haivivi/pal-sdk-ts";
+import { Empty, Select, SelectProps, Spin } from "antd";
+import { isMongoId } from "class-validator";
+import { debounce } from "lodash";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { useApi } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import { useApi } from "src/lib/react-api";
+import { pal } from "src/services";
 
-import { useChatTopicList } from './crud';
+import { useChatTopicList } from "./crud";
 
 export function ChatTopicSelect(props: SelectProps) {
   const [{ result: chatTopics = [] }] = useChatTopicList({
@@ -37,9 +37,9 @@ export function AsyncChatTopicSelect({ debounceTimeout = 800, ...props }: Deboun
   const fetchRef = useRef(0);
   function validateInput(input: string) {
     if (isMongoId(input)) {
-      return 'id';
+      return "id";
     }
-    return 'title_like';
+    return "title_like";
   }
   const getOptions = (values: ChatTopic[]) => {
     return values.map((item) => ({

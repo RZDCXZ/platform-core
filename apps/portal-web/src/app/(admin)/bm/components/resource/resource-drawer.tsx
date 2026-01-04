@@ -50,9 +50,13 @@ export function ResourceDrawer() {
       title={`${currentMaterial?.name} 的资源`}
       contentClassName="min-w-[740px] !gap-0 !pb-0 flex flex-col"
     >
-      <Spin spinning={loading} tip="添加中..." className="flex flex-col flex-1 min-h-0">
+      <Spin
+        spinning={loading}
+        tip="添加中..."
+        className="flex min-h-0 flex-1 flex-col"
+      >
         {!archived && (
-          <div className="flex items-center justify-start px-4 py-4 flex-shrink-0">
+          <div className="flex flex-shrink-0 items-center justify-start px-4 py-4">
             <PermissionGuard
               requiredPermissions={[permissions.bm.material.edit]}
             >
@@ -90,7 +94,7 @@ export function ResourceDrawer() {
             </PermissionGuard>
           </div>
         )}
-        <div className="flex-1 min-h-0">
+        <div className="min-h-0 flex-1">
           <ResourceTable />
         </div>
       </Spin>

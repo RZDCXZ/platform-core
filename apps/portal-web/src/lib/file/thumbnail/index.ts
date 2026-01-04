@@ -7,8 +7,8 @@ export type {
   PDFThumbnailOptions,
 } from "./types";
 
-export {generateImageThumbnail } from "./generators/image-generator";
-export {generateVideoThumbnail } from "./generators/video-generator";
-export {generatePDFThumbnail } from "./generators/pdf-generator";
+export { generateImageThumbnail } from "./generators/image-generator";
+export { generateVideoThumbnail } from "./generators/video-generator";
+export { generatePDFThumbnail } from "./generators/pdf-generator";
 
 export { generateThumbnail } from "./thumbnail";

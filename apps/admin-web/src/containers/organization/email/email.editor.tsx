@@ -1,8 +1,8 @@
-import { Email, EmailStatus, EmailTransporter } from '@haivivi/auth-sdk-ts';
-import { Button, Col, Flex, Form, Input, Modal, Radio, Row } from 'antd';
-import { useState } from 'react';
+import { Email, EmailStatus, EmailTransporter } from "@haivivi/auth-sdk-ts";
+import { Button, Col, Flex, Form, Input, Modal, Radio, Row } from "antd";
+import { useState } from "react";
 
-import { toEmailTransporterText } from 'src/features/namespace';
+import { toEmailTransporterText } from "src/features/namespace";
 
 interface EmailEditorProps {
   onClose?: () => void;
@@ -63,7 +63,7 @@ const EmailEditor = (props: EmailEditorProps) => {
       closeIcon={false}
     >
       <Row style={{ marginTop: 20 }}>
-        <Col span={6} style={{ textAlign: 'right', paddingRight: 8 }}>
+        <Col span={6} style={{ textAlign: "right", paddingRight: 8 }}>
           邮件发送渠道:
         </Col>
         <Col span={18}>
@@ -86,11 +86,11 @@ const EmailEditor = (props: EmailEditorProps) => {
           }}
           initialValues={initialEmail?.nodemailer}
         >
-          <Form.Item label="服务器地址" name="host" required rules={[{ required: true, message: '请输入服务器地址' }]}>
+          <Form.Item label="服务器地址" name="host" required rules={[{ required: true, message: "请输入服务器地址" }]}>
             <Input placeholder="请输入服务器地址" />
           </Form.Item>
 
-          <Form.Item label="端口号" name="port" required rules={[{ required: true, message: '请输入端口号' }]}>
+          <Form.Item label="端口号" name="port" required rules={[{ required: true, message: "请输入端口号" }]}>
             <Input placeholder="请输入端口号" />
           </Form.Item>
 
@@ -99,10 +99,10 @@ const EmailEditor = (props: EmailEditorProps) => {
             name="from"
             required
             rules={[
-              { required: true, message: '请输入发件箱' },
+              { required: true, message: "请输入发件箱" },
               {
-                type: 'email',
-                message: '请输入正确的邮箱格式',
+                type: "email",
+                message: "请输入正确的邮箱格式",
               },
             ]}
           >
@@ -113,7 +113,7 @@ const EmailEditor = (props: EmailEditorProps) => {
             label="是否开启加密保护"
             name="secure"
             required
-            rules={[{ required: true, message: '请选择是否开启加密保护' }]}
+            rules={[{ required: true, message: "请选择是否开启加密保护" }]}
           >
             <Radio.Group>
               <Radio value={true}>是</Radio>
@@ -125,7 +125,7 @@ const EmailEditor = (props: EmailEditorProps) => {
             label="是否开启认证保护"
             name="authorize"
             required
-            rules={[{ required: true, message: '请选择是否开启认证保护' }]}
+            rules={[{ required: true, message: "请选择是否开启认证保护" }]}
           >
             <Radio.Group>
               <Radio value={true}>是</Radio>
@@ -133,11 +133,11 @@ const EmailEditor = (props: EmailEditorProps) => {
             </Radio.Group>
           </Form.Item>
 
-          <Form.Item label="用户名" name="username" required rules={[{ required: true, message: '请输入用户名' }]}>
+          <Form.Item label="用户名" name="username" required rules={[{ required: true, message: "请输入用户名" }]}>
             <Input placeholder="请输入用户名" />
           </Form.Item>
 
-          <Form.Item label="密码" name="password" required rules={[{ required: true, message: '请输入密码' }]}>
+          <Form.Item label="密码" name="password" required rules={[{ required: true, message: "请输入密码" }]}>
             <Input placeholder="请输入密码" />
           </Form.Item>
 
@@ -145,7 +145,7 @@ const EmailEditor = (props: EmailEditorProps) => {
             label="内容模板"
             name="htmlContent"
             required
-            rules={[{ required: true, message: '请输入内容模板' }]}
+            rules={[{ required: true, message: "请输入内容模板" }]}
           >
             <Input.TextArea autoSize={{ minRows: 5, maxRows: 10 }} placeholder="请输入内容模板" />
           </Form.Item>
@@ -164,7 +164,7 @@ const EmailEditor = (props: EmailEditorProps) => {
           }}
           initialValues={initialEmail?.postmark}
         >
-          <Form.Item label="API Token" name="token" required rules={[{ required: true, message: '请输入API Token' }]}>
+          <Form.Item label="API Token" name="token" required rules={[{ required: true, message: "请输入API Token" }]}>
             <Input placeholder="请输入API Token" />
           </Form.Item>
 
@@ -173,10 +173,10 @@ const EmailEditor = (props: EmailEditorProps) => {
             name="from"
             required
             rules={[
-              { required: true, message: '请输入发件箱' },
+              { required: true, message: "请输入发件箱" },
               {
-                type: 'email',
-                message: '请输入正确的邮箱格式',
+                type: "email",
+                message: "请输入正确的邮箱格式",
               },
             ]}
           >
@@ -187,7 +187,7 @@ const EmailEditor = (props: EmailEditorProps) => {
             label="内容模板"
             name="htmlContent"
             required
-            rules={[{ required: true, message: '请输入内容模板' }]}
+            rules={[{ required: true, message: "请输入内容模板" }]}
           >
             <Input.TextArea autoSize={{ minRows: 5, maxRows: 10 }} placeholder="请输入内容模板" />
           </Form.Item>

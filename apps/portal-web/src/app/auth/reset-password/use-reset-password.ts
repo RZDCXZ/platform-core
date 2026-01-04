@@ -38,7 +38,6 @@ const useResetPassword = () => {
   const setErrors = (errors: Record<string, any>) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 模板遗留问题，暂时忽略
     Object.entries(errors).forEach(([key, value]: any[]) => {
-
       setError(key, { message: value });
     });
   };

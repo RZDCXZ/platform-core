@@ -39,4 +39,6 @@ export const createGeneralCampaignSchema = z.object({
   expireAt: z.date({ message: "请选择兑换截止日期" }),
 });
 
-export type CreateGeneralCampaignSchemaType = z.infer<typeof createGeneralCampaignSchema>;
+export type CreateGeneralCampaignSchemaType = z.infer<
+  typeof createGeneralCampaignSchema
+>;

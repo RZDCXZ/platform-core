@@ -54,9 +54,12 @@ export function EditableCellInput({
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
   const [displayError, setDisplayError] = useState<string | null>(null);
-  const [localFieldError, setLocalFieldError] = useState<string | null>(fieldError || null);
+  const [localFieldError, setLocalFieldError] = useState<string | null>(
+    fieldError || null,
+  );
   const inputRef = useRef<HTMLInputElement>(null);
-  const disableEdit = disableEditProp || table.options.meta?.context.disableEdit;
+  const disableEdit =
+    disableEditProp || table.options.meta?.context.disableEdit;
 
   const { validateAndUpdate, error, reset } = useFieldValidator({
     schema,
@@ -195,7 +198,7 @@ export function EditableCellInput({
             setIsEditing(true);
           }}
         >
-          <div className="flex items-center gap-1.5 min-w-0 flex-1">
+          <div className="flex min-w-0 flex-1 items-center gap-1.5">
             <TextTruncate text={String(value)} lines={1} />
             {displaySuffix && <span className="shrink-0">{displaySuffix}</span>}
           </div>

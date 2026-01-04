@@ -51,23 +51,23 @@ export function FaqItem({
 
   return (
     <Card
-      className="group relative cursor-default w-full rounded p-4 shadow-none"
+      className="group relative w-full cursor-default rounded p-4 shadow-none"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => !deletePopoverOpen && setIsHovered(false)}
     >
       {/* 拖拽图标 */}
       {!disabled && (
-        <div className="absolute left-4 top-1/2 -translate-y-1/2 cursor-grab    ">
+        <div className="absolute left-4 top-1/2 -translate-y-1/2 cursor-grab">
           <GripVertical size={16} />
         </div>
       )}
 
-      {(isHovered && !disabled) && (
+      {isHovered && !disabled && (
         <Popover open={deletePopoverOpen} onOpenChange={setDeletePopoverOpen}>
           <Tooltip>
             <TooltipTrigger asChild>
               <PopoverTrigger asChild>
-                <XCircle className="absolute -right-2 -top-2 h-5 w-5 cursor-pointer text-foreground" />
+                <XCircle className="text-foreground absolute -right-2 -top-2 h-5 w-5 cursor-pointer" />
               </PopoverTrigger>
             </TooltipTrigger>
             <TooltipContent>删除</TooltipContent>
@@ -117,7 +117,9 @@ export function FaqItem({
           </>
         ) : (
           <>
-            <div className="font-semibold text-blue-600 shadow-none">{item.question || ""}</div>
+            <div className="font-semibold text-blue-600 shadow-none">
+              {item.question || ""}
+            </div>
             <div>{item.answer || ""}</div>
           </>
         )}

@@ -1,10 +1,10 @@
-import type { ResourcePolicy as BaseResourcePolicy } from '@haivivi/portal-sdk-ts-fetch';
+import type { ResourcePolicy as BaseResourcePolicy } from "@haivivi/portal-sdk-ts-fetch";
 
-import { portalClient } from 'src/lib/sdk';
-import { IResponsePaginated } from 'src/types/actions';
+import { portalClient } from "src/lib/sdk";
+import { IResponsePaginated } from "src/types/actions";
 
-import { toResourcePolicy } from './dto';
-import { CreateResourcePolicyDto, ListResourcePolicyQuery, ResourcePolicy, UpdateResourcePolicyDto } from './types';
+import { toResourcePolicy } from "./dto";
+import { CreateResourcePolicyDto, ListResourcePolicyQuery, ResourcePolicy, UpdateResourcePolicyDto } from "./types";
 
 /**
  * 列出访问策略
@@ -16,7 +16,7 @@ export async function listResourcePolicys(
 ): Promise<IResponsePaginated<ResourcePolicy>> {
   const { limit = 10, offset = 0, sort, ...filter } = query;
   const res = await portalClient.get<BaseResourcePolicy[]>({
-    url: '/resource-policies',
+    url: "/resource-policies",
     query: {
       _limit: limit,
       _offset: offset,
@@ -24,7 +24,7 @@ export async function listResourcePolicys(
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   const data = res.data as BaseResourcePolicy[];
   return {
     result: data.map(toResourcePolicy),
@@ -44,7 +44,7 @@ export async function createResourcePolicy(dto: CreateResourcePolicyDto): Promis
     });
     return toResourcePolicy(res.data);
   } catch (error) {
-    console.error('Failed to create resourcePolicy:', error);
+    console.error("Failed to create resourcePolicy:", error);
     throw error;
   }
 }
@@ -63,7 +63,7 @@ export async function deleteResourcePolicy(id: string): Promise<void> {
     });
     console.log(`ResourcePolicy with ID ${id} deleted successfully.`);
   } catch (error) {
-    console.error('Failed to delete resourcePolicy:', error);
+    console.error("Failed to delete resourcePolicy:", error);
     throw error;
   }
 }
@@ -84,7 +84,7 @@ export async function updateResourcePolicy(id: string, dto: UpdateResourcePolicy
     });
     return toResourcePolicy(res.data);
   } catch (error) {
-    console.error('Failed to update resourcePolicy:', error);
+    console.error("Failed to update resourcePolicy:", error);
     throw error;
   }
 }
@@ -118,21 +118,21 @@ export async function syncResourcePolicy(id: string): Promise<void> {
     });
     console.log(`ResourcePolicy with ID ${id} sync successfully.`);
   } catch (error) {
-    console.error('Failed to sync resourcePolicy:', error);
+    console.error("Failed to sync resourcePolicy:", error);
     throw error;
   }
 }
 
 export const resourcePolicyApiErrorMap: { [key: string]: { [key: string]: string } } = {
-  DEVICE_SERIES_NOT_FOUND: { resource: '设备系列资源不存在' },
-  PRODUCT_NOT_FOUND: { resource: '产品资源不存在' },
-  RESELLER_NOT_FOUND: { resource: '经销商资源不存在' },
-  CHARACTER_NOT_FOUND: { resource: '角色资源不存在' },
-  PARTNER_NOT_FOUND: { scope: '输入的合作伙伴不存在' },
+  DEVICE_SERIES_NOT_FOUND: { resource: "设备系列资源不存在" },
+  PRODUCT_NOT_FOUND: { resource: "产品资源不存在" },
+  RESELLER_NOT_FOUND: { resource: "经销商资源不存在" },
+  CHARACTER_NOT_FOUND: { resource: "角色资源不存在" },
+  PARTNER_NOT_FOUND: { scope: "输入的合作伙伴不存在" },
   DUPLICATE: {
-    scopeLevel: '已存在相同的范围',
-    scope: '已存在相同的范围',
-    resource: '已存在相同的资源',
-    resourceType: '已存在相同的资源',
+    scopeLevel: "已存在相同的范围",
+    scope: "已存在相同的范围",
+    resource: "已存在相同的资源",
+    resourceType: "已存在相同的资源",
   },
 };

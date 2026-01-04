@@ -1,5 +1,5 @@
-import { PushProject } from '../project';
-import { Provider } from '../provider';
+import { PushProject } from "../project";
+import { Provider } from "../provider";
 
 export type SMSSignature = {
   project: PushProject;
@@ -20,7 +20,7 @@ export interface ListSMSSignaturesQuery {
   count?: boolean;
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
   providerId?: string;
   signatureId?: string;
   description?: string;

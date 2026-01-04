@@ -1,7 +1,7 @@
 import { Trash2 } from "lucide-react";
 
 import { editTriggerInfoSchema } from "@/app/(admin)/dce/character/schema";
-import {TriggerPromptsEditCell} from "@/app/(admin)/dce/components/trigger-prompts-edit-cell/trigger-prompts-edit-cell";
+import { TriggerPromptsEditCell } from "@/app/(admin)/dce/components/trigger-prompts-edit-cell/trigger-prompts-edit-cell";
 import { TriggerWebsiteSettingEditCell } from "@/app/(admin)/dce/components/trigger-website-setting-cell";
 import {
   createColumnHelper,
@@ -15,10 +15,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import {
-  type Trigger,
-  type TriggerType,
-} from "@/features/trigger";
+import { type Trigger, type TriggerType } from "@/features/trigger";
 
 const columnHelper = createColumnHelper<Trigger>();
 

@@ -1,7 +1,7 @@
-import { GetSubscriptionRequest, ListSubscriptionsRequest, PalUser, Subscription } from '@haivivi/pal-sdk-ts';
-import { AxiosRequestConfig } from 'axios';
+import { GetSubscriptionRequest, ListSubscriptionsRequest, PalUser, Subscription } from "@haivivi/pal-sdk-ts";
+import { AxiosRequestConfig } from "axios";
 
-import { pal } from 'src/services';
+import { pal } from "src/services";
 
 export interface ExpanSubscription extends Subscription {
   user?: PalUser;

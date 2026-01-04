@@ -64,10 +64,7 @@ export const useResourceColumns = ({
       header: "资源",
       cell: ({ row }) =>
         row.original.url ? (
-          <FileThumbnail
-            fileUrl={row.original.url}
-            enablePreview={false}
-          />
+          <FileThumbnail fileUrl={row.original.url} enablePreview={false} />
         ) : null,
     }),
     columnHelper.accessor("name", {

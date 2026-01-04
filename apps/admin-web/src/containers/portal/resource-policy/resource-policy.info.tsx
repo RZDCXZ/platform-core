@@ -1,15 +1,15 @@
-import { Card, Descriptions, Image } from 'antd';
-import { Link, useOutletContext } from 'react-router-dom';
-import styled from 'styled-components';
+import { Card, Descriptions, Image } from "antd";
+import { Link, useOutletContext } from "react-router-dom";
+import styled from "styled-components";
 
 import {
   toResourcePolicyResourceTypeText,
   toResourcePolicyResourceUrl,
   toResourcePolicyScopeLevelText,
   toResourcePolicyScopeUrl,
-} from 'src/features/resource-policy';
+} from "src/features/resource-policy";
 
-import { OutletContextData } from './type';
+import { OutletContextData } from "./type";
 
 const ResourcePolicyInfoPage: React.FC = () => {
   const { resourcePolicy } = useOutletContext<OutletContextData>();
@@ -22,7 +22,7 @@ const ResourcePolicyInfoPage: React.FC = () => {
       <Card title="基本信息">
         <Descriptions column={1}>
           <Descriptions.Item label="策略 ID">{resourcePolicy.id}</Descriptions.Item>
-          <Descriptions.Item label="标题">{resourcePolicy.title || '--'}</Descriptions.Item>
+          <Descriptions.Item label="标题">{resourcePolicy.title || "--"}</Descriptions.Item>
           <Descriptions.Item label="范围层级">
             {toResourcePolicyScopeLevelText(resourcePolicy.scopeLevel)}
           </Descriptions.Item>
@@ -37,11 +37,11 @@ const ResourcePolicyInfoPage: React.FC = () => {
           </Descriptions.Item>
           <Descriptions.Item label="显示顺序">{resourcePolicy.displayOrder}</Descriptions.Item>
           <Descriptions.Item label="筛选参数">
-            <pre style={{ whiteSpace: 'pre-wrap' }}>{JSON.stringify(resourcePolicy.filters, null, 2)} </pre>
+            <pre style={{ whiteSpace: "pre-wrap" }}>{JSON.stringify(resourcePolicy.filters, null, 2)} </pre>
           </Descriptions.Item>
-          <Descriptions.Item label="描述">{resourcePolicy.description || '--'}</Descriptions.Item>
+          <Descriptions.Item label="描述">{resourcePolicy.description || "--"}</Descriptions.Item>
           <Descriptions.Item label="缩略图">
-            {resourcePolicy.thumbnail ? <Image src={resourcePolicy.thumbnail} width={100} /> : '--'}
+            {resourcePolicy.thumbnail ? <Image src={resourcePolicy.thumbnail} width={100} /> : "--"}
           </Descriptions.Item>
         </Descriptions>
       </Card>

@@ -1,62 +1,62 @@
-import { Avatar, Col, List, Row } from 'antd';
-import ReactECharts from 'echarts-for-react';
-import styled from 'styled-components';
+import { Avatar, Col, List, Row } from "antd";
+import ReactECharts from "echarts-for-react";
+import styled from "styled-components";
 
 interface CustomAvatarProps {
   color: string;
 }
 
-const color = ['#4096ff', '#36cfc9', '#00cc33', '#fadb14', '#f759ab', '#9254de'];
+const color = ["#4096ff", "#36cfc9", "#00cc33", "#fadb14", "#f759ab", "#9254de"];
 const data = [
-  { value: 36, name: '小猪佩奇' },
-  { value: 20, name: '小猪乔治' },
-  { value: 16, name: '小羊肖恩' },
-  { value: 10, name: '姆明' },
-  { value: 9, name: '皮卡丘' },
-  { value: 8, name: '其他' },
+  { value: 36, name: "小猪佩奇" },
+  { value: 20, name: "小猪乔治" },
+  { value: 16, name: "小羊肖恩" },
+  { value: 10, name: "姆明" },
+  { value: 9, name: "皮卡丘" },
+  { value: 8, name: "其他" },
 ];
 
 const option = {
   tooltip: {
-    trigger: 'item',
+    trigger: "item",
   },
   graphic: [
     {
-      type: 'text',
-      left: 'center',
-      top: '40%',
+      type: "text",
+      left: "center",
+      top: "40%",
       style: {
-        text: '使用量',
-        textAlign: 'center',
-        fill: '#aaa',
-        fontSize: '16px',
+        text: "使用量",
+        textAlign: "center",
+        fill: "#aaa",
+        fontSize: "16px",
       },
     },
     {
-      type: 'text',
-      left: 'center',
-      top: '50%',
+      type: "text",
+      left: "center",
+      top: "50%",
       style: {
-        text: '123224',
-        textAlign: 'center',
-        fill: '#333',
-        fontSize: '24px',
+        text: "123224",
+        textAlign: "center",
+        fill: "#333",
+        fontSize: "24px",
         fontWeight: 600,
       },
     },
   ],
   series: [
     {
-      name: 'Access From',
-      type: 'pie',
-      radius: ['65%', '90%'],
+      name: "Access From",
+      type: "pie",
+      radius: ["65%", "90%"],
       avoidLabelOverlap: false,
       label: {
         show: false,
-        position: 'center',
+        position: "center",
       },
       itemStyle: {
-        borderColor: '#fff',
+        borderColor: "#fff",
         borderWidth: 5,
       },
       labelLine: {
@@ -77,7 +77,7 @@ export const TypeRatioCard = () => {
         <div className="chart-list">
           <Row gutter={24} justify="space-between">
             <Col span={12}>
-              <ReactECharts option={option} style={{ width: '100%' }} />
+              <ReactECharts option={option} style={{ width: "100%" }} />
             </Col>
             <Col span={12}>
               <div className="list">

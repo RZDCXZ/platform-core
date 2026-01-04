@@ -14,9 +14,7 @@
  */
 
 // === 文件格式化工具 ===
-export {
-  convertToUploadFileInfo,
-} from "./format";
+export { convertToUploadFileInfo } from "./format";
 
 // === 文件类型处理工具 ===
 export {
@@ -47,9 +45,7 @@ export {
 export type { NormalizedUploaderConfig } from "./config";
 
 // === UI 图标工具 ===
-export {
-  getStatusIcon,
-} from "./icons";
+export { getStatusIcon } from "./icons";
 
 // === MD5 计算工具 ===
 export {
@@ -59,8 +55,4 @@ export {
   checkFileExists,
 } from "./md5";
 
-export type {
-  Md5ProgressCallback,
-  Md5Options,
-  Md5Result,
-} from "./md5";
+export type { Md5ProgressCallback, Md5Options, Md5Result } from "./md5";

@@ -18,7 +18,7 @@ export function TableCard({ className, children }: TableCardProps) {
   return (
     <div
       className={cn(
-        "bg-card border-border flex size-full min-h-0 flex-col gap-0 rounded-lg border-[0.5px] shadow-card",
+        "bg-card border-border shadow-card flex size-full min-h-0 flex-col gap-0 rounded-lg border-[0.5px]",
         className,
       )}
     >

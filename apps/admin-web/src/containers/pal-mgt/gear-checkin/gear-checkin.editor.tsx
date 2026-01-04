@@ -1,20 +1,20 @@
-import { CreateGearCheckInRecordDto } from '@haivivi/pal-sdk-ts';
-import { Button, DatePicker, Form, Input, message, Space } from 'antd';
-import { useNavigate } from 'react-router-dom';
-import { styled } from 'styled-components';
+import { CreateGearCheckInRecordDto } from "@haivivi/pal-sdk-ts";
+import { Button, DatePicker, Form, Input, message, Space } from "antd";
+import { useNavigate } from "react-router-dom";
+import { styled } from "styled-components";
 
-import { gearCheckInApiErrorMap, GearCheckInRecordTypeSelect } from 'src/features/gear-checkin';
-import { useApi } from 'src/lib/react-api';
-import { validateMongoId } from 'src/lib/validate';
-import { ApiError, pal, passPalApiErrors } from 'src/services';
+import { gearCheckInApiErrorMap, GearCheckInRecordTypeSelect } from "src/features/gear-checkin";
+import { useApi } from "src/lib/react-api";
+import { validateMongoId } from "src/lib/validate";
+import { ApiError, pal, passPalApiErrors } from "src/services";
 
 const GearCheckInEditor: React.FC = () => {
   const navigate = useNavigate();
   const [form] = Form.useForm();
 
   const onSuccess = () => {
-    message.success('创建成功');
-    navigate('/pal/membership/gear-checkin', { replace: true });
+    message.success("创建成功");
+    navigate("/pal/membership/gear-checkin", { replace: true });
   };
   const onFailure = (err: ApiError) => {
     const ne = passPalApiErrors(err, gearCheckInApiErrorMap);
@@ -36,7 +36,7 @@ const GearCheckInEditor: React.FC = () => {
   return (
     <>
       <Header>
-        <div className="title">{'新建'}</div>
+        <div className="title">{"新建"}</div>
       </Header>
       <Body>
         <Form
@@ -50,17 +50,17 @@ const GearCheckInEditor: React.FC = () => {
           <Form.Item
             label="设备ID"
             name="gearId"
-            rules={[{ required: true, validator: validateMongoId, message: '请输入有效的设备ID' }]}
+            rules={[{ required: true, validator: validateMongoId, message: "请输入有效的设备ID" }]}
           >
             <Input placeholder="请输入" />
           </Form.Item>
 
-          <Form.Item label="类型" name="type" rules={[{ required: true, message: '请选择类型' }]}>
+          <Form.Item label="类型" name="type" rules={[{ required: true, message: "请选择类型" }]}>
             <GearCheckInRecordTypeSelect placeholder="请选择" allowClear />
           </Form.Item>
 
-          <Form.Item label="打卡时间" name="checkInAt" rules={[{ required: true, message: '请选择打卡时间' }]}>
-            <DatePicker showTime={false} placeholder="请选择" style={{ width: '100%' }} />
+          <Form.Item label="打卡时间" name="checkInAt" rules={[{ required: true, message: "请选择打卡时间" }]}>
+            <DatePicker showTime={false} placeholder="请选择" style={{ width: "100%" }} />
           </Form.Item>
 
           <Form.Item wrapperCol={{ offset: 5 }}>
@@ -73,7 +73,7 @@ const GearCheckInEditor: React.FC = () => {
                 disabled={loading}
                 type="default"
                 onClick={() => {
-                  navigate('/pal/membership/gear-checkin', { replace: true });
+                  navigate("/pal/membership/gear-checkin", { replace: true });
                 }}
               >
                 取消

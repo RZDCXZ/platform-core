@@ -1,14 +1,14 @@
-import { ListPlansRequest } from '@haivivi/pal-sdk-ts';
-import { Button } from 'antd';
-import { useNavigate } from 'react-router-dom';
+import { ListPlansRequest } from "@haivivi/pal-sdk-ts";
+import { Button } from "antd";
+import { useNavigate } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { usePlanList } from 'src/features/plan';
-import { useSearch } from 'src/hook/search';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { usePlanList } from "src/features/plan";
+import { useSearch } from "src/hook/search";
 
-import { getPlanColumns } from './plan.column';
-import { planSearchItems } from './plan.search';
+import { getPlanColumns } from "./plan.column";
+import { planSearchItems } from "./plan.search";
 
 type SearchValues = {
   channel?: string;
@@ -31,7 +31,7 @@ const PlanListPage: React.FC = () => {
   const [listPlansState, listPlans] = usePlanList(toQuery(search));
   const { _limit: limit = 10, _offset: offset = 0 } = listPlansState.request || {};
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -55,7 +55,7 @@ const PlanListPage: React.FC = () => {
         title="套餐管理"
         columns={planColumns}
         dataSource={listPlansState.result}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         onChange={handleSearch}
         onRefresh={handleRefresh}
         extraTools={
@@ -63,7 +63,7 @@ const PlanListPage: React.FC = () => {
             loading={listPlansState.loading}
             type="primary"
             onClick={() => {
-              nagivate('new');
+              nagivate("new");
             }}
           >
             新建

@@ -1,14 +1,14 @@
-import { message, Spin } from 'antd';
-import { Outlet, UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
+import { message, Spin } from "antd";
+import { Outlet, UIMatch, useMatches, useNavigate, useParams } from "react-router-dom";
 
-import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { useMIITLicense } from 'src/features/miit-license';
-import { hasPermission } from 'src/features/role';
-import { useSession } from 'src/features/session';
-import { ymdhms } from 'src/lib/lang/time';
-import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
-import { pms } from 'src/services';
+import DetailLayout, { DeleteOperator, OperatorProps } from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { useMIITLicense } from "src/features/miit-license";
+import { hasPermission } from "src/features/role";
+import { useSession } from "src/features/session";
+import { ymdhms } from "src/lib/lang/time";
+import { Entry, getMenuItems, RouteHandle } from "src/lib/react-sitemap";
+import { pms } from "src/services";
 
 type MIITLicenseDetailLayoutProps = {
   entities: Entry[];
@@ -22,7 +22,7 @@ const MIITLicenseDetailLayout: React.FC<MIITLicenseDetailLayoutProps> = ({ entit
 
   // 找到match的pathname中包含id的第一个match
   const findMatch = matches.find((match) => match.pathname.includes(id));
-  const menuItems = getMenuItems(entities, findMatch.pathname + '/');
+  const menuItems = getMenuItems(entities, findMatch.pathname + "/");
 
   const [miitLicenseState] = useMIITLicense(id!);
 
@@ -31,18 +31,18 @@ const MIITLicenseDetailLayout: React.FC<MIITLicenseDetailLayoutProps> = ({ entit
   const handleDelete = async () => {
     try {
       await pms.deleteMIITLicense({ searchCriteria: id! });
-      message.success('删除成功');
-      navigate('/product-mgt/devices/miit-licenses', { replace: true });
+      message.success("删除成功");
+      navigate("/product-mgt/devices/miit-licenses", { replace: true });
     } catch (error) {
-      message.error('删除失败');
+      message.error("删除失败");
     }
   };
 
   const operators: OperatorProps[] = [
     {
       url: `/product-mgt/devices/miit-licenses/edit/${id}`,
-      label: '编辑',
-      disabled: !hasPermission('/product-mgt/devices/miit-licenses/edit/:id', session.user.roles || []),
+      label: "编辑",
+      disabled: !hasPermission("/product-mgt/devices/miit-licenses/edit/:id", session.user.roles || []),
     },
     {
       customOp: <DeleteOperator func={handleDelete} disabled={!Boolean(id)} />,

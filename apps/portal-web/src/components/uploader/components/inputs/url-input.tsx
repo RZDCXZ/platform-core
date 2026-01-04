@@ -30,7 +30,7 @@ const urlInputSchema = z.object({
           return false;
         }
       },
-      { message: "URL 必须使用 http 或 https 协议" }
+      { message: "URL 必须使用 http 或 https 协议" },
     ),
   name: z.string().optional(),
 });

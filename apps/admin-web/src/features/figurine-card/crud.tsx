@@ -1,7 +1,7 @@
-import { ListFigurineCardRequest } from '@haivivi/pal-sdk-ts';
+import { ListFigurineCardRequest } from "@haivivi/pal-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { pal } from "src/services";
 
 /**
  * 获取F卡管理列表
@@ -19,8 +19,8 @@ export const useFigurineCard = (searchCriteria: string) => {
 };
 
 export const BooleanUiList = [
-  { value: true, text: '是' },
-  { value: false, text: '否' },
+  { value: true, text: "是" },
+  { value: false, text: "否" },
 ];
 
 /**
@@ -28,12 +28,12 @@ export const BooleanUiList = [
  */
 export const figurineCardApiErrorMap: { [key: string]: { [key: string]: string } } = {
   DUPLICATE: {
-    code: 'code已存在，请重新输入',
+    code: "code已存在，请重新输入",
   },
   FIGURINE_CARD_CODE_INVALID: {
-    code: 'code不合法，不是以FIG开头',
+    code: "code不合法，不是以FIG开头",
   },
   FIGURINE_NOT_FOUND: {
-    figurineId: '未找到该小塑像 ID',
+    figurineId: "未找到该小塑像 ID",
   },
 };

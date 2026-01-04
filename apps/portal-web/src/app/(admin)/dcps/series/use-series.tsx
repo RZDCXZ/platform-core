@@ -49,7 +49,7 @@ const useHook = ({ series, pageSize, pageIndex, sorting, total }: HookProp) => {
     showDeviceSeriesDetail,
     hideDeviceSeriesDetail,
     showDetailDialog,
-    deviceSeriesDetail
+    deviceSeriesDetail,
   };
 };
 

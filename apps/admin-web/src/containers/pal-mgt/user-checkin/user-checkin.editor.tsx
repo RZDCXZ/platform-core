@@ -1,20 +1,20 @@
-import { CreateUserCheckInRecordDto } from '@haivivi/pal-sdk-ts';
-import { Button, DatePicker, Form, message, Space } from 'antd';
-import { useNavigate } from 'react-router-dom';
-import { styled } from 'styled-components';
+import { CreateUserCheckInRecordDto } from "@haivivi/pal-sdk-ts";
+import { Button, DatePicker, Form, message, Space } from "antd";
+import { useNavigate } from "react-router-dom";
+import { styled } from "styled-components";
 
-import { AsyncUserSelect } from 'src/features/pal-user';
-import { userCheckInApiErrorMap, UserCheckInRecordTypeSelect } from 'src/features/user-checkin';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, pal, passPalApiErrors } from 'src/services';
+import { AsyncUserSelect } from "src/features/pal-user";
+import { userCheckInApiErrorMap, UserCheckInRecordTypeSelect } from "src/features/user-checkin";
+import { useApi } from "src/lib/react-api";
+import { ApiError, pal, passPalApiErrors } from "src/services";
 
 const UserCheckInEditor: React.FC = () => {
   const navigate = useNavigate();
   const [form] = Form.useForm();
 
   const onSuccess = () => {
-    message.success('创建成功');
-    navigate('/pal/membership/user-checkin', { replace: true });
+    message.success("创建成功");
+    navigate("/pal/membership/user-checkin", { replace: true });
   };
   const onFailure = (err: ApiError) => {
     const ne = passPalApiErrors(err, userCheckInApiErrorMap);
@@ -36,7 +36,7 @@ const UserCheckInEditor: React.FC = () => {
   return (
     <>
       <Header>
-        <div className="title">{'新建'}</div>
+        <div className="title">{"新建"}</div>
       </Header>
       <Body>
         <Form
@@ -47,16 +47,16 @@ const UserCheckInEditor: React.FC = () => {
           autoComplete="off"
           onFinish={handleFinished}
         >
-          <Form.Item label="用户" name="userId" rules={[{ required: true, message: '请选择用户' }]}>
+          <Form.Item label="用户" name="userId" rules={[{ required: true, message: "请选择用户" }]}>
             <AsyncUserSelect placeholder="请输入" />
           </Form.Item>
 
-          <Form.Item label="类型" name="type" rules={[{ required: true, message: '请选择类型' }]}>
+          <Form.Item label="类型" name="type" rules={[{ required: true, message: "请选择类型" }]}>
             <UserCheckInRecordTypeSelect placeholder="请选择" allowClear />
           </Form.Item>
 
-          <Form.Item label="打卡时间" name="checkInAt" rules={[{ required: true, message: '请选择打卡时间' }]}>
-            <DatePicker showTime={false} placeholder="请选择" style={{ width: '100%' }} />
+          <Form.Item label="打卡时间" name="checkInAt" rules={[{ required: true, message: "请选择打卡时间" }]}>
+            <DatePicker showTime={false} placeholder="请选择" style={{ width: "100%" }} />
           </Form.Item>
 
           <Form.Item wrapperCol={{ offset: 5 }}>
@@ -69,7 +69,7 @@ const UserCheckInEditor: React.FC = () => {
                 disabled={loading}
                 type="default"
                 onClick={() => {
-                  navigate('/pal/membership/user-checkin', { replace: true });
+                  navigate("/pal/membership/user-checkin", { replace: true });
                 }}
               >
                 取消

@@ -1,13 +1,11 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
-import { UftState, UserFigurineTokenBaseDoc } from "@repo/shared-module/user-figurine-token/entities/user-figurine-token.entity";
-import { Type } from "class-transformer";
 import {
-  IsDate,
-  IsMongoId,
-  IsNotEmpty,
-  IsOptional,
-} from "class-validator";
+  UftState,
+  UserFigurineTokenBaseDoc,
+} from "@repo/shared-module/user-figurine-token/entities/user-figurine-token.entity";
+import { Type } from "class-transformer";
+import { IsDate, IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 

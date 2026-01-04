@@ -102,7 +102,7 @@ export function CreateAppModal() {
                   syncResource
                   resourcePickerConfig={{
                     allowedTypes: ["image", "gif"],
-                    presetLabelKeys: [PresetLabelKey.PORTAL_APP_ICON]
+                    presetLabelKeys: [PresetLabelKey.PORTAL_APP_ICON],
                   }}
                 />
                 <FormInput

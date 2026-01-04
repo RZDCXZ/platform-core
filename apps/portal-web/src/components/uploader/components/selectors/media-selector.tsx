@@ -17,7 +17,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useLayout } from "@/components/uploader/hooks/use-layout";
 import { useUpload } from "@/components/uploader/hooks/use-upload";
-import type { FileInputCallback, MediaSelectorConfig } from "@/components/uploader/types";
+import type {
+  FileInputCallback,
+  MediaSelectorConfig,
+} from "@/components/uploader/types";
 import { cn } from "@/lib/utils";
 
 /**
@@ -85,7 +88,7 @@ export const BACKGROUND_CLASSES = {
  */
 const getMediaSelectorClasses = (
   config: Required<MediaSelectorConfig>,
-  avatarStyle: boolean
+  avatarStyle: boolean,
 ) => {
   const {
     size,
@@ -98,9 +101,7 @@ const getMediaSelectorClasses = (
   } = config;
 
   // 大小样式 - 自定义尺寸优先
-  const sizeClasses = width || height
-    ? ""
-    : SIZE_CLASSES[size];
+  const sizeClasses = width || height ? "" : SIZE_CLASSES[size];
 
   // 边框样式
   const borderClasses = BORDER_STYLE_CLASSES[borderStyle];
@@ -123,14 +124,15 @@ const getMediaSelectorClasses = (
       borderClasses,
       radiusClasses,
       backgroundClasses,
-      className
+      className,
     ),
-    customStyle: width || height
-      ? {
-          ...(width && { width }),
-          ...(height && { height })
-        }
-      : undefined,
+    customStyle:
+      width || height
+        ? {
+            ...(width && { width }),
+            ...(height && { height }),
+          }
+        : undefined,
   };
 };
 
@@ -145,14 +147,12 @@ export interface MediaSelectorProps {
 /**
  * 媒体资源选择器
  */
-export const MediaSelector: React.FC<MediaSelectorProps> = ({
-  className,
-}) => {
+export const MediaSelector: React.FC<MediaSelectorProps> = ({ className }) => {
   const {
     mediaSelectorConfig,
     showSelector,
     selectorCustomInputs,
-    avatarStyle
+    avatarStyle,
   } = useLayout();
   const { showFileUpload } = useUploady();
   const { addFileAdvanced } = useUpload();
@@ -165,7 +165,7 @@ export const MediaSelector: React.FC<MediaSelectorProps> = ({
   // 获取样式类名
   const { containerClasses, customStyle } = getMediaSelectorClasses(
     mediaSelectorConfig,
-    avatarStyle ?? false
+    avatarStyle ?? false,
   );
 
   const handleSelectFile = () => {
@@ -198,10 +198,7 @@ export const MediaSelector: React.FC<MediaSelectorProps> = ({
   return (
     <>
       {showSelector && (
-        <div
-          className={cn(containerClasses, className)}
-          style={customStyle}
-        >
+        <div className={cn(containerClasses, className)} style={customStyle}>
           {/* 下拉菜单 */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -244,4 +241,3 @@ export const MediaSelector: React.FC<MediaSelectorProps> = ({
     </>
   );
 };
-

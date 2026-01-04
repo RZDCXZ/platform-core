@@ -1,7 +1,4 @@
-import {
-  listAccessPolicy,
-  listPlaylists,
-} from "@haivivi/pal-sdk-ts-fetch";
+import { listAccessPolicy, listPlaylists } from "@haivivi/pal-sdk-ts-fetch";
 import {
   Injectable,
   NestInterceptor,
@@ -50,7 +47,13 @@ interface ResourceCheck {
  * 权限 Scope 类型
  */
 interface PermissionScope {
-  type: "CHARACTER" | "DEVICE_SERIES_CODE" | "USER_SCOPE" | "USER" | "VIRTUAL_DEVICE" | "DEVICE";
+  type:
+    | "CHARACTER"
+    | "DEVICE_SERIES_CODE"
+    | "USER_SCOPE"
+    | "USER"
+    | "VIRTUAL_DEVICE"
+    | "DEVICE";
   value: string;
 }
 
@@ -90,7 +93,10 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
     );
 
     console.warn("VirtualDevicePermissionInterceptor options:", { options });
-    console.warn("VirtualDevicePermissionInterceptor settings:", settings.virtualDeviceCheck);
+    console.warn(
+      "VirtualDevicePermissionInterceptor settings:",
+      settings.virtualDeviceCheck,
+    );
 
     // 如果没有装饰器标记或者未启用，直接返回原始数据
     if (!options || !settings.virtualDeviceCheck.enabled) {
@@ -113,9 +119,19 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
 
         // 处理多个数据路径的情况
         if (Array.isArray(dataPath)) {
-          return await this.processMultiplePaths(data, dataPath, userScope, userId);
+          return await this.processMultiplePaths(
+            data,
+            dataPath,
+            userScope,
+            userId,
+          );
         } else {
-          return await this.processSinglePath(data, dataPath, userScope, userId);
+          return await this.processSinglePath(
+            data,
+            dataPath,
+            userScope,
+            userId,
+          );
         }
       }),
     );
@@ -124,7 +140,12 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
   /**
    * 处理单个数据路径的权限检查
    */
-  private async processSinglePath(data: any, dataPath?: string, userScope?: string, userId?: string): Promise<any> {
+  private async processSinglePath(
+    data: any,
+    dataPath?: string,
+    userScope?: string,
+    userId?: string,
+  ): Promise<any> {
     // 根据 dataPath 获取需要检查的数据
     const targetData = dataPath ? get(data, dataPath) : data;
 
@@ -135,10 +156,18 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
     // 检查目标数据类型并应用相应的权限检查
     let checkedData;
     if (this.isPalAppVirtualDevice(targetData)) {
-      checkedData = await this.checkVirtualDevicePermissions(targetData, userScope, userId);
+      checkedData = await this.checkVirtualDevicePermissions(
+        targetData,
+        userScope,
+        userId,
+      );
     } else if (Array.isArray(targetData) && targetData.length > 0) {
       // 始终使用批量优化检查
-      checkedData = await this.checkVirtualDevicePermissionsBatch(targetData, userScope, userId);
+      checkedData = await this.checkVirtualDevicePermissionsBatch(
+        targetData,
+        userScope,
+        userId,
+      );
     } else {
       // 数据类型不匹配，直接返回
       return data;
@@ -161,7 +190,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
     data: any,
     dataPaths: string[],
     userScope?: string,
-    userId?: string
+    userId?: string,
   ): Promise<any> {
     // 如果根数据就是数组，需要对数组中的每个元素应用路径检查
     if (Array.isArray(data)) {
@@ -175,7 +204,11 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
       const targetData = get(result, path);
       if (!targetData) continue;
 
-      const checkedData = await this.processTargetData(targetData, userScope, userId);
+      const checkedData = await this.processTargetData(
+        targetData,
+        userScope,
+        userId,
+      );
       if (checkedData !== targetData) {
         set(result, path, checkedData);
       }
@@ -191,7 +224,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
     data: any[],
     dataPaths: string[],
     userScope?: string,
-    userId?: string
+    userId?: string,
   ): Promise<any[]> {
     const result = [...data];
 
@@ -207,7 +240,11 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
       dataPaths.forEach((path) => {
         const targetData = get(item, path);
         if (this.isPalAppVirtualDevice(targetData)) {
-          virtualDeviceItems.push({ arrayIndex, path, virtualDevice: targetData });
+          virtualDeviceItems.push({
+            arrayIndex,
+            path,
+            virtualDevice: targetData,
+          });
         }
       });
     });
@@ -217,20 +254,33 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
     }
 
     // 批量处理权限检查
-    await this.batchProcessPermissions(result, virtualDeviceItems, userScope, userId);
+    await this.batchProcessPermissions(
+      result,
+      virtualDeviceItems,
+      userScope,
+      userId,
+    );
     return result;
   }
 
   /**
    * 处理单个目标数据
    */
-  private async processTargetData(targetData: any, userScope?: string, userId?: string): Promise<any> {
+  private async processTargetData(
+    targetData: any,
+    userScope?: string,
+    userId?: string,
+  ): Promise<any> {
     if (this.isPalAppVirtualDevice(targetData)) {
       return this.checkVirtualDevicePermissions(targetData, userScope, userId);
     }
 
     if (Array.isArray(targetData) && targetData.length > 0) {
-      return this.checkVirtualDevicePermissionsBatch(targetData, userScope, userId);
+      return this.checkVirtualDevicePermissionsBatch(
+        targetData,
+        userScope,
+        userId,
+      );
     }
 
     return targetData;
@@ -247,13 +297,19 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
       virtualDevice: VirtualDeviceForPermissionCheck;
     }>,
     userScope?: string,
-    userId?: string
+    userId?: string,
   ): Promise<void> {
     // 批量获取播放列表信息
     const playlistMap = await this.batchGetPlaylistAlbums(virtualDeviceItems);
 
     // 直接批量检查所有设备的权限（不再按角色分组）
-    await this.checkPermissionsForDeviceGroup(virtualDeviceItems, playlistMap, result, userScope, userId);
+    await this.checkPermissionsForDeviceGroup(
+      virtualDeviceItems,
+      playlistMap,
+      result,
+      userScope,
+      userId,
+    );
   }
 
   /**
@@ -262,7 +318,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
   private async batchGetPlaylistAlbums(
     virtualDeviceItems: Array<{
       virtualDevice: VirtualDeviceForPermissionCheck;
-    }>
+    }>,
   ): Promise<Map<string, string>> {
     const playlistIds = new Set<string>();
 
@@ -288,11 +344,14 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
     playlistMap: Map<string, string>,
     result: any[],
     userScope?: string,
-    userId?: string
+    userId?: string,
   ): Promise<void> {
     // 收集所有需要检查的资源和对应的虚拟设备
     const allResources = new Set<string>();
-    const resourceToItems = new Map<string, Array<{ arrayIndex: number; path: string; fieldName: string }>>();
+    const resourceToItems = new Map<
+      string,
+      Array<{ arrayIndex: number; path: string; fieldName: string }>
+    >();
 
     // 收集所有虚拟设备的 scopes
     const allScopes: PermissionScope[] = [];
@@ -300,8 +359,12 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
 
     items.forEach(({ arrayIndex, path, virtualDevice }) => {
       // 提取 scopes（包含 userScope 和 userId）
-      const scopes = this.extractPermissionScopes(virtualDevice, userScope, userId);
-      scopes.forEach(scope => {
+      const scopes = this.extractPermissionScopes(
+        virtualDevice,
+        userScope,
+        userId,
+      );
+      scopes.forEach((scope) => {
         const scopeKey = `${scope.type}:${scope.value}`;
         if (!scopeSet.has(scopeKey)) {
           scopeSet.add(scopeKey);
@@ -316,7 +379,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
         allResources,
         resourceToItems,
         arrayIndex,
-        path
+        path,
       );
     });
 
@@ -327,7 +390,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
     // 批量查询权限（支持多个 scope）
     const allowedResources = await this.getAllowedResourcesForScopes(
       allScopes,
-      Array.from(allResources)
+      Array.from(allResources),
     );
 
     // 应用权限检查结果
@@ -347,7 +410,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
   private extractPermissionScopes(
     virtualDevice: VirtualDeviceForPermissionCheck,
     userScope?: string,
-    userId?: string
+    userId?: string,
   ): PermissionScope[] {
     const scopes: PermissionScope[] = [];
 
@@ -413,33 +476,33 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
    */
   private collectResourceChecks(
     virtualDevice: VirtualDeviceForPermissionCheck,
-    playlistMap: Map<string, string>
+    playlistMap: Map<string, string>,
   ): ResourceCheck[] {
     const resourceChecks: ResourceCheck[] = [];
 
     if (virtualDevice.voiceId) {
       resourceChecks.push({
         resource: `${RESOURCE_TYPE.VOICE}:${virtualDevice.voiceId}`,
-        fieldName: "voiceId"
+        fieldName: "voiceId",
       });
     }
     if (virtualDevice.podcastId) {
       resourceChecks.push({
         resource: `${RESOURCE_TYPE.PODCAST}:${virtualDevice.podcastId}`,
-        fieldName: "podcastId"
+        fieldName: "podcastId",
       });
     }
     if (virtualDevice.chatTopicId) {
       resourceChecks.push({
         resource: `${RESOURCE_TYPE.CHAT_TOPIC}:${virtualDevice.chatTopicId}`,
-        fieldName: "chatTopicId"
+        fieldName: "chatTopicId",
       });
     }
     if (virtualDevice.playlistId && playlistMap.has(virtualDevice.playlistId)) {
       const albumId = playlistMap.get(virtualDevice.playlistId)!;
       resourceChecks.push({
         resource: `${RESOURCE_TYPE.ALBUM}:${albumId}`,
-        fieldName: "playlistId"
+        fieldName: "playlistId",
       });
     }
 
@@ -453,11 +516,17 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
     virtualDevice: VirtualDeviceForPermissionCheck,
     playlistMap: Map<string, string>,
     resources: Set<string>,
-    resourceToItems: Map<string, Array<{ arrayIndex: number; path: string; fieldName: string }>>,
+    resourceToItems: Map<
+      string,
+      Array<{ arrayIndex: number; path: string; fieldName: string }>
+    >,
     arrayIndex: number,
-    path: string
+    path: string,
   ): void {
-    const resourceChecks = this.collectResourceChecks(virtualDevice, playlistMap);
+    const resourceChecks = this.collectResourceChecks(
+      virtualDevice,
+      playlistMap,
+    );
 
     // 添加到资源集合
     resourceChecks.forEach(({ resource, fieldName }) => {
@@ -475,7 +544,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
    */
   private async getAllowedResourcesForScopes(
     scopes: PermissionScope[],
-    resources: string[]
+    resources: string[],
   ): Promise<Set<string>> {
     if (scopes.length === 0 || resources.length === 0) {
       return new Set();
@@ -487,14 +556,23 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
     const scopePermissions = await Promise.all(
       scopes.map(async (scope) => {
         try {
-          const scopeAllowedResources = await this.getAllowedResourcesForScope(scope, resources);
-          console.warn(`Scope ${scope.type}:${scope.value} 的允许资源:`, Array.from(scopeAllowedResources));
+          const scopeAllowedResources = await this.getAllowedResourcesForScope(
+            scope,
+            resources,
+          );
+          console.warn(
+            `Scope ${scope.type}:${scope.value} 的允许资源:`,
+            Array.from(scopeAllowedResources),
+          );
           return scopeAllowedResources;
         } catch (error) {
-          console.error(`获取 Scope ${scope.type}:${scope.value} 的访问权限失败:`, error);
+          console.error(
+            `获取 Scope ${scope.type}:${scope.value} 的访问权限失败:`,
+            error,
+          );
           return new Set<string>();
         }
-      })
+      }),
     );
 
     // 如果只有一个 scope，直接返回其权限
@@ -522,16 +600,18 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
   // 缓存 key 前缀映射，避免重复 switch 计算
   private readonly cacheKeyPrefixMap = {
     [SCOPE_TYPE.CHARACTER]: settings.virtualDeviceCheck.cacheKeys.character,
-    [SCOPE_TYPE.DEVICE_SERIES_CODE]: settings.virtualDeviceCheck.cacheKeys.deviceSeriesCode,
+    [SCOPE_TYPE.DEVICE_SERIES_CODE]:
+      settings.virtualDeviceCheck.cacheKeys.deviceSeriesCode,
     [SCOPE_TYPE.USER_SCOPE]: settings.virtualDeviceCheck.cacheKeys.userScope,
     [SCOPE_TYPE.USER]: settings.virtualDeviceCheck.cacheKeys.user,
-    [SCOPE_TYPE.VIRTUAL_DEVICE]: settings.virtualDeviceCheck.cacheKeys.virtualDevice,
+    [SCOPE_TYPE.VIRTUAL_DEVICE]:
+      settings.virtualDeviceCheck.cacheKeys.virtualDevice,
     [SCOPE_TYPE.DEVICE]: settings.virtualDeviceCheck.cacheKeys.device,
   };
 
   private async getAllowedResourcesForScope(
     scope: PermissionScope,
-    resources: string[]
+    resources: string[],
   ): Promise<Set<string>> {
     if (!scope.value || resources.length === 0) {
       return new Set();
@@ -546,7 +626,10 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
       // 尝试从缓存获取权限
       const cachedPermissions = await this.getCachedPermissions(cacheKey);
       if (cachedPermissions) {
-        console.warn(`Scope ${scope.type}:${scope.value} 的缓存权限命中:`, Array.from(cachedPermissions));
+        console.warn(
+          `Scope ${scope.type}:${scope.value} 的缓存权限命中:`,
+          Array.from(cachedPermissions),
+        );
         // 计算交集：只保留请求的资源
         const intersection = new Set<string>();
         for (const resource of resources) {
@@ -559,7 +642,10 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
 
       // 缓存未命中，从API获取权限
       const allAllowedResources = await this.fetchPermissionsFromAPI(scope);
-      console.warn(`Scope ${scope.type}:${scope.value} 的所有允许资源:`, allAllowedResources);
+      console.warn(
+        `Scope ${scope.type}:${scope.value} 的所有允许资源:`,
+        allAllowedResources,
+      );
 
       // 异步设置缓存，不阻塞返回
       this.setCachePermissions(cacheKey, allAllowedResources);
@@ -573,7 +659,10 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
       }
       return intersection;
     } catch (error) {
-      console.error(`获取 Scope ${scope.type}:${scope.value} 的访问权限失败:`, error);
+      console.error(
+        `获取 Scope ${scope.type}:${scope.value} 的访问权限失败:`,
+        error,
+      );
       // 发生错误时返回空集合，确保安全性
       return new Set();
     }
@@ -582,7 +671,9 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
   /**
    * 从缓存获取权限数据
    */
-  private async getCachedPermissions(cacheKey: string): Promise<Set<string> | null> {
+  private async getCachedPermissions(
+    cacheKey: string,
+  ): Promise<Set<string> | null> {
     if (!settings.virtualDeviceCheck.useCache) {
       return null;
     }
@@ -608,8 +699,12 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
   /**
    * 从API获取权限数据
    */
-  private async fetchPermissionsFromAPI(scope: PermissionScope): Promise<string[]> {
-    const resourceTypes = Object.values(RESOURCE_TYPE).map(type => `${type}:`);
+  private async fetchPermissionsFromAPI(
+    scope: PermissionScope,
+  ): Promise<string[]> {
+    const resourceTypes = Object.values(RESOURCE_TYPE).map(
+      (type) => `${type}:`,
+    );
     const scopeString = `${scope.type}:${scope.value}`;
 
     const acp = await listAccessPolicy({
@@ -620,7 +715,9 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
       },
     });
 
-    return acp.data.map(policy => `${policy.resourceType}:${policy.resource}`);
+    return acp.data.map(
+      (policy) => `${policy.resourceType}:${policy.resource}`,
+    );
   }
 
   /**
@@ -632,7 +729,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
     }
 
     // 异步设置缓存，不等待结果
-    this.redis.set(cacheKey, JSON.stringify(permissions)).catch(error => {
+    this.redis.set(cacheKey, JSON.stringify(permissions)).catch((error) => {
       console.warn(`设置权限缓存失败 (${cacheKey}):`, error);
     });
   }
@@ -640,7 +737,9 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
   /**
    * 批量获取播放列表专辑ID（带缓存）
    */
-  private async batchGetPlaylistAlbumsWithCache(playlistIds: Set<string>): Promise<Map<string, string>> {
+  private async batchGetPlaylistAlbumsWithCache(
+    playlistIds: Set<string>,
+  ): Promise<Map<string, string>> {
     if (playlistIds.size === 0) {
       return new Map();
     }
@@ -666,7 +765,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
       }
     } else {
       // 不使用缓存时，所有ID都需要查询
-      playlistIds.forEach(id => uncachedIds.add(id));
+      playlistIds.forEach((id) => uncachedIds.add(id));
     }
 
     // 第二步：批量获取未缓存的播放列表信息
@@ -684,7 +783,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
             // 异步设置缓存
             if (settings.virtualDeviceCheck.useCache) {
               const cacheKey = `${settings.virtualDeviceCheck.cacheKeys.playlistAlbum}${playlist.id}`;
-              this.redis.set(cacheKey, playlist.album.id).catch(error => {
+              this.redis.set(cacheKey, playlist.album.id).catch((error) => {
                 console.warn(`设置播放列表缓存失败 (${cacheKey}):`, error);
               });
             }
@@ -701,7 +800,11 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
   /**
    * 从指定路径删除字段
    */
-  private removeFieldFromPath(targetObject: any, path: string, fieldName: string): void {
+  private removeFieldFromPath(
+    targetObject: any,
+    path: string,
+    fieldName: string,
+  ): void {
     const pathParts = path.split(".");
     let current = targetObject;
 
@@ -718,7 +821,9 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
   /**
    * 检查是否为 PalAppVirtualDevice 对象或包含需要权限检查的虚拟设备字段的对象
    */
-  private isPalAppVirtualDevice(data: any): data is VirtualDeviceForPermissionCheck {
+  private isPalAppVirtualDevice(
+    data: any,
+  ): data is VirtualDeviceForPermissionCheck {
     return (
       data &&
       typeof data === "object" &&
@@ -738,7 +843,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
   private async checkVirtualDevicePermissions(
     vd: VirtualDeviceForPermissionCheck,
     userScope?: string,
-    userId?: string
+    userId?: string,
   ): Promise<VirtualDeviceForPermissionCheck> {
     // 提取所有可能的权限 Scope（包含 userScope 和 userId）
     const scopes = this.extractPermissionScopes(vd, userScope, userId);
@@ -759,10 +864,10 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
 
       // 批量检查权限（支持多个 scope）
       if (resourceChecks.length > 0) {
-        const resources = resourceChecks.map(check => check.resource);
+        const resources = resourceChecks.map((check) => check.resource);
         const allowedResources = await this.getAllowedResourcesForScopes(
           scopes,
-          resources
+          resources,
         );
 
         // 删除没有权限的字段
@@ -786,7 +891,11 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
    * @param vdList 虚拟设备列表
    * @returns 经过权限过滤后的虚拟设备列表
    */
-  private async checkVirtualDevicePermissionsBatch(vdList: any[], userScope?: string, userId?: string): Promise<any[]> {
+  private async checkVirtualDevicePermissionsBatch(
+    vdList: any[],
+    userScope?: string,
+    userId?: string,
+  ): Promise<any[]> {
     if (!vdList.length) {
       return vdList;
     }
@@ -812,7 +921,10 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
       // 收集所有需要检查的资源和播放列表ID
       const allResourceChecks: Map<
         string,
-        Array<{ itemIndex: number; fieldName: keyof VirtualDeviceForPermissionCheck }>
+        Array<{
+          itemIndex: number;
+          fieldName: keyof VirtualDeviceForPermissionCheck;
+        }>
       > = new Map();
       const playlistIds = new Set<string>();
 
@@ -826,7 +938,8 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
       // 第二步：批量获取播放列表信息
       const playlistMap = new Map<string, string>(); // playlistId -> albumId
       if (playlistIds.size > 0) {
-        const cachedPlaylistMap = await this.batchGetPlaylistAlbumsWithCache(playlistIds);
+        const cachedPlaylistMap =
+          await this.batchGetPlaylistAlbumsWithCache(playlistIds);
         cachedPlaylistMap.forEach((albumId, playlistId) => {
           playlistMap.set(playlistId, albumId);
         });
@@ -847,7 +960,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
           }
           allResourceChecks.get(resource)!.push({ itemIndex, fieldName });
         });
-      });      // 第四步：按虚拟设备分组进行批量权限检查
+      }); // 第四步：按虚拟设备分组进行批量权限检查
       const deviceGroups = new Map<
         string,
         Array<{
@@ -865,7 +978,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
 
       checkableItems.forEach(({ item }) => {
         const scopes = this.extractPermissionScopes(item, userScope, userId);
-        scopes.forEach(scope => {
+        scopes.forEach((scope) => {
           const scopeKey = `${scope.type}:${scope.value}`;
           if (!scopeSet.has(scopeKey)) {
             scopeSet.add(scopeKey);
@@ -883,7 +996,9 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
             deviceGroups.set(deviceKey, []);
           }
 
-          let resourceGroup = deviceGroups.get(deviceKey)!.find(g => g.resource === resource);
+          let resourceGroup = deviceGroups
+            .get(deviceKey)!
+            .find((g) => g.resource === resource);
           if (!resourceGroup) {
             resourceGroup = { resource, devices: [] };
             deviceGroups.get(deviceKey)!.push(resourceGroup);
@@ -899,7 +1014,7 @@ export class VirtualDevicePermissionInterceptor implements NestInterceptor {
 
         const allowedResources = await this.getAllowedResourcesForScopes(
           allScopes,
-          allResources
+          allResources,
         );
 
         // 应用权限检查结果

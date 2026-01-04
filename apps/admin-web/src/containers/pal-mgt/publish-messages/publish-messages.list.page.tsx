@@ -1,18 +1,18 @@
-import { ListPublishMessagesRequest } from '@haivivi/pal-sdk-ts';
-import dayjs from 'dayjs';
-import { isArray } from 'lodash';
-import { useNavigate } from 'react-router-dom';
+import { ListPublishMessagesRequest } from "@haivivi/pal-sdk-ts";
+import dayjs from "dayjs";
+import { isArray } from "lodash";
+import { useNavigate } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { usePublishMessagesList } from 'src/features/publish-message';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
-import { pal } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { usePublishMessagesList } from "src/features/publish-message";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
+import { pal } from "src/services";
 
-import { publishMessageColumns } from './publish-messages.column';
-import { publishMessagesSearchItems } from './publish-messages.search';
+import { publishMessageColumns } from "./publish-messages.column";
+import { publishMessagesSearchItems } from "./publish-messages.search";
 
 type SearchValues = { createAt?: any } & ListPublishMessagesRequest;
 
@@ -46,8 +46,8 @@ const defaultQuery: ListPublishMessagesRequest = {
 const toQuery = (props: SearchValues): ListPublishMessagesRequest => {
   const { createAt, ...rest } = props;
   if (createAt && isArray(createAt) && createAt[0] && createAt[1]) {
-    rest.createAt_gt = dayjs(createAt[0].toISOString()).startOf('minute').toISOString();
-    rest.createAt_lte = dayjs(createAt[1].toISOString()).endOf('minute').toISOString();
+    rest.createAt_gt = dayjs(createAt[0].toISOString()).startOf("minute").toISOString();
+    rest.createAt_lte = dayjs(createAt[1].toISOString()).endOf("minute").toISOString();
   } else if (createAt === null) {
     rest.createAt_gt = undefined;
     rest.createAt_lte = undefined;
@@ -61,7 +61,7 @@ const PublishMessageListPage: React.FC = () => {
   const [listPublishMessagesState, listPublishMessages] = usePublishMessagesList(toQuery(search));
   const { _limit: limit = 10, _offset: offset = 0 } = listPublishMessagesState.request || {};
   const [{ exportVisible }, dispatch] = useSlice(reducers, initState);
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -71,7 +71,7 @@ const PublishMessageListPage: React.FC = () => {
   const handleRefresh = () => listPublishMessages(listPublishMessagesState.request);
 
   const handleOpenEditor = () => {
-    nav('/pal/messages/publish-messages/new');
+    nav("/pal/messages/publish-messages/new");
   };
 
   const columns = publishMessageColumns({ search });
@@ -104,7 +104,7 @@ const PublishMessageListPage: React.FC = () => {
           api={pal.listPublishMessages}
           args={listPublishMessagesState.request}
           columns={columns}
-          filename={`BubblePal通知管理-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePal通知管理-${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal通知管理列表导出"
           total={listPublishMessagesState.total}

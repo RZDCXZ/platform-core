@@ -46,8 +46,8 @@ export class UserFigurineTokenBaseDoc extends MongoBaseDoc {
   nickname?: string;
 
   /**
- * 状态
- */
+   * 状态
+   */
   @ApiProperty({
     type: String,
     description: "状态",
@@ -86,8 +86,8 @@ export class UserFigurineTokenBaseDoc extends MongoBaseDoc {
   transferringTo?: string;
 
   /**
- * 在此时间后，拥有者可以取消转移
- */
+   * 在此时间后，拥有者可以取消转移
+   */
   @ApiProperty({
     type: Date,
     description: "在此时间后，拥有者可以取消转移",

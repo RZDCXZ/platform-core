@@ -1,12 +1,12 @@
-import { ClockCircleOutlined } from '@ant-design/icons';
-import { Spin } from 'antd';
-import { UIMatch, useMatches, useParams } from 'react-router-dom';
+import { ClockCircleOutlined } from "@ant-design/icons";
+import { Spin } from "antd";
+import { UIMatch, useMatches, useParams } from "react-router-dom";
 
-import DetailLayout from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { useFeedback } from 'src/features/feedback';
-import { ymdhms } from 'src/lib/lang/time';
-import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
+import DetailLayout from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { useFeedback } from "src/features/feedback";
+import { ymdhms } from "src/lib/lang/time";
+import { Entry, getMenuItems, RouteHandle } from "src/lib/react-sitemap";
 
 type FeedbackDetailLayoutProps = {
   entities: Entry[];
@@ -18,7 +18,7 @@ const FeedbackDetailLayout: React.FC<FeedbackDetailLayoutProps> = ({ entities })
 
   // 找到match的pathname中包含id的第一个match
   const findMatch = matches.find((match) => match.pathname.includes(id));
-  const menuItems = getMenuItems(entities, findMatch.pathname + '/');
+  const menuItems = getMenuItems(entities, findMatch.pathname + "/");
 
   const [feedbackState] = useFeedback(id);
 

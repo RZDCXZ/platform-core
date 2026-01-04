@@ -1,10 +1,10 @@
-import { Button, Form, Input } from 'antd';
-import { isEqual } from 'lodash';
-import React, { useContext, useEffect } from 'react';
+import { Button, Form, Input } from "antd";
+import { isEqual } from "lodash";
+import React, { useContext, useEffect } from "react";
 
-import { HomeContext } from 'src/containers/official-op/website-content/context';
-import LanguageSelector from 'src/containers/official-op/website-content/language-selector';
-import { langOptions } from 'src/features/website-content';
+import { HomeContext } from "src/containers/official-op/website-content/context";
+import LanguageSelector from "src/containers/official-op/website-content/language-selector";
+import { langOptions } from "src/features/website-content";
 
 export function HomeHeroItem() {
   const { contents, upsertHomeContent, selectedlang, setSelectedlang } = useContext(HomeContext);

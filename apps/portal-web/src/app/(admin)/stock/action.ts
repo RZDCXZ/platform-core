@@ -8,7 +8,7 @@ import {
   searchDeviceWithGearInfo,
 } from "@/features/device";
 import { type DeviceMfr } from "@/features/device-mfr";
-import {type DeviceSeller } from "@/features/device-seller";
+import { type DeviceSeller } from "@/features/device-seller";
 import { type DeviceSeries } from "@/features/device-series";
 import { listReseller } from "@/features/reseller";
 import {
@@ -44,7 +44,7 @@ export const getStats = makeAction(
 // 根据资源访问策略取得销售渠道
 type ResourcePolicyWithDeviceSeller = ResourcePolicyListResult & {
   deviceSeller: DeviceSeller;
-}
+};
 export const listSellersByPolicy = makeAction(
   async (partnerIds: string[], resource?: string) => {
     const offset = 0;
@@ -72,7 +72,7 @@ export const listSellersByPolicy = makeAction(
 // 根据资源访问策略取得制造商
 type ResourcePolicyWithDeviceMfr = ResourcePolicyListResult & {
   deviceMfr: DeviceMfr;
-}
+};
 export const listMfrsByPolicy = makeAction(
   async (partnerIds: string[], resource?: string) => {
     const offset = 0;

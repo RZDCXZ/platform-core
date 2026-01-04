@@ -1,10 +1,10 @@
-import { Form, Input } from 'antd';
-import { FormInstance } from 'antd/es/form/Form';
-import { useState } from 'react';
+import { Form, Input } from "antd";
+import { FormInstance } from "antd/es/form/Form";
+import { useState } from "react";
 
-import { checkSMSTemplateBelongProject } from 'src/features/push/message';
-import { getSMSTemplate } from 'src/features/push/sms-template';
-import { validateMongoId } from 'src/lib/validate';
+import { checkSMSTemplateBelongProject } from "src/features/push/message";
+import { getSMSTemplate } from "src/features/push/sms-template";
+import { validateMongoId } from "src/lib/validate";
 
 const SMSForm: React.FC<{ parentField: number; form: FormInstance }> = ({ parentField, form }) => {
   const [signatureDisabled, setSignatureDisabled] = useState(false);
@@ -13,18 +13,18 @@ const SMSForm: React.FC<{ parentField: number; form: FormInstance }> = ({ parent
     <>
       <Form.Item
         label="短信模版 ID"
-        name={[parentField, 'smsTemplateId']}
+        name={[parentField, "smsTemplateId"]}
         rules={[
-          { required: true, message: '请输入短信模版ID' },
-          { validator: validateMongoId, message: '请输入有效的短信模版ID' },
+          { required: true, message: "请输入短信模版ID" },
+          { validator: validateMongoId, message: "请输入有效的短信模版ID" },
           // 自定义归属校验
           {
             async validator(_rule, _value) {
-              const projectId = form.getFieldValue('projectId');
+              const projectId = form.getFieldValue("projectId");
               // 输入为空时，清空签名并允许编辑
               if (!_value) {
-                if (form.getFieldValue(['channelConfig', parentField, 'signatureId']) !== '') {
-                  form.setFieldValue(['channelConfig', parentField, 'signatureId'], '');
+                if (form.getFieldValue(["channelConfig", parentField, "signatureId"]) !== "") {
+                  form.setFieldValue(["channelConfig", parentField, "signatureId"], "");
                 }
                 setSignatureDisabled(false);
                 return Promise.resolve();
@@ -33,18 +33,18 @@ const SMSForm: React.FC<{ parentField: number; form: FormInstance }> = ({ parent
               // 归属校验
               const res = await checkSMSTemplateBelongProject(_value, projectId);
               if (!res.success) {
-                if (form.getFieldValue(['channelConfig', parentField, 'signatureId']) !== '') {
-                  form.setFieldValue(['channelConfig', parentField, 'signatureId'], '');
+                if (form.getFieldValue(["channelConfig", parentField, "signatureId"]) !== "") {
+                  form.setFieldValue(["channelConfig", parentField, "signatureId"], "");
                 }
                 setSignatureDisabled(false);
-                return Promise.reject(new Error('请输入该项目内的短信模版ID'));
+                return Promise.reject(new Error("请输入该项目内的短信模版ID"));
               }
               // 校验通过后自动赋值短信签名
               try {
                 const smsTemplate = await getSMSTemplate(_value);
-                console.log('smsTemplate', smsTemplate);
+                console.log("smsTemplate", smsTemplate);
                 if (smsTemplate?.smsSignature?.id) {
-                  form.setFieldValue(['channelConfig', parentField, 'signatureId'], smsTemplate.smsSignature.id);
+                  form.setFieldValue(["channelConfig", parentField, "signatureId"], smsTemplate.smsSignature.id);
                   setSignatureDisabled(true);
                 } else {
                   setSignatureDisabled(false);
@@ -61,10 +61,10 @@ const SMSForm: React.FC<{ parentField: number; form: FormInstance }> = ({ parent
       </Form.Item>
       <Form.Item
         label="短信签名 ID"
-        name={[parentField, 'signatureId']}
+        name={[parentField, "signatureId"]}
         rules={[
-          { required: true, message: '请输入短信签名' },
-          { validator: validateMongoId, message: '请输入有效的短信签名ID' },
+          { required: true, message: "请输入短信签名" },
+          { validator: validateMongoId, message: "请输入有效的短信签名ID" },
         ]}
       >
         <Input placeholder="请输入" allowClear disabled={signatureDisabled} />

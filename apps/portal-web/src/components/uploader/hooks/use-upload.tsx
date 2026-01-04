@@ -37,9 +37,16 @@ export interface ExtendedUploadContextOptions extends UploadContextOptions {
  * 这个 Hook 为 @rpldy/uploady 提供额外的文件管理和状态追踪功能
  */
 const useHook = (
-  options: ExtendedUploadContextOptions = {}
+  options: ExtendedUploadContextOptions = {},
 ): ExtendedUploadContextState => {
-  const { validator, maxFiles, maxFileSize, minFileSize, accept, processorConfig } = options;
+  const {
+    validator,
+    maxFiles,
+    maxFileSize,
+    minFileSize,
+    accept,
+    processorConfig,
+  } = options;
   const uploady = useUploady();
 
   // 上传状态管理
@@ -88,7 +95,9 @@ const useHook = (
         fileValidator.validateFileComplete(file).then((validationResult) => {
           if (validationResult.valid) {
             // 重置文件状态
-            const currentFile = fileManager.files.find((f: UploadFileInfo) => f.id === id);
+            const currentFile = fileManager.files.find(
+              (f: UploadFileInfo) => f.id === id,
+            );
             fileManager.updateFile(id, {
               status: currentFile?.status,
               progress: 0,
@@ -104,21 +113,17 @@ const useHook = (
         });
       }
     },
-    [
-      fileManager,
-      uploady,
-      fileValidator,
-    ]
+    [fileManager, uploady, fileValidator],
   );
 
   // 启动文件替换选择
   const showFileUploadForReplace = useCallback(
     (targetFileId: string) => {
       if (uploady) {
-        uploady.showFileUpload({ userData: { replaceTargetId: targetFileId },  });
+        uploady.showFileUpload({ userData: { replaceTargetId: targetFileId } });
       }
     },
-    [uploady]
+    [uploady],
   );
 
   // 包装 addFileAdvanced，添加文件格式校验
@@ -132,7 +137,7 @@ const useHook = (
       }
       return fileManager.addFileAdvanced(fileData, update);
     },
-    [fileManager, fileValidator]
+    [fileManager, fileValidator],
   );
 
   return {

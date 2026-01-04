@@ -1,11 +1,11 @@
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Button, Form, Input, InputNumber, message, Space, Spin } from 'antd';
-import { isMongoId } from 'class-validator';
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { Button, Form, Input, InputNumber, message, Space, Spin } from "antd";
+import { isMongoId } from "class-validator";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import { CommonUploader } from 'src/components/uploader';
+import { CommonUploader } from "src/components/uploader";
 import {
   createResourcePolicy,
   CreateResourcePolicyDto,
@@ -17,8 +17,8 @@ import {
   toResourcePolicyResourceTypeText,
   toResourcePolicyScopeLevelText,
   updateResourcePolicy,
-} from 'src/features/resource-policy';
-import { ApiError, passPalApiErrors } from 'src/services';
+} from "src/features/resource-policy";
+import { ApiError, passPalApiErrors } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -47,7 +47,7 @@ const ResourcePolicyEditorPage = () => {
 
   const [loading, setLoading] = useState<boolean>(false);
 
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
 
   const getResourcePolicyDetail = async () => {
     setLoading(true);
@@ -60,12 +60,12 @@ const ResourcePolicyEditorPage = () => {
   }, []);
 
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
 
     if (isEdit) {
       navigate(`/portal/resource-policy/${params.id}`, { replace: true });
     } else {
-      navigate('/portal/resource-policy', { replace: true });
+      navigate("/portal/resource-policy", { replace: true });
     }
   };
   const onFailure = (err: ApiError) => {
@@ -106,7 +106,7 @@ const ResourcePolicyEditorPage = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑访问策略' : '创建访问策略'}</div>
+        <div className="title">{isEdit ? "编辑访问策略" : "创建访问策略"}</div>
       </Header>
       <Body>
         <Form
@@ -125,16 +125,16 @@ const ResourcePolicyEditorPage = () => {
           <Form.Item
             label="范围"
             name="scope"
-            dependencies={['scopeLevel']}
+            dependencies={["scopeLevel"]}
             rules={[
-              { required: true, message: '请输入范围' },
+              { required: true, message: "请输入范围" },
               ({ getFieldValue }) => ({
                 validator(_, value) {
-                  const scopeLevel = getFieldValue('scopeLevel');
+                  const scopeLevel = getFieldValue("scopeLevel");
                   if (!value) {
                     return Promise.resolve();
                   }
-                  if (scopeLevel === 'PARTNER') {
+                  if (scopeLevel === "PARTNER") {
                     if (!isMongoId(value)) {
                       return Promise.reject(new Error(`请输入有效的${toResourcePolicyScopeLevelText(scopeLevel)}ID`));
                     }
@@ -150,12 +150,12 @@ const ResourcePolicyEditorPage = () => {
           <Form.Item
             label="资源"
             name="resource"
-            dependencies={['resourceType']}
+            dependencies={["resourceType"]}
             rules={[
-              { required: true, message: '请输入资源' },
+              { required: true, message: "请输入资源" },
               ({ getFieldValue }) => ({
                 validator(_, value) {
-                  const resourceType = getFieldValue('resourceType');
+                  const resourceType = getFieldValue("resourceType");
                   if (!value) {
                     return Promise.resolve();
                   }
@@ -170,8 +170,8 @@ const ResourcePolicyEditorPage = () => {
             <Input addonBefore={ResourceTypeSelector(true)} placeholder="请输入资源" allowClear />
           </Form.Item>
 
-          <Form.Item label="展示顺序" name="displayOrder" rules={[{ required: true, message: '请输入展示顺序' }]}>
-            <InputNumber placeholder="请输入展示顺序" style={{ width: '100%' }} />
+          <Form.Item label="展示顺序" name="displayOrder" rules={[{ required: true, message: "请输入展示顺序" }]}>
+            <InputNumber placeholder="请输入展示顺序" style={{ width: "100%" }} />
           </Form.Item>
 
           <Form.Item label="显示名称" name="displayName">
@@ -200,7 +200,7 @@ const ResourcePolicyEditorPage = () => {
                   if (isEdit) {
                     navigate(`/portal/resource-policy/${params.id}`, { replace: true });
                   } else {
-                    navigate('/portal/resource-policy', { replace: true });
+                    navigate("/portal/resource-policy", { replace: true });
                   }
                 }}
               >

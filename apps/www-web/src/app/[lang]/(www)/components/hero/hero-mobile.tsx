@@ -48,7 +48,7 @@ export function HeroMobile({ hero }: HeroMobileProps) {
 
   const renderMobile = (item: SlideItem) => (
     <div
-      className="custom-em animate__animated animate__fadeInUp relative block h-screen w-full overflow-hidden bg-cover bg-center bg-no-repeat mobile-only"
+      className="custom-em animate__animated animate__fadeInUp mobile-only relative block h-screen w-full overflow-hidden bg-cover bg-center bg-no-repeat"
       style={{
         animationDelay: "500ms",
         backgroundImage: `url(${item.background})`,
@@ -117,7 +117,9 @@ export function HeroMobile({ hero }: HeroMobileProps) {
               </>
             )}
           </div>
-          <div className={`${lang === LANGUAGES.ZH && item.mobileTitleLinesZh?.length === 1 ? "h-0" : "h-8"} shrink-0`} />
+          <div
+            className={`${lang === LANGUAGES.ZH && item.mobileTitleLinesZh?.length === 1 ? "h-0" : "h-8"} shrink-0`}
+          />
           <div className="flex h-16 w-full items-center justify-center space-x-2">
             <a className="flex justify-center" href={item.href}>
               <div className="flex h-16 w-[144px] items-center justify-center rounded-full bg-[#2CADE4] hover:bg-[#1395CC]">

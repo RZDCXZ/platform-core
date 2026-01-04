@@ -2,7 +2,11 @@
 import { ymdhms } from "@repo/ts-utils/time";
 import { FileText } from "lucide-react";
 
-import { createColumnHelper, TableAction, TableActions } from "@/components/data-table";
+import {
+  createColumnHelper,
+  TableAction,
+  TableActions,
+} from "@/components/data-table";
 import { FileThumbnail } from "@/components/file-viewer";
 import { TextTruncate } from "@/components/text-truncate";
 import { FigurineCard } from "@/features/figurine-card";
@@ -17,7 +21,10 @@ const exportColumnHelper = createColumnHelper<FigurineCard>();
 export const useFigurineCardGenRecordColumns = () => {
   const { setExportData, setExportVisible } = useFigurineCardGenRecord();
   const handleDownload = (record: FigurineCardGenRecord) => {
-    setExportData({ id: record.id, createAt: record.createAt?.toISOString() || "" });
+    setExportData({
+      id: record.id,
+      createAt: record.createAt?.toISOString() || "",
+    });
     setExportVisible(true);
   };
   return [
@@ -45,7 +52,9 @@ export const useFigurineCardGenRecordColumns = () => {
     columnHelper.accessor("description", {
       header: "备注",
       maxSize: 480,
-      cell: ({ row }) => <TextTruncate text={row.original.description || "--"} lines={1} />,
+      cell: ({ row }) => (
+        <TextTruncate text={row.original.description || "--"} lines={1} />
+      ),
     }),
     columnHelper.accessor("createAt", {
       header: "创建时间",
@@ -92,4 +101,3 @@ export const useFigurineCardGenRecordExportColumns = () => {
     }),
   ];
 };
-

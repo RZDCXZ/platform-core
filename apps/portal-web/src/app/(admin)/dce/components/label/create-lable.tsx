@@ -54,11 +54,12 @@ export function CreateLabelModal({
     setIsLoading(true);
     try {
       const response = await callActionWithIntercept(
-        () => createLabelAction({
-          name: data.name.trim(),
-          color: "#8c8c8c",
-        }),
-        { toast: toaster }
+        () =>
+          createLabelAction({
+            name: data.name.trim(),
+            color: "#8c8c8c",
+          }),
+        { toast: toaster },
       );
 
       if (!response) return;

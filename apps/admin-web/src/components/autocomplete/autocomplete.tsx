@@ -1,6 +1,6 @@
-import { Select } from 'antd';
-import type { SelectProps } from 'antd';
-import React, { useEffect, useId, useState } from 'react';
+import { Select } from "antd";
+import type { SelectProps } from "antd";
+import React, { useEffect, useId, useState } from "react";
 
 type OptionType = {
   [key: string]: any;
@@ -9,7 +9,7 @@ type OptionType = {
 export interface AutocompleteProps<T extends OptionType = OptionType>
   extends Omit<
     SelectProps<string | string[]>,
-    'options' | 'onChange' | 'defaultValue' | 'value' | 'mode' | 'placeholder' | 'showSearch' | 'onSelect'
+    "options" | "onChange" | "defaultValue" | "value" | "mode" | "placeholder" | "showSearch" | "onSelect"
   > {
   key?: string;
   options?: T[];
@@ -38,12 +38,12 @@ const Autocomplete = <T extends OptionType = OptionType>({
   defaultValue,
   value,
   onChange,
-  placeholder = '请选择',
-  labelKey = 'name' as keyof T,
-  valueKey = 'id' as keyof T,
-  addText = '新增',
-  emptyText = '找不到相关内容',
-  loadingText = '加载中...',
+  placeholder = "请选择",
+  labelKey = "name" as keyof T,
+  valueKey = "id" as keyof T,
+  addText = "新增",
+  emptyText = "找不到相关内容",
+  loadingText = "加载中...",
   ...restProps
 }: AutocompleteProps<T>) => {
   const id = useId();
@@ -51,8 +51,8 @@ const Autocomplete = <T extends OptionType = OptionType>({
   const [options, setOptions] = useState<T[]>(initialOptions ?? []);
   const [loading, setLoading] = useState<boolean>(false);
   const [displayOptions, setDisplayOptions] = useState<OptionType[]>([]);
-  const [inputValue, setInputValue] = useState<string>('');
-  const [internalValue, setInternalValue] = useState<string | string[]>(defaultValue || (multiple ? [] : ''));
+  const [inputValue, setInputValue] = useState<string>("");
+  const [internalValue, setInternalValue] = useState<string | string[]>(defaultValue || (multiple ? [] : ""));
   const [fetched, setFetched] = useState<boolean>(options.length > 0);
 
   useEffect(() => {
@@ -120,7 +120,7 @@ const Autocomplete = <T extends OptionType = OptionType>({
             console.error(e);
             continue;
           } finally {
-            setInputValue('');
+            setInputValue("");
             setLoading(false);
           }
         } else {
@@ -153,7 +153,7 @@ const Autocomplete = <T extends OptionType = OptionType>({
   return (
     <Select
       {...restProps}
-      mode={multiple ? 'multiple' : undefined}
+      mode={multiple ? "multiple" : undefined}
       showSearch
       onChange={handleChange}
       onSearch={handleSearch}

@@ -2,7 +2,10 @@
  * 视频缩略图生成器
  */
 
-import { VideoThumbnailOptions, ThumbnailResult } from "@/lib/file/thumbnail/types";
+import {
+  VideoThumbnailOptions,
+  ThumbnailResult,
+} from "@/lib/file/thumbnail/types";
 
 /**
  * 生成视频缩略图
@@ -13,18 +16,19 @@ import { VideoThumbnailOptions, ThumbnailResult } from "@/lib/file/thumbnail/typ
  */
 export async function generateVideoThumbnail(
   source: string | File,
-  options: VideoThumbnailOptions = {}
+  options: VideoThumbnailOptions = {},
 ): Promise<ThumbnailResult> {
   const {
     quality = 0.7,
     maxWidth = 800,
     maxHeight = 600,
     seekTime,
-    format = "jpeg"
+    format = "jpeg",
   } = options;
 
   try {
-    const url = typeof source === "string" ? source : URL.createObjectURL(source);
+    const url =
+      typeof source === "string" ? source : URL.createObjectURL(source);
     const isFileObject = typeof source !== "string";
 
     const video = document.createElement("video");
@@ -55,7 +59,7 @@ export async function generateVideoThumbnail(
             video.videoWidth,
             video.videoHeight,
             maxWidth,
-            maxHeight
+            maxHeight,
           );
 
           const canvas = document.createElement("canvas");
@@ -90,7 +94,8 @@ export async function generateVideoThumbnail(
 
     return { url: thumbnailUrl };
   } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : "视频缩略图生成失败";
+    const errorMessage =
+      error instanceof Error ? error.message : "视频缩略图生成失败";
     return { url: null, error: errorMessage };
   }
 }
@@ -102,7 +107,7 @@ function calculateThumbnailSize(
   originalWidth: number,
   originalHeight: number,
   maxWidth: number,
-  maxHeight: number
+  maxHeight: number,
 ): { width: number; height: number } {
   const aspectRatio = originalWidth / originalHeight;
 
@@ -122,6 +127,6 @@ function calculateThumbnailSize(
 
   return {
     width: Math.round(width),
-    height: Math.round(height)
+    height: Math.round(height),
   };
 }

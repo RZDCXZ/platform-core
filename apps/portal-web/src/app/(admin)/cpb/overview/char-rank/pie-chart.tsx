@@ -47,10 +47,7 @@ export function PieChart({ data, total, className }: PieChartProps) {
 
   return (
     <div className={`relative ${className}`}>
-      <ChartContainer
-        config={{}}
-        className="h-[400px] w-[400px] p-5 "
-      >
+      <ChartContainer config={{}} className="h-[400px] w-[400px] p-5">
         <RechartsPieChart margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
           <Pie
             data={chartData}
@@ -75,14 +72,15 @@ export function PieChart({ data, total, className }: PieChartProps) {
                 stroke={activeIndex === index ? entry.fill : "none"}
                 strokeWidth={activeIndex === index ? 3 : 0}
                 style={{
-                  filter: activeIndex === index
-                    ? "brightness(1.15) drop-shadow(0 6px 12px rgba(0,0,0,0.2))"
-                    : "brightness(1)",
+                  filter:
+                    activeIndex === index
+                      ? "brightness(1.15) drop-shadow(0 6px 12px rgba(0,0,0,0.2))"
+                      : "brightness(1)",
                   transform: activeIndex === index ? "scale(1.03)" : "scale(1)",
                   transformOrigin: "center",
                   transition: "all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
                   cursor: "pointer",
-                  opacity: 1
+                  opacity: 1,
                 }}
               />
             ))}
@@ -93,17 +91,23 @@ export function PieChart({ data, total, className }: PieChartProps) {
                 const data = payload[0].payload;
                 return (
                   <div
-                    className="bg-primary-foreground rounded-lg shadow-lg p-3 border"
+                    className="bg-primary-foreground rounded-lg border p-3 shadow-lg"
                     style={{ borderColor: data.fill }}
                   >
                     <div className="flex items-center gap-2">
                       <div
-                        className="w-3 h-3 rounded-full flex-shrink-0"
+                        className="h-3 w-3 flex-shrink-0 rounded-full"
                         style={{ backgroundColor: data.fill }}
                       />
-                      <span className="text-sm font-medium text-foreground">{data.name}</span>
-                      <span className="text-sm text-foreground/80">{data.ratio}%</span>
-                      <span className="text-sm text-foreground/80">{data.value}</span>
+                      <span className="text-foreground text-sm font-medium">
+                        {data.name}
+                      </span>
+                      <span className="text-foreground/80 text-sm">
+                        {data.ratio}%
+                      </span>
+                      <span className="text-foreground/80 text-sm">
+                        {data.value}
+                      </span>
                     </div>
                   </div>
                 );
@@ -114,17 +118,17 @@ export function PieChart({ data, total, className }: PieChartProps) {
             wrapperStyle={{
               outline: "none",
               zIndex: 1000,
-              pointerEvents: "none"
+              pointerEvents: "none",
             }}
           />
         </RechartsPieChart>
       </ChartContainer>
 
       {/* 中心显示总数 */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
         <div className="text-center">
-          <div className="text-sm text-muted-foreground">总数</div>
-          <div className="text-2xl  text-foreground">{total}</div>
+          <div className="text-muted-foreground text-sm">总数</div>
+          <div className="text-foreground text-2xl">{total}</div>
         </div>
       </div>
     </div>

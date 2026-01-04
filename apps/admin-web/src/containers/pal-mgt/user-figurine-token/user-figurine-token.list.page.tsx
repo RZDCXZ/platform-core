@@ -1,15 +1,15 @@
-import { ListUserFigurineTokensRequest } from '@haivivi/pal-sdk-ts';
-import dayjs from 'dayjs';
-import { isArray } from 'lodash';
-import { useNavigate } from 'react-router-dom';
+import { ListUserFigurineTokensRequest } from "@haivivi/pal-sdk-ts";
+import dayjs from "dayjs";
+import { isArray } from "lodash";
+import { useNavigate } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { useUserFigurineTokenList } from 'src/features/user-figurine-token';
-import { useSearch } from 'src/hook/search';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { useUserFigurineTokenList } from "src/features/user-figurine-token";
+import { useSearch } from "src/hook/search";
 
-import { getUserFigurineTokenColumns } from './user-figurine-token.column';
-import { userFigurineTokenSearchItems } from './user-figurine-token.search';
+import { getUserFigurineTokenColumns } from "./user-figurine-token.column";
+import { userFigurineTokenSearchItems } from "./user-figurine-token.search";
 
 type SearchValues = {
   createAt?: any;
@@ -29,15 +29,15 @@ const defaultQuery: SearchValues = { _limit: 10, _offset: 0, _sort: ListUserFigu
 const toQuery = (values: SearchValues): ListUserFigurineTokensRequest => {
   const { createAt, startTransferAt, isTradable, isInProtectionPeriod, now, id, ...rest } = values;
   if (createAt && isArray(createAt) && createAt[0] && createAt[1]) {
-    rest.createAt_gt = dayjs(createAt[0].toISOString()).startOf('minute').toISOString();
-    rest.createAt_lt = dayjs(createAt[1].toISOString()).endOf('minute').toISOString();
+    rest.createAt_gt = dayjs(createAt[0].toISOString()).startOf("minute").toISOString();
+    rest.createAt_lt = dayjs(createAt[1].toISOString()).endOf("minute").toISOString();
   } else if (createAt === null) {
     rest.createAt_gt = undefined;
     rest.createAt_lt = undefined;
   }
   if (startTransferAt && isArray(startTransferAt) && startTransferAt[0] && startTransferAt[1]) {
-    rest.startTransferAt_gt = dayjs(startTransferAt[0].toISOString()).startOf('minute').toISOString();
-    rest.startTransferAt_lt = dayjs(startTransferAt[1].toISOString()).endOf('minute').toISOString();
+    rest.startTransferAt_gt = dayjs(startTransferAt[0].toISOString()).startOf("minute").toISOString();
+    rest.startTransferAt_lt = dayjs(startTransferAt[1].toISOString()).endOf("minute").toISOString();
   } else if (startTransferAt === null) {
     rest.startTransferAt_gt = undefined;
     rest.startTransferAt_lt = undefined;
@@ -58,7 +58,7 @@ const toQuery = (values: SearchValues): ListUserFigurineTokensRequest => {
   }
 
   if (id) {
-    rest['id'] = [id];
+    rest["id"] = [id];
   }
 
   return { ...defaultQuery, ...rest };
@@ -69,7 +69,7 @@ const UserFigurineTokenListPage: React.FC = () => {
   const [listUserFigurineTokenState, listUserFigurineToken] = useUserFigurineTokenList(toQuery(search));
   const { _limit: limit = 10, _offset: offset = 0 } = listUserFigurineTokenState.request || {};
   const navigate = useNavigate();
-  const handleSearch: SearchFormProps['onSearch'] = (values: SearchValues) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values: SearchValues) => {
     const now = new Date().toISOString();
     setSearch({
       ...search, // 上一次留存的查询条件
@@ -96,9 +96,9 @@ const UserFigurineTokenListPage: React.FC = () => {
         loading={listUserFigurineTokenState.loading}
         title="UFT"
         onAddNew={() => {
-          navigate('/pal/toys/user-figurine-tokens/new');
+          navigate("/pal/toys/user-figurine-tokens/new");
         }}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         columns={columns}
         dataSource={listUserFigurineTokenState.result}
         onChange={handleSearch}

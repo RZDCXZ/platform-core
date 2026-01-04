@@ -1,5 +1,12 @@
-export type ResourcePolicyScopeLevel = 'PARTNER';
-export type ResourcePolicyResourceType = 'DEVICE_SERIES' | 'PRODUCT' | 'RESELLER' | 'CHARACTER' | 'DEVICE_SELLER' | 'DEVICE_MFR' | 'DEVICE_GEN_RECORD';
+export type ResourcePolicyScopeLevel = "PARTNER";
+export type ResourcePolicyResourceType =
+  | "DEVICE_SERIES"
+  | "PRODUCT"
+  | "RESELLER"
+  | "CHARACTER"
+  | "DEVICE_SELLER"
+  | "DEVICE_MFR"
+  | "DEVICE_GEN_RECORD";
 
 export interface ResourcePolicy {
   scopeLevel: ResourcePolicyScopeLevel;
@@ -41,7 +48,7 @@ export interface ListResourcePolicyQuery {
   limit?: number;
   offset?: number;
   count?: boolean;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'displayOrder' | '-displayOrder';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt" | "displayOrder" | "-displayOrder";
 }
 
 export interface CreateResourcePolicyDto {

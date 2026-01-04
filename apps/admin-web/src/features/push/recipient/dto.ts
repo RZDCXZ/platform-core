@@ -1,6 +1,6 @@
-import type { Recipient as BaseRecipient } from '@haivivi/push-sdk-ts-fetch';
+import type { Recipient as BaseRecipient } from "@haivivi/push-sdk-ts-fetch";
 
-import type { Recipient } from './types';
+import type { Recipient } from "./types";
 
 export function toRecipient(recipient: BaseRecipient): Recipient {
   return {

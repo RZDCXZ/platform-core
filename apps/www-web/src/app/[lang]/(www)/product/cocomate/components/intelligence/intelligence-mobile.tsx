@@ -7,7 +7,10 @@ import { LANGUAGES, useLang } from "src/lib/i18n";
 
 export function IntelligenceMobile() {
   const lang = useLang();
-  const imageUrl = lang === LANGUAGES.EN ? "/assets/cocomate/intelligence-mobile-en.png" : "/assets/cocomate/intelligence-mobile-zh.png";
+  const imageUrl =
+    lang === LANGUAGES.EN
+      ? "/assets/cocomate/intelligence-mobile-en.png"
+      : "/assets/cocomate/intelligence-mobile-zh.png";
 
   return (
     <div className="flex w-full flex-col items-center justify-center py-[min(13.06vw,120px)] sm:hidden">
@@ -33,12 +36,16 @@ export function IntelligenceMobile() {
         />
       </div>
 
-      <div className={`mb-[min(5.58vw,24px)] text-center text-[min(3.72vw,16px)] font-light leading-normal text-black ${lang === LANGUAGES.EN ? "hidden" : "block"}`}>
+      <div
+        className={`mb-[min(5.58vw,24px)] text-center text-[min(3.72vw,16px)] font-light leading-normal text-black ${lang === LANGUAGES.EN ? "hidden" : "block"}`}
+      >
         语音智能感应，无需触碰，一声呼唤立即现身
         <br />
         轻轻摇一摇，心意一动，即刻唤醒 AI 好伙伴
       </div>
-      <div className={`mb-[min(5.58vw,24px)] text-center text-[min(3.72vw,16px)] font-light leading-normal text-black ${lang === LANGUAGES.EN ? "block" : "hidden"}`}>
+      <div
+        className={`mb-[min(5.58vw,24px)] text-center text-[min(3.72vw,16px)] font-light leading-normal text-black ${lang === LANGUAGES.EN ? "block" : "hidden"}`}
+      >
         Voice-Sensing Tech: Summon them hands-free
         <br />
         Think it. Shake it. Activate your AI partner.

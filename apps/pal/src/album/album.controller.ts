@@ -150,7 +150,7 @@ export class AlbumController {
   async listTracks(
     @Param("albumId") albumId: string,
     @Query() query: ListAlbumTrackQuery,
-    @Res({ passthrough: true }) res: Response
+    @Res({ passthrough: true }) res: Response,
   ) {
     const data = await this.albumService.listTracks(albumId, query);
 

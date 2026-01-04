@@ -48,7 +48,7 @@ export function TriggerEditTable() {
           onConfirm: async () => {
             const response = await callActionWithIntercept(
               () => deleteTriggerAction(triggerToDelete.id),
-              { toast: toaster }
+              { toast: toaster },
             );
 
             if (!response) return;

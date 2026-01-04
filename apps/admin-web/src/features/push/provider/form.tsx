@@ -1,4 +1,4 @@
-import { Radio, Select } from 'antd';
+import { Radio, Select } from "antd";
 
 import {
   booleanUiList,
@@ -6,7 +6,7 @@ import {
   encryptionMethodUiList,
   providerStatusUiList,
   providerTypeUiList,
-} from './dto';
+} from "./dto";
 
 export function ProviderStatusSelect({ ...props }) {
   return (

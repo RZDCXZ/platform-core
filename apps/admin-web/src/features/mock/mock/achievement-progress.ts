@@ -1,10 +1,10 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { CreateAchievementProgressDto, ProgressStatus } from '@haivivi/pal-sdk-ts';
-import _, { includes } from 'lodash';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { CreateAchievementProgressDto, ProgressStatus } from "@haivivi/pal-sdk-ts";
+import _, { includes } from "lodash";
 
-import { pal } from 'src/services';
+import { pal } from "src/services";
 
-import { getUsersWithToken } from '..';
+import { getUsersWithToken } from "..";
 
 export const cookAchievementProgress = async () => {
   const virtualDevicesResp = await pal.listVirtualDevices({

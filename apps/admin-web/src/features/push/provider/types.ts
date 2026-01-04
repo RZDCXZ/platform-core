@@ -1,8 +1,8 @@
-import { PushProject } from '../project';
+import { PushProject } from "../project";
 
-export type ProviderType = 'HUOSHANYUN' | 'ALIYUN' | 'NODEMAILER' | 'POSTMARK' | 'JIGUANG';
-export type ProviderStatus = 'ENABLED' | 'DISABLED' | 'ERROR';
-export type ChannelType = 'SMS' | 'MKTSMS' | 'EMAIL' | 'MKTEMAIL' | 'APPPUSH' | 'INBOX';
+export type ProviderType = "HUOSHANYUN" | "ALIYUN" | "NODEMAILER" | "POSTMARK" | "JIGUANG";
+export type ProviderStatus = "ENABLED" | "DISABLED" | "ERROR";
+export type ChannelType = "SMS" | "MKTSMS" | "EMAIL" | "MKTEMAIL" | "APPPUSH" | "INBOX";
 
 export type IOSPushConfig = {
   enabled?: boolean;
@@ -104,7 +104,7 @@ export interface ListProviderQuery {
   withDeleted?: boolean;
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
   createAt_gt?: string;
   createAt_gte?: string;
   createAt_lt?: string;

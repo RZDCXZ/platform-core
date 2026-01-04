@@ -1,9 +1,9 @@
-import { DigitalContentDraft as BaseDigitalContentDraft } from '@haivivi/portal-sdk-ts-fetch';
+import { DigitalContentDraft as BaseDigitalContentDraft } from "@haivivi/portal-sdk-ts-fetch";
 
-import { portalClient } from 'src/lib/sdk';
-import { IResponsePaginated } from 'src/types/actions';
+import { portalClient } from "src/lib/sdk";
+import { IResponsePaginated } from "src/types/actions";
 
-import { toDigitalContentDraft } from './dto';
+import { toDigitalContentDraft } from "./dto";
 import {
   AssignToDigitalContentDraftDto,
   CreateDigitalContentDraftDto,
@@ -11,7 +11,7 @@ import {
   DigitalContentDraftStatus,
   ListDigitalContentDraftQuery,
   UpdateDigitalContentDraftDto,
-} from './types';
+} from "./types";
 
 /**
  * 列出数字内容评审
@@ -23,7 +23,7 @@ export async function listDigitalContentDraft(
 ): Promise<IResponsePaginated<DigitalContentDraft>> {
   const { limit = 10, offset = 0, sort, ...filter } = query;
   const res = await portalClient.get<BaseDigitalContentDraft[]>({
-    url: '/digital-content-drafts',
+    url: "/digital-content-drafts",
     query: {
       _limit: limit,
       _offset: offset,
@@ -31,7 +31,7 @@ export async function listDigitalContentDraft(
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   const data = res.data as BaseDigitalContentDraft[];
   return {
     result: data.map(toDigitalContentDraft),
@@ -51,7 +51,7 @@ export async function createDigitalContentDraft(dto: CreateDigitalContentDraftDt
     });
     return toDigitalContentDraft(res.data);
   } catch (error) {
-    console.error('Failed to create digitalContentDraft:', error);
+    console.error("Failed to create digitalContentDraft:", error);
     throw error;
   }
 }
@@ -70,7 +70,7 @@ export async function deleteDigitalContentDraft(id: string): Promise<void> {
     });
     console.log(`DigitalContentDraft with ID ${id} deleted successfully.`);
   } catch (error) {
-    console.error('Failed to delete digitalContentDraft:', error);
+    console.error("Failed to delete digitalContentDraft:", error);
     throw error;
   }
 }
@@ -94,7 +94,7 @@ export async function updateDigitalContentDraft(
     });
     return toDigitalContentDraft(res.data);
   } catch (error) {
-    console.error('Failed to update digitalContentDraft:', error);
+    console.error("Failed to update digitalContentDraft:", error);
     throw error;
   }
 }
@@ -134,7 +134,7 @@ export async function updateDigitalContentDraftStatus(
     });
     return toDigitalContentDraft(res.data);
   } catch (error) {
-    console.error('Failed to update digitalContentDraft status:', error);
+    console.error("Failed to update digitalContentDraft status:", error);
     throw error;
   }
 }
@@ -150,21 +150,21 @@ export async function updateAssignTo(id: string, dto: AssignToDigitalContentDraf
     });
     return toDigitalContentDraft(res.data);
   } catch (error) {
-    console.error('Failed to assign to digitalContentDraft:', error);
+    console.error("Failed to assign to digitalContentDraft:", error);
     throw error;
   }
 }
 
 export const digitalContentDraftApiErrorMap: { [key: string]: { [key: string]: string } } = {
   USER_NOT_FOUND: {
-    assignTo: '评审人不存在',
+    assignTo: "评审人不存在",
   },
   VALIDATE_FAILED: {
-    assignTo: '请输入有效的评审人 ID',
+    assignTo: "请输入有效的评审人 ID",
   },
   INVALID_CUT_META: {
-    'audioTrackMetadata.cutPrefixMillisec': '截取时间无效: 播放开始时间 < 播放结束时间 <= 总时长',
-    'audioTrackMetadata.cutSuffixMillisec': '截取时间无效: 播放开始时间 < 播放结束时间 <= 总时长',
-    'audioTrackMetadata.durationMillisec': '截取时间无效: 播放开始时间 < 播放结束时间 <= 总时长',
+    "audioTrackMetadata.cutPrefixMillisec": "截取时间无效: 播放开始时间 < 播放结束时间 <= 总时长",
+    "audioTrackMetadata.cutSuffixMillisec": "截取时间无效: 播放开始时间 < 播放结束时间 <= 总时长",
+    "audioTrackMetadata.durationMillisec": "截取时间无效: 播放开始时间 < 播放结束时间 <= 总时长",
   },
 };

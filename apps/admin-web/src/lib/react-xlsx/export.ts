@@ -1,19 +1,19 @@
-import { ColumnType } from 'antd/es/table';
-import { AxiosResponse } from 'axios';
-import { get, set } from 'lodash';
-import { useCallback } from 'react';
+import { ColumnType } from "antd/es/table";
+import { AxiosResponse } from "axios";
+import { get, set } from "lodash";
+import { useCallback } from "react";
 
-import { useSlice } from 'src/lib/react-slice';
-import { writeXlsx } from 'src/lib/xlsx';
+import { useSlice } from "src/lib/react-slice";
+import { writeXlsx } from "src/lib/xlsx";
 
 export type Response<T> = Promise<AxiosResponse<T>>;
 
 export enum ExportStatus {
-  INIT = 'INIT',
-  FETCHING = 'FETCHING',
-  WRITING = 'WRITING',
-  SUCCESS = 'SUCCESS',
-  FAILURE = 'FAILURE',
+  INIT = "INIT",
+  FETCHING = "FETCHING",
+  WRITING = "WRITING",
+  SUCCESS = "SUCCESS",
+  FAILURE = "FAILURE",
 }
 
 export interface XlsxExportColumn<T = any> extends ColumnType<T> {
@@ -71,7 +71,7 @@ export const useExport = <K = any, T extends Object = any>(
       async function _func(list: (params: K) => Response<T[]>, args: K) {
         const res = await list({ ...args, _limit: pageSize, _offset: (page - 1) * pageSize });
         const { data, headers } = res;
-        const { 'x-total-count': totalCount } = headers;
+        const { "x-total-count": totalCount } = headers;
         result = result.concat(data);
 
         const total = parseInt(totalCount);
@@ -99,7 +99,7 @@ export const useExport = <K = any, T extends Object = any>(
         for (const row of result) {
           const record = { ...row };
           for (const col of exportColumns) {
-            if (typeof col.compute === 'function') {
+            if (typeof col.compute === "function") {
               const val = get(row, col.dataIndex! as any);
               const result = col.compute(val, row);
               set(record, col.dataIndex! as any, result);
@@ -110,9 +110,9 @@ export const useExport = <K = any, T extends Object = any>(
         }
         writeXlsx({
           rows: options?.showRowNo ? records.map((item, index) => ({ ...item, rowNo: index + 1 })) : records,
-          columns: options?.showRowNo ? [...[{ title: '序号', dataIndex: 'rowNo' }], ...exportColumns] : exportColumns,
+          columns: options?.showRowNo ? [...[{ title: "序号", dataIndex: "rowNo" }], ...exportColumns] : exportColumns,
           distFile: filename,
-          sheetName: options?.sheetName || 'Sheet1',
+          sheetName: options?.sheetName || "Sheet1",
         });
 
         actions.success();

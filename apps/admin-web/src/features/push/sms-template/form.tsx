@@ -1,6 +1,6 @@
-import { Select } from 'antd';
+import { Select } from "antd";
 
-import { smsTemplateTypeUiList } from './dto';
+import { smsTemplateTypeUiList } from "./dto";
 
 export function SMSTemplateTypeSelect({ ...props }) {
   return (

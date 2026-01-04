@@ -1,15 +1,15 @@
-import { ListUserCheckInRecordsRequest } from '@haivivi/pal-sdk-ts';
-import dayjs from 'dayjs';
-import { isArray } from 'lodash';
-import { useNavigate } from 'react-router-dom';
+import { ListUserCheckInRecordsRequest } from "@haivivi/pal-sdk-ts";
+import dayjs from "dayjs";
+import { isArray } from "lodash";
+import { useNavigate } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { useUserCheckInList } from 'src/features/user-checkin';
-import { useSearch } from 'src/hook/search';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { useUserCheckInList } from "src/features/user-checkin";
+import { useSearch } from "src/hook/search";
 
-import { userCheckInColumns } from './user-checkin.column';
-import { userCheckInSearchItems } from './user-checkin.search';
+import { userCheckInColumns } from "./user-checkin.column";
+import { userCheckInSearchItems } from "./user-checkin.search";
 
 type SearchValues = {
   checkInAt?: any;
@@ -28,8 +28,8 @@ const defaultQuery: ListUserCheckInRecordsRequest = {
 const toQuery = (props: SearchValues): ListUserCheckInRecordsRequest => {
   const { checkInAt, ...rest } = props;
   if (checkInAt && isArray(checkInAt) && checkInAt[0] && checkInAt[1]) {
-    rest.checkInAt_gte = dayjs(checkInAt[0].toISOString()).startOf('minute').toISOString();
-    rest.checkInAt_lte = dayjs(checkInAt[1].toISOString()).endOf('minute').toISOString();
+    rest.checkInAt_gte = dayjs(checkInAt[0].toISOString()).startOf("minute").toISOString();
+    rest.checkInAt_lte = dayjs(checkInAt[1].toISOString()).endOf("minute").toISOString();
   } else if (checkInAt === null) {
     rest.checkInAt_gt = undefined;
     rest.checkInAt_lte = undefined;
@@ -44,7 +44,7 @@ const UserCheckInListPage: React.FC = () => {
   const navigate = useNavigate();
   const { _limit: limit = 10, _offset: offset = 0 } = listUserCheckInState.request || {};
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -67,10 +67,10 @@ const UserCheckInListPage: React.FC = () => {
         title="用户打卡记录"
         columns={columns}
         loading={listUserCheckInState.loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={listUserCheckInState.result}
         onAddNew={() => {
-          navigate('/pal/membership/user-checkin/new');
+          navigate("/pal/membership/user-checkin/new");
         }}
         onChange={handleSearch}
         onRefresh={handleRefresh}

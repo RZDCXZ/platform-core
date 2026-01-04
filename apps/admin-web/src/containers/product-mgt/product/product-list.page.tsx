@@ -1,18 +1,18 @@
-import { ListProductsRequest } from '@haivivi/pms-sdk-ts';
-import { Button } from 'antd';
-import dayjs from 'dayjs';
-import { useNavigate } from 'react-router-dom';
+import { ListProductsRequest } from "@haivivi/pms-sdk-ts";
+import { Button } from "antd";
+import dayjs from "dayjs";
+import { useNavigate } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { useProductList } from 'src/features/product';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
-import { pms } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { useProductList } from "src/features/product";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
+import { pms } from "src/services";
 
-import { getProductColumns } from './product.column';
-import { productSearchItems } from './product.search';
+import { getProductColumns } from "./product.column";
+import { productSearchItems } from "./product.search";
 
 type SearchValues = {} & ListProductsRequest;
 type SearchFormProps = {
@@ -51,7 +51,7 @@ const ProductListPage: React.FC = () => {
 
   const productColumns = getProductColumns;
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -83,7 +83,7 @@ const ProductListPage: React.FC = () => {
         }
         title="产品管理"
         loading={listProductState.loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={listProductState.result}
         onChange={handleSearch}
         onExport={dispatch.openExport}
@@ -99,7 +99,7 @@ const ProductListPage: React.FC = () => {
           api={pms.listProducts}
           args={listProductState.request}
           columns={productColumns}
-          filename={`BubblePal产品列表-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePal产品列表-${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal用户列表导出"
           total={listProductState.total}

@@ -1,16 +1,16 @@
-import { Spin } from 'antd';
-import dayjs from 'dayjs';
-import { useEffect, useState, type JSX } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
-import { styled } from 'styled-components';
+import { Spin } from "antd";
+import dayjs from "dayjs";
+import { useEffect, useState, type JSX } from "react";
+import { Navigate, useLocation } from "react-router-dom";
+import { styled } from "styled-components";
 
-import ForbiddenPage from 'src/containers/exception/forbidden.page';
-import { useUser } from 'src/features/pal-user';
-import { Entry, getMenuItems } from 'src/lib/react-sitemap';
-import { auth, getSession, getSessionKey, removeSessionKey, saveSession } from 'src/services';
-import { mainEntries } from 'src/sitemap/entries';
+import ForbiddenPage from "src/containers/exception/forbidden.page";
+import { useUser } from "src/features/pal-user";
+import { Entry, getMenuItems } from "src/lib/react-sitemap";
+import { auth, getSession, getSessionKey, removeSessionKey, saveSession } from "src/services";
+import { mainEntries } from "src/sitemap/entries";
 
-import { getFirstAccessibleLeafMenu, hasPermission } from '../role';
+import { getFirstAccessibleLeafMenu, hasPermission } from "../role";
 
 interface SessionProviderProp {
   children: JSX.Element;
@@ -75,7 +75,7 @@ export const SessionProvider = ({ children }: SessionProviderProp) => {
       () => {
         // 已经有 session，并且 token 还有效
         const session = getSession();
-        if (session && dayjs(session.tokenExpireAt) < dayjs().add(TOKEN_THRESHOLD, 'minutes')) {
+        if (session && dayjs(session.tokenExpireAt) < dayjs().add(TOKEN_THRESHOLD, "minutes")) {
           auth
             .refreshSession({ body: { key: sessionKey } })
             .then((res) => saveSession(res.data))
@@ -99,7 +99,7 @@ export const SessionProvider = ({ children }: SessionProviderProp) => {
   return children;
 };
 
-export const RequireAuth = ({ children, redirect = '/login' }: RequireAuthProp) => {
+export const RequireAuth = ({ children, redirect = "/login" }: RequireAuthProp) => {
   const session = useSession();
   const location = useLocation();
 
@@ -132,8 +132,8 @@ export const RequirePermission = ({ children }: RequirePermissionProp) => {
   return <ForbiddenPage />;
 };
 
-export function filterEntries(entires: Entry[], path = '/'): Entry[] {
-  const arr = path.split('/').filter(Boolean);
+export function filterEntries(entires: Entry[], path = "/"): Entry[] {
+  const arr = path.split("/").filter(Boolean);
   let filteredEntries = entires;
   for (let i = 0; i < arr.length; i++) {
     const childEntries = [];

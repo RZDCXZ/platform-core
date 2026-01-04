@@ -1,18 +1,18 @@
-import { ListDgcGenRecordsRequest } from '@haivivi/pal-sdk-ts';
-import dayjs from 'dayjs';
-import { isArray } from 'lodash';
-import React from 'react';
+import { ListDgcGenRecordsRequest } from "@haivivi/pal-sdk-ts";
+import dayjs from "dayjs";
+import { isArray } from "lodash";
+import React from "react";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { useDgcGenRecords } from 'src/features/dgc-gen-record';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
-import { pal } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { useDgcGenRecords } from "src/features/dgc-gen-record";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
+import { pal } from "src/services";
 
-import { downloadColoumns, GenRecordsColumns } from './dgc-gen-record.column';
-import { genSearchItems } from './dgc-gen-record.search';
+import { downloadColoumns, GenRecordsColumns } from "./dgc-gen-record.column";
+import { genSearchItems } from "./dgc-gen-record.search";
 
 interface State {
   downloadVisible: boolean;
@@ -25,8 +25,8 @@ interface State {
 const initState: State = {
   downloadVisible: false,
 
-  genId: '',
-  genAt: '',
+  genId: "",
+  genAt: "",
   genTotal: 0,
 };
 
@@ -58,8 +58,8 @@ const defaultQuery: ListDgcGenRecordsRequest = {
 const toQuery = (props: SearchValues): ListDgcGenRecordsRequest => {
   const { createAt, ...rest } = props;
   if (createAt && isArray(createAt) && createAt[0] && createAt[1]) {
-    rest.createAt_gt = dayjs(props.createAt[0].toISOString()).startOf('minute').toISOString();
-    rest.createAt_lt = dayjs(props.createAt[1].toISOString()).endOf('minute').toISOString();
+    rest.createAt_gt = dayjs(props.createAt[0].toISOString()).startOf("minute").toISOString();
+    rest.createAt_lt = dayjs(props.createAt[1].toISOString()).endOf("minute").toISOString();
   } else if (props.createAt === null) {
     rest.createAt_gt = undefined;
     rest.createAt_lt = undefined;
@@ -78,7 +78,7 @@ const DgcListPage: React.FC = () => {
 
   const [{ downloadVisible, genId, genAt, genTotal }, dispatch] = useSlice(reducers, initState);
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -119,7 +119,7 @@ const DgcListPage: React.FC = () => {
           api={pal.listDeviceGiftCards}
           args={{ genRecordId: genId }}
           columns={downloadColoumns}
-          filename={`BubblePal设备礼品卡-${dayjs(genAt).format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePal设备礼品卡-${dayjs(genAt).format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal设备礼品卡导出"
           total={genTotal}

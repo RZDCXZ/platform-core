@@ -1,7 +1,7 @@
-import { Select } from 'antd';
-import { SelectProps } from 'antd/lib';
+import { Select } from "antd";
+import { SelectProps } from "antd/lib";
 
-import { deviceLogStatusUiList } from './crud';
+import { deviceLogStatusUiList } from "./crud";
 
 /**
  * 日志备份状态选择

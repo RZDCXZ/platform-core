@@ -3,10 +3,7 @@ import { Schema } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
 import { FigurineCardBaseDoc } from "@repo/shared-module/figurine-card/entities/figurine-card.entity";
 import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
-import {
-  IsMongoId,
-  IsNotEmpty,
-} from "class-validator";
+import { IsMongoId, IsNotEmpty } from "class-validator";
 
 import { MongoEntity } from "src/mongo";
 

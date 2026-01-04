@@ -1,21 +1,21 @@
-import { Form, Input, message, Modal } from 'antd';
-import { useForm } from 'antd/es/form/Form';
+import { Form, Input, message, Modal } from "antd";
+import { useForm } from "antd/es/form/Form";
 
-import { NamespaceApiErrorMap } from 'src/features/admin-user';
-import { RoleSelect } from 'src/features/role';
-import { useApi } from 'src/lib/react-api';
-import { auth, passPalApiErrors } from 'src/services';
+import { NamespaceApiErrorMap } from "src/features/admin-user";
+import { RoleSelect } from "src/features/role";
+import { useApi } from "src/lib/react-api";
+import { auth, passPalApiErrors } from "src/services";
 
-import EmailOperator from './email/email.operator';
-import PhoneQuickAuthOperator from './phone-quick-auth/phone-quick-auth.operator';
-import SmsOperator from './sms/sms.operator';
-import SyncRecipientOperator from './sync-recipient/sync-recipient.operator';
+import EmailOperator from "./email/email.operator";
+import PhoneQuickAuthOperator from "./phone-quick-auth/phone-quick-auth.operator";
+import SmsOperator from "./sms/sms.operator";
+import SyncRecipientOperator from "./sync-recipient/sync-recipient.operator";
 
 const OrganizationScopeEditor: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const [form] = useForm();
 
   const onSuccess = () => {
-    message.success('创建成功');
+    message.success("创建成功");
     onClose();
   };
   const onFailure = (err: any) => {
@@ -54,16 +54,16 @@ const OrganizationScopeEditor: React.FC<{ onClose: () => void }> = ({ onClose })
           label="组织ID"
           name="key"
           rules={[
-            { required: true, message: '请填写ID' },
+            { required: true, message: "请填写ID" },
             () => ({
               pattern: /^[a-zA-Z][a-zA-Z0-9._-]{0,29}$/,
-              message: '1至30位, 必须以英文字母开头，可以包含数字和以下符号(.-_)',
+              message: "1至30位, 必须以英文字母开头，可以包含数字和以下符号(.-_)",
             }),
           ]}
         >
           <Input placeholder="需以字母开头,可以包含数字和以下符号(.-_)" autoComplete="off" />
         </Form.Item>
-        <Form.Item label="组织名" name="name" rules={[{ required: true, message: '请填写组织名' }]}>
+        <Form.Item label="组织名" name="name" rules={[{ required: true, message: "请填写组织名" }]}>
           <Input placeholder="请填写组织名" autoComplete="off" allowClear />
         </Form.Item>
         <Form.Item label="密码强度" name="passwordRegExp">

@@ -1,30 +1,30 @@
-import { UploadOutlined } from '@ant-design/icons';
-import { DeviceStockStatus } from '@haivivi/pms-sdk-ts';
-import { Button, Flex, Form, Input, Modal, Select, Upload } from 'antd';
-import { ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { styled } from 'styled-components';
+import { UploadOutlined } from "@ant-design/icons";
+import { DeviceStockStatus } from "@haivivi/pms-sdk-ts";
+import { Button, Flex, Form, Input, Modal, Select, Upload } from "antd";
+import { ReactNode } from "react";
+import { useNavigate } from "react-router-dom";
+import { styled } from "styled-components";
 
-import { MAX_TABLE_RECORDS } from 'src/config';
-import { useSlice } from 'src/lib/react-slice';
-import { ImportValidateError, XlsxImportFile } from 'src/lib/react-xlsx';
-import { readXlsx } from 'src/lib/xlsx';
-import { pms } from 'src/services';
-import { tusUploadFile } from 'src/services/tus-upload';
+import { MAX_TABLE_RECORDS } from "src/config";
+import { useSlice } from "src/lib/react-slice";
+import { ImportValidateError, XlsxImportFile } from "src/lib/react-xlsx";
+import { readXlsx } from "src/lib/xlsx";
+import { pms } from "src/services";
+import { tusUploadFile } from "src/services/tus-upload";
 
-import { boundColumns } from './stock.column';
+import { boundColumns } from "./stock.column";
 
 type StockImporterProps = {
   onClose?: () => void;
 };
 
 enum ImportStatus {
-  INIT = 'INIT',
-  INVALID = 'INVALID',
-  UPLOADING = 'UPLOADING',
-  FAILURE = 'FAILURE',
-  READY = 'READY',
-  IMPORTING = 'IMPORTING',
+  INIT = "INIT",
+  INVALID = "INVALID",
+  UPLOADING = "UPLOADING",
+  FAILURE = "FAILURE",
+  READY = "READY",
+  IMPORTING = "IMPORTING",
 }
 
 type State = {
@@ -37,7 +37,7 @@ type State = {
 
 const initState: State = {
   importStatus: ImportStatus.INIT,
-  fileUrl: '',
+  fileUrl: "",
   importType: DeviceStockStatus.IN_STOCK,
 };
 
@@ -80,7 +80,7 @@ function readFile(file: XlsxImportFile): Promise<Buffer> {
       if (data) {
         resolve(data as unknown as Buffer);
       } else {
-        reject(new Error('文件读取失败'));
+        reject(new Error("文件读取失败"));
       }
     };
     reader.onerror = (e) => {
@@ -93,11 +93,11 @@ function readFile(file: XlsxImportFile): Promise<Buffer> {
 function getTip(status: ImportStatus) {
   switch (status) {
     case ImportStatus.INVALID:
-      return '文件校验失败';
+      return "文件校验失败";
     case ImportStatus.UPLOADING:
-      return '正在上传和校验文件...';
+      return "正在上传和校验文件...";
     case ImportStatus.READY:
-      return '文件校验成功,准备导入...';
+      return "文件校验成功,准备导入...";
   }
 }
 
@@ -106,7 +106,7 @@ const StockImporter: React.FC<StockImporterProps> = (props) => {
 
   const { onClose } = props;
   const [{ importStatus, importType, fileUrl, error, fail }, dispatch] = useSlice(reducers, initState);
-  const template = importType === DeviceStockStatus.IN_STOCK ? 'batch-inbound.xlsx' : 'batch-outbound.xlsx';
+  const template = importType === DeviceStockStatus.IN_STOCK ? "batch-inbound.xlsx" : "batch-outbound.xlsx";
   const nav = useNavigate();
   const columns = boundColumns;
 
@@ -116,8 +116,8 @@ const StockImporter: React.FC<StockImporterProps> = (props) => {
     const { notes } = form.getFieldsValue();
 
     api({ body: { fileUrl, notes } })
-      .then(() => nav('/product-mgt/devices/stock-txn'))
-      .catch(() => dispatch.failed('导入失败,请重新导入'));
+      .then(() => nav("/product-mgt/devices/stock-txn"))
+      .catch(() => dispatch.failed("导入失败,请重新导入"));
   };
 
   const customRequest = async (options: any) => {
@@ -131,7 +131,7 @@ const StockImporter: React.FC<StockImporterProps> = (props) => {
     if (rows.length === 0) {
       validateErrors.push({
         row: 1,
-        message: '文件内容为空',
+        message: "文件内容为空",
       });
       dispatch.invalid(validateErrors);
       return;
@@ -150,9 +150,9 @@ const StockImporter: React.FC<StockImporterProps> = (props) => {
     for (let i = 0; i < rows.length; i++) {
       const row = rows[i];
       for (const key in row) {
-        if (typeof row[key] === 'string') {
+        if (typeof row[key] === "string") {
           row[key] = (row[key] as string).trim() as any;
-          if (row[key] === '' || row[key] === '--' || row[key] === '/') {
+          if (row[key] === "" || row[key] === "--" || row[key] === "/") {
             delete row[key];
           }
         }
@@ -164,7 +164,7 @@ const StockImporter: React.FC<StockImporterProps> = (props) => {
         if (rows[i].reseller || rows[i].outboundType) {
           validateErrors.push({
             row: 1,
-            message: '模板选择错误,请选择入库模板',
+            message: "模板选择错误,请选择入库模板",
           });
           dispatch.invalid(validateErrors);
           return;
@@ -172,7 +172,7 @@ const StockImporter: React.FC<StockImporterProps> = (props) => {
         if (!rows[i].sn) {
           validateErrors.push({
             row: i + 2,
-            message: 'sn错误',
+            message: "sn错误",
           });
           dispatch.invalid(validateErrors);
         }
@@ -186,13 +186,13 @@ const StockImporter: React.FC<StockImporterProps> = (props) => {
         if (!rows[i].sn) {
           validateErrors.push({
             row: i + 2,
-            message: 'sn错误',
+            message: "sn错误",
           });
         }
-        if (rows[i].outboundType !== '批发' && rows[i].outboundType !== '零售') {
+        if (rows[i].outboundType !== "批发" && rows[i].outboundType !== "零售") {
           validateErrors.push({
             row: i + 2,
-            message: '类型错误',
+            message: "类型错误",
           });
         }
       }
@@ -205,14 +205,14 @@ const StockImporter: React.FC<StockImporterProps> = (props) => {
     tusUploadFile({ file })
       .then((result) => dispatch.ready(result.url))
       .catch(() => {
-        dispatch.uploadfailed('上传失败,请重新上传');
+        dispatch.uploadfailed("上传失败,请重新上传");
       });
   };
 
   const Title: ReactNode = (
     <Flex>
       <div style={{ fontSize: 16, fontWeight: 600, width: 72 }}>批量操作</div>&nbsp;
-      <Button style={{ padding: 0, height: 0 }} type="link" onClick={() => nav('/product-mgt/devices/stock-txn')}>
+      <Button style={{ padding: 0, height: 0 }} type="link" onClick={() => nav("/product-mgt/devices/stock-txn")}>
         操作记录
       </Button>
     </Flex>
@@ -268,11 +268,11 @@ const StockImporter: React.FC<StockImporterProps> = (props) => {
             <p>{getTip(importStatus)}</p>
             {error &&
               error.slice(0, 10).map((err, index) => (
-                <p key={index} style={{ color: 'red' }}>
+                <p key={index} style={{ color: "red" }}>
                   第{err.row}行: {err.message}
                 </p>
               ))}
-            {fail && <p style={{ color: 'red' }}>{fail}</p>}
+            {fail && <p style={{ color: "red" }}>{fail}</p>}
           </Form.Item>
           <Form.Item label="备注" name="notes">
             <Input.TextArea

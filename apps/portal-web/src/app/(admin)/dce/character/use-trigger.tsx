@@ -87,11 +87,12 @@ const useHook = ({ wwwEndpoint }: { wwwEndpoint: string }) => {
     const trigger = triggers[rowIndex];
 
     const response = await callActionWithIntercept(
-      () => updateTriggerAction(trigger.id, {
-        [columnId]: value,
-        target: character?.id,
-      }),
-      { toast: toaster }
+      () =>
+        updateTriggerAction(trigger.id, {
+          [columnId]: value,
+          target: character?.id,
+        }),
+      { toast: toaster },
     );
 
     setIsLoading(false);

@@ -1,22 +1,22 @@
-import { Card, Flex, Space, Spin } from 'antd';
-import ReactECharts from 'echarts-for-react';
+import { Card, Flex, Space, Spin } from "antd";
+import ReactECharts from "echarts-for-react";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { useCharRank } from 'src/features/daily-dashboard';
-import { DeviceSeriesNoSelect } from 'src/features/daily-dashboard/form';
-import { useSlice } from 'src/lib/react-slice';
+import { AdTable } from "src/components/antd/ad-table";
+import { useCharRank } from "src/features/daily-dashboard";
+import { DeviceSeriesNoSelect } from "src/features/daily-dashboard/form";
+import { useSlice } from "src/lib/react-slice";
 
-import { charRankColumns } from './char-rank.columns';
-import TitleContainer, { EchartsContainer } from './title-container';
+import { charRankColumns } from "./char-rank.columns";
+import TitleContainer, { EchartsContainer } from "./title-container";
 
 const Title = ({ handleSeriesChange }) => {
   return (
     <TitleContainer>
       <p>角色热度排名</p>
       <Flex>
-        <Space size={16} align="center" style={{ padding: '10px 0' }}>
-          <span style={{ fontWeight: 'normal', fontSize: '14px' }}>系列:</span>
-          <DeviceSeriesNoSelect style={{ width: '180px' }} onChange={handleSeriesChange} />
+        <Space size={16} align="center" style={{ padding: "10px 0" }}>
+          <span style={{ fontWeight: "normal", fontSize: "14px" }}>系列:</span>
+          <DeviceSeriesNoSelect style={{ width: "180px" }} onChange={handleSeriesChange} />
         </Space>
       </Flex>
     </TitleContainer>
@@ -24,26 +24,26 @@ const Title = ({ handleSeriesChange }) => {
 };
 
 export const customColors = [
-  '#1E90FF',
-  '#FF69B4',
-  '#FFFF00',
-  '#ADFF2F',
-  '#40E0D0',
-  '#9370DB',
-  '#FFA07A',
-  '#20B2AA',
-  '#FF6347',
-  '#32CD32',
-  '#48D1CC',
-  '#87CEFA',
-  '#DA70D6',
-  '#4682B4',
-  '#4542B4',
+  "#1E90FF",
+  "#FF69B4",
+  "#FFFF00",
+  "#ADFF2F",
+  "#40E0D0",
+  "#9370DB",
+  "#FFA07A",
+  "#20B2AA",
+  "#FF6347",
+  "#32CD32",
+  "#48D1CC",
+  "#87CEFA",
+  "#DA70D6",
+  "#4682B4",
+  "#4542B4",
 ];
 const buildEChartsOption = (data, total: number) => ({
   color: customColors,
   tooltip: {
-    trigger: 'item',
+    trigger: "item",
     formatter: function (params) {
       const ratio = params.data.ratio;
       const symbolStyle = `background-color: ${params.color}; width: 10px; height: 10px; border-radius: 50%;`;
@@ -61,10 +61,10 @@ const buildEChartsOption = (data, total: number) => ({
   },
   legend: {
     show: false,
-    orient: 'vertical',
-    left: '32%',
-    top: 'center',
-    icon: 'circle',
+    orient: "vertical",
+    left: "32%",
+    top: "center",
+    icon: "circle",
     height: 200,
     itemWidth: 20,
     itemHeight: 13,
@@ -89,23 +89,23 @@ const buildEChartsOption = (data, total: number) => ({
   },
   series: [
     {
-      type: 'pie',
-      radius: ['90%', '150%'],
-      top: 'center',
+      type: "pie",
+      radius: ["90%", "150%"],
+      top: "center",
       avoidLabelOverlap: false,
       startAngle: 90,
       label: {
         show: true,
-        position: 'center',
+        position: "center",
         formatter: () => `{gray|总数}\n{black|${total}}`,
         rich: {
           gray: {
-            color: '#999',
+            color: "#999",
             fontSize: 14,
             lineHeight: 30,
           },
           black: {
-            color: '#666',
+            color: "#666",
             fontSize: 24,
             lineHeight: 30,
           },
@@ -114,12 +114,12 @@ const buildEChartsOption = (data, total: number) => ({
       emphasis: {
         label: {
           show: true,
-          fontSize: '20',
-          fontWeight: 'bold',
+          fontSize: "20",
+          fontWeight: "bold",
         },
       },
       itemStyle: {
-        borderColor: '#fff',
+        borderColor: "#fff",
         borderWidth: 5,
       },
       labelLine: {
@@ -175,7 +175,7 @@ export const CharRankPage = () => {
 
   const echartsData =
     listCharRankState.result?.length > 14
-      ? [...topEchartsData, { name: '其他', value: count, ratio: ratio }]
+      ? [...topEchartsData, { name: "其他", value: count, ratio: ratio }]
       : topEchartsData;
 
   const option = buildEChartsOption(echartsData, echartstotal);
@@ -185,7 +185,7 @@ export const CharRankPage = () => {
       title={<Title handleSeriesChange={(newSeries: number[]) => dispatch.setSeries(newSeries)} />}
     >
       <EchartsContainer>
-        <div style={{ display: 'flex', alignItems: 'center' }}>
+        <div style={{ display: "flex", alignItems: "center" }}>
           <Spin spinning={listCharRankState.loading}>
             <div className="chart" style={{ width: 400 }}>
               {echartsData && <ReactECharts option={option} />}
@@ -196,7 +196,7 @@ export const CharRankPage = () => {
               columns={charRankColumns}
               showColumnsFilter={false}
               loading={listCharRankState.loading}
-              scroll={{ x: 'max-content' }}
+              scroll={{ x: "max-content" }}
               dataSource={tableData}
               onChange={(props) => dispatch.setTableSearch({ ...tableSearch, ...props })}
               showHeader={false}

@@ -11,11 +11,7 @@ import { FormVoiceSelect } from "@/features/voice";
 import { useCharacters } from "./use-character";
 
 function CharacterSearchBar() {
-  const {
-    reset,
-    handleSearch,
-    filterForm,
-  } = useCharacters();
+  const { reset, handleSearch, filterForm } = useCharacters();
 
   const searchColumns = [
     {

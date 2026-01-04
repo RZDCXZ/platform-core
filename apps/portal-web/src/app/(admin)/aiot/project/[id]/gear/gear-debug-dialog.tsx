@@ -7,7 +7,11 @@ import { useEffect, useState } from "react";
 import { BaseDialog } from "@/components/dialog/base-dialog";
 import { Spin } from "@/components/loading";
 import { TextTruncate } from "@/components/text-truncate";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type { Gear } from "@/features/aiot/gear";
 import { useToast } from "@/hooks/use-toast";
 
@@ -15,7 +19,13 @@ import { getGearDebugInfoAction } from "./action";
 import { useGear } from "./use-gear";
 
 export function GearDebugDialog() {
-  const { showDebugDialog, debugGearId, projectId, setDebugGearId, setShowDebugDialog } = useGear();
+  const {
+    showDebugDialog,
+    debugGearId,
+    projectId,
+    setDebugGearId,
+    setShowDebugDialog,
+  } = useGear();
   const [gear, setGear] = useState<Gear | null>(null);
   const [loading, setLoading] = useState(false);
   const toaster = useToast();
@@ -64,11 +74,9 @@ export function GearDebugDialog() {
             <Tooltip>
               <TooltipTrigger>
                 <Copy
-                  className="text-[#2962FF] cursor-pointer"
+                  className="cursor-pointer text-[#2962FF]"
                   onClick={() => {
-                    copyToClipboard(
-                      JSON.stringify(gear, null, 2),
-                    );
+                    copyToClipboard(JSON.stringify(gear, null, 2));
                     toaster.success("复制成功");
                   }}
                   size={14}
@@ -100,4 +108,3 @@ export function GearDebugDialog() {
     </BaseDialog>
   );
 }
-

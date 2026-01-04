@@ -52,4 +52,3 @@ export class ConsumePointDto {
   })
   description?: string;
 }
-

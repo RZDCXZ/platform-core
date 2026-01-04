@@ -7,11 +7,7 @@ import { SearchForm } from "@/components/search-form";
 import { useAlbum } from "./use-album";
 
 export function AlbumSearchBar() {
-  const {
-    filterForm,
-    reset,
-    handleSearch,
-  } = useAlbum();
+  const { filterForm, reset, handleSearch } = useAlbum();
 
   const columns = [
     {
@@ -40,4 +36,3 @@ export function AlbumSearchBar() {
     />
   );
 }
-

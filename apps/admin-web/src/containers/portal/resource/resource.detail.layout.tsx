@@ -1,14 +1,14 @@
-import { message, Spin } from 'antd';
-import { useEffect, useState } from 'react';
-import { Outlet, UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
+import { message, Spin } from "antd";
+import { useEffect, useState } from "react";
+import { Outlet, UIMatch, useMatches, useNavigate, useParams } from "react-router-dom";
 
-import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import { PermissionControl } from 'src/components/permission-control';
-import { deleteResource, getResource, Resource } from 'src/features/resource';
-import { hasPermission, routePermissions } from 'src/features/role';
-import { useSession } from 'src/features/session';
-import { ymdhms } from 'src/lib/lang/time';
-import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
+import DetailLayout, { DeleteOperator, OperatorProps } from "src/components/detail-layout";
+import { PermissionControl } from "src/components/permission-control";
+import { deleteResource, getResource, Resource } from "src/features/resource";
+import { hasPermission, routePermissions } from "src/features/role";
+import { useSession } from "src/features/session";
+import { ymdhms } from "src/lib/lang/time";
+import { Entry, getMenuItems, RouteHandle } from "src/lib/react-sitemap";
 
 type CharacterDetailLayoutProps = {
   entities: Entry[];
@@ -31,26 +31,26 @@ const ResourceDetailLayout: React.FC<CharacterDetailLayoutProps> = ({ entities }
   }, []);
   // 找到match的pathname中包含id的第一个match
   const findMatch = matches.find((match) => match.pathname.includes(id));
-  const menuItems = getMenuItems(entities, findMatch.pathname + '/');
+  const menuItems = getMenuItems(entities, findMatch.pathname + "/");
 
   // 请求未结束
   if (loading) return <Spin />;
 
   const handleDelete = async (id: string) => {
     await deleteResource(id);
-    message.success('删除成功');
-    navigate('/portal/resource-mgt/resources');
+    message.success("删除成功");
+    navigate("/portal/resource-mgt/resources");
   };
 
   const operators: OperatorProps[] = [
     {
       url: `/portal/resource-mgt/resources/edit/${id}`,
-      label: '编辑',
-      disabled: !hasPermission('/portal/resource-mgt/resources/edit/:id', session.user.roles || []),
+      label: "编辑",
+      disabled: !hasPermission("/portal/resource-mgt/resources/edit/:id", session.user.roles || []),
     },
     {
       customOp: (
-        <PermissionControl requiredRoles={routePermissions['/portal/resource-mgt/resources/create']}>
+        <PermissionControl requiredRoles={routePermissions["/portal/resource-mgt/resources/create"]}>
           <DeleteOperator func={() => handleDelete(id)} />
         </PermissionControl>
       ),

@@ -1,4 +1,4 @@
-import { isMobilePhone, isMongoId } from 'class-validator';
+import { isMobilePhone, isMongoId } from "class-validator";
 
 export const validateMongoId: (rule: any, value: string) => Promise<void> = (rule, value) => {
   if (!value || isMongoId(value)) {

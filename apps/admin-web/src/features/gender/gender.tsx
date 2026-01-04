@@ -1,13 +1,13 @@
-import { Gender } from '@haivivi/pal-sdk-ts';
-import { Tag } from 'antd';
+import { Gender } from "@haivivi/pal-sdk-ts";
+import { Tag } from "antd";
 
 /**
  * 性别
  */
 export const genderUiList = [
-  { value: Gender.MALE, text: 'Boy', color: 'blue' },
-  { value: Gender.FEMALE, text: 'Girl', color: 'magenta' },
-  { value: Gender.UNKNOWN, text: '未知', color: '' },
+  { value: Gender.MALE, text: "Boy", color: "blue" },
+  { value: Gender.FEMALE, text: "Girl", color: "magenta" },
+  { value: Gender.UNKNOWN, text: "未知", color: "" },
 ];
 export const toGenderText = (gender: Gender) => genderUiList.find((item) => item.value === gender)?.text;
 

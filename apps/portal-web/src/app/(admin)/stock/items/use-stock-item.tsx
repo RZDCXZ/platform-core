@@ -3,9 +3,7 @@
 import { useState } from "react";
 
 import { listStockItem } from "@/app/(admin)/stock/action";
-import type {
-  Device,
-} from "@/features/device";
+import type { Device } from "@/features/device";
 import { DeviceMfr } from "@/features/device-mfr";
 import { DeviceSeller } from "@/features/device-seller";
 import { DeviceSeries } from "@/features/device-series";
@@ -97,7 +95,12 @@ const useHook = ({
         }>,
       ) => {
         const res = await listStockItem(
-          toQuery(buildSearchParams(formData, overrides), series, sellers, mfrs)
+          toQuery(
+            buildSearchParams(formData, overrides),
+            series,
+            sellers,
+            mfrs,
+          ),
         );
         setList(res.data?.result || []);
         setTotalState(res.data?.total || 0);
@@ -133,7 +136,12 @@ const useHook = ({
         }>,
       ) => {
         const res = await listStockItem(
-          toQuery(buildSearchParams(formData, overrides), series, sellers, mfrs)
+          toQuery(
+            buildSearchParams(formData, overrides),
+            series,
+            sellers,
+            mfrs,
+          ),
         );
         setList(res.data?.result || []);
         setTotalState(res.data?.total || 0);
@@ -171,7 +179,12 @@ const useHook = ({
         }>,
       ) => {
         const res = await listStockItem(
-          toQuery(buildSearchParams(formData, overrides), series, sellers, mfrs)
+          toQuery(
+            buildSearchParams(formData, overrides),
+            series,
+            sellers,
+            mfrs,
+          ),
         );
         setList(res.data?.result || []);
         setTotalState(res.data?.total || 0);

@@ -19,7 +19,7 @@ export function ShopToolbar() {
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
     wwwEndpoint,
-    canEdit
+    canEdit,
   } = useShop();
   const toast = useToast();
 

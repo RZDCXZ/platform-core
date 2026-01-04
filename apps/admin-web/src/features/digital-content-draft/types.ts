@@ -1,11 +1,11 @@
 /**
  * 状态
  */
-export type DigitalContentDraftStatus = 'PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED' | 'STORED';
+export type DigitalContentDraftStatus = "PENDING" | "ASSIGNED" | "REJECTED" | "APPROVED" | "STORED";
 /**
  * 类型
  */
-export type DigitalContentDraftType = 'AUDIO_TRACK';
+export type DigitalContentDraftType = "AUDIO_TRACK";
 export type AudioTrackMetadata = {
   title?: string;
   author?: string;
@@ -37,15 +37,15 @@ export interface ListDigitalContentDraftQuery {
   count?: boolean;
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
   assignTo?: string;
   author?: string;
   createAt_gt?: string;
   createAt_gte?: string;
   createAt_lt?: string;
   createAt_lte?: string;
-  status?: Array<'PENDING' | 'ASSIGNED' | 'REJECTED' | 'APPROVED' | 'EMTPY'>;
-  type?: Array<'AUDIO_TRACK'>;
+  status?: Array<"PENDING" | "ASSIGNED" | "REJECTED" | "APPROVED" | "EMTPY">;
+  type?: Array<"AUDIO_TRACK">;
   updateAt_gt?: string;
   updateAt_gte?: string;
   updateAt_lt?: string;

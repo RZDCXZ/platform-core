@@ -55,10 +55,7 @@ describe("LabelService", () => {
       ChatTopic.name,
       ChatTopicSchema,
     );
-    triggerModel = mongoConnection.model<Trigger>(
-      Trigger.name,
-      TriggerSchema,
-    );
+    triggerModel = mongoConnection.model<Trigger>(Trigger.name, TriggerSchema);
     figurineModel = mongoConnection.model<Figurine>(
       Figurine.name,
       FigurineSchema,

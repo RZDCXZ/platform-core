@@ -5,7 +5,13 @@ import {
   PickType,
 } from "@nestjs/swagger";
 import { Type } from "class-transformer";
-import { IsBooleanString, IsDate, IsMongoId, IsOptional, IsString } from "class-validator";
+import {
+  IsBooleanString,
+  IsDate,
+  IsMongoId,
+  IsOptional,
+  IsString,
+} from "class-validator";
 
 import { QueryDtoWithSoftDelete } from "src/common";
 import { GiftCardDoc } from "src/gift-card/entities/gift-card.entity";

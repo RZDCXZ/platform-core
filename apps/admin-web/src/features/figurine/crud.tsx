@@ -1,7 +1,7 @@
-import { ListFigurineRequest } from '@haivivi/pal-sdk-ts';
+import { ListFigurineRequest } from "@haivivi/pal-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { pal } from "src/services";
 
 /**
  * 获取小塑像列表
@@ -23,6 +23,6 @@ export const useFigurine = (figurineId: string) => {
  */
 export const figurineApiErrorMap: { [key: string]: { [key: string]: string } } = {
   CHARACTER_NOT_FOUND: {
-    characterId: '角色 ID不存在',
+    characterId: "角色 ID不存在",
   },
 };

@@ -8,7 +8,7 @@ import type { IResponsePaginated } from "@/types/actions";
  */
 export async function listResourcesWithPolicy<
   T extends { id: string },
-  P extends { resource: string; id?: string }
+  P extends { resource: string; id?: string },
 >(params: {
   /** 获取资源列表 */
   listResources: () => Promise<IResponsePaginated<T>>;
@@ -23,7 +23,14 @@ export async function listResourcesWithPolicy<
   /** 策略字段名 */
   policyField?: string;
 }): Promise<IResponsePaginated<T & { [key: string]: P | undefined }>> {
-  const { listResources, listPolicies, status, limit = 20, offset = 0, policyField = "resourcePolicy" } = params;
+  const {
+    listResources,
+    listPolicies,
+    status,
+    limit = 20,
+    offset = 0,
+    policyField = "resourcePolicy",
+  } = params;
 
   // 并发拉取资源列表 & 策略列表
   const [resourcesRes, policiesRes] = await Promise.all([
@@ -35,7 +42,7 @@ export async function listResourcesWithPolicy<
   const policies = policiesRes.result;
 
   const policyMap = new Map<string, P>(
-    policies.map((policy) => [policy.resource, policy])
+    policies.map((policy) => [policy.resource, policy]),
   );
 
   // 带策略字段的资源
@@ -49,7 +56,7 @@ export async function listResourcesWithPolicy<
     ? paginatedResult.filter((resource) =>
         status === ShelfStatus.LIST
           ? Boolean(resource[policyField])
-          : !resource[policyField]
+          : !resource[policyField],
       )
     : paginatedResult;
 

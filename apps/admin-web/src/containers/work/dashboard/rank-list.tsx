@@ -1,9 +1,9 @@
-import { Avatar, List } from 'antd';
-import styled from 'styled-components';
+import { Avatar, List } from "antd";
+import styled from "styled-components";
 
-import { fakeAreaListData } from './fakedata';
+import { fakeAreaListData } from "./fakedata";
 
-const formatter = new Intl.NumberFormat('en-US');
+const formatter = new Intl.NumberFormat("en-US");
 
 interface CustomAvatarProps {
   index: number;
@@ -14,7 +14,7 @@ const RankList = () => {
     <ListContainer>
       <span className="span">地区对话量排名</span>
       <List
-        style={{ marginTop: '10px' }}
+        style={{ marginTop: "10px" }}
         itemLayout="horizontal"
         dataSource={fakeAreaListData}
         bordered={false}
@@ -58,8 +58,8 @@ const StyledAvatar = styled(Avatar)<CustomAvatarProps>`
   text-align: center;
   font-size: 12px;
   margin-right: 10px;
-  background-color: ${({ index }) => (index < 3 ? '#333' : '#eee')};
-  color: ${({ index }) => (index < 3 ? '#eee' : '#333')};
+  background-color: ${({ index }) => (index < 3 ? "#333" : "#eee")};
+  color: ${({ index }) => (index < 3 ? "#eee" : "#333")};
 `;
 
 export default RankList;

@@ -1,16 +1,14 @@
 import { Prop } from "@nestjs/mongoose";
 import { ApiProperty } from "@nestjs/swagger";
-import {
-  IsOptional,
-} from "class-validator";
+import { IsOptional } from "class-validator";
 
 import { MediaAssets } from "../../common/entities/media-assets.entity";
 import { MongoBaseDoc } from "../../common/mongo/mongo.entity";
 
 export class FigurineBaseDoc extends MongoBaseDoc {
   /**
-  * 形象
-  */
+   * 形象
+   */
   @ApiProperty({
     type: MediaAssets,
     description: "形象",
@@ -21,8 +19,8 @@ export class FigurineBaseDoc extends MongoBaseDoc {
   figure?: MediaAssets;
 
   /**
- * 封面
- */
+   * 封面
+   */
   @ApiProperty({
     type: MediaAssets,
     description: "封面",
@@ -33,8 +31,8 @@ export class FigurineBaseDoc extends MongoBaseDoc {
   cover?: MediaAssets;
 
   /**
- * 头像
- */
+   * 头像
+   */
   @ApiProperty({
     type: MediaAssets,
     description: "头像",

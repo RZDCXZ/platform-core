@@ -28,7 +28,7 @@ const useHook = ({ data, wwwEndpoint }: HookProp) => {
     () => currentData?.content || [],
     [currentData],
   );
-  const { hasPermission: canEdit} = usePermission({
+  const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.owc.support.edit],
   });
   const [sections, setSections] = useState<FaqSection[]>(initialSections);
@@ -302,7 +302,7 @@ const useHook = ({ data, wwwEndpoint }: HookProp) => {
     deleteFaqItem,
     markSaved,
     wwwEndpoint,
-    canEdit
+    canEdit,
   };
 };
 

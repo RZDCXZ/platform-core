@@ -1,7 +1,7 @@
-import { SyncRecipient, SyncRecipientStatus } from '@haivivi/auth-sdk-ts';
-import { Button, Flex, Form, Input, Modal } from 'antd';
+import { SyncRecipient, SyncRecipientStatus } from "@haivivi/auth-sdk-ts";
+import { Button, Flex, Form, Input, Modal } from "antd";
 
-import { getPushProject } from 'src/features/push/project';
+import { getPushProject } from "src/features/push/project";
 
 interface SyncRecipientEditorProps {
   onClose?: () => void;
@@ -23,8 +23,8 @@ const SyncRecipientEditor = (props: SyncRecipientEditorProps) => {
       if (!exist) {
         formSyncRecipient.setFields([
           {
-            name: 'pushProjectKey',
-            errors: ['项目不存在'],
+            name: "pushProjectKey",
+            errors: ["项目不存在"],
           },
         ]);
         return;
@@ -40,11 +40,11 @@ const SyncRecipientEditor = (props: SyncRecipientEditorProps) => {
         });
     } catch (error) {
       // 判断是否为项目不存在的业务错误
-      if (error?.code === 'PROJECT_NOT_FOUND') {
+      if (error?.code === "PROJECT_NOT_FOUND") {
         formSyncRecipient.setFields([
           {
-            name: 'pushProjectKey',
-            errors: ['项目不存在'],
+            name: "pushProjectKey",
+            errors: ["项目不存在"],
           },
         ]);
         return;
@@ -83,7 +83,7 @@ const SyncRecipientEditor = (props: SyncRecipientEditorProps) => {
           label="推送服务项目key"
           name="pushProjectKey"
           required
-          rules={[{ required: true, message: '请输入推送服务项目key' }]}
+          rules={[{ required: true, message: "请输入推送服务项目key" }]}
         >
           <Input placeholder="请输入推送服务项目key" />
         </Form.Item>

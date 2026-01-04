@@ -16,7 +16,7 @@ export interface CallActionWithInterceptOptions {
  */
 export async function callActionWithIntercept<T = unknown>(
   action: () => Promise<ActionState<T>>,
-  options: CallActionWithInterceptOptions
+  options: CallActionWithInterceptOptions,
 ): Promise<ActionState<T> | null> {
   const { toast, autoReload = true } = options;
 

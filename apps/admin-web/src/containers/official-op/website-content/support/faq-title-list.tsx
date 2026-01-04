@@ -1,18 +1,18 @@
-import { PlusOutlined } from '@ant-design/icons';
-import { Button, Col, Flex } from 'antd';
-import React from 'react';
+import { PlusOutlined } from "@ant-design/icons";
+import { Button, Col, Flex } from "antd";
+import React from "react";
 
-import FaqTitle from './faq-title';
-import SupportTitleEditor from './support-title-editor';
+import FaqTitle from "./faq-title";
+import SupportTitleEditor from "./support-title-editor";
 
-import { useSuppportContext } from '../support-page';
+import { useSuppportContext } from "../support-page";
 
 const FaqTitleList: React.FC = () => {
   const { editorActions } = useSuppportContext();
 
   return (
     <>
-      <Col span={4} style={{ borderRight: '1px rgba(0,0,0,0.15) solid', overflow: 'hidden' }}>
+      <Col span={4} style={{ borderRight: "1px rgba(0,0,0,0.15) solid", overflow: "hidden" }}>
         <Flex vertical justify="start" align="center" style={{ paddingTop: 24 }}>
           <Button
             type="dashed"

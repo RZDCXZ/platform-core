@@ -36,7 +36,7 @@ export async function createFigurineCardGenRecord(
   data: CreateFigurineCardGenRecordDto,
 ): Promise<FigurineCardGenRecord> {
   const res = await pal.createFigurineCardGenRecord({
-    body: data
+    body: data,
   });
   return toFigurineCardGenRecord(res.data);
 }

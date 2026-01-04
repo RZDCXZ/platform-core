@@ -66,9 +66,7 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
     createFileInfoFromItem,
   } = fileManager;
 
-  const {
-    validateFileComplete,
-  } = fileValidator;
+  const { validateFileComplete } = fileValidator;
 
   const { hasProcessors, executeFileProcessors } = fileProcessor;
 
@@ -90,7 +88,7 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
 
     // 辅助函数：检查文件数量限制
     const isWithinFileLimit = (currentValidCount: number): boolean => {
-      return (files.length + currentValidCount) < maxAllowedFiles;
+      return files.length + currentValidCount < maxAllowedFiles;
     };
 
     // 辅助函数：处理单个文件项
@@ -111,11 +109,14 @@ export const useUploadListeners = (options: UseUploadListenersOptions) => {
         uploady.abort(item.id);
 
         // 添加文件到列表，标记为错误状态
-        addFileToList({
-          ...fileInfo,
-          status: FileUploadStatus.ERROR,
-          error: validationResult.error,
-        }, isReplaceMode);
+        addFileToList(
+          {
+            ...fileInfo,
+            status: FileUploadStatus.ERROR,
+            error: validationResult.error,
+          },
+          isReplaceMode,
+        );
         // 触发校验失败回调
         callbacks?.onValidationFailed?.(fileInfo, validationResult.error!);
       } else {

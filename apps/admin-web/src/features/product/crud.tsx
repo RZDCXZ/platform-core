@@ -1,11 +1,11 @@
-import { ListProductsRequest } from '@haivivi/pms-sdk-ts';
+import { ListProductsRequest } from "@haivivi/pms-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { pms } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { pms } from "src/services";
 
 export const productApiErrorMap: { [key: string]: { [key: string]: string } } = {
   DUPLICATE: {
-    code: '物料号已存在',
+    code: "物料号已存在",
   },
 };
 
@@ -25,9 +25,9 @@ export const useProduct = (productId: string) => {
 };
 
 export const productCapatibilityUiList = [
-  { value: 'brightness', text: '亮度' },
-  { value: 'light_mode', text: '发光模式' },
-  { value: 'volume', text: '音量' },
+  { value: "brightness", text: "亮度" },
+  { value: "light_mode", text: "发光模式" },
+  { value: "volume", text: "音量" },
 ];
 export const toProductCapatibilityText = (bility: string) =>
   productCapatibilityUiList.find((item) => item.value === bility)?.text || bility;

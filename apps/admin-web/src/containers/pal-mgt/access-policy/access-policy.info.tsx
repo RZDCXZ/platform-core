@@ -1,15 +1,15 @@
-import { Card, Descriptions, Image } from 'antd';
-import { Link, useOutletContext } from 'react-router-dom';
-import styled from 'styled-components';
+import { Card, Descriptions, Image } from "antd";
+import { Link, useOutletContext } from "react-router-dom";
+import styled from "styled-components";
 
 import {
   toAccessPolicyResourceTypeText,
   toAccessPolicyResourceUrl,
   toAccessPolicyScopeLevelText,
   toAccessPolicyScopeUrl,
-} from 'src/features/access-policy/crud';
+} from "src/features/access-policy/crud";
 
-import { OutletContextData } from './type';
+import { OutletContextData } from "./type";
 
 const AccessPolicyInfoPage: React.FC = () => {
   const { accessPolicy } = useOutletContext<OutletContextData>();
@@ -22,7 +22,7 @@ const AccessPolicyInfoPage: React.FC = () => {
       <Card title="基本信息">
         <Descriptions column={1}>
           <Descriptions.Item label="策略 ID">{accessPolicy.id}</Descriptions.Item>
-          <Descriptions.Item label="标题">{accessPolicy.title || '--'}</Descriptions.Item>
+          <Descriptions.Item label="标题">{accessPolicy.title || "--"}</Descriptions.Item>
           <Descriptions.Item label="范围层级">
             {toAccessPolicyScopeLevelText(accessPolicy.scopeLevel)}
           </Descriptions.Item>
@@ -37,11 +37,11 @@ const AccessPolicyInfoPage: React.FC = () => {
           </Descriptions.Item>
           <Descriptions.Item label="显示顺序">{accessPolicy.displayOrder}</Descriptions.Item>
           <Descriptions.Item label="筛选参数">
-            <pre style={{ whiteSpace: 'pre-wrap' }}>{JSON.stringify(accessPolicy.filters, null, 2)} </pre>
+            <pre style={{ whiteSpace: "pre-wrap" }}>{JSON.stringify(accessPolicy.filters, null, 2)} </pre>
           </Descriptions.Item>
-          <Descriptions.Item label="描述">{accessPolicy.discription || '--'}</Descriptions.Item>
+          <Descriptions.Item label="描述">{accessPolicy.discription || "--"}</Descriptions.Item>
           <Descriptions.Item label="缩略图">
-            {accessPolicy.thumbnail ? <Image src={accessPolicy.thumbnail} width={100} /> : '--'}
+            {accessPolicy.thumbnail ? <Image src={accessPolicy.thumbnail} width={100} /> : "--"}
           </Descriptions.Item>
         </Descriptions>
       </Card>

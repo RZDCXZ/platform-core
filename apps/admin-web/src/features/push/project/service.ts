@@ -1,10 +1,10 @@
-import type { Project as BaseProject } from '@haivivi/push-sdk-ts-fetch';
+import type { Project as BaseProject } from "@haivivi/push-sdk-ts-fetch";
 
-import { pushClient } from 'src/lib/sdk';
-import { IResponsePaginated } from 'src/types/actions';
+import { pushClient } from "src/lib/sdk";
+import { IResponsePaginated } from "src/types/actions";
 
-import { toProject } from './dto';
-import { CreatePushProjectDto, ListPushProjectQuery, PushProject, UpdatePushProjectDto } from './types';
+import { toProject } from "./dto";
+import { CreatePushProjectDto, ListPushProjectQuery, PushProject, UpdatePushProjectDto } from "./types";
 
 /**
  * 列出项目
@@ -14,7 +14,7 @@ import { CreatePushProjectDto, ListPushProjectQuery, PushProject, UpdatePushProj
 export async function listPushProjects(query: ListPushProjectQuery = {}): Promise<IResponsePaginated<PushProject>> {
   const { limit = 10, offset = 0, sort, ...filter } = query;
   const res = await pushClient.get<BaseProject[]>({
-    url: '/projects',
+    url: "/projects",
     query: {
       _limit: limit,
       _offset: offset,
@@ -22,7 +22,7 @@ export async function listPushProjects(query: ListPushProjectQuery = {}): Promis
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   const data = res.data as BaseProject[];
   return {
     result: data.map(toProject),
@@ -42,7 +42,7 @@ export async function createPushProject(dto: CreatePushProjectDto): Promise<Push
     });
     return toProject(res.data);
   } catch (error) {
-    console.error('Failed to create project:', error);
+    console.error("Failed to create project:", error);
     throw error;
   }
 }
@@ -61,7 +61,7 @@ export async function deletePushProject(id: string): Promise<void> {
     });
     console.log(`Project with ID ${id} deleted successfully.`);
   } catch (error) {
-    console.error('Failed to delete project:', error);
+    console.error("Failed to delete project:", error);
     throw error;
   }
 }
@@ -79,7 +79,7 @@ export async function restorePushProject(id: string): Promise<void> {
     });
     console.log(`Project with ID ${id} restore successfully.`);
   } catch (error) {
-    console.error('Failed to delete project:', error);
+    console.error("Failed to delete project:", error);
     throw error;
   }
 }
@@ -100,7 +100,7 @@ export async function updateProject(id: string, dto: UpdatePushProjectDto): Prom
     });
     return toProject(res.data);
   } catch (error) {
-    console.error('Failed to update project:', error);
+    console.error("Failed to update project:", error);
     throw error;
   }
 }
@@ -121,6 +121,6 @@ export async function getPushProject(id: string): Promise<PushProject | undefine
 }
 export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   DUPLICATE: {
-    key: '项目 KEY 重复',
+    key: "项目 KEY 重复",
   },
 };

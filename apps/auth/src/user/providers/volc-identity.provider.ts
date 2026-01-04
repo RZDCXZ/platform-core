@@ -24,17 +24,17 @@ interface VolcApiRequestConfig {
  * 火山云API响应接口
  */
 interface VolcApiResponse {
-    ResponseMetadata?: {
-        RequestId?: string,
-        Action?: string,
-        Version?: string,
-        Service?: string,
-        Region?: string,
-        Error?: {
-            Code?: string,
-            Message?: string
-        }
-    }
+  ResponseMetadata?: {
+    RequestId?: string;
+    Action?: string;
+    Version?: string;
+    Service?: string;
+    Region?: string;
+    Error?: {
+      Code?: string;
+      Message?: string;
+    };
+  };
   Result?: {
     RequestId?: string;
     Code?: number;
@@ -56,7 +56,10 @@ export class VolcIdentityProvider implements IdentityProvider {
 
   constructor(private readonly config: VolcConfig) {}
 
-  async verify(name: string, identity: string): Promise<IdentityVerificationResult> {
+  async verify(
+    name: string,
+    identity: string,
+  ): Promise<IdentityVerificationResult> {
     try {
       // 输入验证
       if (!name || !identity) {
@@ -68,7 +71,9 @@ export class VolcIdentityProvider implements IdentityProvider {
         };
       }
 
-      this.logger.debug(`Verifying identity for: ${name} with ID: ${identity.substring(0, 6)}****`);
+      this.logger.debug(
+        `Verifying identity for: ${name} with ID: ${identity.substring(0, 6)}****`,
+      );
 
       const response = await this.doRequest({
         url: this.config.endpoint,
@@ -95,7 +100,7 @@ export class VolcIdentityProvider implements IdentityProvider {
         errorType: "NETWORK_ERROR",
       };
     }
-  }  /**
+  } /**
    * 解析火山云API响应
    */
   private parseResponse(response: VolcApiResponse): IdentityVerificationResult {
@@ -121,12 +126,16 @@ export class VolcIdentityProvider implements IdentityProvider {
         return {
           success: isMatch,
           code: String(result.Code),
-          message: isMatch ? "Identity verification passed" : "Identity information does not match",
+          message: isMatch
+            ? "Identity verification passed"
+            : "Identity information does not match",
         };
       } else {
         // 业务逻辑错误
         if (result.Code === 1001 || result.Code === 1007) {
-          this.logger.error(`Verification failed with code ${result.Code}: ${result.Message}`);
+          this.logger.error(
+            `Verification failed with code ${result.Code}: ${result.Message}`,
+          );
           return {
             success: false,
             code: String(result.Code),
@@ -134,7 +143,6 @@ export class VolcIdentityProvider implements IdentityProvider {
             errorType: "VALIDATION_ERROR",
           };
         }
-
       }
     }
 
@@ -149,7 +157,9 @@ export class VolcIdentityProvider implements IdentityProvider {
   /**
    * 火山云API请求方法
    */
-  private async doRequest(config: VolcApiRequestConfig): Promise<VolcApiResponse> {
+  private async doRequest(
+    config: VolcApiRequestConfig,
+  ): Promise<VolcApiResponse> {
     const { url, service, action, parameters } = config;
 
     if (!url || !service || !action || !parameters) {
@@ -195,7 +205,10 @@ export class VolcIdentityProvider implements IdentityProvider {
 
       if (!response.ok) {
         const responseText = await response.text();
-        this.logger.error(`HTTP Error ${response.status}: ${response.statusText}`, responseText);
+        this.logger.error(
+          `HTTP Error ${response.status}: ${response.statusText}`,
+          responseText,
+        );
         throw new Error(`HTTP ${response.status}: ${response.statusText}`);
       }
 
@@ -208,7 +221,10 @@ export class VolcIdentityProvider implements IdentityProvider {
         throw new Error("Invalid JSON response");
       }
 
-      this.logger.error("Request to Volc API failed:", error instanceof Error ? error.message : String(error));
+      this.logger.error(
+        "Request to Volc API failed:",
+        error instanceof Error ? error.message : String(error),
+      );
       throw error;
     }
   }
@@ -239,7 +255,9 @@ export class VolcIdentityProvider implements IdentityProvider {
       return signature;
     } catch (error) {
       this.logger.error("Failed to generate signature:", error);
-      throw new Error(`Signature generation failed: ${error instanceof Error ? error.message : String(error)}`);
+      throw new Error(
+        `Signature generation failed: ${error instanceof Error ? error.message : String(error)}`,
+      );
     }
   }
 }

@@ -1,8 +1,8 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { CreateChatTopicDto } from '@haivivi/pal-sdk-ts';
-import { times } from 'lodash';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { CreateChatTopicDto } from "@haivivi/pal-sdk-ts";
+import { times } from "lodash";
 
-import { pal } from 'src/services';
+import { pal } from "src/services";
 
 export const cookChatTopics = async (count: number = 30) => {
   const tunedLLMsResp = await pal.listTunedLLM({ _limit: 10 });

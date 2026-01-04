@@ -79,7 +79,7 @@ export const useCharacterColumns = () => {
         onConfirm: async () => {
           const response = await callActionWithIntercept(
             () => deleteCharacterAction(characterToDelete.id),
-            { toast: toaster }
+            { toast: toaster },
           );
 
           if (!response) return;
@@ -406,14 +406,15 @@ export const useCharacterColumns = () => {
               onCreateOption: async (inputValue) => {
                 // 创建新label的逻辑
                 const newLabel = await callActionWithIntercept(
-                  () => createLabelAction(
-                    {
-                      name: inputValue.trim(),
-                      color: "#8c8c8c",
-                    },
-                    false, // 为了保证交互，不调用这里的revalidatePath，而是通过updateLabelAction的revalidatePath确保labelOptions的同步
-                  ),
-                  { toast: toaster }
+                  () =>
+                    createLabelAction(
+                      {
+                        name: inputValue.trim(),
+                        color: "#8c8c8c",
+                      },
+                      false, // 为了保证交互，不调用这里的revalidatePath，而是通过updateLabelAction的revalidatePath确保labelOptions的同步
+                    ),
+                  { toast: toaster },
                 );
 
                 if (!newLabel || !newLabel.success) {

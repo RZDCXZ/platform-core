@@ -7,21 +7,21 @@ import {
   LinkOutlined,
   PlusOutlined,
   UploadOutlined,
-} from '@ant-design/icons';
-import { UploadFile as PalUploadFile } from '@haivivi/pal-sdk-ts';
-import Rive from '@rive-app/react-canvas';
-import { Button, Dropdown, Form, Input, MenuProps, message, Modal, Select, Spin, Upload } from 'antd';
-import type { RcFile, UploadProps } from 'antd/es/upload';
-import type { UploadFile, UploadListType } from 'antd/es/upload/interface';
-import { debounce, isArray, isEqual } from 'lodash';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { styled } from 'styled-components';
+} from "@ant-design/icons";
+import { UploadFile as PalUploadFile } from "@haivivi/pal-sdk-ts";
+import Rive from "@rive-app/react-canvas";
+import { Button, Dropdown, Form, Input, MenuProps, message, Modal, Select, Spin, Upload } from "antd";
+import type { RcFile, UploadProps } from "antd/es/upload";
+import type { UploadFile, UploadListType } from "antd/es/upload/interface";
+import { debounce, isArray, isEqual } from "lodash";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { styled } from "styled-components";
 
-import { AudioPlayerModal } from 'src/components/audio-player-modal';
-import { getFileThumbUrl, parseFileTypeFromUrl } from 'src/lib/file/file-thumb';
-import { tusUploadFile } from 'src/services/tus-upload';
+import { AudioPlayerModal } from "src/components/audio-player-modal";
+import { getFileThumbUrl, parseFileTypeFromUrl } from "src/lib/file/file-thumb";
+import { tusUploadFile } from "src/services/tus-upload";
 
-type AcceptableFileType = 'image' | 'video' | 'file' | 'audio';
+type AcceptableFileType = "image" | "video" | "file" | "audio";
 type FileOption = {
   type: AcceptableFileType;
   accept: string[];
@@ -161,19 +161,19 @@ export interface MultiSourceUploaderProp<T = any> {
 }
 
 const isImageFile = (file: UploadFile) => {
-  return file.type?.includes('image') || (file.url && parseFileTypeFromUrl(file.url).includes('image'));
+  return file.type?.includes("image") || (file.url && parseFileTypeFromUrl(file.url).includes("image"));
 };
 
 const isAudioFile = (file: UploadFile) => {
-  return file.type?.includes('audio') || (file.url && parseFileTypeFromUrl(file.url).includes('audio'));
+  return file.type?.includes("audio") || (file.url && parseFileTypeFromUrl(file.url).includes("audio"));
 };
 const isVideoFile = (file: UploadFile) => {
-  return file.type?.includes('video') || (file.url && parseFileTypeFromUrl(file.url).includes('video'));
+  return file.type?.includes("video") || (file.url && parseFileTypeFromUrl(file.url).includes("video"));
 };
 
 const isRiveFile = (file: UploadFile) => {
   // 判断是否为 rive 文件 - 由于浏览器无法识别riv文件的类型导致mimeType为空，因此需要通过文件后缀名来判断
-  return file.type === 'application/rive' || file.url?.endsWith('.riv');
+  return file.type === "application/rive" || file.url?.endsWith(".riv");
 };
 
 export function MultiSourceUploader({
@@ -183,35 +183,35 @@ export function MultiSourceUploader({
   value,
   onlyUrl = true,
   dir,
-  fileType = 'image',
+  fileType = "image",
   dragger = false,
   style,
   listType,
   multiple = false,
   assetFetch,
-  labelKey = 'name',
-  valueKey = 'id',
-  urlKey = 'content',
-  uploadButtonText = '上传',
+  labelKey = "name",
+  valueKey = "id",
+  urlKey = "content",
+  uploadButtonText = "上传",
   accept,
   showInfoMenu = true,
   maxSize,
 }: MultiSourceUploaderProp) {
   if (value && ((maxFiles === 1 && isArray(value)) || (maxFiles > 1 && !isArray(value)))) {
-    throw new Error('请传递正确的maxFiles和value！');
+    throw new Error("请传递正确的maxFiles和value！");
   }
 
   const [isSelectVisible, setSelectVisible] = useState(false);
   const [fetching, setFetching] = useState(false);
   const fetchRef = useRef(0);
   const [options, setOptions] = useState<any[]>([]);
-  const [keyword, setKeyword] = useState('');
-  const [selected, setSelected] = useState('');
+  const [keyword, setKeyword] = useState("");
+  const [selected, setSelected] = useState("");
   const [isUrlInputVisible, setUrlInputVisible] = useState(false);
-  const [url, setUrl] = useState<string>('');
+  const [url, setUrl] = useState<string>("");
   const [internalFileList, setInternalFileList] = useState<UploadFile[]>([]);
   const internalValue = useRef(value);
-  const formItemName = useRef('');
+  const formItemName = useRef("");
   const uniqueValue = useRef(useId());
   const retries = useRef(0);
   const maxRetries = 3;
@@ -221,25 +221,25 @@ export function MultiSourceUploader({
   const uploadInputRef = useRef<HTMLInputElement>(null);
   const [previewRiveVisible, setPreviewRiveVisible] = useState(false);
   const [infoModalVisible, setInfoModalVisible] = useState(false);
-  const [infoMimeType, setInfoMimeType] = useState<string>('');
-  const [infoSettings, setInfoSettings] = useState<string>('');
+  const [infoMimeType, setInfoMimeType] = useState<string>("");
+  const [infoSettings, setInfoSettings] = useState<string>("");
 
   const fileOptions: FileOption[] = [
     {
-      type: 'image',
-      accept: ['.png', '.jpg', '.jpeg', '.gif', '.webp'],
+      type: "image",
+      accept: [".png", ".jpg", ".jpeg", ".gif", ".webp"],
     },
     {
-      type: 'video',
-      accept: ['.mp4'],
+      type: "video",
+      accept: [".mp4"],
     },
     {
-      type: 'file',
+      type: "file",
       accept: [],
     },
     {
-      type: 'audio',
-      accept: ['.mp3', '.wav', '.aac', '.ogg', '.wma', '.flac', '.m4a'],
+      type: "audio",
+      accept: [".mp3", ".wav", ".aac", ".ogg", ".wma", ".flac", ".m4a"],
     },
   ];
 
@@ -249,11 +249,11 @@ export function MultiSourceUploader({
         (file, i) =>
           ({
             uid: i.toString(),
-            name: typeof file === 'string' ? file : file.name,
-            status: 'done',
-            url: typeof file === 'string' ? file : file.url,
-            type: typeof file === 'string' ? parseFileTypeFromUrl(file) : file.type || file.mimeType,
-            settings: typeof file === 'string' ? '' : file.settings,
+            name: typeof file === "string" ? file : file.name,
+            status: "done",
+            url: typeof file === "string" ? file : file.url,
+            type: typeof file === "string" ? parseFileTypeFromUrl(file) : file.type || file.mimeType,
+            settings: typeof file === "string" ? "" : file.settings,
           }) as UploadFile
       );
       setInternalFileList(newFileList);
@@ -314,7 +314,7 @@ export function MultiSourceUploader({
   const [previewImageVisible, setPreviewImageVisible] = useState(false);
   const [previewAudioVisible, setPreviewAudioVisible] = useState(false);
   const [previewVideoVisible, setPreviewVideoVisible] = useState(false);
-  const [previewFile, setPreviewFile] = useState('');
+  const [previewFile, setPreviewFile] = useState("");
   const handlePreview = async (file: UploadFile) => {
     if (isImageFile(file)) {
       if (!file.url && !file.preview) {
@@ -365,14 +365,14 @@ export function MultiSourceUploader({
         file.url = result.url;
         onSuccess(result, file);
       } else {
-        onError('上传失败');
+        onError("上传失败");
       }
     } catch (e) {
-      onError('上传失败');
+      onError("上传失败");
     }
   };
 
-  const handleChange: UploadProps['onChange'] = ({ fileList: newFileList }) => {
+  const handleChange: UploadProps["onChange"] = ({ fileList: newFileList }) => {
     newFileList.forEach((file) => {
       if (!file.type && file.url) {
         file.type = parseFileTypeFromUrl(file.url);
@@ -380,12 +380,12 @@ export function MultiSourceUploader({
     });
     setInternalFileList(newFileList);
 
-    const uploading = newFileList.some((file) => file.status === 'uploading');
-    const error = newFileList.find((file) => file.status === 'error')?.error;
+    const uploading = newFileList.some((file) => file.status === "uploading");
+    const error = newFileList.find((file) => file.status === "error")?.error;
 
     if (isUploading.current !== uploading) {
       isUploading.current = uploading;
-      if (!uploading && error && !newFileList.some((file) => file.status === 'done')) {
+      if (!uploading && error && !newFileList.some((file) => file.status === "done")) {
         setFieldError([error]);
       }
     }
@@ -396,7 +396,7 @@ export function MultiSourceUploader({
       setFieldError([]);
     }
 
-    const successFileList = newFileList.filter((file) => file.status === 'done');
+    const successFileList = newFileList.filter((file) => file.status === "done");
     const newValue = successFileList.map((file) => file.url);
     if (isEqual(internalValue.current || [], newValue)) {
       return;
@@ -447,12 +447,12 @@ export function MultiSourceUploader({
     const option = options.find((item) => item[valueKey] === value);
     if (option) {
       setSelected(option[labelKey]);
-      setKeyword('');
+      setKeyword("");
 
       const newFile: UploadFile = {
         uid: editingFile ? editingFile.uid : `resource-${value}`,
         name: option[labelKey],
-        status: 'done',
+        status: "done",
         url: option[urlKey],
         type: parseFileTypeFromUrl(option[urlKey]),
       };
@@ -475,7 +475,7 @@ export function MultiSourceUploader({
       const newFile: UploadFile = {
         uid: editingFile ? editingFile.uid : `url-${Date.now()}`,
         name: url,
-        status: 'done',
+        status: "done",
         url: url,
         type: parseFileTypeFromUrl(url),
       };
@@ -489,7 +489,7 @@ export function MultiSourceUploader({
         file: newFile,
       });
     }
-    setUrl('');
+    setUrl("");
     setEditingFile(null);
     setUrlInputVisible(false);
   };
@@ -498,7 +498,7 @@ export function MultiSourceUploader({
     const newFile: UploadFile & MultiSourceUploadFile = {
       uid: editingFile.uid,
       name: editingFile.name,
-      status: 'done',
+      status: "done",
       url: editingFile.url,
       type: infoMimeType,
       settings: infoSettings,
@@ -516,17 +516,17 @@ export function MultiSourceUploader({
   };
 
   const handleMenuClick = (key: string, file: UploadFile) => {
-    if (key === 'upload') {
+    if (key === "upload") {
       setEditingFile(file);
       uploadInputRef.current?.click();
-    } else if (key === 'resource') {
+    } else if (key === "resource") {
       setEditingFile(file);
       setSelectVisible(true);
       handleSearch(keyword);
-    } else if (key === 'url') {
+    } else if (key === "url") {
       setEditingFile(file);
       setUrlInputVisible(true);
-    } else if (key === 'delete') {
+    } else if (key === "delete") {
       const deletedFile = internalFileList.find((item) => item.uid === file.uid);
       const newFileList = internalFileList.filter((item) => item.uid !== file.uid);
       setInternalFileList(newFileList);
@@ -534,10 +534,10 @@ export function MultiSourceUploader({
         fileList: newFileList,
         file: deletedFile,
       });
-    } else if (key === 'info') {
+    } else if (key === "info") {
       setEditingFile(file);
-      setInfoMimeType(file.type || '');
-      setInfoSettings((file as MultiSourceUploadFile).settings || '');
+      setInfoMimeType(file.type || "");
+      setInfoSettings((file as MultiSourceUploadFile).settings || "");
       setInfoModalVisible(true);
     }
   };
@@ -552,13 +552,13 @@ export function MultiSourceUploader({
       remove: () => void;
     }
   ) => {
-    if (file.status !== 'done') {
+    if (file.status !== "done") {
       return originNode;
     }
 
-    const menuItems: MenuProps['items'] = [
+    const menuItems: MenuProps["items"] = [
       {
-        key: 'upload',
+        key: "upload",
         label: (
           <>
             <UploadOutlined style={{ marginRight: 5 }} />
@@ -567,7 +567,7 @@ export function MultiSourceUploader({
         ),
       },
       {
-        key: 'resource',
+        key: "resource",
         label: (
           <>
             <DatabaseOutlined style={{ marginRight: 5 }} />
@@ -576,7 +576,7 @@ export function MultiSourceUploader({
         ),
       },
       {
-        key: 'url',
+        key: "url",
         label: (
           <>
             <LinkOutlined style={{ marginRight: 5 }} />
@@ -587,7 +587,7 @@ export function MultiSourceUploader({
       ...(showInfoMenu
         ? [
             {
-              key: 'info',
+              key: "info",
               label: (
                 <>
                   <FileExclamationOutlined style={{ marginRight: 5 }} />
@@ -598,7 +598,7 @@ export function MultiSourceUploader({
           ]
         : []),
       {
-        key: 'delete',
+        key: "delete",
         danger: true,
         label: (
           <>
@@ -610,7 +610,7 @@ export function MultiSourceUploader({
     ];
 
     const menu = {
-      items: assetFetch ? menuItems : menuItems.filter((item) => item.key !== 'resource'),
+      items: assetFetch ? menuItems : menuItems.filter((item) => item.key !== "resource"),
       onClick: ({ key }) => handleMenuClick(key, file),
     };
 
@@ -624,7 +624,7 @@ export function MultiSourceUploader({
                 <OverlayButtonIcon icon={<EyeOutlined />} onClick={() => actions.preview()} type="link" />
               </OverlayButtonGroup>
               <OverlayButtonGroup>
-                <Dropdown menu={menu} trigger={['click']}>
+                <Dropdown menu={menu} trigger={["click"]}>
                   <OverlayButtonIcon icon={<EditOutlined />} type="link" />
                 </Dropdown>
               </OverlayButtonGroup>
@@ -638,7 +638,7 @@ export function MultiSourceUploader({
                 <OverlayButtonIcon icon={<EyeOutlined />} onClick={() => actions.preview()} type="link" />
               </OverlayButtonGroup>
               <OverlayButtonGroup>
-                <Dropdown menu={menu} trigger={['click']}>
+                <Dropdown menu={menu} trigger={["click"]}>
                   <OverlayButtonIcon icon={<EditOutlined />} type="link" />
                 </Dropdown>
               </OverlayButtonGroup>
@@ -660,7 +660,7 @@ export function MultiSourceUploader({
         onChange={handleChange}
         beforeUpload={beforeUpload}
         customRequest={customRequest}
-        accept={accept?.join(',') || fileOption.accept.join(',')}
+        accept={accept?.join(",") || fileOption.accept.join(",")}
         multiple={multiple}
         style={style}
         itemRender={itemRender}
@@ -704,7 +704,7 @@ export function MultiSourceUploader({
       </Upload>
 
       <Modal open={previewImageVisible} footer={null} onCancel={() => setPreviewImageVisible(false)}>
-        <img alt="example" style={{ width: '100%' }} src={previewFile} />
+        <img alt="example" style={{ width: "100%" }} src={previewFile} />
       </Modal>
 
       {previewAudioVisible && <AudioPlayerModal url={previewFile} onClose={() => setPreviewAudioVisible(false)} />}
@@ -715,7 +715,7 @@ export function MultiSourceUploader({
         footer={null}
         destroyOnClose
       >
-        <video controls style={{ width: '100%' }} src={previewFile} autoPlay />
+        <video controls style={{ width: "100%" }} src={previewFile} autoPlay />
       </Modal>
       <Modal
         title="Rive动画预览"
@@ -725,7 +725,7 @@ export function MultiSourceUploader({
         width={800}
         destroyOnClose
       >
-        <div style={{ height: '500px' }}>
+        <div style={{ height: "500px" }}>
           <Rive src={previewFile} />
         </div>
       </Modal>
@@ -733,22 +733,22 @@ export function MultiSourceUploader({
         <Select
           value={selected}
           showSearch
-          style={{ width: '100%' }}
+          style={{ width: "100%" }}
           placeholder="搜索资源"
           onSearch={handleSearch}
           onChange={handleSelect}
           filterOption={false}
-          notFoundContent={fetching ? <Spin size="small" /> : '没有找到相关内容'}
+          notFoundContent={fetching ? <Spin size="small" /> : "没有找到相关内容"}
         >
           {options.map((item) => (
             <Select.Option key={item[valueKey]} value={item[valueKey]}>
-              <div style={{ display: 'flex', alignItems: 'flex-start' }}>
+              <div style={{ display: "flex", alignItems: "flex-start" }}>
                 {item[labelKey]}
                 <img
                   src={item[urlKey]}
                   alt={item[labelKey]}
                   className="fit-contain"
-                  style={{ width: 48, height: 48, marginLeft: 'auto', borderRadius: '10px' }}
+                  style={{ width: 48, height: 48, marginLeft: "auto", borderRadius: "10px" }}
                 />
               </div>
             </Select.Option>
@@ -784,8 +784,8 @@ export function MultiSourceUploader({
       <input
         type="file"
         ref={uploadInputRef}
-        style={{ display: 'none' }}
-        accept={accept?.join(',') || fileOption.accept.join(',')}
+        style={{ display: "none" }}
+        accept={accept?.join(",") || fileOption.accept.join(",")}
         onChange={async (e) => {
           const files = e.target.files;
           if (files && files.length > 0) {
@@ -793,7 +793,7 @@ export function MultiSourceUploader({
             const uploadingFile: UploadFile = {
               uid: editingFile.uid,
               name: newFile.name,
-              status: 'uploading',
+              status: "uploading",
               percent: 0,
               lastModified: newFile.lastModified,
               size: newFile.size,
@@ -817,7 +817,7 @@ export function MultiSourceUploader({
                   const progressFile: UploadFile = {
                     uid: editingFile.uid,
                     name: newFile.name,
-                    status: 'uploading',
+                    status: "uploading",
                     percent,
                     lastModified: newFile.lastModified,
                     size: newFile.size,
@@ -838,7 +838,7 @@ export function MultiSourceUploader({
                 const updatedFile: UploadFile = {
                   uid: editingFile.uid,
                   name: newFile.name,
-                  status: 'done',
+                  status: "done",
                   url: result.url,
                   type: newFile.type,
                 };
@@ -849,14 +849,14 @@ export function MultiSourceUploader({
                   file: updatedFile,
                 });
               } else {
-                throw new Error('上传失败');
+                throw new Error("上传失败");
               }
             } catch (e) {
               const updatedFile: UploadFile = {
                 uid: editingFile.uid,
                 name: newFile.name,
-                status: 'error',
-                error: e.message || '上传失败',
+                status: "error",
+                error: e.message || "上传失败",
               };
               const newFileList = internalFileList.map((item) => (item.uid === editingFile.uid ? updatedFile : item));
               setInternalFileList(newFileList);

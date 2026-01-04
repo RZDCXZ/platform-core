@@ -1,28 +1,28 @@
-import 'animate.css';
+import "animate.css";
 
-import { App as AntApp, ConfigProvider, Spin } from 'antd';
-import zhCN from 'antd/locale/zh_CN';
-import React, { Suspense } from 'react';
-import ReactDOM from 'react-dom/client';
+import { App as AntApp, ConfigProvider, Spin } from "antd";
+import zhCN from "antd/locale/zh_CN";
+import React, { Suspense } from "react";
+import ReactDOM from "react-dom/client";
 
-import '@ant-design/v5-patch-for-react-19';
+import "@ant-design/v5-patch-for-react-19";
 
-import App from './app';
+import App from "./app";
 
-import './app.css';
+import "./app.css";
 
-import reportWebVitals from './report-web-vitals';
+import reportWebVitals from "./report-web-vitals";
 
-const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
+const root = ReactDOM.createRoot(document.getElementById("root") as HTMLElement);
 
 // antd 定制主题
 const theme = {
   token: {
-    colorPrimary: '#00bafb',
-    colorInfo: '#00bafb',
-    colorSuccess: '#5deaa5',
-    colorError: '#f54000',
-    colorWarning: '#ffda58',
+    colorPrimary: "#00bafb",
+    colorInfo: "#00bafb",
+    colorSuccess: "#5deaa5",
+    colorError: "#f54000",
+    colorWarning: "#ffda58",
   },
 };
 

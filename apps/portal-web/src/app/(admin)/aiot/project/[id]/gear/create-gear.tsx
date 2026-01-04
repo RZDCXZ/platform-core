@@ -84,4 +84,3 @@ export function CreateGearModal({ open, onOpenChange }: CreateGearProps) {
     </FormDialog>
   );
 }
-

@@ -25,7 +25,12 @@ export function HeroMobile({ hero }: HeroBannerProps) {
         src={cocomateUrl}
         width={288}
       />
-      <div className={cn("mb-[min(3.72vw,16px)] mt-[min(1.86vw,8px)] text-[min(4.65vw,16px)] font-medium leading-loose text-black", { "text-[min(3.9vw,16px)]": lang === LANGUAGES.EN })}>
+      <div
+        className={cn(
+          "mb-[min(3.72vw,16px)] mt-[min(1.86vw,8px)] text-[min(4.65vw,16px)] font-medium leading-loose text-black",
+          { "text-[min(3.9vw,16px)]": lang === LANGUAGES.EN },
+        )}
+      >
         <MagicWords
           delay={0.05}
           fontSize={1}
@@ -33,7 +38,9 @@ export function HeroMobile({ hero }: HeroBannerProps) {
           lineHeight={2}
           unit="em"
           text={t`全球首款端到端 AI 互动玩具`}
-          className={cn("flex w-full items-center justify-start font-medium", { "!font-normal ml-4": lang === LANGUAGES.EN })}
+          className={cn("flex w-full items-center justify-start font-medium", {
+            "ml-4 !font-normal": lang === LANGUAGES.EN,
+          })}
         />
       </div>
       <div className="flex flex-row justify-between gap-[min(1.86vw,8px)]">

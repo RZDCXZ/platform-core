@@ -1,21 +1,21 @@
-import { PromisePool } from '@supercharge/promise-pool';
-import { ColumnType } from 'antd/es/table';
-import Schema, { Rule, Rules } from 'async-validator';
-import { useCallback } from 'react';
+import { PromisePool } from "@supercharge/promise-pool";
+import { ColumnType } from "antd/es/table";
+import Schema, { Rule, Rules } from "async-validator";
+import { useCallback } from "react";
 
-import { MAX_TABLE_RECORDS } from 'src/config';
-import { useSlice } from 'src/lib/react-slice';
-import { readXlsx } from 'src/lib/xlsx';
+import { MAX_TABLE_RECORDS } from "src/config";
+import { useSlice } from "src/lib/react-slice";
+import { readXlsx } from "src/lib/xlsx";
 
 export enum ImportStatus {
-  INIT = 'INIT',
-  READING = 'READING',
-  VALIDATING = 'VALIDATING',
-  INVALID = 'INVALID',
-  VALID = 'VALID',
-  UPLOADING = 'UPLOADING',
-  SUCCESS = 'SUCCESS',
-  FAILURE = 'FAILURE',
+  INIT = "INIT",
+  READING = "READING",
+  VALIDATING = "VALIDATING",
+  INVALID = "INVALID",
+  VALID = "VALID",
+  UPLOADING = "UPLOADING",
+  SUCCESS = "SUCCESS",
+  FAILURE = "FAILURE",
 }
 
 export interface ImportValidateError {
@@ -101,7 +101,7 @@ function readFile(file: XlsxImportFile): Promise<Buffer> {
       if (data) {
         resolve(data as unknown as Buffer);
       } else {
-        reject(new Error('文件读取失败'));
+        reject(new Error("文件读取失败"));
       }
     };
     reader.onerror = (e) => {
@@ -149,7 +149,7 @@ export const useImport = <T extends Object = any>(
       });
 
       if (rows.length === 0) {
-        dispatch.failure(new Error('文件内容为空'));
+        dispatch.failure(new Error("文件内容为空"));
         return;
       }
 
@@ -162,9 +162,9 @@ export const useImport = <T extends Object = any>(
       for (let i = 0; i < rows.length; i++) {
         const row = rows[i];
         for (const key in row) {
-          if (typeof row[key] === 'string') {
+          if (typeof row[key] === "string") {
             row[key] = (row[key] as string).trim() as any;
-            if (row[key] === '' || row[key] === '--' || row[key] === '/') {
+            if (row[key] === "" || row[key] === "--" || row[key] === "/") {
               delete row[key];
             }
           }

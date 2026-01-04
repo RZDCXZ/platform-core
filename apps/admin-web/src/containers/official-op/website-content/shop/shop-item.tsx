@@ -1,10 +1,10 @@
-import { Button, Form, Input } from 'antd';
-import { isEqual } from 'lodash';
-import React, { useContext, useEffect } from 'react';
+import { Button, Form, Input } from "antd";
+import { isEqual } from "lodash";
+import React, { useContext, useEffect } from "react";
 
-import { ShopContext } from 'src/containers/official-op/website-content/context';
-import LanguageSelector from 'src/containers/official-op/website-content/language-selector';
-import { langOptions } from 'src/features/website-content';
+import { ShopContext } from "src/containers/official-op/website-content/context";
+import LanguageSelector from "src/containers/official-op/website-content/language-selector";
+import { langOptions } from "src/features/website-content";
 
 const { TextArea } = Input;
 

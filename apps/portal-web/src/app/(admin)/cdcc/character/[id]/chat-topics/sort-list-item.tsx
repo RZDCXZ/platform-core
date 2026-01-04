@@ -233,12 +233,12 @@ export function SortListItem({
         <div className="shrink-0 cursor-grab" ref={dragHandleRef}>
           <GripVertical size={24} />
         </div>
-        <div className="flex items-center gap-2 flex-1 min-w-0">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
           <FileThumbnail
             fileUrl={item.chatTopic?.avatarUrl ?? ""}
             className="flex-shrink-0"
           />
-          <span className="text-sm truncate">
+          <span className="truncate text-sm">
             {item.chatTopic?.title ?? ""}
           </span>
         </div>

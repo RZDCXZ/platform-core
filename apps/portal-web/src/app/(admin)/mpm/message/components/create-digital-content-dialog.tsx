@@ -22,7 +22,6 @@ export function CreateDigitalContentDialog({
   onConfirm,
   digitalContentInfos = [],
 }: CreateDigitalContentDialogProps) {
-
   const { form, handleSubmit, isLoading, resetForm } = useFormDialog({
     schema: createCreateDigitalContentSchema(digitalContentInfos),
     defaultValues: {
@@ -67,4 +66,3 @@ export function CreateDigitalContentDialog({
     </FormDialog>
   );
 }
-

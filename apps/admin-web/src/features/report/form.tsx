@@ -1,6 +1,6 @@
-import { Select, SelectProps } from 'antd';
+import { Select, SelectProps } from "antd";
 
-import { reportStatusUiList } from './crud';
+import { reportStatusUiList } from "./crud";
 
 /**
  * 状态选择

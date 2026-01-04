@@ -66,10 +66,8 @@ const useHook = ({ id, initialLabelId }: HookProp) => {
       const uploadResult = await uploadFileWithTus(dto.file, {
         uploadDir: uploadPaths.resource.url(),
         processorConfig: {
-          processors: [
-            new Md5Processor(),
-          ]
-        }
+          processors: [new Md5Processor()],
+        },
       });
       const fileUrl = uploadResult.fileInfo.url;
       if (!fileUrl) {

@@ -1,10 +1,6 @@
 import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
 import { ListUserFigurineTokenBaseQuery } from "@repo/shared-module/user-figurine-token/dto/list-user-figurine-token.dto";
-import {
-  IsMongoId,
-  IsOptional,
-  IsString,
-} from "class-validator";
+import { IsMongoId, IsOptional, IsString } from "class-validator";
 
 import { QueryDto } from "src/common";
 import { getSortParams } from "src/lib/sort";
@@ -13,9 +9,9 @@ import { PalAppUserFigurineTokenDoc } from "../entities/user-figurine-token.enti
 
 const sortParams = getSortParams(PalAppUserFigurineTokenDoc);
 export class PalAppListUserFigurineTokenQuery extends IntersectionType(
-    ListUserFigurineTokenBaseQuery,
-    OmitType(QueryDto, ["_sort"]),
-  ) {
+  ListUserFigurineTokenBaseQuery,
+  OmitType(QueryDto, ["_sort"]),
+) {
   /**
    * 小塑像资源 ID
    */

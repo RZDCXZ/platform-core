@@ -16,7 +16,14 @@ const sortParams = getSortParams(AudioTrackDoc);
 
 export class ListAudioTrackQuery extends IntersectionType(
   PartialType(
-    PickType(AudioTrackDoc, ["title", "description", "artist", "genre", "albumName", "tags"] as const),
+    PickType(AudioTrackDoc, [
+      "title",
+      "description",
+      "artist",
+      "genre",
+      "albumName",
+      "tags",
+    ] as const),
   ),
   OmitType(QueryDto, ["_sort"]),
 ) {

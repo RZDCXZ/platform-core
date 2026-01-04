@@ -21,7 +21,7 @@ export function HomeToolbar() {
     handleSaveAndSwitch,
     selectedContent,
     previewEndpoint,
-    canEdit
+    canEdit,
   } = useHome();
   const previewUrl = `${previewEndpoint}/${language}?preview`;
   const handleSave = async (

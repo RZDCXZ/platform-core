@@ -1,7 +1,4 @@
-import {
-  Injectable,
-  PreconditionFailedException,
-} from "@nestjs/common";
+import { Injectable, PreconditionFailedException } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { BaseDeleteDto } from "@repo/shared-module/common/mongo/mongo.dto";
 import { isMongoId } from "class-validator";
@@ -58,7 +55,7 @@ export class DeviceGiftCardService {
     @InjectModel(DeviceGiftCard.name)
     private readonly deviceGiftCardModel: Model<DeviceGiftCardDocument>,
     private readonly userService: UserService,
-  ) { }
+  ) {}
 
   create(createDto: CreateDeviceGiftCardDto, expireAt: Date) {
     const createdDeviceGiftCard = new this.deviceGiftCardModel({
@@ -173,10 +170,7 @@ export class DeviceGiftCardService {
     return this.deviceGiftCardModel.findByIdAndUpdate(id, deleteDto).exec();
   }
 
-  async deleteByIdOrCode(
-    searchCriteria: string,
-    deleteDto: BaseDeleteDto,
-  ) {
+  async deleteByIdOrCode(searchCriteria: string, deleteDto: BaseDeleteDto) {
     if (isMongoId(searchCriteria)) {
       return this.deviceGiftCardModel
         .findByIdAndUpdate(searchCriteria, deleteDto)
@@ -196,7 +190,10 @@ export class DeviceGiftCardService {
 
   async restoreByIdOrCode(searchCriteria: string) {
     const deviceGiftCard = await this.getByIdOrCode(searchCriteria);
-    if (deviceGiftCard && (!deviceGiftCard.deleteBy || !deviceGiftCard.deleteAt)) {
+    if (
+      deviceGiftCard &&
+      (!deviceGiftCard.deleteBy || !deviceGiftCard.deleteAt)
+    ) {
       throw new PreconditionFailedException({
         code: errCodes.DEVICE_GIFT_CARD_CANNOT_RESTORE,
         message: `DeviceGiftCard ${searchCriteria} is not deleted and cannot be restored.`,

@@ -41,23 +41,22 @@ export function ViewChannelDialog({
             plan.channelItems.map((item, index) => (
               <div
                 key={index}
-                className="flex items-center h-9 py-2 px-3 gap-2"
+                className="flex h-9 items-center gap-2 px-3 py-2"
               >
-                <div className=" min-w-[100px] h-full">
+                <div className="h-full min-w-[100px]">
                   {toPlanChannelText(item.channel)}
                 </div>
                 <div className="bg-foreground/20 h-5 w-[1px]" />
-                <div className="flex-1 min-w-0 h-full">
+                <div className="h-full min-w-0 flex-1">
                   <TextTruncate text={item.config || ""} lines={1} />
                 </div>
               </div>
             ))
           ) : (
-            <span className="text-sm text-muted-foreground">暂无支付渠道</span>
+            <span className="text-muted-foreground text-sm">暂无支付渠道</span>
           )}
         </div>
       </div>
     </BaseDialog>
   );
 }
-

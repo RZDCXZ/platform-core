@@ -60,7 +60,9 @@ export class GicGenRecordController {
   })
   @Post()
   async create(@Body() createDto: CreateGicGenRecordDto) {
-    const generalCampaign = await this.generalCampaignService.get(createDto.generalCampaign);
+    const generalCampaign = await this.generalCampaignService.get(
+      createDto.generalCampaign,
+    );
     if (!generalCampaign) {
       throw new NotFoundException({
         code: errCodes.GENERAL_CAMPAIGN_NOT_FOUND,
@@ -154,7 +156,9 @@ export class GicGenRecordController {
     @Body() updateDto: UpdateGicGenRecordDto,
   ) {
     if (updateDto.generalCampaign) {
-      const generalCampaign = await this.generalCampaignService.get(updateDto.generalCampaign);
+      const generalCampaign = await this.generalCampaignService.get(
+        updateDto.generalCampaign,
+      );
       if (!generalCampaign) {
         throw new NotFoundException({
           code: errCodes.GENERAL_CAMPAIGN_NOT_FOUND,

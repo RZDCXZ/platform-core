@@ -55,7 +55,7 @@ export async function listDigitalContentDrafts(
         id: audioTrackIds as string[],
       });
       audioTracksMap = new Map(
-        audioTracks.result.map((track) => [track.id, track])
+        audioTracks.result.map((track) => [track.id, track]),
       );
     }
   }
@@ -65,9 +65,10 @@ export async function listDigitalContentDrafts(
       const assignToUser = users.result.find(
         (user) => user.id === item.assignTo,
       );
-      const audioTrack = withAudioTrack && item.audioTrackId
-        ? audioTracksMap.get(item.audioTrackId)
-        : undefined;
+      const audioTrack =
+        withAudioTrack && item.audioTrackId
+          ? audioTracksMap.get(item.audioTrackId)
+          : undefined;
       return toDigitalContentDraft(item, assignToUser, audioTrack);
     }),
     total: _total !== null ? Number(_total) : 0,

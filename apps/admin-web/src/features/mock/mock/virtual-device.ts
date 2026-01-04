@@ -1,10 +1,10 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { CharacterType, Gender } from '@haivivi/pal-sdk-ts';
-import { range } from 'lodash';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { CharacterType, Gender } from "@haivivi/pal-sdk-ts";
+import { range } from "lodash";
 
-import { pal } from 'src/services';
+import { pal } from "src/services";
 
-import { getUsersWithToken } from '..';
+import { getUsersWithToken } from "..";
 
 const getMiTheoryScore = () =>
   faker.number.float({
@@ -13,7 +13,7 @@ const getMiTheoryScore = () =>
     multipleOf: 0.01,
   });
 
-const relationships = ['爸爸', '妈妈', '爷爷', '奶奶', '外公', '外婆', '叔叔', '阿姨'];
+const relationships = ["爸爸", "妈妈", "爷爷", "奶奶", "外公", "外婆", "叔叔", "阿姨"];
 
 export const cookVirtualDevices = async (count: number = 30) => {
   const users = await getUsersWithToken();
@@ -75,7 +75,7 @@ export const cookVirtualDevices = async (count: number = 30) => {
           introspective: getMiTheoryScore(),
           naturalistic: getMiTheoryScore(),
           existential: getMiTheoryScore(),
-          calculationState: 'completed',
+          calculationState: "completed",
         },
       });
 

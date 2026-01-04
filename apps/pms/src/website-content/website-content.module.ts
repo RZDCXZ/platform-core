@@ -11,7 +11,7 @@ import {
 } from "./entities/application-page.entity";
 import {
   CocomatePage,
-  CocomatePageSchema
+  CocomatePageSchema,
 } from "./entities/cocomate-page.entity";
 import { FaqPage, FaqPageSchema } from "./entities/faq-page.entity";
 import {

@@ -1,4 +1,4 @@
-import { FigurineCardGenRecord } from '@haivivi/pal-sdk-ts';
+import { FigurineCardGenRecord } from "@haivivi/pal-sdk-ts";
 
 export interface OutletContextData {
   figurineCardGenRecord: FigurineCardGenRecord;

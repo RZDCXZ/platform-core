@@ -2168,7 +2168,7 @@ describe("pod (e2e)", () => {
     await request(app.getHttpServer())
       .post(`/virtual-devices/${ownerVirtualDevice.id}/@changeChatType`)
       .send({
-        chatMode: VirtualDeviceChatMode.POD
+        chatMode: VirtualDeviceChatMode.POD,
       })
       .set("Authorization", `Bearer ${token}`)
       .set("Content-Type", "application/json")

@@ -1,17 +1,20 @@
 import { ApiProperty, PickType } from "@nestjs/swagger";
-import { IsOptional, IsString, IsMongoId, IsArray, IsEnum } from "class-validator";
+import {
+  IsOptional,
+  IsString,
+  IsMongoId,
+  IsArray,
+  IsEnum,
+} from "class-validator";
 
-import { DigitalContentDraftDoc, DigitalContentDraftStatus } from "../entities/digital-content-draft.entity";
+import {
+  DigitalContentDraftDoc,
+  DigitalContentDraftStatus,
+} from "../entities/digital-content-draft.entity";
 
 export class UpdateDigitalContentDraftDto extends PickType(
   DigitalContentDraftDoc,
-  [
-    "updateBy",
-    "title",
-    "annotation",
-    "audioTrackMetadata",
-    "audioTrackId",
-  ],
+  ["updateBy", "title", "annotation", "audioTrackMetadata", "audioTrackId"],
 ) {
   /**
    * 被分配人 ID

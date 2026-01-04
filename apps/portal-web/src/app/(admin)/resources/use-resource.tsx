@@ -9,16 +9,9 @@ import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 import { useToast } from "@/hooks/use-toast";
 
-import {
+import { searchResourceSchema } from "./schema";
 
-  searchResourceSchema,
-
-} from "./schema";
-
-import type {
-  SearchResourceSchemaType,
-
-} from "./schema";
+import type { SearchResourceSchemaType } from "./schema";
 
 interface HookProp {
   resource: Resource[];
@@ -39,7 +32,7 @@ const useHook = ({
   sorting,
   total,
   partnerId,
-  initialLabelId
+  initialLabelId,
 }: HookProp) => {
   const toaster = useToast();
 

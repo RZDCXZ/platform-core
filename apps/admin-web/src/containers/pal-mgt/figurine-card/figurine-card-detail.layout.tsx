@@ -1,12 +1,12 @@
-import { message, Spin } from 'antd';
-import { Outlet, UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
+import { message, Spin } from "antd";
+import { Outlet, UIMatch, useMatches, useNavigate, useParams } from "react-router-dom";
 
-import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { useFigurineCard } from 'src/features/figurine-card';
-import { ymdhms } from 'src/lib/lang/time';
-import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
-import { pal } from 'src/services';
+import DetailLayout, { DeleteOperator, OperatorProps } from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { useFigurineCard } from "src/features/figurine-card";
+import { ymdhms } from "src/lib/lang/time";
+import { Entry, getMenuItems, RouteHandle } from "src/lib/react-sitemap";
+import { pal } from "src/services";
 
 type FigurineCardDetailLayoutProps = {
   entities: Entry[];
@@ -20,7 +20,7 @@ const FigurineCardDetailLayout: React.FC<FigurineCardDetailLayoutProps> = ({ ent
 
   // 找到match的pathname中包含id的第一个match
   const findMatch = matches.find((match) => match.pathname.includes(id));
-  const menuItems = getMenuItems(entities, findMatch.pathname + '/');
+  const menuItems = getMenuItems(entities, findMatch.pathname + "/");
 
   if (!fetched) {
     return <Spin />;
@@ -31,21 +31,21 @@ const FigurineCardDetailLayout: React.FC<FigurineCardDetailLayoutProps> = ({ ent
   }
 
   const title = {
-    label: 'F 卡 code',
+    label: "F 卡 code",
     content: figurineCard?.code,
   };
 
   const handleDelete = (id: string) => {
     pal.deleteFigurineCard({ searchCriteria: id }).then(() => {
-      message.success('删除成功');
-      navigate('/pal/gtm/figurine-cards');
+      message.success("删除成功");
+      navigate("/pal/gtm/figurine-cards");
     });
   };
 
   const operators: OperatorProps[] = [
     {
       url: `/pal/gtm/figurine-cards/redeem/${id}`,
-      label: '兑换',
+      label: "兑换",
     },
     {
       customOp: <DeleteOperator func={() => handleDelete(id)} />,

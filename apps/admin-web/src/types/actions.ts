@@ -1,11 +1,11 @@
 export type IResponse<D, E = IResponseError> =
   | {
-      status: 'success';
+      status: "success";
       code: 200 | 201 | 202 | 203 | number;
       data: D;
     }
   | {
-      status: 'error';
+      status: "error";
       code: 400 | 401 | 402 | 422 | number;
       errors: E;
     };

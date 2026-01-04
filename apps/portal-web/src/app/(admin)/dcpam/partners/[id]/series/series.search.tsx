@@ -6,11 +6,7 @@ import { searchFormInputClassName } from "@/components/forms/input/class";
 import { SearchForm } from "@/components/search-form";
 
 function SeriesSearchBar() {
-  const {
-    reset,
-    handleSearch,
-    filterForm,
-  } = useSeries();
+  const { reset, handleSearch, filterForm } = useSeries();
 
   const searchColumns = [
     {

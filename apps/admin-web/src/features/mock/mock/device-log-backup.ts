@@ -1,4 +1,4 @@
-import { pal } from 'src/services';
+import { pal } from "src/services";
 
 export const cookDeviceLogBackups = async () => {
   const now = new Date();
@@ -11,6 +11,6 @@ export const cookDeviceLogBackups = async () => {
       },
     });
   } catch (error) {
-    console.error('Error generating deviceLogBackups:', error);
+    console.error("Error generating deviceLogBackups:", error);
   }
 };

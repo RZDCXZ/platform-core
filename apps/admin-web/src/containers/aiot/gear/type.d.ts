@@ -1,4 +1,4 @@
-import { Gear, Project } from '@haivivi/aiot-sdk-ts';
+import { Gear, Project } from "@haivivi/aiot-sdk-ts";
 
 export interface OutletContextData {
   project: Project;

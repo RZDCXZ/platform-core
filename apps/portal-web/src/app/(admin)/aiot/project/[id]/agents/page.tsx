@@ -4,7 +4,10 @@ import { notFound } from "next/navigation";
 import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { ForbiddenContent } from "@/app/(admin)/aiot/project/[id]/forbidden-content";
 import { getMyInfo } from "@/features";
-import { listProjectAgents, type ListProjectAgentsQuery } from "@/features/aiot/agent";
+import {
+  listProjectAgents,
+  type ListProjectAgentsQuery,
+} from "@/features/aiot/agent";
 import { getProject } from "@/features/aiot/project";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -22,9 +25,7 @@ export const metadata: Metadata = {
   title: "AIoT - Agents - Portal",
 };
 
-const toQuery = (
-  searchParams: SearchParamsType,
-): ListProjectAgentsQuery => {
+const toQuery = (searchParams: SearchParamsType): ListProjectAgentsQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
   return {
     ...searchParams,
@@ -42,19 +43,25 @@ export default async function AgentsPage(props: {
   const searchParams = await props.searchParams;
   const projectId = params.id;
 
-  const { agents } = await listProjectAgents(
-    projectId,
-    { ...toQuery(searchParams), count: false },
-  );
+  const { agents } = await listProjectAgents(projectId, {
+    ...toQuery(searchParams),
+    count: false,
+  });
 
   const project = await getProject(projectId);
   if (!project) {
     return notFound();
   }
   const currentUser = await getMyInfo();
-  const currentUserId = typeof currentUser === "string" ? currentUser : currentUser.id;
-  const isOwner = typeof project.owner === "string" ? project.owner === currentUserId : project.owner?.id === currentUserId;
-  const isCollaborator = project.collaborators?.some(collaborator => collaborator === currentUserId);
+  const currentUserId =
+    typeof currentUser === "string" ? currentUser : currentUser.id;
+  const isOwner =
+    typeof project.owner === "string"
+      ? project.owner === currentUserId
+      : project.owner?.id === currentUserId;
+  const isCollaborator = project.collaborators?.some(
+    (collaborator) => collaborator === currentUserId,
+  );
 
   const hasAccess = isOwner || isCollaborator;
 
@@ -86,10 +93,14 @@ export default async function AgentsPage(props: {
           agents={agents ?? []}
           total={agents.length || 0}
           projectId={projectId}
-          pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
+          pageIndex={
+            searchParams.pageIndex ? Number(searchParams.pageIndex) : 0
+          }
           pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
           sorting={
-            isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
+            isArray(searchParams.sort)
+              ? searchParams.sort[0]
+              : searchParams.sort
           }
         >
           <AgentSearchBar />

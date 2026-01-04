@@ -52,4 +52,3 @@ function AgentTable() {
 }
 
 export { AgentTable };
-

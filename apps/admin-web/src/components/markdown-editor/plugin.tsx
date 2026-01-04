@@ -1,4 +1,4 @@
-import { AlignCenterOutlined } from '@ant-design/icons';
+import { AlignCenterOutlined } from "@ant-design/icons";
 import {
   AdmonitionDirectiveDescriptor,
   BlockTypeSelect,
@@ -30,34 +30,34 @@ import {
   toolbarPlugin,
   UndoRedo,
   usePublisher,
-} from '@mdxeditor/editor';
-import { Divider } from 'antd';
-import { ContainerDirective, LeafDirective } from 'mdast-util-directive';
+} from "@mdxeditor/editor";
+import { Divider } from "antd";
+import { ContainerDirective, LeafDirective } from "mdast-util-directive";
 
 export async function expressImageUploadHandler(image: File) {
   const formData = new FormData();
-  formData.append('image', image);
-  const response = await fetch('/uploads/new', { method: 'POST', body: formData });
+  formData.append("image", image);
+  const response = await fetch("/uploads/new", { method: "POST", body: formData });
   const json = (await response.json()) as { url: string };
   return json.url;
 }
 
 interface YoutubeDirectiveNode extends LeafDirective {
-  name: 'youtube';
+  name: "youtube";
   attributes: { id: string };
 }
 
 export const YoutubeDirectiveDescriptor: DirectiveDescriptor<YoutubeDirectiveNode> = {
-  name: 'youtube',
-  type: 'leafDirective',
+  name: "youtube",
+  type: "leafDirective",
   testNode(node) {
-    return node.name === 'youtube';
+    return node.name === "youtube";
   },
-  attributes: ['id'],
+  attributes: ["id"],
   hasChildren: false,
   Editor: ({ mdastNode, lexicalNode, parentEditor }) => {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
         <button
           onClick={() => {
             parentEditor.update(() => {
@@ -81,10 +81,10 @@ export const YoutubeDirectiveDescriptor: DirectiveDescriptor<YoutubeDirectiveNod
 };
 
 export const CenterDirectiveDescriptor: DirectiveDescriptor = {
-  name: 'center',
-  type: 'containerDirective',
+  name: "center",
+  type: "containerDirective",
   testNode(node) {
-    return node.name === 'center';
+    return node.name === "center";
   },
   attributes: [],
   hasChildren: true,
@@ -112,21 +112,21 @@ const CenterButton = () => {
       type="button"
       className="_toolbarToggleItem_13kqw_187"
       style={{
-        padding: '6px 8px',
-        borderRadius: '6px',
+        padding: "6px 8px",
+        borderRadius: "6px",
       }}
       onClick={() => {
         const selection = window.getSelection();
         if (
           !selection ||
-          !document.querySelector('.mdxeditor')?.contains(selection.getRangeAt(0).commonAncestorContainer)
+          !document.querySelector(".mdxeditor")?.contains(selection.getRangeAt(0).commonAncestorContainer)
         ) {
           return;
         }
 
         const range = selection.getRangeAt(0);
         const selectedElement = range.commonAncestorContainer.parentElement;
-        const isCentered = selectedElement?.closest('.mdx-center-block') !== null;
+        const isCentered = selectedElement?.closest(".mdx-center-block") !== null;
 
         // 如果已经居中，则不进行操作
         if (isCentered) {
@@ -135,7 +135,7 @@ const CenterButton = () => {
 
         const selectedText = selection.toString();
         // 如果有选中文本则居中选中文本，否则插入空的居中块
-        if (selectedText && selectedText.trim() !== '') {
+        if (selectedText && selectedText.trim() !== "") {
           insertMarkdown(`:::center\n${selectedText}\n:::`);
         } else {
           insertMarkdown(`:::center\n\n:::`);
@@ -143,7 +143,7 @@ const CenterButton = () => {
       }}
       title="居中"
     >
-      <AlignCenterOutlined style={{ fontSize: '16px' }} />
+      <AlignCenterOutlined style={{ fontSize: "16px" }} />
     </button>
   );
 };
@@ -151,8 +151,8 @@ const CenterButton = () => {
 export const ALL_PLUGINS = [
   toolbarPlugin({
     toolbarContents: () => (
-      <DiffSourceToggleWrapper options={['rich-text', 'source']}>
-        {' '}
+      <DiffSourceToggleWrapper options={["rich-text", "source"]}>
+        {" "}
         <UndoRedo />
         <BoldItalicUnderlineToggles />
         <CodeToggle />
@@ -187,19 +187,19 @@ export const ALL_PLUGINS = [
   tablePlugin(),
   thematicBreakPlugin(),
   frontmatterPlugin(),
-  codeBlockPlugin({ defaultCodeBlockLanguage: '' }),
+  codeBlockPlugin({ defaultCodeBlockLanguage: "" }),
   codeMirrorPlugin({
     codeBlockLanguages: {
-      'js': 'JavaScript',
-      'css': 'CSS',
-      'txt': 'Plain Text',
-      'tsx': 'TypeScript',
-      '': 'Unspecified',
+      "js": "JavaScript",
+      "css": "CSS",
+      "txt": "Plain Text",
+      "tsx": "TypeScript",
+      "": "Unspecified",
     },
   }),
   directivesPlugin({
     directiveDescriptors: [YoutubeDirectiveDescriptor, AdmonitionDirectiveDescriptor, CenterDirectiveDescriptor],
   }),
-  diffSourcePlugin({ viewMode: 'rich-text', diffMarkdown: 'boo' }),
+  diffSourcePlugin({ viewMode: "rich-text", diffMarkdown: "boo" }),
   markdownShortcutPlugin(),
 ];

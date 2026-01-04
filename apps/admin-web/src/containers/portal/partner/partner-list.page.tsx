@@ -1,15 +1,15 @@
-import React, { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ListPartnerQuery, listPartners, Partner } from 'src/features/partner';
-import { hasPermission } from 'src/features/role';
-import { useSession } from 'src/features/session';
-import { useSearch } from 'src/hook/search';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ListPartnerQuery, listPartners, Partner } from "src/features/partner";
+import { hasPermission } from "src/features/role";
+import { useSession } from "src/features/session";
+import { useSearch } from "src/hook/search";
 
-import { getPartnerColumns, ListRequest, SearchValues } from './partner.column';
-import { partnerSearchItems } from './partner.search';
+import { getPartnerColumns, ListRequest, SearchValues } from "./partner.column";
+import { partnerSearchItems } from "./partner.search";
 
 type SearchFormProps = {
   onSearch: (values: SearchValues) => void;
@@ -19,7 +19,7 @@ type SearchFormProps = {
 const defaultQuery: ListRequest = {
   limit: 10,
   offset: 0,
-  sort: '-createAt',
+  sort: "-createAt",
 };
 
 const toQuery = (props: SearchValues): ListPartnerQuery => {
@@ -33,7 +33,7 @@ const PartnerListPage: React.FC = () => {
   const nav = useNavigate();
 
   const [search, setSearch] = useSearch<ListRequest>({
-    sort: '-createAt',
+    sort: "-createAt",
   });
   const [data, setData] = React.useState<Partner[]>([]);
   const [total, setTotal] = React.useState<number>(0);
@@ -53,7 +53,7 @@ const PartnerListPage: React.FC = () => {
     getPartners();
   }, [shouldFetch]);
 
-  const handleSearch: SearchFormProps['onSearch'] = (props) => {
+  const handleSearch: SearchFormProps["onSearch"] = (props) => {
     setSearch({ ...search, offset: 0, ...props });
     setShouldFetch(true);
   };
@@ -72,9 +72,9 @@ const PartnerListPage: React.FC = () => {
       <AdTable
         title="合作伙伴管理"
         columns={columns}
-        onAddNew={hasPermission('/portal/partners/create', session.user.roles || []) ? handleOpenEditor : undefined}
+        onAddNew={hasPermission("/portal/partners/create", session.user.roles || []) ? handleOpenEditor : undefined}
         loading={loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={data}
         onChange={(props) => {
           const { _limit, _offset, _sort, ...rest } = props;
@@ -82,7 +82,7 @@ const PartnerListPage: React.FC = () => {
             ...rest,
             limit: _limit,
             offset: _offset,
-            sort: _sort as '-createAt' | 'createAt' | 'updateAt' | '-updateAt',
+            sort: _sort as "-createAt" | "createAt" | "updateAt" | "-updateAt",
           });
         }}
         onRefresh={getPartners}

@@ -1,6 +1,6 @@
-import { Select, SelectProps } from 'antd';
+import { Select, SelectProps } from "antd";
 
-import { BooleanUiList, familyMemberRelationshipUiList, genderUiList } from './crud';
+import { BooleanUiList, familyMemberRelationshipUiList, genderUiList } from "./crud";
 
 /**
  * 性别选择

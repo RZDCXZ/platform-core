@@ -1,12 +1,12 @@
-import { CreateFigurineCardGenRecordDto } from '@haivivi/pal-sdk-ts';
-import { Button, Form, Input, InputNumber, message, Space } from 'antd';
-import { useNavigate } from 'react-router-dom';
-import styled from 'styled-components';
+import { CreateFigurineCardGenRecordDto } from "@haivivi/pal-sdk-ts";
+import { Button, Form, Input, InputNumber, message, Space } from "antd";
+import { useNavigate } from "react-router-dom";
+import styled from "styled-components";
 
-import { figurineCardGenRecordApiErrorMap } from 'src/features/figurine-card-gen-record/crud';
-import { useApi } from 'src/lib/react-api';
-import { validateMongoId } from 'src/lib/validate';
-import { ApiError, pal, passPalApiErrors } from 'src/services';
+import { figurineCardGenRecordApiErrorMap } from "src/features/figurine-card-gen-record/crud";
+import { useApi } from "src/lib/react-api";
+import { validateMongoId } from "src/lib/validate";
+import { ApiError, pal, passPalApiErrors } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -31,12 +31,12 @@ const GenBatchEditorPage = () => {
   const navigate = useNavigate();
 
   const onSuccess = () => {
-    message.success('创建成功');
-    navigate('/pal/gtm/figurine-card-gen-records', { replace: true });
+    message.success("创建成功");
+    navigate("/pal/gtm/figurine-card-gen-records", { replace: true });
   };
   const onFailure = (err: ApiError) => {
     const ne = passPalApiErrors(err, figurineCardGenRecordApiErrorMap);
-    console.log('ne.keys', ne.keys);
+    console.log("ne.keys", ne.keys);
     if (ne.keys) {
       ne.keys.forEach((key) => form.setFields([{ name: key, errors: [ne.message[key]] }]));
     } else {
@@ -69,15 +69,15 @@ const GenBatchEditorPage = () => {
           onFinish={handleFinished}
           initialValues={initialValue}
         >
-          <Form.Item label="数量" name="quantity" rules={[{ required: true, message: '请输入数量' }]}>
-            <InputNumber placeholder="数量" min={1} style={{ width: '100%' }} />
+          <Form.Item label="数量" name="quantity" rules={[{ required: true, message: "请输入数量" }]}>
+            <InputNumber placeholder="数量" min={1} style={{ width: "100%" }} />
           </Form.Item>
           <Form.Item
             label="小塑像 ID"
             name="figurineId"
             rules={[
-              { required: true, message: '请输入小塑像 ID' },
-              { validator: validateMongoId, message: '请输入有效的小塑像 ID' },
+              { required: true, message: "请输入小塑像 ID" },
+              { validator: validateMongoId, message: "请输入有效的小塑像 ID" },
             ]}
           >
             <Input placeholder="请输入小塑像 ID" />
@@ -97,7 +97,7 @@ const GenBatchEditorPage = () => {
                 type="default"
                 danger
                 onClick={() => {
-                  navigate('/pal/gtm/figurine-cards', { replace: true });
+                  navigate("/pal/gtm/figurine-cards", { replace: true });
                 }}
               >
                 取消

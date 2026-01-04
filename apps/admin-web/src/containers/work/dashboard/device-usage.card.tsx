@@ -1,6 +1,6 @@
-import { CaretDownOutlined, CaretUpOutlined, InfoCircleOutlined } from '@ant-design/icons';
-import { Progress } from 'antd';
-import styled from 'styled-components';
+import { CaretDownOutlined, CaretUpOutlined, InfoCircleOutlined } from "@ant-design/icons";
+import { Progress } from "antd";
+import styled from "styled-components";
 
 const DeviceUsageCard = () => {
   return (
@@ -11,30 +11,30 @@ const DeviceUsageCard = () => {
       </div>
       <div className="result">78%</div>
       <div className="trends">
-        <div className="tick-mark" style={{ top: '10%' }}>
-          <div className="tick" style={{ left: '80%' }}></div>
+        <div className="tick-mark" style={{ top: "10%" }}>
+          <div className="tick" style={{ left: "80%" }}></div>
         </div>
         <Progress
-          style={{ marginInlineEnd: '0', marginBottom: '7px' }}
+          style={{ marginInlineEnd: "0", marginBottom: "7px" }}
           strokeLinecap="butt"
           strokeColor="#4096ff"
           percent={78}
           showInfo={false}
         />
         <div className="tick-mark">
-          <div className="tick" style={{ left: '80%' }}></div>
+          <div className="tick" style={{ left: "80%" }}></div>
         </div>
       </div>
       <div className="border"></div>
       <div className="bottom">
         <span className="bottom-span">
           周同比
-          <CaretUpOutlined style={{ color: '#52c41a' }} />
+          <CaretUpOutlined style={{ color: "#52c41a" }} />
           12%
         </span>
         <span className="bottom-span">
           日环比
-          <CaretDownOutlined style={{ color: '#f5222d' }} />
+          <CaretDownOutlined style={{ color: "#f5222d" }} />
           11%
         </span>
       </div>

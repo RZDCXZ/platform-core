@@ -7,7 +7,10 @@ import React from "react";
 
 import { ICON_SIZE_MAP } from "@/components/file-viewer/constants/thumbnail";
 import type { DisplayContent } from "@/components/file-viewer/types/thumbnail";
-import { getNameLimitClass, getObjectFitClass } from "@/components/file-viewer/utils/thumbnail";
+import {
+  getNameLimitClass,
+  getObjectFitClass,
+} from "@/components/file-viewer/utils/thumbnail";
 import { getFileTypeIcon } from "@/lib/file";
 import { cn } from "@/lib/utils";
 
@@ -49,7 +52,8 @@ export const ThumbnailContent: React.FC<ThumbnailContentProps> = ({
   const objectFitClass = getObjectFitClass(objectFit);
 
   // 判断是否应该在容器内显示文件名
-  const shouldShowFileName = (showFileName === "container" || showFileName === "both") && name;
+  const shouldShowFileName =
+    (showFileName === "container" || showFileName === "both") && name;
 
   const renderFileName = () => {
     if (!shouldShowFileName) return null;
@@ -84,7 +88,9 @@ export const ThumbnailContent: React.FC<ThumbnailContentProps> = ({
       return (
         <RiveThumbnail
           fileUrl={fileUrl}
-          objectFit={objectFit as "contain" | "cover" | "fill" | "none" | "scale-down"}
+          objectFit={
+            objectFit as "contain" | "cover" | "fill" | "none" | "scale-down"
+          }
           iconSize={iconSize}
           showErrorState={showErrorState}
           autoplay={riveOptions?.autoplay ?? false}
@@ -109,7 +115,7 @@ export const ThumbnailContent: React.FC<ThumbnailContentProps> = ({
 
     case "error":
       return (
-        <div className="flex flex-col items-center justify-center p-2 gap-1">
+        <div className="flex flex-col items-center justify-center gap-1 p-2">
           <div title={thumbnailError || "缩略图生成失败"}>
             <AlertTriangle
               className={cn(ICON_SIZE_MAP[iconSize], "text-orange-500")}
@@ -122,7 +128,7 @@ export const ThumbnailContent: React.FC<ThumbnailContentProps> = ({
     case "icon":
     default:
       return (
-        <div className="flex flex-col items-center justify-center p-2 gap-1">
+        <div className="flex flex-col items-center justify-center gap-1 p-2">
           <div>
             {getFileTypeIcon(
               type ||

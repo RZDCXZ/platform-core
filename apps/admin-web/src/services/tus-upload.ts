@@ -1,8 +1,8 @@
-import * as tus from 'tus-js-client';
+import * as tus from "tus-js-client";
 
-import { PAL_ENDPOINT } from 'src/config';
+import { PAL_ENDPOINT } from "src/config";
 
-import { getToken } from './auth';
+import { getToken } from "./auth";
 
 export interface TusUploadOptions {
   file: File;
@@ -20,7 +20,7 @@ export const tusUploadFile = (options: TusUploadOptions): Promise<{ name: string
     return new Promise<{ name: string; url: string }>((resolve, reject) => {
       const token = getToken();
       if (!token) {
-        reject(new Error('Authentication token not found'));
+        reject(new Error("Authentication token not found"));
         return;
       }
 
@@ -33,7 +33,7 @@ export const tusUploadFile = (options: TusUploadOptions): Promise<{ name: string
         metadata.dir = dir;
       }
 
-      const endpoint = `${PAL_ENDPOINT.replace(/\/$/, '')}/pal/v1/upload-file`;
+      const endpoint = `${PAL_ENDPOINT.replace(/\/$/, "")}/pal/v1/upload-file`;
 
       const uploadOptions: tus.UploadOptions = {
         endpoint,
@@ -54,23 +54,23 @@ export const tusUploadFile = (options: TusUploadOptions): Promise<{ name: string
             let responseData: { name: string; url: string };
 
             if (payload?.lastResponse) {
-              const fileUrl = payload.lastResponse.getHeader('X-File-URL');
+              const fileUrl = payload.lastResponse.getHeader("X-File-URL");
               if (fileUrl) {
                 responseData = { name: file.name, url: fileUrl };
               } else {
                 const responseBody = payload.lastResponse.getBody();
                 if (!responseBody) {
-                  throw new Error('empty response body');
+                  throw new Error("empty response body");
                 }
                 responseData = JSON.parse(responseBody);
               }
             } else {
-              throw new Error('empty response');
+              throw new Error("empty response");
             }
 
             resolve(responseData);
           } catch (parseError) {
-            reject(new Error('Failed to parse upload response'));
+            reject(new Error("Failed to parse upload response"));
           }
         },
       };

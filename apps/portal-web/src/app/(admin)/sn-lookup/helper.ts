@@ -14,9 +14,9 @@ export const convertToLocalDateTime = (value: Date | string) =>
 export const toLogQuery = (
   searchParams: SearchParamsType,
   options?: {
-    gearId?: string,
-    userId?: string,
-  }
+    gearId?: string;
+    userId?: string;
+  },
 ): {
   gearIds?: string[];
   userIds?: string[];

@@ -1,10 +1,10 @@
-import { User } from '@haivivi/auth-sdk-ts';
-import { Empty, Select, SelectProps, Spin } from 'antd';
-import { debounce, isEmpty } from 'lodash';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { User } from "@haivivi/auth-sdk-ts";
+import { Empty, Select, SelectProps, Spin } from "antd";
+import { debounce, isEmpty } from "lodash";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { useApi } from 'src/lib/react-api';
-import { auth, listUsersByIds } from 'src/services';
+import { useApi } from "src/lib/react-api";
+import { auth, listUsersByIds } from "src/services";
 
 interface DebounceSelectProps extends SelectProps {
   debounceTimeout?: number;
@@ -20,7 +20,7 @@ export function AsyncAdminUserSelect({ debounceTimeout = 800, ...props }: Deboun
 
   const getOptions = (values: User[]) =>
     values.map((item) => ({
-      label: item.username + ' (' + item.phone + ' / ' + item.email + ')',
+      label: item.username + " (" + item.phone + " / " + item.email + ")",
       value: item.id,
     }));
 

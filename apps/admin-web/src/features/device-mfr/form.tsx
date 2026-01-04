@@ -2,13 +2,13 @@
  * Api Error
  */
 
-import { Select, SelectProps } from 'antd';
+import { Select, SelectProps } from "antd";
 
-import { useDeviceMfrList } from './crud';
+import { useDeviceMfrList } from "./crud";
 
 export const deviceMfrApiErrorMap: { [key: string]: { [key: string]: string } } = {
   DUPLICATE: {
-    mfrNo: '制造商编号已存在',
+    mfrNo: "制造商编号已存在",
   },
 };
 

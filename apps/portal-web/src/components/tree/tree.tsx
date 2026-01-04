@@ -44,7 +44,6 @@ function Tree({
   return (
     <div className={classes} ref={ref} {...props}>
       <BaseTree
-
         children={(nodeRenderProps) => (
           <TreeNode
             {...nodeRenderProps}

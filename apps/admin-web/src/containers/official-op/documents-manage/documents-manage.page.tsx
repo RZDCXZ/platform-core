@@ -1,12 +1,12 @@
-import { MarkdownContent } from '@haivivi/pms-sdk-ts';
-import { Flex } from 'antd';
-import { useCallback, useEffect } from 'react';
+import { MarkdownContent } from "@haivivi/pms-sdk-ts";
+import { Flex } from "antd";
+import { useCallback, useEffect } from "react";
 
-import { useSlice } from 'src/lib/react-slice';
+import { useSlice } from "src/lib/react-slice";
 
-import { DocumentEditor } from './document-editor';
-import { DocumentList } from './document-list';
-import { LeftNav, RightContent } from './documents-manage.style';
+import { DocumentEditor } from "./document-editor";
+import { DocumentList } from "./document-list";
+import { LeftNav, RightContent } from "./documents-manage.style";
 
 type State = {
   selectedDocument: MarkdownContent | null;
@@ -65,7 +65,7 @@ export default function DocumentsManagePage() {
   );
 
   return (
-    <Flex style={{ backgroundColor: '#ffffff', height: '684px', borderRadius: '4px', overflow: 'hidden' }}>
+    <Flex style={{ backgroundColor: "#ffffff", height: "684px", borderRadius: "4px", overflow: "hidden" }}>
       <LeftNav>
         <DocumentList
           onSelectDocument={handleSelectDocument}

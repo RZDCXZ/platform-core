@@ -115,7 +115,19 @@ export interface UploadFileInfo {
  * 初始文件信息 (基于已上传的文件 URL)
  * 继承自 UploadFileInfo，但部分属性为可选或重写类型
  */
-export interface InitialFileInfo extends Omit<UploadFileInfo, "file" | "status" | "progress" | "id" | "name" | "nameWithoutExtension" | "extension" | "size" | "type"> {
+export interface InitialFileInfo
+  extends Omit<
+    UploadFileInfo,
+    | "file"
+    | "status"
+    | "progress"
+    | "id"
+    | "name"
+    | "nameWithoutExtension"
+    | "extension"
+    | "size"
+    | "type"
+  > {
   /** 文件唯一标识（可选，如果不提供会自动生成） */
   id?: string;
   /** 文件名（可选，如果不提供会从 URL 中提取） */
@@ -146,7 +158,7 @@ export interface FileValidationResult {
  * 文件校验函数类型
  */
 export type FileValidator = (
-  file: File
+  file: File,
 ) => FileValidationResult | Promise<FileValidationResult>;
 
 /**

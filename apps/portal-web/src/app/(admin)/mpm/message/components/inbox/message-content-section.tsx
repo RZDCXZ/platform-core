@@ -9,7 +9,10 @@ import { FormMarkdownEditor } from "@/components/forms/markdown-editor";
 import { FormRadioGroup } from "@/components/forms/radio-group";
 import { FormTextarea } from "@/components/forms/textarea";
 import { Button } from "@/components/ui/button";
-import { appActionTypeUiList, FormLanguageSelect } from "@/features/push/message";
+import {
+  appActionTypeUiList,
+  FormLanguageSelect,
+} from "@/features/push/message";
 
 import type { CreateInboxMessageSchemaType } from "./schema";
 

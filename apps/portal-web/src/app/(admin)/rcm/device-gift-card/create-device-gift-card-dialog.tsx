@@ -13,7 +13,8 @@ import {
 import { useDeviceGiftCard } from "./use-device-gift-card";
 
 export function CreateDeviceGiftCardDialog() {
-  const { showCreateDialog, setShowCreateDialog, planOptions } = useDeviceGiftCard();
+  const { showCreateDialog, setShowCreateDialog, planOptions } =
+    useDeviceGiftCard();
 
   const { form, handleSubmit, isLoading, resetForm } = useFormDialog({
     schema: createDeviceGiftCardSchema,

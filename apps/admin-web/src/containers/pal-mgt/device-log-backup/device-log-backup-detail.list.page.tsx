@@ -1,16 +1,16 @@
-import { ListDeviceLogsFromBackupRequest } from '@haivivi/pal-sdk-ts';
-import { FormInstance } from 'antd';
-import { useRef } from 'react';
-import { useOutletContext } from 'react-router-dom';
+import { ListDeviceLogsFromBackupRequest } from "@haivivi/pal-sdk-ts";
+import { FormInstance } from "antd";
+import { useRef } from "react";
+import { useOutletContext } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { AudioPlayerModal } from 'src/components/audio-player-modal';
-import { useDeviceLogsFromBackupList } from 'src/features/device-log-backup';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
+import { AdTable } from "src/components/antd/ad-table";
+import { AudioPlayerModal } from "src/components/audio-player-modal";
+import { useDeviceLogsFromBackupList } from "src/features/device-log-backup";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
 
-import { getDeviceLogColumns } from './device-log-backup-detail-list.column';
-import { OutletContextData } from './type';
+import { getDeviceLogColumns } from "./device-log-backup-detail-list.column";
+import { OutletContextData } from "./type";
 
 type SearchValues = {} & ListDeviceLogsFromBackupRequest;
 

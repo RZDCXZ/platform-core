@@ -1,14 +1,14 @@
-import { CloseCircleFilled, EditOutlined, LeftOutlined, PlusOutlined, RightOutlined } from '@ant-design/icons';
+import { CloseCircleFilled, EditOutlined, LeftOutlined, PlusOutlined, RightOutlined } from "@ant-design/icons";
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Button, Checkbox, Form, Input, Modal } from 'antd';
-import { cloneDeep, isEmpty, isEqual } from 'lodash';
-import React, { useContext, useEffect } from 'react';
-import styled from 'styled-components';
+import { Button, Checkbox, Form, Input, Modal } from "antd";
+import { cloneDeep, isEmpty, isEqual } from "lodash";
+import React, { useContext, useEffect } from "react";
+import styled from "styled-components";
 
-import { CommonUploader } from 'src/components/uploader';
-import { HomeContext } from 'src/containers/official-op/website-content/context';
-import LanguageSelector from 'src/containers/official-op/website-content/language-selector';
-import { langOptions } from 'src/features/website-content';
+import { CommonUploader } from "src/components/uploader";
+import { HomeContext } from "src/containers/official-op/website-content/context";
+import LanguageSelector from "src/containers/official-op/website-content/language-selector";
+import { langOptions } from "src/features/website-content";
 
 const CommentContent = styled.div`
   display: flex;
@@ -119,7 +119,7 @@ const renderComment = ({ comment, onLeft, onRight, onEdit, onDelete, canLeft = t
           alt="角色头像"
           width={40}
           height={40}
-          className={`fit-contain ${comment?.imageCircle ? 'comment-img' : ''}`}
+          className={`fit-contain ${comment?.imageCircle ? "comment-img" : ""}`}
         />
         <div className="comment-text">
           <div>{comment?.type}</div>
@@ -271,7 +271,7 @@ export function HomeCommentsItem() {
       </Button>
       {editVisible && (
         <Modal open width={500} title="编辑用户评价" onOk={handleOk} onCancel={handleCancel}>
-          <Form form={form} labelCol={{ span: 4 }} wrapperCol={{ span: 20 }} style={{ padding: '12px 0' }}>
+          <Form form={form} labelCol={{ span: 4 }} wrapperCol={{ span: 20 }} style={{ padding: "12px 0" }}>
             <Form.Item label="类型" name="type">
               <Input placeholder="请输入" />
             </Form.Item>

@@ -21,7 +21,7 @@ const useHook = ({ data, previewEndpoint }: HookProp) => {
   const [pendingLanguage, setPendingLanguage] = useState<string | null>(null);
 
   const currentData = data[language];
-  const { hasPermission: canEdit} = usePermission({
+  const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.owc.aboutUs.edit],
   });
 

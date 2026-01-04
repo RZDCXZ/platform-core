@@ -1,6 +1,6 @@
-import { Select, SelectProps } from 'antd';
+import { Select, SelectProps } from "antd";
 
-import { subscriptionStatusUiList } from '.';
+import { subscriptionStatusUiList } from ".";
 
 export function SubscriptionStatusSelect(props: SelectProps) {
   return (

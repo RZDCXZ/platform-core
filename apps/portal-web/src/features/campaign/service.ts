@@ -49,7 +49,7 @@ export async function suggestGtmLabels(): Promise<string[]> {
   const res = await pal.suggestGtmLabels({
     query: {
       _limit: 1000,
-      _count: false
+      _count: false,
     },
   });
   return res.data;

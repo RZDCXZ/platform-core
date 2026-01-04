@@ -1,10 +1,10 @@
-import { Button, Card, Form, Input, message } from 'antd';
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Button, Card, Form, Input, message } from "antd";
+import React from "react";
+import { useNavigate } from "react-router-dom";
 
-import { UserApiErrorMap } from 'src/features/admin-user';
-import { useApi } from 'src/lib/react-api';
-import { auth, logout, passPalApiErrors } from 'src/services';
+import { UserApiErrorMap } from "src/features/admin-user";
+import { useApi } from "src/lib/react-api";
+import { auth, logout, passPalApiErrors } from "src/services";
 
 const ChangePasswordPage: React.FC = () => {
   interface UpdatePasswordProps {
@@ -15,9 +15,9 @@ const ChangePasswordPage: React.FC = () => {
   const navigate = useNavigate();
 
   const onSuccess = () => {
-    message.success('您已成功设置新密码，请重新登录', 3, () => {
+    message.success("您已成功设置新密码，请重新登录", 3, () => {
       logout();
-      navigate('/login');
+      navigate("/login");
     });
   };
 
@@ -47,18 +47,18 @@ const ChangePasswordPage: React.FC = () => {
         <Form.Item
           label="新密码"
           name="newPassword"
-          dependencies={['checkPassword']}
+          dependencies={["checkPassword"]}
           rules={[
-            { required: true, message: '请填写密码' },
+            { required: true, message: "请填写密码" },
             ({ getFieldValue }) => ({
               validator(_, value) {
-                if (!getFieldValue('checkPassword')) {
+                if (!getFieldValue("checkPassword")) {
                   return Promise.resolve();
                 }
-                if (getFieldValue('checkPassword') === value) {
+                if (getFieldValue("checkPassword") === value) {
                   return Promise.resolve();
                 }
-                return Promise.reject(new Error('两次输入的密码不一致,请重新输入'));
+                return Promise.reject(new Error("两次输入的密码不一致,请重新输入"));
               },
             }),
           ]}
@@ -68,18 +68,18 @@ const ChangePasswordPage: React.FC = () => {
         <Form.Item
           label="新密码确认"
           name="checkPassword"
-          dependencies={['oldPassword']}
+          dependencies={["oldPassword"]}
           rules={[
-            { required: true, message: '请再次输入密码' },
+            { required: true, message: "请再次输入密码" },
             ({ getFieldValue }) => ({
               validator(_, value) {
-                if (!getFieldValue('oldPassword')) {
+                if (!getFieldValue("oldPassword")) {
                   return Promise.resolve();
                 }
-                if (getFieldValue('newPassword') === value) {
+                if (getFieldValue("newPassword") === value) {
                   return Promise.resolve();
                 }
-                return Promise.reject(new Error('两次输入的密码不一致,请重新输入'));
+                return Promise.reject(new Error("两次输入的密码不一致,请重新输入"));
               },
             }),
           ]}
@@ -91,7 +91,7 @@ const ChangePasswordPage: React.FC = () => {
           <Button loading={updateState.loading} onClick={() => handleSubmit(form.getFieldsValue())} type="primary">
             提 交
           </Button>
-          <Button type="default" style={{ margin: '0 8px' }} onClick={() => navigate(-1)}>
+          <Button type="default" style={{ margin: "0 8px" }} onClick={() => navigate(-1)}>
             取消
           </Button>
         </Form.Item>

@@ -1,25 +1,25 @@
-import { Card, Descriptions, message, Spin } from 'antd';
-import { useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { Card, Descriptions, message, Spin } from "antd";
+import { useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import IconImage from 'src/assets/model-icon.svg';
-import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { InfoDescriptions } from 'src/components/info-descriptions';
-import { useTunedLLM } from 'src/features/tuned-llm';
-import { ymdhms } from 'src/lib/lang/time';
-import { pal } from 'src/services';
+import IconImage from "src/assets/model-icon.svg";
+import DetailLayout, { DeleteOperator, OperatorProps } from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { InfoDescriptions } from "src/components/info-descriptions";
+import { useTunedLLM } from "src/features/tuned-llm";
+import { ymdhms } from "src/lib/lang/time";
+import { pal } from "src/services";
 
 function FormatJson(str: string) {
   if (!str) {
-    return '--';
+    return "--";
   } else {
     try {
       const json = JSON.parse(str);
       return (
         <div
           style={{
-            whiteSpace: 'pre-wrap',
+            whiteSpace: "pre-wrap",
           }}
         >
           {JSON.stringify(json, null, 2)}
@@ -47,15 +47,15 @@ const TunedLLmInfoPage = () => {
 
   const handleDelete = (id: string) => {
     pal.deleteTunedLLM({ tunedLLMId: id }).then(() => {
-      message.success('删除成功');
-      navigate('/pal/setting/model/tuned-llm');
+      message.success("删除成功");
+      navigate("/pal/setting/model/tuned-llm");
     });
   };
 
   const operators: OperatorProps[] = [
     {
       url: `/pal/setting/model/tuned-llm/edit/${params.id}`,
-      label: '编辑',
+      label: "编辑",
     },
     {
       customOp: <DeleteOperator func={() => handleDelete(params.id)} />,
@@ -65,7 +65,7 @@ const TunedLLmInfoPage = () => {
   return (
     <PageBox>
       <DetailLayout
-        style={{ padding: '0 24px 24px 0' }}
+        style={{ padding: "0 24px 24px 0" }}
         icon={<img src={IconImage} alt="tunedllm" />}
         title={{
           content: tunedLLM?.name,

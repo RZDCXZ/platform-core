@@ -1,6 +1,6 @@
-import { Radio, RadioGroupProps, Select, SelectProps } from 'antd';
+import { Radio, RadioGroupProps, Select, SelectProps } from "antd";
 
-import { genderUiList } from './gender';
+import { genderUiList } from "./gender";
 
 /**
  * 性别选择

@@ -1,16 +1,16 @@
-import { Button, Drawer, Flex, Form, Input, message, Space } from 'antd';
-import { useMemo } from 'react';
+import { Button, Drawer, Flex, Form, Input, message, Space } from "antd";
+import { useMemo } from "react";
 
-import { ResellerSelect } from 'src/features/reseller/form';
-import { StockTypeSelect } from 'src/features/stock';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, pms } from 'src/services';
+import { ResellerSelect } from "src/features/reseller/form";
+import { StockTypeSelect } from "src/features/stock";
+import { useApi } from "src/lib/react-api";
+import { ApiError, pms } from "src/services";
 
-import { StockOpenDrawerParams } from './type';
+import { StockOpenDrawerParams } from "./type";
 
 type DrawerProps = {
   deviceId?: string;
-  actionType: StockOpenDrawerParams['type'];
+  actionType: StockOpenDrawerParams["type"];
   onClose?: () => void;
   onSubmit?: () => void;
 };
@@ -20,12 +20,12 @@ const StockEditDrawer: React.FC<DrawerProps> = (props) => {
   const [form] = Form.useForm();
 
   const onSuccessOut = () => {
-    message.success('出库操作成功');
+    message.success("出库操作成功");
     onSubmit?.();
   };
 
   const onSuccessIn = () => {
-    message.success('入库操作成功');
+    message.success("入库操作成功");
     onSubmit?.();
   };
 
@@ -37,10 +37,10 @@ const StockEditDrawer: React.FC<DrawerProps> = (props) => {
   const [inboundDeviceState, inboundDevice] = useApi(pms.inboundDevice, { onSuccess: onSuccessIn, onFailure });
 
   const loading = useMemo(() => {
-    if (actionType === 'in') {
+    if (actionType === "in") {
       return inboundDeviceState.loading;
     }
-    if (actionType === 'out') {
+    if (actionType === "out") {
       return outboundDeviceState.loading;
     }
     return false;
@@ -48,15 +48,15 @@ const StockEditDrawer: React.FC<DrawerProps> = (props) => {
 
   const handleSubmit = () => {
     const { resellerId, outboundType, notes } = form.getFieldsValue();
-    if (actionType === 'in') {
+    if (actionType === "in") {
       inboundDevice({
         deviceIdOrSN: deviceId,
         body: { notes },
       });
     }
-    if (actionType === 'out') {
-      if (outboundType === '' || outboundType === undefined) {
-        form.setFields([{ name: 'outboundType', errors: ['请选择类型'] }]);
+    if (actionType === "out") {
+      if (outboundType === "" || outboundType === undefined) {
+        form.setFields([{ name: "outboundType", errors: ["请选择类型"] }]);
         return;
       }
       outboundDevice({
@@ -67,14 +67,14 @@ const StockEditDrawer: React.FC<DrawerProps> = (props) => {
   };
 
   const actionTypeMap = {
-    in: '入库',
-    out: '出库',
+    in: "入库",
+    out: "出库",
   };
 
   return (
     <Drawer
       open
-      title={'设备' + actionTypeMap[actionType]}
+      title={"设备" + actionTypeMap[actionType]}
       width={500}
       onClose={onClose}
       closeIcon={false}
@@ -90,12 +90,12 @@ const StockEditDrawer: React.FC<DrawerProps> = (props) => {
       }
     >
       <Form form={form} labelCol={{ span: 5 }} wrapperCol={{ span: 19 }} style={{ marginLeft: 36 }}>
-        {actionType === 'out' && (
+        {actionType === "out" && (
           <>
             <Form.Item label="经销商" name="resellerId">
               <ResellerSelect placeholder="请输入经销商名" style={{ width: 240 }} />
             </Form.Item>
-            <Form.Item label="类型" name="outboundType" rules={[{ required: true, message: '请选择类型' }]}>
+            <Form.Item label="类型" name="outboundType" rules={[{ required: true, message: "请选择类型" }]}>
               <StockTypeSelect placeholder="请选择类型" allowClear style={{ width: 240 }} />
             </Form.Item>
           </>

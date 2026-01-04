@@ -26,7 +26,10 @@ export class ErpSyncProcessor {
       settings.erpSyncTmp,
       `${erpSyncRecordId}_input.xlsx`,
     );
-    const localLogPath = path.join(settings.erpSyncTmp, `${erpSyncRecordId}.log`);
+    const localLogPath = path.join(
+      settings.erpSyncTmp,
+      `${erpSyncRecordId}.log`,
+    );
     let total = 0;
     let successCount = 0;
     let failCount = 0;

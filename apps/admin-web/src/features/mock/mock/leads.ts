@@ -1,8 +1,8 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { CreateLeadsDto } from '@haivivi/pms-sdk-ts';
-import { range } from 'lodash';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { CreateLeadsDto } from "@haivivi/pms-sdk-ts";
+import { range } from "lodash";
 
-import { pms } from 'src/services';
+import { pms } from "src/services";
 
 export const cookLeads = async (count = 50) => {
   const randomModels: CreateLeadsDto[] = range(count).map(() => {

@@ -1,11 +1,11 @@
-import { DownOutlined } from '@ant-design/icons';
-import { SyncRecipient, SyncRecipientStatus } from '@haivivi/auth-sdk-ts';
-import { Button, Dropdown, Typography } from 'antd';
-import React, { useEffect, useState } from 'react';
-import styled from 'styled-components';
+import { DownOutlined } from "@ant-design/icons";
+import { SyncRecipient, SyncRecipientStatus } from "@haivivi/auth-sdk-ts";
+import { Button, Dropdown, Typography } from "antd";
+import React, { useEffect, useState } from "react";
+import styled from "styled-components";
 
-import SyncRecipientEditor from './sync-recipient.editor';
-import SyncRecipientViewer from './sync-recipient.viewer';
+import SyncRecipientEditor from "./sync-recipient.editor";
+import SyncRecipientViewer from "./sync-recipient.viewer";
 
 interface SyncRecipientOperatorProps {
   status?: SyncRecipientStatus;
@@ -40,7 +40,7 @@ const SyncRecipientOperator: React.FC<SyncRecipientOperatorProps> = ({ value, on
       const newSyncRecipient = {
         ...syncRecipient,
         status,
-        pushProjectKey: status === SyncRecipientStatus.CLOSED ? '' : syncRecipient?.pushProjectKey,
+        pushProjectKey: status === SyncRecipientStatus.CLOSED ? "" : syncRecipient?.pushProjectKey,
       };
       return newSyncRecipient;
     });
@@ -51,19 +51,19 @@ const SyncRecipientOperator: React.FC<SyncRecipientOperatorProps> = ({ value, on
       case SyncRecipientStatus.OPEN:
         return [
           {
-            key: 'VIEW',
+            key: "VIEW",
             label: <LabelLink onClick={() => setViewOpen(true)}>查看</LabelLink>,
           },
           {
-            key: 'EDIT',
+            key: "EDIT",
             label: <LabelLink onClick={() => setEditOpen(true)}>编辑</LabelLink>,
           },
           {
-            key: 'PAUSE',
+            key: "PAUSE",
             label: <LabelLink onClick={() => changeStatus(SyncRecipientStatus.PAUSE)}>暂停</LabelLink>,
           },
           {
-            key: 'CLOSED',
+            key: "CLOSED",
             label: <LabelLink onClick={() => changeStatus(SyncRecipientStatus.CLOSED)}>关闭</LabelLink>,
           },
         ];
@@ -71,26 +71,26 @@ const SyncRecipientOperator: React.FC<SyncRecipientOperatorProps> = ({ value, on
       case SyncRecipientStatus.PAUSE:
         return [
           {
-            key: 'VIEW',
+            key: "VIEW",
             label: <LabelLink onClick={() => setViewOpen(true)}>查看</LabelLink>,
           },
           {
-            key: 'EDIT',
+            key: "EDIT",
             label: <LabelLink onClick={() => setEditOpen(true)}>编辑</LabelLink>,
           },
           {
-            key: 'OPEN',
+            key: "OPEN",
             label: <LabelLink onClick={() => changeStatus(SyncRecipientStatus.OPEN)}>启用</LabelLink>,
           },
           {
-            key: 'CLOSED',
+            key: "CLOSED",
             label: <LabelLink onClick={() => changeStatus(SyncRecipientStatus.CLOSED)}>关闭</LabelLink>,
           },
         ];
       default:
         return [
           {
-            key: 'OPEN',
+            key: "OPEN",
             label: <LabelLink onClick={() => setEditOpen(true)}>开启</LabelLink>,
           },
         ];
@@ -100,11 +100,11 @@ const SyncRecipientOperator: React.FC<SyncRecipientOperatorProps> = ({ value, on
   const statusText = React.useMemo(() => {
     switch (status) {
       case SyncRecipientStatus.OPEN:
-        return '开启中';
+        return "开启中";
       case SyncRecipientStatus.PAUSE:
-        return '暂停中';
+        return "暂停中";
       default:
-        return '未配置';
+        return "未配置";
     }
   }, [status]);
 

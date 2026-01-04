@@ -1,7 +1,7 @@
-import { Button, Form, message, Space, Spin } from 'antd';
-import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { Button, Form, message, Space, Spin } from "antd";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
 import {
   DigitalContentDraft,
@@ -9,7 +9,7 @@ import {
   DigitalContentDraftStatusSelect,
   getDigitalContentDraft,
   updateDigitalContentDraftStatus,
-} from 'src/features/digital-content-draft';
+} from "src/features/digital-content-draft";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -44,8 +44,8 @@ function DigitalContentDraftChangeStatusPage() {
         const data = await getDigitalContentDraft(id);
         setDigitalContentDraft(data);
       } catch (error) {
-        console.error('Failed to fetch digital content draft:', error);
-        message.error('Failed to load data');
+        console.error("Failed to fetch digital content draft:", error);
+        message.error("Failed to load data");
       } finally {
         setDataLoading(false);
       }
@@ -62,11 +62,11 @@ function DigitalContentDraftChangeStatusPage() {
     try {
       setLoading(true);
       await updateDigitalContentDraftStatus(digitalContentDraft.id, values.status);
-      message.success('修改成功');
+      message.success("修改成功");
       navigate(`/portal/digital-content-draft/${digitalContentDraft.id}/info`, { replace: true });
     } catch (error) {
-      console.error('Failed to update status:', error);
-      message.error('Failed to update status');
+      console.error("Failed to update status:", error);
+      message.error("Failed to update status");
     } finally {
       setLoading(false);
     }
@@ -78,7 +78,7 @@ function DigitalContentDraftChangeStatusPage() {
   };
 
   if (dataLoading) {
-    return <Spin style={{ display: 'flex', justifyContent: 'center', marginTop: 100 }} />;
+    return <Spin style={{ display: "flex", justifyContent: "center", marginTop: 100 }} />;
   }
 
   if (!digitalContentDraft) {

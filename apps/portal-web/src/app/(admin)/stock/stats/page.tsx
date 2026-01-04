@@ -36,15 +36,13 @@ export default async function StockStatsPage(props: {
     partner.id || "",
   ]);
   const { data: resellers = [] } = await listAllResellers();
-  const { data: sellers = [] } = await listSellersByPolicy([
-    partner.id || "",
-  ]);
-  const { data: mfrs = [] } = await listMfrsByPolicy([
-    partner.id || "",
-  ]);
+  const { data: sellers = [] } = await listSellersByPolicy([partner.id || ""]);
+  const { data: mfrs = [] } = await listMfrsByPolicy([partner.id || ""]);
 
   if (series.length > 0 && sellers.length > 0 && mfrs.length > 0) {
-    const timeLineResp = await getStats(toStatsQuery(searchParams, series, sellers, mfrs));
+    const timeLineResp = await getStats(
+      toStatsQuery(searchParams, series, sellers, mfrs),
+    );
     stats = timeLineResp.data || [];
     latestState = stats.shift();
   }

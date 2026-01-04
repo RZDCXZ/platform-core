@@ -8,7 +8,10 @@ import { Plan } from "@/features/plan";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 
-import { searchDeviceGiftCardSchema, SearchDeviceGiftCardSchemaType } from "./schema";
+import {
+  searchDeviceGiftCardSchema,
+  SearchDeviceGiftCardSchemaType,
+} from "./schema";
 
 interface HookProp {
   pageSize: number;

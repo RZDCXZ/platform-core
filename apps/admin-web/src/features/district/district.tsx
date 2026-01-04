@@ -1,7 +1,7 @@
-import { Cascader, CascaderProps } from 'antd';
-import { padEnd } from 'lodash';
+import { Cascader, CascaderProps } from "antd";
+import { padEnd } from "lodash";
 
-import { areaList, useCascaderAreaData } from './data';
+import { areaList, useCascaderAreaData } from "./data";
 
 export type DistrictSelectProps = CascaderProps & {};
 
@@ -18,12 +18,12 @@ export function toDistrictLabels(value: string) {
   }
   value = value.toString();
 
-  const province = areaList.province_list[padEnd(value.slice(0, 2), 6, '0')];
+  const province = areaList.province_list[padEnd(value.slice(0, 2), 6, "0")];
   if (province) {
     labels.push(province);
   }
 
-  const city = areaList.city_list[padEnd(value.slice(0, 4), 6, '0')];
+  const city = areaList.city_list[padEnd(value.slice(0, 4), 6, "0")];
   if (city) {
     labels.push(city);
   }
@@ -38,5 +38,5 @@ export function toDistrictLabels(value: string) {
 
 export function DistrictLabel(props: { value: string }) {
   const labels = toDistrictLabels(props.value);
-  return <>{labels.join(',')}</>;
+  return <>{labels.join(",")}</>;
 }

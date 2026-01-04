@@ -1,6 +1,6 @@
-import { InfoCircleOutlined } from '@ant-design/icons';
-import ReactECharts from 'echarts-for-react';
-import styled from 'styled-components';
+import { InfoCircleOutlined } from "@ant-design/icons";
+import ReactECharts from "echarts-for-react";
+import styled from "styled-components";
 
 const option = {
   grid: {
@@ -11,28 +11,28 @@ const option = {
   },
   xAxis: {
     show: false,
-    type: 'category',
-    data: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
+    type: "category",
+    data: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
   },
   yAxis: {
     show: false,
-    type: 'value',
-    boundaryGap: ['0', '1'],
+    type: "value",
+    boundaryGap: ["0", "1"],
   },
   series: [
     {
-      type: 'bar',
+      type: "bar",
       smooth: true,
-      smoothMonotone: 'x',
+      smoothMonotone: "x",
       lineStyle: {
         width: 0,
       },
       showSymbol: false,
       itemStyle: {
-        color: '#4096ff',
+        color: "#4096ff",
       },
       emphasis: {
-        focus: 'series',
+        focus: "series",
       },
       data: [30, 232, 101, 264, 90, 340, 250, 300, 100, 260, 130, 60],
     },
@@ -48,7 +48,7 @@ const ToysContentCard = () => {
       </div>
       <div className="result">6,560</div>
       <div className="trends">
-        <ReactECharts option={option} style={{ width: '100%', height: '100%' }} />
+        <ReactECharts option={option} style={{ width: "100%", height: "100%" }} />
       </div>
       <div className="border"></div>
       <div className="bottom">转换率&nbsp;&nbsp;&nbsp;&nbsp;60%</div>

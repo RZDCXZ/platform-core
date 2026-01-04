@@ -15,13 +15,13 @@
 
 ### 核心原则
 
-| 原则 | 说明 | 收益 |
-|------|------|------|
-| **🧠 逻辑与 UI 解耦** | 表单逻辑封装为 Hook，UI 仅作为展示层 | 代码更清晰，职责明确 |
-| **🔄 逻辑可复用** | Hook 可在不同 UI 容器中使用 | 支持 Dialog、Drawer、Sheet 等 |
-| **🎨 UI 可替换** | UI 层接收标准化 props | 可按项目视觉自由定制 |
-| **🧩 高扩展性** | 支持复杂业务场景 | 自定义行为、联动、多层弹窗 |
-| **🧱 类型安全** | 完整的 TypeScript 支持 | 保持 zod + react-hook-form 类型推导 |
+| 原则                  | 说明                                 | 收益                                |
+| --------------------- | ------------------------------------ | ----------------------------------- |
+| **🧠 逻辑与 UI 解耦** | 表单逻辑封装为 Hook，UI 仅作为展示层 | 代码更清晰，职责明确                |
+| **🔄 逻辑可复用**     | Hook 可在不同 UI 容器中使用          | 支持 Dialog、Drawer、Sheet 等       |
+| **🎨 UI 可替换**      | UI 层接收标准化 props                | 可按项目视觉自由定制                |
+| **🧩 高扩展性**       | 支持复杂业务场景                     | 自定义行为、联动、多层弹窗          |
+| **🧱 类型安全**       | 完整的 TypeScript 支持               | 保持 zod + react-hook-form 类型推导 |
 
 ### 解决的问题
 
@@ -55,12 +55,13 @@ graph TB
 ### 🧠 逻辑层：useDialogForm Hook
 
 **职责范围：**
+
 - ✅ 表单初始化与校验
 - ✅ 提交流程与 loading 状态管理
 - ✅ 错误处理与 toast 提示
 - ✅ 外部控制接口（关闭、重置、报错）
 - ✅ 表单状态同步与依赖更新
-**Hook 实现：**
+  **Hook 实现：**
 
 ```typescript
 import { useState, useCallback, useEffect } from "react";
@@ -74,7 +75,7 @@ export interface UseDialogFormOptions<TSchema extends ZodTypeAny> {
   schema: TSchema;
   /** 表单默认值 */
   defaultValues: z.infer<TSchema>;
-  /** 
+  /**
    * 表单提交处理函数
    * @param data 表单数据
    * @param helpers 辅助方法集合
@@ -86,7 +87,7 @@ export interface UseDialogFormOptions<TSchema extends ZodTypeAny> {
       close: () => void;
       setError: UseFormReturn<z.infer<TSchema>>["setError"];
       reset: UseFormReturn<z.infer<TSchema>>["reset"];
-    }
+    },
   ) => Promise<void>;
   /** 依赖数组，用于重置表单 */
   deps?: any[];
@@ -106,10 +107,10 @@ export interface UseDialogFormReturn<TSchema extends ZodTypeAny> {
 }
 
 export function useDialogForm<TSchema extends ZodTypeAny>(
-  options: UseDialogFormOptions<TSchema>
+  options: UseDialogFormOptions<TSchema>,
 ): UseDialogFormReturn<TSchema> {
   const { schema, defaultValues, onSubmit, deps = [] } = options;
-  
+
   const form = useForm<z.infer<TSchema>>({
     resolver: zodResolver(schema),
     defaultValues,
@@ -131,7 +132,7 @@ export function useDialogForm<TSchema extends ZodTypeAny>(
 
   const handleSubmit = form.handleSubmit(async (data) => {
     if (isLoading) return; // 防止重复提交
-    
+
     setIsLoading(true);
     try {
       await onSubmit(data, {
@@ -161,11 +162,12 @@ export function useDialogForm<TSchema extends ZodTypeAny>(
 ### 🎨 UI 层：DialogFormUI 组件
 
 **职责范围：**
+
 - ✅ 渲染 Dialog 结构与样式
 - ✅ 处理弹窗开关状态
 - ✅ 提供标准化的表单容器
 - ✅ 统一的按钮布局与交互
-**组件实现：**
+  **组件实现：**
 
 ```typescript
 import {
@@ -314,39 +316,40 @@ interface SubmitHelpers {
 
 #### 参数说明
 
-| 参数 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| `schema` | `ZodSchema` | ✅ | zod 校验模式 |
-| `defaultValues` | `z.infer<TSchema>` | ✅ | 表单默认值 |
-| `onSubmit` | `Function` | ✅ | 提交处理函数 |
-| `deps` | `any[]` | ❌ | 依赖数组，变化时重置表单 |
+| 参数            | 类型               | 必填 | 说明                     |
+| --------------- | ------------------ | ---- | ------------------------ |
+| `schema`        | `ZodSchema`        | ✅   | zod 校验模式             |
+| `defaultValues` | `z.infer<TSchema>` | ✅   | 表单默认值               |
+| `onSubmit`      | `Function`         | ✅   | 提交处理函数             |
+| `deps`          | `any[]`            | ❌   | 依赖数组，变化时重置表单 |
 
 #### 返回值
 
-| 属性 | 类型 | 说明 |
-|------|------|------|
-| `form` | `UseFormReturn` | react-hook-form 实例 |
-| `handleSubmit` | `Function` | 处理后的提交函数 |
-| `isLoading` | `boolean` | 加载状态 |
-| `toast` | `Object` | toast 实例 |
-| `resetForm` | `Function` | 重置表单函数 |
+| 属性           | 类型            | 说明                 |
+| -------------- | --------------- | -------------------- |
+| `form`         | `UseFormReturn` | react-hook-form 实例 |
+| `handleSubmit` | `Function`      | 处理后的提交函数     |
+| `isLoading`    | `boolean`       | 加载状态             |
+| `toast`        | `Object`        | toast 实例           |
+| `resetForm`    | `Function`      | 重置表单函数         |
 
 ### DialogFormUI 组件
 
 #### Props 说明
 
-| 属性 | 类型 | 必填 | 默认值 | 说明 |
-|------|------|------|--------|------|
-| `title` | `string` | ✅ | - | 弹窗标题 |
-| `open` | `boolean` | ✅ | - | 弹窗开关状态 |
-| `onOpenChange` | `Function` | ✅ | - | 状态改变回调 |
-| `form` | `UseFormReturn` | ✅ | - | 表单实例 |
-| `isLoading` | `boolean` | ❌ | `false` | 加载状态 |
-| `onSubmit` | `Function` | ✅ | - | 提交回调 |
-| `children` | `ReactNode` | ✅ | - | 表单内容 |
-| `classNames` | `Object` | ❌ | - | 自定义样式 |
-| `buttonText` | `Object` | ❌ | `{submit: "确定", cancel: "取消"}` | 按钮文本 |
-| `disableCancel` | `boolean` | ❌ | `false` | 禁用取消按钮 |
+| 属性            | 类型            | 必填 | 默认值                             | 说明         |
+| --------------- | --------------- | ---- | ---------------------------------- | ------------ |
+| `title`         | `string`        | ✅   | -                                  | 弹窗标题     |
+| `open`          | `boolean`       | ✅   | -                                  | 弹窗开关状态 |
+| `onOpenChange`  | `Function`      | ✅   | -                                  | 状态改变回调 |
+| `form`          | `UseFormReturn` | ✅   | -                                  | 表单实例     |
+| `isLoading`     | `boolean`       | ❌   | `false`                            | 加载状态     |
+| `onSubmit`      | `Function`      | ✅   | -                                  | 提交回调     |
+| `children`      | `ReactNode`     | ✅   | -                                  | 表单内容     |
+| `classNames`    | `Object`        | ❌   | -                                  | 自定义样式   |
+| `buttonText`    | `Object`        | ❌   | `{submit: "确定", cancel: "取消"}` | 按钮文本     |
+| `disableCancel` | `boolean`       | ❌   | `false`                            | 禁用取消按钮 |
+
 ## 🚀 使用指南
 
 ### 基础用法
@@ -381,7 +384,7 @@ export function CreateCharacterDialog({
     async onSubmit(data, { toast, close, setError, reset }) {
       try {
         const res = await createCharacterAction(data);
-        
+
         if (res.success) {
           toast.success("角色创建成功");
           reset(); // 重置表单
@@ -410,9 +413,9 @@ export function CreateCharacterDialog({
       isLoading={isLoading}
       onSubmit={handleSubmit}
     >
-      <FormInput 
-        name="name" 
-        label="角色名" 
+      <FormInput
+        name="name"
+        label="角色名"
         control={form.control}
         placeholder="请输入角色名"
       />
@@ -435,10 +438,12 @@ export function CreateCharacterDialog({
 ```typescript
 const { form, handleSubmit, isLoading } = useDialogForm({
   schema: editCharacterSchema,
-  defaultValues: character ? { 
-    name: character.name, 
-    type: character.type 
-  } : { name: "", type: "" },
+  defaultValues: character
+    ? {
+        name: character.name,
+        type: character.type,
+      }
+    : { name: "", type: "" },
   deps: [character?.id], // 当 character 变化时重置表单
   onSubmit: async (data, helpers) => {
     // 提交逻辑
@@ -488,7 +493,7 @@ const { form, handleSubmit, isLoading } = useDialogForm({
       ...data.step2,
       step1Id: step1Result.data.id,
     });
-    
+
     if (step2Result.success) {
       toast.success("操作成功");
       close();
@@ -548,6 +553,7 @@ function InlineEditForm() {
   );
 }
 ```
+
 ## 💡 最佳实践
 
 ### 1. 表单校验
@@ -555,14 +561,9 @@ function InlineEditForm() {
 ```typescript
 // ✅ 推荐：使用 zod 进行严格校验
 const userSchema = z.object({
-  name: z.string()
-    .min(1, "姓名不能为空")
-    .max(50, "姓名不能超过50个字符"),
-  email: z.string()
-    .email("请输入有效的邮箱地址"),
-  age: z.number()
-    .min(18, "年龄不能小于18岁")
-    .max(120, "年龄不能超过120岁"),
+  name: z.string().min(1, "姓名不能为空").max(50, "姓名不能超过50个字符"),
+  email: z.string().email("请输入有效的邮箱地址"),
+  age: z.number().min(18, "年龄不能小于18岁").max(120, "年龄不能超过120岁"),
 });
 
 // ❌ 避免：在组件中写校验逻辑
@@ -575,7 +576,7 @@ const userSchema = z.object({
 async onSubmit(data, { toast, setError }) {
   try {
     const result = await submitAction(data);
-    
+
     if (!result.success) {
       if (result.fieldErrors) {
         // 字段级错误
@@ -588,7 +589,7 @@ async onSubmit(data, { toast, setError }) {
       }
       return;
     }
-    
+
     toast.success("操作成功");
     close();
   } catch (error) {
@@ -601,9 +602,9 @@ async onSubmit(data, { toast, setError }) {
 
 ```typescript
 // ✅ 推荐：使用 useMemo 优化选项数据
-const typeOptions = useMemo(() => 
-  types.map(type => ({ label: type.name, value: type.id })),
-  [types]
+const typeOptions = useMemo(
+  () => types.map((type) => ({ label: type.name, value: type.id })),
+  [types],
 );
 
 // ✅ 推荐：使用 useCallback 优化回调函数
@@ -647,7 +648,7 @@ describe("useDialogForm", () => {
       defaultValues: { name: "" },
       onSubmit,
     }));
-    
+
     // 测试逻辑
   });
 });
@@ -667,18 +668,19 @@ describe("DialogFormUI", () => {
 #### 步骤 1：识别现有模式
 
 现有代码模式：
+
 ```typescript
 // ❌ 旧模式：逻辑与 UI 耦合
 function OldCreateDialog() {
   const [isLoading, setIsLoading] = useState(false);
   const form = useForm({ ... });
-  
+
   const handleSubmit = async (data) => {
     setIsLoading(true);
     // 提交逻辑
     setIsLoading(false);
   };
-  
+
   return (
     <Dialog>
       {/* UI 代码 */}
@@ -732,11 +734,11 @@ function NewCreateDialog() {
 
 ### 架构层面
 
-| 组件 | 职责 | 优势 | 应用场景 |
-|------|------|------|----------|
-| **useDialogForm** | 表单逻辑封装 | ✅ 逻辑复用<br/>✅ 易于测试<br/>✅ 类型安全 | Dialog、Drawer、Sheet、Card |
-| **DialogFormUI** | UI 结构渲染 | ✅ 视觉一致<br/>✅ 可定制化<br/>✅ 响应式 | 标准表单弹窗 |
-| **业务组件** | 逻辑与展示组合 | ✅ 业务聚合<br/>✅ 自由扩展<br/>✅ 清晰职责 | 具体业务场景 |
+| 组件              | 职责           | 优势                                        | 应用场景                    |
+| ----------------- | -------------- | ------------------------------------------- | --------------------------- |
+| **useDialogForm** | 表单逻辑封装   | ✅ 逻辑复用<br/>✅ 易于测试<br/>✅ 类型安全 | Dialog、Drawer、Sheet、Card |
+| **DialogFormUI**  | UI 结构渲染    | ✅ 视觉一致<br/>✅ 可定制化<br/>✅ 响应式   | 标准表单弹窗                |
+| **业务组件**      | 逻辑与展示组合 | ✅ 业务聚合<br/>✅ 自由扩展<br/>✅ 清晰职责 | 具体业务场景                |
 
 ### 开发效率
 
@@ -771,11 +773,16 @@ form-dialog/
 ## 🚀 快速开始
 
 1. **导入组件**：
+
    ```typescript
-   import { useDialogForm, DialogFormUI } from "@/components/dialog/form-dialog";
+   import {
+     useDialogForm,
+     DialogFormUI,
+   } from "@/components/dialog/form-dialog";
    ```
 
 2. **定义 Schema**：
+
    ```typescript
    const schema = z.object({
      name: z.string().min(1, "请输入名称"),
@@ -783,6 +790,7 @@ form-dialog/
    ```
 
 3. **使用 Hook**：
+
    ```typescript
    const { form, handleSubmit, isLoading } = useDialogForm({
      schema,
@@ -816,5 +824,5 @@ form-dialog/
 
 ---
 
-*更新时间：2025-10-31*  
-*维护者：Frontend Team*
+_更新时间：2025-10-31_  
+_维护者：Frontend Team_

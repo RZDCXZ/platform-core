@@ -19,9 +19,9 @@
 基础文件查看器组件，支持完全自定义配置。
 
 ```tsx
-import { FileViewer } from '@/components/file-viewer';
+import { FileViewer } from "@/components/file-viewer";
 
-<FileViewer 
+<FileViewer
   name="image.jpg"
   type="image/jpeg"
   fileUrl="https://example.com/image.jpg"
@@ -30,9 +30,9 @@ import { FileViewer } from '@/components/file-viewer';
   borderStyle="solid"
   borderRadius="md"
   background="muted"
-  onPreviewOpen={() => console.log('预览打开')}
-  onPreviewClose={() => console.log('预览关闭')}
-/>
+  onPreviewOpen={() => console.log("预览打开")}
+  onPreviewClose={() => console.log("预览关闭")}
+/>;
 ```
 
 ### 预设样式组件
@@ -40,9 +40,9 @@ import { FileViewer } from '@/components/file-viewer';
 提供多种预设样式，开箱即用：
 
 ```tsx
-import { 
+import {
   FileViewerSmall,        // 小尺寸 (64x64)
-  FileViewerDefault,      // 默认尺寸 (96x96) 
+  FileViewerDefault,      // 默认尺寸 (96x96)
   FileViewerLarge,        // 大尺寸 (128x128)
   FileViewerExtraLarge,   // 超大尺寸 (160x160)
   FileViewerAvatar,       // 头像样式 (圆形)
@@ -52,13 +52,13 @@ import {
 } from '@/components/file-viewer';
 
 // 使用预设样式
-<FileViewerLarge 
+<FileViewerLarge
   name="photo.jpg"
   type="image/jpeg"
   fileUrl="https://example.com/photo.jpg"
 />
 
-<FileViewerAvatar 
+<FileViewerAvatar
   name="avatar.jpg"
   type="image/jpeg"
   fileUrl="https://example.com/avatar.jpg"
@@ -101,43 +101,43 @@ interface ExtendedFileInfo extends FileInfo {
 
 ### 基础属性（继承自 ExtendedFileInfo）
 
-| 属性 | 类型 | 默认值 | 说明 |
-|------|------|--------|------|
-| name | `string` | - | 文件名称（必需） |
-| type | `string` | - | 文件类型（MIME类型） |
-| previewUrl | `string` | - | 预览URL |
-| fileUrl | `string` | - | 文件URL |
-| title | `string` | - | 文件标题（用于预览时显示） |
+| 属性       | 类型     | 默认值 | 说明                       |
+| ---------- | -------- | ------ | -------------------------- |
+| name       | `string` | -      | 文件名称（必需）           |
+| type       | `string` | -      | 文件类型（MIME类型）       |
+| previewUrl | `string` | -      | 预览URL                    |
+| fileUrl    | `string` | -      | 文件URL                    |
+| title      | `string` | -      | 文件标题（用于预览时显示） |
 
 ### 组件特有属性
 
-| 属性 | 类型 | 默认值 | 说明 |
-|------|------|--------|------|
-| preview | `boolean` | `true` | 是否启用预览功能 |
-| onPreviewOpen | `() => void` | - | 预览打开回调 |
-| onPreviewClose | `() => void` | - | 预览关闭回调 |
+| 属性           | 类型         | 默认值 | 说明             |
+| -------------- | ------------ | ------ | ---------------- |
+| preview        | `boolean`    | `true` | 是否启用预览功能 |
+| onPreviewOpen  | `() => void` | -      | 预览打开回调     |
+| onPreviewClose | `() => void` | -      | 预览关闭回调     |
 
 ### 样式配置属性
 
-| 属性 | 类型 | 默认值 | 说明 |
-|------|------|--------|------|
-| size | `'xs' \| 'sm' \| 'default' \| 'lg' \| 'xl'` | `'default'` | 预设尺寸 |
-| width | `string` | - | 自定义宽度 (优先于 size) |
-| height | `string` | - | 自定义高度 (优先于 size) |
-| borderStyle | `'none' \| 'solid' \| 'dashed'` | `'none'` | 边框样式 |
-| borderRadius | `'none' \| 'sm' \| 'md' \| 'lg' \| 'full'` | `'md'` | 边框圆角 |
-| background | `'transparent' \| 'muted' \| 'white' \| 'gray'` | `'transparent'` | 背景样式 |
-| className | `string` | - | 自定义 CSS 类名 |
+| 属性         | 类型                                            | 默认值          | 说明                     |
+| ------------ | ----------------------------------------------- | --------------- | ------------------------ |
+| size         | `'xs' \| 'sm' \| 'default' \| 'lg' \| 'xl'`     | `'default'`     | 预设尺寸                 |
+| width        | `string`                                        | -               | 自定义宽度 (优先于 size) |
+| height       | `string`                                        | -               | 自定义高度 (优先于 size) |
+| borderStyle  | `'none' \| 'solid' \| 'dashed'`                 | `'none'`        | 边框样式                 |
+| borderRadius | `'none' \| 'sm' \| 'md' \| 'lg' \| 'full'`      | `'md'`          | 边框圆角                 |
+| background   | `'transparent' \| 'muted' \| 'white' \| 'gray'` | `'transparent'` | 背景样式                 |
+| className    | `string`                                        | -               | 自定义 CSS 类名          |
 
 ### 预设尺寸对照
 
-| 尺寸 | 像素值 | 用途 |
-|------|--------|------|
-| xs | 48x48 | 极小图标 |
-| sm | 64x64 | 小图标 |
-| default | 96x96 | 标准大小 |
-| lg | 128x128 | 大图标 |
-| xl | 160x160 | 超大展示 |
+| 尺寸    | 像素值  | 用途     |
+| ------- | ------- | -------- |
+| xs      | 48x48   | 极小图标 |
+| sm      | 64x64   | 小图标   |
+| default | 96x96   | 标准大小 |
+| lg      | 128x128 | 大图标   |
+| xl      | 160x160 | 超大展示 |
 
 继承 `FileThumbnailProps` 的所有属性（除了 `name`、`type`、`previewUrl`、`fileUrl`、`className`）。
 

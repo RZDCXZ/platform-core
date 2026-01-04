@@ -1,12 +1,12 @@
-import { FigurineCardGenRecordStatus, ListFigurineCardGenRecordRequest } from '@haivivi/pal-sdk-ts';
+import { FigurineCardGenRecordStatus, ListFigurineCardGenRecordRequest } from "@haivivi/pal-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { pal } from "src/services";
 
 export const figurineCardGenRecordStatusnUiList = [
-  { value: FigurineCardGenRecordStatus.DOING, text: 'DOING' },
-  { value: FigurineCardGenRecordStatus.DONE, text: 'DONE' },
-  { value: FigurineCardGenRecordStatus.ERROR, text: 'ERROR' },
+  { value: FigurineCardGenRecordStatus.DOING, text: "DOING" },
+  { value: FigurineCardGenRecordStatus.DONE, text: "DONE" },
+  { value: FigurineCardGenRecordStatus.ERROR, text: "ERROR" },
 ];
 
 /**
@@ -24,6 +24,6 @@ export const useFigurineCardGenRecordList = (req: ListFigurineCardGenRecordReque
  */
 export const figurineCardGenRecordApiErrorMap: { [key: string]: { [key: string]: string } } = {
   FIGURINE_NOT_FOUND: {
-    figurineId: '未找到该小塑像 ID',
+    figurineId: "未找到该小塑像 ID",
   },
 };

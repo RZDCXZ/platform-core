@@ -1,13 +1,13 @@
-import { LaptopOutlined } from '@ant-design/icons';
-import { message, Spin } from 'antd';
-import { UIMatch, useMatches, useParams } from 'react-router-dom';
+import { LaptopOutlined } from "@ant-design/icons";
+import { message, Spin } from "antd";
+import { UIMatch, useMatches, useParams } from "react-router-dom";
 
-import DetailLayout, { OperatorProps } from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { useDevice } from 'src/features/pms-device';
-import { ymdhms } from 'src/lib/lang/time';
-import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
-import { pms } from 'src/services';
+import DetailLayout, { OperatorProps } from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { useDevice } from "src/features/pms-device";
+import { ymdhms } from "src/lib/lang/time";
+import { Entry, getMenuItems, RouteHandle } from "src/lib/react-sitemap";
+import { pms } from "src/services";
 
 type DeviceDetailLayoutProps = {
   entities: Entry[];
@@ -19,7 +19,7 @@ const DeviceDetailLayout: React.FC<DeviceDetailLayoutProps> = ({ entities }) => 
 
   // 找到match的pathname中包含id的第一个match
   const findMatch = matches.find((match) => match.pathname.includes(id));
-  const menuItems = getMenuItems(entities, findMatch.pathname + '/');
+  const menuItems = getMenuItems(entities, findMatch.pathname + "/");
 
   const [deviceState, getDevice] = useDevice(id);
 
@@ -31,7 +31,7 @@ const DeviceDetailLayout: React.FC<DeviceDetailLayoutProps> = ({ entities }) => 
 
   const handleCalcAbnormalStates = () => {
     pms.calcDeviceAbnormalStates({ deviceIdOrSN: id }).then(() => {
-      message.success('异常状态已更新');
+      message.success("异常状态已更新");
       handleRefresh();
     });
   };
@@ -39,27 +39,27 @@ const DeviceDetailLayout: React.FC<DeviceDetailLayoutProps> = ({ entities }) => 
   const operators: OperatorProps[] = [
     {
       url: `/product-mgt/devices/devices-list/edit/${id}`,
-      label: '编辑',
+      label: "编辑",
       disabled: !Boolean(id),
     },
     {
       url: `/product-mgt/devices/devices-list/modify-recently-used/${id}`,
-      label: '修改最近使用属性',
+      label: "修改最近使用属性",
       disabled: !Boolean(id),
     },
     {
       url: `/product-mgt/devices/devices-list/modify-status/${id}`,
-      label: '修改销售状态',
+      label: "修改销售状态",
       disabled: !Boolean(id),
     },
     {
       url: `/product-mgt/devices/devices-list/modify-activation/${id}`,
-      label: '修改激活属性',
+      label: "修改激活属性",
       disabled: !Boolean(id),
     },
     {
       url: `/product-mgt/devices/devices-list/modify-sales-order-no/${id}`,
-      label: '关联销售订单号',
+      label: "关联销售订单号",
       disabled: !Boolean(id),
     },
     {
@@ -90,7 +90,7 @@ const DeviceDetailLayout: React.FC<DeviceDetailLayoutProps> = ({ entities }) => 
       <DetailLayout
         menuItems={menuItems}
         title={{
-          label: '设备名称',
+          label: "设备名称",
           content: device?.name,
         }}
         icon={<LaptopOutlined />}

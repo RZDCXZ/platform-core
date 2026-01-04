@@ -8,7 +8,12 @@ import type { User } from "@/features/user/types";
 import { IResponsePaginated } from "@/types/actions";
 
 import { toProject } from "./dto";
-import { CreateProjectDto, ListProjectQuery, Project, UpdateProjectDto } from "./type";
+import {
+  CreateProjectDto,
+  ListProjectQuery,
+  Project,
+  UpdateProjectDto,
+} from "./type";
 
 export async function listProjects(
   query: ListProjectQuery = {},
@@ -59,9 +64,7 @@ export async function listProjects(
   };
 }
 
-export async function createProject(
-  dto: CreateProjectDto,
-): Promise<Project> {
+export async function createProject(dto: CreateProjectDto): Promise<Project> {
   const myInfo = await getMyInfo();
   const res = await aiot.createProject({
     body: dto,
@@ -96,8 +99,8 @@ export async function updateProject(
 export async function getProject(projectId: string): Promise<Project> {
   const res = await aiot.getProject({
     path: {
-      projectSearchCriteria: projectId
-    }
+      projectSearchCriteria: projectId,
+    },
   });
   return toProject(res.data);
 }

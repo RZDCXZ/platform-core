@@ -34,26 +34,18 @@ export function FigurineCardDetailDialog({
   if (!figurineCard) return null;
 
   return (
-    <BaseDialog
-      open={open}
-      onOpenChange={onOpenChange}
-      title="查看F卡详情"
-    >
+    <BaseDialog open={open} onOpenChange={onOpenChange} title="查看F卡详情">
       <Description>
         <DescriptionContent className="gap-3">
-          <DescriptionItem label="F卡ID">
-            {figurineCard.id}
-          </DescriptionItem>
+          <DescriptionItem label="F卡ID">{figurineCard.id}</DescriptionItem>
 
           <DescriptionItem label="CODE">
             <div className="flex items-center gap-2">
-              <span >
-                {figurineCard.code}
-              </span>
+              <span>{figurineCard.code}</span>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Copy
-                    className="size-4 cursor-pointer text-primary"
+                    className="text-primary size-4 cursor-pointer"
                     size={14}
                     onClick={() => {
                       copyToClipboard(figurineCard.code);
@@ -69,7 +61,7 @@ export function FigurineCardDetailDialog({
           </DescriptionItem>
 
           <DescriptionItem label="小塑像ID">
-              {figurineCard.figurine?.id}
+            {figurineCard.figurine?.id}
           </DescriptionItem>
 
           <DescriptionItem label="小塑像形象">
@@ -94,34 +86,25 @@ export function FigurineCardDetailDialog({
             ) : null}
           </DescriptionItem>
 
-          <DescriptionItem label="UFT ID">
-              {figurineCard.uftId}
-          </DescriptionItem>
+          <DescriptionItem label="UFT ID">{figurineCard.uftId}</DescriptionItem>
 
           <DescriptionItem label="兑换用户ID">
-              {figurineCard.useBy}
+            {figurineCard.useBy}
           </DescriptionItem>
 
           <DescriptionItem label="兑换时间">
-            {figurineCard.useAt
-              ? ymdhms(figurineCard.useAt)
-              : null}
+            {figurineCard.useAt ? ymdhms(figurineCard.useAt) : null}
           </DescriptionItem>
 
           <DescriptionItem label="创建时间">
-            {figurineCard.createAt
-              ? ymdhms(figurineCard.createAt)
-              : null}
+            {figurineCard.createAt ? ymdhms(figurineCard.createAt) : null}
           </DescriptionItem>
 
           <DescriptionItem label="更新时间">
-            {figurineCard.updateAt
-              ? ymdhms(figurineCard.updateAt)
-              : null}
+            {figurineCard.updateAt ? ymdhms(figurineCard.updateAt) : null}
           </DescriptionItem>
         </DescriptionContent>
       </Description>
     </BaseDialog>
   );
 }
-

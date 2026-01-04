@@ -149,57 +149,51 @@ export const usePlanColumns = ({
         ),
       }),
 
-      columnHelper.accessor(
-        (row) => toPlanTypeText(row.type),
-        {
-          id: "type",
-          header: "属性",
-          size: 120,
-          meta: { inlineEditing: true },
-          cell: ({ row, table }) => (
-            <EditableCellCombobox
-              columnId="type"
-              rowIndex={row.index}
-              schema={editPlanSchema.shape.type}
-              table={table}
-              updateField={({ columnId, value }) =>
-                handleUpdate(row.original.id, columnId, value)
-              }
-              value={row.original.type}
-              editorProps={{
-                options: planTypeOptions,
-                placeholder: "请选择属性",
-              }}
-            />
-          ),
-        },
-      ),
+      columnHelper.accessor((row) => toPlanTypeText(row.type), {
+        id: "type",
+        header: "属性",
+        size: 120,
+        meta: { inlineEditing: true },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="type"
+            rowIndex={row.index}
+            schema={editPlanSchema.shape.type}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdate(row.original.id, columnId, value)
+            }
+            value={row.original.type}
+            editorProps={{
+              options: planTypeOptions,
+              placeholder: "请选择属性",
+            }}
+          />
+        ),
+      }),
 
-      columnHelper.accessor(
-        (row) => toPlanPeriodText(row.period),
-        {
-          id: "period",
-          header: "时长",
-          size: 120,
-          meta: { inlineEditing: true },
-          cell: ({ row, table }) => (
-            <EditableCellCombobox
-              columnId="period"
-              rowIndex={row.index}
-              schema={editPlanSchema.shape.period}
-              table={table}
-              updateField={({ columnId, value }) =>
-                handleUpdate(row.original.id, columnId, value)
-              }
-              value={row.original.period}
-              editorProps={{
-                options: planPeriodOptions,
-                placeholder: "请选择时长",
-              }}
-            />
-          ),
-        },
-      ),
+      columnHelper.accessor((row) => toPlanPeriodText(row.period), {
+        id: "period",
+        header: "时长",
+        size: 120,
+        meta: { inlineEditing: true },
+        cell: ({ row, table }) => (
+          <EditableCellCombobox
+            columnId="period"
+            rowIndex={row.index}
+            schema={editPlanSchema.shape.period}
+            table={table}
+            updateField={({ columnId, value }) =>
+              handleUpdate(row.original.id, columnId, value)
+            }
+            value={row.original.period}
+            editorProps={{
+              options: planPeriodOptions,
+              placeholder: "请选择时长",
+            }}
+          />
+        ),
+      }),
 
       columnHelper.accessor("originalPrice", {
         id: "originalPrice",
@@ -272,33 +266,31 @@ export const usePlanColumns = ({
 
       ...(canDelete
         ? [
-          columnHelper.display({
-            id: "actions",
-            header: "操作",
-            meta: {
-              fixed: "right",
-            },
-            cell: ({ row }) => {
-              const actions: TableAction<Plan>[] = [
-                {
-                  type: "button",
-                  label: "删除",
-                  icon: Trash2,
-                  permissions: [permissions.rcm.plan.delete],
-                  handler: handleDelete,
-                  className: "text-error/70! hover:bg-error/5!",
-                },
-              ];
-              return <TableActions actions={actions} data={row.original} />;
-            },
-          }),
-        ]
+            columnHelper.display({
+              id: "actions",
+              header: "操作",
+              meta: {
+                fixed: "right",
+              },
+              cell: ({ row }) => {
+                const actions: TableAction<Plan>[] = [
+                  {
+                    type: "button",
+                    label: "删除",
+                    icon: Trash2,
+                    permissions: [permissions.rcm.plan.delete],
+                    handler: handleDelete,
+                    className: "text-error/70! hover:bg-error/5!",
+                  },
+                ];
+                return <TableActions actions={actions} data={row.original} />;
+              },
+            }),
+          ]
         : []),
-
     ],
     [onViewChannel, onEditChannel, handleUpdate, handleDelete, canDelete],
   );
 
   return columns;
 };
-

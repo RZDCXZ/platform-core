@@ -7,10 +7,7 @@ import { Character } from "@/features/character/types";
 import { useToast } from "@/hooks/use-toast";
 import { callActionWithIntercept } from "@/lib/action";
 
-import {
-  characterSwitchVoiceAction,
-  listAllCharacters,
-} from "./action";
+import { characterSwitchVoiceAction, listAllCharacters } from "./action";
 
 interface CharacterSwitchVoiceProps {
   open: boolean;
@@ -35,9 +32,13 @@ export function CharacterSwitchVoice({
     (characters: Character[]): BatchCheckboxItem[] => {
       return characters.map((character) => ({
         label: (
-          <div className="flex items-center gap-1 min-w-0 w-full">
-            <div className="flex-shrink-0 max-w-[120px]">
-              <TextTruncate text={character.name} lines={1} className="text-sm" />
+          <div className="flex w-full min-w-0 items-center gap-1">
+            <div className="max-w-[120px] flex-shrink-0">
+              <TextTruncate
+                text={character.name}
+                lines={1}
+                className="text-sm"
+              />
             </div>
             <span className="flex-shrink-0">:</span>
             <div className="text-foreground/35 max-w-[100px]">
@@ -100,7 +101,7 @@ export function CharacterSwitchVoice({
     if (checkedOptions.includes(item.value)) {
       const response = await callActionWithIntercept(
         () => characterSwitchVoiceAction(item.value),
-        { toast: toaster }
+        { toast: toaster },
       );
       if (!response) {
         setHasInterceptedError(true);

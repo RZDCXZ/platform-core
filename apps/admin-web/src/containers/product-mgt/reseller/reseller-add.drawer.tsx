@@ -1,12 +1,12 @@
-import { CreateResellerDto } from '@haivivi/pms-sdk-ts';
-import { Button, Drawer, Flex, Form, Input, message } from 'antd';
-import { Space } from 'antd/lib';
+import { CreateResellerDto } from "@haivivi/pms-sdk-ts";
+import { Button, Drawer, Flex, Form, Input, message } from "antd";
+import { Space } from "antd/lib";
 
-import { resellerApiErrorMap } from 'src/features/reseller';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, pms } from 'src/services';
+import { resellerApiErrorMap } from "src/features/reseller";
+import { useApi } from "src/lib/react-api";
+import { ApiError, pms } from "src/services";
 
-import { ApiErrors } from './reseller-edit.page';
+import { ApiErrors } from "./reseller-edit.page";
 
 type ResellerAddDrawerProps = {
   onClose?: () => void;
@@ -19,7 +19,7 @@ const ResellerAddDrawer: React.FC<ResellerAddDrawerProps> = (props) => {
   const [form] = Form.useForm();
 
   const onSuccess = () => {
-    message.success('新建成功');
+    message.success("新建成功");
     onSubmit();
   };
   const onFailure = (err: ApiError) => {
@@ -36,12 +36,12 @@ const ResellerAddDrawer: React.FC<ResellerAddDrawerProps> = (props) => {
 
   const handleSubmit = async (values: CreateResellerDto) => {
     if (!values.name) {
-      form.setFields([{ name: 'name', errors: ['请输入经销商名'] }]);
+      form.setFields([{ name: "name", errors: ["请输入经销商名"] }]);
       return;
     }
 
     if (!values.bu) {
-      form.setFields([{ name: 'bu', errors: ['请输入商业单位'] }]);
+      form.setFields([{ name: "bu", errors: ["请输入商业单位"] }]);
       return;
     }
 
@@ -73,13 +73,13 @@ const ResellerAddDrawer: React.FC<ResellerAddDrawerProps> = (props) => {
       }
     >
       <Form form={form} labelCol={{ span: 5 }} wrapperCol={{ span: 19 }} style={{ marginLeft: 36 }}>
-        <Form.Item label="经销商名" name="name" rules={[{ required: true, message: '请输入经销商名' }]}>
+        <Form.Item label="经销商名" name="name" rules={[{ required: true, message: "请输入经销商名" }]}>
           <Input placeholder="请输入经销商名" style={{ width: 240 }} />
         </Form.Item>
         <Form.Item label="描述" name="description">
           <Input placeholder="请输入" style={{ width: 240 }} />
         </Form.Item>
-        <Form.Item label="商业单位" name="bu" rules={[{ required: true, message: '请输入商业单位' }]}>
+        <Form.Item label="商业单位" name="bu" rules={[{ required: true, message: "请输入商业单位" }]}>
           <Input placeholder="请输入商业单位" style={{ width: 240 }} />
         </Form.Item>
       </Form>

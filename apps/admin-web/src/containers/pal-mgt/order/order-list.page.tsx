@@ -1,18 +1,18 @@
-import { ListOrdersRequest } from '@haivivi/pal-sdk-ts';
-import { Button } from 'antd';
-import dayjs from 'dayjs';
-import { isArray } from 'lodash';
+import { ListOrdersRequest } from "@haivivi/pal-sdk-ts";
+import { Button } from "antd";
+import dayjs from "dayjs";
+import { isArray } from "lodash";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { listExpanOrders, useOrdersList } from 'src/features/order';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { listExpanOrders, useOrdersList } from "src/features/order";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
 
-import { orderColumns } from './order.column';
-import OrderDrawer from './order.drawer';
-import { orderSearchItems } from './order.search';
+import { orderColumns } from "./order.column";
+import OrderDrawer from "./order.drawer";
+import { orderSearchItems } from "./order.search";
 
 type SearchValues = {
   purchaseAt?: any;
@@ -50,15 +50,15 @@ const defaultQuery: ListOrdersRequest = { _limit: 10, _offset: 0, _sort: ListOrd
 const toQuery = (props: SearchValues): ListOrdersRequest => {
   const { purchaseAt, createAt, ...rest } = props;
   if (purchaseAt && isArray(purchaseAt) && purchaseAt[0] && purchaseAt[1]) {
-    rest.purchaseAt_gt = dayjs(purchaseAt[0].toISOString()).startOf('minute').toISOString();
-    rest.purchaseAt_lte = dayjs(purchaseAt[1].toISOString()).endOf('minute').toISOString();
+    rest.purchaseAt_gt = dayjs(purchaseAt[0].toISOString()).startOf("minute").toISOString();
+    rest.purchaseAt_lte = dayjs(purchaseAt[1].toISOString()).endOf("minute").toISOString();
   } else if (purchaseAt === null) {
     rest.purchaseAt_gt = undefined;
     rest.purchaseAt_lte = undefined;
   }
   if (createAt && isArray(createAt) && createAt[0] && createAt[1]) {
-    rest.createAt_gt = dayjs(createAt[0].toISOString()).startOf('minute').toISOString();
-    rest.createAt_lte = dayjs(createAt[1].toISOString()).endOf('minute').toISOString();
+    rest.createAt_gt = dayjs(createAt[0].toISOString()).startOf("minute").toISOString();
+    rest.createAt_lte = dayjs(createAt[1].toISOString()).endOf("minute").toISOString();
   } else if (createAt === null) {
     rest.createAt_gt = undefined;
     rest.createAt_lte = undefined;
@@ -72,7 +72,7 @@ const OrderListPage: React.FC = () => {
   const { _limit: limit = 10, _offset: offset = 0 } = listOrderState.request || {};
   const [{ exportVisible, isShowDrawer }, dispatch] = useSlice(reducers, initState);
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -105,7 +105,7 @@ const OrderListPage: React.FC = () => {
           </Button>
         }
         loading={listOrderState.loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={listOrderState.result}
         onChange={handleSearch}
         onRefresh={handleRefresh}
@@ -121,7 +121,7 @@ const OrderListPage: React.FC = () => {
           api={listExpanOrders}
           args={listOrderState.request}
           columns={columns}
-          filename={`BubblePal订单列表-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePal订单列表-${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal订单导出"
           total={listOrderState.total}

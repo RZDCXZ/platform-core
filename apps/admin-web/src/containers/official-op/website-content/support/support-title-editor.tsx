@@ -1,8 +1,8 @@
-import { Form, Input, Modal } from 'antd';
-import { useForm } from 'antd/es/form/Form';
-import { useEffect, useState } from 'react';
+import { Form, Input, Modal } from "antd";
+import { useForm } from "antd/es/form/Form";
+import { useEffect, useState } from "react";
 
-import { useSuppportContext } from '../support-page';
+import { useSuppportContext } from "../support-page";
 
 const SupportTitleEditor = () => {
   const { titleEditorVisible, isEditTitle, editorActions, faqData, selectedKey, supportPageActions, getCounter } =
@@ -33,7 +33,7 @@ const SupportTitleEditor = () => {
           // 尝试验证表单
           await form.validateFields();
 
-          const title = form.getFieldValue('title');
+          const title = form.getFieldValue("title");
           if (isEditTitle) {
             supportPageActions.updateFaqData((data) => {
               const selectedRow = data.find((row) => row.key === selectedKey);
@@ -48,7 +48,7 @@ const SupportTitleEditor = () => {
           }
         } catch (error) {
           // 验证失败，不做任何处理，表单内会自动显示错误提示
-          console.error('验证失败：', error);
+          console.error("验证失败：", error);
         } finally {
           setLoading(false);
           editorActions.closeTitleEditor();
@@ -57,7 +57,7 @@ const SupportTitleEditor = () => {
       okButtonProps={{ loading }}
     >
       <Form form={form} labelCol={{ span: 4 }} wrapperCol={{ span: 20 }} autoComplete="on" labelAlign="left">
-        <Form.Item label="分类名" name="title" rules={[{ required: true, message: '请输入分类名' }]}>
+        <Form.Item label="分类名" name="title" rules={[{ required: true, message: "请输入分类名" }]}>
           <Input placeholder="请输入不超过50个字的分类名" maxLength={50} />
         </Form.Item>
       </Form>

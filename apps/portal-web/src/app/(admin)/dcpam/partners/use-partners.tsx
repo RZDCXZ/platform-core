@@ -53,7 +53,7 @@ const useHook = ({
     partnerDetail,
     showPartnerDetail,
     hidePartnerDetail,
-    showDetailDialog
+    showDetailDialog,
   };
 };
 

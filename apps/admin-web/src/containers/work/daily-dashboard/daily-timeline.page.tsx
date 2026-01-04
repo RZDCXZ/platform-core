@@ -1,24 +1,24 @@
-import { DownloadOutlined } from '@ant-design/icons';
-import { GetDailyTimelineRequest } from '@haivivi/pal-sdk-ts';
-import { Button, Card, Flex, Space, Spin, Tooltip } from 'antd';
-import dayjs from 'dayjs';
-import timezone from 'dayjs/plugin/timezone';
-import utc from 'dayjs/plugin/utc';
-import LineChart from 'echarts-for-react';
-import { isArray } from 'lodash';
+import { DownloadOutlined } from "@ant-design/icons";
+import { GetDailyTimelineRequest } from "@haivivi/pal-sdk-ts";
+import { Button, Card, Flex, Space, Spin, Tooltip } from "antd";
+import dayjs from "dayjs";
+import timezone from "dayjs/plugin/timezone";
+import utc from "dayjs/plugin/utc";
+import LineChart from "echarts-for-react";
+import { isArray } from "lodash";
 
-import { DashboardDatepicker, presetRangeValues } from 'src/components/dashboard-datepicker';
-import { PermissionControl } from 'src/components/permission-control';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { CharacterSelect } from 'src/features/character';
-import { ChatTopicSelect } from 'src/features/chat-topic';
-import { useDailyTimeline } from 'src/features/daily-dashboard';
-import { DeviceSeriesNoSelect } from 'src/features/daily-dashboard/form';
-import { ScopeSelect } from 'src/features/pal-user';
-import { useSlice } from 'src/lib/react-slice';
-import { pal } from 'src/services';
+import { DashboardDatepicker, presetRangeValues } from "src/components/dashboard-datepicker";
+import { PermissionControl } from "src/components/permission-control";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { CharacterSelect } from "src/features/character";
+import { ChatTopicSelect } from "src/features/chat-topic";
+import { useDailyTimeline } from "src/features/daily-dashboard";
+import { DeviceSeriesNoSelect } from "src/features/daily-dashboard/form";
+import { ScopeSelect } from "src/features/pal-user";
+import { useSlice } from "src/lib/react-slice";
+import { pal } from "src/services";
 
-import TitleContainer, { EchartsContainer } from './title-container';
+import TitleContainer, { EchartsContainer } from "./title-container";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -35,7 +35,7 @@ const Title = ({
       <TitleContainer>
         <Flex align="center">
           <p>每日报告</p>
-          <PermissionControl requiredRoles={['biz:work-report-admin']}>
+          <PermissionControl requiredRoles={["biz:work-report-admin"]}>
             <Tooltip title="导出">
               <Button type="link" size="large" onClick={handleExport}>
                 <DownloadOutlined />
@@ -44,19 +44,19 @@ const Title = ({
           </PermissionControl>
         </Flex>
         <Flex>
-          <Space size={16} align="center" style={{ padding: '10px 0' }}>
-            <CharacterSelect style={{ width: '150px' }} placeholder="角色" onChange={handleCharacterChange} />
+          <Space size={16} align="center" style={{ padding: "10px 0" }}>
+            <CharacterSelect style={{ width: "150px" }} placeholder="角色" onChange={handleCharacterChange} />
             <ScopeSelect
-              style={{ width: '200px' }}
+              style={{ width: "200px" }}
               placeholder="用户来源"
               onChange={handleScopeChange}
               maxTagCount={1}
               allowClear
             />
-            <DeviceSeriesNoSelect style={{ width: '180px' }} placeholder="系列" onChange={handleSeriesChange} />
-            <ChatTopicSelect style={{ width: '150px' }} placeholder="聊天主题" onChange={handleChatTopicChange} />
+            <DeviceSeriesNoSelect style={{ width: "180px" }} placeholder="系列" onChange={handleSeriesChange} />
+            <ChatTopicSelect style={{ width: "150px" }} placeholder="聊天主题" onChange={handleChatTopicChange} />
             <DashboardDatepicker
-              pickerOptions={['yesterday', 'past7Days', 'past30Days', 'custom']}
+              pickerOptions={["yesterday", "past7Days", "past30Days", "custom"]}
               onChange={(e) => handleDateChange(e)}
               defaultValue="past30Days"
             />
@@ -78,79 +78,79 @@ interface SeriesData {
 }
 const buildEChartsOption = (data: ChartData, legendSelected: Record<string, boolean>) => ({
   tooltip: {
-    trigger: 'axis',
+    trigger: "axis",
     formatter: (params) => {
       let res = params[0]?.name;
       params.forEach((item) => {
         let seriesIndex = item.seriesIndex;
         let yAxisIndex = data.seriesData[seriesIndex].yAxisIndex;
-        let valueSuffix = yAxisIndex === 1 ? '%' : '';
+        let valueSuffix = yAxisIndex === 1 ? "%" : "";
         res += `<br/>${item.marker}${item.seriesName}: ${item.value}${valueSuffix}`;
       });
       return res;
     },
   },
   legend: {
-    type: 'scroll',
-    orient: 'vertical',
-    right: '2%',
-    bottom: '20%',
+    type: "scroll",
+    orient: "vertical",
+    right: "2%",
+    bottom: "20%",
     itemWidth: 10,
     itemHeight: 10,
-    icon: 'circle',
+    icon: "circle",
     selected: legendSelected,
     data: data.seriesData.map((item) => item.name),
   },
   grid: {
-    right: '30%',
+    right: "30%",
   },
   xAxis: {
-    type: 'category',
+    type: "category",
     boundaryGap: false,
     data: data.xAxisData,
   },
   yAxis: [
     {
-      type: 'value',
-      position: 'left',
+      type: "value",
+      position: "left",
       axisLine: {
         show: true,
         lineStyle: {
-          color: '#8c8f98',
-          type: 'dashed',
+          color: "#8c8f98",
+          type: "dashed",
         },
       },
       axisLabel: {
-        formatter: '{value}',
+        formatter: "{value}",
       },
     },
     {
-      type: 'value',
-      position: 'right',
+      type: "value",
+      position: "right",
       axisLine: {
         show: true,
         lineStyle: {
-          color: '#8c8f98',
-          type: 'dashed',
+          color: "#8c8f98",
+          type: "dashed",
         },
       },
       axisLabel: {
-        formatter: '{value}%',
+        formatter: "{value}%",
       },
     },
   ],
   series: data.seriesData.map((series) => ({
     name: series.name,
-    type: 'line',
+    type: "line",
     smooth: true,
     data: series.data,
     yAxisIndex: series.yAxisIndex,
   })),
 });
 const defaultQuery: GetDailyTimelineRequest = {
-  startTime: dayjs(presetRangeValues.past30Days[0]).format('YYYY-MM-DD'),
-  endTime: dayjs(presetRangeValues.past30Days[1]).format('YYYY-MM-DD'),
-  characterId: '',
+  startTime: dayjs(presetRangeValues.past30Days[0]).format("YYYY-MM-DD"),
+  endTime: dayjs(presetRangeValues.past30Days[1]).format("YYYY-MM-DD"),
+  characterId: "",
   userScopes: [],
   series: [],
 };
@@ -176,7 +176,7 @@ const initState: State = {
     timeRange: presetRangeValues.past30Days,
   },
   character: {
-    characterId: '',
+    characterId: "",
   },
   userScopes: [],
   series: [],
@@ -217,8 +217,8 @@ const reducers = {
 const toQuery = (values): GetDailyTimelineRequest => {
   const { timeRange, characterId, timezone, userScopes, series, ...rest } = values;
   if (timeRange && isArray(timeRange) && timeRange[0] && timeRange[1]) {
-    rest.startTime = dayjs(timeRange[0]).format('YYYY-MM-DD');
-    rest.endTime = dayjs(timeRange[1]).format('YYYY-MM-DD');
+    rest.startTime = dayjs(timeRange[0]).format("YYYY-MM-DD");
+    rest.endTime = dayjs(timeRange[1]).format("YYYY-MM-DD");
     rest.characterId = characterId;
     rest.userScopes = userScopes;
     rest.series = series;
@@ -234,37 +234,37 @@ const toQuery = (values): GetDailyTimelineRequest => {
 };
 const dailyTimelineColumns = [
   {
-    title: '日期',
-    dataIndex: 'cutoffDate',
-    compute: (val: any) => dayjs(val).format('MM/DD'),
+    title: "日期",
+    dataIndex: "cutoffDate",
+    compute: (val: any) => dayjs(val).format("MM/DD"),
   },
   {
-    title: '在线设备数总数',
-    dataIndex: 'onlineDevicesCount',
+    title: "在线设备数总数",
+    dataIndex: "onlineDevicesCount",
   },
   {
-    title: '激活设备',
-    dataIndex: 'activatedDevicesCount',
+    title: "激活设备",
+    dataIndex: "activatedDevicesCount",
   },
   {
-    title: '设备在线率',
-    dataIndex: 'onlineRate',
+    title: "设备在线率",
+    dataIndex: "onlineRate",
   },
   {
-    title: '总激活设备',
-    dataIndex: 'totalActivatedDevices',
+    title: "总激活设备",
+    dataIndex: "totalActivatedDevices",
   },
   {
-    title: '每设备平均对话轮次',
-    dataIndex: 'averageConversationRounds',
+    title: "每设备平均对话轮次",
+    dataIndex: "averageConversationRounds",
   },
   {
-    title: '人类输入字数和',
-    dataIndex: 'humanInputWordsTotal',
+    title: "人类输入字数和",
+    dataIndex: "humanInputWordsTotal",
   },
   {
-    title: 'AI输出字数和',
-    dataIndex: 'aiOutputWordsTotal',
+    title: "AI输出字数和",
+    dataIndex: "aiOutputWordsTotal",
   },
 ];
 export const DailyTimelinePage = () => {
@@ -290,43 +290,43 @@ export const DailyTimelinePage = () => {
     const groupedData = groupByProperty(listDailyTimeline.result);
 
     const xAxisData = groupedData?.cutoffDate?.map((item: any) => {
-      return dayjs(item).format('MM/DD');
+      return dayjs(item).format("MM/DD");
     });
     chartData = {
       xAxisData,
       seriesData: [
         {
-          name: '在线设备数总数',
+          name: "在线设备数总数",
           data: groupedData.onlineDevicesCount || [],
           yAxisIndex: 0,
         },
         {
-          name: '激活设备',
+          name: "激活设备",
           data: groupedData.activatedDevicesCount || [],
           yAxisIndex: 0,
         },
         {
-          name: '设备在线率',
+          name: "设备在线率",
           data: groupedData.onlineRate || [],
           yAxisIndex: 1,
         },
         {
-          name: '总激活设备',
+          name: "总激活设备",
           data: groupedData.totalActivatedDevices || [],
           yAxisIndex: 0,
         },
         {
-          name: '每设备平均对话轮次',
+          name: "每设备平均对话轮次",
           data: groupedData.averageConversationRounds || [],
           yAxisIndex: 0,
         },
         {
-          name: '人类输入字数和',
+          name: "人类输入字数和",
           data: groupedData.humanInputWordsTotal || [],
           yAxisIndex: 0,
         },
         {
-          name: 'AI输出字数和',
+          name: "AI输出字数和",
           data: groupedData.aiOutputWordsTotal || [],
           yAxisIndex: 0,
         },
@@ -334,15 +334,15 @@ export const DailyTimelinePage = () => {
     };
   }
 
-  let filenameSupplement = '';
+  let filenameSupplement = "";
   if (search.timeRange && isArray(search.timeRange) && search.timeRange[0] && search.timeRange[1]) {
-    const startDate = dayjs(search.timeRange[0]).format('YYYYMMDD');
-    const endDate = dayjs(search.timeRange[1]).format('YYYYMMDD');
+    const startDate = dayjs(search.timeRange[0]).format("YYYYMMDD");
+    const endDate = dayjs(search.timeRange[1]).format("YYYYMMDD");
     filenameSupplement = startDate === endDate ? endDate : `${startDate}-${endDate}`;
   }
   const exportFilename = filenameSupplement
-    ? `每日报告数据_${filenameSupplement}_${dayjs().format('YYYY-MM-DD')}.xlsx`
-    : `每日报告数据_${dayjs().format('YYYY-MM-DD')}.xlsx`;
+    ? `每日报告数据_${filenameSupplement}_${dayjs().format("YYYY-MM-DD")}.xlsx`
+    : `每日报告数据_${dayjs().format("YYYY-MM-DD")}.xlsx`;
 
   return (
     <Card

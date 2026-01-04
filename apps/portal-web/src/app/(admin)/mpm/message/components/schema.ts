@@ -10,10 +10,14 @@ export const messageBasicSchema = z.object({
   expiresAt: z.date().nullable().optional(),
   recipient: z.enum(["all"]),
   scheduledAt: z.date().nullable().optional(),
-  digitalContents: z.array(z.object({
-    type: z.enum(["CHARACTOR", "CHAT_TOPIC"]),
-    resource: z.string(),
-  })).optional(),
+  digitalContents: z
+    .array(
+      z.object({
+        type: z.enum(["CHARACTOR", "CHAT_TOPIC"]),
+        resource: z.string(),
+      }),
+    )
+    .optional(),
 });
 
 export type MessageBasicSchemaType = z.infer<typeof messageBasicSchema>;

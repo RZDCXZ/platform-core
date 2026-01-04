@@ -1,9 +1,9 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { range } from 'lodash';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { range } from "lodash";
 
-import { aiot, pms } from 'src/services';
+import { aiot, pms } from "src/services";
 
-import { getUsersWithToken } from '..';
+import { getUsersWithToken } from "..";
 
 export const cookProjects = async (count: number = 11) => {
   const users = await getUsersWithToken();

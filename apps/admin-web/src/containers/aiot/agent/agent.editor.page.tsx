@@ -1,13 +1,13 @@
-import { CreateAgentDto } from '@haivivi/aiot-sdk-ts';
-import { Button, Form, Input, message, Space, Spin } from 'antd';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { CreateAgentDto } from "@haivivi/aiot-sdk-ts";
+import { Button, Form, Input, message, Space, Spin } from "antd";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { AgentApiErrorMap, useAgent } from 'src/features/aiot-agent';
-import { AsyncGearSelect } from 'src/features/aiot-gear';
-import { useApi } from 'src/lib/react-api';
-import { aiot, ApiError, passAiotApiErrors } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { AgentApiErrorMap, useAgent } from "src/features/aiot-agent";
+import { AsyncGearSelect } from "src/features/aiot-gear";
+import { useApi } from "src/lib/react-api";
+import { aiot, ApiError, passAiotApiErrors } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -33,12 +33,12 @@ const AgentEditorPage = () => {
   const location = useLocation();
   const { key: projectKey, agentId } = useParams();
 
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
 
   const [{ result: agent, loading: getLoading, fetched, error }] = useAgent({ projectKey, agentId });
 
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
 
     if (isEdit) {
       navigate(`/aiot/projects/${projectKey}/agents/${agentId}`, { replace: true });
@@ -87,7 +87,7 @@ const AgentEditorPage = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑agent' : '新建agent'}</div>
+        <div className="title">{isEdit ? "编辑agent" : "新建agent"}</div>
       </Header>
       <Body>
         <Form
@@ -99,7 +99,7 @@ const AgentEditorPage = () => {
           onFinish={handleFinished}
           initialValues={initialValues}
         >
-          <Form.Item label="对应设备 ID" name="gearId" rules={[{ required: true, message: '请输入' }]}>
+          <Form.Item label="对应设备 ID" name="gearId" rules={[{ required: true, message: "请输入" }]}>
             <AsyncGearSelect projectKey={projectKey} placeholder="请输入" />
           </Form.Item>
           <Form.Item label="data" name="data">

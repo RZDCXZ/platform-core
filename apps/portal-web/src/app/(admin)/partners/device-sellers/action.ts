@@ -19,7 +19,11 @@ export const createDeviceSellerAction = makeAction(
     revalidatePath(routes.apps.partner.deviceSellers.path);
     return result;
   },
-  { permission: { requiredPermissions: [permissions.partner.deviceSeller.create] } },
+  {
+    permission: {
+      requiredPermissions: [permissions.partner.deviceSeller.create],
+    },
+  },
 );
 
 // 更新销售渠道
@@ -29,5 +33,9 @@ export const updateDeviceSellerAction = makeAction(
     revalidatePath(routes.apps.partner.deviceSellers.path);
     return result;
   },
-  { permission: { requiredPermissions: [permissions.partner.deviceSeller.edit] } },
+  {
+    permission: {
+      requiredPermissions: [permissions.partner.deviceSeller.edit],
+    },
+  },
 );

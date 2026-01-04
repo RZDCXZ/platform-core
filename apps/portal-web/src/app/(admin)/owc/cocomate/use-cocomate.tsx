@@ -95,7 +95,7 @@ const useHook = ({ data, wwwEndpoint }: HookProp) => {
     handleSaveAndSwitch,
     switchLanguage,
     wwwEndpoint,
-    canEdit
+    canEdit,
   };
 };
 

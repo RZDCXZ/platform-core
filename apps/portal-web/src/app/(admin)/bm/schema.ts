@@ -52,10 +52,10 @@ export const createMaterialSchema = z.object({
   type: z.enum(materialTypeEnum, {
     errorMap: () => ({ message: "请选择分类" }),
   }),
-  code: z.string().min(1, "物料号不能为空").regex(
-    /^\d{4}[A-Z]?$/,
-    "物料号格式错误，为8位数字+1位英文"
-  ),
+  code: z
+    .string()
+    .min(1, "物料号不能为空")
+    .regex(/^\d{4}[A-Z]?$/, "物料号格式错误，为8位数字+1位英文"),
   week: z.date({
     required_error: "请选择周次",
     invalid_type_error: "请选择有效的日期",

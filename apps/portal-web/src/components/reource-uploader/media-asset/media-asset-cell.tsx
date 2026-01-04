@@ -22,7 +22,13 @@ const AssetViewer = memo(function AssetViewer({ asset }: { asset?: Asset }) {
       </div>
     );
   }
-  return <FileThumbnail className="rounded-xl" fileUrl={asset.url} type={asset.mimeType} />;
+  return (
+    <FileThumbnail
+      className="rounded-xl"
+      fileUrl={asset.url}
+      type={asset.mimeType}
+    />
+  );
 });
 
 /**
@@ -46,7 +52,14 @@ const AssetEditor = memo(function AssetEditor({
   const accept = useMemo(() => {
     switch (assetType) {
       case "image":
-        return ["image/jpeg","image/jpg","image/png","image/webp","image/bmp","image/tiff"];
+        return [
+          "image/jpeg",
+          "image/jpg",
+          "image/png",
+          "image/webp",
+          "image/bmp",
+          "image/tiff",
+        ];
       case "gif":
         return "image/gif";
       case "mp4":
@@ -64,13 +77,13 @@ const AssetEditor = memo(function AssetEditor({
         onUpdate?.({
           url: fileInfo.url,
           mimeType: fileInfo.type || "",
-          settings: fileInfo.metadata?.settings as string || "",
+          settings: (fileInfo.metadata?.settings as string) || "",
         });
       }
       // 调用外部回调
       callbacks?.onSuccess?.(fileInfo);
     },
-    [onUpdate, callbacks]
+    [onUpdate, callbacks],
   );
 
   const handleRemove = useCallback(
@@ -79,7 +92,7 @@ const AssetEditor = memo(function AssetEditor({
       // 调用外部回调
       callbacks?.onRemove?.(fileInfo);
     },
-    [onUpdate, callbacks]
+    [onUpdate, callbacks],
   );
 
   const handleValidationFailed = useCallback(
@@ -88,20 +101,22 @@ const AssetEditor = memo(function AssetEditor({
       // 调用外部回调
       callbacks?.onValidationFailed?.(fileInfo, error);
     },
-    [callbacks]
+    [callbacks],
   );
 
   const initialFiles = useMemo(() => {
     if (!asset?.url) {
       return [];
     }
-    return [{
-      url: asset.url,
-      type: asset.mimeType,
-      metadata: {
-        settings: asset.settings,
+    return [
+      {
+        url: asset.url,
+        type: asset.mimeType,
+        metadata: {
+          settings: asset.settings,
+        },
       },
-    }];
+    ];
   }, [asset]);
 
   return (
@@ -121,7 +136,7 @@ const AssetEditor = memo(function AssetEditor({
           fileItemMedia: {
             borderRadius: "xl",
             errorClassName: "w-24", // 与上传区域宽度一致，保证对齐
-          }
+          },
         },
         selectorConfigs: {
           media: {
@@ -164,7 +179,12 @@ export const AssetCell = memo(function AssetCell({
    * @param asset     更新后的资源对象，删除或验证失败时为空
    * @param hasError  是否存在校验/上传错误
    */
-  onAssetUpdate: (fieldId: string, type: MediaAssetResourceType, asset?: Asset, hasError?: boolean) => void;
+  onAssetUpdate: (
+    fieldId: string,
+    type: MediaAssetResourceType,
+    asset?: Asset,
+    hasError?: boolean,
+  ) => void;
 }) {
   const asset = field.value?.[assetType];
 
@@ -172,7 +192,7 @@ export const AssetCell = memo(function AssetCell({
     (updatedAsset?: Asset) => {
       onAssetUpdate(field.id, assetType, updatedAsset);
     },
-    [field.id, assetType, onAssetUpdate]
+    [field.id, assetType, onAssetUpdate],
   );
 
   /**
@@ -186,20 +206,23 @@ export const AssetCell = memo(function AssetCell({
    * - onValidationFailed 代表“有错误”，标记 true
    * - 这里只处理错误标记，不负责写入文件数据；数据更新由 handleUpdate 与上层 onAssetUpdate 负责
    */
-  const uploaderCallbacks = useMemo<UploadCallbacks>(() => ({
-    onSuccess: () => {
-      // 上传成功，清除错误状态
-      onAssetUpdate(field.id, assetType, undefined, false);
-    },
-    onRemove: () => {
-      // 删除文件，清除错误状态
-      onAssetUpdate(field.id, assetType, undefined, false);
-    },
-    onValidationFailed: () => {
-      // 验证失败，设置错误状态
-      onAssetUpdate(field.id, assetType, undefined, true);
-    },
-  }), [field.id, assetType, onAssetUpdate]);
+  const uploaderCallbacks = useMemo<UploadCallbacks>(
+    () => ({
+      onSuccess: () => {
+        // 上传成功，清除错误状态
+        onAssetUpdate(field.id, assetType, undefined, false);
+      },
+      onRemove: () => {
+        // 删除文件，清除错误状态
+        onAssetUpdate(field.id, assetType, undefined, false);
+      },
+      onValidationFailed: () => {
+        // 验证失败，设置错误状态
+        onAssetUpdate(field.id, assetType, undefined, true);
+      },
+    }),
+    [field.id, assetType, onAssetUpdate],
+  );
 
   return mode === "edit" ? (
     <AssetEditor

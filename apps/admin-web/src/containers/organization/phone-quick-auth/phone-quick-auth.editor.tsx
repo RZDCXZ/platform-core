@@ -1,7 +1,7 @@
-import { PhoneQuickAuth, PhoneQuickAuthStatus, PhoneQuickAuthTransporter } from '@haivivi/auth-sdk-ts';
-import { Button, Col, Flex, Form, Input, Modal, Radio, Row } from 'antd';
+import { PhoneQuickAuth, PhoneQuickAuthStatus, PhoneQuickAuthTransporter } from "@haivivi/auth-sdk-ts";
+import { Button, Col, Flex, Form, Input, Modal, Radio, Row } from "antd";
 
-import { toPhoneAuthTransporterText } from 'src/features/namespace/crud';
+import { toPhoneAuthTransporterText } from "src/features/namespace/crud";
 
 interface PhoneQuickAuthEditorProps {
   onClose?: () => void;
@@ -52,7 +52,7 @@ const PhoneQuickEditor = (props: PhoneQuickAuthEditorProps) => {
       closeIcon={false}
     >
       <Row style={{ marginTop: 20 }}>
-        <Col span={6} style={{ textAlign: 'right', paddingRight: 8 }}>
+        <Col span={6} style={{ textAlign: "right", paddingRight: 8 }}>
           认证方式:
         </Col>
         <Col span={18}>
@@ -75,7 +75,7 @@ const PhoneQuickEditor = (props: PhoneQuickAuthEditorProps) => {
           }}
           initialValues={initialPhoneQuickAuth?.jiGuang}
         >
-          <Form.Item label="appKey" name="appKey" required rules={[{ required: true, message: '请输入appKey' }]}>
+          <Form.Item label="appKey" name="appKey" required rules={[{ required: true, message: "请输入appKey" }]}>
             <Input placeholder="请输入appKey" />
           </Form.Item>
 
@@ -83,16 +83,16 @@ const PhoneQuickEditor = (props: PhoneQuickAuthEditorProps) => {
             label="masterSecret"
             name="masterSecret"
             required
-            rules={[{ required: true, message: '请输入masterSecret' }]}
+            rules={[{ required: true, message: "请输入masterSecret" }]}
           >
             <Input placeholder="请输入masterSecret" />
           </Form.Item>
 
-          <Form.Item label="公钥" name="publicKey" required rules={[{ required: true, message: '请输入公钥' }]}>
+          <Form.Item label="公钥" name="publicKey" required rules={[{ required: true, message: "请输入公钥" }]}>
             <Input placeholder="请输入公钥" />
           </Form.Item>
 
-          <Form.Item label="私钥" name="privateKey" required rules={[{ required: true, message: '请输入私钥' }]}>
+          <Form.Item label="私钥" name="privateKey" required rules={[{ required: true, message: "请输入私钥" }]}>
             <Input placeholder="私钥" />
           </Form.Item>
         </Form>

@@ -1,14 +1,15 @@
-import { Playlist, PlayOrder as TypeofPlayOrder } from "@haivivi/pal-sdk-ts-fetch";
+import {
+  Playlist,
+  PlayOrder as TypeofPlayOrder,
+} from "@haivivi/pal-sdk-ts-fetch";
 import { ApiProperty, IntersectionType, OmitType } from "@nestjs/swagger";
-import { PlaylistBaseDoc, PlayOrder } from "@repo/shared-module/playlist/entities/playlist";
+import {
+  PlaylistBaseDoc,
+  PlayOrder,
+} from "@repo/shared-module/playlist/entities/playlist";
 import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { Type } from "class-transformer";
-import {
-  IsEnum,
-  IsMongoId,
-  IsNotEmpty,
-  IsOptional,
-} from "class-validator";
+import { IsEnum, IsMongoId, IsNotEmpty, IsOptional } from "class-validator";
 
 import { PalAppAlbum } from "src/album/entities/album.entity";
 import { PalAppAudioTrack } from "src/album/entities/audio-track.entity";
@@ -16,7 +17,9 @@ import { MongoEntity } from "src/mongo";
 
 import { PalAppVirtualDevice } from "./virtual-device.entity";
 
-export class PlaylistDoc extends OmitType(PlaylistBaseDoc, ["playOrder"] as const) {
+export class PlaylistDoc extends OmitType(PlaylistBaseDoc, [
+  "playOrder",
+] as const) {
   /**
    * 虚拟设备
    */

@@ -30,7 +30,7 @@ export function ResourcePickerDialog() {
               <ResourcePickerLabelList />
               <ResourcePickerPreview />
             </div>
-            <div className="flex w-full grow flex-col items-center justify-start space-y-6 p-5 relative">
+            <div className="relative flex w-full grow flex-col items-center justify-start space-y-6 p-5">
               <ResourcePickerPanel />
               <ResourcePickerActions />
             </div>

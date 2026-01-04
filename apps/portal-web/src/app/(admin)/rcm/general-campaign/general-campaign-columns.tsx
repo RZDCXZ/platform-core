@@ -141,7 +141,10 @@ export const useGeneralCampaignColumns = () => {
           const infoIcon = !planExists ? (
             <Tooltip>
               <TooltipTrigger asChild>
-                <Info className="shrink-0 cursor-pointer text-foreground" size={14} />
+                <Info
+                  className="text-foreground shrink-0 cursor-pointer"
+                  size={14}
+                />
               </TooltipTrigger>
               <TooltipContent>
                 <p>该促销的套餐已被删除</p>
@@ -228,7 +231,9 @@ export const useGeneralCampaignColumns = () => {
                 fieldError={fieldErrors[`${row.index}-planId`]}
                 valueTransformForTable={(value) => {
                   // 找到对应的 plan 对象
-                  const selectedPlan = planOptions.find((opt) => opt.value === value);
+                  const selectedPlan = planOptions.find(
+                    (opt) => opt.value === value,
+                  );
                   return {
                     id: value,
                     name: selectedPlan?.label || "",

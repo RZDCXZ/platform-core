@@ -4,7 +4,11 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
-import { AccessPolicyService, ResourceType, ScopeLevel } from "src/access-policy";
+import {
+  AccessPolicyService,
+  ResourceType,
+  ScopeLevel,
+} from "src/access-policy";
 import { AudioTrackService } from "src/audio-track";
 import { settings } from "src/config";
 
@@ -296,9 +300,7 @@ describe("albumService", () => {
       const audioTrackId = new ObjectId().toString();
       await albumService.removeTrack(created.id, audioTrackId);
 
-      expect(
-        accessPolicyService.deleteByScopeAndResource,
-      ).toHaveBeenCalledWith(
+      expect(accessPolicyService.deleteByScopeAndResource).toHaveBeenCalledWith(
         ScopeLevel.ALBUM,
         created.id,
         ResourceType.AUDIO_TRACK,
@@ -315,9 +317,7 @@ describe("albumService", () => {
 
       await albumService.removeTrack(created.id, audioTrackId);
 
-      expect(
-        accessPolicyService.deleteByScopeAndResource,
-      ).toHaveBeenCalledWith(
+      expect(accessPolicyService.deleteByScopeAndResource).toHaveBeenCalledWith(
         ScopeLevel.ALBUM,
         created.id,
         ResourceType.AUDIO_TRACK,

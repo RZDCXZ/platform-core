@@ -54,6 +54,6 @@ export const createGicGenRecordAction = makeAction(
     permission: {
       requiredPermissions: [permissions.rcm.gicGenRecord.create],
     },
-    customErrorCodes: createGicGenRecordErrCodes
+    customErrorCodes: createGicGenRecordErrCodes,
   },
 );

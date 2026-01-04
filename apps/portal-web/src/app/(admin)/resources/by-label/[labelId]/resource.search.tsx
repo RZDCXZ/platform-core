@@ -45,7 +45,7 @@ function ResourceSearchBar() {
           handleSearch();
         }}
       >
-        <div className="bg-card border-border flex flex-wrap justify-between gap-2 rounded-lg border-[0.5px] p-5 shadow-card">
+        <div className="bg-card border-border shadow-card flex flex-wrap justify-between gap-2 rounded-lg border-[0.5px] p-5">
           {/* 表单项 */}
           <div className="grid flex-1 grid-cols-[repeat(auto-fill,280px)] items-start gap-3">
             <div className="border-border flex w-full items-center gap-2 rounded-lg border-[0.5px] px-3 py-[6.5px]">

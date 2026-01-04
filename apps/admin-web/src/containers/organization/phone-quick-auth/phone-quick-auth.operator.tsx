@@ -1,11 +1,11 @@
-import { DownOutlined } from '@ant-design/icons';
-import { PhoneQuickAuth, PhoneQuickAuthStatus } from '@haivivi/auth-sdk-ts';
-import { Button, Dropdown, Typography } from 'antd';
-import React, { useEffect, useState } from 'react';
-import styled from 'styled-components';
+import { DownOutlined } from "@ant-design/icons";
+import { PhoneQuickAuth, PhoneQuickAuthStatus } from "@haivivi/auth-sdk-ts";
+import { Button, Dropdown, Typography } from "antd";
+import React, { useEffect, useState } from "react";
+import styled from "styled-components";
 
-import PhoneQuickEditor from './phone-quick-auth.editor';
-import PhoneQuickAuthViewer from './phone-quick-auth.viewer';
+import PhoneQuickEditor from "./phone-quick-auth.editor";
+import PhoneQuickAuthViewer from "./phone-quick-auth.viewer";
 
 interface PhoneQuickAuthOperatorProps {
   status?: PhoneQuickAuthStatus;
@@ -50,19 +50,19 @@ const PhoneQuickAuthOperator: React.FC<PhoneQuickAuthOperatorProps> = ({ value, 
       case PhoneQuickAuthStatus.OPEN:
         return [
           {
-            key: 'VIEW',
+            key: "VIEW",
             label: <LabelLink onClick={() => setViewOpen(true)}>查看</LabelLink>,
           },
           {
-            key: 'EDIT',
+            key: "EDIT",
             label: <LabelLink onClick={() => setEditOpen(true)}>编辑</LabelLink>,
           },
           {
-            key: 'PAUSE',
+            key: "PAUSE",
             label: <LabelLink onClick={() => changeStatus(PhoneQuickAuthStatus.PAUSE)}>暂停</LabelLink>,
           },
           {
-            key: 'CLOSED',
+            key: "CLOSED",
             label: <LabelLink onClick={() => changeStatus(PhoneQuickAuthStatus.CLOSED)}>关闭</LabelLink>,
           },
         ];
@@ -70,26 +70,26 @@ const PhoneQuickAuthOperator: React.FC<PhoneQuickAuthOperatorProps> = ({ value, 
       case PhoneQuickAuthStatus.PAUSE:
         return [
           {
-            key: 'VIEW',
+            key: "VIEW",
             label: <LabelLink onClick={() => setViewOpen(true)}>查看</LabelLink>,
           },
           {
-            key: 'EDIT',
+            key: "EDIT",
             label: <LabelLink onClick={() => setEditOpen(true)}>编辑</LabelLink>,
           },
           {
-            key: 'OPEN',
+            key: "OPEN",
             label: <LabelLink onClick={() => changeStatus(PhoneQuickAuthStatus.OPEN)}>启用</LabelLink>,
           },
           {
-            key: 'CLOSED',
+            key: "CLOSED",
             label: <LabelLink onClick={() => changeStatus(PhoneQuickAuthStatus.CLOSED)}>关闭</LabelLink>,
           },
         ];
       default:
         return [
           {
-            key: 'OPEN',
+            key: "OPEN",
             label: <LabelLink onClick={() => setEditOpen(true)}>开启</LabelLink>,
           },
         ];
@@ -99,11 +99,11 @@ const PhoneQuickAuthOperator: React.FC<PhoneQuickAuthOperatorProps> = ({ value, 
   const statusText = React.useMemo(() => {
     switch (status) {
       case PhoneQuickAuthStatus.OPEN:
-        return '开启中';
+        return "开启中";
       case PhoneQuickAuthStatus.PAUSE:
-        return '暂停中';
+        return "暂停中";
       default:
-        return '未配置';
+        return "未配置";
     }
   }, [status]);
 

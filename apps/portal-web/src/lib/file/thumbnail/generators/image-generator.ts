@@ -15,13 +15,13 @@ import { isSvgFile } from "@/lib/file/types";
  */
 export async function generateImageThumbnail(
   source: string | File,
-  options: ImageThumbnailOptions = {}
+  options: ImageThumbnailOptions = {},
 ): Promise<ThumbnailResult> {
   const {
     quality = 0.8,
     maxWidth = 800,
     maxHeight = 600,
-    format = "jpeg"
+    format = "jpeg",
   } = options;
 
   try {
@@ -53,7 +53,7 @@ export async function generateImageThumbnail(
             img.naturalWidth,
             img.naturalHeight,
             maxWidth,
-            maxHeight
+            maxHeight,
           );
 
           // 创建 canvas
@@ -98,7 +98,8 @@ export async function generateImageThumbnail(
 
     return { url: thumbnailUrl };
   } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : "图片缩略图生成失败";
+    const errorMessage =
+      error instanceof Error ? error.message : "图片缩略图生成失败";
     return { url: null, error: errorMessage };
   }
 }
@@ -110,7 +111,7 @@ function calculateThumbnailSize(
   originalWidth: number,
   originalHeight: number,
   maxWidth: number,
-  maxHeight: number
+  maxHeight: number,
 ): { width: number; height: number } {
   const aspectRatio = originalWidth / originalHeight;
 
@@ -130,6 +131,6 @@ function calculateThumbnailSize(
 
   return {
     width: Math.round(width),
-    height: Math.round(height)
+    height: Math.round(height),
   };
 }

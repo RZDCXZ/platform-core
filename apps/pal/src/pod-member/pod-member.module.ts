@@ -38,7 +38,11 @@ import { PodMemberService } from "./pod-member.service";
     RedisModule,
   ],
   controllers: [PodMemberController],
-  providers: [PodMemberService, PodMemberComplianceService, PodMemberComplianceProcessor],
+  providers: [
+    PodMemberService,
+    PodMemberComplianceService,
+    PodMemberComplianceProcessor,
+  ],
   exports: [PodMemberService, PodMemberComplianceService],
 })
 export class PodMemberModule {}

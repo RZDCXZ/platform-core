@@ -55,10 +55,7 @@ export class ProjectService {
     const { filter } = buildMongooseQuery(restQuery);
 
     if (relatedUserId) {
-      filter.$or = [
-        { owner: relatedUserId },
-        { collaborators: relatedUserId }
-      ];
+      filter.$or = [{ owner: relatedUserId }, { collaborators: relatedUserId }];
     }
 
     return this.projectModel.countDocuments(filter).exec();
@@ -66,13 +63,15 @@ export class ProjectService {
 
   list(query: ListProjectsQuery): Promise<ProjectDocument[]> {
     const { relatedUserId, ...restQuery } = query;
-    const { limit = 10, sort, offset = 0, filter } = buildMongooseQuery(restQuery);
+    const {
+      limit = 10,
+      sort,
+      offset = 0,
+      filter,
+    } = buildMongooseQuery(restQuery);
 
     if (relatedUserId) {
-      filter.$or = [
-        { owner: relatedUserId },
-        { collaborators: relatedUserId }
-      ];
+      filter.$or = [{ owner: relatedUserId }, { collaborators: relatedUserId }];
     }
 
     return this.projectModel
@@ -92,7 +91,7 @@ export class ProjectService {
         const [prop, value] = parts;
         const query = { [prop as string]: value };
         return this.projectModel.findOne(query).exec();
-      }else{
+      } else {
         return this.projectModel.findOne({ key: searchCriteria }).exec();
       }
     }

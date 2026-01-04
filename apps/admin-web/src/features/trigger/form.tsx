@@ -1,6 +1,6 @@
-import { Select, SelectProps } from 'antd';
+import { Select, SelectProps } from "antd";
 
-import { triggerUiList, triggerWebsiteTypeUiList } from './crud';
+import { triggerUiList, triggerWebsiteTypeUiList } from "./crud";
 
 /**
  * 类型选择

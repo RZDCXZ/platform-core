@@ -42,5 +42,11 @@ export function env<T = Record<string, any>>(settings: T, base = ""): T {
 
 export function dotToCamel(str: string): string {
   const parts = str.split(".");
-  return parts[0] + parts.slice(1).map(p => upperFirst(p)).join("");
+  return (
+    parts[0] +
+    parts
+      .slice(1)
+      .map((p) => upperFirst(p))
+      .join("")
+  );
 }

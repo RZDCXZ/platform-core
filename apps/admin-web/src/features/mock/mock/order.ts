@@ -1,10 +1,10 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { CreateOrderDto, PlanChannel } from '@haivivi/pal-sdk-ts';
-import { includes, range } from 'lodash';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { CreateOrderDto, PlanChannel } from "@haivivi/pal-sdk-ts";
+import { includes, range } from "lodash";
 
-import { pal } from 'src/services';
+import { pal } from "src/services";
 
-import { getUsersWithToken } from '..';
+import { getUsersWithToken } from "..";
 
 export const cookOrders = async (count: number = 30) => {
   const users = await getUsersWithToken();

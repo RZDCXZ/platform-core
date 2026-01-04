@@ -1,7 +1,7 @@
-import { SyncRecipient } from '@haivivi/auth-sdk-ts';
-import { Descriptions, Modal } from 'antd';
-import { DescriptionsProps } from 'antd/lib';
-import { useMemo } from 'react';
+import { SyncRecipient } from "@haivivi/auth-sdk-ts";
+import { Descriptions, Modal } from "antd";
+import { DescriptionsProps } from "antd/lib";
+import { useMemo } from "react";
 
 interface SyncRecipientViewerProps {
   syncRecipient: SyncRecipient;
@@ -10,10 +10,10 @@ interface SyncRecipientViewerProps {
 
 const SyncRecipientViewer = ({ syncRecipient, onClose }: SyncRecipientViewerProps) => {
   const items = useMemo(() => {
-    const ret: DescriptionsProps['items'] = [
+    const ret: DescriptionsProps["items"] = [
       {
-        key: 'pushProjectKey',
-        label: '推送服务项目key',
+        key: "pushProjectKey",
+        label: "推送服务项目key",
         children: syncRecipient.pushProjectKey,
       },
     ];
@@ -31,8 +31,8 @@ const SyncRecipientViewer = ({ syncRecipient, onClose }: SyncRecipientViewerProp
           marginLeft: 48,
           marginRight: 12,
           width: 120,
-          display: 'inline-flex',
-          justifyContent: 'flex-end',
+          display: "inline-flex",
+          justifyContent: "flex-end",
         }}
       />
     </Modal>

@@ -1,14 +1,14 @@
-import { CreateDeviceGiftCardDto } from '@haivivi/pal-sdk-ts';
-import { Button, DatePicker, Form, Input, message, Space, Spin } from 'antd';
-import dayjs from 'dayjs';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { CreateDeviceGiftCardDto } from "@haivivi/pal-sdk-ts";
+import { Button, DatePicker, Form, Input, message, Space, Spin } from "antd";
+import dayjs from "dayjs";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { CampaignSelect } from 'src/features/campaigns';
-import { deviceGiftCardApiErrorMap, DgcTagsSelect, useDeviceGiftCard } from 'src/features/device-gift-card';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, pal, passPalApiErrors } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { CampaignSelect } from "src/features/campaigns";
+import { deviceGiftCardApiErrorMap, DgcTagsSelect, useDeviceGiftCard } from "src/features/device-gift-card";
+import { useApi } from "src/lib/react-api";
+import { ApiError, pal, passPalApiErrors } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -36,17 +36,17 @@ const DeviceGiftCardEditorPage = () => {
 
   const { id } = useParams();
 
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
 
   const [{ result: deviceGiftCard, fetched, error }] = useDeviceGiftCard(id);
 
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
 
     if (isEdit) {
       nav(`/pal/gtm/device-gift-cards/${id}`, { replace: true });
     } else {
-      nav('/pal/gtm/device-gift-cards', { replace: true });
+      nav("/pal/gtm/device-gift-cards", { replace: true });
     }
   };
 
@@ -99,19 +99,19 @@ const DeviceGiftCardEditorPage = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑设备礼品卡' : '新建设备礼品卡'}</div>
+        <div className="title">{isEdit ? "编辑设备礼品卡" : "新建设备礼品卡"}</div>
       </Header>
       <Body>
         <Form
           disabled={loading || (isEdit && !!deviceGiftCard.useAt)}
           initialValues={initialValue}
           form={form}
-          style={{ width: '50%' }}
+          style={{ width: "50%" }}
           labelCol={{ span: 6 }}
           wrapperCol={{ span: 18 }}
           onFinish={handleFinished}
         >
-          <Form.Item label="促销名" name="campaignId" rules={[{ required: true, message: '请选择促销' }]}>
+          <Form.Item label="促销名" name="campaignId" rules={[{ required: true, message: "请选择促销" }]}>
             <CampaignSelect placeholder="促销名" allowClear />
           </Form.Item>
 
@@ -119,19 +119,19 @@ const DeviceGiftCardEditorPage = () => {
             label="code"
             name="code"
             rules={[
-              { required: true, message: '请输入code' },
+              { required: true, message: "请输入code" },
               {
                 pattern: /^[3-9A-Y]{12}$/, // 3456789ABCDEFGHJKMNPQRSTUVWXY 12位
                 message: '格式有误，请输入"3456789ABCDEFGHJKMNPQRSTUVWXY"范围内的12位组合',
               },
             ]}
           >
-            <Input prefix="DGC-" placeholder="code" style={{ width: '100%' }} />
+            <Input prefix="DGC-" placeholder="code" style={{ width: "100%" }} />
           </Form.Item>
 
           {isEdit && (
-            <Form.Item label="兑换截止日期" name="expireAt" rules={[{ required: true, message: '请选择兑换截止日期' }]}>
-              <DatePicker showTime placeholder="兑换截止日期" style={{ width: '100%' }} />
+            <Form.Item label="兑换截止日期" name="expireAt" rules={[{ required: true, message: "请选择兑换截止日期" }]}>
+              <DatePicker showTime placeholder="兑换截止日期" style={{ width: "100%" }} />
             </Form.Item>
           )}
 

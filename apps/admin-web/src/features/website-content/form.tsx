@@ -1,11 +1,11 @@
-import { SelectProps } from 'antd';
+import { SelectProps } from "antd";
 
 export enum ContentLanguage {
-  EN = 'en',
-  ZH = 'zh',
+  EN = "en",
+  ZH = "zh",
 }
 
-export const langOptions: SelectProps['options'] = [
-  { value: ContentLanguage.ZH, label: '中文版' },
-  { value: ContentLanguage.EN, label: '英文版' },
+export const langOptions: SelectProps["options"] = [
+  { value: ContentLanguage.ZH, label: "中文版" },
+  { value: ContentLanguage.EN, label: "英文版" },
 ];

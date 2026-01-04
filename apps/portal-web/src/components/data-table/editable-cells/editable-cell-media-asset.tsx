@@ -6,7 +6,10 @@ import React, { useState, useCallback } from "react";
 import { EditableCellProps } from "@/components/data-table/types";
 import { BaseDialog } from "@/components/dialog";
 import { MediaAssetContent } from "@/components/reource-uploader/media-asset/media-asset-content";
-import { MediaAssetField, MediaAssetMode } from "@/components/reource-uploader/media-asset/types";
+import {
+  MediaAssetField,
+  MediaAssetMode,
+} from "@/components/reource-uploader/media-asset/types";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -43,7 +46,10 @@ export function EditableCellMediaAsset({
   title = "媒体资源",
 }: EditableCellMediaAssetProps) {
   const [mode, setMode] = useState<MediaAssetMode | null>(null);
-  const [currentMediaAssets, setCurrentMediaAssets] = useState<Record<string, MediaAssets> | null>(null);
+  const [currentMediaAssets, setCurrentMediaAssets] = useState<Record<
+    string,
+    MediaAssets
+  > | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
 
   /**
@@ -65,29 +71,32 @@ export function EditableCellMediaAsset({
         setCurrentMediaAssets(mediaAssets);
       }
     },
-    [mode]
+    [mode],
   );
 
-  const openModal = useCallback((modalMode: MediaAssetMode) => {
-    setMode(modalMode);
-    /**
-     * 重置错误状态
-     * 每次打开模态框时都需要清空错误状态，确保不会受到上次操作的影响
-     */
-    setHasError(false);
+  const openModal = useCallback(
+    (modalMode: MediaAssetMode) => {
+      setMode(modalMode);
+      /**
+       * 重置错误状态
+       * 每次打开模态框时都需要清空错误状态，确保不会受到上次操作的影响
+       */
+      setHasError(false);
 
-    if (modalMode === "edit") {
-      // 在编辑模式下，初始化当前媒体资源状态
-      const initialMediaAssets: Record<string, MediaAssets> = {};
-      value.forEach(field => {
-        // 包含所有字段，即使没有初始值
-        initialMediaAssets[field.id] = field.value || {};
-      });
-      setCurrentMediaAssets(initialMediaAssets);
-    } else {
-      setCurrentMediaAssets(null);
-    }
-  }, [value]);
+      if (modalMode === "edit") {
+        // 在编辑模式下，初始化当前媒体资源状态
+        const initialMediaAssets: Record<string, MediaAssets> = {};
+        value.forEach((field) => {
+          // 包含所有字段，即使没有初始值
+          initialMediaAssets[field.id] = field.value || {};
+        });
+        setCurrentMediaAssets(initialMediaAssets);
+      } else {
+        setCurrentMediaAssets(null);
+      }
+    },
+    [value],
+  );
 
   const closeModal = useCallback(() => {
     setMode(null);

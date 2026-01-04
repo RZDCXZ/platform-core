@@ -1,9 +1,9 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { min, range } from 'lodash';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { min, range } from "lodash";
 
-import { pal, pms } from 'src/services';
+import { pal, pms } from "src/services";
 
-import { getUsersWithToken } from '..';
+import { getUsersWithToken } from "..";
 
 export const cookDeviceAuth = async (count: number = 30) => {
   const users = await getUsersWithToken(true);

@@ -22,7 +22,7 @@ import {
   SIZE_MAP,
   BACKGROUND_MAP,
   ROUNDED_MAP,
-  DEFAULT_THUMBNAIL_OPTIONS
+  DEFAULT_THUMBNAIL_OPTIONS,
 } from "./constants/thumbnail";
 import { FilePreviewModal } from "./file-preview-modal";
 import {
@@ -30,7 +30,7 @@ import {
   usePreview,
   useButtons,
   useDisplayContent,
-  useRiveOptions
+  useRiveOptions,
 } from "./hooks/thumbnail";
 
 import type { FileThumbnailProps } from "./types/thumbnail";
@@ -78,11 +78,7 @@ export const FileThumbnail: React.FC<FileThumbnailProps> = ({
     onThumbnailError,
   });
 
-  const {
-    previewModalOpen,
-    previewButton,
-    handlePreviewClose,
-  } = usePreview({
+  const { previewModalOpen, previewButton, handlePreviewClose } = usePreview({
     enablePreview,
     fileUrl,
     previewTitle,
@@ -108,7 +104,7 @@ export const FileThumbnail: React.FC<FileThumbnailProps> = ({
     // 背景和圆角
     BACKGROUND_MAP[background],
     ROUNDED_MAP[rounded],
-    className
+    className,
   );
 
   return (

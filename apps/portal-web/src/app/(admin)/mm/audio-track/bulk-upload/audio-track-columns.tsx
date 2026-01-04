@@ -2,7 +2,13 @@
 
 import { RotateCw, Trash2 } from "lucide-react";
 
-import { createColumnHelper, EditableCellInput, TableAction, TableActions, UpdateFieldDto } from "@/components/data-table";
+import {
+  createColumnHelper,
+  EditableCellInput,
+  TableAction,
+  TableActions,
+  UpdateFieldDto,
+} from "@/components/data-table";
 
 import { audioTrackToBeCreatedSchema } from "./schema";
 import { AudioTrackCreationState, AudioTrackToBeCreated } from "./types";
@@ -10,10 +16,7 @@ import { useBulkUploadAudioTrack } from "./use-bulk-upload-audio-track";
 
 const columnHelper = createColumnHelper<AudioTrackToBeCreated>();
 export const useAudioTrackCreationColumns = () => {
-  const {
-    retry,
-    setAudioTracksToBeCreated,
-  } = useBulkUploadAudioTrack();
+  const { retry, setAudioTracksToBeCreated } = useBulkUploadAudioTrack();
 
   const handleRemove = (index: number) => {
     setAudioTracksToBeCreated((prevList) => {
@@ -67,10 +70,22 @@ export const useAudioTrackCreationColumns = () => {
         const state = getValue() as AudioTrackCreationState;
 
         const stateConfig = {
-          [AudioTrackCreationState.WAITING]: { label: "等待中", variant: "secondary" as const },
-          [AudioTrackCreationState.PROCESSING]: { label: "处理中", variant: "default" as const },
-          [AudioTrackCreationState.SUCCESS]: { label: "成功", variant: "default" as const },
-          [AudioTrackCreationState.FAILED]: { label: "失败", variant: "destructive" as const },
+          [AudioTrackCreationState.WAITING]: {
+            label: "等待中",
+            variant: "secondary" as const,
+          },
+          [AudioTrackCreationState.PROCESSING]: {
+            label: "处理中",
+            variant: "default" as const,
+          },
+          [AudioTrackCreationState.SUCCESS]: {
+            label: "成功",
+            variant: "default" as const,
+          },
+          [AudioTrackCreationState.FAILED]: {
+            label: "失败",
+            variant: "destructive" as const,
+          },
         };
 
         const config = stateConfig[state];

@@ -1,9 +1,9 @@
-import dayjs from 'dayjs';
-import ReactECharts from 'echarts-for-react';
-import React, { useEffect, useState } from 'react';
+import dayjs from "dayjs";
+import ReactECharts from "echarts-for-react";
+import React, { useEffect, useState } from "react";
 
-import { dateFormat } from './dashboard-datepicker';
-import { fakeContentDate } from './fakedata';
+import { dateFormat } from "./dashboard-datepicker";
+import { fakeContentDate } from "./fakedata";
 
 interface componentProps {
   interval: string[];
@@ -17,7 +17,7 @@ function getDateInRange(interval) {
 
   while (current.isBefore(end) || current.isSame(end)) {
     datesInRange.push(current.format(dateFormat));
-    current = current.add(1, 'day');
+    current = current.add(1, "day");
   }
 
   return datesInRange;
@@ -65,52 +65,52 @@ const RankChart: React.FC<componentProps> = (props) => {
       containLabel: true,
     },
     title: {
-      text: '对话量趋势',
+      text: "对话量趋势",
       textStyle: {
-        fontSize: '14px',
-        color: '#595959',
-        fontWeight: 'normal',
+        fontSize: "14px",
+        color: "#595959",
+        fontWeight: "normal",
       },
     },
     tooltip: {
-      trigger: 'axis',
+      trigger: "axis",
       axisPointer: {
-        type: 'shadow',
+        type: "shadow",
       },
     },
     xAxis: {
-      type: 'category',
+      type: "category",
       data: rankDate.map((item) => item.date),
       boundaryGap: false,
     },
     yAxis: {
-      type: 'value',
+      type: "value",
       axisLabel: {
         interval: 1,
-        formatter: '{value}',
+        formatter: "{value}",
       },
     },
     series: [
       {
-        type: 'line',
+        type: "line",
         smooth: true,
         lineStyle: {
           width: 2,
-          color: '#4F96FF',
+          color: "#4F96FF",
         },
         showSymbol: false,
         areaStyle: {
-          color: '#C4E3FC',
+          color: "#C4E3FC",
         },
         emphasis: {
-          focus: 'series',
+          focus: "series",
         },
         data: rankDate.map((item) => item.value),
       },
     ],
   };
 
-  return <ReactECharts option={option} style={{ width: '100%', height: '80%' }} />;
+  return <ReactECharts option={option} style={{ width: "100%", height: "80%" }} />;
 };
 
 export default RankChart;

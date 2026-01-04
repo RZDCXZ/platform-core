@@ -1,9 +1,9 @@
-import { UploadOutlined } from '@ant-design/icons';
-import { Button, Modal, Progress, Upload, UploadProps } from 'antd';
-import { AxiosResponse } from 'axios';
-import { styled } from 'styled-components';
+import { UploadOutlined } from "@ant-design/icons";
+import { Button, Modal, Progress, Upload, UploadProps } from "antd";
+import { AxiosResponse } from "axios";
+import { styled } from "styled-components";
 
-import { ImportStatus, ImportValidateError, useImport, XlsxImportColumn } from 'src/lib/react-xlsx';
+import { ImportStatus, ImportValidateError, useImport, XlsxImportColumn } from "src/lib/react-xlsx";
 
 export type Response<T> = Promise<AxiosResponse<T>>;
 
@@ -27,19 +27,19 @@ function getTip(status: ImportStatus, error?: Error, total: number = 0) {
     case ImportStatus.INIT:
       return `准备导入`;
     case ImportStatus.READING:
-      return '正在读取文件...';
+      return "正在读取文件...";
     case ImportStatus.VALIDATING:
-      return '正在校验文件...';
+      return "正在校验文件...";
     case ImportStatus.INVALID:
-      return '文件校验失败';
+      return "文件校验失败";
     case ImportStatus.VALID:
-      return '文件读取成功';
+      return "文件读取成功";
     case ImportStatus.UPLOADING:
-      return '正在上传...';
+      return "正在上传...";
     case ImportStatus.SUCCESS:
       return `成功导入${total}条数据`;
     case ImportStatus.FAILURE:
-      return error?.message || '导入失败';
+      return error?.message || "导入失败";
   }
 }
 
@@ -47,7 +47,7 @@ function getColor(status: ImportStatus) {
   switch (status) {
     case ImportStatus.INVALID:
     case ImportStatus.FAILURE:
-      return 'red';
+      return "red";
     default:
       return;
   }
@@ -65,12 +65,12 @@ function getLoading(status: ImportStatus) {
 function getOkText(status: ImportStatus) {
   switch (status) {
     case ImportStatus.SUCCESS:
-      return '完成';
+      return "完成";
     case ImportStatus.FAILURE:
     case ImportStatus.INVALID:
-      return '关闭';
+      return "关闭";
     default:
-      return '导入';
+      return "导入";
   }
 }
 
@@ -124,7 +124,7 @@ export function ImportModal<T = any>(props: ModalImportProps) {
     }
   };
 
-  const handleBeforeUpload: UploadProps['beforeUpload'] = (file) => {
+  const handleBeforeUpload: UploadProps["beforeUpload"] = (file) => {
     dispatch.read(file);
     return false;
   };
@@ -167,7 +167,7 @@ export function ImportModal<T = any>(props: ModalImportProps) {
         ))}
         <Progress
           percent={progress}
-          status={status === ImportStatus.FAILURE ? 'exception' : 'active'}
+          status={status === ImportStatus.FAILURE ? "exception" : "active"}
           size={[450, 20]}
         />
       </Container>

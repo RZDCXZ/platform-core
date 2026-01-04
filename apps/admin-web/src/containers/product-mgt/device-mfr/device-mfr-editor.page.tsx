@@ -1,12 +1,12 @@
-import { CreateDeviceMfrDto } from '@haivivi/pms-sdk-ts';
-import { Button, Form, Input, message, Space, Spin } from 'antd';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { CreateDeviceMfrDto } from "@haivivi/pms-sdk-ts";
+import { Button, Form, Input, message, Space, Spin } from "antd";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { deviceMfrApiErrorMap, useDeviceMfr } from 'src/features/device-mfr';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, passPalApiErrors, pms } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { deviceMfrApiErrorMap, useDeviceMfr } from "src/features/device-mfr";
+import { useApi } from "src/lib/react-api";
+import { ApiError, passPalApiErrors, pms } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -32,17 +32,17 @@ const DeviceMfrEditorPage = () => {
   const location = useLocation();
   const params = useParams();
 
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
 
   const [{ result: deviceMfr, fetched, error }] = useDeviceMfr(params.id);
 
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
 
     if (isEdit) {
       navigate(`/product-mgt/settings/manufacturers/info/${params.id}`, { replace: true });
     } else {
-      navigate('/product-mgt/settings/manufacturers', { replace: true });
+      navigate("/product-mgt/settings/manufacturers", { replace: true });
     }
   };
   const onFailure = (err: ApiError) => {
@@ -86,7 +86,7 @@ const DeviceMfrEditorPage = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑制造商' : '新建制造商'}</div>
+        <div className="title">{isEdit ? "编辑制造商" : "新建制造商"}</div>
       </Header>
       <Body>
         <Form
@@ -101,7 +101,7 @@ const DeviceMfrEditorPage = () => {
           <Form.Item hidden={!isEdit} label="制造商编号" name="mfrNo">
             <Input placeholder="请填写制造商编号" disabled />
           </Form.Item>
-          <Form.Item label="制造商名称" name="mfrName" rules={[{ required: true, message: '请填写制造商名称' }]}>
+          <Form.Item label="制造商名称" name="mfrName" rules={[{ required: true, message: "请填写制造商名称" }]}>
             <Input placeholder="请填写制造商名称" />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>
@@ -118,7 +118,7 @@ const DeviceMfrEditorPage = () => {
                   if (isEdit) {
                     navigate(`/product-mgt/settings/manufacturers/info/${params.id}`, { replace: true });
                   } else {
-                    navigate('/product-mgt/settings/manufacturers', { replace: true });
+                    navigate("/product-mgt/settings/manufacturers", { replace: true });
                   }
                 }}
               >

@@ -9,12 +9,10 @@ declare const globalThis: {
 } & typeof global;
 
 export function getRedisClient() {
-
   if (!redis) {
     if (process.env.NODE_ENV === "production") {
       redis = new Redis(settings.redis.host);
     } else {
-
       if (!globalThis.redis) {
         globalThis.redis = new Redis(settings.redis.host);
       }

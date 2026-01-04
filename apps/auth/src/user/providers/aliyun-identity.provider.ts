@@ -14,7 +14,10 @@ export class AliyunIdentityProvider implements IdentityProvider {
 
   constructor(private readonly config: AliyunConfig) {}
 
-  async verify(name: string, identity: string): Promise<IdentityVerificationResult> {
+  async verify(
+    name: string,
+    identity: string,
+  ): Promise<IdentityVerificationResult> {
     try {
       const params = {
         userName: name,

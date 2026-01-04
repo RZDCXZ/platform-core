@@ -1,7 +1,7 @@
-import { ListVoicesRequest } from '@haivivi/pal-sdk-ts';
+import { ListVoicesRequest } from "@haivivi/pal-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { pal } from "src/services";
 
 /**
  * 获取声音资源列表

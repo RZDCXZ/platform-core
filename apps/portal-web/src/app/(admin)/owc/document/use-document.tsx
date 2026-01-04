@@ -29,7 +29,7 @@ const useHook = ({ documents = [] }: HookProp) => {
   const [isContentChanged, setIsContentChanged] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  const { hasPermission: canEdit} = usePermission({
+  const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.owc.document.edit],
   });
 

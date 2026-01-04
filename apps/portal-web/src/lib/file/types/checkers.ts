@@ -10,7 +10,7 @@ import { EXTENSION_TO_MIME_MAP, getFileExtension } from "./mime";
 function checkFileType(
   file: File | string,
   mimeCheck: (mimeType: string) => boolean,
-  extensionCheck: (extension: string) => boolean
+  extensionCheck: (extension: string) => boolean,
 ): boolean {
   if (typeof file === "string") {
     // 如果是 MIME 类型字符串
@@ -58,7 +58,7 @@ export function isImageType(file: File | string): boolean {
   return checkFileType(
     file,
     (mimeType) => mimeType.startsWith("image/"),
-    () => false // 图片类型主要通过 MIME 类型判断
+    () => false, // 图片类型主要通过 MIME 类型判断
   );
 }
 
@@ -71,7 +71,7 @@ export function isVideoType(file: File | string): boolean {
   return checkFileType(
     file,
     (mimeType) => mimeType.startsWith("video/"),
-    () => false // 视频类型主要通过 MIME 类型判断
+    () => false, // 视频类型主要通过 MIME 类型判断
   );
 }
 
@@ -84,7 +84,7 @@ export function isAudioType(file: File | string): boolean {
   return checkFileType(
     file,
     (mimeType) => mimeType.startsWith("audio/"),
-    () => false // 音频类型主要通过 MIME 类型判断
+    () => false, // 音频类型主要通过 MIME 类型判断
   );
 }
 
@@ -97,7 +97,7 @@ export function isPDFType(file: File | string): boolean {
   return checkFileType(
     file,
     (mimeType) => mimeType === "application/pdf",
-    (extension) => extension === "pdf"
+    (extension) => extension === "pdf",
   );
 }
 
@@ -134,20 +134,45 @@ export function isSvgFile(file: File | string): boolean {
  */
 export function isTextType(file: File | string): boolean {
   const textExtensions = [
-    "txt", "md", "markdown", "rtf", "html", "htm", "css", "log", "csv",
-    "js", "mjs", "ts", "jsx", "tsx", "json", "xml", "yml", "yaml",
-    "py", "java", "cpp", "c", "h", "php", "rb", "go", "rs"
+    "txt",
+    "md",
+    "markdown",
+    "rtf",
+    "html",
+    "htm",
+    "css",
+    "log",
+    "csv",
+    "js",
+    "mjs",
+    "ts",
+    "jsx",
+    "tsx",
+    "json",
+    "xml",
+    "yml",
+    "yaml",
+    "py",
+    "java",
+    "cpp",
+    "c",
+    "h",
+    "php",
+    "rb",
+    "go",
+    "rs",
   ];
 
   return checkFileType(
     file,
-    (mimeType) => mimeType.startsWith("text/") ||
+    (mimeType) =>
+      mimeType.startsWith("text/") ||
       mimeType === "application/javascript" ||
       mimeType === "application/typescript" ||
       mimeType === "application/json" ||
       mimeType === "application/xml" ||
       mimeType === "application/x-yaml",
-    (extension) => textExtensions.includes(extension)
+    (extension) => textExtensions.includes(extension),
   );
 }
 
@@ -159,9 +184,11 @@ export function isTextType(file: File | string): boolean {
 export function isWordType(file: File | string): boolean {
   return checkFileType(
     file,
-    (mimeType) => mimeType === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
+    (mimeType) =>
+      mimeType ===
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
       mimeType === "application/msword",
-    (extension) => extension === "docx" || extension === "doc"
+    (extension) => extension === "docx" || extension === "doc",
   );
 }
 
@@ -173,10 +200,13 @@ export function isWordType(file: File | string): boolean {
 export function isExcelType(file: File | string): boolean {
   return checkFileType(
     file,
-    (mimeType) => mimeType === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ||
+    (mimeType) =>
+      mimeType ===
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ||
       mimeType === "application/vnd.ms-excel" ||
       mimeType === "text/csv",
-    (extension) => extension === "xlsx" || extension === "xls" || extension === "csv"
+    (extension) =>
+      extension === "xlsx" || extension === "xls" || extension === "csv",
   );
 }
 
@@ -188,9 +218,11 @@ export function isExcelType(file: File | string): boolean {
 export function isPowerPointType(file: File | string): boolean {
   return checkFileType(
     file,
-    (mimeType) => mimeType === "application/vnd.openxmlformats-officedocument.presentationml.presentation" ||
+    (mimeType) =>
+      mimeType ===
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation" ||
       mimeType === "application/vnd.ms-powerpoint",
-    (extension) => extension === "pptx" || extension === "ppt"
+    (extension) => extension === "pptx" || extension === "ppt",
   );
 }
 
@@ -201,19 +233,29 @@ export function isPowerPointType(file: File | string): boolean {
  */
 export function isArchiveType(file: File | string): boolean {
   const archiveExtensions = [
-    "zip", "rar", "7z", "tar", "gz", "bz2", "xz", "tar.gz", "tar.bz2", "tar.xz"
+    "zip",
+    "rar",
+    "7z",
+    "tar",
+    "gz",
+    "bz2",
+    "xz",
+    "tar.gz",
+    "tar.bz2",
+    "tar.xz",
   ];
 
   return checkFileType(
     file,
-    (mimeType) => mimeType === "application/zip" ||
+    (mimeType) =>
+      mimeType === "application/zip" ||
       mimeType === "application/x-rar-compressed" ||
       mimeType === "application/x-7z-compressed" ||
       mimeType === "application/gzip" ||
       mimeType === "application/x-tar" ||
       mimeType === "application/x-bzip2" ||
       mimeType === "application/x-xz",
-    (extension) => archiveExtensions.includes(extension)
+    (extension) => archiveExtensions.includes(extension),
   );
 }
 
@@ -227,10 +269,11 @@ export function isDatabaseType(file: File | string): boolean {
 
   return checkFileType(
     file,
-    (mimeType) => mimeType === "application/x-sqlite3" ||
+    (mimeType) =>
+      mimeType === "application/x-sqlite3" ||
       mimeType === "application/vnd.sqlite3" ||
       mimeType.includes("database"),
-    (extension) => dbExtensions.includes(extension)
+    (extension) => dbExtensions.includes(extension),
   );
 }
 
@@ -241,13 +284,33 @@ export function isDatabaseType(file: File | string): boolean {
  */
 export function isCodeType(file: File | string): boolean {
   const codeExtensions = [
-    "js", "mjs", "ts", "jsx", "tsx", "json", "css", "html", "htm", "xml",
-    "py", "java", "cpp", "c", "h", "php", "rb", "go", "rs", "swift", "kt"
+    "js",
+    "mjs",
+    "ts",
+    "jsx",
+    "tsx",
+    "json",
+    "css",
+    "html",
+    "htm",
+    "xml",
+    "py",
+    "java",
+    "cpp",
+    "c",
+    "h",
+    "php",
+    "rb",
+    "go",
+    "rs",
+    "swift",
+    "kt",
   ];
 
   return checkFileType(
     file,
-    (mimeType) => mimeType === "application/javascript" ||
+    (mimeType) =>
+      mimeType === "application/javascript" ||
       mimeType === "application/typescript" ||
       mimeType === "text/javascript" ||
       mimeType === "application/json" ||
@@ -255,6 +318,6 @@ export function isCodeType(file: File | string): boolean {
       mimeType === "text/html" ||
       mimeType === "application/xml" ||
       mimeType === "text/xml",
-    (extension) => codeExtensions.includes(extension)
+    (extension) => codeExtensions.includes(extension),
   );
 }

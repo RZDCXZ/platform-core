@@ -1,16 +1,16 @@
-import { ListAccessPolicyRequest } from '@haivivi/pal-sdk-ts';
-import { Button, message, Tooltip } from 'antd';
-import React, { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { ListAccessPolicyRequest } from "@haivivi/pal-sdk-ts";
+import { Button, message, Tooltip } from "antd";
+import React, { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
-import folderSyncIcon from 'src/assets/folder-sync.svg';
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { useAccessPolicyList } from 'src/features/access-policy/crud';
-import { useSearch } from 'src/hook/search';
+import folderSyncIcon from "src/assets/folder-sync.svg";
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { useAccessPolicyList } from "src/features/access-policy/crud";
+import { useSearch } from "src/hook/search";
 
-import { getAccessPolicyColumns } from './access-policy.column';
-import { accessPolicySearchItems } from './access-policy.search';
+import { getAccessPolicyColumns } from "./access-policy.column";
+import { accessPolicySearchItems } from "./access-policy.search";
 
 type SearchValues = ListAccessPolicyRequest & {
   scope?: string;
@@ -27,11 +27,11 @@ type SearchFormProps = {
 const defaultQuery: SearchValues = { _limit: 10, _offset: 0, _sort: ListAccessPolicyRequest.Sort.DISPLAY_ORDER };
 
 const toQuery = (values: SearchValues): ListAccessPolicyRequest => {
-  console.log('toQuery', values);
+  console.log("toQuery", values);
   const { scope, scopeLevel, ...rest } = values;
   // 将 scope 和 resource 转换为对应的类型
   if (scope || scopeLevel) {
-    rest.scopes = [`${scopeLevel || ''}:${scope || ''}`];
+    rest.scopes = [`${scopeLevel || ""}:${scope || ""}`];
   }
   return { ...defaultQuery, ...rest };
 };
@@ -46,7 +46,7 @@ const AccessPolicyListPage: React.FC = () => {
 
   const handleRefresh = () => listAccessPolicies(listState.request);
 
-  const handleSearch: SearchFormProps['onSearch'] = (values: SearchValues) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values: SearchValues) => {
     console.log(values);
     setSearch({
       ...search, // 上一次留存的查询条件
@@ -56,11 +56,11 @@ const AccessPolicyListPage: React.FC = () => {
   };
 
   const handleOpenEditor = () => {
-    nav('/pal/access-policy/new');
+    nav("/pal/access-policy/new");
   };
   useEffect(() => {
     if (listState.error) {
-      message.error('筛选参数输入有误!');
+      message.error("筛选参数输入有误!");
     }
   }, [listState.error]);
   return (
@@ -81,8 +81,8 @@ const AccessPolicyListPage: React.FC = () => {
             <Button
               type="link"
               href="/pal/access-policy/rebuild-from-uft"
-              style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
-              icon={<img style={{ width: '18px' }} alt="同步小塑像访问策略" src={folderSyncIcon} />}
+              style={{ display: "flex", justifyContent: "center", alignItems: "center" }}
+              icon={<img style={{ width: "18px" }} alt="同步小塑像访问策略" src={folderSyncIcon} />}
             />
           </Tooltip>
         }

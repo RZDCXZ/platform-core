@@ -117,9 +117,11 @@ export function CharacterMobile() {
               </div>
             </div>
           )}
-          {lang === LANGUAGES.EN && <div className="text-center text-[min(3.72vw,16px)] font-light leading-normal text-black">
-            {t`一台 CocoMate,也是一把通往多元 IP 宇宙的万能钥匙`}
-          </div>}
+          {lang === LANGUAGES.EN && (
+            <div className="text-center text-[min(3.72vw,16px)] font-light leading-normal text-black">
+              {t`一台 CocoMate,也是一把通往多元 IP 宇宙的万能钥匙`}
+            </div>
+          )}
         </div>
         <div className="relative mb-[calc(var(--banner-scale)_*_16px)] w-full grow">
           <div
@@ -161,9 +163,11 @@ export function CharacterMobile() {
             style={{ opacity: artFontOpacity }}
           >
             <Image
-              src={lang === LANGUAGES.EN ?
-                carouselData[selectedIndex].wordSrcEn :
-                carouselData[selectedIndex].wordSrc}
+              src={
+                lang === LANGUAGES.EN
+                  ? carouselData[selectedIndex].wordSrcEn
+                  : carouselData[selectedIndex].wordSrc
+              }
               alt={carouselData[selectedIndex].wordAlt}
               fill
               draggable={false}
@@ -173,7 +177,7 @@ export function CharacterMobile() {
             onClick={handleClickPrev}
             disabled={false}
             className={cn(
-              "top-[36%] absolute left-[5%] z-40 size-[60px] -translate-y-1/2",
+              "absolute left-[5%] top-[36%] z-40 size-[60px] -translate-y-1/2",
             )}
             style={{
               transform: `scale(${((scale || 1) * 8) / 15})`,
@@ -185,7 +189,7 @@ export function CharacterMobile() {
             onClick={handleClickNext}
             disabled={false}
             className={cn(
-              "top-[36%] absolute right-[5%] z-40 size-[60px] -translate-y-1/2",
+              "absolute right-[5%] top-[36%] z-40 size-[60px] -translate-y-1/2",
             )}
             style={{
               transform: `scale(${((scale || 1) * 8) / 15})`,

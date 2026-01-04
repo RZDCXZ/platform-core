@@ -1,22 +1,22 @@
-import { CloseOutlined } from '@ant-design/icons';
-import { Button, Card, Form, FormListFieldData } from 'antd';
-import { FormInstance } from 'antd/lib';
-import React, { useState } from 'react';
+import { CloseOutlined } from "@ant-design/icons";
+import { Button, Card, Form, FormListFieldData } from "antd";
+import { FormInstance } from "antd/lib";
+import React, { useState } from "react";
 
-import { toMessageChannelLable } from 'src/features/push/message';
-import { ChannelType } from 'src/features/push/provider';
+import { toMessageChannelLable } from "src/features/push/message";
+import { ChannelType } from "src/features/push/provider";
 
-import { AddContentModal, AddContentModalData } from './message.add-content-modal';
-import AppPushForm from './message.app-push.form';
-import EmailForm from './message.email.form';
-import InboxForm from './message.inbox.form';
-import SMSForm from './message.sms.form';
+import { AddContentModal, AddContentModalData } from "./message.add-content-modal";
+import AppPushForm from "./message.app-push.form";
+import EmailForm from "./message.email.form";
+import InboxForm from "./message.inbox.form";
+import SMSForm from "./message.sms.form";
 
 const MessageChannelsForm: React.FC<{ form: FormInstance }> = ({ form }: { form: FormInstance }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const existingConfigs =
-    Form.useWatch(['channelConfig'], form)
+    Form.useWatch(["channelConfig"], form)
       ?.filter(Boolean)
       .map((c) => ({
         channelType: c.channelType,
@@ -25,15 +25,15 @@ const MessageChannelsForm: React.FC<{ form: FormInstance }> = ({ form }: { form:
 
   const handleAddContent = (data: AddContentModalData) => {
     // 添加新的渠道配置
-    const currentChannelConfig = form.getFieldValue('channelConfig') || [];
+    const currentChannelConfig = form.getFieldValue("channelConfig") || [];
     const newConfig = {
       channelType: data.channelType,
       language: data.language,
-      smsTemplateId: '',
-      signatureId: '',
+      smsTemplateId: "",
+      signatureId: "",
     };
 
-    form.setFieldValue('channelConfig', [...currentChannelConfig, newConfig]);
+    form.setFieldValue("channelConfig", [...currentChannelConfig, newConfig]);
     setIsModalOpen(false);
   };
 
@@ -52,8 +52,8 @@ const MessageChannelsForm: React.FC<{ form: FormInstance }> = ({ form }: { form:
 
               {/* 渲染所有配置的卡片 */}
               {fields.filter(Boolean).map((field) => {
-                const channelType = form.getFieldValue(['channelConfig', field.name, 'channelType']);
-                const language = form.getFieldValue(['channelConfig', field.name, 'language']);
+                const channelType = form.getFieldValue(["channelConfig", field.name, "channelType"]);
+                const language = form.getFieldValue(["channelConfig", field.name, "language"]);
 
                 return (
                   <FormContent

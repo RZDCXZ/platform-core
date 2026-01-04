@@ -109,9 +109,13 @@ export class InboxMessage extends IntersectionType(
   static transToInstance(data: DeliveryRecord, language: string): InboxMessage {
     if (!data) return null;
 
-    let channelConfig = data.message.channelConfig ? data.message.channelConfig[0] : {};
-    if (language && data.message.channelConfig){
-      const matchedConfig = data.message.channelConfig.find((item) => item.language === language);
+    let channelConfig = data.message.channelConfig
+      ? data.message.channelConfig[0]
+      : {};
+    if (language && data.message.channelConfig) {
+      const matchedConfig = data.message.channelConfig.find(
+        (item) => item.language === language,
+      );
       if (matchedConfig) {
         channelConfig = matchedConfig;
       }
@@ -123,7 +127,8 @@ export class InboxMessage extends IntersectionType(
     entity.userId = data.userId;
     entity.language = language;
     entity.title = get(channelConfig, "title", undefined) || data.message.title;
-    entity.status = data.status === "READ" ? InboxStatus.READ : InboxStatus.UNREAD;
+    entity.status =
+      data.status === "READ" ? InboxStatus.READ : InboxStatus.UNREAD;
     entity.sendAt = data.sendAt;
     entity.readAt = data.readAt;
     entity.action = get(channelConfig, "action", undefined);

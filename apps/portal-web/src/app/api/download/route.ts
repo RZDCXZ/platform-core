@@ -17,7 +17,8 @@ async function handleDownload(filePath: string, fileName?: string) {
   if (fileName) {
     // 从原文件路径提取扩展名
     const pathParts = filePath.split(".");
-    const originalExtension = pathParts.length > 1 ? pathParts.pop()?.toLowerCase() || "" : "";
+    const originalExtension =
+      pathParts.length > 1 ? pathParts.pop()?.toLowerCase() || "" : "";
 
     // 检查提供的文件名是否已有扩展名
     const lastDotIndex = fileName.lastIndexOf(".");
@@ -30,8 +31,9 @@ async function handleDownload(filePath: string, fileName?: string) {
         finalFileName = `${fileName}.${originalExtension}`;
       } else {
         // 用户文件名有扩展名
-        const providedExtension = fileName.substring(lastDotIndex + 1)
-                                          .toLowerCase();
+        const providedExtension = fileName
+          .substring(lastDotIndex + 1)
+          .toLowerCase();
         if (providedExtension === originalExtension) {
           // 2. 用户文件名后缀与源文件一致，不添加
           finalFileName = fileName;

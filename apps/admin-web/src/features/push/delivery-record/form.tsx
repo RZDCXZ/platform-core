@@ -1,6 +1,6 @@
-import { Select } from 'antd';
+import { Select } from "antd";
 
-import { pushDeliveryRecordStatusUiList } from './dto';
+import { pushDeliveryRecordStatusUiList } from "./dto";
 
 export function PushDeliveryStatusSelect({ ...props }) {
   return (

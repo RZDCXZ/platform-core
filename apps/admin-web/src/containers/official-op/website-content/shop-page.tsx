@@ -1,23 +1,23 @@
-import { Card, Menu, message, Spin } from 'antd';
-import React from 'react';
+import { Card, Menu, message, Spin } from "antd";
+import React from "react";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { ContentLanguage, useShopList, WebsiteContentApiErrorMap } from 'src/features/website-content';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, passPalApiErrors, pms } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { ContentLanguage, useShopList, WebsiteContentApiErrorMap } from "src/features/website-content";
+import { useApi } from "src/lib/react-api";
+import { ApiError, passPalApiErrors, pms } from "src/services";
 
-import { ShopContext } from './context';
-import { ShopItem } from './shop/shop-item';
-import { ContentContainer, PageContainer } from './style';
+import { ShopContext } from "./context";
+import { ShopItem } from "./shop/shop-item";
+import { ContentContainer, PageContainer } from "./style";
 
 enum ShopPageKey {
-  Shop = 'shop',
+  Shop = "shop",
 }
 
 const items = [
   {
     key: ShopPageKey.Shop,
-    label: 'shop链接',
+    label: "shop链接",
   },
 ];
 
@@ -26,7 +26,7 @@ export default function ShopPage() {
   const [selectedlang, setSelectedlang] = React.useState<ContentLanguage>(ContentLanguage.ZH);
 
   const onSuccess = () => {
-    message.success('保存成功');
+    message.success("保存成功");
     list(request);
   };
   const onFailure = (err: ApiError) => {
@@ -45,7 +45,7 @@ export default function ShopPage() {
   return (
     <PageContainer>
       <Menu
-        style={{ width: 160, marginRight: 24, padding: '24px 0' }}
+        style={{ width: 160, marginRight: 24, padding: "24px 0" }}
         defaultSelectedKeys={[ShopPageKey.Shop]}
         mode="inline"
         items={items}

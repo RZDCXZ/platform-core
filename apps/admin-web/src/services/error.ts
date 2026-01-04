@@ -13,7 +13,7 @@ export interface PassApiError {
 
 export declare namespace ApiError {
   enum Code {
-    DUPLICATE = 'DUPLICATE',
+    DUPLICATE = "DUPLICATE",
   }
   export interface Detail {
     message: string;

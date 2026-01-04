@@ -1,16 +1,16 @@
-import { GetHourlyTimelineRequest } from '@haivivi/pal-sdk-ts';
-import { Card, Spin } from 'antd';
-import dayjs from 'dayjs';
-import timezone from 'dayjs/plugin/timezone';
-import utc from 'dayjs/plugin/utc';
-import LineChart from 'echarts-for-react';
-import { isArray } from 'lodash';
+import { GetHourlyTimelineRequest } from "@haivivi/pal-sdk-ts";
+import { Card, Spin } from "antd";
+import dayjs from "dayjs";
+import timezone from "dayjs/plugin/timezone";
+import utc from "dayjs/plugin/utc";
+import LineChart from "echarts-for-react";
+import { isArray } from "lodash";
 
-import { DashboardDatepicker, presetRangeValues } from 'src/components/dashboard-datepicker';
-import { useHourlyTimelineLegacy } from 'src/features/daily-dashboard';
-import { useSlice } from 'src/lib/react-slice';
+import { DashboardDatepicker, presetRangeValues } from "src/components/dashboard-datepicker";
+import { useHourlyTimelineLegacy } from "src/features/daily-dashboard";
+import { useSlice } from "src/lib/react-slice";
 
-import TitleContainer, { EchartsContainer } from './title-container';
+import TitleContainer, { EchartsContainer } from "./title-container";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -20,7 +20,7 @@ const Title = ({ onChangeDate }) => {
       <TitleContainer>
         <p>活跃度时序图</p>
         <DashboardDatepicker
-          pickerOptions={['yesterday', 'past24Hours', 'past72Hours', 'custom']}
+          pickerOptions={["yesterday", "past24Hours", "past72Hours", "custom"]}
           onChange={(e) => onChangeDate(e)}
           defaultValue="yesterday"
           showTime
@@ -35,8 +35,8 @@ type Search = GetHourlyTimelineRequest & {
   timeRange: any;
 };
 const defaultQuery: GetHourlyTimelineRequest = {
-  startTime: dayjs(presetRangeValues.yesterday[0]).format('YYYY-MM-DD HH'),
-  endTime: dayjs(presetRangeValues.yesterday[1]).format('YYYY-MM-DD HH'),
+  startTime: dayjs(presetRangeValues.yesterday[0]).format("YYYY-MM-DD HH"),
+  endTime: dayjs(presetRangeValues.yesterday[1]).format("YYYY-MM-DD HH"),
 };
 interface State {
   search: Search;
@@ -79,8 +79,8 @@ const toQuery = (values: Search): GetHourlyTimelineRequest => {
   const { timeRange, timezone, ...rest } = values;
 
   if (timeRange && isArray(timeRange) && timeRange[0] && timeRange[1]) {
-    rest.startTime = dayjs(timeRange[0]).format('YYYY-MM-DD HH');
-    rest.endTime = dayjs(timeRange[1]).format('YYYY-MM-DD HH');
+    rest.startTime = dayjs(timeRange[0]).format("YYYY-MM-DD HH");
+    rest.endTime = dayjs(timeRange[1]).format("YYYY-MM-DD HH");
   } else {
     rest.startTime = defaultQuery.startTime;
     rest.endTime = defaultQuery.endTime;
@@ -90,70 +90,70 @@ const toQuery = (values: Search): GetHourlyTimelineRequest => {
 
 const buildEChartsOption = (data: ChartData, legendSelected: Record<string, boolean>) => ({
   tooltip: {
-    trigger: 'axis',
+    trigger: "axis",
     formatter: (params) => {
       let res = params[0]?.name;
       params.forEach((item) => {
         let seriesIndex = item.seriesIndex;
         let yAxisIndex = data.seriesData[seriesIndex].yAxisIndex;
-        let valueSuffix = yAxisIndex === 1 ? '%' : '';
+        let valueSuffix = yAxisIndex === 1 ? "%" : "";
         res += `<br/>${item.marker}${item.seriesName}: ${item.value}${valueSuffix}`;
       });
       return res;
     },
   },
   legend: {
-    type: 'scroll',
-    orient: 'vertical',
-    right: '2%',
-    bottom: '20%',
+    type: "scroll",
+    orient: "vertical",
+    right: "2%",
+    bottom: "20%",
     itemWidth: 10,
     itemHeight: 10,
-    icon: 'circle',
+    icon: "circle",
     selected: legendSelected,
     data: data?.seriesData?.map((item) => item.name),
   },
   grid: {
-    right: '30%',
+    right: "30%",
   },
   xAxis: {
-    type: 'category',
+    type: "category",
     boundaryGap: false,
     data: data.xAxisData,
   },
   yAxis: [
     {
-      type: 'value',
-      position: 'left',
+      type: "value",
+      position: "left",
       axisLine: {
         show: true,
         lineStyle: {
-          color: '#8c8f98',
-          type: 'dashed',
+          color: "#8c8f98",
+          type: "dashed",
         },
       },
       axisLabel: {
-        formatter: '{value}',
+        formatter: "{value}",
       },
     },
     {
-      type: 'value',
-      position: 'right',
+      type: "value",
+      position: "right",
       axisLine: {
         show: true,
         lineStyle: {
-          color: '#8c8f98',
-          type: 'dashed',
+          color: "#8c8f98",
+          type: "dashed",
         },
       },
       axisLabel: {
-        formatter: '{value}%',
+        formatter: "{value}%",
       },
     },
   ],
   series: data.seriesData.map((series) => ({
     name: series.name,
-    type: 'line',
+    type: "line",
     smooth: true,
     data: series.data,
     yAxisIndex: series.yAxisIndex,
@@ -182,43 +182,43 @@ export const HourlyTimelineLegacyPage = () => {
     const groupedData = groupByProperty(listHourlyTimelineline.result);
 
     const xAxisData = groupedData?.cutoffTime?.map((item: any) => {
-      return dayjs(item).format('HH:mm');
+      return dayjs(item).format("HH:mm");
     });
     chartData = {
       xAxisData,
       seriesData: [
         {
-          name: '在线设备数总数',
+          name: "在线设备数总数",
           data: groupedData.onlineDevicesCount || [],
           yAxisIndex: 0,
         },
         {
-          name: '激活设备',
+          name: "激活设备",
           data: groupedData.activatedDevicesCount || [],
           yAxisIndex: 0,
         },
         {
-          name: '设备在线率',
+          name: "设备在线率",
           data: groupedData.onlineRate || [],
           yAxisIndex: 1,
         },
         {
-          name: '总激活设备',
+          name: "总激活设备",
           data: groupedData.totalActivatedDevices || [],
           yAxisIndex: 0,
         },
         {
-          name: '每设备平均对话轮次',
+          name: "每设备平均对话轮次",
           data: groupedData.averageConversationRounds || [],
           yAxisIndex: 0,
         },
         {
-          name: '人类输入字数和',
+          name: "人类输入字数和",
           data: groupedData.humanInputWordsTotal || [],
           yAxisIndex: 0,
         },
         {
-          name: 'AI输出字数和',
+          name: "AI输出字数和",
           data: groupedData.aiOutputWordsTotal || [],
           yAxisIndex: 0,
         },

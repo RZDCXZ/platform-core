@@ -56,7 +56,7 @@ export class DeviceGenRecordProcessor {
       };
 
       const serials = SerialNumber.generate(cfg, record.quantity);
-      let failedDevices: Array<{sn: string, attempt: number}> = [];
+      let failedDevices: Array<{ sn: string; attempt: number }> = [];
       let successCount = 0;
       const maxRetries = 10;
 
@@ -79,7 +79,7 @@ export class DeviceGenRecordProcessor {
           if (error.code === 11000) {
             failedDevices.push({
               sn: serials[i].crockfordString,
-              attempt: 1
+              attempt: 1,
             });
           } else {
             throw error;
@@ -91,9 +91,11 @@ export class DeviceGenRecordProcessor {
       let retryCount = 0;
       while (failedDevices.length > 0 && retryCount < maxRetries) {
         retryCount++;
-        job.log(`Retry attempt ${retryCount}，remaining devices: ${failedDevices.length}`);
+        job.log(
+          `Retry attempt ${retryCount}，remaining devices: ${failedDevices.length}`,
+        );
 
-        const newFailedDevices: Array<{sn: string, attempt: number}> = [];
+        const newFailedDevices: Array<{ sn: string; attempt: number }> = [];
 
         const retrySerials = SerialNumber.generate(cfg, failedDevices.length);
 
@@ -116,7 +118,7 @@ export class DeviceGenRecordProcessor {
             if (error.code === 11000) {
               newFailedDevices.push({
                 sn: failedDevices[i].sn,
-                attempt: failedDevices[i].attempt + 1
+                attempt: failedDevices[i].attempt + 1,
               });
             } else {
               throw error;

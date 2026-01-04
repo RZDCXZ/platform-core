@@ -1,15 +1,15 @@
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Button, Form, Input, message, Space, Spin } from 'antd';
-import { isArray } from 'lodash';
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { styled } from 'styled-components';
+import { Button, Form, Input, message, Space, Spin } from "antd";
+import { isArray } from "lodash";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { styled } from "styled-components";
 
-import { MultiSourceUploader, MultiSourceUploadFile } from 'src/components/uploader';
-import { PartnerSelect } from 'src/features/partner';
-import { apiErrorMap, createResource, getResource, Resource, updateResource } from 'src/features/resource';
-import { validateMongoId } from 'src/lib/validate';
-import { ApiError, passPmsApiErrors } from 'src/services';
+import { MultiSourceUploader, MultiSourceUploadFile } from "src/components/uploader";
+import { PartnerSelect } from "src/features/partner";
+import { apiErrorMap, createResource, getResource, Resource, updateResource } from "src/features/resource";
+import { validateMongoId } from "src/lib/validate";
+import { ApiError, passPmsApiErrors } from "src/services";
 
 const ResourceEditor: React.FC = () => {
   const navigate = useNavigate();
@@ -18,7 +18,7 @@ const ResourceEditor: React.FC = () => {
   const [data, setData] = useState<Resource>();
 
   const [loading, setLoading] = useState<boolean>(false);
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
   const getPartnersDetail = async () => {
     setLoading(true);
     const res = await getResource(params.id);
@@ -29,12 +29,12 @@ const ResourceEditor: React.FC = () => {
     isEdit && getPartnersDetail();
   }, []);
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
 
     if (isEdit) {
       navigate(`/portal/resource-mgt/resources/${params.id}`, { replace: true });
     } else {
-      navigate('/portal/resource-mgt/resources', { replace: true });
+      navigate("/portal/resource-mgt/resources", { replace: true });
     }
   };
   const onFailure = (err: ApiError) => {
@@ -48,7 +48,7 @@ const ResourceEditor: React.FC = () => {
   const handleFinished = async (value) => {
     const processedValues = {
       ...value,
-      labelIds: isArray(value.labelIds) ? value.labelIds : value.labelIds ? value.labelIds.split(';') : [],
+      labelIds: isArray(value.labelIds) ? value.labelIds : value.labelIds ? value.labelIds.split(";") : [],
     };
     if (isEdit) {
       try {
@@ -73,14 +73,14 @@ const ResourceEditor: React.FC = () => {
   const initialValue = isEdit
     ? {
         ...data,
-        labelIds: data.labels.length ? data.labels.map((v) => v.id).join(';') : [],
+        labelIds: data.labels.length ? data.labels.map((v) => v.id).join(";") : [],
         partnerId: data?.partner?.id,
       }
     : {};
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑资源' : '创建资源'}</div>
+        <div className="title">{isEdit ? "编辑资源" : "创建资源"}</div>
       </Header>
       <Body>
         <Form
@@ -92,16 +92,16 @@ const ResourceEditor: React.FC = () => {
           onFinish={handleFinished}
           initialValues={initialValue}
         >
-          <Form.Item label="资源名" name="name" rules={[{ required: true, message: '请输入资源名' }]}>
+          <Form.Item label="资源名" name="name" rules={[{ required: true, message: "请输入资源名" }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
-          <Form.Item label="合作伙伴" name="partnerId" rules={[{ required: true, message: '请选择合作伙伴' }]}>
+          <Form.Item label="合作伙伴" name="partnerId" rules={[{ required: true, message: "请选择合作伙伴" }]}>
             <PartnerSelect placeholder="请选择合作伙伴" />
           </Form.Item>
           <Form.Item label="资源 KEY" name="key">
             <Input placeholder="请输入" allowClear />
           </Form.Item>
-          <Form.Item label="内容" name="url" rules={[{ required: true, message: '请上传' }]}>
+          <Form.Item label="内容" name="url" rules={[{ required: true, message: "请上传" }]}>
             <MultiSourceUploader
               onlyUrl={false}
               onError={(error) => {
@@ -111,7 +111,7 @@ const ResourceEditor: React.FC = () => {
                 if (!newValue) {
                   return;
                 }
-                form.setFieldsValue({ contentType: newValue && newValue.type ? newValue.type : '' });
+                form.setFieldsValue({ contentType: newValue && newValue.type ? newValue.type : "" });
                 form.setFieldsValue({ url: newValue.url });
               }}
               dir={uploadPaths.resource.url(params.id)}
@@ -129,8 +129,8 @@ const ResourceEditor: React.FC = () => {
                     return Promise.resolve();
                   }
                   // 确保 value 是字符串类型
-                  const valueStr = typeof value === 'string' ? value : isArray(value) ? value.join(';') : String(value);
-                  const ids = valueStr.split(';').map((id) => id.trim());
+                  const valueStr = typeof value === "string" ? value : isArray(value) ? value.join(";") : String(value);
+                  const ids = valueStr.split(";").map((id) => id.trim());
                   const invalidIds: string[] = [];
 
                   for (const id of ids) {
@@ -142,7 +142,7 @@ const ResourceEditor: React.FC = () => {
                   }
 
                   if (invalidIds.length > 0) {
-                    return Promise.reject(new Error(`以下标签ID无效: ${invalidIds.join(', ')}`));
+                    return Promise.reject(new Error(`以下标签ID无效: ${invalidIds.join(", ")}`));
                   }
                   return Promise.resolve();
                 },
@@ -151,7 +151,7 @@ const ResourceEditor: React.FC = () => {
           >
             <Input
               placeholder="请输入,允许输入多个,以英文分号分割"
-              onChange={() => form.setFields([{ name: 'labelIds', errors: null }])}
+              onChange={() => form.setFields([{ name: "labelIds", errors: null }])}
               allowClear
             />
           </Form.Item>
@@ -172,7 +172,7 @@ const ResourceEditor: React.FC = () => {
                   if (isEdit) {
                     navigate(`/portal/resource-mgt/resources/${params.id}`, { replace: true });
                   } else {
-                    navigate('/portal/resource-mgt/resources', { replace: true });
+                    navigate("/portal/resource-mgt/resources", { replace: true });
                   }
                 }}
               >

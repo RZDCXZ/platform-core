@@ -1,27 +1,27 @@
-import { DeploymentUnitOutlined } from '@ant-design/icons';
-import { Navigate } from 'react-router-dom';
+import { DeploymentUnitOutlined } from "@ant-design/icons";
+import { Navigate } from "react-router-dom";
 
-import AgentDebugPage from 'src/containers/aiot/agent/agent-debug.page';
-import AgentDetailLayout from 'src/containers/aiot/agent/agent-detail.layout';
-import AgentInfoPage from 'src/containers/aiot/agent/agent-info.page';
-import AgentListPage from 'src/containers/aiot/agent/agent-list.page';
-import AgentEditorPage from 'src/containers/aiot/agent/agent.editor.page';
-import GearDebugPage from 'src/containers/aiot/gear/gear-debug.page';
-import GearDetailLayout from 'src/containers/aiot/gear/gear-detail.layout';
-import GearInfoPage from 'src/containers/aiot/gear/gear-info.page';
-import GearListPage from 'src/containers/aiot/gear/gear-list.page';
-import GearStatePage from 'src/containers/aiot/gear/gear-state.page';
-import GearEditorPage from 'src/containers/aiot/gear/gear.editor.page';
-import ProjectDetailLayout from 'src/containers/aiot/project/project-detail.layout';
-import ProjectInfoPage from 'src/containers/aiot/project/project-info.page';
-import ProjectListPage from 'src/containers/aiot/project/project-list.page';
-import ProjectEditorPage from 'src/containers/aiot/project/project.editor.page';
-import { Entry } from 'src/lib/react-sitemap';
+import AgentDebugPage from "src/containers/aiot/agent/agent-debug.page";
+import AgentDetailLayout from "src/containers/aiot/agent/agent-detail.layout";
+import AgentInfoPage from "src/containers/aiot/agent/agent-info.page";
+import AgentListPage from "src/containers/aiot/agent/agent-list.page";
+import AgentEditorPage from "src/containers/aiot/agent/agent.editor.page";
+import GearDebugPage from "src/containers/aiot/gear/gear-debug.page";
+import GearDetailLayout from "src/containers/aiot/gear/gear-detail.layout";
+import GearInfoPage from "src/containers/aiot/gear/gear-info.page";
+import GearListPage from "src/containers/aiot/gear/gear-list.page";
+import GearStatePage from "src/containers/aiot/gear/gear-state.page";
+import GearEditorPage from "src/containers/aiot/gear/gear.editor.page";
+import ProjectDetailLayout from "src/containers/aiot/project/project-detail.layout";
+import ProjectInfoPage from "src/containers/aiot/project/project-info.page";
+import ProjectListPage from "src/containers/aiot/project/project-list.page";
+import ProjectEditorPage from "src/containers/aiot/project/project.editor.page";
+import { Entry } from "src/lib/react-sitemap";
 
 const projectEntries: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
   {
-    path: 'info',
+    path: "info",
     no_breadcrumb: true,
     element: <ProjectInfoPage />,
   },
@@ -30,20 +30,20 @@ const projectEntries: Entry[] = [
 const gearEntries: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
   {
-    title: '基本信息',
-    path: 'info',
+    title: "基本信息",
+    path: "info",
     no_breadcrumb: true,
     element: <GearInfoPage />,
   },
   {
-    title: '实时状态',
-    path: 'state',
+    title: "实时状态",
+    path: "state",
     no_breadcrumb: true,
     element: <GearStatePage />,
   },
   {
-    title: '调试信息',
-    path: 'debug',
+    title: "调试信息",
+    path: "debug",
     no_breadcrumb: true,
     element: <GearDebugPage />,
   },
@@ -52,14 +52,14 @@ const gearEntries: Entry[] = [
 const agentEntries: Entry[] = [
   { index: true, element: <Navigate to="info" replace /> },
   {
-    title: '基本信息',
-    path: 'info',
+    title: "基本信息",
+    path: "info",
     no_breadcrumb: true,
     element: <AgentInfoPage />,
   },
   {
-    title: '调试信息',
-    path: 'debug',
+    title: "调试信息",
+    path: "debug",
     no_breadcrumb: true,
     element: <AgentDebugPage />,
   },
@@ -67,21 +67,21 @@ const agentEntries: Entry[] = [
 
 export const aiotEntries: Entry[] = [
   {
-    title: 'AIoT',
-    path: 'aiot',
+    title: "AIoT",
+    path: "aiot",
     icon: <DeploymentUnitOutlined />,
     children: [
       { index: true, element: <Navigate to="projects" replace /> },
       {
-        title: '项目列表',
-        path: 'projects',
+        title: "项目列表",
+        path: "projects",
         isLeaf: true,
         children: [
           { index: true, element: <ProjectListPage /> },
           //----------- gear ---------
           {
-            title: '设备列表',
-            path: ':key/gears',
+            title: "设备列表",
+            path: ":key/gears",
             crumbRender: (params) => [
               {
                 title: `${params.key.slice(-6)}`,
@@ -95,8 +95,8 @@ export const aiotEntries: Entry[] = [
             element: <GearListPage />,
           },
           {
-            title: '新建设备',
-            path: ':key/gears/new',
+            title: "新建设备",
+            path: ":key/gears/new",
             crumbRender: (params) => [
               {
                 title: `${params.key.slice(-6)}`,
@@ -113,8 +113,8 @@ export const aiotEntries: Entry[] = [
             element: <GearEditorPage />,
           },
           {
-            title: '编辑设备',
-            path: ':key/gears/edit',
+            title: "编辑设备",
+            path: ":key/gears/edit",
             crumbRender: (params) => [
               {
                 title: `${params.key.slice(-6)}`,
@@ -134,14 +134,14 @@ export const aiotEntries: Entry[] = [
             ],
             children: [
               {
-                path: ':gearId',
+                path: ":gearId",
                 element: <GearEditorPage />,
               },
             ],
           },
           {
-            path: ':key/gears/:gearId',
-            title: '设备详情',
+            path: ":key/gears/:gearId",
+            title: "设备详情",
             crumbRender: (params) => [
               {
                 title: `${params.key.slice(-6)}`,
@@ -166,8 +166,8 @@ export const aiotEntries: Entry[] = [
 
           //----------- agent ---------
           {
-            title: 'agent列表',
-            path: ':key/agents',
+            title: "agent列表",
+            path: ":key/agents",
             crumbRender: (params) => [
               {
                 title: `${params.key.slice(-6)}`,
@@ -180,8 +180,8 @@ export const aiotEntries: Entry[] = [
             element: <AgentListPage />,
           },
           {
-            title: '新建agent',
-            path: ':key/agents/new',
+            title: "新建agent",
+            path: ":key/agents/new",
             crumbRender: (params) => [
               {
                 title: `${params.key.slice(-6)}`,
@@ -198,8 +198,8 @@ export const aiotEntries: Entry[] = [
             element: <AgentEditorPage />,
           },
           {
-            title: '编辑agent',
-            path: ':key/agents/edit',
+            title: "编辑agent",
+            path: ":key/agents/edit",
             crumbRender: (params) => [
               {
                 title: `${params.key.slice(-6)}`,
@@ -219,14 +219,14 @@ export const aiotEntries: Entry[] = [
             ],
             children: [
               {
-                path: ':agentId',
+                path: ":agentId",
                 element: <AgentEditorPage />,
               },
             ],
           },
           {
-            path: ':key/agents/:agentId',
-            title: 'agent详情',
+            path: ":key/agents/:agentId",
+            title: "agent详情",
             crumbRender: (params) => [
               {
                 title: `${params.key.slice(-6)}`,
@@ -250,15 +250,15 @@ export const aiotEntries: Entry[] = [
           //----------- agent ---------
 
           {
-            path: 'new',
-            title: '新建',
+            path: "new",
+            title: "新建",
             element: <ProjectEditorPage />,
           },
           {
-            path: 'edit',
+            path: "edit",
             children: [
               {
-                path: ':key',
+                path: ":key",
                 crumbRender: (params) => [
                   {
                     title: `${params.key.slice(-6)}`,
@@ -273,8 +273,8 @@ export const aiotEntries: Entry[] = [
             ],
           },
           {
-            path: ':key',
-            title: '项目详情',
+            path: ":key",
+            title: "项目详情",
             crumbRender: (params) => [
               {
                 title: `${params.key.slice(-6)}`,

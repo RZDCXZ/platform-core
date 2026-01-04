@@ -1,9 +1,9 @@
-import { Button, Form, Modal, Select } from 'antd';
-import React, { useEffect } from 'react';
+import { Button, Form, Modal, Select } from "antd";
+import React, { useEffect } from "react";
 
-import { LanguageSelector } from 'src/features/push/common';
-import { messageChannelUiList } from 'src/features/push/message/dto';
-import { ChannelType } from 'src/features/push/provider';
+import { LanguageSelector } from "src/features/push/common";
+import { messageChannelUiList } from "src/features/push/message/dto";
+import { ChannelType } from "src/features/push/provider";
 
 export interface AddContentModalData {
   channelType: ChannelType;
@@ -29,8 +29,8 @@ export function AddContentModal({ open, onCancel, onFinish, existingConfigs = []
     if (isConfigExists(values.channelType, values.language)) {
       form.setFields([
         {
-          name: 'language',
-          errors: ['该渠道类型的此语言配置已存在'],
+          name: "language",
+          errors: ["该渠道类型的此语言配置已存在"],
         },
       ]);
       return;
@@ -61,7 +61,7 @@ export function AddContentModal({ open, onCancel, onFinish, existingConfigs = []
           language: undefined,
         }}
       >
-        <Form.Item label="渠道类型" name="channelType" rules={[{ required: true, message: '请选择渠道类型' }]}>
+        <Form.Item label="渠道类型" name="channelType" rules={[{ required: true, message: "请选择渠道类型" }]}>
           <Select placeholder="请选择渠道类型" showSearch optionFilterProp="children">
             {messageChannelUiList.map((item) => (
               <Select.Option key={item.key} value={item.key}>
@@ -71,11 +71,11 @@ export function AddContentModal({ open, onCancel, onFinish, existingConfigs = []
           </Select>
         </Form.Item>
 
-        <Form.Item label="语言" name="language" rules={[{ required: true, message: '请选择语言' }]}>
+        <Form.Item label="语言" name="language" rules={[{ required: true, message: "请选择语言" }]}>
           <LanguageSelector placeholder="请选择语言" />
         </Form.Item>
 
-        <Form.Item style={{ marginBottom: 0, textAlign: 'right' }}>
+        <Form.Item style={{ marginBottom: 0, textAlign: "right" }}>
           <Button onClick={handleCancel} style={{ marginRight: 8 }}>
             取消
           </Button>

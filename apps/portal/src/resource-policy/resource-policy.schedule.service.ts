@@ -21,8 +21,8 @@ export class ResourcePolicyScheduleService {
    */
   async syncResourcePolicyData() {
     const resourceTypes = Object.values(ResourcePolicyResourceType);
-    const syncPromises = resourceTypes.map(resourceType =>
-      this.syncResourcePolicies(resourceType)
+    const syncPromises = resourceTypes.map((resourceType) =>
+      this.syncResourcePolicies(resourceType),
     );
     await Promise.all(syncPromises);
   }
@@ -35,7 +35,10 @@ export class ResourcePolicyScheduleService {
     const cursor = this.resourcePolicyModel
       .find({
         resourceType,
-        $or: [{ resourceData: { $exists: false } }, { filters: { $exists: false } }],
+        $or: [
+          { resourceData: { $exists: false } },
+          { filters: { $exists: false } },
+        ],
       })
       .select("_id resource")
       .cursor({ batchSize: 1000 }); // 显式设置游标批次大小
@@ -87,18 +90,21 @@ export class ResourcePolicyScheduleService {
     resourceType: ResourcePolicyResourceType,
     policies: Array<{ _id: any; resource: string }>,
     updates: any[],
-    deleteIds: string[]
+    deleteIds: string[],
   ) {
     try {
       const handler = RESOURCE_HANDLERS[resourceType];
-      const resourceIds = policies.map(policy => policy.resource);
+      const resourceIds = policies.map((policy) => policy.resource);
 
       // 批量获取资源数据
       const response = await handler.listResource(resourceIds);
 
       // 检查响应状态
       if (response.response && response.response.status !== 200) {
-        console.error(`Failed to get ${resourceType} resources:`, response.response.status);
+        console.error(
+          `Failed to get ${resourceType} resources:`,
+          response.response.status,
+        );
         return;
       }
 
@@ -117,7 +123,9 @@ export class ResourcePolicyScheduleService {
         const resourceData = resourceMap.get(policy.resource);
 
         if (!resourceData) {
-          console.warn(`${resourceType} ${policy.resource} not found, marking for deletion`);
+          console.warn(
+            `${resourceType} ${policy.resource} not found, marking for deletion`,
+          );
           deleteIds.push(policy._id.toString());
           continue;
         }
@@ -162,13 +170,15 @@ export class ResourcePolicyScheduleService {
    * @param ids 待删除的策略ID数组
    */
   private async batchDeleteInvalidPolicies(ids: string[]): Promise<void> {
-    const deleteOperations = ids.map(id => ({
+    const deleteOperations = ids.map((id) => ({
       deleteOne: { filter: { _id: id } },
     }));
 
     if (deleteOperations.length > 0) {
       await this.resourcePolicyModel.bulkWrite(deleteOperations);
-      console.warn(`Deleted ${deleteOperations.length} invalid resource policies`);
+      console.warn(
+        `Deleted ${deleteOperations.length} invalid resource policies`,
+      );
     }
   }
 }

@@ -1,1 +1,1 @@
-export * from './batch-action.modal';
+export * from "./batch-action.modal";

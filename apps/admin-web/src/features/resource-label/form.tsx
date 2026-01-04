@@ -1,14 +1,14 @@
-import { Select } from 'antd';
-import { useEffect, useState } from 'react';
+import { Select } from "antd";
+import { useEffect, useState } from "react";
 
-import { listResourceLabel } from './service';
+import { listResourceLabel } from "./service";
 
 export function LabelSelect({ ...props }) {
   const [options, setOptions] = useState([]);
 
   useEffect(() => {
     const fetchResourceLabel = async () => {
-      const { result } = await listResourceLabel({ sort: '-createAt', limit: 1000 });
+      const { result } = await listResourceLabel({ sort: "-createAt", limit: 1000 });
       setOptions(result);
     };
     fetchResourceLabel();

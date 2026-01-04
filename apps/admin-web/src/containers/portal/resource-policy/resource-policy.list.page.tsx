@@ -1,13 +1,13 @@
-import React, { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ListResourcePolicyQuery, listResourcePolicys, ResourcePolicy } from 'src/features/resource-policy';
-import { useSearch } from 'src/hook/search';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ListResourcePolicyQuery, listResourcePolicys, ResourcePolicy } from "src/features/resource-policy";
+import { useSearch } from "src/hook/search";
 
-import { getResourcePolicyColumns } from './resource-policy.column';
-import { resourcePolicySearchItems } from './resource-policy.search';
+import { getResourcePolicyColumns } from "./resource-policy.column";
+import { resourcePolicySearchItems } from "./resource-policy.search";
 
 export type ListResourcePolicyRequest = ListResourcePolicyQuery;
 type SearchValues = ListResourcePolicyRequest & {
@@ -22,20 +22,20 @@ type SearchFormProps = {
   initialValues?: SearchValues;
 };
 
-const defaultQuery: SearchValues = { limit: 10, offset: 0, sort: 'displayOrder' };
+const defaultQuery: SearchValues = { limit: 10, offset: 0, sort: "displayOrder" };
 
 const toQuery = (values: SearchValues): ListResourcePolicyRequest => {
   const { scope, scopeLevel, ...rest } = values;
   // 将 scope 和 resource 转换为对应的类型
   if (scope || scopeLevel) {
-    rest.scopes = [`${scopeLevel || ''}:${scope || ''}`];
+    rest.scopes = [`${scopeLevel || ""}:${scope || ""}`];
   }
   return { ...defaultQuery, ...rest };
 };
 
 const ResourcePolicyListPage: React.FC = () => {
   const nav = useNavigate();
-  const [search, setSearch] = useSearch<SearchValues>({ sort: 'displayOrder' });
+  const [search, setSearch] = useSearch<SearchValues>({ sort: "displayOrder" });
   const [data, setData] = React.useState<ResourcePolicy[]>([]);
   const [total, setTotal] = React.useState<number>(0);
   const [loading, setLoading] = React.useState<boolean>(false);
@@ -54,7 +54,7 @@ const ResourcePolicyListPage: React.FC = () => {
   useEffect(() => {
     getResourcePolicys();
   }, [shouldFetch]);
-  const handleSearch: SearchFormProps['onSearch'] = (values: SearchValues) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values: SearchValues) => {
     setSearch({
       ...search,
       offset: 0,
@@ -64,7 +64,7 @@ const ResourcePolicyListPage: React.FC = () => {
   };
 
   const handleOpenEditor = () => {
-    nav('/portal/resource-policy/new');
+    nav("/portal/resource-policy/new");
   };
   return (
     <>
@@ -87,7 +87,7 @@ const ResourcePolicyListPage: React.FC = () => {
             ...rest,
             limit: _limit,
             offset: _offset,
-            sort: _sort as 'createAt' | '-createAt' | 'updateAt' | '-updateAt' | 'displayOrder' | '-displayOrder',
+            sort: _sort as "createAt" | "-createAt" | "updateAt" | "-updateAt" | "displayOrder" | "-displayOrder",
           });
         }}
         onRefresh={getResourcePolicys}

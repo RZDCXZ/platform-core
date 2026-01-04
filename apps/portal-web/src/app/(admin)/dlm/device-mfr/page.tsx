@@ -66,4 +66,3 @@ async function ManufacturerListPage(props: {
 }
 
 export default ManufacturerListPage;
-

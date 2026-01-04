@@ -1,12 +1,10 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
-import { DevicePlatform , UserDeviceBaseDoc } from "@repo/shared-module/user-device/entities/user-device.entity";
 import {
-  IsEnum,
-  IsMongoId,
-  IsNotEmpty,
-  IsString,
-} from "class-validator";
+  DevicePlatform,
+  UserDeviceBaseDoc,
+} from "@repo/shared-module/user-device/entities/user-device.entity";
+import { IsEnum, IsMongoId, IsNotEmpty, IsString } from "class-validator";
 import { Document } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 

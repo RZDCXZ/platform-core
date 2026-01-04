@@ -1,23 +1,23 @@
-import { Card, Menu, message, Spin } from 'antd';
-import React from 'react';
+import { Card, Menu, message, Spin } from "antd";
+import React from "react";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { ContentLanguage, useAboutUsContentList, WebsiteContentApiErrorMap } from 'src/features/website-content';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, passPalApiErrors, pms } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { ContentLanguage, useAboutUsContentList, WebsiteContentApiErrorMap } from "src/features/website-content";
+import { useApi } from "src/lib/react-api";
+import { ApiError, passPalApiErrors, pms } from "src/services";
 
-import { AboutUsImageItem } from './about-us/image-item';
-import { AboutUsContext } from './context';
-import { ContentContainer, PageContainer } from './style';
+import { AboutUsImageItem } from "./about-us/image-item";
+import { AboutUsContext } from "./context";
+import { ContentContainer, PageContainer } from "./style";
 
 enum AboutUsPageKey {
-  Image = 'image',
+  Image = "image",
 }
 
 const items = [
   {
     key: AboutUsPageKey.Image,
-    label: '配图',
+    label: "配图",
   },
 ];
 
@@ -26,7 +26,7 @@ export function AboutUsPage() {
   const [selectedlang, setSelectedlang] = React.useState<ContentLanguage>(ContentLanguage.ZH);
 
   const onSuccess = () => {
-    message.success('保存成功');
+    message.success("保存成功");
     list(request);
   };
   const onFailure = (err: ApiError) => {
@@ -46,7 +46,7 @@ export function AboutUsPage() {
   return (
     <PageContainer>
       <Menu
-        style={{ width: 160, marginRight: 24, padding: '24px 0' }}
+        style={{ width: 160, marginRight: 24, padding: "24px 0" }}
         defaultSelectedKeys={[AboutUsPageKey.Image]}
         mode="inline"
         items={items}

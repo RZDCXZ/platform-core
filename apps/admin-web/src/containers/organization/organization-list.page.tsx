@@ -1,7 +1,7 @@
-import { EventEmitter } from 'events';
+import { EventEmitter } from "events";
 
-import { EditOutlined, MinusCircleOutlined, PlusCircleOutlined, PlusOutlined } from '@ant-design/icons';
-import { ListUsersRequest, Namespace, User } from '@haivivi/auth-sdk-ts';
+import { EditOutlined, MinusCircleOutlined, PlusCircleOutlined, PlusOutlined } from "@ant-design/icons";
+import { ListUsersRequest, Namespace, User } from "@haivivi/auth-sdk-ts";
 import {
   Button,
   Checkbox,
@@ -16,26 +16,26 @@ import {
   Spin,
   Tree,
   Typography,
-} from 'antd';
-import { isArray, isEmpty } from 'lodash';
-import { useEffect, useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import styled from 'styled-components';
+} from "antd";
+import { isArray, isEmpty } from "lodash";
+import { useEffect, useMemo } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import styled from "styled-components";
 
-import { AdColumnsType, AdTable } from 'src/components/antd/ad-table';
-import { CORP_NS, ROOT_NS } from 'src/config';
-import { useUserList } from 'src/features/admin-user';
-import { listToTree, useNamespaceList } from 'src/features/namespace';
-import { getPhoneNumber } from 'src/features/phone/crud';
-import { RoleSelect } from 'src/features/role';
-import { useScopesList } from 'src/features/scope';
-import { useSearch } from 'src/hook/search';
-import { Omits } from 'src/lib/lang/ts-helpers';
-import { useApi } from 'src/lib/react-api';
-import { useSlice } from 'src/lib/react-slice';
-import { auth } from 'src/services';
+import { AdColumnsType, AdTable } from "src/components/antd/ad-table";
+import { CORP_NS, ROOT_NS } from "src/config";
+import { useUserList } from "src/features/admin-user";
+import { listToTree, useNamespaceList } from "src/features/namespace";
+import { getPhoneNumber } from "src/features/phone/crud";
+import { RoleSelect } from "src/features/role";
+import { useScopesList } from "src/features/scope";
+import { useSearch } from "src/hook/search";
+import { Omits } from "src/lib/lang/ts-helpers";
+import { useApi } from "src/lib/react-api";
+import { useSlice } from "src/lib/react-slice";
+import { auth } from "src/services";
 
-import NamespaceEditor from './organization.editor';
+import NamespaceEditor from "./organization.editor";
 
 export const eventBus = new EventEmitter();
 
@@ -48,7 +48,7 @@ type SearchFormProps = {
   onSearch?: (values: OrganizationSearchValue) => void;
 };
 export type EditNamespace = {
-  ns: Omits<Namespace, ['isScope', 'ns']>;
+  ns: Omits<Namespace, ["isScope", "ns"]>;
   isEdit: boolean;
   isScope?: boolean;
 };
@@ -109,7 +109,7 @@ const SearchForm: React.FC<SearchFormProps> = (props) => {
 
   return (
     <Flex>
-      <Form form={form} initialValues={initialValues} layout={'inline'}>
+      <Form form={form} initialValues={initialValues} layout={"inline"}>
         <Form.Item name="q">
           <Input placeholder="请输入昵称/手机号/邮箱" allowClear />
         </Form.Item>
@@ -121,7 +121,7 @@ const SearchForm: React.FC<SearchFormProps> = (props) => {
         type="primary"
         onClick={() => {
           const value = form.getFieldsValue();
-          if (value.q === '') {
+          if (value.q === "") {
             onSearch({
               ...initialValues,
               nickname_like: undefined,
@@ -176,7 +176,7 @@ const OrganizationListPage: React.FC = () => {
 
   const [namespaceDeleteState, deleteNamespace] = useApi(auth.deleteNamespace, {
     onSuccess: () => {
-      message.success('删除成功');
+      message.success("删除成功");
       handleRefreshNamespaces();
     },
     onFailure: (err) => {
@@ -203,14 +203,14 @@ const OrganizationListPage: React.FC = () => {
 
     // 确保该分组下没有用户
     if (total > 0) {
-      message.warning('请将该分组下用户移出后再次尝试删除');
+      message.warning("请将该分组下用户移出后再次尝试删除");
       return;
     }
 
     // 确保该分组下没有子分组
     const subNamespaces = namespaces.filter((item) => selectedNs === item.parent);
     if (subNamespaces.length > 0) {
-      message.warning('请将该分组下子分组移出后再次尝试删除');
+      message.warning("请将该分组下子分组移出后再次尝试删除");
       return;
     }
 
@@ -236,33 +236,33 @@ const OrganizationListPage: React.FC = () => {
 
   const columns: AdColumnsType<User> = [
     {
-      title: '用户ID',
-      dataIndex: 'id',
+      title: "用户ID",
+      dataIndex: "id",
       render: (value) => {
         return <Link to={`/organization/user/${value}/info`}>{value.slice(-6)}</Link>;
       },
     },
     {
-      title: '昵称',
-      dataIndex: 'nickname',
+      title: "昵称",
+      dataIndex: "nickname",
     },
     {
-      title: '手机号',
-      dataIndex: 'phone',
+      title: "手机号",
+      dataIndex: "phone",
       compute: (value, record) => getPhoneNumber({ dialingPrefix: record.dialingPrefix, phone: value }),
     },
     {
-      title: '邮箱',
-      dataIndex: 'email',
+      title: "邮箱",
+      dataIndex: "email",
     },
     {
-      title: '用户名',
-      dataIndex: 'username',
+      title: "用户名",
+      dataIndex: "username",
     },
     {
-      title: '角色',
-      dataIndex: 'roles',
-      compute: (val: string[]) => val.join(', '),
+      title: "角色",
+      dataIndex: "roles",
+      compute: (val: string[]) => val.join(", "),
     },
   ];
 
@@ -277,14 +277,14 @@ const OrganizationListPage: React.FC = () => {
                   <Col>
                     <Space>
                       <Typography.Link
-                        style={{ fontSize: 16, color: 'black' }}
+                        style={{ fontSize: 16, color: "black" }}
                         strong
                         onClick={() => handleSelectNs([currentScope.ns])}
                       >
                         {currentScope?.name}
                       </Typography.Link>
                       <EditOutlined
-                        style={{ color: 'rgba(21,170,250,1)' }}
+                        style={{ color: "rgba(21,170,250,1)" }}
                         onClick={(e) => {
                           e.stopPropagation();
                           dispatch.openNamespaceEditor({
@@ -306,15 +306,15 @@ const OrganizationListPage: React.FC = () => {
                         }}
                       />
                       <PlusOutlined
-                        style={{ color: 'rgba(21,170,250,1)' }}
+                        style={{ color: "rgba(21,170,250,1)" }}
                         onClick={() =>
                           dispatch.openNamespaceEditor({
                             isEdit: false,
                             ns: {
-                              id: '',
+                              id: "",
                               parent: isArray(search?.ns_scope) ? search.ns_scope[0] : search.ns_scope,
-                              name: '',
-                              key: '',
+                              name: "",
+                              key: "",
                             },
                           })
                         }
@@ -342,10 +342,10 @@ const OrganizationListPage: React.FC = () => {
                   defaultExpandAll
                   blockNode
                   titleRender={(nodeData) => (
-                    <div style={{ display: 'flex', alignItems: 'center' }}>
+                    <div style={{ display: "flex", alignItems: "center" }}>
                       <Typography.Text
                         ellipsis={{ tooltip: `${nodeData.title}` }}
-                        style={{ marginRight: 12, maxWidth: '100px' }}
+                        style={{ marginRight: 12, maxWidth: "100px" }}
                       >
                         {nodeData.title}
                       </Typography.Text>
@@ -379,7 +379,7 @@ const OrganizationListPage: React.FC = () => {
                             onClick={(e) => {
                               e.stopPropagation();
                               dispatch.openNamespaceEditor({
-                                ns: { id: '', parent: nodeData.key, name: '', key: '' },
+                                ns: { id: "", parent: nodeData.key, name: "", key: "" },
                                 isEdit: false,
                               });
                             }}
@@ -416,7 +416,7 @@ const OrganizationListPage: React.FC = () => {
           rowKey="id"
           loading={loading}
           showColumnsFilter={false}
-          scroll={{ x: 'max-content' }}
+          scroll={{ x: "max-content" }}
           dataSource={result}
           onAddNew={() => nav(`/organization/user/new?ns_scope=${search.ns_scope}`)}
           onChange={handleSearch}
@@ -434,7 +434,7 @@ const OrganizationListPage: React.FC = () => {
           onClose={async () => {
             dispatch.closeNamespaceEditor();
             const scopeList = await listScopes({ _limit: 1000 });
-            eventBus.emit('refreshScope', scopeList);
+            eventBus.emit("refreshScope", scopeList);
           }}
           onFinish={handleRefreshNamespaces}
         />

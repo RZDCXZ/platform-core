@@ -51,7 +51,9 @@ export class PodController {
     description: "The pod has been successfully created.",
     type: PalAppPod,
   })
-  @VirtualDevicePermissionCheck({ dataPath: ["owner", "me.virtualDevice", "me.inviter"] })
+  @VirtualDevicePermissionCheck({
+    dataPath: ["owner", "me.virtualDevice", "me.inviter"],
+  })
   @Post("pods")
   create(
     @Param("virtualDeviceId") virtualDeviceId: string,
@@ -68,7 +70,9 @@ export class PodController {
     description: "The pods have been successfully retrieved.",
     type: [PalAppPod],
   })
-  @VirtualDevicePermissionCheck({ dataPath: ["owner", "me.virtualDevice", "me.inviter"] })
+  @VirtualDevicePermissionCheck({
+    dataPath: ["owner", "me.virtualDevice", "me.inviter"],
+  })
   @Get("pods")
   async list(
     @Param("virtualDeviceId") virtualDeviceId: string,
@@ -91,7 +95,9 @@ export class PodController {
     description: "The pod has been successfully retrieved.",
     type: PalAppPod,
   })
-  @VirtualDevicePermissionCheck({ dataPath: ["owner", "me.virtualDevice", "me.inviter"] })
+  @VirtualDevicePermissionCheck({
+    dataPath: ["owner", "me.virtualDevice", "me.inviter"],
+  })
   @Get("pods/:searchCriteria")
   getDetail(
     @Param("virtualDeviceId") virtualDeviceId: string,
@@ -155,7 +161,9 @@ export class PodController {
     description: "The pod has been successfully updated.",
     type: PalAppPod,
   })
-  @VirtualDevicePermissionCheck({ dataPath: ["owner", "me.virtualDevice", "me.inviter"] })
+  @VirtualDevicePermissionCheck({
+    dataPath: ["owner", "me.virtualDevice", "me.inviter"],
+  })
   @Patch("pods/:searchCriteria")
   update(
     @Param("virtualDeviceId") virtualDeviceId: string,
@@ -197,7 +205,9 @@ export class PodController {
     description: "The new owner is already the current owner.",
   })
   @HttpCode(HttpStatus.OK)
-  @VirtualDevicePermissionCheck({ dataPath: ["owner", "me.virtualDevice", "me.inviter"] })
+  @VirtualDevicePermissionCheck({
+    dataPath: ["owner", "me.virtualDevice", "me.inviter"],
+  })
   @Post("pods/:searchCriteria/@setOwner")
   async setOwner(
     @Param("virtualDeviceId") virtualDeviceId: string,

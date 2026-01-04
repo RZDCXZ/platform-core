@@ -11,4 +11,3 @@ export interface AlbumWithExpandInfo extends Album {
   shelfToCharacters: ShelfItem[];
   canShelf: boolean;
 }
-

@@ -1,13 +1,13 @@
-import { Card, Descriptions, Spin } from 'antd';
-import { Link, useOutletContext } from 'react-router-dom';
-import styled from 'styled-components';
+import { Card, Descriptions, Spin } from "antd";
+import { Link, useOutletContext } from "react-router-dom";
+import styled from "styled-components";
 
-import { MediaAssetsDisplay } from 'src/components/uploader';
-import { UserProvider } from 'src/features/pal-user';
-import { getPhoneNumber } from 'src/features/phone';
-import { ymdhms } from 'src/lib/lang/time';
+import { MediaAssetsDisplay } from "src/components/uploader";
+import { UserProvider } from "src/features/pal-user";
+import { getPhoneNumber } from "src/features/phone";
+import { ymdhms } from "src/lib/lang/time";
 
-import { OutletContextData } from './type';
+import { OutletContextData } from "./type";
 
 const FigurineCardInfoPage: React.FC = () => {
   const { figurineCard } = useOutletContext<OutletContextData>();
@@ -19,10 +19,10 @@ const FigurineCardInfoPage: React.FC = () => {
           <Descriptions.Item label="小塑像 ID">
             {figurineCard.figurine ? (
               <Link to={`/pal/setting/characters/figurines/${figurineCard.figurine?.id}/info`}>
-                {figurineCard.figurine?.id ?? '--'}
+                {figurineCard.figurine?.id ?? "--"}
               </Link>
             ) : (
-              '--'
+              "--"
             )}
           </Descriptions.Item>
           <Descriptions.Item label="小塑像形象">
@@ -38,10 +38,10 @@ const FigurineCardInfoPage: React.FC = () => {
           <Descriptions.Item label="角色名称">
             {figurineCard?.figurine?.character ? (
               <Link to={`/pal/setting/characters/characters/${figurineCard?.figurine?.character?.id}/info`}>
-                {figurineCard?.figurine?.character?.name ?? '--'}
+                {figurineCard?.figurine?.character?.name ?? "--"}
               </Link>
             ) : (
-              '--'
+              "--"
             )}
           </Descriptions.Item>
           <Descriptions.Item label="角色头像">
@@ -51,7 +51,7 @@ const FigurineCardInfoPage: React.FC = () => {
             {figurineCard?.uftId ? (
               <Link to={`/pal/toys/user-figurine-tokens/${figurineCard.uftId}/info`}>{figurineCard.uftId}</Link>
             ) : (
-              '--'
+              "--"
             )}
           </Descriptions.Item>
           <Descriptions.Item label="兑换用户">
@@ -64,7 +64,7 @@ const FigurineCardInfoPage: React.FC = () => {
                         {getPhoneNumber({
                           dialingPrefix: result?.dialingPrefix,
                           phone: result?.phone,
-                          defaultValue: '',
+                          defaultValue: "",
                         }) ||
                           result?.email ||
                           result?.username ||
@@ -77,22 +77,22 @@ const FigurineCardInfoPage: React.FC = () => {
                 )}
               </UserProvider>
             ) : (
-              '--'
+              "--"
             )}
           </Descriptions.Item>
-          <Descriptions.Item label="兑换时间">{ymdhms(figurineCard?.useAt) || '--'}</Descriptions.Item>
+          <Descriptions.Item label="兑换时间">{ymdhms(figurineCard?.useAt) || "--"}</Descriptions.Item>
           <Descriptions.Item label="创建人">
             {figurineCard.createBy ? (
               <Link to={`/organization/user/${figurineCard.createBy}/info`}>{figurineCard.createBy}</Link>
             ) : (
-              '--'
+              "--"
             )}
           </Descriptions.Item>
           <Descriptions.Item label="更新人">
             {figurineCard.updateBy ? (
               <Link to={`/organization/user/${figurineCard.updateBy}/info`}>{figurineCard.updateBy}</Link>
             ) : (
-              '--'
+              "--"
             )}
           </Descriptions.Item>
         </Descriptions>

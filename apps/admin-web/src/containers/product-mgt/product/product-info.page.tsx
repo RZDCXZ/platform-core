@@ -1,15 +1,15 @@
-import { ProductOutlined } from '@ant-design/icons';
-import { Card, ColorPicker, Descriptions, message, Space, Spin, Tag } from 'antd';
-import { useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { ProductOutlined } from "@ant-design/icons";
+import { Card, ColorPicker, Descriptions, message, Space, Spin, Tag } from "antd";
+import { useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { InfoDescriptions } from 'src/components/info-descriptions';
-import { MediaAssetsDisplay } from 'src/components/uploader';
-import { toProductCapatibilityText, useProduct } from 'src/features/product';
-import { ymdhms } from 'src/lib/lang/time';
-import { pms } from 'src/services';
+import DetailLayout, { DeleteOperator, OperatorProps } from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { InfoDescriptions } from "src/components/info-descriptions";
+import { MediaAssetsDisplay } from "src/components/uploader";
+import { toProductCapatibilityText, useProduct } from "src/features/product";
+import { ymdhms } from "src/lib/lang/time";
+import { pms } from "src/services";
 
 const ProductInfoPage = () => {
   const { id } = useParams();
@@ -27,15 +27,15 @@ const ProductInfoPage = () => {
 
   const handleDelete = (id: string) => {
     pms.deleteProduct({ productId: id }).then(() => {
-      message.success('删除成功');
-      navigate('/product-mgt/products');
+      message.success("删除成功");
+      navigate("/product-mgt/products");
     });
   };
 
   const operators: OperatorProps[] = [
     {
       url: `/product-mgt/products/edit/${id}`,
-      label: '编辑',
+      label: "编辑",
       disabled: !Boolean(id),
     },
     {
@@ -46,7 +46,7 @@ const ProductInfoPage = () => {
   return (
     <PageBox>
       <DetailLayout
-        style={{ padding: '0 24px 24px 0' }}
+        style={{ padding: "0 24px 24px 0" }}
         icon={<ProductOutlined />}
         title={{
           content: product.name,
@@ -75,7 +75,7 @@ const ProductInfoPage = () => {
             )}
           </Descriptions.Item>
           <Descriptions.Item label="主题颜色">
-            {product?.themeCssColor ? <ColorPicker defaultValue={product.themeCssColor} showText disabled /> : '--'}
+            {product?.themeCssColor ? <ColorPicker defaultValue={product.themeCssColor} showText disabled /> : "--"}
           </Descriptions.Item>
           <Descriptions.Item label="功能列表">
             {product?.capatibilities && product.capatibilities.length > 0 ? (
@@ -85,11 +85,11 @@ const ProductInfoPage = () => {
                 ))}
               </Space>
             ) : (
-              '--'
+              "--"
             )}
           </Descriptions.Item>
           <Descriptions.Item label="保修天数">
-            {product?.guaranteeDays ? `${product.guaranteeDays} 天` : '--'}
+            {product?.guaranteeDays ? `${product.guaranteeDays} 天` : "--"}
           </Descriptions.Item>
           <Descriptions.Item label="聚焦图标">
             <MediaAssetsDisplay assets={product?.media?.focusIcon} />

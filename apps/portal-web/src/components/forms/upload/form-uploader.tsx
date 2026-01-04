@@ -5,7 +5,10 @@ import {
   type ControllerProps,
 } from "react-hook-form";
 
-import { ResourceUploader, type ResourceUploaderProps } from "@/components/reource-uploader";
+import {
+  ResourceUploader,
+  type ResourceUploaderProps,
+} from "@/components/reource-uploader";
 import {
   FormControl,
   FormDescription,
@@ -76,13 +79,16 @@ export function FormUploader<T extends FieldValues>({
   const [currentFiles, setCurrentFiles] = useState<UploadFileInfo[]>([]);
 
   // 根据成功文件生成表单值
-  const generateFormValue = useCallback((fileInfos: UploadFileInfo[]) => {
-    const successUrls = fileInfos
-      .filter(file => file.status === "success" && file.url)
-      .map(file => file.url!);
+  const generateFormValue = useCallback(
+    (fileInfos: UploadFileInfo[]) => {
+      const successUrls = fileInfos
+        .filter((file) => file.status === "success" && file.url)
+        .map((file) => file.url!);
 
-    return isMultiple ? successUrls : (successUrls[0] || "");
-  }, [isMultiple]);
+      return isMultiple ? successUrls : successUrls[0] || "";
+    },
+    [isMultiple],
+  );
 
   return (
     <FormField
@@ -116,12 +122,15 @@ export function FormUploader<T extends FieldValues>({
                   fileItemMedia: {
                     borderRadius: "xl",
                     borderStyle: "none",
-                  }
+                  },
                 },
-                ...rest.layout
+                ...rest.layout,
               }}
               context={{
-                initialFiles: convertFieldValueToInitialFiles(field.value, isMultiple),
+                initialFiles: convertFieldValueToInitialFiles(
+                  field.value,
+                  isMultiple,
+                ),
                 callbacks: {
                   onBatchSuccess: (fileInfos: UploadFileInfo[]) => {
                     setCurrentFiles(fileInfos);
@@ -131,7 +140,9 @@ export function FormUploader<T extends FieldValues>({
                   },
                   onRemove: (removedFileInfo: UploadFileInfo) => {
                     // 从当前文件列表中移除被删除的文件
-                    const updatedFiles = currentFiles.filter(file => file.id !== removedFileInfo.id);
+                    const updatedFiles = currentFiles.filter(
+                      (file) => file.id !== removedFileInfo.id,
+                    );
                     setCurrentFiles(updatedFiles);
                     const newValue = generateFormValue(updatedFiles);
                     field.onChange(newValue);

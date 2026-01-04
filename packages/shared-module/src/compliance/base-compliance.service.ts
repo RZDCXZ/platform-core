@@ -32,7 +32,7 @@ export abstract class BaseComplianceService<T> {
 
   constructor(
     protected readonly config: BaseComplianceServiceConfig,
-    protected readonly redisClient: RedisClientType
+    protected readonly redisClient: RedisClientType,
   ) {
     this.logger = new Logger(config.serviceName);
     this.enabled = config.enabled ?? false;
@@ -63,10 +63,12 @@ export abstract class BaseComplianceService<T> {
       windowConfig,
       (tasks, windowId) => this.enqueueTasks(tasks, windowId),
       this.redisClient!,
-      this.config.windowConfig.windowKey
+      this.config.windowConfig.windowKey,
     );
 
-    this.logger.debug(`${this.config.serviceName} window aggregator initialized`);
+    this.logger.debug(
+      `${this.config.serviceName} window aggregator initialized`,
+    );
   }
 
   /**
@@ -109,7 +111,8 @@ export abstract class BaseComplianceService<T> {
    * 获取自定义批处理存储函数（子类可重写）
    */
   protected getCustomBatchStoreFunction():
-    ((batchResult: BatchResult) => Promise<void>) | undefined {
+    | ((batchResult: BatchResult) => Promise<void>)
+    | undefined {
     return undefined;
   }
 
@@ -118,10 +121,12 @@ export abstract class BaseComplianceService<T> {
    */
   async triggerComplianceCheck(
     resourceId: string,
-    submittedFields: Record<string, any>
+    submittedFields: Record<string, any>,
   ): Promise<void> {
     if (!this.enabled) {
-      this.logger.debug(`Compliance check skipped for resource ${resourceId} (disabled by configuration)`);
+      this.logger.debug(
+        `Compliance check skipped for resource ${resourceId} (disabled by configuration)`,
+      );
       return;
     }
 
@@ -185,9 +190,11 @@ export abstract class BaseComplianceService<T> {
    */
   async processBatchTasks(
     tasks: ComplianceCheckTask[],
-    windowId: string
+    windowId: string,
   ): Promise<void> {
-    this.logger.debug(`Processing ${tasks.length} ${this.config.serviceName} compliance tasks (window: ${windowId})`);
+    this.logger.debug(
+      `Processing ${tasks.length} ${this.config.serviceName} compliance tasks (window: ${windowId})`,
+    );
 
     let successCount = 0;
     let errorCount = 0;
@@ -207,7 +214,7 @@ export abstract class BaseComplianceService<T> {
       } catch (error) {
         this.logger.error(
           `Failed to process task for resource ${task.resourceId}:`,
-          error
+          error,
         );
         errorCount++;
       }
@@ -218,18 +225,20 @@ export abstract class BaseComplianceService<T> {
       tasks.length,
       successCount,
       errorCount,
-      windowId
+      windowId,
     );
 
     // 存储批处理结果
     if (allResults.length > 0) {
-      this.logger.debug(`Storing batch results for window ${windowId}: ${allResults.length} results`);
+      this.logger.debug(
+        `Storing batch results for window ${windowId}: ${allResults.length} results`,
+      );
       await this.resultRecorder.storeBatchResults(
         allResults,
         tasks.length,
         successCount,
         errorCount,
-        windowId
+        windowId,
       );
     }
   }
@@ -238,7 +247,7 @@ export abstract class BaseComplianceService<T> {
    * 处理单个任务
    */
   protected async processTask(
-    task: ComplianceCheckTask
+    task: ComplianceCheckTask,
   ): Promise<ComplianceCheckResult | null> {
     try {
       // 获取资源最新数据（由子类实现）
@@ -251,14 +260,14 @@ export abstract class BaseComplianceService<T> {
           fieldResults: [],
           overallStatus: ComplianceStatus.ERROR,
           checkedAt: Date.now(),
-          error: "Resource not found"
+          error: "Resource not found",
         };
       }
 
       // 更新任务中字段的当前值
       const updatedFields = this.updateFieldsWithCurrentValues(
         task.fields,
-        resource
+        resource,
       );
 
       if (updatedFields.length === 0) {
@@ -267,7 +276,7 @@ export abstract class BaseComplianceService<T> {
           resourceId: task.resourceId,
           fieldResults: [],
           overallStatus: ComplianceStatus.PASS,
-          checkedAt: Date.now()
+          checkedAt: Date.now(),
         };
       }
 
@@ -276,37 +285,35 @@ export abstract class BaseComplianceService<T> {
 
       // 处理不合规字段
       const rejectedFields = fieldResults.filter(
-        result => result.status === ComplianceStatus.REJECT
+        (result) => result.status === ComplianceStatus.REJECT,
       );
       if (rejectedFields.length > 0) {
         await this.replaceRejectedFieldsWithDefaults(
           task.resourceId,
-          rejectedFields
+          rejectedFields,
         );
       }
 
       // 计算总体状态
-      const overallStatus = ComplianceUtils.calculateOverallStatus(
-        fieldResults
-      );
+      const overallStatus =
+        ComplianceUtils.calculateOverallStatus(fieldResults);
 
       // 创建结果对象
       const result: ComplianceCheckResult = {
         resourceId: task.resourceId,
         fieldResults,
         overallStatus,
-        checkedAt: Date.now()
+        checkedAt: Date.now(),
       };
 
       // 记录成功结果
       await this.resultRecorder.recordSuccessResult(
         task.resourceId,
         fieldResults,
-        overallStatus
+        overallStatus,
       );
 
       return result;
-
     } catch (error) {
       // 处理检查过程中的异常
       await this.resultRecorder.recordErrorResult(task, error);
@@ -316,7 +323,7 @@ export abstract class BaseComplianceService<T> {
         fieldResults: [],
         overallStatus: ComplianceStatus.ERROR,
         checkedAt: Date.now(),
-        error: error instanceof Error ? error.message : String(error)
+        error: error instanceof Error ? error.message : String(error),
       };
     }
   }
@@ -326,7 +333,7 @@ export abstract class BaseComplianceService<T> {
    */
   protected updateFieldsWithCurrentValues(
     taskFields: string[],
-    resource: T
+    resource: T,
   ): ContentFieldWithValue[] {
     const updatedFields: ContentFieldWithValue[] = [];
 
@@ -342,7 +349,7 @@ export abstract class BaseComplianceService<T> {
         });
       } else {
         this.logger.debug(
-          `Field ${fieldName} for resource ${(resource as any).id} is now empty or null, skipping check`
+          `Field ${fieldName} for resource ${(resource as any).id} is now empty or null, skipping check`,
         );
       }
     }
@@ -355,23 +362,23 @@ export abstract class BaseComplianceService<T> {
    */
   protected async replaceRejectedFieldsWithDefaults(
     resourceId: string,
-    rejectedFields: FieldCheckResult[]
+    rejectedFields: FieldCheckResult[],
   ): Promise<void> {
     const updateData: any = {};
 
     for (const rejectedField of rejectedFields) {
       const defaultContent = this.getFieldDefaultContent(
-        rejectedField.fieldName
+        rejectedField.fieldName,
       );
       if (defaultContent) {
         this.setNestedFieldValue(
           updateData,
           rejectedField.fieldName,
-          defaultContent
+          defaultContent,
         );
 
         this.logger.warn(
-          `Replaced rejected field '${rejectedField.fieldName}' with default content for resource ${resourceId}`
+          `Replaced rejected field '${rejectedField.fieldName}' with default content for resource ${resourceId}`,
         );
       }
     }
@@ -380,12 +387,12 @@ export abstract class BaseComplianceService<T> {
       try {
         await this.updateResource(resourceId, updateData);
         this.logger.debug(
-          `Updated ${Object.keys(updateData).length} rejected fields with defaults for resource ${resourceId}`
+          `Updated ${Object.keys(updateData).length} rejected fields with defaults for resource ${resourceId}`,
         );
       } catch (error) {
         this.logger.error(
           `Failed to update rejected fields for resource ${resourceId}:`,
-          error
+          error,
         );
       }
     }
@@ -423,7 +430,7 @@ export abstract class BaseComplianceService<T> {
    */
   protected abstract enqueueTasks(
     tasks: ComplianceCheckTask[],
-    windowId: string
+    windowId: string,
   ): Promise<void>;
 
   /**
@@ -436,6 +443,6 @@ export abstract class BaseComplianceService<T> {
    */
   protected abstract updateResource(
     resourceId: string,
-    updateData: any
+    updateData: any,
   ): Promise<void>;
 }

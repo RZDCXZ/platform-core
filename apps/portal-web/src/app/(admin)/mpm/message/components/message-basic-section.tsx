@@ -48,10 +48,11 @@ export function MessageBasicSection<
 
   const { resetField, setValue } = useFormContext<TFieldValues>();
 
-  const [digitalContentInfos, setDigitalContentInfos] = useState<DigitalContentInfo[]>(
-    initialDigitalContentInfos || [],
-  );
-  const [showCreateDigitalContentDialog, setShowCreateDigitalContentDialog] = useState(false);
+  const [digitalContentInfos, setDigitalContentInfos] = useState<
+    DigitalContentInfo[]
+  >(initialDigitalContentInfos || []);
+  const [showCreateDigitalContentDialog, setShowCreateDigitalContentDialog] =
+    useState(false);
 
   // 更新表单字段
   const updateFormDigitalContents = useCallback(
@@ -60,10 +61,14 @@ export function MessageBasicSection<
         type: info.type,
         resource: info.resource,
       }));
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- set value
-      setValue("digitalContents" as Path<TFieldValues>, digitalContents as any, {
-        shouldValidate: false,
-      });
+      setValue(
+        "digitalContents" as Path<TFieldValues>,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- set value
+        digitalContents as any,
+        {
+          shouldValidate: false,
+        },
+      );
     },
     [setValue],
   );
@@ -229,9 +234,7 @@ export function MessageBasicSection<
           onClick={() => setShowCreateDigitalContentDialog(true)}
         >
           <Plus className="size-4" />
-          <span className="text-foreground text-xs font-medium">
-            数字内容
-          </span>
+          <span className="text-foreground text-xs font-medium">数字内容</span>
         </Button>
       </div>
       <CreateDigitalContentDialog

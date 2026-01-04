@@ -1,4 +1,4 @@
-import { Input, Space } from 'antd';
+import { Input, Space } from "antd";
 
 export interface PhoneNumber {
   dialingPrefix?: string;
@@ -14,11 +14,11 @@ export type PhoneNumberInputProps = {
 export function PhoneNumberInput(prop: PhoneNumberInputProps) {
   const { value, onChange: handleChange, placeholder } = prop;
   return (
-    <Space.Compact style={{ width: '100%' }}>
+    <Space.Compact style={{ width: "100%" }}>
       <Input
         placeholder={placeholder[0]}
         autoComplete="off"
-        style={{ width: '25%' }}
+        style={{ width: "25%" }}
         value={value.dialingPrefix}
         onChange={(v) => {
           let changed = { ...value, dialingPrefix: v.currentTarget.value };

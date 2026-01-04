@@ -29,17 +29,19 @@ import { Pod } from "./entities/pod.entity";
 @Injectable()
 export class PodComplianceService
   extends BaseComplianceService<Pod>
-  implements OnModuleDestroy {
-
+  implements OnModuleDestroy
+{
   /**
    * Pod需要合规检查的字段配置
    */
-  private static readonly COMPLIANCE_FIELD_CONFIGS:
-    Record<string, FieldConfig> = {
-    "title": {
+  private static readonly COMPLIANCE_FIELD_CONFIGS: Record<
+    string,
+    FieldConfig
+  > = {
+    title: {
       contentType: ContentType.TEXT,
       defaultContent: "内容违规",
-      bizType: "PODS_NAME"
+      bizType: "PODS_NAME",
     },
   };
 
@@ -48,9 +50,8 @@ export class PodComplianceService
     private readonly complianceQueue: Queue,
     @InjectModel(Pod.name)
     private readonly podModel: Model<Pod>,
-    @Inject("REDIS_CLIENT") redisClient: RedisClientType
+    @Inject("REDIS_CLIENT") redisClient: RedisClientType,
   ) {
-
     // 创建服务配置（无论是否启用都需要创建，以满足父类构造函数要求）
     const config: BaseComplianceServiceConfig = {
       enabled: settings.compliance?.enabled ?? false,
@@ -61,7 +62,7 @@ export class PodComplianceService
         maxTasks: settings.compliance?.window?.pod?.maxResources ?? 100,
         maxWindowTime: settings.compliance?.window?.pod?.maxWindowTime ?? 60000,
         redisKeyPrefix: "compliance:pod",
-        windowKey: "pod"
+        windowKey: "pod",
       },
       // 传递结果记录器配置，包含 MinIO 配置
       // resultRecorderConfig: {
@@ -84,7 +85,7 @@ export class PodComplianceService
         accessKeyId: settings.compliance?.volc?.accessKeyId || "",
         accessSecretKey: settings.compliance?.volc?.secretKey || "",
         useMock: settings.compliance.mock || false,
-      }
+      },
     };
 
     // 必须先调用 super() 构造函数
@@ -102,11 +103,11 @@ export class PodComplianceService
    */
   protected async enqueueTasks(
     tasks: ComplianceCheckTask[],
-    windowId: string
+    windowId: string,
   ): Promise<void> {
     const data: BatchComplianceCheckData = {
       windowId,
-      tasks
+      tasks,
     };
 
     const job = await this.complianceQueue.add(
@@ -115,20 +116,18 @@ export class PodComplianceService
       {
         priority: 10,
         delay: 0,
-      }
+      },
     );
 
     this.logger.log(
-      `Enqueued pod compliance job ${job.id} with ${tasks.length} tasks (window: ${windowId})`
+      `Enqueued pod compliance job ${job.id} with ${tasks.length} tasks (window: ${windowId})`,
     );
   }
 
   /**
    * 根据ID获取Pod
    */
-  protected async getResourceById(
-    resourceId: string
-  ): Promise<Pod | null> {
+  protected async getResourceById(resourceId: string): Promise<Pod | null> {
     return await this.podModel.findById(resourceId).exec();
   }
 
@@ -137,7 +136,7 @@ export class PodComplianceService
    */
   protected async updateResource(
     resourceId: string,
-    updateData: any
+    updateData: any,
   ): Promise<void> {
     // 将嵌套对象转换为点号表示法，避免覆盖嵌套对象的其他字段
     const flatUpdateData = flattenObject(updateData);
@@ -152,7 +151,8 @@ export class PodComplianceService
    * 提供自定义批处理存储函数（如果需要的话）
    */
   protected getCustomBatchStoreFunction():
-    ((batchResult: any) => Promise<void>) | undefined {
+    | ((batchResult: any) => Promise<void>)
+    | undefined {
     // 如果需要自定义批处理存储逻辑，可以在这里返回函数
     // return this.customBatchStoreFunction.bind(this);
     return undefined;
@@ -171,7 +171,7 @@ export class PodComplianceService
     // );
 
     this.logger.debug(
-      `Custom storing batch result ${batchResult.batchId} with ${batchResult.totalTasks} tasks at ${batchResult.completedAt}`
+      `Custom storing batch result ${batchResult.batchId} with ${batchResult.totalTasks} tasks at ${batchResult.completedAt}`,
     );
   }
 }

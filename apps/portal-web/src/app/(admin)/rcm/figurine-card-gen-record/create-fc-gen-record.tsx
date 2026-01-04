@@ -6,10 +6,7 @@ import { FormNumberInput } from "@/components/forms/number-input";
 import { FormFigurineSelect } from "@/features/figurine";
 
 import { createFcGenRecordAction } from "./action";
-import {
-  CreateFcGenRecordSchemaType,
-  createFcGenRecordSchema,
-} from "./schema";
+import { CreateFcGenRecordSchemaType, createFcGenRecordSchema } from "./schema";
 
 interface CreateFcGenRecordProps {
   onClose: () => void;

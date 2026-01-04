@@ -25,7 +25,11 @@ function FigurineCardSearch() {
             await handleHistoricalSearchFigurineCard(figurineCardCode);
           } catch (error) {
             setIsError(true);
-            setErrorMessage(error instanceof Error ? error.message : "小塑像兑换卡code格式错误");
+            setErrorMessage(
+              error instanceof Error
+                ? error.message
+                : "小塑像兑换卡code格式错误",
+            );
           }
         }}
       >
@@ -44,7 +48,11 @@ function FigurineCardSearch() {
             value={figurineCardCode}
             prefix={<Search size={16} className="text-foreground" />}
           />
-          <Button className="rounded-lg text-xs" disabled={!figurineCardCode} type="submit">
+          <Button
+            className="rounded-lg text-xs"
+            disabled={!figurineCardCode}
+            type="submit"
+          >
             <Search size={16} />
             检索
           </Button>

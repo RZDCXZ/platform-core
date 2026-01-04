@@ -1,21 +1,21 @@
-import { ListMiitLicensesRequest } from '@haivivi/pms-sdk-ts';
+import { ListMiitLicensesRequest } from "@haivivi/pms-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { pms } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { pms } from "src/services";
 
 /**
  * Api Error
  */
 export const miitLicenseApiErrorMap: { [key: string]: { [key: string]: string } } = {
   MIIT_LICENSE_NOT_FOUND: {
-    searchCriteria: 'MIIT许可证不存在，请重新输入',
+    searchCriteria: "MIIT许可证不存在，请重新输入",
   },
   CASTERROR: {
-    _id: '请输入正确的MIIT许可证ID',
+    _id: "请输入正确的MIIT许可证ID",
   },
   DUPLICATE: {
-    imei: 'IMEI已存在',
-    licenseNumber: '入网许可号已存在',
+    imei: "IMEI已存在",
+    licenseNumber: "入网许可号已存在",
   },
 };
 

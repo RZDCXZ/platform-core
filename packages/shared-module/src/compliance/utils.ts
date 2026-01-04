@@ -8,7 +8,7 @@ export class ComplianceUtils {
    * 计算总体状态
    */
   static calculateOverallStatus(
-    fieldResults: FieldCheckResult[]
+    fieldResults: FieldCheckResult[],
   ): ComplianceStatus {
     if (fieldResults.length === 0) {
       return ComplianceStatus.PASS;
@@ -16,23 +16,21 @@ export class ComplianceUtils {
 
     // 如果有任何字段被拒绝，则整体拒绝
     if (
-      fieldResults.some(
-        result => result.status === ComplianceStatus.REJECT
-      )
+      fieldResults.some((result) => result.status === ComplianceStatus.REJECT)
     ) {
       return ComplianceStatus.REJECT;
     }
 
     // 如果有任何字段出错，则整体错误
-    if (fieldResults.some(result => result.status === ComplianceStatus.ERROR)) {
+    if (
+      fieldResults.some((result) => result.status === ComplianceStatus.ERROR)
+    ) {
       return ComplianceStatus.ERROR;
     }
 
     // 如果有任何字段待处理，则整体待处理
     if (
-      fieldResults.some(
-        result => result.status === ComplianceStatus.PENDING
-      )
+      fieldResults.some((result) => result.status === ComplianceStatus.PENDING)
     ) {
       return ComplianceStatus.PENDING;
     }
@@ -52,10 +50,12 @@ export class ComplianceUtils {
    * 判断字段值是否需要进行合规检查
    */
   static shouldCheckField(value: any): boolean {
-    return value !== undefined &&
-           value !== null &&
-           value !== "" &&
-           String(value).trim().length > 0;
+    return (
+      value !== undefined &&
+      value !== null &&
+      value !== "" &&
+      String(value).trim().length > 0
+    );
   }
 
   /**
@@ -63,7 +63,7 @@ export class ComplianceUtils {
    */
   static createErrorFieldResult(
     fieldName: string,
-    error: any
+    error: any,
   ): FieldCheckResult {
     return {
       fieldName,

@@ -12,9 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import {
-  SheetFooter,
-} from "@/components/ui/sheet";
+import { SheetFooter } from "@/components/ui/sheet";
 
 import {
   BatchExecutorStatus,
@@ -170,7 +168,10 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
       title={title}
       contentClassName="pb-0 flex flex-col"
     >
-      <Spin spinning={loading || processing} className="flex flex-1 flex-col text-sm overflow-hidden">
+      <Spin
+        spinning={loading || processing}
+        className="flex flex-1 flex-col overflow-hidden text-sm"
+      >
         <div className="mt-5 px-4">
           <ControlledInput
             onChange={handleChange}
@@ -213,7 +214,7 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
 
         <div className="relative mb-5 flex-1 overflow-y-auto px-4 pt-6">
           {items.length === 0 ? (
-            <div className="flex h-full items-center justify-center text-muted-foreground">
+            <div className="text-muted-foreground flex h-full items-center justify-center">
               暂无数据
             </div>
           ) : multiple ? (
@@ -249,7 +250,10 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
                     }}
                     id={`batch-checkbox-${item.value}`}
                   />
-                  <Label htmlFor={`batch-checkbox-${item.value}`} className="flex-1 min-w-0">
+                  <Label
+                    htmlFor={`batch-checkbox-${item.value}`}
+                    className="min-w-0 flex-1"
+                  >
                     {typeof item.label === "string" ? (
                       <TextTruncate text={item.label} lines={1} />
                     ) : (
@@ -310,7 +314,7 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
             </RadioGroup>
           )}
         </div>
-        <SheetFooter className="flex-shrink-0 border-border border-t px-5 py-3">
+        <SheetFooter className="border-border flex-shrink-0 border-t px-5 py-3">
           <div className="flex justify-end gap-2">
             {!readOnly && (
               <Button
@@ -320,7 +324,11 @@ export function BatchCheckbox<T extends BatchCheckboxItem, R>({
                   }
                 }}
                 className="rounded"
-                disabled={processing || items.length === 0 || checkedOptions.length === 0}
+                disabled={
+                  processing ||
+                  items.length === 0 ||
+                  checkedOptions.length === 0
+                }
                 type="button"
               >
                 {processing ? (

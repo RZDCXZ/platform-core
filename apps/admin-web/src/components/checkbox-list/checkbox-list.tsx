@@ -1,9 +1,9 @@
-import { CloseOutlined } from '@ant-design/icons';
-import { Badge, Button, Checkbox, Drawer, Flex, Space } from 'antd';
-import { CheckboxProps } from 'antd/lib';
-import { AxiosRequestConfig } from 'axios';
-import { isArray, map } from 'lodash';
-import React, { useState } from 'react';
+import { CloseOutlined } from "@ant-design/icons";
+import { Badge, Button, Checkbox, Drawer, Flex, Space } from "antd";
+import { CheckboxProps } from "antd/lib";
+import { AxiosRequestConfig } from "axios";
+import { isArray, map } from "lodash";
+import React, { useState } from "react";
 
 // 定义泛型请求参数和响应类型
 interface Response<T> {
@@ -31,8 +31,8 @@ export const CheckboxList = <RequestType,>({
   optionsFetcher,
   fetchParams,
   config,
-  labelProp = 'text',
-  valueProp = 'value',
+  labelProp = "text",
+  valueProp = "value",
 }: CheckboxListProps<RequestType>) => {
   // 如果 value 是字符串，则转换成数组
   const normalizedValue = isArray(value) ? value : [value];
@@ -59,7 +59,7 @@ export const CheckboxList = <RequestType,>({
     setOpen(false);
   };
 
-  const onCheckAllChange: CheckboxProps['onChange'] = (e) => {
+  const onCheckAllChange: CheckboxProps["onChange"] = (e) => {
     setCheckedOptions(e.target.checked ? map(options, valueProp) : []);
   };
 
@@ -82,12 +82,12 @@ export const CheckboxList = <RequestType,>({
         justify="space-between"
         align="center"
         style={{
-          height: '32px',
-          padding: '6px 16px',
-          backgroundColor: normalizedValue.length > 0 ? '#E3F5FF' : '#EBEBEB',
-          borderRadius: '16px',
-          fontSize: '14px',
-          cursor: 'pointer',
+          height: "32px",
+          padding: "6px 16px",
+          backgroundColor: normalizedValue.length > 0 ? "#E3F5FF" : "#EBEBEB",
+          borderRadius: "16px",
+          fontSize: "14px",
+          cursor: "pointer",
         }}
       >
         <Flex onClick={showDrawer} gap={7} wrap="nowrap" justify="space-between" align="center">
@@ -131,15 +131,15 @@ export const CheckboxList = <RequestType,>({
         }
         destroyOnClose
       >
-        <Checkbox.Group style={{ width: '100%' }} value={checkedOptions} onChange={setCheckedOptions}>
+        <Checkbox.Group style={{ width: "100%" }} value={checkedOptions} onChange={setCheckedOptions}>
           {options?.map((item) => (
             <div
               key={item[valueProp]}
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                width: '100%',
-                marginBottom: '8px',
+                display: "flex",
+                alignItems: "center",
+                width: "100%",
+                marginBottom: "8px",
               }}
             >
               <Checkbox value={item[valueProp]}>{item[labelProp]}</Checkbox>

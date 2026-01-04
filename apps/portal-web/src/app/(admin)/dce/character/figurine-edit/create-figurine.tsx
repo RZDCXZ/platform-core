@@ -37,11 +37,12 @@ export function CreateFigurineModal({
       }
 
       const response = await callActionWithIntercept(
-        () => createFigurineAction({
-          ...data,
-          characterId: character.id,
-        }),
-        { toast }
+        () =>
+          createFigurineAction({
+            ...data,
+            characterId: character.id,
+          }),
+        { toast },
       );
 
       if (!response) return;

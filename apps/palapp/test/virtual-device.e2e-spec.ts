@@ -26,7 +26,7 @@ import {
   createVoice,
   deleteAccessPolicy,
   getVirtualDevice as getVirtualDeviceFromPal,
-  ResourceType
+  ResourceType,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
@@ -56,37 +56,48 @@ interface HttpClient {
 }
 
 // 测试辅助函数
-const createHttpRequest = (app: INestApplication, token: string): HttpClient => {
+const createHttpRequest = (
+  app: INestApplication,
+  token: string,
+): HttpClient => {
   return {
-    get: (path: string) => request(app.getHttpServer())
-      .get(path)
-      .set("Authorization", `Bearer ${token}`)
-      .set("Content-Type", "application/json")
-      .set("Accept",  "application/json"),
+    get: (path: string) =>
+      request(app.getHttpServer())
+        .get(path)
+        .set("Authorization", `Bearer ${token}`)
+        .set("Content-Type", "application/json")
+        .set("Accept", "application/json"),
 
-    post: (path: string, data?: any) => request(app.getHttpServer())
-      .post(path)
-      .send(data)
-      .set("Authorization", `Bearer ${token}`)
-      .set("Content-Type", "application/json")
-      .set("Accept",  "application/json"),
+    post: (path: string, data?: any) =>
+      request(app.getHttpServer())
+        .post(path)
+        .send(data)
+        .set("Authorization", `Bearer ${token}`)
+        .set("Content-Type", "application/json")
+        .set("Accept", "application/json"),
 
-    patch: (path: string, data?: any) => request(app.getHttpServer())
-      .patch(path)
-      .send(data)
-      .set("Authorization", `Bearer ${token}`)
-      .set("Content-Type", "application/json")
-      .set("Accept",  "application/json"),
+    patch: (path: string, data?: any) =>
+      request(app.getHttpServer())
+        .patch(path)
+        .send(data)
+        .set("Authorization", `Bearer ${token}`)
+        .set("Content-Type", "application/json")
+        .set("Accept", "application/json"),
 
-    delete: (path: string) => request(app.getHttpServer())
-      .delete(path)
-      .set("Authorization", `Bearer ${token}`)
-      .set("Content-Type", "application/json")
-      .set("Accept",  "application/json")
+    delete: (path: string) =>
+      request(app.getHttpServer())
+        .delete(path)
+        .set("Authorization", `Bearer ${token}`)
+        .set("Content-Type", "application/json")
+        .set("Accept", "application/json"),
   };
 };
 
-const createAccessPolicyHelper = async (scopeId: string, resourceType: ResourceType, resourceId: string) => {
+const createAccessPolicyHelper = async (
+  scopeId: string,
+  resourceType: ResourceType,
+  resourceId: string,
+) => {
   return createAccessPolicy({
     body: {
       scopeLevel: "CHARACTER",
@@ -94,7 +105,7 @@ const createAccessPolicyHelper = async (scopeId: string, resourceType: ResourceT
       resourceType,
       resource: resourceId,
       displayOrder: 1,
-    }
+    },
   });
 };
 
@@ -109,12 +120,7 @@ describe("虚拟设备 E2E 测试", () => {
 
   beforeAll(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [
-        AuthModule,
-        AuthClientModule,
-        VirtualDeviceModule,
-        PodModule,
-      ],
+      imports: [AuthModule, AuthClientModule, VirtualDeviceModule, PodModule],
       providers: [
         {
           provide: APP_GUARD,
@@ -131,7 +137,8 @@ describe("虚拟设备 E2E 测试", () => {
       }),
     );
 
-    const authClientService = moduleFixture.get<AuthClientService>(AuthClientService);
+    const authClientService =
+      moduleFixture.get<AuthClientService>(AuthClientService);
     await authClientService.refreshToken();
     await app.init();
   });
@@ -187,9 +194,7 @@ describe("虚拟设备 E2E 测试", () => {
       expect(virtualDevice.digitalId).toBeDefined();
 
       // 获取虚拟设备列表
-      const listResp = await httpClient
-        .get("/virtual-devices")
-        .expect(200);
+      const listResp = await httpClient.get("/virtual-devices").expect(200);
 
       const deviceList = listResp.body;
       expect(deviceList).toBeDefined();
@@ -236,7 +241,7 @@ describe("虚拟设备 E2E 测试", () => {
       // 其他用户不应该能够更新（使用正确的名称字段）
       await otherHttpClient
         .patch(`/virtual-devices/${virtualDevice.id}`, {
-          name: faker.person.firstName()
+          name: faker.person.firstName(),
         })
         .expect(403);
 
@@ -265,25 +270,37 @@ describe("虚拟设备 E2E 测试", () => {
 
     // 字段权限测试的辅助函数
     const getVirtualDevice = async (virtualDeviceId: string) => {
-      const response = await httpClient.get(`/virtual-devices/${virtualDeviceId}`).expect(200);
+      const response = await httpClient
+        .get(`/virtual-devices/${virtualDeviceId}`)
+        .expect(200);
       return response.body;
     };
 
-    const changeChatMode = async (virtualDeviceId: string, chatMode: string, id: string) => {
+    const changeChatMode = async (
+      virtualDeviceId: string,
+      chatMode: string,
+      id: string,
+    ) => {
       const response = await httpClient
-        .post(`/virtual-devices/${virtualDeviceId}/@changeChatMode`, { chatMode, id })
+        .post(`/virtual-devices/${virtualDeviceId}/@changeChatMode`, {
+          chatMode,
+          id,
+        })
         .expect(200);
       return response.body;
     };
 
     const createTestResources = async () => {
-      const [chatTopicResp, voiceResp, podcastResp, albumResp, characterResp] = await Promise.all([
-        createChatTopic({ body: { title: "Test Topic" } }),
-        createVoice({ body: { name: "Test Voice" } }),
-        createPodcast({ body: { title: "Test Podcast" } }),
-        createAlbum({ body: { title: "Test Album" } }),
-        createCharacter({ body: { name: "Test Character", type: CharacterType.IP } })
-      ]);
+      const [chatTopicResp, voiceResp, podcastResp, albumResp, characterResp] =
+        await Promise.all([
+          createChatTopic({ body: { title: "Test Topic" } }),
+          createVoice({ body: { name: "Test Voice" } }),
+          createPodcast({ body: { title: "Test Podcast" } }),
+          createAlbum({ body: { title: "Test Album" } }),
+          createCharacter({
+            body: { name: "Test Character", type: CharacterType.IP },
+          }),
+        ]);
 
       const resources = {
         chatTopic: chatTopicResp.data,
@@ -354,7 +371,9 @@ describe("虚拟设备 E2E 测试", () => {
       expect(virtualDevice.characterId).toBe(character.id);
 
       // 通过 PAL SDK 验证数据库层面字段真实存在
-      const vdFromPal = await getVirtualDeviceFromPal({ path: { searchCriteria: virtualDevice.id } });
+      const vdFromPal = await getVirtualDeviceFromPal({
+        path: { searchCriteria: virtualDevice.id },
+      });
       expect(vdFromPal.data.voiceId).toBe(voice.id);
       expect(vdFromPal.data.characterId).toBe(character.id);
 
@@ -368,7 +387,11 @@ describe("虚拟设备 E2E 测试", () => {
       const { virtualDevice, voice, character } = testResources;
 
       // 使用辅助函数创建声音访问策略
-      const voiceAcp = await createAccessPolicyHelper(character.id, "VOICE", voice.id);
+      const voiceAcp = await createAccessPolicyHelper(
+        character.id,
+        "VOICE",
+        voice.id,
+      );
 
       // 验证字段现在可见
       const vdWithVoice = await getVirtualDevice(virtualDevice.id);
@@ -385,15 +408,25 @@ describe("虚拟设备 E2E 测试", () => {
       const { virtualDevice, chatTopic, character } = testResources;
 
       // 使用辅助函数创建聊天主题访问策略
-      const chatTopicAcp = await createAccessPolicyHelper(character.id, "CHAT_TOPIC", chatTopic.id);
+      const chatTopicAcp = await createAccessPolicyHelper(
+        character.id,
+        "CHAT_TOPIC",
+        chatTopic.id,
+      );
 
       // 切换聊天模式并验证字段可见性
-      const vdChanged = await changeChatMode(virtualDevice.id, "CHAT_TOPIC", chatTopic.id);
+      const vdChanged = await changeChatMode(
+        virtualDevice.id,
+        "CHAT_TOPIC",
+        chatTopic.id,
+      );
       expect(vdChanged.chatTopicId).toBe(chatTopic.id);
       expect(vdChanged.voiceId).toBeUndefined();
 
       // 删除访问策略并验证字段隐藏
-      await deleteAccessPolicy({ path: { accessPolicyId: chatTopicAcp.data.id } });
+      await deleteAccessPolicy({
+        path: { accessPolicyId: chatTopicAcp.data.id },
+      });
       const vdWithoutChatTopic = await getVirtualDevice(virtualDevice.id);
       expect(vdWithoutChatTopic.chatTopicId).toBeUndefined();
     });
@@ -402,17 +435,27 @@ describe("虚拟设备 E2E 测试", () => {
       const { virtualDevice, podcast, character } = testResources;
 
       // 使用辅助函数创建播客访问策略
-      const podcastAcp = await createAccessPolicyHelper(character.id, "PODCAST", podcast.id);
+      const podcastAcp = await createAccessPolicyHelper(
+        character.id,
+        "PODCAST",
+        podcast.id,
+      );
 
       // 切换到播客模式并验证字段可见性
-      const vdChanged = await changeChatMode(virtualDevice.id, "PODCAST", podcast.id);
+      const vdChanged = await changeChatMode(
+        virtualDevice.id,
+        "PODCAST",
+        podcast.id,
+      );
       expect(vdChanged.podcastId).toBe(podcast.id);
       expect(vdChanged.voiceId).toBeUndefined();
       // 模式切换后，chatTopicId 变为 null 并在权限检查期间保留
       expect(vdChanged.chatTopicId).toBeNull();
 
       // 删除访问策略并验证字段隐藏
-      await deleteAccessPolicy({ path: { accessPolicyId: podcastAcp.data.id } });
+      await deleteAccessPolicy({
+        path: { accessPolicyId: podcastAcp.data.id },
+      });
       const vdWithoutPodcast = await getVirtualDevice(virtualDevice.id);
       expect(vdWithoutPodcast.podcastId).toBeUndefined();
       expect(vdWithoutPodcast.chatTopicId).toBeNull();
@@ -422,10 +465,18 @@ describe("虚拟设备 E2E 测试", () => {
       const { virtualDevice, album, character, voice } = testResources;
 
       // 使用辅助函数创建专辑访问策略
-      const albumAcp = await createAccessPolicyHelper(character.id, "ALBUM", album.id);
+      const albumAcp = await createAccessPolicyHelper(
+        character.id,
+        "ALBUM",
+        album.id,
+      );
 
       // 切换到专辑模式并验证字段可见性
-      const vdChanged = await changeChatMode(virtualDevice.id, "ALBUM", album.id);
+      const vdChanged = await changeChatMode(
+        virtualDevice.id,
+        "ALBUM",
+        album.id,
+      );
       expect(vdChanged.playlistId).toBeDefined();
       expect(vdChanged.playlistId).not.toBeNull();
       expect(vdChanged.voiceId).toBeUndefined();
@@ -463,7 +514,7 @@ describe("虚拟设备 E2E 测试", () => {
 
       // 创建具有专辑访问策略的新角色
       const newCharacterResp = await createCharacter({
-        body: { name: "Test Character 2", type: CharacterType.IP }
+        body: { name: "Test Character 2", type: CharacterType.IP },
       });
       const newCharacter = newCharacterResp.data;
 
@@ -471,13 +522,19 @@ describe("虚拟设备 E2E 测试", () => {
 
       // 更新虚拟设备角色
       const updateResp = await httpClient
-        .patch(`/virtual-devices/${virtualDevice.id}`, { characterId: newCharacter.id })
+        .patch(`/virtual-devices/${virtualDevice.id}`, {
+          characterId: newCharacter.id,
+        })
         .expect(200);
 
       const vdUpdated = updateResp.body;
       expect(vdUpdated.characterId).toBe(newCharacter.id);
       // 为新角色添加声音访问策略
-      const voiceAcp = await createAccessPolicyHelper(newCharacter.id, "VOICE", voice.id);
+      const voiceAcp = await createAccessPolicyHelper(
+        newCharacter.id,
+        "VOICE",
+        voice.id,
+      );
 
       // 验证声音字段现在可见
       const vdWithVoice = await getVirtualDevice(virtualDevice.id);
@@ -517,9 +574,7 @@ describe("虚拟设备 E2E 测试", () => {
       const { virtualDevice, voice, character } = testResources;
 
       // 获取虚拟设备列表，验证没有访问策略时字段应该被隐藏
-      const listResp = await httpClient
-        .get("/virtual-devices")
-        .expect(200);
+      const listResp = await httpClient.get("/virtual-devices").expect(200);
 
       const deviceList = listResp.body;
       expect(deviceList).toBeDefined();
@@ -530,12 +585,14 @@ describe("虚拟设备 E2E 测试", () => {
       expect(deviceList[0].characterId).toBe(character.id);
 
       // 创建访问策略
-      const voiceAcp = await createAccessPolicyHelper(character.id, "VOICE", voice.id);
+      const voiceAcp = await createAccessPolicyHelper(
+        character.id,
+        "VOICE",
+        voice.id,
+      );
 
       // 再次获取虚拟设备列表，验证字段现在可见
-      const listResp2 = await httpClient
-        .get("/virtual-devices")
-        .expect(200);
+      const listResp2 = await httpClient.get("/virtual-devices").expect(200);
 
       const deviceList2 = listResp2.body;
       expect(deviceList2).toBeDefined();
@@ -560,12 +617,14 @@ describe("虚拟设备 E2E 测试", () => {
           achievementTypeId: new Types.ObjectId().toString(),
           progress: 50,
           status: "FINISHED",
-        }
+        },
       });
       const achievementProgress = achievementProgressResp.data;
       // 查询成就进度并验证虚拟设备字段权限
       const resp = await httpClient
-        .get(`/virtual-devices/${virtualDevice.id}/achievements/${achievementProgress.id}`)
+        .get(
+          `/virtual-devices/${virtualDevice.id}/achievements/${achievementProgress.id}`,
+        )
         .expect(200);
       const achievementProgressFromApi = resp.body;
       expect(achievementProgressFromApi.virtualDevice).toBeDefined();
@@ -581,7 +640,9 @@ describe("虚拟设备 E2E 测试", () => {
       const achievementProgressFromApi2 = resp2.body;
       expect(achievementProgressFromApi2[0].id).toBe(achievementProgress.id);
       expect(achievementProgressFromApi2[0].virtualDevice).toBeDefined();
-      expect(achievementProgressFromApi2[0].virtualDevice.voiceId).toBe(voice.id);
+      expect(achievementProgressFromApi2[0].virtualDevice.voiceId).toBe(
+        voice.id,
+      );
     });
 
     it("应该处理报告上的虚拟设备字段权限", async () => {
@@ -595,12 +656,16 @@ describe("虚拟设备 E2E 测试", () => {
           virtualDeviceId: virtualDevice.id,
           status: "RELEASED",
           startAt: faker.date.past(),
-        }
+        },
       });
       const report = reportResp.data;
 
       // 创建访问策略
-      const accessPolicyResp = await createAccessPolicyHelper(character.id, "VOICE", voice.id);
+      const accessPolicyResp = await createAccessPolicyHelper(
+        character.id,
+        "VOICE",
+        voice.id,
+      );
 
       // 查询虚拟设备报告并验证字段权限
       const resp = await httpClient
@@ -613,7 +678,9 @@ describe("虚拟设备 E2E 测试", () => {
       expect(reportsFromApi[0].virtualDevice.voiceId).toBe(voice.id);
 
       // 删除访问策略
-      await deleteAccessPolicy({ path: { accessPolicyId: accessPolicyResp.data.id } });
+      await deleteAccessPolicy({
+        path: { accessPolicyId: accessPolicyResp.data.id },
+      });
 
       // 重新查询虚拟设备报告并验证字段权限
       const resp2 = await httpClient
@@ -637,7 +704,7 @@ describe("虚拟设备 E2E 测试", () => {
           type: "CHAT",
           settings: {
             requireApproval: false,
-          }
+          },
         })
         .expect(201);
       const pod = createPodResp.body;
@@ -649,7 +716,11 @@ describe("虚拟设备 E2E 测试", () => {
       expect(pod.me.virtualDevice.voiceId).toBeUndefined();
 
       // 创建访问策略
-      const accessPolicyResp = await createAccessPolicyHelper(character.id, "VOICE", voice.id);
+      const accessPolicyResp = await createAccessPolicyHelper(
+        character.id,
+        "VOICE",
+        voice.id,
+      );
 
       // 重新查询泡泡屋并验证虚拟设备字段权限
       const resp = await httpClient
@@ -665,7 +736,9 @@ describe("虚拟设备 E2E 测试", () => {
 
       // 查询泡泡屋成员并验证虚拟设备字段权限
       const membersResp = await httpClient
-        .get(`/virtual-devices/${virtualDevice.id}/pods/${pod.id}/members/${podFromApi.me.id}`)
+        .get(
+          `/virtual-devices/${virtualDevice.id}/pods/${pod.id}/members/${podFromApi.me.id}`,
+        )
         .expect(200);
       const memberFromApi = membersResp.body;
       expect(memberFromApi).toBeDefined();
@@ -674,7 +747,9 @@ describe("虚拟设备 E2E 测试", () => {
       expect(memberFromApi.virtualDevice.voiceId).toBe(voice.id);
 
       // 删除访问策略
-      await deleteAccessPolicy({ path: { accessPolicyId: accessPolicyResp.data.id } });
+      await deleteAccessPolicy({
+        path: { accessPolicyId: accessPolicyResp.data.id },
+      });
 
       // 重新查询泡泡屋并验证虚拟设备字段权限
       const resp2 = await httpClient
@@ -713,14 +788,18 @@ describe("虚拟设备 E2E 测试", () => {
     let redisClient: any;
 
     const getVirtualDevice = async (virtualDeviceId: string) => {
-      const response = await httpClient.get(`/virtual-devices/${virtualDeviceId}`).expect(200);
+      const response = await httpClient
+        .get(`/virtual-devices/${virtualDeviceId}`)
+        .expect(200);
       return response.body;
     };
 
     const createTestResources = async () => {
       const [voiceResp, characterResp] = await Promise.all([
         createVoice({ body: { name: "Cache Test Voice" } }),
-        createCharacter({ body: { name: "Cache Test Character", type: CharacterType.IP } })
+        createCharacter({
+          body: { name: "Cache Test Character", type: CharacterType.IP },
+        }),
       ]);
 
       const resources = {
@@ -809,9 +888,7 @@ describe("虚拟设备 E2E 测试", () => {
     it("应该在有缓存时使用缓存数据", async () => {
       // 手动设置缓存
       const cacheKey = `${settings.virtualDeviceCheck.cacheKeys.character}${testResources.character.id}`;
-      const cachedPermissions = [
-        `VOICE:${testResources.voice.id}`,
-      ];
+      const cachedPermissions = [`VOICE:${testResources.voice.id}`];
       await redisClient.set(cacheKey, JSON.stringify(cachedPermissions));
 
       // 获取虚拟设备 - 应该使用缓存
@@ -841,7 +918,11 @@ describe("虚拟设备 E2E 测试", () => {
       await redisClient.set(cacheKey, "invalid-json");
 
       // 创建一个权限策略，以便API调用有数据返回
-      const voiceAcp = await createAccessPolicyHelper(testResources.character.id, "VOICE", testResources.voice.id);
+      const voiceAcp = await createAccessPolicyHelper(
+        testResources.character.id,
+        "VOICE",
+        testResources.voice.id,
+      );
 
       // 获取虚拟设备 - 缓存解析失败后，权限系统会调用 API 查询
       const device = await getVirtualDevice(testResources.virtualDevice.id);
@@ -857,9 +938,11 @@ describe("虚拟设备 E2E 测试", () => {
     it("应该在批量查询时正确使用缓存", async () => {
       // 创建另一个角色和虚拟设备
       const characterResp2 = await createCharacter({
-        body: { name: "Cache Test Character 2", type: CharacterType.IP }
+        body: { name: "Cache Test Character 2", type: CharacterType.IP },
       });
-      const voiceResp2 = await createVoice({ body: { name: "Cache Test Voice 2" } });
+      const voiceResp2 = await createVoice({
+        body: { name: "Cache Test Voice 2" },
+      });
 
       const createResp2 = await httpClient
         .post("/virtual-devices", {
@@ -871,18 +954,28 @@ describe("虚拟设备 E2E 测试", () => {
 
       // 为第一个角色设置缓存
       const cacheKey1 = `${settings.virtualDeviceCheck.cacheKeys.character}${testResources.character.id}`;
-      await redisClient.set(cacheKey1, JSON.stringify([`VOICE:${testResources.voice.id}`]));
+      await redisClient.set(
+        cacheKey1,
+        JSON.stringify([`VOICE:${testResources.voice.id}`]),
+      );
 
       // 为第二个角色设置缓存
       const cacheKey2 = `${settings.virtualDeviceCheck.cacheKeys.character}${characterResp2.data.id}`;
-      await redisClient.set(cacheKey2, JSON.stringify([`VOICE:${voiceResp2.data.id}`]));
+      await redisClient.set(
+        cacheKey2,
+        JSON.stringify([`VOICE:${voiceResp2.data.id}`]),
+      );
 
       // 获取虚拟设备列表
-      const listResp = await httpClient.get(`/virtual-devices?uid=${user.id}`).expect(200);
+      const listResp = await httpClient
+        .get(`/virtual-devices?uid=${user.id}`)
+        .expect(200);
       const devices = listResp.body;
 
       // 查找测试设备
-      const device1 = devices.find((d: any) => d.id === testResources.virtualDevice.id);
+      const device1 = devices.find(
+        (d: any) => d.id === testResources.virtualDevice.id,
+      );
       const device2 = devices.find((d: any) => d.id === createResp2.body.id);
 
       // 验证缓存是否正确应用
@@ -903,14 +996,18 @@ describe("虚拟设备 E2E 测试", () => {
     };
 
     const getVirtualDevice = async (virtualDeviceId: string) => {
-      const response = await httpClient.get(`/virtual-devices/${virtualDeviceId}`).expect(200);
+      const response = await httpClient
+        .get(`/virtual-devices/${virtualDeviceId}`)
+        .expect(200);
       return response.body;
     };
 
     const createTestResources = async () => {
       const [voiceResp, characterResp] = await Promise.all([
         createVoice({ body: { name: "Multi-Scope Test Voice" } }),
-        createCharacter({ body: { name: "Multi-Scope Test Character", type: CharacterType.IP } })
+        createCharacter({
+          body: { name: "Multi-Scope Test Character", type: CharacterType.IP },
+        }),
       ]);
 
       const resources = {
@@ -919,13 +1016,16 @@ describe("虚拟设备 E2E 测试", () => {
       };
 
       // 生成一个有效的设备序列号
-      const sn = SerialNumber.generate({
-        manufacturer: 1,
-        week: 1,
-        year: 2024,
-        model: 100,
-        salesChannel: 1,
-      }, 1)[0];
+      const sn = SerialNumber.generate(
+        {
+          manufacturer: 1,
+          week: 1,
+          year: 2024,
+          model: 100,
+          salesChannel: 1,
+        },
+        1,
+      )[0];
 
       // 创建包含 characterId、voiceId 的虚拟设备
       const createResp = await httpClient
@@ -991,7 +1091,11 @@ describe("虚拟设备 E2E 测试", () => {
       expect(vdBefore.characterId).toBe(character.id);
 
       // 为 CHARACTER scope 创建访问策略
-      const voiceAcp = await createAccessPolicyHelper(character.id, "VOICE", voice.id);
+      const voiceAcp = await createAccessPolicyHelper(
+        character.id,
+        "VOICE",
+        voice.id,
+      );
 
       // 有访问策略后，voiceId 应该可见
       const vdAfter = await getVirtualDevice(virtualDevice.id);
@@ -1021,7 +1125,7 @@ describe("虚拟设备 E2E 测试", () => {
           resourceType: "VOICE",
           resource: voice.id,
           displayOrder: 1,
-        }
+        },
       });
 
       // 有访问策略后，voiceId 应该可见（通过设备系列码权限）
@@ -1054,7 +1158,9 @@ describe("虚拟设备 E2E 测试", () => {
       const userVirtualDevice = createResp.body;
 
       // 初始状态：没有访问策略，voiceId 应该被隐藏
-      const vdBefore = await userHttpClient.get(`/virtual-devices/${userVirtualDevice.id}`).expect(200);
+      const vdBefore = await userHttpClient
+        .get(`/virtual-devices/${userVirtualDevice.id}`)
+        .expect(200);
       expect(vdBefore.body.voiceId).toBeUndefined();
 
       // 为 USER_SCOPE 创建访问策略
@@ -1065,11 +1171,13 @@ describe("虚拟设备 E2E 测试", () => {
           resourceType: "VOICE",
           resource: voice.id,
           displayOrder: 1,
-        }
+        },
       });
 
       // 有访问策略后，voiceId 应该可见（通过用户 scope 权限）
-      const vdAfter = await userHttpClient.get(`/virtual-devices/${userVirtualDevice.id}`).expect(200);
+      const vdAfter = await userHttpClient
+        .get(`/virtual-devices/${userVirtualDevice.id}`)
+        .expect(200);
       expect(vdAfter.body.voiceId).toBe(voice.id);
       expect(vdAfter.body.characterId).toBe(character.id);
 
@@ -1096,7 +1204,7 @@ describe("虚拟设备 E2E 测试", () => {
           resourceType: "VOICE",
           resource: voice.id,
           displayOrder: 1,
-        }
+        },
       });
 
       // 有访问策略后，voiceId 应该可见（通过用户 ID 权限）
@@ -1126,7 +1234,7 @@ describe("虚拟设备 E2E 测试", () => {
           resourceType: "VOICE",
           resource: voice.id,
           displayOrder: 1,
-        }
+        },
       });
 
       // 有访问策略后，voiceId 应该可见（通过虚拟设备 ID 权限）
@@ -1161,7 +1269,7 @@ describe("虚拟设备 E2E 测试", () => {
           resourceType: "VOICE",
           resource: voice.id,
           displayOrder: 1,
-        }
+        },
       });
 
       // 有访问策略后，voiceId 应该可见（通过设备 gearId 权限）
@@ -1192,7 +1300,7 @@ describe("虚拟设备 E2E 测试", () => {
           resourceType: "VOICE",
           resource: voice.id,
           displayOrder: 1,
-        }
+        },
       });
 
       // 虽然 CHARACTER 没有权限，但 DEVICE_SERIES_CODE 有权限，所以 voiceId 应该可见
@@ -1208,28 +1316,36 @@ describe("虚拟设备 E2E 测试", () => {
       const { character, voice } = testResources;
 
       // 创建多个虚拟设备，使用不同的 model
-      const sn1 = SerialNumber.generate({
-        manufacturer: 1,
-        week: 1,
-        year: 2024,
-        model: 200,
-        salesChannel: 1,
-      }, 1)[0];
+      const sn1 = SerialNumber.generate(
+        {
+          manufacturer: 1,
+          week: 1,
+          year: 2024,
+          model: 200,
+          salesChannel: 1,
+        },
+        1,
+      )[0];
 
-      const sn2 = SerialNumber.generate({
-        manufacturer: 1,
-        week: 1,
-        year: 2024,
-        model: 300,
-        salesChannel: 1,
-      }, 1)[0];
+      const sn2 = SerialNumber.generate(
+        {
+          manufacturer: 1,
+          week: 1,
+          year: 2024,
+          model: 300,
+          salesChannel: 1,
+        },
+        1,
+      )[0];
 
       // 创建第一个虚拟设备
-      const vd1Resp = await httpClient.post("/virtual-devices", {
-        uid: user.id,
-        characterId: character.id,
-        voiceId: voice.id,
-      }).expect(201);
+      const vd1Resp = await httpClient
+        .post("/virtual-devices", {
+          uid: user.id,
+          characterId: character.id,
+          voiceId: voice.id,
+        })
+        .expect(201);
       const vd1 = vd1Resp.body;
 
       // 为第一个设备绑定硬件
@@ -1256,11 +1372,13 @@ describe("虚拟设备 E2E 测试", () => {
       });
 
       // 创建第二个虚拟设备
-      const vd2Resp = await httpClient.post("/virtual-devices", {
-        uid: user.id,
-        characterId: character.id,
-        voiceId: voice.id,
-      }).expect(201);
+      const vd2Resp = await httpClient
+        .post("/virtual-devices", {
+          uid: user.id,
+          characterId: character.id,
+          voiceId: voice.id,
+        })
+        .expect(201);
       const vd2 = vd2Resp.body;
 
       // 为第二个设备绑定硬件
@@ -1295,14 +1413,20 @@ describe("虚拟设备 E2E 测试", () => {
           resourceType: "VOICE",
           resource: voice.id,
           displayOrder: 1,
-        }
+        },
       });
 
       // 为角色创建访问策略（会影响所有使用该角色的设备）
-      const voiceAcp2 = await createAccessPolicyHelper(character.id, "VOICE", voice.id);
+      const voiceAcp2 = await createAccessPolicyHelper(
+        character.id,
+        "VOICE",
+        voice.id,
+      );
 
       // 批量查询虚拟设备列表
-      const listResp = await httpClient.get(`/virtual-devices?uid=${user.id}`).expect(200);
+      const listResp = await httpClient
+        .get(`/virtual-devices?uid=${user.id}`)
+        .expect(200);
       const devices = listResp.body;
 
       // 找到测试设备
@@ -1340,13 +1464,17 @@ describe("虚拟设备 E2E 测试", () => {
       await redisClient.del(seriesCacheKey);
 
       // 为 CHARACTER 创建访问策略
-      const characterAcp = await createAccessPolicyHelper(character.id, "VOICE", voice.id);
+      const characterAcp = await createAccessPolicyHelper(
+        character.id,
+        "VOICE",
+        voice.id,
+      );
 
       // 第一次查询，会写入缓存
       await getVirtualDevice(virtualDevice.id);
 
       // 等待缓存写入
-      await new Promise(resolve => setTimeout(resolve, 500));
+      await new Promise((resolve) => setTimeout(resolve, 500));
 
       // 检查 CHARACTER scope 的缓存 key
       const characterCache = await redisClient.get(characterCacheKey);
@@ -1365,7 +1493,7 @@ describe("虚拟设备 E2E 测试", () => {
           resourceType: "VOICE",
           resource: voice.id,
           displayOrder: 1,
-        }
+        },
       });
 
       // 清除所有缓存，再次查询（这样两个 scope 的权限都会被重新获取并缓存）
@@ -1374,7 +1502,7 @@ describe("虚拟设备 E2E 测试", () => {
       await getVirtualDevice(virtualDevice.id);
 
       // 等待异步缓存写入完成
-      await new Promise(resolve => setTimeout(resolve, 500));
+      await new Promise((resolve) => setTimeout(resolve, 500));
 
       // 检查两个 scope 的缓存都被正确写入了
       const characterCacheAfter = await redisClient.get(characterCacheKey);
@@ -1392,7 +1520,9 @@ describe("虚拟设备 E2E 测试", () => {
       expect(characterCacheKey).not.toBe(seriesCacheKey);
 
       // 清理
-      await deleteAccessPolicy({ path: { accessPolicyId: characterAcp.data.id } });
+      await deleteAccessPolicy({
+        path: { accessPolicyId: characterAcp.data.id },
+      });
       await deleteAccessPolicy({ path: { accessPolicyId: seriesAcp.data.id } });
       await redisClient.del(characterCacheKey);
       await redisClient.del(seriesCacheKey);
@@ -1427,14 +1557,14 @@ describe("虚拟设备 E2E 测试", () => {
           resourceType: "VOICE",
           resource: voice.id,
           displayOrder: 1,
-        }
+        },
       });
 
       // 第一次查询，会写入缓存
       await getVirtualDevice(virtualDevice.id);
 
       // 等待异步缓存写入完成
-      await new Promise(resolve => setTimeout(resolve, 500));
+      await new Promise((resolve) => setTimeout(resolve, 500));
 
       // 检查 USER scope 的缓存 key
       const userCache = await redisClient.get(userCacheKey);
@@ -1484,14 +1614,14 @@ describe("虚拟设备 E2E 测试", () => {
           resourceType: "VOICE",
           resource: voice.id,
           displayOrder: 1,
-        }
+        },
       });
 
       // 第一次查询，会写入缓存
       await getVirtualDevice(virtualDeviceId);
 
       // 等待异步缓存写入完成
-      await new Promise(resolve => setTimeout(resolve, 500));
+      await new Promise((resolve) => setTimeout(resolve, 500));
 
       // 检查 VIRTUAL_DEVICE scope 的缓存 key
       const virtualDeviceCache = await redisClient.get(virtualDeviceCacheKey);
@@ -1507,7 +1637,9 @@ describe("虚拟设备 E2E 测试", () => {
       expect(virtualDeviceCacheKey).toContain("ACP:VIRTUAL_DEVICE:");
 
       // 清理
-      await deleteAccessPolicy({ path: { accessPolicyId: virtualDeviceAcp.data.id } });
+      await deleteAccessPolicy({
+        path: { accessPolicyId: virtualDeviceAcp.data.id },
+      });
       await redisClient.del(virtualDeviceCacheKey);
       await redisClient.del(characterCacheKey);
 
@@ -1546,14 +1678,14 @@ describe("虚拟设备 E2E 测试", () => {
           resourceType: "VOICE",
           resource: voice.id,
           displayOrder: 1,
-        }
+        },
       });
 
       // 第一次查询，会写入缓存
       await getVirtualDevice(virtualDevice.id);
 
       // 等待异步缓存写入完成
-      await new Promise(resolve => setTimeout(resolve, 500));
+      await new Promise((resolve) => setTimeout(resolve, 500));
 
       // 检查 DEVICE scope 的缓存 key
       const deviceCache = await redisClient.get(deviceCacheKey);

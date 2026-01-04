@@ -74,7 +74,7 @@ export const useBomColumns = ({
       cell: ({ row }) => {
         const picture = row.original.material.picture;
         return picture ? (
-          <FileThumbnail fileUrl={picture}/>
+          <FileThumbnail fileUrl={picture} />
         ) : (
           <div className="bg-muted flex h-11 w-11 items-center justify-center rounded text-xs">
             暂无

@@ -25,7 +25,7 @@ pnpm add -D @repo/eslint-config eslint@^9.20.0 typescript-eslint@^8.37.0
 
 ```javascript
 // eslint.config.mjs
-import { nextConfig } from '@repo/eslint-config/next';
+import { nextConfig } from "@repo/eslint-config/next";
 
 export default nextConfig;
 ```
@@ -34,15 +34,15 @@ export default nextConfig;
 
 ```javascript
 // eslint.config.mjs
-import { createNextConfig } from '@repo/eslint-config/next';
+import { createNextConfig } from "@repo/eslint-config/next";
 
 export default createNextConfig({
-  project: './tsconfig.json',
+  project: "./tsconfig.json",
   enableA11y: true,
   enableImportOrder: true,
   customRules: {
     // 你的自定义规则
-    'no-console': 'warn',
+    "no-console": "warn",
   },
 });
 ```
@@ -51,16 +51,21 @@ export default createNextConfig({
 
 ```javascript
 // eslint.config.mjs
-import { createNextConfig } from '@repo/eslint-config/next';
+import { createNextConfig } from "@repo/eslint-config/next";
 
 export default createNextConfig({
   enableA11y: true,
 }).concat([
   // 添加项目特定的配置
   {
-    files: ['src/**/*.{ts,tsx}'],
+    files: ["src/**/*.{ts,tsx}"],
     rules: {
-      'no-restricted-imports': ['error', { /* ... */ }],
+      "no-restricted-imports": [
+        "error",
+        {
+          /* ... */
+        },
+      ],
     },
   },
 ]);
@@ -71,12 +76,12 @@ export default createNextConfig({
 ### Next.js 配置
 
 ```javascript
-import { createNextConfig, nextConfig } from '@repo/eslint-config/next';
+import { createNextConfig, nextConfig } from "@repo/eslint-config/next";
 // 或
-import { getConfigByType, CONFIG_TYPES } from '@repo/eslint-config';
+import { getConfigByType, CONFIG_TYPES } from "@repo/eslint-config";
 
 const config = getConfigByType(CONFIG_TYPES.NEXT, {
-  project: './tsconfig.json',
+  project: "./tsconfig.json",
   enableA11y: true,
   enableImportOrder: true,
   customRules: {},
@@ -84,6 +89,7 @@ const config = getConfigByType(CONFIG_TYPES.NEXT, {
 ```
 
 **包含的插件**：
+
 - TypeScript ESLint
 - React
 - React Hooks
@@ -94,20 +100,22 @@ const config = getConfigByType(CONFIG_TYPES.NEXT, {
 ### NestJS 配置
 
 ```javascript
-import { createNestJSConfig, nestjsConfig } from '@repo/eslint-config/nestjs';
+import { createNestJSConfig, nestjsConfig } from "@repo/eslint-config/nestjs";
 ```
 
 **包含的插件**：
+
 - TypeScript ESLint
 - Node.js 环境配置
 
 ### React 配置
 
 ```javascript
-import { createReactConfig, reactConfig } from '@repo/eslint-config/react';
+import { createReactConfig, reactConfig } from "@repo/eslint-config/react";
 ```
 
 **包含的插件**：
+
 - TypeScript ESLint
 - React
 - React Hooks
@@ -117,10 +125,14 @@ import { createReactConfig, reactConfig } from '@repo/eslint-config/react';
 ### 库项目配置
 
 ```javascript
-import { createLibraryConfig, libraryConfig } from '@repo/eslint-config/library';
+import {
+  createLibraryConfig,
+  libraryConfig,
+} from "@repo/eslint-config/library";
 ```
 
 **包含的插件**：
+
 - TypeScript ESLint (更严格的规则)
 - Node.js 环境配置
 
@@ -134,11 +146,13 @@ import { createLibraryConfig, libraryConfig } from '@repo/eslint-config/library'
 ### 内置规则优化
 
 **未使用变量处理**：
+
 - 自动忽略以 `_` 开头的参数：`(_unused) => {}`
 - 自动忽略 catch 块中的 `error` 参数：`catch (error) {}`
 - 自动忽略以 `_` 开头的 catch 参数：`catch (_error) {}`
 
 **导入顺序自动格式化**：
+
 - 按照 builtin → external → internal → relative → type 的顺序排列
 - 内部模块（@/开头）自动归类为 internal 组
 - 同组内按字母顺序排序
@@ -146,6 +160,7 @@ import { createLibraryConfig, libraryConfig } from '@repo/eslint-config/library'
 - 支持 `--fix` 自动修复
 
 **空行和格式优化**：
+
 - 限制连续空行最多1行（`no-multiple-empty-lines`）
 - 自动移除行尾空格（`no-trailing-spaces`）
 - 确保文件末尾有换行符（`eol-last`）
@@ -163,15 +178,17 @@ import { createLibraryConfig, libraryConfig } from '@repo/eslint-config/library'
 如果你的项目当前使用旧的 `.eslintrc` 格式：
 
 1. **删除旧配置文件**：
+
    ```bash
    rm .eslintrc.js .eslintrc.json .eslintrc.yml
    ```
 
 2. **创建新配置文件**：
+
    ```javascript
    // eslint.config.mjs
-   import { createNextConfig } from '@repo/eslint-config/next';
-   
+   import { createNextConfig } from "@repo/eslint-config/next";
+
    export default createNextConfig();
    ```
 
@@ -191,20 +208,20 @@ import { createLibraryConfig, libraryConfig } from '@repo/eslint-config/library'
 ```javascript
 // 旧配置
 module.exports = {
-  extends: ['@repo/eslint-config/next'],
+  extends: ["@repo/eslint-config/next"],
   rules: {
-    'no-console': 'warn',
-    'custom-rule': 'error',
+    "no-console": "warn",
+    "custom-rule": "error",
   },
 };
 
 // 新配置
-import { createNextConfig } from '@repo/eslint-config/next';
+import { createNextConfig } from "@repo/eslint-config/next";
 
 export default createNextConfig({
   customRules: {
-    'no-console': 'warn',
-    'custom-rule': 'error',
+    "no-console": "warn",
+    "custom-rule": "error",
   },
 });
 ```
@@ -237,4 +254,3 @@ npx eslint --no-error-on-unmatched-pattern src/app/page.tsx
 2. 更新相关文档
 3. 测试所有项目类型
 4. 提交 PR
-

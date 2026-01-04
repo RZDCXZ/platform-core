@@ -127,9 +127,10 @@ export const ImageSequence = forwardRef<ImageSequenceHandle, Props>(
       if (fit === "fill") {
         ctx.drawImage(img, 0, 0, cssW, cssH);
       } else {
-        const scale = fit === "contain"
-          ? Math.min(cssW / iw, cssH / ih)
-          : Math.max(cssW / iw, cssH / ih);
+        const scale =
+          fit === "contain"
+            ? Math.min(cssW / iw, cssH / ih)
+            : Math.max(cssW / iw, cssH / ih);
         const dw = iw * scale;
         const dh = ih * scale;
         const dx = Math.round((cssW - dw) / 2);

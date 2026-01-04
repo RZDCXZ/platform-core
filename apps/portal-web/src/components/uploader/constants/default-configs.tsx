@@ -47,9 +47,7 @@ export const DEFAULT_DRAG_DROP_CONFIG: Required<
 /**
  * 媒体选择器默认配置
  */
-export const DEFAULT_MEDIA_SELECTOR_CONFIG: Required<
-  MediaSelectorConfig
-> = {
+export const DEFAULT_MEDIA_SELECTOR_CONFIG: Required<MediaSelectorConfig> = {
   size: "default" as const,
   width: "",
   height: "",
@@ -102,9 +100,7 @@ export const DEFAULT_FILE_LIST_MEDIA_CONFIG: Required<
 /**
  * 文件项媒体默认配置
  */
-export const DEFAULT_FILE_ITEM_MEDIA_CONFIG: Required<
-  FileItemMediaConfig
-> = {
+export const DEFAULT_FILE_ITEM_MEDIA_CONFIG: Required<FileItemMediaConfig> = {
   size: "default" as const,
   width: "",
   height: "",

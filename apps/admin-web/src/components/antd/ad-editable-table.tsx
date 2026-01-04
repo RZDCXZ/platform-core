@@ -1,18 +1,18 @@
-import { DownloadOutlined, FilterOutlined, PlusOutlined, RedoOutlined, UploadOutlined } from '@ant-design/icons';
-import { Button, Card, Checkbox, Dropdown, MenuProps, Popover, Space, Table, Tooltip, Tree } from 'antd';
-import type { ColumnType, TableProps } from 'antd/es/table';
-import { FilterValue, SorterResult, TablePaginationConfig } from 'antd/es/table/interface';
-import type { DataNode } from 'antd/es/tree';
-import { Rule } from 'async-validator';
-import { get, isArray, isEmpty, min } from 'lodash';
-import React, { useCallback, useEffect, useMemo, useState, type JSX } from 'react';
-import styled from 'styled-components';
+import { DownloadOutlined, FilterOutlined, PlusOutlined, RedoOutlined, UploadOutlined } from "@ant-design/icons";
+import { Button, Card, Checkbox, Dropdown, MenuProps, Popover, Space, Table, Tooltip, Tree } from "antd";
+import type { ColumnType, TableProps } from "antd/es/table";
+import { FilterValue, SorterResult, TablePaginationConfig } from "antd/es/table/interface";
+import type { DataNode } from "antd/es/tree";
+import { Rule } from "async-validator";
+import { get, isArray, isEmpty, min } from "lodash";
+import React, { useCallback, useEffect, useMemo, useState, type JSX } from "react";
+import styled from "styled-components";
 
-import { Format } from 'src/components/format';
-import { MAX_TABLE_RECORDS } from 'src/config';
-import { Omits } from 'src/lib/lang/ts-helpers';
+import { Format } from "src/components/format";
+import { MAX_TABLE_RECORDS } from "src/config";
+import { Omits } from "src/lib/lang/ts-helpers";
 
-import { EditableCell, EditableCellProps } from './ad-editable-cell';
+import { EditableCell, EditableCellProps } from "./ad-editable-cell";
 
 export declare type ExtraTool = {
   icon?: React.ReactElement<any>;
@@ -29,15 +29,15 @@ export type AdTableOnChangeOpts = {
 
 type EditableCellExtendedProps<RecordType> = Pick<
   EditableCellProps<RecordType>,
-  | 'title'
-  | 'dataIndex'
-  | 'dataKey'
-  | 'initialValue'
-  | 'editable'
-  | 'editor'
-  | 'renderEditor'
-  | 'handleSave'
-  | 'forceEditing'
+  | "title"
+  | "dataIndex"
+  | "dataKey"
+  | "initialValue"
+  | "editable"
+  | "editor"
+  | "renderEditor"
+  | "handleSave"
+  | "forceEditing"
 >;
 
 export type AdColumnType<RecordType> = Omit<ColumnType<RecordType>, keyof EditableCellExtendedProps<RecordType>> &
@@ -52,7 +52,7 @@ export type AdColumnType<RecordType> = Omit<ColumnType<RecordType>, keyof Editab
 
 export type AdColumnsType<RecordType> = AdColumnType<RecordType>[];
 
-interface AdTableProps<RecordType> extends Omits<TableProps<RecordType>, ['columns', 'onChange', 'title']> {
+interface AdTableProps<RecordType> extends Omits<TableProps<RecordType>, ["columns", "onChange", "title"]> {
   columns?: AdColumnsType<RecordType>;
   columnFilterTooltip?: string; // 列筛选按钮tip
   exportTooltip?: string; // 导出按钮tip
@@ -73,16 +73,16 @@ interface AdTableProps<RecordType> extends Omits<TableProps<RecordType>, ['colum
   onExport?: () => void; // 导出响应
   onAddNew?: () => void; // 新建响应
   onUpload?: () => void; // 上传响应
-  customAddItems?: MenuProps['items']; // 自定义新建响应
+  customAddItems?: MenuProps["items"]; // 自定义新建响应
   handleSave?: (update: Partial<RecordType>, record: RecordType) => Promise<boolean>;
 }
 
 let locale = {
-  emptyText: '--',
+  emptyText: "--",
 };
 
 const ExtraButtonStyle = {
-  color: '#999',
+  color: "#999",
   padding: 0,
   lineHeight: 0,
 };
@@ -107,7 +107,7 @@ function columnsToTreeData(columns: AdColumnsType<any> = []): DataNode[] {
 
 const getColKey = (col: AdColumnType<any>) => {
   if (col.key) return col.key as string;
-  if (isArray(col.dataIndex)) return col.dataIndex.join('.');
+  if (isArray(col.dataIndex)) return col.dataIndex.join(".");
   return col.dataIndex as string;
 };
 
@@ -120,14 +120,14 @@ const components = {
 const isDataCol = (col) => !!(col.dataIndex || col.key);
 
 export function AdTable<RecordType extends object = any>({
-  columnFilterTooltip = '列筛选',
+  columnFilterTooltip = "列筛选",
   columns = [],
-  exportTooltip = '导出',
+  exportTooltip = "导出",
   extraTools,
   pagination,
-  refreshTooltip = '刷新',
-  addNewTooltip = '新建',
-  uploadTooltip = '上传',
+  refreshTooltip = "刷新",
+  addNewTooltip = "新建",
+  uploadTooltip = "上传",
   showColumnsFilter = true,
   showKeys: columnKeys,
   showHeader = true,
@@ -142,7 +142,7 @@ export function AdTable<RecordType extends object = any>({
   onUpload,
   onShowKeysChange,
   customAddItems = [],
-  rowKey = 'id',
+  rowKey = "id",
   handleSave,
   dataSource: initialDataSource,
   ...rest
@@ -207,7 +207,7 @@ export function AdTable<RecordType extends object = any>({
           if (!render && c.dataIndex) {
             const props: any = {};
             if (c.editable) {
-              props.isValid = (v: any) => typeof v !== 'undefined' && v !== null && v !== '';
+              props.isValid = (v: any) => typeof v !== "undefined" && v !== null && v !== "";
             }
             return { ...c, render: (val: any) => <Format value={val} {...props} /> };
           }
@@ -232,7 +232,7 @@ export function AdTable<RecordType extends object = any>({
         // TODO: 多列排序
         const { field, order } = sorter as SorterResult<RecordType>;
         if (order) {
-          values._sort = `${order === 'ascend' ? '' : '-'}${isArray(field) ? field.join('.') : field}`;
+          values._sort = `${order === "ascend" ? "" : "-"}${isArray(field) ? field.join(".") : field}`;
         } else {
           values._sort = undefined; //values需要一个显式的属性，以便于在search合并时覆盖之前的属性
         }
@@ -243,7 +243,7 @@ export function AdTable<RecordType extends object = any>({
     [onChange]
   );
 
-  let total = get(pagination, 'total') || dataSource?.length || 0;
+  let total = get(pagination, "total") || dataSource?.length || 0;
   const isOverLimit = total > Number(MAX_TABLE_RECORDS);
   total = min([total, Number(MAX_TABLE_RECORDS)]);
   const toggleCheckAll = (checkedKeys, treeData, setCheckedKeys) => {
@@ -282,7 +282,7 @@ export function AdTable<RecordType extends object = any>({
       {title}
       {showSubtitle && (
         <span className="sub-title">
-          共 {total} 条{isOverLimit && '+'}
+          共 {total} 条{isOverLimit && "+"}
         </span>
       )}
     </div>
@@ -290,12 +290,12 @@ export function AdTable<RecordType extends object = any>({
 
   return (
     <Container
-      className={`${!showHeader ? 'hide-header' : ''} ${rest.scroll?.y === 'flex' ? 'y-flex' : ''}`}
+      className={`${!showHeader ? "hide-header" : ""} ${rest.scroll?.y === "flex" ? "y-flex" : ""}`}
       title={Title}
       style={wrapperStyle}
       styles={{
         body: {
-          padding: '0px 24px',
+          padding: "0px 24px",
         },
       }}
       extra={
@@ -311,7 +311,7 @@ export function AdTable<RecordType extends object = any>({
           )}
 
           {!isEmpty(customAddItems) && (
-            <Dropdown menu={{ items: customAddItems }} placement="bottom" trigger={['click']}>
+            <Dropdown menu={{ items: customAddItems }} placement="bottom" trigger={["click"]}>
               <Tooltip title={addNewTooltip}>
                 <Button type="link" size="large" style={ExtraButtonStyle}>
                   <PlusOutlined />
@@ -377,7 +377,7 @@ export function AdTable<RecordType extends object = any>({
             ...pagination,
             total,
             showSizeChanger: true,
-            showTotal: () => `共 ${total} 条${isOverLimit ? '+' : ''}`,
+            showTotal: () => `共 ${total} 条${isOverLimit ? "+" : ""}`,
           }
         }
         dataSource={dataSource}

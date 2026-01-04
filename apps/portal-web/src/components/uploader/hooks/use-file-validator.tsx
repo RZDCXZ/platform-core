@@ -11,7 +11,10 @@ import type {
   InitialFileInfo,
 } from "@/components/uploader/types";
 import { FileTypeAlias } from "@/components/uploader/types";
-import { FILE_TYPE_ALIAS_MAP, checkFileTypeMatch } from "@/components/uploader/utils/types";
+import {
+  FILE_TYPE_ALIAS_MAP,
+  checkFileTypeMatch,
+} from "@/components/uploader/utils/types";
 import { formatFileSize } from "@/lib/file";
 
 /**
@@ -55,15 +58,26 @@ export const useFileValidator = (options: UseFileValidatorOptions = {}) => {
       }
 
       // 校验文件大小
-      const shouldCheckSize = file instanceof File || (file instanceof Object && "size" in file);
-      if (minFileSize !== undefined && shouldCheckSize && file.size !== undefined && file.size < minFileSize) {
+      const shouldCheckSize =
+        file instanceof File || (file instanceof Object && "size" in file);
+      if (
+        minFileSize !== undefined &&
+        shouldCheckSize &&
+        file.size !== undefined &&
+        file.size < minFileSize
+      ) {
         return {
           valid: false,
           error: `文件大小不能小于 ${formatFileSize(minFileSize)}。当前文件大小：${formatFileSize(file.size)}`,
         };
       }
 
-      if (maxFileSize !== undefined && shouldCheckSize && file.size !== undefined && file.size > maxFileSize) {
+      if (
+        maxFileSize !== undefined &&
+        shouldCheckSize &&
+        file.size !== undefined &&
+        file.size > maxFileSize
+      ) {
         return {
           valid: false,
           error: `文件大小不能超过 ${formatFileSize(maxFileSize)}。当前文件大小：${formatFileSize(file.size)}`,
@@ -76,7 +90,9 @@ export const useFileValidator = (options: UseFileValidatorOptions = {}) => {
 
         for (const acceptType of acceptTypes) {
           // 检查是否为别名
-          if (Object.values(FileTypeAlias).includes(acceptType as FileTypeAlias)) {
+          if (
+            Object.values(FileTypeAlias).includes(acceptType as FileTypeAlias)
+          ) {
             const aliasTypes = FILE_TYPE_ALIAS_MAP[acceptType as FileTypeAlias];
             for (const aliasType of aliasTypes) {
               if (checkFileTypeMatch(file, aliasType)) {
@@ -91,7 +107,12 @@ export const useFileValidator = (options: UseFileValidatorOptions = {}) => {
           }
         }
 
-        const fileType = file instanceof File ? file.type : (typeof file === "object" && "type" in file ? file.type : "未知");
+        const fileType =
+          file instanceof File
+            ? file.type
+            : typeof file === "object" && "type" in file
+              ? file.type
+              : "未知";
         return {
           valid: false,
           error: `不支持的文件类型：${fileType || "未知"}。仅支持：${acceptTypes.join(", ")}。`,
@@ -100,7 +121,7 @@ export const useFileValidator = (options: UseFileValidatorOptions = {}) => {
 
       return { valid: true };
     },
-    [maxFileSize, minFileSize, accept]
+    [maxFileSize, minFileSize, accept],
   );
 
   /**
@@ -122,7 +143,7 @@ export const useFileValidator = (options: UseFileValidatorOptions = {}) => {
         };
       }
     },
-    [validator]
+    [validator],
   );
 
   /**
@@ -139,7 +160,7 @@ export const useFileValidator = (options: UseFileValidatorOptions = {}) => {
       // 内置校验通过后，执行自定义校验
       return validateCustom(file);
     },
-    [validateBuiltin, validateCustom]
+    [validateBuiltin, validateCustom],
   );
 
   return {

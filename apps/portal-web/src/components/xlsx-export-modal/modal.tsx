@@ -150,9 +150,7 @@ export function ExportModal<K extends object, T extends object = object>(
               : total === 0
                 ? "没有可导出的记录。"
                 : `本次将导出 ${total} 条记录。`}
-            <p style={{ color: getColor(status) }}>
-              {getTip(status, error)}
-            </p>
+            <p style={{ color: getColor(status) }}>{getTip(status, error)}</p>
             <Progress
               className={cn(
                 status === ExportStatus.FAILURE && "[&>div]:bg-error", // 失败时进度条颜色为error色

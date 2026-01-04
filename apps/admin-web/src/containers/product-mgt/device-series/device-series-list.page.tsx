@@ -1,18 +1,18 @@
-import { ListDeviceSeriesRequest } from '@haivivi/pms-sdk-ts';
-import { Button } from 'antd';
-import dayjs from 'dayjs';
-import { useNavigate } from 'react-router-dom';
+import { ListDeviceSeriesRequest } from "@haivivi/pms-sdk-ts";
+import { Button } from "antd";
+import dayjs from "dayjs";
+import { useNavigate } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { useDeviceSeriesList } from 'src/features/device-series';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
-import { pms } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { useDeviceSeriesList } from "src/features/device-series";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
+import { pms } from "src/services";
 
-import { getDeviceSeriesColumns } from './device-series.column';
-import { deviceSeriesSearchItems } from './device-series.search';
+import { getDeviceSeriesColumns } from "./device-series.column";
+import { deviceSeriesSearchItems } from "./device-series.search";
 
 type SearchValues = {} & ListDeviceSeriesRequest;
 type SearchFormProps = {
@@ -55,7 +55,7 @@ const DeviceSeriesListPage: React.FC = () => {
 
   const deviceSeriesColumns = getDeviceSeriesColumns;
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -87,7 +87,7 @@ const DeviceSeriesListPage: React.FC = () => {
         }
         title="系列模型配置"
         loading={listDeviceSeriesState.loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={listDeviceSeriesState.result}
         onChange={handleSearch}
         onExport={dispatch.openExport}
@@ -103,7 +103,7 @@ const DeviceSeriesListPage: React.FC = () => {
           api={pms.listDeviceSeries}
           args={listDeviceSeriesState.request}
           columns={deviceSeriesColumns}
-          filename={`BubblePals设备系列模型列表-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePals设备系列模型列表-${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal设备系列模型列表导出"
           total={listDeviceSeriesState.total}

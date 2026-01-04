@@ -725,6 +725,10 @@ export class MembershipController {
     @Body() dto: FixGearEventsPointsDto,
     @Request() req: RequestWithPassport,
   ) {
-    return await this.membershipService.fixGearEventsPoints(membershipId, dto, req.user.subject);
+    return await this.membershipService.fixGearEventsPoints(
+      membershipId,
+      dto,
+      req.user.subject,
+    );
   }
 }

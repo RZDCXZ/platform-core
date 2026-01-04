@@ -1,1 +1,1 @@
-export { SupportTitleBanner} from "./support-title-banner";
+export { SupportTitleBanner } from "./support-title-banner";

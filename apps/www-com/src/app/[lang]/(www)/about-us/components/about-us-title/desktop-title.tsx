@@ -15,7 +15,8 @@ export function AboutUsTitleDesktop({ imageUrl }: ComponentProps) {
   const { scale } = useWindowSizeContext();
   const mt1 = lang === LANGUAGES.EN ? 24 : 32;
   const mt2 = 48;
-  const subLeading = lang === LANGUAGES.EN ? "leading-[36px]" : "leading-[42px]";
+  const subLeading =
+    lang === LANGUAGES.EN ? "leading-[36px]" : "leading-[42px]";
   const titleFontSize = lang === LANGUAGES.EN ? 75 : 54;
   const titleLeading = lang === LANGUAGES.EN ? 81 : 66;
 

@@ -1,6 +1,6 @@
-import { Select, SelectProps } from 'antd';
+import { Select, SelectProps } from "antd";
 
-import { useAchievementList, useAchievementTypeList } from './crud';
+import { useAchievementList, useAchievementTypeList } from "./crud";
 
 /**
  * 分类

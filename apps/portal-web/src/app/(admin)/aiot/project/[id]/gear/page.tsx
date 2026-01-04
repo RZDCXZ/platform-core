@@ -4,7 +4,10 @@ import { notFound } from "next/navigation";
 import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { ForbiddenContent } from "@/app/(admin)/aiot/project/[id]/forbidden-content";
 import { getMyInfo } from "@/features";
-import { listProjectGears, type ListProjectGearsQuery } from "@/features/aiot/gear";
+import {
+  listProjectGears,
+  type ListProjectGearsQuery,
+} from "@/features/aiot/gear";
 import { getProject } from "@/features/aiot/project";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
@@ -22,9 +25,7 @@ export const metadata: Metadata = {
   title: "AIoT - 设备 - Portal",
 };
 
-const toQuery = (
-  searchParams: SearchParamsType,
-): ListProjectGearsQuery => {
+const toQuery = (searchParams: SearchParamsType): ListProjectGearsQuery => {
   const { limit, offset } = parsePaginationParams(searchParams);
   return {
     ...searchParams,
@@ -43,10 +44,10 @@ export default async function GearsPage(props: {
   const projectId = params.id;
 
   // 获取设备数据
-  const gears = await listProjectGears(
-    projectId,
-    { ...toQuery(searchParams), count: false },
-  );
+  const gears = await listProjectGears(projectId, {
+    ...toQuery(searchParams),
+    count: false,
+  });
 
   const project = await getProject(projectId);
   if (!project) {
@@ -54,9 +55,15 @@ export default async function GearsPage(props: {
   }
 
   const currentUser = await getMyInfo();
-  const currentUserId = typeof currentUser === "string" ? currentUser : currentUser.id;
-  const isOwner = typeof project.owner === "string" ? project.owner === currentUserId : project.owner?.id === currentUserId;
-  const isCollaborator = project.collaborators?.some(collaborator => collaborator === currentUserId);
+  const currentUserId =
+    typeof currentUser === "string" ? currentUser : currentUser.id;
+  const isOwner =
+    typeof project.owner === "string"
+      ? project.owner === currentUserId
+      : project.owner?.id === currentUserId;
+  const isCollaborator = project.collaborators?.some(
+    (collaborator) => collaborator === currentUserId,
+  );
 
   const hasAccess = isOwner || isCollaborator;
 
@@ -88,10 +95,14 @@ export default async function GearsPage(props: {
           gears={gears ?? []}
           total={gears.length || 0}
           projectId={projectId}
-          pageIndex={searchParams.pageIndex ? Number(searchParams.pageIndex) : 0}
+          pageIndex={
+            searchParams.pageIndex ? Number(searchParams.pageIndex) : 0
+          }
           pageSize={searchParams.pageSize ? Number(searchParams.pageSize) : 20}
           sorting={
-            isArray(searchParams.sort) ? searchParams.sort[0] : searchParams.sort
+            isArray(searchParams.sort)
+              ? searchParams.sort[0]
+              : searchParams.sort
           }
         >
           <GearSearchBar />

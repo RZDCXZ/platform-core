@@ -111,10 +111,7 @@ export class DeviceController {
   @ApiNoContentResponse({ description: "No content." })
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(":deviceId")
-  async delete(
-    @Param("deviceId") deviceId: string,
-    @Req() req: Request,
-  ) {
+  async delete(@Param("deviceId") deviceId: string, @Req() req: Request) {
     const dto = req.body as BaseDeleteDto;
     await this.deviceService.delete(deviceId, dto);
   }

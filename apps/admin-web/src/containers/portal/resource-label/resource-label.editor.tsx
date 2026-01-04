@@ -1,10 +1,10 @@
-import { Button, ColorPicker, Form, Input, message, Space, Spin } from 'antd';
-import { Color } from 'antd/es/color-picker';
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { styled } from 'styled-components';
+import { Button, ColorPicker, Form, Input, message, Space, Spin } from "antd";
+import { Color } from "antd/es/color-picker";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { styled } from "styled-components";
 
-import { PartnerSelect } from 'src/features/partner';
+import { PartnerSelect } from "src/features/partner";
 import {
   apiErrorMap,
   createResourceLabel,
@@ -12,8 +12,8 @@ import {
   getResourceLabel,
   ResourceLabel,
   updateResourceLabel,
-} from 'src/features/resource-label';
-import { ApiError, passPmsApiErrors } from 'src/services';
+} from "src/features/resource-label";
+import { ApiError, passPmsApiErrors } from "src/services";
 
 const ResourceLabelEditor: React.FC = () => {
   const navigate = useNavigate();
@@ -23,7 +23,7 @@ const ResourceLabelEditor: React.FC = () => {
   const [data, setData] = useState<ResourceLabel>();
 
   const [loading, setLoading] = useState<boolean>(false);
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
   const getPartnersDetail = async () => {
     setLoading(true);
     const res = await getResourceLabel(params.id);
@@ -34,12 +34,12 @@ const ResourceLabelEditor: React.FC = () => {
     isEdit && getPartnersDetail();
   }, []);
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
 
     if (isEdit) {
       navigate(`/portal/resource-mgt/labels/${params.id}`, { replace: true });
     } else {
-      navigate('/portal/resource-mgt/labels', { replace: true });
+      navigate("/portal/resource-mgt/labels", { replace: true });
     }
   };
   const onFailure = (err: ApiError) => {
@@ -82,7 +82,7 @@ const ResourceLabelEditor: React.FC = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑标签' : '创建标签'}</div>
+        <div className="title">{isEdit ? "编辑标签" : "创建标签"}</div>
       </Header>
       <Body>
         <Form
@@ -94,10 +94,10 @@ const ResourceLabelEditor: React.FC = () => {
           onFinish={handleFinished}
           initialValues={initialValue}
         >
-          <Form.Item label="标签名" name="name" rules={[{ required: true, message: '请输入标签名' }]}>
+          <Form.Item label="标签名" name="name" rules={[{ required: true, message: "请输入标签名" }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
-          <Form.Item label="合作伙伴" name="partnerId" rules={[{ required: true, message: '请输入合作伙伴' }]}>
+          <Form.Item label="合作伙伴" name="partnerId" rules={[{ required: true, message: "请输入合作伙伴" }]}>
             <PartnerSelect placeholder="请选择合作伙伴" />
           </Form.Item>
           <Form.Item label="标签 KEY" name="key">
@@ -107,7 +107,7 @@ const ResourceLabelEditor: React.FC = () => {
             <Input placeholder="请输入标签描述" allowClear />
           </Form.Item>
           <Form.Item label="颜色" name="color">
-            <ColorPicker onChange={(color: Color) => form.setFieldValue('color', color.toHexString())} showText />
+            <ColorPicker onChange={(color: Color) => form.setFieldValue("color", color.toHexString())} showText />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>
@@ -123,7 +123,7 @@ const ResourceLabelEditor: React.FC = () => {
                   if (isEdit) {
                     navigate(`/portal/resource-mgt/labels/${params.id}`, { replace: true });
                   } else {
-                    navigate('/portal/resource-mgt/labels', { replace: true });
+                    navigate("/portal/resource-mgt/labels", { replace: true });
                   }
                 }}
               >

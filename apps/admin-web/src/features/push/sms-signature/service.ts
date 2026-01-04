@@ -1,10 +1,10 @@
-import type { SMSSignature as BaseSMSSignature } from '@haivivi/push-sdk-ts-fetch';
+import type { SMSSignature as BaseSMSSignature } from "@haivivi/push-sdk-ts-fetch";
 
-import { pushClient } from 'src/lib/sdk';
-import { IResponsePaginated } from 'src/types/actions';
+import { pushClient } from "src/lib/sdk";
+import { IResponsePaginated } from "src/types/actions";
 
-import { toSMSSignature } from './dto';
-import { CreateSMSSignatureDto, ListSMSSignaturesQuery, SMSSignature, UpdateSMSSignatureDto } from './types';
+import { toSMSSignature } from "./dto";
+import { CreateSMSSignatureDto, ListSMSSignaturesQuery, SMSSignature, UpdateSMSSignatureDto } from "./types";
 
 /**
  * 列出短信签名
@@ -14,7 +14,7 @@ import { CreateSMSSignatureDto, ListSMSSignaturesQuery, SMSSignature, UpdateSMSS
 export async function listSMSSignatures(query: ListSMSSignaturesQuery = {}): Promise<IResponsePaginated<SMSSignature>> {
   const { limit = 10, offset = 0, sort, ...filter } = query;
   const res = await pushClient.get<BaseSMSSignature[]>({
-    url: '/sms-signatures',
+    url: "/sms-signatures",
     query: {
       _limit: limit,
       _offset: offset,
@@ -22,7 +22,7 @@ export async function listSMSSignatures(query: ListSMSSignaturesQuery = {}): Pro
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   const data = res.data as BaseSMSSignature[];
   return {
     result: data.map(toSMSSignature),
@@ -42,7 +42,7 @@ export async function createSMSSignature(dto: CreateSMSSignatureDto): Promise<SM
     });
     return toSMSSignature(res.data);
   } catch (error) {
-    console.error('Failed to create SMSSignature:', error);
+    console.error("Failed to create SMSSignature:", error);
     throw error;
   }
 }
@@ -61,7 +61,7 @@ export async function deleteSMSSignature(id: string): Promise<void> {
     });
     console.log(`SMSSignature with ID ${id} deleted successfully.`);
   } catch (error) {
-    console.error('Failed to delete SMSSignature:', error);
+    console.error("Failed to delete SMSSignature:", error);
     throw error;
   }
 }
@@ -79,7 +79,7 @@ export async function restoreSMSSignature(id: string): Promise<void> {
     });
     console.log(`SMSSignature with ID ${id} restore successfully.`);
   } catch (error) {
-    console.error('Failed to delete SMSSignature:', error);
+    console.error("Failed to delete SMSSignature:", error);
     throw error;
   }
 }
@@ -100,7 +100,7 @@ export async function updateSMSSignature(id: string, dto: UpdateSMSSignatureDto)
     });
     return toSMSSignature(res.data);
   } catch (error) {
-    console.error('Failed to update SMSSignature:', error);
+    console.error("Failed to update SMSSignature:", error);
     throw error;
   }
 }
@@ -122,12 +122,12 @@ export async function getSMSSignature(id: string): Promise<SMSSignature | undefi
 
 export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   PROJECT_NOT_MATCH: {
-    providerId: '提供商与项目不匹配',
+    providerId: "提供商与项目不匹配",
   },
   PROVIDER_NOT_FOUND: {
-    providerId: '提供商 ID 无效',
+    providerId: "提供商 ID 无效",
   },
   PROJECT_DELETED: {
-    projectId: '所属项目已被删除',
+    projectId: "所属项目已被删除",
   },
 };

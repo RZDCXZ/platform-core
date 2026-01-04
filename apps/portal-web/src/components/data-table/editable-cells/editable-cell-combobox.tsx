@@ -83,8 +83,11 @@ export function EditableCellCombobox({
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState(initialValue);
   const [displayError, setDisplayError] = useState<string | null>(null);
-  const [localFieldError, setLocalFieldError] = useState<string | null>(fieldError || null);
-  const disableEdit = disableEditProp || table.options.meta?.context.disableEdit;
+  const [localFieldError, setLocalFieldError] = useState<string | null>(
+    fieldError || null,
+  );
+  const disableEdit =
+    disableEditProp || table.options.meta?.context.disableEdit;
   const containerRef = useRef<HTMLDivElement>(null);
   const [popoverOpened, setPopoverOpened] = useState(false);
 
@@ -201,7 +204,10 @@ export function EditableCellCombobox({
       }));
     // 合并选中的选项和新建的选项
     // 如果提供了getLabelByValue，使用它来获取标签显示的label
-    const allSelectedOptions = [...selectedOptionsFromList, ...createdOptions].map((opt) => ({
+    const allSelectedOptions = [
+      ...selectedOptionsFromList,
+      ...createdOptions,
+    ].map((opt) => ({
       ...opt,
       label: comboboxProps.getLabelByValue
         ? comboboxProps.getLabelByValue(String(opt.value))
@@ -216,7 +222,7 @@ export function EditableCellCombobox({
           color: opt.color,
         }))}
         renderType={renderType}
-        className="absolute inset-0 flex items-center px-3 h-9"
+        className="absolute inset-0 flex h-9 items-center px-3"
       />
     );
   } else {

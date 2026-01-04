@@ -34,7 +34,7 @@ export const PDFPreviewComponent: React.FC<PDFPreviewComponentProps> = ({
   name,
   className,
   onError,
-  showToolbar = true
+  showToolbar = true,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const renderingRef = useRef<boolean>(false);
@@ -99,7 +99,7 @@ export const PDFPreviewComponent: React.FC<PDFPreviewComponentProps> = ({
 
     return () => {
       isMounted = false;
-      setPdfDoc(prevDoc => {
+      setPdfDoc((prevDoc) => {
         if (prevDoc) {
           prevDoc.destroy();
         }
@@ -109,50 +109,53 @@ export const PDFPreviewComponent: React.FC<PDFPreviewComponentProps> = ({
   }, [pdfUrl, onError]);
 
   // 渲染当前页面
-  const renderPage = useCallback(async (pageNumber: number) => {
-    if (!pdfDoc || !canvasRef.current || renderingRef.current) return;
+  const renderPage = useCallback(
+    async (pageNumber: number) => {
+      if (!pdfDoc || !canvasRef.current || renderingRef.current) return;
 
-    try {
-      renderingRef.current = true;
-      setIsRendering(true);
+      try {
+        renderingRef.current = true;
+        setIsRendering(true);
 
-      const page = await pdfDoc.getPage(pageNumber);
-      const canvas = canvasRef.current;
+        const page = await pdfDoc.getPage(pageNumber);
+        const canvas = canvasRef.current;
 
-      if (!canvas || !canvas.isConnected) {
+        if (!canvas || !canvas.isConnected) {
+          renderingRef.current = false;
+          setIsRendering(false);
+          return;
+        }
+
+        const context = canvas.getContext("2d");
+        if (!context) {
+          console.error("Failed to get 2D context from canvas");
+          renderingRef.current = false;
+          setIsRendering(false);
+          return;
+        }
+
+        const viewport = page.getViewport({ scale: zoom });
+
+        canvas.height = viewport.height;
+        canvas.width = viewport.width;
+
+        const renderContext = {
+          canvasContext: context,
+          viewport: viewport,
+        };
+
+        await page.render(renderContext).promise;
         renderingRef.current = false;
         setIsRendering(false);
-        return;
-      }
-
-      const context = canvas.getContext("2d");
-      if (!context) {
-        console.error("Failed to get 2D context from canvas");
+      } catch (error) {
+        console.error("Error rendering page:", error);
         renderingRef.current = false;
         setIsRendering(false);
-        return;
+        onError?.("PDF页面渲染失败");
       }
-
-      const viewport = page.getViewport({ scale: zoom });
-
-      canvas.height = viewport.height;
-      canvas.width = viewport.width;
-
-      const renderContext = {
-        canvasContext: context,
-        viewport: viewport
-      };
-
-      await page.render(renderContext).promise;
-      renderingRef.current = false;
-      setIsRendering(false);
-    } catch (error) {
-      console.error("Error rendering page:", error);
-      renderingRef.current = false;
-      setIsRendering(false);
-      onError?.("PDF页面渲染失败");
-    }
-  }, [pdfDoc, zoom, onError]);
+    },
+    [pdfDoc, zoom, onError],
+  );
 
   // 当页面或缩放改变时重新渲染
   useEffect(() => {
@@ -179,12 +182,12 @@ export const PDFPreviewComponent: React.FC<PDFPreviewComponentProps> = ({
   // 控制函数
   const handleZoomIn = useCallback(() => {
     if (renderingRef.current) return;
-    setZoom(prev => Math.min(prev * 1.2, 3.0));
+    setZoom((prev) => Math.min(prev * 1.2, 3.0));
   }, []);
 
   const handleZoomOut = useCallback(() => {
     if (renderingRef.current) return;
-    setZoom(prev => Math.max(prev / 1.2, 0.5));
+    setZoom((prev) => Math.max(prev / 1.2, 0.5));
   }, []);
 
   const handleResetZoom = useCallback(() => {
@@ -194,12 +197,12 @@ export const PDFPreviewComponent: React.FC<PDFPreviewComponentProps> = ({
 
   const handlePreviousPage = useCallback(() => {
     if (renderingRef.current || currentPage <= 1) return;
-    setCurrentPage(prev => prev - 1);
+    setCurrentPage((prev) => prev - 1);
   }, [currentPage]);
 
   const handleNextPage = useCallback(() => {
     if (renderingRef.current || currentPage >= totalPages) return;
-    setCurrentPage(prev => prev + 1);
+    setCurrentPage((prev) => prev + 1);
   }, [currentPage, totalPages]);
 
   if (!pdfDoc) {
@@ -207,15 +210,22 @@ export const PDFPreviewComponent: React.FC<PDFPreviewComponentProps> = ({
   }
 
   return (
-    <div className={cn("w-full max-h-[80vh] bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden", className)}>
+    <div
+      className={cn(
+        "max-h-[80vh] w-full overflow-hidden rounded-lg border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800",
+        className,
+      )}
+    >
       {showToolbar && (
-        <div className="flex items-center justify-between p-3 border-b bg-white dark:bg-gray-800 shadow-sm border-gray-200 dark:border-gray-700">
+        <div className="flex items-center justify-between border-b border-gray-200 bg-white p-3 shadow-sm dark:border-gray-700 dark:bg-gray-800">
           <div className="flex items-center gap-2">
             {name && (
-              <div className="text-sm font-medium text-gray-700 dark:text-gray-200">{name}</div>
+              <div className="text-sm font-medium text-gray-700 dark:text-gray-200">
+                {name}
+              </div>
             )}
             {totalPages > 0 && (
-              <div className="text-xs text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded">
+              <div className="rounded bg-gray-100 px-2 py-1 text-xs text-gray-500 dark:bg-gray-700 dark:text-gray-400">
                 {totalPages} 页
               </div>
             )}
@@ -223,30 +233,55 @@ export const PDFPreviewComponent: React.FC<PDFPreviewComponentProps> = ({
 
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1">
-              <Button size="sm" variant="outline" onClick={handleZoomOut} disabled={zoom <= 0.5}>
-                <ZoomOut className="w-4 h-4" />
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={handleZoomOut}
+                disabled={zoom <= 0.5}
+              >
+                <ZoomOut className="h-4 w-4" />
               </Button>
-              <span className="text-xs min-w-[3rem] text-center text-gray-700 dark:text-gray-200">
+              <span className="min-w-[3rem] text-center text-xs text-gray-700 dark:text-gray-200">
                 {Math.round(zoom * 100)}%
               </span>
-              <Button size="sm" variant="outline" onClick={handleZoomIn} disabled={zoom >= 3.0}>
-                <ZoomIn className="w-4 h-4" />
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={handleZoomIn}
+                disabled={zoom >= 3.0}
+              >
+                <ZoomIn className="h-4 w-4" />
               </Button>
-              <Button size="sm" variant="outline" onClick={handleResetZoom} className="text-xs">
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={handleResetZoom}
+                className="text-xs"
+              >
                 重置
               </Button>
             </div>
 
             {totalPages > 1 && (
-              <div className="flex items-center gap-1 ml-2">
-                <Button size="sm" variant="outline" onClick={handlePreviousPage} disabled={currentPage <= 1}>
-                  <ChevronLeft className="w-4 h-4" />
+              <div className="ml-2 flex items-center gap-1">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={handlePreviousPage}
+                  disabled={currentPage <= 1}
+                >
+                  <ChevronLeft className="h-4 w-4" />
                 </Button>
-                <span className="text-xs min-w-[3rem] text-center text-gray-700 dark:text-gray-200">
+                <span className="min-w-[3rem] text-center text-xs text-gray-700 dark:text-gray-200">
                   {currentPage}/{totalPages}
                 </span>
-                <Button size="sm" variant="outline" onClick={handleNextPage} disabled={currentPage >= totalPages}>
-                  <ChevronRight className="w-4 h-4" />
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={handleNextPage}
+                  disabled={currentPage >= totalPages}
+                >
+                  <ChevronRight className="h-4 w-4" />
                 </Button>
               </div>
             )}
@@ -254,18 +289,18 @@ export const PDFPreviewComponent: React.FC<PDFPreviewComponentProps> = ({
         </div>
       )}
 
-      <div className="relative overflow-auto max-h-[65vh] flex justify-center items-start p-4 bg-gray-100 dark:bg-gray-900">
+      <div className="relative flex max-h-[65vh] items-start justify-center overflow-auto bg-gray-100 p-4 dark:bg-gray-900">
         {isRendering && (
-          <div className="absolute inset-0 flex items-center justify-center bg-white/80 dark:bg-gray-800/80 z-10">
-            <div className="text-sm text-muted-foreground">渲染中...</div>
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/80 dark:bg-gray-800/80">
+            <div className="text-muted-foreground text-sm">渲染中...</div>
           </div>
         )}
         <canvas
           ref={canvasRef}
-          className="max-w-full max-h-full shadow-lg bg-white border"
+          className="max-h-full max-w-full border bg-white shadow-lg"
           style={{
             display: pdfDoc ? "block" : "none",
-            imageRendering: "auto"
+            imageRendering: "auto",
           }}
         />
       </div>

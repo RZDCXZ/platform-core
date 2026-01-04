@@ -1,12 +1,12 @@
-import { CreateGearDto } from '@haivivi/aiot-sdk-ts';
-import { Button, Form, Input, message, Space, Spin } from 'antd';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { CreateGearDto } from "@haivivi/aiot-sdk-ts";
+import { Button, Form, Input, message, Space, Spin } from "antd";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { GearApiErrorMap, useGear } from 'src/features/aiot-gear';
-import { useApi } from 'src/lib/react-api';
-import { aiot, ApiError, passAiotApiErrors } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { GearApiErrorMap, useGear } from "src/features/aiot-gear";
+import { useApi } from "src/lib/react-api";
+import { aiot, ApiError, passAiotApiErrors } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -32,12 +32,12 @@ const GearEditorPage = () => {
   const location = useLocation();
   const { key: projectKey, gearId } = useParams();
 
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
 
   const [{ result: gear, loading: getLoading, fetched, error }] = useGear({ projectKey, gearId });
 
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
 
     if (isEdit) {
       navigate(`/aiot/projects/${projectKey}/gears/${gearId}`, { replace: true });
@@ -86,7 +86,7 @@ const GearEditorPage = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑设备' : '新建设备'}</div>
+        <div className="title">{isEdit ? "编辑设备" : "新建设备"}</div>
       </Header>
       <Body>
         <Form
@@ -98,10 +98,10 @@ const GearEditorPage = () => {
           onFinish={handleFinished}
           initialValues={initialValues}
         >
-          <Form.Item label="EID" name="eid" rules={[{ required: true, message: '请输入' }]}>
+          <Form.Item label="EID" name="eid" rules={[{ required: true, message: "请输入" }]}>
             <Input placeholder="请输入" />
           </Form.Item>
-          <Form.Item label="SN" name="sn" rules={[{ required: true, message: '请输入' }]}>
+          <Form.Item label="SN" name="sn" rules={[{ required: true, message: "请输入" }]}>
             <Input placeholder="请输入" />
           </Form.Item>
           <Form.Item label="绑定用户 ID" name="bindTo">

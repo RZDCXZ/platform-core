@@ -29,42 +29,44 @@ import { VirtualDevice } from "./entities/virtual-device.entity";
 @Injectable()
 export class VirtualDeviceComplianceService
   extends BaseComplianceService<VirtualDevice>
-  implements OnModuleDestroy {
-
+  implements OnModuleDestroy
+{
   /**
    * 虚拟设备需要合规检查的字段配置
    */
-  private static readonly COMPLIANCE_FIELD_CONFIGS:
-    Record<string, FieldConfig> = {
-    "avatar": {
+  private static readonly COMPLIANCE_FIELD_CONFIGS: Record<
+    string,
+    FieldConfig
+  > = {
+    avatar: {
       contentType: ContentType.IMAGE,
       defaultContent: "https://static.haivivi.cn/bubblepal/common/illegal.jpeg",
-      bizType: "VIRTUAL_DEVICES_AVATAR"
+      bizType: "VIRTUAL_DEVICES_AVATAR",
     },
-    "name": {
+    name: {
       contentType: ContentType.TEXT,
       defaultContent: "内容违规",
-      bizType: "VIRTUAL_DEVICES_NAME"
+      bizType: "VIRTUAL_DEVICES_NAME",
     },
-    "prompt": {
+    prompt: {
       contentType: ContentType.TEXT,
       defaultContent: "内容违规",
-      bizType: "VIRTUAL_DEVICES_PROMPT"
+      bizType: "VIRTUAL_DEVICES_PROMPT",
     },
-    "story": {
+    story: {
       contentType: ContentType.TEXT,
       defaultContent: "内容违规",
-      bizType: "VIRTUAL_DEVICES_STORY"
+      bizType: "VIRTUAL_DEVICES_STORY",
     },
     "child.name": {
       contentType: ContentType.TEXT,
       defaultContent: "内容违规",
-      bizType: "VIRTUAL_DEVICES_CHILD_NAME"
+      bizType: "VIRTUAL_DEVICES_CHILD_NAME",
     },
     "child.avatarUrl": {
       contentType: ContentType.IMAGE,
       defaultContent: "https://static.haivivi.cn/bubblepal/common/illegal.jpeg",
-      bizType: "VIRTUAL_DEVICES_CHILD_AVATAR"
+      bizType: "VIRTUAL_DEVICES_CHILD_AVATAR",
     },
   };
 
@@ -73,9 +75,8 @@ export class VirtualDeviceComplianceService
     private readonly complianceQueue: Queue,
     @InjectModel(VirtualDevice.name)
     private readonly virtualDeviceModel: Model<VirtualDevice>,
-    @Inject("REDIS_CLIENT") redisClient: RedisClientType
+    @Inject("REDIS_CLIENT") redisClient: RedisClientType,
   ) {
-
     // 创建服务配置（无论是否启用都需要创建，以满足父类构造函数要求）
     const config: BaseComplianceServiceConfig = {
       enabled: settings.compliance?.enabled ?? false,
@@ -83,12 +84,12 @@ export class VirtualDeviceComplianceService
       serviceName: "VirtualDeviceComplianceService",
       fieldConfigs: VirtualDeviceComplianceService.COMPLIANCE_FIELD_CONFIGS,
       windowConfig: {
-        maxTasks: settings.compliance?.window?.virtualDevice?.maxResources ??
-          100,
-        maxWindowTime: settings.compliance?.window?.virtualDevice
-          ?.maxWindowTime ?? 60000,
+        maxTasks:
+          settings.compliance?.window?.virtualDevice?.maxResources ?? 100,
+        maxWindowTime:
+          settings.compliance?.window?.virtualDevice?.maxWindowTime ?? 60000,
         redisKeyPrefix: "compliance:virtual-device",
-        windowKey: "virtual-device"
+        windowKey: "virtual-device",
       },
       // 传递结果记录器配置，包含 MinIO 配置
       // resultRecorderConfig: {
@@ -111,7 +112,7 @@ export class VirtualDeviceComplianceService
         accessKeyId: settings.compliance?.volc?.accessKeyId || "",
         accessSecretKey: settings.compliance?.volc?.secretKey || "",
         useMock: settings.compliance.mock || false,
-      }
+      },
     };
 
     // 必须先调用 super() 构造函数
@@ -129,11 +130,11 @@ export class VirtualDeviceComplianceService
    */
   protected async enqueueTasks(
     tasks: ComplianceCheckTask[],
-    windowId: string
+    windowId: string,
   ): Promise<void> {
     const data: BatchComplianceCheckData = {
       windowId,
-      tasks
+      tasks,
     };
 
     const job = await this.complianceQueue.add(
@@ -142,11 +143,11 @@ export class VirtualDeviceComplianceService
       {
         priority: 10,
         delay: 0,
-      }
+      },
     );
 
     this.logger.log(
-      `Enqueued virtual device compliance job ${job.id} with ${tasks.length} tasks (window: ${windowId})`
+      `Enqueued virtual device compliance job ${job.id} with ${tasks.length} tasks (window: ${windowId})`,
     );
   }
 
@@ -154,7 +155,7 @@ export class VirtualDeviceComplianceService
    * 根据ID获取虚拟设备
    */
   protected async getResourceById(
-    resourceId: string
+    resourceId: string,
   ): Promise<VirtualDevice | null> {
     return await this.virtualDeviceModel.findById(resourceId).exec();
   }
@@ -164,7 +165,7 @@ export class VirtualDeviceComplianceService
    */
   protected async updateResource(
     resourceId: string,
-    updateData: any
+    updateData: any,
   ): Promise<void> {
     // 将嵌套对象转换为点号表示法，避免覆盖嵌套对象的其他字段
     const flatUpdateData = flattenObject(updateData);
@@ -179,7 +180,8 @@ export class VirtualDeviceComplianceService
    * 提供自定义批处理存储函数（如果需要的话）
    */
   protected getCustomBatchStoreFunction():
-    ((batchResult: any) => Promise<void>) | undefined {
+    | ((batchResult: any) => Promise<void>)
+    | undefined {
     // 如果需要自定义批处理存储逻辑，可以在这里返回函数
     // return this.customBatchStoreFunction.bind(this);
     return undefined;
@@ -198,7 +200,7 @@ export class VirtualDeviceComplianceService
     // );
 
     this.logger.debug(
-      `Custom storing batch result ${batchResult.batchId} with ${batchResult.totalTasks} tasks at ${batchResult.completedAt}`
+      `Custom storing batch result ${batchResult.batchId} with ${batchResult.totalTasks} tasks at ${batchResult.completedAt}`,
     );
   }
 }

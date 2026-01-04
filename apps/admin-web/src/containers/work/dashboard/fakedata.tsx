@@ -1,10 +1,10 @@
-import { DataType } from './hot-topics.columns';
+import { DataType } from "./hot-topics.columns";
 
 export let fakedata: DataType[] | [] = [];
 for (let i = 0; i < 500; i++) {
   let fake: DataType = {
     key: i,
-    topic: '萝卜刀',
+    topic: "萝卜刀",
     customs: Math.floor(Math.random() * 10000),
     growth: Math.floor(Math.random() * 100),
   };
@@ -38,31 +38,31 @@ for (let i = 0; i < 500; i++) {
 
 export const fakeAreaListData = [
   {
-    area: '北京',
+    area: "北京",
     value: 13234,
   },
   {
-    area: '上海',
+    area: "上海",
     value: 11540,
   },
   {
-    area: '江苏',
+    area: "江苏",
     value: 10796,
   },
   {
-    area: '广东',
+    area: "广东",
     value: 10213,
   },
   {
-    area: '浙江',
+    area: "浙江",
     value: 8756,
   },
   {
-    area: '山东',
+    area: "山东",
     value: 6324,
   },
   {
-    area: '安徽',
+    area: "安徽",
     value: 3512,
   },
 ];

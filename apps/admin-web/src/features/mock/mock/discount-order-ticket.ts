@@ -1,10 +1,10 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { CreateDiscountOrderTicketDto, DiscountOrderTicket, PlanChannel, PlanType } from '@haivivi/pal-sdk-ts';
-import { range } from 'lodash';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { CreateDiscountOrderTicketDto, DiscountOrderTicket, PlanChannel, PlanType } from "@haivivi/pal-sdk-ts";
+import { range } from "lodash";
 
-import { pal, pms } from 'src/services';
+import { pal, pms } from "src/services";
 
-import { getEmployeeWithToken, getUsersWithToken } from '..';
+import { getEmployeeWithToken, getUsersWithToken } from "..";
 
 export const cookDiscountOrderTickets = async (count = 50) => {
   const plansResp = await pal.listPlans({
@@ -14,7 +14,7 @@ export const cookDiscountOrderTickets = async (count = 50) => {
   });
   const plans = plansResp.data;
   const users = await getUsersWithToken();
-  const employee = (await getEmployeeWithToken(true)).filter((item) => item.roles.includes('sys:pal-admin'));
+  const employee = (await getEmployeeWithToken(true)).filter((item) => item.roles.includes("sys:pal-admin"));
   const devicesResp = await pms.listDevices({ _limit: 1000 });
   const devices = devicesResp.data;
 

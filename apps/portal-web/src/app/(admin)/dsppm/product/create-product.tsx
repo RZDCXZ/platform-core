@@ -20,10 +20,7 @@ export function CreateProductModal({
       sku: "",
       guaranteeDays: 365,
     },
-    async onSubmit(
-      data: CreateProductSchemaType,
-      { toast, close, setError }
-    ) {
+    async onSubmit(data: CreateProductSchemaType, { toast, close, setError }) {
       try {
         const response = await createProductAction(data);
         if (response.success) {

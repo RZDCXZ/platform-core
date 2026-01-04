@@ -41,19 +41,19 @@ interface SortListItemProps<T> {
 
 type ItemState =
   | {
-    type: "idle";
-  }
+      type: "idle";
+    }
   | {
-    type: "preview";
-    container: HTMLElement;
-  }
+      type: "preview";
+      container: HTMLElement;
+    }
   | {
-    type: "is-dragging";
-  }
+      type: "is-dragging";
+    }
   | {
-    type: "is-dragging-over";
-    closestEdge: Edge | null;
-  };
+      type: "is-dragging-over";
+      closestEdge: Edge | null;
+    };
 
 const stateStyles: Partial<
   Record<ItemState["type"], HTMLAttributes<HTMLDivElement>["className"]>
@@ -157,8 +157,10 @@ export function SortListItem<T>({
           if (source.element === element) {
             return false;
           }
-          return isItemData(source.data) &&
-            (source.data as TItemData).dragId === dragId;
+          return (
+            isItemData(source.data) &&
+            (source.data as TItemData).dragId === dragId
+          );
         },
         getData({ input, source }) {
           const sourceIndex = Number(source.data?.index);
@@ -166,8 +168,20 @@ export function SortListItem<T>({
           const isItemAfterSource = index > sourceIndex;
 
           const shouldShowIndicator = !(
-            (isItemBeforeSource && extractClosestEdge(attachClosestEdge({}, { element, input, allowedEdges: ["left", "right"] })) === "right") ||
-            (isItemAfterSource && extractClosestEdge(attachClosestEdge({}, { element, input, allowedEdges: ["left", "right"] })) === "left")
+            (isItemBeforeSource &&
+              extractClosestEdge(
+                attachClosestEdge(
+                  {},
+                  { element, input, allowedEdges: ["left", "right"] },
+                ),
+              ) === "right") ||
+            (isItemAfterSource &&
+              extractClosestEdge(
+                attachClosestEdge(
+                  {},
+                  { element, input, allowedEdges: ["left", "right"] },
+                ),
+              ) === "left")
           );
 
           const data = getItemData(item, dragId, shouldShowIndicator);
@@ -195,28 +209,28 @@ export function SortListItem<T>({
   return (
     <div className="relative">
       <div
-        className={`group relative ${stateStyles[state.type] ?? ""
-          } ${isSelected ? "bg-sidebar-accent" : ""
-          }`}
+        className={`group relative ${stateStyles[state.type] ?? ""} ${
+          isSelected ? "bg-sidebar-accent" : ""
+        }`}
         ref={ref}
       >
         {/* 拖拽手柄 */}
-        { !disabled && (
-          <div className="absolute left-2 top-1/2 -translate-y-1/2 z-10 cursor-grab opacity-0 group-hover:opacity-100 transition-opacity" ref={dragHandleRef}>
+        {!disabled && (
+          <div
+            className="absolute left-2 top-1/2 z-10 -translate-y-1/2 cursor-grab opacity-0 transition-opacity group-hover:opacity-100"
+            ref={dragHandleRef}
+          >
             <GripVertical size={16} className="text-white" />
           </div>
         )}
-        <div
-          className="cursor-pointer"
-          onClick={onSelect}
-        >
-          {renderItem && (
-            renderItem(item, index)
-          )}
+        <div className="cursor-pointer" onClick={onSelect}>
+          {renderItem && renderItem(item, index)}
         </div>
       </div>
       {state.type === "is-dragging-over" && state.closestEdge ? (
-        <div className={`absolute top-0 bottom-0 -right-1 z-10 ${state.closestEdge === "left" ? "-left-1" : "left-full"}`}>
+        <div
+          className={`absolute -right-1 bottom-0 top-0 z-10 ${state.closestEdge === "left" ? "-left-1" : "left-full"}`}
+        >
           <DropIndicator edge={state.closestEdge} gap="0px" />
         </div>
       ) : null}

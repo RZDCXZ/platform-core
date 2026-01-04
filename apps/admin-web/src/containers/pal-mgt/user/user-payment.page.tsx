@@ -1,11 +1,11 @@
-import { ListPaymentsRequest } from '@haivivi/pal-sdk-ts';
-import { useParams } from 'react-router-dom';
+import { ListPaymentsRequest } from "@haivivi/pal-sdk-ts";
+import { useParams } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { usePaymentList } from 'src/features/pal-user';
-import { useSearch } from 'src/hook/search';
+import { AdTable } from "src/components/antd/ad-table";
+import { usePaymentList } from "src/features/pal-user";
+import { useSearch } from "src/hook/search";
 
-import { getUserPaymentColumns } from './user-payment.column';
+import { getUserPaymentColumns } from "./user-payment.column";
 
 const defaultQuery: ListPaymentsRequest = {
   _limit: 10,
@@ -33,7 +33,7 @@ function UserPaymentPage() {
   });
   const { _limit: limit = 10, _offset: offset = 0 } = request || {};
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -49,7 +49,7 @@ function UserPaymentPage() {
         columns={columns}
         title="开通记录"
         loading={loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={Payment}
         onChange={handleSearch}
         pagination={{

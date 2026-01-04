@@ -1,2 +1,2 @@
-export * from './portal';
-export * from './push';
+export * from "./portal";
+export * from "./push";

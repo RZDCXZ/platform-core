@@ -1,14 +1,14 @@
-import { ListTriggersRequest } from '@haivivi/pal-sdk-ts';
-import { Empty } from 'antd';
-import { useNavigate } from 'react-router-dom';
+import { ListTriggersRequest } from "@haivivi/pal-sdk-ts";
+import { Empty } from "antd";
+import { useNavigate } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { useTriggerList } from 'src/features/trigger';
-import { useSearch } from 'src/hook/search';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { useTriggerList } from "src/features/trigger";
+import { useSearch } from "src/hook/search";
 
-import { getTriggerColumns } from './trigger.column';
-import { TriggerSearchItems } from './trigger.search';
+import { getTriggerColumns } from "./trigger.column";
+import { TriggerSearchItems } from "./trigger.search";
 
 type SearchFormProps = {
   onSearch: (values: ListTriggersRequest) => void;
@@ -26,7 +26,7 @@ const TriggerPage: React.FC = () => {
 
   const navigate = useNavigate();
   const { _limit: limit = 10, _offset: offset = 0 } = listTriggersState.request || {};
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search,
       _offset: 0,
@@ -50,11 +50,11 @@ const TriggerPage: React.FC = () => {
       <AdTable
         columns={TriggerColumns}
         onAddNew={() => {
-          navigate('/pal/trigger/new');
+          navigate("/pal/trigger/new");
         }}
         title="触发器规则"
         loading={listTriggersState.loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={listTriggersState.result}
         onChange={handleSearch}
         onRefresh={handleRefresh}

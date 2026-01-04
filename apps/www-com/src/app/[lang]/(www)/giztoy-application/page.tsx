@@ -35,7 +35,8 @@ export default async function GiztoyApplication(props: ComponentProps) {
       androidUrl: "",
       iosUrl: "",
     },
-    slogan: lang === LANGUAGES.EN ? "Unlocking the future of play" : "解锁玩乐新纪元",
+    slogan:
+      lang === LANGUAGES.EN ? "Unlocking the future of play" : "解锁玩乐新纪元",
   };
 
   // 合并数据：当前语言 > 其他语言 > 默认数据

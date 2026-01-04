@@ -47,4 +47,3 @@ function DeviceMfrTable() {
 }
 
 export { DeviceMfrTable };
-

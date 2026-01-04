@@ -52,11 +52,11 @@ export default async function BulkCreateResourcePage(props: {
       }}
     >
       <BulkCreateResourceProvider
-          id={id}
-          initialLabelId={label ? label.id : ""}
-        >
-          <BulkCreateResource />
-        </BulkCreateResourceProvider>
+        id={id}
+        initialLabelId={label ? label.id : ""}
+      >
+        <BulkCreateResource />
+      </BulkCreateResourceProvider>
     </ContentContainer>
   );
 }

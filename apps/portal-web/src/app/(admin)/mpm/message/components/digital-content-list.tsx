@@ -18,7 +18,7 @@ export function DigitalContentList({
   }
 
   return (
-    <div className="space-y-2 mb-2">
+    <div className="mb-2 space-y-2">
       {digitalContentInfos.map((info, index) => {
         const isCharacter = info.type === "CHARACTOR";
         const resource = isCharacter ? info.character : info.chatTopic;
@@ -31,25 +31,18 @@ export function DigitalContentList({
           ? info.character?.mediaAssets?.avatar
           : info.chatTopic?.mediaAssets?.avatar;
 
-        const name = isCharacter
-          ? info.character?.name
-          : info.chatTopic?.title;
+        const name = isCharacter ? info.character?.name : info.chatTopic?.title;
 
         const typeLabel = isCharacter ? "角色" : "聊天主题";
 
         return (
-          <div
-            key={index}
-            className="flex items-center gap-3 rounded-lg pl-3"
-          >
+          <div key={index} className="flex items-center gap-3 rounded-lg pl-3">
             <div className="shrink-0">
               <MediaAssetPreview assets={avatarAssets} />
             </div>
-            <div className="flex flex-1 items-center gap-3 min-w-0">
-              <span className="text-sm w-[70px] shrink-0">
-                {typeLabel}
-              </span>
-              <div className="flex-1 min-w-0">
+            <div className="flex min-w-0 flex-1 items-center gap-3">
+              <span className="w-[70px] shrink-0 text-sm">{typeLabel}</span>
+              <div className="min-w-0 flex-1">
                 <TextTruncate text={name || ""} lines={1} />
               </div>
             </div>

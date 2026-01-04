@@ -21,8 +21,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 
-interface LanguageSelectProps
-  extends Omit<ControlledComboboxProps, "options"> {
+interface LanguageSelectProps extends Omit<ControlledComboboxProps, "options"> {
   excludeValues?: string[];
 }
 

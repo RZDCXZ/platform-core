@@ -40,15 +40,13 @@ async function StockItemListPage(props: {
     partner.id || "",
   ]);
   const { data: resellers = [] } = await listAllResellers();
-  const { data: sellers = [] } = await listSellersByPolicy([
-    partner.id || "",
-  ]);
-  const { data: mfrs = [] } = await listMfrsByPolicy([
-    partner.id || "",
-  ]);
+  const { data: sellers = [] } = await listSellersByPolicy([partner.id || ""]);
+  const { data: mfrs = [] } = await listMfrsByPolicy([partner.id || ""]);
 
   if (series.length > 0 && sellers.length > 0 && mfrs.length > 0) {
-    const deviceResp = await listStockItem(toQuery(searchParams, series, sellers, mfrs));
+    const deviceResp = await listStockItem(
+      toQuery(searchParams, series, sellers, mfrs),
+    );
     devices = deviceResp.data?.result || [];
     total = deviceResp.data?.total || 0;
   }

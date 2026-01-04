@@ -41,14 +41,17 @@ export function AudioTrackView({
   useEffect(() => {
     if (open && albumId) {
       setLoading(true);
-      listAlbumTracks(albumId, { _limit: 1000 }).then((data) => {
-        setTracks(data);
-      }).catch(() => {
-        toaster.error("歌曲列表加载失败");
-        setTracks([]);
-      }).finally(() => {
-        setLoading(false);
-      });
+      listAlbumTracks(albumId, { _limit: 1000 })
+        .then((data) => {
+          setTracks(data);
+        })
+        .catch(() => {
+          toaster.error("歌曲列表加载失败");
+          setTracks([]);
+        })
+        .finally(() => {
+          setLoading(false);
+        });
     } else {
       // 关闭弹窗时清空数据
       setTracks([]);
@@ -57,7 +60,9 @@ export function AudioTrackView({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- no need depend toaster
   }, [open, albumId]);
 
-  const title = loading ? `查看专辑"${albumTitle}"的歌曲` : `查看专辑"${albumTitle}"的歌曲 (${tracks.length})`;
+  const title = loading
+    ? `查看专辑"${albumTitle}"的歌曲`
+    : `查看专辑"${albumTitle}"的歌曲 (${tracks.length})`;
 
   return (
     <BaseDialog
@@ -65,29 +70,30 @@ export function AudioTrackView({
       onOpenChange={handleOpenChange}
       title={title}
       classNames={{
-        content: "w-[800px]! max-w-[800px]! max-h-[90vh] min-h-[400px] flex flex-col",
+        content:
+          "w-[800px]! max-w-[800px]! max-h-[90vh] min-h-[400px] flex flex-col",
         body: "flex flex-col overflow-hidden",
       }}
     >
       {loading ? (
-        <div className="flex items-center justify-center min-h-[400px]">
+        <div className="flex min-h-[400px] items-center justify-center">
           <Spin spinning={loading} />
         </div>
       ) : tracks.length === 0 ? (
-        <div className="flex items-center justify-center min-h-[400px] text-muted-foreground text-sm">
+        <div className="text-muted-foreground flex min-h-[400px] items-center justify-center text-sm">
           暂无数据
         </div>
       ) : (
-        <div className="flex flex-col h-full min-h-0">
+        <div className="flex h-full min-h-0 flex-col">
           {/* 固定表头 */}
-          <div className="grid grid-cols-[48px_200px_142px_136px] gap-4 items-center h-[40px] border-b border-foreground/5 flex-shrink-0 text-sm font-medium text-foreground/60">
+          <div className="border-foreground/5 text-foreground/60 grid h-[40px] flex-shrink-0 grid-cols-[48px_200px_142px_136px] items-center gap-4 border-b text-sm font-medium">
             <div className="ml-4">操作</div>
             <div>歌曲名</div>
             <div>标签</div>
             <div>作者</div>
           </div>
           {/* 可滚动内容区域 */}
-          <div className="flex-1 overflow-y-auto min-h-0">
+          <div className="min-h-0 flex-1 overflow-y-auto">
             {tracks.map((track) => {
               const tags = track.tags || [];
               const tagOptions = tags.map((tag) => ({
@@ -97,7 +103,7 @@ export function AudioTrackView({
               return (
                 <div
                   key={track.id}
-                  className="grid grid-cols-[48px_200px_142px_136px] gap-4 items-center py-2 border-b border-foreground/5"
+                  className="border-foreground/5 grid grid-cols-[48px_200px_142px_136px] items-center gap-4 border-b py-2"
                 >
                   <InlineAudioPlayer src={track.url} />
                   <TextTruncate text={track.title} lines={1} />
@@ -116,4 +122,3 @@ export function AudioTrackView({
     </BaseDialog>
   );
 }
-

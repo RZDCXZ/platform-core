@@ -36,10 +36,19 @@ const useHook = () => {
       if (result.success && result.data) {
         setData(result.data.result);
         const endTime = Date.now();
-        console.warn("数据请求完成:", new Date().toLocaleString(), `耗时: ${endTime - startTime}ms`, result.data.result);
+        console.warn(
+          "数据请求完成:",
+          new Date().toLocaleString(),
+          `耗时: ${endTime - startTime}ms`,
+          result.data.result,
+        );
       } else {
         const endTime = Date.now();
-        console.error("加载数据失败:", result.message, `耗时: ${endTime - startTime}ms`);
+        console.error(
+          "加载数据失败:",
+          result.message,
+          `耗时: ${endTime - startTime}ms`,
+        );
       }
     } catch (error) {
       const endTime = Date.now();
@@ -54,9 +63,9 @@ const useHook = () => {
   }, [handleSearch]);
   const handleExport = async () => {
     // 格式化数据，将占比字段格式化为带%的字符串
-    const formattedData = data.map(item => ({
+    const formattedData = data.map((item) => ({
       ...item,
-      deviceRatio: `${Number(item.deviceRatio).toFixed(2)}%`
+      deviceRatio: `${Number(item.deviceRatio).toFixed(2)}%`,
     }));
     const res = {
       result: formattedData,
@@ -73,7 +82,7 @@ const useHook = () => {
     handleSearch,
     exportVisible,
     setExportVisible,
-    handleExport
+    handleExport,
   };
 };
 

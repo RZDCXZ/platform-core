@@ -1,14 +1,14 @@
-import { PlusOutlined } from '@ant-design/icons';
-import { DndContext, DragEndEvent } from '@dnd-kit/core';
-import { restrictToVerticalAxis } from '@dnd-kit/modifiers';
-import { arrayMove, SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import { Button, Col, Flex, Popconfirm } from 'antd';
-import React, { useEffect, useState } from 'react';
+import { PlusOutlined } from "@ant-design/icons";
+import { DndContext, DragEndEvent } from "@dnd-kit/core";
+import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
+import { arrayMove, SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
+import { Button, Col, Flex, Popconfirm } from "antd";
+import React, { useEffect, useState } from "react";
 
-import FaqItem from './faq-item';
-import { FaqData } from './faq-title';
+import FaqItem from "./faq-item";
+import { FaqData } from "./faq-title";
 
-import { useSuppportContext } from '../support-page';
+import { useSuppportContext } from "../support-page";
 
 const FaqItemList: React.FC = () => {
   const { editorActions, faqData, selectedKey, supportPageActions, getCounter } = useSuppportContext();
@@ -32,19 +32,19 @@ const FaqItemList: React.FC = () => {
 
   return (
     <Col span={20}>
-      <div style={{ padding: 24, width: '100%' }}>
+      <div style={{ padding: 24, width: "100%" }}>
         <Flex justify="start" align="center" style={{ marginBottom: 24, height: 32 }}>
           <div
             style={{
-              fontWeight: 'bold',
+              fontWeight: "bold",
               maxWidth: 128,
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
               fontSize: 16,
             }}
           >
-            {selectedRow?.title || '基本信息'}
+            {selectedRow?.title || "基本信息"}
           </div>
           <Button
             type="link"
@@ -81,8 +81,8 @@ const FaqItemList: React.FC = () => {
               supportPageActions.updateFaqData((data) => {
                 const selectedRow = data.find((row) => row.key === selectedKey);
                 selectedRow.items.push({
-                  question: '点击输入问题文本…',
-                  answer: '点击输入回答文本…',
+                  question: "点击输入问题文本…",
+                  answer: "点击输入回答文本…",
                   key: getCounter(),
                 });
                 return data;
@@ -93,7 +93,7 @@ const FaqItemList: React.FC = () => {
             添加FAQ
           </Button>
         </Flex>
-        <div style={{ width: '100%' }}>
+        <div style={{ width: "100%" }}>
           <DndContext modifiers={[restrictToVerticalAxis]} onDragEnd={handleDragEnd}>
             <SortableContext
               items={selectedRow?.items.map((_, index) => index + 1) || []}

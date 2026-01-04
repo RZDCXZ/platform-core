@@ -1,9 +1,9 @@
-import { Button, Form, Input, message, Space, Spin, Switch } from 'antd';
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { styled } from 'styled-components';
+import { Button, Form, Input, message, Space, Spin, Switch } from "antd";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { styled } from "styled-components";
 
-import { ProjectSelect } from 'src/features/push/project';
+import { ProjectSelect } from "src/features/push/project";
 import {
   apiErrorMap,
   createProvider,
@@ -11,8 +11,8 @@ import {
   Provider,
   ProviderTypeSelect,
   updateProvider,
-} from 'src/features/push/provider';
-import { ApiError, passPushApiErrors } from 'src/services';
+} from "src/features/push/provider";
+import { ApiError, passPushApiErrors } from "src/services";
 
 import {
   AliyunSmsGroup,
@@ -20,7 +20,7 @@ import {
   JiGuangAppPushGroup,
   NodemailerEmailGroup,
   PostmarkEmailGroup,
-} from './provider.form';
+} from "./provider.form";
 
 const ProviderEditor: React.FC = () => {
   const navigate = useNavigate();
@@ -29,7 +29,7 @@ const ProviderEditor: React.FC = () => {
   const [data, setData] = useState<Provider>();
 
   const [loading, setLoading] = useState<boolean>(false);
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
 
   const [form] = Form.useForm();
 
@@ -43,12 +43,12 @@ const ProviderEditor: React.FC = () => {
     setData(res);
     setLoading(false);
   };
-  const providerType = Form.useWatch('type', form);
-  const smsEnabled = Form.useWatch(['channelConfig', 'sms', 'enabled'], form);
-  const marketSmsEnabled = Form.useWatch(['channelConfig', 'marketSms', 'enabled'], form);
-  const emailEnabled = Form.useWatch(['channelConfig', 'email', 'enabled'], form);
-  const marketEmailEnabled = Form.useWatch(['channelConfig', 'marketEmail', 'enabled'], form);
-  const appPushEnabled = Form.useWatch(['channelConfig', 'appPush', 'enabled'], form);
+  const providerType = Form.useWatch("type", form);
+  const smsEnabled = Form.useWatch(["channelConfig", "sms", "enabled"], form);
+  const marketSmsEnabled = Form.useWatch(["channelConfig", "marketSms", "enabled"], form);
+  const emailEnabled = Form.useWatch(["channelConfig", "email", "enabled"], form);
+  const marketEmailEnabled = Form.useWatch(["channelConfig", "marketEmail", "enabled"], form);
+  const appPushEnabled = Form.useWatch(["channelConfig", "appPush", "enabled"], form);
   useEffect(() => {
     if (isEdit) {
       getProvidersDetail();
@@ -64,16 +64,16 @@ const ProviderEditor: React.FC = () => {
     if (lastProviderType && providerType && lastProviderType !== providerType) {
       // 缓存上一个类型的短信相关字段
       const smsFields = form.getFieldsValue([
-        ['channelConfig', 'sms'],
-        ['channelConfig', 'marketSms'],
-        ['channelConfig', 'email'],
-        ['channelConfig', 'marketEmail'],
-        ['channelConfig', 'appPush'],
-        ['extras', 'sms'],
-        ['extras', 'marketSms'],
-        ['extras', 'email'],
-        ['extras', 'marketEmail'],
-        ['extras', 'appPush'],
+        ["channelConfig", "sms"],
+        ["channelConfig", "marketSms"],
+        ["channelConfig", "email"],
+        ["channelConfig", "marketEmail"],
+        ["channelConfig", "appPush"],
+        ["extras", "sms"],
+        ["extras", "marketSms"],
+        ["extras", "email"],
+        ["extras", "marketEmail"],
+        ["extras", "appPush"],
       ]);
       setTypeFormCache((prev) => ({
         ...prev,
@@ -99,19 +99,19 @@ const ProviderEditor: React.FC = () => {
     }
   }, [providerType]);
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
 
     if (isEdit) {
       navigate(`/push/providers/${params.id}/info`, { replace: true });
     } else {
-      navigate('/push/providers', { replace: true });
+      navigate("/push/providers", { replace: true });
     }
   };
   const onFailure = (err: ApiError) => {
     const ne = passPushApiErrors(err, apiErrorMap);
     if (ne.keys) {
       ne.keys.forEach((key) =>
-        form.setFields([{ name: key.includes('.') ? key.split('.') : key, errors: [ne.message[key]] }])
+        form.setFields([{ name: key.includes(".") ? key.split(".") : key, errors: [ne.message[key]] }])
       );
     } else {
       message.error(ne.message as string);
@@ -119,9 +119,9 @@ const ProviderEditor: React.FC = () => {
   };
   const handleFinished = async (values: any) => {
     const processSignatures = (value: string | string[]): string[] => {
-      if (value && typeof value === 'string') {
+      if (value && typeof value === "string") {
         return value
-          .split(',')
+          .split(",")
           .map((item) => item.trim())
           .filter(Boolean);
       } else if (Array.isArray(value)) {
@@ -135,7 +135,7 @@ const ProviderEditor: React.FC = () => {
           ...values.channelConfig[enabledKey],
           signatures: processSignatures(values.channelConfig?.[enabledKey]?.signatures),
         };
-        if (values.type === 'JIGUANG') {
+        if (values.type === "JIGUANG") {
           const timeValue = values.extras?.appPush?.TIMETOLIVE ?? 86400;
           processedValues.extras = JSON.stringify({
             ...values.extras,
@@ -150,11 +150,11 @@ const ProviderEditor: React.FC = () => {
       }
     };
 
-    processChannel('sms', 'sms');
-    processChannel('marketSms', 'marketSms');
-    processChannel('email', 'email');
-    processChannel('marketEmail', 'marketEmail');
-    processChannel('appPush', 'appPush');
+    processChannel("sms", "sms");
+    processChannel("marketSms", "marketSms");
+    processChannel("email", "email");
+    processChannel("marketEmail", "marketEmail");
+    processChannel("appPush", "appPush");
 
     if (isEdit) {
       try {
@@ -167,7 +167,7 @@ const ProviderEditor: React.FC = () => {
       try {
         await createProvider({
           ...processedValues,
-          status: 'ENABLED',
+          status: "ENABLED",
         });
         onSuccess();
       } catch (error) {
@@ -190,7 +190,7 @@ const ProviderEditor: React.FC = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑提供商' : '创建提供商'}</div>
+        <div className="title">{isEdit ? "编辑提供商" : "创建提供商"}</div>
       </Header>
       <Body>
         <Form
@@ -202,27 +202,27 @@ const ProviderEditor: React.FC = () => {
           onFinish={handleFinished}
           initialValues={initialValue}
         >
-          <Form.Item label="所属项目" name="projectId" rules={[{ required: true, message: '请选择所属项目' }]}>
+          <Form.Item label="所属项目" name="projectId" rules={[{ required: true, message: "请选择所属项目" }]}>
             <ProjectSelect placeholder="请选择" allowClear />
           </Form.Item>
-          <Form.Item label="提供商名称" name="name" rules={[{ required: true, message: '请输入提供商名称' }]}>
+          <Form.Item label="提供商名称" name="name" rules={[{ required: true, message: "请输入提供商名称" }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
-          <Form.Item label="提供商类型" name="type" rules={[{ required: true, message: '请选择提供商类型' }]}>
+          <Form.Item label="提供商类型" name="type" rules={[{ required: true, message: "请选择提供商类型" }]}>
             <ProviderTypeSelect placeholder="请选择" allowClear />
           </Form.Item>
-          <Form.Item label="提供商key" name="key" rules={[{ required: true, message: '请输入提供商代码' }]}>
+          <Form.Item label="提供商key" name="key" rules={[{ required: true, message: "请输入提供商代码" }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
-          <Form.Item label="联系人" name={['contact', 'name']}>
+          <Form.Item label="联系人" name={["contact", "name"]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
-          <Form.Item label="电话" name={['contact', 'phone']}>
+          <Form.Item label="电话" name={["contact", "phone"]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item
             label="邮箱"
-            name={['contact', 'email']}
+            name={["contact", "email"]}
             rules={[
               {
                 validator: (_, value) => {
@@ -231,7 +231,7 @@ const ProviderEditor: React.FC = () => {
                   }
                   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                   if (!emailPattern.test(value)) {
-                    return Promise.reject('请输入有效的邮箱地址');
+                    return Promise.reject("请输入有效的邮箱地址");
                   }
                   return Promise.resolve();
                 },
@@ -240,46 +240,46 @@ const ProviderEditor: React.FC = () => {
           >
             <Input placeholder="请输入" allowClear />
           </Form.Item>
-          <Form.Item label="网站" name={['contact', 'website']}>
+          <Form.Item label="网站" name={["contact", "website"]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
-          <Form.Item label="备注" name={['contact', 'notes']}>
+          <Form.Item label="备注" name={["contact", "notes"]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
-          {['HUOSHANYUN', 'ALIYUN'].includes(providerType) && (
+          {["HUOSHANYUN", "ALIYUN"].includes(providerType) && (
             <>
-              <Form.Item label="是否启用短信" name={['channelConfig', 'sms', 'enabled']}>
+              <Form.Item label="是否启用短信" name={["channelConfig", "sms", "enabled"]}>
                 <Switch defaultValue={null} />
               </Form.Item>
-              {smsEnabled && providerType === 'HUOSHANYUN' && <HuoshanyunSmsGroup prefix="sms" />}
-              {smsEnabled && providerType === 'ALIYUN' && <AliyunSmsGroup prefix="sms" />}
-              <Form.Item label="是否启用营销短信" name={['channelConfig', 'marketSms', 'enabled']}>
+              {smsEnabled && providerType === "HUOSHANYUN" && <HuoshanyunSmsGroup prefix="sms" />}
+              {smsEnabled && providerType === "ALIYUN" && <AliyunSmsGroup prefix="sms" />}
+              <Form.Item label="是否启用营销短信" name={["channelConfig", "marketSms", "enabled"]}>
                 <Switch defaultValue={null} />
               </Form.Item>
-              {marketSmsEnabled && providerType === 'HUOSHANYUN' && <HuoshanyunSmsGroup prefix="marketSms" />}
-              {marketSmsEnabled && providerType === 'ALIYUN' && <AliyunSmsGroup prefix="marketSms" />}
+              {marketSmsEnabled && providerType === "HUOSHANYUN" && <HuoshanyunSmsGroup prefix="marketSms" />}
+              {marketSmsEnabled && providerType === "ALIYUN" && <AliyunSmsGroup prefix="marketSms" />}
             </>
           )}
-          {['NODEMAILER', 'POSTMARK'].includes(providerType) && (
+          {["NODEMAILER", "POSTMARK"].includes(providerType) && (
             <>
-              <Form.Item label="是否启用电子邮件" name={['channelConfig', 'email', 'enabled']}>
+              <Form.Item label="是否启用电子邮件" name={["channelConfig", "email", "enabled"]}>
                 <Switch defaultValue={null} />
               </Form.Item>
-              {emailEnabled && providerType === 'NODEMAILER' && <NodemailerEmailGroup prefix="email" />}
-              {emailEnabled && providerType === 'POSTMARK' && <PostmarkEmailGroup prefix="email" />}
-              <Form.Item label="是否启用营销邮件" name={['channelConfig', 'marketEmail', 'enabled']}>
+              {emailEnabled && providerType === "NODEMAILER" && <NodemailerEmailGroup prefix="email" />}
+              {emailEnabled && providerType === "POSTMARK" && <PostmarkEmailGroup prefix="email" />}
+              <Form.Item label="是否启用营销邮件" name={["channelConfig", "marketEmail", "enabled"]}>
                 <Switch defaultValue={null} />
               </Form.Item>
-              {marketEmailEnabled && providerType === 'NODEMAILER' && <NodemailerEmailGroup prefix="marketEmail" />}
-              {marketEmailEnabled && providerType === 'POSTMARK' && <PostmarkEmailGroup prefix="marketEmail" />}
+              {marketEmailEnabled && providerType === "NODEMAILER" && <NodemailerEmailGroup prefix="marketEmail" />}
+              {marketEmailEnabled && providerType === "POSTMARK" && <PostmarkEmailGroup prefix="marketEmail" />}
             </>
           )}
-          {['JIGUANG'].includes(providerType) && (
+          {["JIGUANG"].includes(providerType) && (
             <>
-              <Form.Item label="是否启用推送通知" name={['channelConfig', 'appPush', 'enabled']}>
+              <Form.Item label="是否启用推送通知" name={["channelConfig", "appPush", "enabled"]}>
                 <Switch defaultValue={null} />
               </Form.Item>
-              {appPushEnabled && providerType === 'JIGUANG' && <JiGuangAppPushGroup prefix="appPush" />}
+              {appPushEnabled && providerType === "JIGUANG" && <JiGuangAppPushGroup prefix="appPush" />}
             </>
           )}
           <Form.Item wrapperCol={{ offset: 5 }}>
@@ -296,7 +296,7 @@ const ProviderEditor: React.FC = () => {
                   if (isEdit) {
                     navigate(`/push/providers/${params.id}/info`, { replace: true });
                   } else {
-                    navigate('/push/providers', { replace: true });
+                    navigate("/push/providers", { replace: true });
                   }
                 }}
               >

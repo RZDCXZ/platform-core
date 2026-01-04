@@ -32,7 +32,7 @@ function ChannelItem<T extends FieldValues>({
   const { setValue } = useFormContext<T>();
 
   return (
-    <div className="flex gap-2 items-start">
+    <div className="flex items-start gap-2">
       <div className="flex-1">
         <FormChannelSelect
           channelField={`channelItems.${index}.channel` as Path<T>}
@@ -47,7 +47,7 @@ function ChannelItem<T extends FieldValues>({
           <button
             type="button"
             onClick={onDelete}
-            className="text-foreground/60 hover:text-foreground/80 cursor-pointer transition-colors shrink-0 h-9 flex items-center justify-center"
+            className="text-foreground/60 hover:text-foreground/80 flex h-9 shrink-0 cursor-pointer items-center justify-center transition-colors"
             title="删除支付渠道"
           >
             <CircleMinus className="h-4 w-4" />
@@ -111,4 +111,3 @@ export function ChannelItemsList<T extends FieldValues>({
     </div>
   );
 }
-

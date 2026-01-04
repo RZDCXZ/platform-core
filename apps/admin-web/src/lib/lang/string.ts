@@ -1,4 +1,4 @@
-import { snakeCase, toUpper } from 'lodash';
+import { snakeCase, toUpper } from "lodash";
 
 export const upperSnakeCase = (str: string) => toUpper(snakeCase(str));
 
@@ -12,7 +12,7 @@ export const safeJSONParse = (str: string) => {
   }
 };
 
-export const notEmptyString = (str: string | undefined | null) => str && typeof str === 'string' && str.trim() !== '';
+export const notEmptyString = (str: string | undefined | null) => str && typeof str === "string" && str.trim() !== "";
 
 export const SafeString = (str?: string) => {
   return str && String(str);

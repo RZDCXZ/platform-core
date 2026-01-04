@@ -1,20 +1,20 @@
-import { Empty, MenuProps } from 'antd';
-import dayjs from 'dayjs';
-import { isArray } from 'lodash';
-import React, { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Empty, MenuProps } from "antd";
+import dayjs from "dayjs";
+import { isArray } from "lodash";
+import React, { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
 import {
   DigitalContentDraft,
   listDigitalContentDraft,
   ListDigitalContentDraftQuery,
-} from 'src/features/digital-content-draft';
-import { useSearch } from 'src/hook/search';
+} from "src/features/digital-content-draft";
+import { useSearch } from "src/hook/search";
 
-import { getDigitalContentDraftColumns, ListDigitalContentDraft, SearchValues } from './digital-content-draft.columns';
-import { DigitalContentDraftFilterItems } from './digital-content-draft.search';
+import { getDigitalContentDraftColumns, ListDigitalContentDraft, SearchValues } from "./digital-content-draft.columns";
+import { DigitalContentDraftFilterItems } from "./digital-content-draft.search";
 
 type SearchFormProps = {
   onSearch: (values: SearchValues) => void;
@@ -24,13 +24,13 @@ type SearchFormProps = {
 const defaultQuery: ListDigitalContentDraft = {
   limit: 10,
   offset: 0,
-  sort: '-createAt',
+  sort: "-createAt",
 };
 const toQuery = (props: SearchValues): ListDigitalContentDraftQuery => {
   const { createAt, ...rest } = props;
   if (createAt && isArray(createAt) && createAt[0] && createAt[1]) {
-    rest.createAt_gt = dayjs(props.createAt[0].toISOString()).startOf('minute').toISOString();
-    rest.createAt_lte = dayjs(props.createAt[1].toISOString()).endOf('minute').toISOString();
+    rest.createAt_gt = dayjs(props.createAt[0].toISOString()).startOf("minute").toISOString();
+    rest.createAt_lte = dayjs(props.createAt[1].toISOString()).endOf("minute").toISOString();
   } else if (props.createAt === null) {
     rest.createAt_gt = undefined;
     rest.createAt_lte = undefined;
@@ -44,7 +44,7 @@ const toQuery = (props: SearchValues): ListDigitalContentDraftQuery => {
 const DigitalContentDraftListPage: React.FC = () => {
   const navigate = useNavigate();
   const [search, setSearch] = useSearch<ListDigitalContentDraft>({
-    sort: '-createAt',
+    sort: "-createAt",
   });
   const [data, setData] = React.useState<DigitalContentDraft[]>([]);
   const [total, setTotal] = React.useState<number>(0);
@@ -65,15 +65,15 @@ const DigitalContentDraftListPage: React.FC = () => {
     getDigitalContentDraft();
   }, [shouldFetch]);
 
-  const handleSearch: SearchFormProps['onSearch'] = (props) => {
+  const handleSearch: SearchFormProps["onSearch"] = (props) => {
     setSearch({ ...search, offset: 0, ...props });
     setShouldFetch(true);
   };
 
   const columns = getDigitalContentDraftColumns({ search });
-  const newItems: MenuProps['items'] = [
+  const newItems: MenuProps["items"] = [
     {
-      key: '1',
+      key: "1",
       label: (
         <a rel="noopener noreferrer" onClick={() => navigate(`/portal/digital-content-draft/new`)}>
           音频
@@ -81,10 +81,8 @@ const DigitalContentDraftListPage: React.FC = () => {
       ),
     },
     {
-      key: '2',
-      label: (
-        <a rel="noopener noreferrer">视频</a>
-      ),
+      key: "2",
+      label: <a rel="noopener noreferrer">视频</a>,
     },
   ];
   return (
@@ -101,7 +99,7 @@ const DigitalContentDraftListPage: React.FC = () => {
         customAddItems={newItems}
         title="数字内容评审"
         loading={loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={data}
         onChange={(props) => {
           const { _limit, _offset, _sort, ...rest } = props;
@@ -109,7 +107,7 @@ const DigitalContentDraftListPage: React.FC = () => {
             ...rest,
             limit: _limit,
             offset: _offset,
-            sort: _sort as '-createAt' | 'createAt' | 'updateAt' | '-updateAt',
+            sort: _sort as "-createAt" | "createAt" | "updateAt" | "-updateAt",
           });
         }}
         onRefresh={getDigitalContentDraft}

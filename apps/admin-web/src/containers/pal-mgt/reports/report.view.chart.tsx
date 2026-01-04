@@ -1,6 +1,6 @@
-import ReactECharts from 'echarts-for-react';
+import ReactECharts from "echarts-for-react";
 
-import { ymd } from 'src/lib/lang/time';
+import { ymd } from "src/lib/lang/time";
 
 interface Duration {
   date: string;
@@ -17,32 +17,32 @@ const ReportViewChart = (props: ChartProps) => {
       top: 24,
     },
     tooltip: {
-      trigger: 'axis',
+      trigger: "axis",
       axisPointer: {
-        type: 'shadow',
+        type: "shadow",
       },
     },
     xAxis: {
-      type: 'category',
-      data: data.map((item) => ymd(item.date).slice(5, 10).replace('-', '.')),
-      boundaryGap: ['50%', '50%'],
+      type: "category",
+      data: data.map((item) => ymd(item.date).slice(5, 10).replace("-", ".")),
+      boundaryGap: ["50%", "50%"],
     },
     yAxis: {
-      type: 'value',
+      type: "value",
     },
     series: [
       {
-        type: 'bar',
+        type: "bar",
         data: data.map((item) => item.minutes),
-        barWidth: '30%',
+        barWidth: "30%",
         itemStyle: {
           borderRadius: [30, 30, 0, 0],
-          color: 'rgb(116,191,254)',
+          color: "rgb(116,191,254)",
         },
       },
     ],
   };
-  return <ReactECharts option={option} style={{ width: '520px', height: '300px' }} />;
+  return <ReactECharts option={option} style={{ width: "520px", height: "300px" }} />;
 };
 
 export default ReportViewChart;

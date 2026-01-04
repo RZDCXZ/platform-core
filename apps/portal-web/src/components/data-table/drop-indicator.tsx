@@ -34,33 +34,35 @@ const offsetToAlignTerminalWithLine = (strokeSize - terminalSize) / 2;
 /**
  * This is a tailwind port of `@atlaskit/pragmatic-drag-and-drop-react-drop-indicator/box`
  */
-export function DropIndicator({ edge, gap,className = "", }: { edge: Edge; gap: string ,className?: string}) {
+export function DropIndicator({
+  edge,
+  gap,
+  className = "",
+}: {
+  edge: Edge;
+  gap: string;
+  className?: string;
+}) {
   const lineOffset = `calc(-0.5 * (${gap} + ${strokeSize}px))`;
 
   const orientation = edgeToOrientationMap[edge];
 
   return (
-     <div
-      className={`
-        pointer-events-none absolute z-10 left-2 box-border bg-blue-700
-        ${orientationStyles[orientation]}
-        ${edgeStyles[edge]}
-        ${className}
-      `}
-      style={{
-        "--line-thickness": `${strokeSize}px`,
-        "--line-offset": lineOffset,
-        "--terminal-size": `${terminalSize}px`,
-        "--terminal-radius": `${terminalSize / 2}px`,
-        "--negative-terminal-size": `-${terminalSize}px`,
-        "--offset-terminal": `${offsetToAlignTerminalWithLine}px`,
-      } as CSSProperties}
+    <div
+      className={`pointer-events-none absolute left-2 z-10 box-border bg-blue-700 ${orientationStyles[orientation]} ${edgeStyles[edge]} ${className} `}
+      style={
+        {
+          "--line-thickness": `${strokeSize}px`,
+          "--line-offset": lineOffset,
+          "--terminal-size": `${terminalSize}px`,
+          "--terminal-radius": `${terminalSize / 2}px`,
+          "--negative-terminal-size": `-${terminalSize}px`,
+          "--offset-terminal": `${offsetToAlignTerminalWithLine}px`,
+        } as CSSProperties
+      }
     >
       <span
-        className={`
-          block w-2 h-2 border-2 border-blue-700 bg-white rounded-full
-          absolute -left-2 top-1/2 -translate-y-1/2
-        `}
+        className={"absolute -left-2 top-1/2 block h-2 w-2 -translate-y-1/2 rounded-full border-2 border-blue-700 bg-white"}
       />
     </div>
   );

@@ -1,4 +1,8 @@
-import { Character, getCharacter, listCharacters } from "@haivivi/pal-sdk-ts-fetch";
+import {
+  Character,
+  getCharacter,
+  listCharacters,
+} from "@haivivi/pal-sdk-ts-fetch";
 import {
   DeviceGenRecord,
   DeviceMfr,
@@ -58,10 +62,15 @@ export interface ScopeHandler extends BaseHandler {
 /**
  * 资源处理器配置映射
  */
-export const RESOURCE_HANDLERS: Record<ResourcePolicyResourceType, ResourceHandler> = {
+export const RESOURCE_HANDLERS: Record<
+  ResourcePolicyResourceType,
+  ResourceHandler
+> = {
   [ResourcePolicyResourceType.CHARACTER]: {
     getResource: async (resourceId: string) => {
-      const response = await getCharacter({ path: { characterId: resourceId } });
+      const response = await getCharacter({
+        path: { characterId: resourceId },
+      });
       return response.data;
     },
     listResource: async (resourceIds: string[]) => {
@@ -81,7 +90,9 @@ export const RESOURCE_HANDLERS: Record<ResourcePolicyResourceType, ResourceHandl
   },
   [ResourcePolicyResourceType.DEVICE_SERIES]: {
     getResource: async (resourceId: string) => {
-      const response = await getDeviceSeries({ path: { searchCriteria: resourceId } });
+      const response = await getDeviceSeries({
+        path: { searchCriteria: resourceId },
+      });
       return response.data;
     },
     listResource: async (resourceIds: string[]) => {
@@ -96,7 +107,8 @@ export const RESOURCE_HANDLERS: Record<ResourcePolicyResourceType, ResourceHandl
     resultField: "deviceSeries",
     filterBuilder: (resource: DeviceSeries) => {
       const filters: string[] = [];
-      if (resource.seriesName) filters.push(`seriesName:${resource.seriesName}`);
+      if (resource.seriesName)
+        filters.push(`seriesName:${resource.seriesName}`);
       if (resource.seriesNo) filters.push(`seriesNo:${resource.seriesNo}`);
       return filters;
     },
@@ -148,7 +160,9 @@ export const RESOURCE_HANDLERS: Record<ResourcePolicyResourceType, ResourceHandl
   },
   [ResourcePolicyResourceType.DEVICE_SELLER]: {
     getResource: async (resourceId: string) => {
-      const response = await getDeviceSeller({ path: { searchCriteria: resourceId } });
+      const response = await getDeviceSeller({
+        path: { searchCriteria: resourceId },
+      });
       return response.data;
     },
     listResource: async (resourceIds: string[]) => {
@@ -163,14 +177,17 @@ export const RESOURCE_HANDLERS: Record<ResourcePolicyResourceType, ResourceHandl
     resultField: "deviceSeller",
     filterBuilder: (resource: DeviceSeller) => {
       const filters: string[] = [];
-      if (resource.sellerName) filters.push(`sellerName:${resource.sellerName}`);
+      if (resource.sellerName)
+        filters.push(`sellerName:${resource.sellerName}`);
       if (resource.sellerNo) filters.push(`sellerNo:${resource.sellerNo}`);
       return filters;
     },
   },
   [ResourcePolicyResourceType.DEVICE_GEN_RECORD]: {
     getResource: async (resourceId: string) => {
-      const response = await getDeviceGenRecord({ path: { deviceGenRecordId: resourceId } });
+      const response = await getDeviceGenRecord({
+        path: { deviceGenRecordId: resourceId },
+      });
       return response.data;
     },
     listResource: async (resourceIds: string[]) => {
@@ -194,7 +211,9 @@ export const RESOURCE_HANDLERS: Record<ResourcePolicyResourceType, ResourceHandl
   },
   [ResourcePolicyResourceType.DEVICE_MFR]: {
     getResource: async (resourceId: string) => {
-      const response = await getDeviceMfr({ path: { searchCriteria: resourceId } });
+      const response = await getDeviceMfr({
+        path: { searchCriteria: resourceId },
+      });
       return response.data;
     },
     listResource: async (resourceIds: string[]) => {

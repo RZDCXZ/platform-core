@@ -65,8 +65,8 @@ export class IndexSyncService extends BaseIndexSyncService {
 
     return {
       enabled: indexSync.enabled,
-      failOnError: indexSync.failOnError ?? process.env.NODE_ENV !== "production",
+      failOnError:
+        indexSync.failOnError ?? process.env.NODE_ENV !== "production",
     };
   }
 }
-

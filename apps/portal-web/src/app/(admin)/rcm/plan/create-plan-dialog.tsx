@@ -3,17 +3,11 @@
 import { useFormDialog, FormDialog } from "@/components/dialog/form-dialog";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
-import {
-  planPeriodOptions,
-  planTypeOptions,
-} from "@/features/plan/dto";
+import { planPeriodOptions, planTypeOptions } from "@/features/plan/dto";
 
 import { createPlanAction } from "./action";
 import { ChannelItemsList } from "./components/channel-items-list";
-import {
-  createPlanSchema,
-  type CreatePlanSchemaType,
-} from "./schema";
+import { createPlanSchema, type CreatePlanSchemaType } from "./schema";
 import { usePlan } from "./use-plan";
 
 export function CreatePlanDialog() {
@@ -33,7 +27,10 @@ export function CreatePlanDialog() {
         const createDto = {
           ...data,
           channelItems: data.channelItems
-            .filter((item) => item.channel && item.config && item.config.trim().length > 0)
+            .filter(
+              (item) =>
+                item.channel && item.config && item.config.trim().length > 0,
+            )
             .map((item) => ({
               channel: item.channel!,
               config: item.config!,
@@ -113,4 +110,3 @@ export function CreatePlanDialog() {
     </FormDialog>
   );
 }
-

@@ -105,10 +105,10 @@ export class DeviceLogService {
     const savedDeviceLog = await createdDeviceLog.save();
 
     // 触发合规检查（对特定类型的设备日志进行检查）
-    if(
+    if (
       savedDeviceLog.type === DeviceLogType.AIOT_INPUT_MESSAGE ||
       savedDeviceLog.type === DeviceLogType.AITO_OUTPUT_MESSAGE
-    ){
+    ) {
       await this.complianceService.triggerComplianceCheck(
         savedDeviceLog.id,
         createDto,

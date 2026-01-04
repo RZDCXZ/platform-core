@@ -1,11 +1,11 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { CreateAccessPolicyDto, ResourceType, ScopeLevel } from '@haivivi/pal-sdk-ts';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { CreateAccessPolicyDto, ResourceType, ScopeLevel } from "@haivivi/pal-sdk-ts";
 
-import { PAL_PROJECT_KEY } from 'src/config';
-import { toAccessPolicyResourceTypeText, toAccessPolicyScopeLevelText } from 'src/features/access-policy/crud';
-import { aiot, auth, pal, pms } from 'src/services';
+import { PAL_PROJECT_KEY } from "src/config";
+import { toAccessPolicyResourceTypeText, toAccessPolicyScopeLevelText } from "src/features/access-policy/crud";
+import { aiot, auth, pal, pms } from "src/services";
 
-import { getUsersWithToken } from '..';
+import { getUsersWithToken } from "..";
 
 export const cookAccessPolicy = async (count: number = 30) => {
   const users = await getUsersWithToken();

@@ -159,7 +159,7 @@ export class AccessPolicyService {
     private readonly audioTrackService: AudioTrackService,
     @Inject(forwardRef(() => AlbumService))
     private readonly albumService: AlbumService,
-    @Inject("REDIS_CLIENT") private readonly redisClient: RedisClientType
+    @Inject("REDIS_CLIENT") private readonly redisClient: RedisClientType,
   ) {}
 
   async checkScope(scope: string, scopeLevel: ScopeLevel) {
@@ -527,7 +527,9 @@ export class AccessPolicyService {
       ResourceType.PODCAST,
       ResourceType.VOICE,
     ];
-    const isSupportedResourceType = supportedResourceTypes.includes(accessPolicy.resourceType);
+    const isSupportedResourceType = supportedResourceTypes.includes(
+      accessPolicy.resourceType,
+    );
 
     if (settings.accessPolicyCache.enabled && isSupportedResourceType) {
       let cacheKeyPrefix: string | undefined;
@@ -537,7 +539,8 @@ export class AccessPolicyService {
           cacheKeyPrefix = settings.accessPolicyCache.cacheKeys.character;
           break;
         case ScopeLevel.DEVICE_SERIES_CODE:
-          cacheKeyPrefix = settings.accessPolicyCache.cacheKeys.deviceSeriesCode;
+          cacheKeyPrefix =
+            settings.accessPolicyCache.cacheKeys.deviceSeriesCode;
           break;
         case ScopeLevel.USER_SCOPE:
           cacheKeyPrefix = settings.accessPolicyCache.cacheKeys.userScope;

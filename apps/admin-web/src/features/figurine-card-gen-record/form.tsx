@@ -1,7 +1,7 @@
-import { Select } from 'antd';
-import { SelectProps } from 'antd/lib';
+import { Select } from "antd";
+import { SelectProps } from "antd/lib";
 
-import { figurineCardGenRecordStatusnUiList } from './crud';
+import { figurineCardGenRecordStatusnUiList } from "./crud";
 
 export function FigurineCardGenRecordSelect(props: SelectProps) {
   return (

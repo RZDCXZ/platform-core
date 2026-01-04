@@ -1,15 +1,15 @@
-import { ListAchievementsRequest } from '@haivivi/pal-sdk-ts';
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { ListAchievementsRequest } from "@haivivi/pal-sdk-ts";
+import React from "react";
+import { useNavigate } from "react-router-dom";
 
-import { SearchForm } from 'src/components/antd/search-form';
-import { useAchievementList } from 'src/features/achievements';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
+import { SearchForm } from "src/components/antd/search-form";
+import { useAchievementList } from "src/features/achievements";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
 
-import AchievementTypeDrawer from './achievement-type.drawer';
-import { AchievementSearchItems } from './achievement.search';
-import AchievementTable from './achievement.table';
+import AchievementTypeDrawer from "./achievement-type.drawer";
+import { AchievementSearchItems } from "./achievement.search";
+import AchievementTable from "./achievement.table";
 
 type SearchFormProps = {
   onSearch: (value: ListAchievementsRequest) => void;
@@ -47,7 +47,7 @@ const AchievementPage: React.FC = () => {
   const [search, setSearch] = useSearch<ListAchievementsRequest>();
   const [listAchievementState, listAchievements] = useAchievementList(toQuery(search));
   const { _limit: limit = 0, _offset: offset = 0 } = listAchievementState.request || {};
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search,
       _offset: 0,
@@ -58,7 +58,7 @@ const AchievementPage: React.FC = () => {
     listAchievements(listAchievementState.request);
   };
   const handleAdd = () => {
-    navigate('new');
+    navigate("new");
   };
   const handleAddClassify = () => {
     dispatch.setShowClassifyDrawer(true);

@@ -1,8 +1,8 @@
-import { AxiosResponse } from 'axios';
-import { toNumber } from 'lodash';
-import { useEffect } from 'react';
+import { AxiosResponse } from "axios";
+import { toNumber } from "lodash";
+import { useEffect } from "react";
 
-import { useSlice } from '../react-slice';
+import { useSlice } from "../react-slice";
 
 export type Response<T> = Promise<AxiosResponse<T>>;
 
@@ -30,12 +30,12 @@ const reducers = {
     state.request = payload;
     state.requestAt = new Date();
   },
-  success: (state: ApiState, payload: any & { 'x-total-count'?: number }) => {
+  success: (state: ApiState, payload: any & { "x-total-count"?: number }) => {
     state.loading = false;
     state.fetched = true;
     state.result = payload;
     state.successAt = new Date();
-    state.total = payload['x-total-count'];
+    state.total = payload["x-total-count"];
   },
   failure: (state: ApiState, payload: any) => {
     state.loading = false;
@@ -66,7 +66,7 @@ export const useApi = <K = any, T = any>(api: (req: K) => Response<T>, options?:
 
     try {
       const { data, headers } = await api(req);
-      if (headers['x-total-count']) Object.assign(data, { 'x-total-count': toNumber(headers['x-total-count']) });
+      if (headers["x-total-count"]) Object.assign(data, { "x-total-count": toNumber(headers["x-total-count"]) });
       actions.success(data);
       options?.onSuccess?.(data, req);
       return data;

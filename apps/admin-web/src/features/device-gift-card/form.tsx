@@ -1,12 +1,12 @@
-import { DeviceGiftCard } from '@haivivi/pal-sdk-ts';
-import { Empty, Select, SelectProps, Spin } from 'antd';
-import { debounce } from 'lodash';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { DeviceGiftCard } from "@haivivi/pal-sdk-ts";
+import { Empty, Select, SelectProps, Spin } from "antd";
+import { debounce } from "lodash";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { useApi } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import { useApi } from "src/lib/react-api";
+import { pal } from "src/services";
 
-interface DebounceSelectProps extends Omit<SelectProps, 'onSelect'> {
+interface DebounceSelectProps extends Omit<SelectProps, "onSelect"> {
   debounceTimeout?: number;
   onSelect?: (value: string, option: DeviceGiftCard) => void;
 }

@@ -1,14 +1,14 @@
-import { UpdateResellerDto } from '@haivivi/pms-sdk-ts';
-import { Button, Form, Input, message, Space, Spin } from 'antd';
-import { isEmpty } from 'lodash';
-import React from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { UpdateResellerDto } from "@haivivi/pms-sdk-ts";
+import { Button, Form, Input, message, Space, Spin } from "antd";
+import { isEmpty } from "lodash";
+import React from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { resellerApiErrorMap, useReseller } from 'src/features/reseller';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, PassApiError, pms } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { resellerApiErrorMap, useReseller } from "src/features/reseller";
+import { useApi } from "src/lib/react-api";
+import { ApiError, PassApiError, pms } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -36,7 +36,7 @@ export const ApiErrors = (err: ApiError, map: { [key: string]: { [key: string]: 
   const cacheKeys = [];
   if (!details.length || isEmpty(details)) return err;
   details.forEach(({ field, message }) => {
-    field.split(',').forEach((key) => {
+    field.split(",").forEach((key) => {
       cacheKeys.push(key);
       if (map[code]?.[String(key)]) {
         messageObj[key] = map[code]?.[String(key)];
@@ -59,7 +59,7 @@ const ResellerEditorPage: React.FC = () => {
   const [{ result: reseller, fetched, error }] = useReseller(param.id);
 
   const onSuccess = () => {
-    message.success('编辑成功');
+    message.success("编辑成功");
     nav(`/product-mgt/settings/reseller/${param.id}/info`);
   };
   const onFailure = (err: ApiError) => {
@@ -92,19 +92,19 @@ const ResellerEditorPage: React.FC = () => {
   return (
     <>
       <Header>
-        <div className="title">{'编辑经销商'}</div>
+        <div className="title">{"编辑经销商"}</div>
       </Header>
       <Body>
         <Form
           disabled={loading}
           form={form}
-          style={{ width: '40%' }}
+          style={{ width: "40%" }}
           labelCol={{ span: 5 }}
           wrapperCol={{ span: 19 }}
           onFinish={handleFinished}
           initialValues={{ name: reseller.name, description: reseller.description, bu: reseller.bu }}
         >
-          <Form.Item label="经销商名" name="name" rules={[{ required: true, message: '请输入经销商名' }]}>
+          <Form.Item label="经销商名" name="name" rules={[{ required: true, message: "请输入经销商名" }]}>
             <Input placeholder="请输入经销商名" />
           </Form.Item>
 
@@ -112,7 +112,7 @@ const ResellerEditorPage: React.FC = () => {
             <Input placeholder="请输入" />
           </Form.Item>
 
-          <Form.Item label="商业单位" name="bu" rules={[{ required: true, message: '请填写商业单位' }]}>
+          <Form.Item label="商业单位" name="bu" rules={[{ required: true, message: "请填写商业单位" }]}>
             <Input placeholder="请填写商业单位" />
           </Form.Item>
 

@@ -20,7 +20,8 @@ export function AboutUsTitleMobile({ imageUrl }: ComponentProps) {
       ? t`致力于打造全新游戏体验的玩具公司`.split("\n")
       : [t`致力于打造全新游戏体验的玩具公司`];
   const subTitleFontSize = lang === LANGUAGES.EN ? 14 : 16;
-  const subLeading = lang === LANGUAGES.EN ? "leading-[20px]" : "leading-[24px]";
+  const subLeading =
+    lang === LANGUAGES.EN ? "leading-[20px]" : "leading-[24px]";
   return (
     <div className="customDesktop:hidden flex w-full flex-col items-center justify-start bg-white text-black">
       <div className="h-[124px]" />
@@ -41,7 +42,7 @@ export function AboutUsTitleMobile({ imageUrl }: ComponentProps) {
       <div className="h-2" />
       <div
         className={`w-full text-center text-[16px] leading-[20px] ${lang === LANGUAGES.EN ? "font-light" : ""} `}
-        style={{ transform: `scale(${scale})`, animationDelay: "500ms"  }}
+        style={{ transform: `scale(${scale})`, animationDelay: "500ms" }}
       >
         {subTitle.map((line) => (
           <div

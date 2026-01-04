@@ -165,12 +165,13 @@ const useHook = ({
       const updatePayload =
         columnId === "_batch"
           ? (value as Record<string, unknown>)
-          : (columnId === "tunedLLMBackupId" || columnId === "voiceBackupId") && value === ""
+          : (columnId === "tunedLLMBackupId" || columnId === "voiceBackupId") &&
+              value === ""
             ? { [columnId]: null }
             : { [columnId]: value };
       const response = await callActionWithIntercept(
         () => updateCharacterAction(characterId, updatePayload),
-        { toast: toaster }
+        { toast: toaster },
       );
 
       if (!response) return;
@@ -214,11 +215,12 @@ const useHook = ({
       const createResults = await Promise.all(
         added.map((value, i) =>
           callActionWithIntercept(
-            () => createAccessPolicyAction({
-              ...createConfig(value, i),
-              displayOrder: baseOrder + i / 1000,
-            }),
-            { toast: toaster }
+            () =>
+              createAccessPolicyAction({
+                ...createConfig(value, i),
+                displayOrder: baseOrder + i / 1000,
+              }),
+            { toast: toaster },
           ),
         ),
       );
@@ -227,7 +229,9 @@ const useHook = ({
       if (hasIntercepted) {
         throw new Error("INTERCEPTED"); // 被拦截，抛出特殊错误
       }
-      const failedResult = createResults.find((result) => result && !result.success);
+      const failedResult = createResults.find(
+        (result) => result && !result.success,
+      );
       if (failedResult) {
         throw new Error(failedResult.message);
       }
@@ -239,7 +243,7 @@ const useHook = ({
         removed.map((shelfItem) =>
           callActionWithIntercept(
             () => deleteAccessPolicyAction(shelfItem.accessPolicyId),
-            { toast: toaster }
+            { toast: toaster },
           ),
         ),
       );
@@ -248,7 +252,9 @@ const useHook = ({
       if (hasIntercepted) {
         throw new Error("INTERCEPTED"); // 被拦截，抛出特殊错误
       }
-      const failedResult = deleteResults.find((result) => result && !result.success);
+      const failedResult = deleteResults.find(
+        (result) => result && !result.success,
+      );
       if (failedResult) {
         throw new Error(failedResult.message);
       }

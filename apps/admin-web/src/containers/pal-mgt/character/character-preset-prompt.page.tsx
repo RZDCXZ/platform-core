@@ -1,13 +1,13 @@
-import { ListPresetPromptsRequest } from '@haivivi/pal-sdk-ts';
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { ListPresetPromptsRequest } from "@haivivi/pal-sdk-ts";
+import React from "react";
+import { useNavigate } from "react-router-dom";
 
-import { SearchForm } from 'src/components/antd/search-form';
-import { useListPresetPrompts } from 'src/features/character';
-import { useSearch } from 'src/hook/search';
+import { SearchForm } from "src/components/antd/search-form";
+import { useListPresetPrompts } from "src/features/character";
+import { useSearch } from "src/hook/search";
 
-import { PresetPromptSearchItem } from './character-preset-prompt.search';
-import PresetPromptTable from './character-preset-prompt.table';
+import { PresetPromptSearchItem } from "./character-preset-prompt.search";
+import PresetPromptTable from "./character-preset-prompt.table";
 
 type SearchFormProps = {
   onSearch: (value: ListPresetPromptsRequest) => void;
@@ -31,7 +31,7 @@ const PresetPromptPage: React.FC = () => {
   const [search, setSearch] = useSearch<ListPresetPromptsRequest>();
   const [listPromptState, listPresetPrompts] = useListPresetPrompts(toQuery(search));
   const { _limit: limit = 0, _offset: offset = 0 } = listPromptState.request || {};
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search,
       _offset: 0,
@@ -42,7 +42,7 @@ const PresetPromptPage: React.FC = () => {
     listPresetPrompts(listPromptState.request);
   };
   const handleAdd = () => {
-    navigate('new');
+    navigate("new");
   };
 
   return (

@@ -1,9 +1,6 @@
 import { isArray } from "lodash";
 
-import type {
-  DeviceStockStatus,
-  ListDeviceQuery,
-} from "@/features/device";
+import type { DeviceStockStatus, ListDeviceQuery } from "@/features/device";
 import { DeviceMfr } from "@/features/device-mfr";
 import { DeviceSeller } from "@/features/device-seller";
 import { DeviceSeries } from "@/features/device-series";
@@ -16,7 +13,8 @@ export const toQuery = (
   allSellers: DeviceSeller[],
   allMfrs: DeviceMfr[],
 ): ListDeviceQuery => {
-  const { stockStatus, stockReseller, seriesId, sellerId, mfrId, ...rest } = searchParams;
+  const { stockStatus, stockReseller, seriesId, sellerId, mfrId, ...rest } =
+    searchParams;
   let filterSeriesIds: string[] = [];
   let filterSellerIds: string[] = [];
   let filterMfrIds: string[] = [];
@@ -38,9 +36,7 @@ export const toQuery = (
     filterMfrIds = isArray(mfrId) ? mfrId : [mfrId];
   }
   const allMfrIds = allMfrs.map((item) => item.id);
-  const validMfrIds = allMfrIds.filter((id) =>
-    filterMfrIds.includes(id),
-  );
+  const validMfrIds = allMfrIds.filter((id) => filterMfrIds.includes(id));
   const { limit, offset } = parsePaginationParams(searchParams);
   return {
     offset,

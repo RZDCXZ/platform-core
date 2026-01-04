@@ -1,21 +1,21 @@
-import { Gear } from '@haivivi/aiot-sdk-ts';
-import { Empty, Select, SelectProps, Spin } from 'antd';
-import { debounce } from 'lodash';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Gear } from "@haivivi/aiot-sdk-ts";
+import { Empty, Select, SelectProps, Spin } from "antd";
+import { debounce } from "lodash";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { PAL_PROJECT_KEY } from 'src/config';
-import { useApi } from 'src/lib/react-api';
-import { aiot } from 'src/services';
+import { PAL_PROJECT_KEY } from "src/config";
+import { useApi } from "src/lib/react-api";
+import { aiot } from "src/services";
 
 interface DebounceSelectProps extends SelectProps {
   projectKey?: string;
   debounceTimeout?: number;
-  labelField?: 'id' | 'sn' | 'eid';
-  valueField?: 'id' | 'sn' | 'eid';
+  labelField?: "id" | "sn" | "eid";
+  valueField?: "id" | "sn" | "eid";
 }
 
 export function AsyncGearSelect({ debounceTimeout = 800, ...props }: DebounceSelectProps) {
-  const { projectKey = PAL_PROJECT_KEY, labelField = 'id', valueField = 'id' } = props;
+  const { projectKey = PAL_PROJECT_KEY, labelField = "id", valueField = "id" } = props;
   const [, getProjectGear] = useApi(aiot.getProjectGear);
 
   const [fetching, setFetching] = useState(false);
@@ -34,17 +34,17 @@ export function AsyncGearSelect({ debounceTimeout = 800, ...props }: DebounceSel
 
   const fetchGearList = async (input: string) => {
     if (input) {
-      if (labelField === 'id') {
+      if (labelField === "id") {
         return getProjectGear({ projectSearchCriteria: `key:${projectKey}`, gearSearchCriteria: input }).then((res) =>
           getOptions(res ? [res] : [])
         );
       }
-      if (labelField === 'eid') {
+      if (labelField === "eid") {
         return getProjectGear({ projectSearchCriteria: `key:${projectKey}`, gearSearchCriteria: `eid:${input}` }).then(
           (res) => getOptions(res ? [res] : [])
         );
       }
-      if (labelField === 'sn') {
+      if (labelField === "sn") {
         return getProjectGear({ projectSearchCriteria: `key:${projectKey}`, gearSearchCriteria: `sn:${input}` }).then(
           (res) => getOptions(res ? [res] : [])
         );

@@ -1,12 +1,12 @@
-import { CreateDeviceSellerDto } from '@haivivi/pms-sdk-ts';
-import { Button, Form, Input, message, Space, Spin } from 'antd';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { CreateDeviceSellerDto } from "@haivivi/pms-sdk-ts";
+import { Button, Form, Input, message, Space, Spin } from "antd";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { deviceSellerApiErrorMap, useDeviceSeller, LicenseTypeSelect } from 'src/features/device-seller';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, passPalApiErrors, pms } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { deviceSellerApiErrorMap, LicenseTypeSelect, useDeviceSeller } from "src/features/device-seller";
+import { useApi } from "src/lib/react-api";
+import { ApiError, passPalApiErrors, pms } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -32,17 +32,17 @@ const DeviceSellerEditorPage = () => {
   const location = useLocation();
   const params = useParams();
 
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
 
   const [{ result: deviceSeller, fetched, error }] = useDeviceSeller(params.id);
 
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
 
     if (isEdit) {
       navigate(`/product-mgt/settings/sellers/info/${params.id}`, { replace: true });
     } else {
-      navigate('/product-mgt/settings/sellers', { replace: true });
+      navigate("/product-mgt/settings/sellers", { replace: true });
     }
   };
   const onFailure = (err: ApiError) => {
@@ -86,7 +86,7 @@ const DeviceSellerEditorPage = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑销售渠道' : '新建销售渠道'}</div>
+        <div className="title">{isEdit ? "编辑销售渠道" : "新建销售渠道"}</div>
       </Header>
       <Body>
         <Form
@@ -101,13 +101,11 @@ const DeviceSellerEditorPage = () => {
           <Form.Item hidden={!isEdit} label="销售渠道编号" name="sellerNo">
             <Input placeholder="请填写销售渠道编号" disabled />
           </Form.Item>
-          <Form.Item label="销售渠道名称" name="sellerName" rules={[{ required: true, message: '请填写销售渠道名称' }]}>
+          <Form.Item label="销售渠道名称" name="sellerName" rules={[{ required: true, message: "请填写销售渠道名称" }]}>
             <Input placeholder="请填写销售渠道名称" />
           </Form.Item>
           <Form.Item label="许可证类型" name="licenseType">
-            <LicenseTypeSelect
-              mode="multiple"
-            />
+            <LicenseTypeSelect mode="multiple" />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>
@@ -123,7 +121,7 @@ const DeviceSellerEditorPage = () => {
                   if (isEdit) {
                     navigate(`/product-mgt/settings/sellers/info/${params.id}`, { replace: true });
                   } else {
-                    navigate('/product-mgt/settings/sellers', { replace: true });
+                    navigate("/product-mgt/settings/sellers", { replace: true });
                   }
                 }}
               >

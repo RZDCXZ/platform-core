@@ -227,9 +227,11 @@ export class DeviceLogBackupService {
       throw new BadRequestException("No logIds found in deviceLogBackup.");
     }
 
-    const deviceLogs = await this.deviceLogModel.find({
-      _id: { $in: logIds },
-    }).exec();
+    const deviceLogs = await this.deviceLogModel
+      .find({
+        _id: { $in: logIds },
+      })
+      .exec();
 
     if (status === DeviceLogBackupStatus.CLOSE) {
       deviceLogs.length &&

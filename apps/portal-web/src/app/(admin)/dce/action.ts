@@ -1,8 +1,6 @@
 "use server";
 
-import {
-  getTrigger,
-} from "@/features/trigger";
+import { getTrigger } from "@/features/trigger";
 import { makeAction } from "@/lib/action";
 import { permissions } from "@/lib/route";
 

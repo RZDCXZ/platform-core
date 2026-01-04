@@ -1,4 +1,4 @@
-import { User } from '@haivivi/auth-sdk-ts';
+import { User } from "@haivivi/auth-sdk-ts";
 import {
   AchievementProgress,
   AchievementType,
@@ -23,17 +23,17 @@ import {
   Plan,
   Report,
   VirtualDevice,
-} from '@haivivi/pal-sdk-ts';
-import axios, { AxiosRequestConfig, AxiosResponse } from 'axios';
-import { isEmpty } from 'lodash';
+} from "@haivivi/pal-sdk-ts";
+import axios, { AxiosRequestConfig, AxiosResponse } from "axios";
+import { isEmpty } from "lodash";
 
-import { PAL_ENDPOINT } from 'src/config';
-import { paramsSerializer } from 'src/lib/url';
-import { auth } from 'src/services';
-import { ApiError, PassApiError } from 'src/services/error';
-import { errorHandler, injectToken } from 'src/services/helpers';
+import { PAL_ENDPOINT } from "src/config";
+import { paramsSerializer } from "src/lib/url";
+import { auth } from "src/services";
+import { ApiError, PassApiError } from "src/services/error";
+import { errorHandler, injectToken } from "src/services/helpers";
 
-import { getToken } from './auth';
+import { getToken } from "./auth";
 
 const palInstance = axios.create({ baseURL: PAL_ENDPOINT, paramsSerializer });
 palInstance.interceptors.request.use(injectToken(getToken));
@@ -256,7 +256,7 @@ export const passPalApiErrors = (err: ApiError, map: { [key: string]: { [key: st
   const cacheKeys = [];
   if (!details.length || isEmpty(details)) return err;
   details.forEach(({ field, message }) => {
-    field.split(',').forEach((key) => {
+    field.split(",").forEach((key) => {
       cacheKeys.push(key);
       if (map[code]?.[String(key)]) {
         messageObj[key] = map[code]?.[String(key)];
@@ -311,12 +311,12 @@ export const listExpanAchievementProgress = async (
  */
 export const palUploadFile = async (file: any, dir?: string) => {
   const formData = new FormData();
-  formData.append('file', file);
-  if (dir) formData.append('dir', dir);
+  formData.append("file", file);
+  if (dir) formData.append("dir", dir);
 
   const res: any = await palInstance({
-    method: 'post',
-    url: '/pal/v1/upload-file',
+    method: "post",
+    url: "/pal/v1/upload-file",
     data: formData,
   });
   return res;
@@ -347,7 +347,7 @@ export const listExpanMemberships = async (req: ListMembershipsRequest, config?:
     res.data = newList;
     return res;
   } catch (error) {
-    console.error('获取会员列表失败', error);
-    throw new Error('获取会员列表失败，请稍后重试');
+    console.error("获取会员列表失败", error);
+    throw new Error("获取会员列表失败，请稍后重试");
   }
 };

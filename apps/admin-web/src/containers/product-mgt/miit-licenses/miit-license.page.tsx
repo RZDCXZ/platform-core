@@ -1,17 +1,17 @@
-import { ListMiitLicensesRequest } from '@haivivi/pms-sdk-ts';
-import dayjs from 'dayjs';
-import { isArray } from 'lodash';
-import { useNavigate } from 'react-router-dom';
+import { ListMiitLicensesRequest } from "@haivivi/pms-sdk-ts";
+import dayjs from "dayjs";
+import { isArray } from "lodash";
+import { useNavigate } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { useMIITLicensesList } from 'src/features/miit-license';
-import { hasPermission } from 'src/features/role';
-import { useSession } from 'src/features/session';
-import { useSearch } from 'src/hook/search';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { useMIITLicensesList } from "src/features/miit-license";
+import { hasPermission } from "src/features/role";
+import { useSession } from "src/features/session";
+import { useSearch } from "src/hook/search";
 
-import { getMIITLicensesColumns } from './miit-license.columns';
-import { miitLicenseSearchItems } from './miit-license.search';
+import { getMIITLicensesColumns } from "./miit-license.columns";
+import { miitLicenseSearchItems } from "./miit-license.search";
 
 type SearchValues = {
   createAt?: any;
@@ -33,8 +33,8 @@ const defaultQuery: ListMiitLicensesRequest = {
 const toQuery = (props: SearchValues): ListMiitLicensesRequest => {
   const { createAt, ...rest } = props;
   if (createAt && isArray(createAt) && createAt[0] && createAt[1]) {
-    rest.createAt_gt = dayjs(createAt[0].toISOString()).startOf('minute').toISOString();
-    rest.createAt_lt = dayjs(createAt[1].toISOString()).endOf('minute').toISOString();
+    rest.createAt_gt = dayjs(createAt[0].toISOString()).startOf("minute").toISOString();
+    rest.createAt_lt = dayjs(createAt[1].toISOString()).endOf("minute").toISOString();
   } else if (createAt === null) {
     rest.createAt_gt = undefined;
     rest.createAt_lt = undefined;
@@ -50,7 +50,7 @@ const MIITLicenseListPage: React.FC = () => {
   const [listMIITLicensesState, listMIITLicenses] = useMIITLicensesList(toQuery(search));
   const { _limit: limit = 10, _offset: offset = 0 } = listMIITLicensesState.request || {};
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -62,10 +62,10 @@ const MIITLicenseListPage: React.FC = () => {
   const miitLicenseColumns = getMIITLicensesColumns({ search });
 
   const handleAddNew = () => {
-    navigate('/product-mgt/devices/miit-licenses/new');
+    navigate("/product-mgt/devices/miit-licenses/new");
   };
 
-  const canCreate = hasPermission('/product-mgt/devices/miit-licenses/create', session.user.roles || []);
+  const canCreate = hasPermission("/product-mgt/devices/miit-licenses/create", session.user.roles || []);
 
   return (
     <>
@@ -79,7 +79,7 @@ const MIITLicenseListPage: React.FC = () => {
         columns={miitLicenseColumns}
         title="工信部入网许可列表"
         loading={listMIITLicensesState.loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={listMIITLicensesState.result}
         onChange={handleSearch}
         onRefresh={handleRefresh}

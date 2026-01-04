@@ -1,10 +1,10 @@
-import { Partner as BasePartner } from '@haivivi/portal-sdk-ts-fetch';
+import { Partner as BasePartner } from "@haivivi/portal-sdk-ts-fetch";
 
-import { portalClient } from 'src/lib/sdk';
-import { IResponsePaginated } from 'src/types/actions';
+import { portalClient } from "src/lib/sdk";
+import { IResponsePaginated } from "src/types/actions";
 
-import { toPartner } from './dto';
-import { CreatePartnerDto, ListPartnerQuery, Partner, UpdatePartnerDto } from './types';
+import { toPartner } from "./dto";
+import { CreatePartnerDto, ListPartnerQuery, Partner, UpdatePartnerDto } from "./types";
 
 /**
  * 列出合作伙伴
@@ -14,7 +14,7 @@ import { CreatePartnerDto, ListPartnerQuery, Partner, UpdatePartnerDto } from '.
 export async function listPartners(query: ListPartnerQuery = {}): Promise<IResponsePaginated<Partner>> {
   const { limit = 10, offset = 0, sort, ...filter } = query;
   const res = await portalClient.get<BasePartner[]>({
-    url: '/partners',
+    url: "/partners",
     query: {
       _limit: limit,
       _offset: offset,
@@ -22,7 +22,7 @@ export async function listPartners(query: ListPartnerQuery = {}): Promise<IRespo
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   const data = res.data as BasePartner[];
   return {
     result: data.map(toPartner),
@@ -42,7 +42,7 @@ export async function createPartner(dto: CreatePartnerDto): Promise<Partner> {
     });
     return toPartner(res.data);
   } catch (error) {
-    console.error('Failed to create partner:', error);
+    console.error("Failed to create partner:", error);
     throw error;
   }
 }
@@ -61,7 +61,7 @@ export async function deletePartner(id: string): Promise<void> {
     });
     console.log(`Partner with ID ${id} deleted successfully.`);
   } catch (error) {
-    console.error('Failed to delete partner:', error);
+    console.error("Failed to delete partner:", error);
     throw error;
   }
 }
@@ -82,7 +82,7 @@ export async function updatePartner(id: string, dto: UpdatePartnerDto): Promise<
     });
     return toPartner(res.data);
   } catch (error) {
-    console.error('Failed to update partner:', error);
+    console.error("Failed to update partner:", error);
     throw error;
   }
 }
@@ -103,19 +103,19 @@ export async function getPartner(id: string): Promise<Partner | undefined> {
 }
 export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   LOGIN_NS_KEY_NOT_FOUND: {
-    loginNsKey: 'Login Ns Key 不存在',
+    loginNsKey: "Login Ns Key 不存在",
   },
   DUPLICATE: {
-    loginNsKey: 'Login Ns Key 重复',
-    loginEmailDomain: 'Login Email Domain 重复',
+    loginNsKey: "Login Ns Key 重复",
+    loginEmailDomain: "Login Email Domain 重复",
   },
   ROLES_NOT_MATCH: {
-    'acl.roles': '角色范围不匹配',
+    "acl.roles": "角色范围不匹配",
   },
   PRODUCTS_NOT_MATCH: {
-    'acl.products': '产品数据不匹配',
+    "acl.products": "产品数据不匹配",
   },
   NAMESPACES_NOT_MATCH: {
-    'acl.namespaces': '用户范围不匹配',
+    "acl.namespaces": "用户范围不匹配",
   },
 };

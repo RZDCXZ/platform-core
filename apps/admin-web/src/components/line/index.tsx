@@ -1,4 +1,4 @@
-import { Typography } from 'antd';
+import { Typography } from "antd";
 
 const { Text } = Typography;
 
@@ -25,7 +25,7 @@ const Line: React.FC<LineProps> = ({ title, content, formatter }) => {
       <Text strong style={{ marginRight: 8 }}>
         {title}
       </Text>
-      <Text>{text || '--'}</Text>
+      <Text>{text || "--"}</Text>
     </div>
   );
 };
@@ -45,7 +45,7 @@ export const LabelItem: React.FC<LineProps> = ({ title, content, formatter }) =>
       }}
     >
       <Text style={{ marginRight: 8 }}>{title}</Text>
-      <Text strong>{text || '--'}</Text>
+      <Text strong>{text || "--"}</Text>
     </div>
   );
 };

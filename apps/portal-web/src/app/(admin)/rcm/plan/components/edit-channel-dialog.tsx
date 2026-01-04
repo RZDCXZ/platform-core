@@ -20,7 +20,6 @@ export function EditChannelDialog({
   plan,
   planTitle,
 }: EditChannelDialogProps) {
-
   // 获取初始 channelItems
   const getInitialChannelItems = () => {
     if (plan?.channelItems && plan.channelItems.length > 0) {
@@ -44,7 +43,10 @@ export function EditChannelDialog({
       try {
         const updateDto = {
           channelItems: data.channelItems
-            .filter((item) => item.channel && item.config && item.config.trim().length > 0)
+            .filter(
+              (item) =>
+                item.channel && item.config && item.config.trim().length > 0,
+            )
             .map((item) => ({
               channel: item.channel!,
               config: item.config!,
@@ -91,4 +93,3 @@ export function EditChannelDialog({
     </FormDialog>
   );
 }
-

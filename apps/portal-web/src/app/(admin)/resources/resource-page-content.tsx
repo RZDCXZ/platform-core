@@ -12,11 +12,8 @@ interface ResourcePageContentProps {
 }
 
 export function ResourcePageContent({ view }: ResourcePageContentProps) {
-  const {
-    resourceDetail,
-    hideResourceDetail,
-    showDetailDialog,
-  } = useResource();
+  const { resourceDetail, hideResourceDetail, showDetailDialog } =
+    useResource();
 
   return (
     <>

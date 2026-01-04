@@ -67,7 +67,7 @@ export function Footer() {
             <div className="space-y-[15px]">
               <div>
                 <Link
-                  className="font-light text-white! hover:!text-[#201F52] active:!text-[#201F52]"
+                  className="text-white! font-light hover:!text-[#201F52] active:!text-[#201F52]"
                   href={`/${lang}/product/cocomate`}
                 >
                   {t`产品`}
@@ -258,15 +258,15 @@ export function FooterMobile() {
         <div
           className="narrow:px-20 absolute left-0 z-10 flex size-full flex-col items-center justify-between px-12 py-10 text-white"
           style={{
-            opacity, top: (
-              lang === LANGUAGES.EN ? 380 : 360) - bgHeight
+            opacity,
+            top: (lang === LANGUAGES.EN ? 380 : 360) - bgHeight,
           }}
         >
           <div className="flex w-full items-start justify-between text-[13px] leading-[26px]">
             <div className="flex flex-col items-start justify-start space-y-[4px]">
               <div>
                 <a
-                  className="font-light text-white! hover:!text-[#201F52] active:!text-[#201F52]"
+                  className="text-white! font-light hover:!text-[#201F52] active:!text-[#201F52]"
                   href={`/${lang}/product/cocomate`}
                 >
                   {t`产品`}

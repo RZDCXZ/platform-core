@@ -1,9 +1,9 @@
-import { Character, GetCharacterRequest } from '@haivivi/pal-sdk-ts';
-import { type JSX } from 'react';
+import { Character, GetCharacterRequest } from "@haivivi/pal-sdk-ts";
+import { type JSX } from "react";
 
-import { ApiState } from 'src/lib/react-api';
+import { ApiState } from "src/lib/react-api";
 
-import { useCharacter } from './crud';
+import { useCharacter } from "./crud";
 
 export const CharacterProvider: React.FC<{
   id: string;

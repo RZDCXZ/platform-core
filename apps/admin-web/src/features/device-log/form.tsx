@@ -1,7 +1,7 @@
-import { Select } from 'antd';
-import { SelectProps } from 'antd/lib';
+import { Select } from "antd";
+import { SelectProps } from "antd/lib";
 
-import { deviceLogModerationUiList, deviceLogSourceUiList, deviceLogTypeUiList } from './crud';
+import { deviceLogModerationUiList, deviceLogSourceUiList, deviceLogTypeUiList } from "./crud";
 
 /**
  * 日志类别选择

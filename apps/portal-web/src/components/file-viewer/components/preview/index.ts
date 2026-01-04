@@ -15,5 +15,5 @@ export type {
   FilePreviewProps,
   FilePreviewModalProps,
   BasePreviewComponentProps,
-  PreviewState
+  PreviewState,
 } from "@/components/file-viewer/types/preview";

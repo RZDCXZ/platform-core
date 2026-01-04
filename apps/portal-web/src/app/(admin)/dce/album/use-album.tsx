@@ -12,10 +12,7 @@ import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 import { useToast } from "@/hooks/use-toast";
 
-import {
-  createAccessPolicyAction,
-  deleteAccessPolicyAction,
-} from "./action";
+import { createAccessPolicyAction, deleteAccessPolicyAction } from "./action";
 import { searchAlbumSchema, type SearchAlbumSchemaType } from "./schema";
 import { AlbumWithExpandInfo, ShelfItem } from "./types";
 

@@ -1,7 +1,7 @@
 export function getPhoneNumber({
   dialingPrefix,
   phone,
-  defaultValue = '--',
+  defaultValue = "--",
 }: {
   dialingPrefix?: string;
   phone?: string;

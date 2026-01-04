@@ -40,7 +40,7 @@ export function FigurineEditTable() {
           onConfirm: async () => {
             const response = await callActionWithIntercept(
               () => deleteFigurineAction(figurineToDelete.id),
-              { toast: toaster }
+              { toast: toaster },
             );
 
             if (!response) return;

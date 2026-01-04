@@ -1,16 +1,16 @@
-import { Button, Form, Input, message, Space, Spin } from 'antd';
-import { useForm } from 'antd/es/form/Form';
-import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import { styled } from 'styled-components';
+import { Button, Form, Input, message, Space, Spin } from "antd";
+import { useForm } from "antd/es/form/Form";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { styled } from "styled-components";
 
 import {
   DigitalContentDraft,
   digitalContentDraftApiErrorMap,
   getDigitalContentDraft,
   updateAssignTo,
-} from 'src/features/digital-content-draft';
-import { ApiError, passPortalApiErrors } from 'src/services';
+} from "src/features/digital-content-draft";
+import { ApiError, passPortalApiErrors } from "src/services";
 
 export default function EditAssignee() {
   const navigate = useNavigate();
@@ -31,7 +31,7 @@ export default function EditAssignee() {
   }, []);
 
   const onSuccess = () => {
-    message.success('修改评审人成功');
+    message.success("修改评审人成功");
     navigate(`/portal/digital-content-draft/${id}`, { replace: true });
   };
   const onFailure = (err: ApiError) => {
@@ -55,7 +55,7 @@ export default function EditAssignee() {
   const [form] = useForm();
 
   const initialValue = {
-    assignTo: data?.assignTo ?? '',
+    assignTo: data?.assignTo ?? "",
   };
 
   if (loading || !data) return <Spin />;
@@ -74,7 +74,7 @@ export default function EditAssignee() {
           onFinish={handleFinished}
           initialValues={initialValue}
         >
-          <Form.Item label="评审人 ID" name="assignTo" rules={[{ required: true, message: '请输入评审人 ID' }]}>
+          <Form.Item label="评审人 ID" name="assignTo" rules={[{ required: true, message: "请输入评审人 ID" }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>

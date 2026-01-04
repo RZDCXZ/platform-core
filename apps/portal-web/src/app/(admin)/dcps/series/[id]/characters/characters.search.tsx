@@ -8,8 +8,7 @@ import { FormTagSelect } from "@/features/character";
 import { FormShelfStatusSelect } from "@/features/common/shelf";
 
 function CharactersSearchBarInSeries() {
-  const { reset, handleSearch, filterForm } =
-    useCharactersInSeries();
+  const { reset, handleSearch, filterForm } = useCharactersInSeries();
 
   const searchColumns = [
     {

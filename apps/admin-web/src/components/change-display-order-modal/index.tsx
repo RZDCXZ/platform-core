@@ -1,5 +1,5 @@
-import { Form, InputNumber, Modal } from 'antd';
-import React from 'react';
+import { Form, InputNumber, Modal } from "antd";
+import React from "react";
 
 interface ChangeDisplayOrderModalProps {
   onClose?: () => void;
@@ -27,10 +27,10 @@ const ChangeDisplayOrderModal: React.FC<ChangeDisplayOrderModalProps> = (props: 
         labelCol={{ span: 4 }}
         onFinish={handleFinish}
         form={form}
-        style={{ width: '100%', marginTop: 20 }}
+        style={{ width: "100%", marginTop: 20 }}
       >
         <Form.Item label="排序" name="displayOrder">
-          <InputNumber min={0} style={{ width: '80%' }} placeholder="请输入排序值" />
+          <InputNumber min={0} style={{ width: "80%" }} placeholder="请输入排序值" />
         </Form.Item>
       </Form>
     </Modal>

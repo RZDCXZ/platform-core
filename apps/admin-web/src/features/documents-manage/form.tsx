@@ -1,20 +1,20 @@
-import { MarkdownContent } from '@haivivi/pms-sdk-ts';
-import { Empty, Select, SelectProps, Spin } from 'antd';
-import { debounce, isArray } from 'lodash';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { MarkdownContent } from "@haivivi/pms-sdk-ts";
+import { Empty, Select, SelectProps, Spin } from "antd";
+import { debounce, isArray } from "lodash";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { useApi } from 'src/lib/react-api';
-import { pms } from 'src/services';
+import { useApi } from "src/lib/react-api";
+import { pms } from "src/services";
 
 interface DebounceSelectProps extends SelectProps {
   debounceTimeout?: number;
-  searchFiled?: 'id' | 'name';
-  labelField?: 'id' | 'name';
-  valueField?: 'id';
+  searchFiled?: "id" | "name";
+  labelField?: "id" | "name";
+  valueField?: "id";
 }
 
 export function AsyncDocumentSelect({ debounceTimeout = 800, ...props }: DebounceSelectProps) {
-  const { labelField = 'name', valueField = 'id', searchFiled = 'id' } = props;
+  const { labelField = "name", valueField = "id", searchFiled = "id" } = props;
   const [, ListDocument] = useApi(pms.listMarkdownContents);
   const [, getDocument] = useApi(pms.getMarkdownContent);
 
@@ -34,10 +34,10 @@ export function AsyncDocumentSelect({ debounceTimeout = 800, ...props }: Debounc
 
   const fetchDocList = async (input: string) => {
     if (input) {
-      if (searchFiled === 'id') {
+      if (searchFiled === "id") {
         return ListDocument({ id: isArray(input) ? input : [input] }).then((res) => getOptions(res));
       }
-      if (searchFiled === 'name') {
+      if (searchFiled === "name") {
         return ListDocument({ name_like: input }).then((res) => getOptions(res));
       }
     }

@@ -27,7 +27,13 @@ export const getResourceLabelById = makeAction(
 );
 
 export const updateResourceLabelById = makeAction(
-  async (id: string, data: Pick<UpdateResourceLabelDto, "key" | "name" | "description" | "color">) => {
+  async (
+    id: string,
+    data: Pick<
+      UpdateResourceLabelDto,
+      "key" | "name" | "description" | "color"
+    >,
+  ) => {
     const resourceLabel = await updateResourceLabel(id, data);
     revalidatePath(routes.apps.resource.index.path);
     revalidatePath(routes.apps.resourceLabels.index.path);

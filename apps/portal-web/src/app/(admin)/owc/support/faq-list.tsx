@@ -17,22 +17,24 @@ export function FaqList() {
     createSection,
     setSections,
     setIsContentChanged,
-    canEdit
+    canEdit,
   } = useSupport();
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
 
   return (
     <div className="flex h-full flex-col">
       {/* 添加分类按钮 */}
-      { canEdit && (<div className="mb-4 mt-5 flex items-center justify-center">
-        <Button
-          onClick={() => setCreateDialogOpen(true)}
-          className="w-18 h-8 rounded-lg text-xs"
-          variant="outline"
-        >
-          添加分类
-        </Button>
-      </div>)}
+      {canEdit && (
+        <div className="mb-4 mt-5 flex items-center justify-center">
+          <Button
+            onClick={() => setCreateDialogOpen(true)}
+            className="w-18 h-8 rounded-lg text-xs"
+            variant="outline"
+          >
+            添加分类
+          </Button>
+        </div>
+      )}
 
       {/* 分类列表 */}
       <div className="flex-1 overflow-auto">

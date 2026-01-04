@@ -23,7 +23,7 @@ const columnHelper = createColumnHelper<DgcGenRecord>();
 const exportColumnHelper = createColumnHelper<DeviceGiftCard>();
 
 export const useDgcGenRecordColumns = () => {
-  const { setExportData, setExportVisible, planOptions, } = useDgcGenRecord();
+  const { setExportData, setExportVisible, planOptions } = useDgcGenRecord();
   const handleDownload = (record: DgcGenRecord) => {
     setExportData({
       id: record.id,
@@ -40,12 +40,17 @@ export const useDgcGenRecordColumns = () => {
         fixed: "left",
       },
       cell: ({ row }) => {
-        const isPlanDeleted = planOptions.length > 0 &&
-          !planOptions.some((plan) => plan.value === row.original.campaign.freePlan.id);
+        const isPlanDeleted =
+          planOptions.length > 0 &&
+          !planOptions.some(
+            (plan) => plan.value === row.original.campaign.freePlan.id,
+          );
 
         return (
-          <div className="flex items-center gap-1.5 min-w-0">
-            <span className={`truncate block min-w-0 ${isPlanDeleted ? "text-destructive" : ""}`}>
+          <div className="flex min-w-0 items-center gap-1.5">
+            <span
+              className={`block min-w-0 truncate ${isPlanDeleted ? "text-destructive" : ""}`}
+            >
               {row.original.campaign.name}
             </span>
             {isPlanDeleted && (
@@ -102,19 +107,13 @@ export const useDgcGenRecordExportColumns = () => {
     exportColumnHelper.accessor("campaign.name", {
       header: "促销名",
     }),
-    exportColumnHelper.accessor(
-      (row) => row.tags?.join(", ") || "",
-      {
-        id: "tags",
-        header: "标签",
-      },
-    ),
-    exportColumnHelper.accessor(
-      (row) => ymdhms(row.expireAt),
-      {
-        id: "expireAt",
-        header: "促销有效期",
-      },
-    ),
+    exportColumnHelper.accessor((row) => row.tags?.join(", ") || "", {
+      id: "tags",
+      header: "标签",
+    }),
+    exportColumnHelper.accessor((row) => ymdhms(row.expireAt), {
+      id: "expireAt",
+      header: "促销有效期",
+    }),
   ];
 };

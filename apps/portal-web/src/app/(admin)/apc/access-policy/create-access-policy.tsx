@@ -36,29 +36,30 @@ export function CreateAccessPolicyModal() {
 
   // 根据模式选择对应的 schema 和默认值
   const schema = isEditMode ? editAccessPolicySchema : createAccessPolicySchema;
-  const defaultValues = isEditMode && currentPolicy
-    ? {
-        scopeLevel: currentPolicy.scopeLevel,
-        resourceType: currentPolicy.resourceType,
-        displayName: currentPolicy.displayName || "",
-        title: currentPolicy.title || "",
-        scope: currentPolicy.scope.split(":")[0] || "",
-        resource: currentPolicy.resource || "",
-        displayOrder: currentPolicy.displayOrder,
-        description: currentPolicy.discription || "",
-        thumbnail: currentPolicy.thumbnail || "",
-      }
-    : {
-        scopeLevel: undefined,
-        resourceType: undefined,
-        displayName: "",
-        title: "",
-        scope: "",
-        resource: "",
-        displayOrder: undefined,
-        description: "",
-        thumbnail: "",
-      };
+  const defaultValues =
+    isEditMode && currentPolicy
+      ? {
+          scopeLevel: currentPolicy.scopeLevel,
+          resourceType: currentPolicy.resourceType,
+          displayName: currentPolicy.displayName || "",
+          title: currentPolicy.title || "",
+          scope: currentPolicy.scope.split(":")[0] || "",
+          resource: currentPolicy.resource || "",
+          displayOrder: currentPolicy.displayOrder,
+          description: currentPolicy.discription || "",
+          thumbnail: currentPolicy.thumbnail || "",
+        }
+      : {
+          scopeLevel: undefined,
+          resourceType: undefined,
+          displayName: "",
+          title: "",
+          scope: "",
+          resource: "",
+          displayOrder: undefined,
+          description: "",
+          thumbnail: "",
+        };
 
   const { form, handleSubmit, isLoading, resetForm } = useFormDialog({
     schema,
@@ -66,7 +67,7 @@ export function CreateAccessPolicyModal() {
     deps: [currentPolicy?.id], // 当 currentPolicy 变化时重置表单
     async onSubmit(
       data: CreateAccessPolicySchemaType | EditAccessPolicySchemaType,
-      { toast, close, setError }
+      { toast, close, setError },
     ) {
       try {
         let response;
@@ -81,7 +82,9 @@ export function CreateAccessPolicyModal() {
           }
         } else {
           // 创建模式
-          response = await createAccessPolicyAction(data as CreateAccessPolicySchemaType);
+          response = await createAccessPolicyAction(
+            data as CreateAccessPolicySchemaType,
+          );
           if (response.success) {
             toast.success("访问策略创建成功");
             close();
@@ -94,8 +97,9 @@ export function CreateAccessPolicyModal() {
           if (response.errors) {
             Object.entries(response.errors).forEach(([key, value]) => {
               setError(
-                key as keyof (CreateAccessPolicySchemaType & EditAccessPolicySchemaType),
-                { message: value }
+                key as keyof (CreateAccessPolicySchemaType &
+                  EditAccessPolicySchemaType),
+                { message: value },
               );
             });
           } else {
@@ -143,7 +147,7 @@ export function CreateAccessPolicyModal() {
           label="访问策略"
           setValue={form.setValue}
           containerClassName="border h-9 rounded-lg px-3 py-2 mb-2"
-          policy={isEditMode ? (currentPolicy ?? undefined) : undefined}
+          policy={isEditMode ? currentPolicy ?? undefined : undefined}
         />
         <FormResourceSelect
           control={form.control}
@@ -151,7 +155,7 @@ export function CreateAccessPolicyModal() {
           resourceField="resource"
           setValue={form.setValue}
           containerClassName="border h-9 rounded-lg px-3 py-2 mb-2"
-          policy={isEditMode ? (currentPolicy ?? undefined) : undefined}
+          policy={isEditMode ? currentPolicy ?? undefined : undefined}
         />
       </div>
       <FormNumberInput

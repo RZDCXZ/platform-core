@@ -1,10 +1,10 @@
-import { Button, Form, Input } from 'antd';
-import { isEmpty, isEqual } from 'lodash';
-import React, { useContext, useEffect } from 'react';
+import { Button, Form, Input } from "antd";
+import { isEmpty, isEqual } from "lodash";
+import React, { useContext, useEffect } from "react";
 
-import { HomeContext } from 'src/containers/official-op/website-content/context';
-import LanguageSelector from 'src/containers/official-op/website-content/language-selector';
-import { langOptions } from 'src/features/website-content';
+import { HomeContext } from "src/containers/official-op/website-content/context";
+import LanguageSelector from "src/containers/official-op/website-content/language-selector";
+import { langOptions } from "src/features/website-content";
 
 export function HomeAppItem() {
   const { contents, upsertHomeContent, selectedlang, setSelectedlang } = useContext(HomeContext);
@@ -25,8 +25,8 @@ export function HomeAppItem() {
   const handleFinished = (values) => {
     const body = { imageWebUrls: [], imageMobileUrls: [] };
     for (let i = 0; i < 2; i++) {
-      body.imageWebUrls.push(values[`webUrl_${i + 1}`] || '');
-      body.imageMobileUrls.push(values[`mobileUrl_${i + 1}`] || '');
+      body.imageWebUrls.push(values[`webUrl_${i + 1}`] || "");
+      body.imageMobileUrls.push(values[`mobileUrl_${i + 1}`] || "");
     }
     upsertHomeContent({
       langCode: selectedlang,

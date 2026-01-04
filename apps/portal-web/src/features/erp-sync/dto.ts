@@ -59,5 +59,4 @@ export const erpSyncTemplateUiList: ErpSyncTemplateOption[] = [
 
 // 同步来源文本转换
 export const toERPSyncRecordSourceText = (source: SyncSource) =>
-
   erpSyncTemplateUiList.find((item) => item.value === source)?.text;

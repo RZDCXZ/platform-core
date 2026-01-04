@@ -1,19 +1,19 @@
-import { Button, Form, message, Space } from 'antd';
-import { useForm } from 'antd/es/form/Form';
-import { useNavigate, useParams } from 'react-router-dom';
-import { styled } from 'styled-components';
+import { Button, Form, message, Space } from "antd";
+import { useForm } from "antd/es/form/Form";
+import { useNavigate, useParams } from "react-router-dom";
+import { styled } from "styled-components";
 
-import { AsyncGearSelect } from 'src/features/aiot-gear';
-import { virtualDeviceApiErrorMap } from 'src/features/virtual-device';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, pal, passPalApiErrors } from 'src/services';
+import { AsyncGearSelect } from "src/features/aiot-gear";
+import { virtualDeviceApiErrorMap } from "src/features/virtual-device";
+import { useApi } from "src/lib/react-api";
+import { ApiError, pal, passPalApiErrors } from "src/services";
 
 const VirtualDeviceBindPage: React.FC = () => {
   const navigate = useNavigate();
   const { id } = useParams();
 
   const onSuccess = () => {
-    message.success('绑定成功');
+    message.success("绑定成功");
     navigate(`/pal/virtual-devices/${id}`, { replace: true });
   };
 
@@ -29,7 +29,7 @@ const VirtualDeviceBindPage: React.FC = () => {
   const [bindState, bindDevice] = useApi(pal.bindDevice, { onSuccess, onFailure });
 
   const handleFinished = () => {
-    const deviceEid = form.getFieldValue('deviceEid');
+    const deviceEid = form.getFieldValue("deviceEid");
 
     if (deviceEid) {
       bindDevice({

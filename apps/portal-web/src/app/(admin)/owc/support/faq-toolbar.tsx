@@ -20,7 +20,7 @@ export function FaqToolbar() {
     handleSaveAndSwitch,
     markSaved,
     wwwEndpoint,
-    canEdit
+    canEdit,
   } = useSupport();
   const toast = useToast();
 

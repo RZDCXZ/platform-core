@@ -1,13 +1,13 @@
-import { ClockCircleOutlined } from '@ant-design/icons';
-import { Spin } from 'antd';
-import { UIMatch, useMatches, useParams } from 'react-router-dom';
+import { ClockCircleOutlined } from "@ant-design/icons";
+import { Spin } from "antd";
+import { UIMatch, useMatches, useParams } from "react-router-dom";
 
-import DetailLayout, { LinkProps } from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { toDeviceLogSourceText, toDeviceLogTypeText } from 'src/features/device-log';
-import { useDeviceLogFromBackup } from 'src/features/device-log-backup';
-import { ymdhms } from 'src/lib/lang/time';
-import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
+import DetailLayout, { LinkProps } from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { toDeviceLogSourceText, toDeviceLogTypeText } from "src/features/device-log";
+import { useDeviceLogFromBackup } from "src/features/device-log-backup";
+import { ymdhms } from "src/lib/lang/time";
+import { Entry, getMenuItems, RouteHandle } from "src/lib/react-sitemap";
 
 type DeviceLogDetailLayoutProps = {
   entities: Entry[];
@@ -19,7 +19,7 @@ const DeviceLogBackupDetailListDetailLayout: React.FC<DeviceLogDetailLayoutProps
 
   // 找到match的pathname中包含id的第一个match
   const findMatch = matches.find((match) => match.pathname.includes(backupDeviceLogId));
-  const menuItems = getMenuItems(entities, findMatch.pathname + '/');
+  const menuItems = getMenuItems(entities, findMatch.pathname + "/");
 
   const [deviceLogState] = useDeviceLogFromBackup({
     deviceLogBackupId: id,
@@ -37,8 +37,8 @@ const DeviceLogBackupDetailListDetailLayout: React.FC<DeviceLogDetailLayoutProps
 
   const links: LinkProps[] = [
     {
-      url: '#',
-      label: '定位到列表页',
+      url: "#",
+      label: "定位到列表页",
     },
   ];
   return (

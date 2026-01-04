@@ -1,7 +1,7 @@
-import { CharacterType, ListCharactersRequest, ListPresetPromptsRequest, ListTagsRequest } from '@haivivi/pal-sdk-ts';
+import { CharacterType, ListCharactersRequest, ListPresetPromptsRequest, ListTagsRequest } from "@haivivi/pal-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { pal } from "src/services";
 
 /**
  * 获取角色列表
@@ -47,8 +47,8 @@ export const characterApiErrorMap: { [key: string]: { [key: string]: string } } 
  * 角色类型
  */
 export const characterTypeUiList = [
-  { value: CharacterType.IP, text: '经典IP' },
-  { value: CharacterType.PRESET, text: '预置角色' },
+  { value: CharacterType.IP, text: "经典IP" },
+  { value: CharacterType.PRESET, text: "预置角色" },
 ];
 export const toCharacterTypeText = (type: CharacterType) =>
   characterTypeUiList.find((item) => item.value === type)?.text;

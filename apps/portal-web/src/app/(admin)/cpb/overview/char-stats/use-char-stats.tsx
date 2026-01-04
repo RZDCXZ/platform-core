@@ -53,10 +53,19 @@ const useHook = () => {
       if (result.success && result.data) {
         setData(result.data);
         const endTime = Date.now();
-        console.warn("数据请求完成:", dayjs().format("YYYY-MM-DD HH:mm:ss"), `耗时: ${endTime - startTime}ms`, result.data);
+        console.warn(
+          "数据请求完成:",
+          dayjs().format("YYYY-MM-DD HH:mm:ss"),
+          `耗时: ${endTime - startTime}ms`,
+          result.data,
+        );
       } else {
         const endTime = Date.now();
-        console.error("加载数据失败:", result.message, `耗时: ${endTime - startTime}ms`);
+        console.error(
+          "加载数据失败:",
+          result.message,
+          `耗时: ${endTime - startTime}ms`,
+        );
       }
     } catch (error) {
       const endTime = Date.now();

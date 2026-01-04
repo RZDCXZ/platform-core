@@ -4,7 +4,10 @@ import { MongooseModule } from "@nestjs/mongoose";
 
 import { AiotClientModule } from "src/aiot-client";
 import { AuthClientModule } from "src/auth-client";
-import { CRON_DEVICE_LOG_BACKUP, JOB_COMPLIANCE_CHECK_DEVICE_LOG } from "src/config/constants";
+import {
+  CRON_DEVICE_LOG_BACKUP,
+  JOB_COMPLIANCE_CHECK_DEVICE_LOG,
+} from "src/config/constants";
 import { RedisModule } from "src/redis";
 import { RedisLruModule } from "src/redis-lru";
 import { UserModule } from "src/user";
@@ -64,6 +67,10 @@ import { DeviceLog, DeviceLogSchema } from "./entities/device-log.entity";
     DeviceLogComplianceService,
     DeviceLogComplianceProcessor,
   ],
-  exports: [DeviceLogService, DeviceLogBackupService, DeviceLogComplianceService],
+  exports: [
+    DeviceLogService,
+    DeviceLogBackupService,
+    DeviceLogComplianceService,
+  ],
 })
 export class DeviceLogModule {}

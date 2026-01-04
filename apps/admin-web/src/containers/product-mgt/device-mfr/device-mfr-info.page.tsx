@@ -1,13 +1,13 @@
-import { ProductOutlined } from '@ant-design/icons';
-import { Card, Descriptions, Spin } from 'antd';
-import { useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { ProductOutlined } from "@ant-design/icons";
+import { Card, Descriptions, Spin } from "antd";
+import { useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import DetailLayout, { OperatorProps } from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { InfoDescriptions } from 'src/components/info-descriptions';
-import { useDeviceMfr } from 'src/features/device-mfr';
-import { ymdhms } from 'src/lib/lang/time';
+import DetailLayout, { OperatorProps } from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { InfoDescriptions } from "src/components/info-descriptions";
+import { useDeviceMfr } from "src/features/device-mfr";
+import { ymdhms } from "src/lib/lang/time";
 
 const DeviceMfrInfoPage = () => {
   const { id } = useParams();
@@ -25,7 +25,7 @@ const DeviceMfrInfoPage = () => {
   const operators: OperatorProps[] = [
     {
       url: `/product-mgt/settings/manufacturers/edit/${id}`,
-      label: '编辑',
+      label: "编辑",
       disabled: !Boolean(id),
     },
   ];
@@ -33,7 +33,7 @@ const DeviceMfrInfoPage = () => {
   return (
     <PageBox>
       <DetailLayout
-        style={{ padding: '0 24px 24px 0' }}
+        style={{ padding: "0 24px 24px 0" }}
         icon={<ProductOutlined />}
         title={{
           content: deviceMfr?.mfrName,

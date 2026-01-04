@@ -1,14 +1,14 @@
-import { PlusOutlined, QuestionCircleOutlined } from '@ant-design/icons';
-import { MarkdownContent } from '@haivivi/pms-sdk-ts';
-import { Button, Form, Input, List, message, Modal, Popconfirm } from 'antd';
-import { useCallback, useEffect } from 'react';
+import { PlusOutlined, QuestionCircleOutlined } from "@ant-design/icons";
+import { MarkdownContent } from "@haivivi/pms-sdk-ts";
+import { Button, Form, Input, List, message, Modal, Popconfirm } from "antd";
+import { useCallback, useEffect } from "react";
 
-import { useGetMarkDownDocument, useMarkDownDocument } from 'src/features/documents-manage';
-import { useApi } from 'src/lib/react-api';
-import { useSlice } from 'src/lib/react-slice';
-import { pms } from 'src/services';
+import { useGetMarkDownDocument, useMarkDownDocument } from "src/features/documents-manage";
+import { useApi } from "src/lib/react-api";
+import { useSlice } from "src/lib/react-slice";
+import { pms } from "src/services";
 
-import { DeleteIcon, PopConfirmContent, DocumentList as StyledDocumentList } from './documents-manage.style';
+import { DeleteIcon, PopConfirmContent, DocumentList as StyledDocumentList } from "./documents-manage.style";
 
 interface DocumentListProps {
   onSelectDocument: (document: MarkdownContent | null) => void;
@@ -24,7 +24,7 @@ type State = {
 
 const initialState: State = {
   documentList: [],
-  selectedDocId: '',
+  selectedDocId: "",
   isModalVisible: false,
 };
 
@@ -94,7 +94,7 @@ export const DocumentList: React.FC<DocumentListProps> = ({ onSelectDocument, up
     async (id: string) => {
       try {
         await deleteDoc({ markdownContentId: id });
-        message.success('文档删除成功');
+        message.success("文档删除成功");
         const updatedList = await getDocumentList({ _limit: 1000 });
         dispatch.setDocumentList(updatedList);
         if (updatedList && updatedList.length > 0) {
@@ -102,12 +102,12 @@ export const DocumentList: React.FC<DocumentListProps> = ({ onSelectDocument, up
             handleSelectDocument(updatedList[0].id);
           }
         } else {
-          dispatch.setSelectedDocId('');
+          dispatch.setSelectedDocId("");
           onSelectDocument(null);
           onListEmptyChange(true);
         }
       } catch (error) {
-        message.error('删除文档失败');
+        message.error("删除文档失败");
       }
     },
     [deleteDoc, getDocumentList, selectedDocId, handleSelectDocument, onSelectDocument, dispatch, onListEmptyChange]
@@ -121,9 +121,9 @@ export const DocumentList: React.FC<DocumentListProps> = ({ onSelectDocument, up
   const handleOk = useCallback(async () => {
     try {
       const values = await form.validateFields();
-      const newDoc = await create({ body: { name: values.docName, content: ' ' } }); // content不能为空,这里默认是一个空字符串
+      const newDoc = await create({ body: { name: values.docName, content: " " } }); // content不能为空,这里默认是一个空字符串
       if (newDoc) {
-        message.success('新文档创建成功');
+        message.success("新文档创建成功");
         dispatch.setIsModalVisible(false);
         const updatedList = await getDocumentList({ _limit: 1000 });
         if (updatedList && updatedList.length > 0) {
@@ -132,7 +132,7 @@ export const DocumentList: React.FC<DocumentListProps> = ({ onSelectDocument, up
       }
     } catch (error) {
       if (error instanceof Error) {
-        message.error('创建文档失败: ' + error.message);
+        message.error("创建文档失败: " + error.message);
       }
     }
   }, [form, create, getDocumentList, handleSelectDocument, dispatch]);
@@ -146,7 +146,7 @@ export const DocumentList: React.FC<DocumentListProps> = ({ onSelectDocument, up
     <>
       <Button
         icon={<PlusOutlined />}
-        style={{ border: '1px dashed', width: '108px', height: '32px', marginLeft: '37px' }}
+        style={{ border: "1px dashed", width: "108px", height: "32px", marginLeft: "37px" }}
         onClick={showModal}
       >
         新建文档
@@ -156,7 +156,7 @@ export const DocumentList: React.FC<DocumentListProps> = ({ onSelectDocument, up
         loading={listLoading}
         renderItem={(item: MarkdownContent) => (
           <List.Item
-            className={item.id === selectedDocId ? 'selected' : ''}
+            className={item.id === selectedDocId ? "selected" : ""}
             onClick={() => handleSelectDocument(item.id)}
           >
             <span className="doc-name">{item.name}</span>
@@ -185,13 +185,13 @@ export const DocumentList: React.FC<DocumentListProps> = ({ onSelectDocument, up
         onOk={handleOk}
         onCancel={handleCancel}
         confirmLoading={createLoading}
-        styles={{ body: { padding: '20px', paddingTop: '50px' } }}
+        styles={{ body: { padding: "20px", paddingTop: "50px" } }}
       >
         <Form form={form}>
           <Form.Item
             name="docName"
             label="文档名"
-            rules={[{ required: true, whitespace: true, message: '请输入合法的文件名称' }]}
+            rules={[{ required: true, whitespace: true, message: "请输入合法的文件名称" }]}
           >
             <Input placeholder="请输入文档名称" />
           </Form.Item>

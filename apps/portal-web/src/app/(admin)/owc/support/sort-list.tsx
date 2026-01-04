@@ -3,14 +3,11 @@
 import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import { reorder } from "@atlaskit/pragmatic-drag-and-drop/reorder";
 import { getReorderDestinationIndex } from "@atlaskit/pragmatic-drag-and-drop-hitbox/util/get-reorder-destination-index";
-import { useCallback, useEffect, } from "react";
+import { useCallback, useEffect } from "react";
 
 import { cn } from "@/lib/utils";
 
-import {
-  isItemData,
-  SortListItem,
-} from "./sort-list-item";
+import { isItemData, SortListItem } from "./sort-list-item";
 
 import type { Edge } from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge";
 import type { ReactNode } from "react";
@@ -116,9 +113,14 @@ export function SortList<T>({
       const targetIndex = parseInt(targetData.itemId as string, 10);
 
       // 验证索引是否有效
-      if (!isNaN(startIndex) && !isNaN(targetIndex) &&
-        startIndex >= 0 && startIndex < items.length &&
-        targetIndex >= 0 && targetIndex < items.length) {
+      if (
+        !isNaN(startIndex) &&
+        !isNaN(targetIndex) &&
+        startIndex >= 0 &&
+        startIndex < items.length &&
+        targetIndex >= 0 &&
+        targetIndex < items.length
+      ) {
         const closestEdge = targetData.closestEdge as Edge | null;
         const finishIndex = getReorderDestinationIndex({
           startIndex,
@@ -145,8 +147,10 @@ export function SortList<T>({
     () =>
       monitorForElements({
         canMonitor({ source }) {
-          return isItemData(source.data) &&
-            (source.data as { dragId?: string }).dragId === dragId;
+          return (
+            isItemData(source.data) &&
+            (source.data as { dragId?: string }).dragId === dragId
+          );
         },
         onDrop: handleDrop,
       }),
@@ -154,7 +158,12 @@ export function SortList<T>({
   );
 
   return (
-    <div className={cn(className, "flex w-full flex-col items-center justify-start overflow-auto py-2 overflow-x-hidden")}>
+    <div
+      className={cn(
+        className,
+        "flex w-full flex-col items-center justify-start overflow-auto overflow-x-hidden py-2",
+      )}
+    >
       {items.map((item, index) => (
         <SortListItem
           index={index}

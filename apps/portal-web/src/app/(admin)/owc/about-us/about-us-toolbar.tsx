@@ -18,7 +18,7 @@ export function AboutUsToolbar() {
     handleDiscardChangesAndSwitch,
     handleSaveAndSwitch,
     previewEndpoint,
-    canEdit
+    canEdit,
   } = useAboutUs();
   const toast = useToast();
 

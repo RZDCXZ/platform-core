@@ -24,8 +24,8 @@ export interface FileListMediaProps {
  * 默认空状态组件
  */
 const DefaultEmptyState: React.FC<{ text: string }> = ({ text }) => (
-  <div className="flex items-center justify-center text-center col-span-full">
-    <p className="text-sm text-muted-foreground">{text}</p>
+  <div className="col-span-full flex items-center justify-center text-center">
+    <p className="text-muted-foreground text-sm">{text}</p>
   </div>
 );
 
@@ -45,9 +45,7 @@ const getFlexStyles = (gap: string) => {
 /**
  * 文件列表媒体组件
  */
-export const FileListMedia: React.FC<FileListMediaProps> = ({
-  className,
-}) => {
+export const FileListMedia: React.FC<FileListMediaProps> = ({ className }) => {
   const { files } = useUpload();
   const { fileListMediaConfig } = useLayout();
   const {
@@ -67,17 +65,13 @@ export const FileListMedia: React.FC<FileListMediaProps> = ({
     <div className={cn(flexClass, configClassName, className)}>
       {/* 文件列表 */}
       {files.map((file) => (
-        <FileItemMedia
-          key={file.id}
-          fileId={file.id}
-        />
+        <FileItemMedia key={file.id} fileId={file.id} />
       ))}
 
       {/* 空状态 */}
-      {files.length === 0 && showEmptyState && (
-        emptyStateContent || <DefaultEmptyState text={emptyStateText} />
-      )}
+      {files.length === 0 &&
+        showEmptyState &&
+        (emptyStateContent || <DefaultEmptyState text={emptyStateText} />)}
     </div>
   );
 };
-

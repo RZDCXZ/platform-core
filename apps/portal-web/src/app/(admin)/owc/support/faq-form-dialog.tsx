@@ -24,10 +24,7 @@ export function FaqFormDialog({
       title: defaultValue,
     },
     deps: [defaultValue], // 当 defaultValue 变化时自动重置
-    async onSubmit(
-      data: SupportFormSchemaType,
-      { toast, close }
-    ) {
+    async onSubmit(data: SupportFormSchemaType, { toast, close }) {
       const success = await onConfirm(data.title);
       if (success) {
         toast.success("创建分类成功");

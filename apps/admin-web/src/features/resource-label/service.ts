@@ -1,10 +1,10 @@
-import { ResourceLabel as BaseResourceLabel } from '@haivivi/portal-sdk-ts-fetch';
+import { ResourceLabel as BaseResourceLabel } from "@haivivi/portal-sdk-ts-fetch";
 
-import { portalClient } from 'src/lib/sdk';
-import { IResponsePaginated } from 'src/types/actions';
+import { portalClient } from "src/lib/sdk";
+import { IResponsePaginated } from "src/types/actions";
 
-import { toResourceLabel } from './dto';
-import { CreateResourceLabelDto, ListResourceLabelQuery, ResourceLabel, UpdateResourceLabelDto } from './types';
+import { toResourceLabel } from "./dto";
+import { CreateResourceLabelDto, ListResourceLabelQuery, ResourceLabel, UpdateResourceLabelDto } from "./types";
 
 /**
  * 列出标签管理
@@ -16,7 +16,7 @@ export async function listResourceLabel(
 ): Promise<IResponsePaginated<ResourceLabel>> {
   const { limit = 10, offset = 0, sort, ...filter } = query;
   const res = await portalClient.get<BaseResourceLabel[]>({
-    url: '/resource-labels',
+    url: "/resource-labels",
     query: {
       _limit: limit,
       _offset: offset,
@@ -24,7 +24,7 @@ export async function listResourceLabel(
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   const data = res.data as BaseResourceLabel[];
   return {
     result: data.map(toResourceLabel),
@@ -44,7 +44,7 @@ export async function createResourceLabel(dto: CreateResourceLabelDto): Promise<
     });
     return toResourceLabel(res.data);
   } catch (error) {
-    console.error('Failed to create resource:', error);
+    console.error("Failed to create resource:", error);
     throw error;
   }
 }
@@ -63,7 +63,7 @@ export async function deleteResourceLabel(id: string): Promise<void> {
     });
     console.log(`Resource with ID ${id} deleted successfully.`);
   } catch (error) {
-    console.error('Failed to delete resource:', error);
+    console.error("Failed to delete resource:", error);
     throw error;
   }
 }
@@ -84,7 +84,7 @@ export async function updateResourceLabel(id: string, dto: UpdateResourceLabelDt
     });
     return toResourceLabel(res.data);
   } catch (error) {
-    console.error('Failed to update resource:', error);
+    console.error("Failed to update resource:", error);
     throw error;
   }
 }
@@ -105,6 +105,6 @@ export async function getResourceLabel(id: string): Promise<ResourceLabel | unde
 }
 export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   DUPLICATE: {
-    key: '标签KEY 已存在',
+    key: "标签KEY 已存在",
   },
 };

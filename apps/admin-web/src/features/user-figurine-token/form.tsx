@@ -1,6 +1,6 @@
-import { Select, SelectProps } from 'antd';
+import { Select, SelectProps } from "antd";
 
-import { BooleanUiList } from './crud';
+import { BooleanUiList } from "./crud";
 
 export function BooleanSelect(props: SelectProps) {
   return (

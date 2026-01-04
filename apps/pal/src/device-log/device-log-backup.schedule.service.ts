@@ -13,7 +13,8 @@ export class DeviceLogBackupScheduleService {
   ) {}
 
   async generateAndSaveToDisk(startTime?: Date, endTime?: Date) {
-    const start = startTime || dayjs().subtract(1, "week").startOf("day").toDate();
+    const start =
+      startTime || dayjs().subtract(1, "week").startOf("day").toDate();
     const end = endTime || dayjs().subtract(1, "day").endOf("day").toDate();
     await this.deviceLogBackupService.generate(start, end);
 

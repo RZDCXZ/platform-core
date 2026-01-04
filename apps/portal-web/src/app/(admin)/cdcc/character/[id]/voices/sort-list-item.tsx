@@ -234,14 +234,12 @@ export function SortListItem({
         <div className="shrink-0 cursor-grab" ref={dragHandleRef}>
           <GripVertical size={24} />
         </div>
-        <div className="flex items-center gap-2 flex-1 min-w-0">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
           <FileThumbnail
             fileUrl={item.voice?.showcaseAudio ?? ""}
             className="flex-shrink-0"
           />
-          <span className="text-sm leading-6 truncate">
-            {item.voice?.name}
-          </span>
+          <span className="truncate text-sm leading-6">{item.voice?.name}</span>
         </div>
         <div className="flex-shrink-0">
           <MoveIndicators

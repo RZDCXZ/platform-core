@@ -19,7 +19,7 @@ export const ImagePreviewComponent: React.FC<ImagePreviewComponentProps> = ({
   className,
   objectFit = "contain",
   name: _name,
-  onError
+  onError,
 }) => {
   const [imageUrl, setImageUrl] = useState<string>("");
 
@@ -64,7 +64,7 @@ export const ImagePreviewComponent: React.FC<ImagePreviewComponentProps> = ({
       className={cn(
         `object-${objectFit}`,
         "h-auto max-h-[80vh] w-auto max-w-full",
-        className
+        className,
       )}
       onError={handleImageError}
     />

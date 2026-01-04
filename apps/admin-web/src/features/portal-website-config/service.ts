@@ -1,6 +1,6 @@
-import { portalClient } from 'src/lib/sdk';
+import { portalClient } from "src/lib/sdk";
 
-import { toPortalAd, toPortalApp, toPortalBaseInfo, toPortalMenu } from './dto';
+import { toPortalAd, toPortalApp, toPortalBaseInfo, toPortalMenu } from "./dto";
 import type {
   PortalAd,
   PortalApp,
@@ -10,7 +10,7 @@ import type {
   UpsertPortalAppListDto,
   UpsertPortalBaseInfoDto,
   UpsertPortalMenuDto,
-} from './types';
+} from "./types";
 
 /**
  * 获取基本信息
@@ -18,7 +18,7 @@ import type {
  */
 export async function getPortalBaseInfo(): Promise<PortalBaseInfo> {
   const res = await portalClient.get({
-    url: '/portal-settings/base-info',
+    url: "/portal-settings/base-info",
   });
   return toPortalBaseInfo(res.data as PortalBaseInfo);
 }
@@ -29,7 +29,7 @@ export async function getPortalBaseInfo(): Promise<PortalBaseInfo> {
  */
 export async function upsertPortalBaseInfo(dto: UpsertPortalBaseInfoDto): Promise<PortalBaseInfo> {
   const res = await portalClient.put({
-    url: '/portal-settings/base-info',
+    url: "/portal-settings/base-info",
     body: dto as unknown as Record<string, unknown>,
   });
   return toPortalBaseInfo(res.data as PortalBaseInfo);
@@ -41,7 +41,7 @@ export async function upsertPortalBaseInfo(dto: UpsertPortalBaseInfoDto): Promis
  */
 export async function getPortalMenu(): Promise<PortalMenu> {
   const res = await portalClient.get({
-    url: '/portal-settings/menu',
+    url: "/portal-settings/menu",
   });
   return toPortalMenu(res.data as PortalMenu);
 }
@@ -52,7 +52,7 @@ export async function getPortalMenu(): Promise<PortalMenu> {
  */
 export async function upsertPortalMenu(dto: UpsertPortalMenuDto): Promise<PortalMenu> {
   const res = await portalClient.put({
-    url: '/portal-settings/menu',
+    url: "/portal-settings/menu",
     body: dto as unknown as Record<string, unknown>,
   });
   return toPortalMenu(res.data as PortalMenu);
@@ -64,7 +64,7 @@ export async function upsertPortalMenu(dto: UpsertPortalMenuDto): Promise<Portal
  */
 export async function getPortalAd(): Promise<PortalAd> {
   const res = await portalClient.get({
-    url: '/portal-settings/ad',
+    url: "/portal-settings/ad",
   });
   return toPortalAd(res.data as PortalAd);
 }
@@ -75,7 +75,7 @@ export async function getPortalAd(): Promise<PortalAd> {
  */
 export async function upsertPortalAd(dto: UpsertPortalAdDto): Promise<PortalAd> {
   const res = await portalClient.put({
-    url: '/portal-settings/ad',
+    url: "/portal-settings/ad",
     body: dto as unknown as Record<string, unknown>,
   });
   return toPortalAd(res.data as PortalAd);
@@ -87,7 +87,7 @@ export async function upsertPortalAd(dto: UpsertPortalAdDto): Promise<PortalAd> 
  */
 export async function getPortalAppList(): Promise<PortalApp[]> {
   const res = await portalClient.get({
-    url: '/portal-settings/app-list',
+    url: "/portal-settings/app-list",
   });
   return (res.data as { items: PortalApp[] }).items.map(toPortalApp);
 }
@@ -98,7 +98,7 @@ export async function getPortalAppList(): Promise<PortalApp[]> {
  */
 export async function upsertPortalAppList(dto: UpsertPortalAppListDto): Promise<PortalApp[]> {
   const res = await portalClient.put({
-    url: '/portal-settings/app-list',
+    url: "/portal-settings/app-list",
     body: dto as unknown as Record<string, unknown>,
   });
   return (res.data as { items: PortalApp[] }).items.map(toPortalApp);

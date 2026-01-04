@@ -214,9 +214,7 @@ export async function listPodcastsWithAccessPolicy(
   }
 }
 
-export async function podcastSwitchTtsModel(
-  podcastId: string,
-): Promise<void> {
+export async function podcastSwitchTtsModel(podcastId: string): Promise<void> {
   const res = await pal.podcastSwitchTunedLlm({
     path: {
       podcastId,

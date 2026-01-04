@@ -1,10 +1,10 @@
-import { Button, Form, Input, message, Space } from 'antd';
-import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import { styled } from 'styled-components';
+import { Button, Form, Input, message, Space } from "antd";
+import { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { styled } from "styled-components";
 
-import { useApi } from 'src/lib/react-api';
-import { ApiError, pal, passPalApiErrors } from 'src/services';
+import { useApi } from "src/lib/react-api";
+import { ApiError, pal, passPalApiErrors } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -29,10 +29,10 @@ export default function UserFigurineTokenTransferPage() {
   const [form] = Form.useForm();
   const nav = useNavigate();
   const { id: uftId } = useParams();
-  const [errorMessage, setErrorMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState("");
 
   const onSuccess = () => {
-    message.success('UFT 转移成功');
+    message.success("UFT 转移成功");
     // 清空表单
     form.resetFields();
     nav(`/pal/toys/user-figurine-tokens/${uftId}/info`);
@@ -40,7 +40,7 @@ export default function UserFigurineTokenTransferPage() {
 
   const onFailure = (err: ApiError) => {
     const ne = passPalApiErrors(err, {});
-    setErrorMessage(ne?.message[ne?.keys?.[0]] || ne?.message || 'UFT 转移失败');
+    setErrorMessage(ne?.message[ne?.keys?.[0]] || ne?.message || "UFT 转移失败");
   };
 
   const [{ loading }, transferUserFigurineToken] = useApi(pal.transferUserFigurineToken, { onSuccess, onFailure });
@@ -71,8 +71,8 @@ export default function UserFigurineTokenTransferPage() {
           labelCol={{ span: 6 }}
           wrapperCol={{ span: 18 }}
         >
-          <Form.Item label="转移目标用户 Pal ID" name="palId" rules={[{ required: true, message: '请输入 Pal ID' }]}>
-            <Input placeholder="请输入" onChange={() => setErrorMessage('')} />
+          <Form.Item label="转移目标用户 Pal ID" name="palId" rules={[{ required: true, message: "请输入 Pal ID" }]}>
+            <Input placeholder="请输入" onChange={() => setErrorMessage("")} />
           </Form.Item>
 
           <Form.Item wrapperCol={{ offset: 6, span: 18 }}>
@@ -86,8 +86,8 @@ export default function UserFigurineTokenTransferPage() {
             </Space>
           </Form.Item>
           {errorMessage && (
-            <Form.Item wrapperCol={{ offset: 6, span: 18 }} style={{ marginTop: '-20px' }}>
-              <span style={{ color: 'red' }}>转移失败。错误反馈：{errorMessage}</span>
+            <Form.Item wrapperCol={{ offset: 6, span: 18 }} style={{ marginTop: "-20px" }}>
+              <span style={{ color: "red" }}>转移失败。错误反馈：{errorMessage}</span>
             </Form.Item>
           )}
         </Form>

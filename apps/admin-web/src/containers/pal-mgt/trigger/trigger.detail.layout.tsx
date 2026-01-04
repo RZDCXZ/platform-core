@@ -1,12 +1,12 @@
-import { message, Spin } from 'antd';
-import { Outlet, UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
+import { message, Spin } from "antd";
+import { Outlet, UIMatch, useMatches, useNavigate, useParams } from "react-router-dom";
 
-import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { useTrigger } from 'src/features/trigger';
-import { ymdhms } from 'src/lib/lang/time';
-import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
-import { pal } from 'src/services';
+import DetailLayout, { DeleteOperator, OperatorProps } from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { useTrigger } from "src/features/trigger";
+import { ymdhms } from "src/lib/lang/time";
+import { Entry, getMenuItems, RouteHandle } from "src/lib/react-sitemap";
+import { pal } from "src/services";
 
 type TriggerDetailLayoutProps = {
   entities: Entry[];
@@ -21,7 +21,7 @@ const TriggerDetailLayout: React.FC<TriggerDetailLayoutProps> = ({ entities }) =
 
   // 找到match的pathname中包含id的第一个match
   const findMatch = matches.find((match) => match.pathname.includes(id));
-  const menuItems = getMenuItems(entities, findMatch.pathname + '/');
+  const menuItems = getMenuItems(entities, findMatch.pathname + "/");
 
   // 请求未结束
   if (!fetched) return <Spin />;
@@ -32,15 +32,15 @@ const TriggerDetailLayout: React.FC<TriggerDetailLayoutProps> = ({ entities }) =
 
   const handleDelete = (id: string) => {
     pal.deleteTrigger({ searchCriteria: id }).then(() => {
-      message.success('删除成功');
-      navigate('/pal/trigger');
+      message.success("删除成功");
+      navigate("/pal/trigger");
     });
   };
 
   const operators: OperatorProps[] = [
     {
       url: `/pal/trigger/edit/${id}`,
-      label: '编辑',
+      label: "编辑",
     },
     {
       customOp: <DeleteOperator func={() => handleDelete(id)} />,

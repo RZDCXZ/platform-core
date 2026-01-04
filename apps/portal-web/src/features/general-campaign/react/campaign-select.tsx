@@ -71,7 +71,9 @@ export function GeneralCampaignSelect({
 
     // 如果 filterDeletedPlans 为 true，过滤掉套餐已被删除的促销
     if (filterDeletedPlans) {
-      filteredCampaigns = campaigns.filter((campaign) => !isPlanDeleted(campaign));
+      filteredCampaigns = campaigns.filter(
+        (campaign) => !isPlanDeleted(campaign),
+      );
     }
 
     return filteredCampaigns.map((campaign) => {
@@ -88,9 +90,7 @@ export function GeneralCampaignSelect({
   const renderOption = (option: ControlledComboboxOption) => {
     const deleted = option.color === "text-destructive";
     return (
-      <span className={deleted ? "text-destructive" : ""}>
-        {option.label}
-      </span>
+      <span className={deleted ? "text-destructive" : ""}>{option.label}</span>
     );
   };
 
@@ -101,7 +101,7 @@ export function GeneralCampaignSelect({
 
     const deleted = option.color === "text-destructive";
     return (
-      <div className="flex items-center gap-1.5 min-w-0">
+      <div className="flex min-w-0 items-center gap-1.5">
         <span className={`truncate ${deleted ? "text-destructive" : ""}`}>
           {option.label}
         </span>

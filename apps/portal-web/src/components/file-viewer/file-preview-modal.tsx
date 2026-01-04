@@ -44,7 +44,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
   type,
   fileUrl,
   className,
-  background
+  background,
 }) => {
   const toaster = useToast();
 
@@ -96,7 +96,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
               name={name}
               type={type}
               fileUrl={fileUrl}
-              className="w-full h-full"
+              className="h-full w-full"
               background={background}
             />
 

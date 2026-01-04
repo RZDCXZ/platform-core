@@ -1,7 +1,7 @@
-import { Select } from 'antd';
-import iso6391 from 'iso-639-1';
+import { Select } from "antd";
+import iso6391 from "iso-639-1";
 
-import { deleteStatusUiList } from './dto';
+import { deleteStatusUiList } from "./dto";
 
 export function DeleteStatusSelect({ ...props }) {
   return (

@@ -1,1 +1,1 @@
-export { default as withPermissionControl } from './with-permission-control';
+export { default as withPermissionControl } from "./with-permission-control";

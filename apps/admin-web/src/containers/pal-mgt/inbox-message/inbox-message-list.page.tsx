@@ -1,17 +1,17 @@
-import { ListInboxMessagesRequest } from '@haivivi/pal-sdk-ts';
-import dayjs from 'dayjs';
-import { isArray } from 'lodash';
+import { ListInboxMessagesRequest } from "@haivivi/pal-sdk-ts";
+import dayjs from "dayjs";
+import { isArray } from "lodash";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { useInboxMessagesList } from 'src/features/inbox-message';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
-import { pal } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { useInboxMessagesList } from "src/features/inbox-message";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
+import { pal } from "src/services";
 
-import { inboxMessageColumns } from './inbox-message.column';
-import { inboxMessageSearchItems } from './inbox-message.search';
+import { inboxMessageColumns } from "./inbox-message.column";
+import { inboxMessageSearchItems } from "./inbox-message.search";
 
 type SearchValues = {
   createAt?: any;
@@ -47,8 +47,8 @@ const reducers = {
 const toQuery = (props: SearchValues): ListInboxMessagesRequest => {
   const { createAt, ...rest } = props;
   if (createAt && isArray(createAt) && createAt[0] && createAt[1]) {
-    rest.createAt_gt = dayjs(props.createAt[0].toISOString()).startOf('minute').toISOString();
-    rest.createAt_lte = dayjs(props.createAt[1].toISOString()).endOf('minute').toISOString();
+    rest.createAt_gt = dayjs(props.createAt[0].toISOString()).startOf("minute").toISOString();
+    rest.createAt_lte = dayjs(props.createAt[1].toISOString()).endOf("minute").toISOString();
   } else if (props.createAt === null) {
     rest.createAt_gt = undefined;
     rest.createAt_lte = undefined;
@@ -63,7 +63,7 @@ const InboxMessageListPage: React.FC = () => {
   const { _limit: limit = 10, _offset: offset = 0 } = listInboxMessagesState.request || {};
   const [{ exportVisible }, dispatch] = useSlice(reducers, initState);
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -100,7 +100,7 @@ const InboxMessageListPage: React.FC = () => {
           api={pal.listInboxMessages}
           args={listInboxMessagesState.request}
           columns={columns}
-          filename={`BubblePal站内信列表-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePal站内信列表-${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal站内信列表导出"
           total={listInboxMessagesState.total}

@@ -1,18 +1,18 @@
-import { CloseOutlined, InfoCircleOutlined } from '@ant-design/icons';
-import { CreatePublishMessageDto } from '@haivivi/pal-sdk-ts';
-import { Button, Col, Form, Input, message, Row, Space } from 'antd';
-import { useNavigate } from 'react-router-dom';
-import styled from 'styled-components';
+import { CloseOutlined, InfoCircleOutlined } from "@ant-design/icons";
+import { CreatePublishMessageDto } from "@haivivi/pal-sdk-ts";
+import { Button, Col, Form, Input, message, Row, Space } from "antd";
+import { useNavigate } from "react-router-dom";
+import styled from "styled-components";
 
-import { MarkdownEditor } from 'src/components/markdown-editor/editor';
+import { MarkdownEditor } from "src/components/markdown-editor/editor";
 import {
   publishMessageApiErrorMap,
   PublishMessageResourceTypeSelector,
   PublishMessageTypeSelector,
-} from 'src/features/publish-message';
-import { useApi } from 'src/lib/react-api';
-import { validateMongoId } from 'src/lib/validate';
-import { ApiError, pal, passPalApiErrors } from 'src/services';
+} from "src/features/publish-message";
+import { useApi } from "src/lib/react-api";
+import { validateMongoId } from "src/lib/validate";
+import { ApiError, pal, passPalApiErrors } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -38,8 +38,8 @@ const PublishMessageEditorPage = () => {
   const [form] = Form.useForm();
 
   const onSuccess = () => {
-    message.success('创建成功');
-    nav('/pal/messages/publish-messages');
+    message.success("创建成功");
+    nav("/pal/messages/publish-messages");
   };
   const onFailure = (err: ApiError) => {
     const ne = passPalApiErrors(err, publishMessageApiErrorMap);
@@ -55,7 +55,7 @@ const PublishMessageEditorPage = () => {
     if (values.resources && values.resources.length !== 0) {
       const combine = values.resources.map((resource) => resource.id + resource.type);
       if (combine.length !== new Set(combine).size) {
-        message.error('资源存在重复条目,请删除重复值后再进行发布');
+        message.error("资源存在重复条目,请删除重复值后再进行发布");
         return;
       }
     }
@@ -66,13 +66,13 @@ const PublishMessageEditorPage = () => {
   return (
     <>
       <Header>
-        <div className="title">{'新建通知'}</div>
+        <div className="title">{"新建通知"}</div>
       </Header>
       <Body>
         <Form
           disabled={loading}
           form={form}
-          style={{ width: '50%' }}
+          style={{ width: "50%" }}
           labelCol={{ span: 6 }}
           wrapperCol={{ span: 18 }}
           onFinish={handleFinished}
@@ -81,14 +81,14 @@ const PublishMessageEditorPage = () => {
             label="标题"
             name="title"
             rules={[
-              { required: true, message: '请输入标题' },
-              { max: 20, message: '输入内容应在20字以内' },
+              { required: true, message: "请输入标题" },
+              { max: 20, message: "输入内容应在20字以内" },
             ]}
           >
             <Input.TextArea placeholder="通知标题,20字以内" allowClear />
           </Form.Item>
 
-          <Form.Item label="类型" name="type" rules={[{ required: true, message: '请选择类型' }]}>
+          <Form.Item label="类型" name="type" rules={[{ required: true, message: "请选择类型" }]}>
             <PublishMessageTypeSelector placeholder="请选择" />
           </Form.Item>
 
@@ -96,8 +96,8 @@ const PublishMessageEditorPage = () => {
             label="副标题"
             name="subtitle"
             rules={[
-              { required: true, message: '请输入副标题' },
-              { max: 40, message: '输入内容应在40字以内' },
+              { required: true, message: "请输入副标题" },
+              { max: 40, message: "输入内容应在40字以内" },
             ]}
           >
             <Input.TextArea placeholder="通知副标题，40字以内" allowClear />
@@ -107,7 +107,7 @@ const PublishMessageEditorPage = () => {
             label={
               <>
                 <>通知内容(txt)</>
-                <div style={{ marginLeft: 4, color: 'rgba(0,0,0,0.25' }}>(选填)</div>
+                <div style={{ marginLeft: 4, color: "rgba(0,0,0,0.25" }}>(选填)</div>
               </>
             }
             name="contentTxt"
@@ -119,7 +119,7 @@ const PublishMessageEditorPage = () => {
             label={
               <>
                 <>通知内容(md)</>
-                <div style={{ marginLeft: 4, color: 'rgba(0,0,0,0.25' }}>(选填)</div>
+                <div style={{ marginLeft: 4, color: "rgba(0,0,0,0.25" }}>(选填)</div>
               </>
             }
             name="contentMd"
@@ -131,7 +131,7 @@ const PublishMessageEditorPage = () => {
             label={
               <>
                 <>URL</>
-                <div style={{ marginLeft: 4, color: 'rgba(0,0,0,0.25' }}>(选填)</div>
+                <div style={{ marginLeft: 4, color: "rgba(0,0,0,0.25" }}>(选填)</div>
               </>
             }
             name="url"
@@ -142,34 +142,34 @@ const PublishMessageEditorPage = () => {
             label={
               <>
                 <>资源</>
-                <div style={{ marginLeft: 4, color: 'rgba(0,0,0,0.25' }}>(选填)</div>
+                <div style={{ marginLeft: 4, color: "rgba(0,0,0,0.25" }}>(选填)</div>
               </>
             }
-            tooltip={{ title: '选择资源类型后输入id', icon: <InfoCircleOutlined /> }}
+            tooltip={{ title: "选择资源类型后输入id", icon: <InfoCircleOutlined /> }}
           >
             <Form.List name="resources">
               {(subFields, subOpt) => {
                 return (
-                  <div style={{ display: 'flex', flexDirection: 'column', rowGap: 4, justifyContent: 'start' }}>
+                  <div style={{ display: "flex", flexDirection: "column", rowGap: 4, justifyContent: "start" }}>
                     {subFields.map((subField) => (
                       <Row key={subField.key} gutter={8} align="top">
                         <Col span={8}>
                           <Form.Item
-                            name={[subField.name, 'type']}
-                            rules={[{ required: true, message: '请选择资源类型' }]}
+                            name={[subField.name, "type"]}
+                            rules={[{ required: true, message: "请选择资源类型" }]}
                           >
                             <PublishMessageResourceTypeSelector
                               popupMatchSelectWidth={false}
-                              style={{ width: '100%' }}
+                              style={{ width: "100%" }}
                             />
                           </Form.Item>
                         </Col>
                         <Col span={15}>
                           <Form.Item
-                            name={[subField.name, 'id']}
+                            name={[subField.name, "id"]}
                             rules={[
-                              { required: true, message: '请输入id' },
-                              { validator: validateMongoId, message: '请输入有效的id' },
+                              { required: true, message: "请输入id" },
+                              { validator: validateMongoId, message: "请输入有效的id" },
                             ]}
                           >
                             <Input placeholder="请输入id" />

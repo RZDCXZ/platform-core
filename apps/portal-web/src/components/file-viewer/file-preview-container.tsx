@@ -15,7 +15,16 @@ import React, { useMemo } from "react";
 import { usePreviewState } from "@/components/file-viewer/hooks/use-preview-state";
 import type { FilePreviewProps } from "@/components/file-viewer/types/preview";
 import { PreviewState } from "@/components/file-viewer/types/preview";
-import { getFileTypeIcon, isAudioType, isImageType, isPDFType, isRiveType, isTextType, isVideoType, generateFilePreview } from "@/lib/file";
+import {
+  getFileTypeIcon,
+  isAudioType,
+  isImageType,
+  isPDFType,
+  isRiveType,
+  isTextType,
+  isVideoType,
+  generateFilePreview,
+} from "@/lib/file";
 import { cn } from "@/lib/utils";
 
 import { AudioPreviewComponent } from "./components/preview/audio-preview-component";
@@ -38,7 +47,9 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
   background = "transparent",
   previewConfig,
 }) => {
-  const { state, error, setLoading, setSuccess, setError } = usePreviewState(PreviewState.LOADING);
+  const { state, error, setLoading, setSuccess, setError } = usePreviewState(
+    PreviewState.LOADING,
+  );
 
   const previewToUse = useMemo(() => {
     if (!fileUrl) {
@@ -46,7 +57,7 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
     }
     if (fileUrl instanceof File) {
       return fileUrl;
-    };
+    }
     return generateFilePreview(fileUrl);
   }, [fileUrl]);
 
@@ -62,12 +73,13 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
 
     // 检查是否为支持的文件类型
     const fileSource = type || fileUrl || "";
-    const isSupported = isImageType(fileSource) ||
-                       isVideoType(fileSource) ||
-                       isAudioType(fileSource) ||
-                       isPDFType(fileSource) ||
-                       isRiveType(fileSource) ||
-                       isTextType(fileSource);
+    const isSupported =
+      isImageType(fileSource) ||
+      isVideoType(fileSource) ||
+      isAudioType(fileSource) ||
+      isPDFType(fileSource) ||
+      isRiveType(fileSource) ||
+      isTextType(fileSource);
 
     if (!isSupported) {
       setError("暂不支持预览此文件类型");
@@ -82,23 +94,23 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
     white: "bg-white",
     black: "bg-black",
     transparent: "bg-transparent",
-    muted: "bg-gray-50 dark:bg-gray-800"
+    muted: "bg-gray-50 dark:bg-gray-800",
   }[background];
 
   // 统一的容器样式类名
   const containerClassName = cn(
     "relative w-full h-full flex items-center justify-center",
     backgroundClassName,
-    className
+    className,
   );
 
   // 加载状态
   if (state === PreviewState.LOADING) {
     return (
       <div className={containerClassName}>
-        <div className="flex flex-col items-center justify-center text-center p-8">
-          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground mb-3" />
-          <div className="text-sm text-muted-foreground">准备预览...</div>
+        <div className="flex flex-col items-center justify-center p-8 text-center">
+          <Loader2 className="text-muted-foreground mb-3 h-8 w-8 animate-spin" />
+          <div className="text-muted-foreground text-sm">准备预览...</div>
         </div>
       </div>
     );
@@ -111,21 +123,26 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
         className={cn(containerClassName, "bg-red-50 dark:bg-red-900/20")}
         title={error || "预览失败"}
       >
-        <div className="flex flex-col items-center justify-center text-center p-8">
-          <AlertCircle className="h-8 w-8 text-red-500 dark:text-red-400 mb-3" />
-          <div className="text-sm text-red-600 dark:text-red-400 mb-2">预览失败</div>
+        <div className="flex flex-col items-center justify-center p-8 text-center">
+          <AlertCircle className="mb-3 h-8 w-8 text-red-500 dark:text-red-400" />
+          <div className="mb-2 text-sm text-red-600 dark:text-red-400">
+            预览失败
+          </div>
           {type && (
             <div className="mt-4">
-              {getFileTypeIcon(type || name || "", "w-16 h-16 text-red-400 dark:text-red-500")}
+              {getFileTypeIcon(
+                type || name || "",
+                "w-16 h-16 text-red-400 dark:text-red-500",
+              )}
             </div>
           )}
           {name && (
-            <div className="text-xs text-gray-600 dark:text-gray-400 mt-2">
+            <div className="mt-2 text-xs text-gray-600 dark:text-gray-400">
               {name}
             </div>
           )}
           {error && (
-            <div className="text-xs text-red-500 dark:text-red-400 mt-2 max-w-sm break-words">
+            <div className="mt-2 max-w-sm break-words text-xs text-red-500 dark:text-red-400">
               {error}
             </div>
           )}
@@ -159,7 +176,7 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
           name={name}
           onError={handleError}
           className={previewConfig?.image?.className}
-          {...(previewConfig?.image?.options)}
+          {...previewConfig?.image?.options}
         />
       );
     }
@@ -198,7 +215,7 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
           name={name}
           onError={handleError}
           className={previewConfig?.pdf?.className}
-          {...(previewConfig?.pdf?.options)}
+          {...previewConfig?.pdf?.options}
         />
       );
     }
@@ -211,7 +228,7 @@ export const FilePreviewContainer: React.FC<FilePreviewProps> = ({
           name={name}
           onError={handleError}
           className={previewConfig?.rive?.className}
-          {...(previewConfig?.rive?.options)}
+          {...previewConfig?.rive?.options}
         />
       );
     }

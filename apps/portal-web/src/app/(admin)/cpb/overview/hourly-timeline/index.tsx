@@ -83,9 +83,7 @@ function HourlyTimelineContent() {
 
   return (
     <>
-      <Spin
-        spinning={loading}
-      >
+      <Spin spinning={loading}>
         <CpbTabContent
           title="活跃度时序图"
           toolbar={
@@ -138,7 +136,10 @@ function HourlyTimelineContent() {
                         return [0, 1];
                       }
 
-                      const magnitude = Math.pow(10, Math.floor(Math.log10(max)));
+                      const magnitude = Math.pow(
+                        10,
+                        Math.floor(Math.log10(max)),
+                      );
                       let leading = Math.ceil(max / magnitude);
                       if (leading !== 1 && leading % 2 !== 0) {
                         leading += 1;

@@ -6,7 +6,11 @@ import {
   listDeviceLogsByTimeline,
   membershipSubtractPoint,
 } from "@haivivi/pal-sdk-ts-fetch";
-import { ForbiddenException, Injectable, NotFoundException } from "@nestjs/common";
+import {
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from "@nestjs/common";
 import { DeviceLogType as PalgearDeviceLogType } from "@repo/shared-module/device-log/entities/enums";
 
 import { errCodes } from "src/common";
@@ -23,7 +27,10 @@ export class PointsService {
    * @param gearId - 设备ID
    * @returns 总积分和积分明细列表
    */
-  async getPoints(gearId: string, query: ListPointsQueryDto): Promise<PointsResult> {
+  async getPoints(
+    gearId: string,
+    query: ListPointsQueryDto,
+  ): Promise<PointsResult> {
     // 1. 通过 gearId 获取 gear，并使用 gear.bindTo 作为 uid
     const gear = await this.getGearByGearId(gearId);
     const uid = this.validateGearBinding(gear, gearId);
@@ -56,28 +63,30 @@ export class PointsService {
     });
 
     // 4. 转换为 list 格式
-    const list: PointRecord[] = (deviceLogsRes.data || []).map((log: DeviceLog) => {
-      let payload: any = {};
-      if (log.payload) {
-        try {
-          payload = JSON.parse(log.payload);
-        } catch (e) {
-          // 如果解析失败，使用空对象
+    const list: PointRecord[] = (deviceLogsRes.data || []).map(
+      (log: DeviceLog) => {
+        let payload: any = {};
+        if (log.payload) {
+          try {
+            payload = JSON.parse(log.payload);
+          } catch (e) {
+            // 如果解析失败，使用空对象
+          }
         }
-      }
 
-      // 获取 title：优先使用 description，没有就先置空
-      const title = payload?.description ?? "";
+        // 获取 title：优先使用 description，没有就先置空
+        const title = payload?.description ?? "";
 
-      // 获取 amount：SUBTRACTED 的要取负值
-      let amount = Number(payload?.amount ?? 0);
-      if (Number.isNaN(amount)) amount = 0;
-      if (log.type === PalgearDeviceLogType.USER_POINT_SUBTRACTED) {
-        amount = -Math.abs(amount);
-      }
+        // 获取 amount：SUBTRACTED 的要取负值
+        let amount = Number(payload?.amount ?? 0);
+        if (Number.isNaN(amount)) amount = 0;
+        if (log.type === PalgearDeviceLogType.USER_POINT_SUBTRACTED) {
+          amount = -Math.abs(amount);
+        }
 
-      return { title, amount };
-    });
+        return { title, amount };
+      },
+    );
     return { total, list };
   }
 
@@ -160,6 +169,4 @@ export class PointsService {
     }
     return uid;
   }
-
 }
-

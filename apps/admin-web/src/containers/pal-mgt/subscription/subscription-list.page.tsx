@@ -1,16 +1,16 @@
-import { ListSubscriptionsRequest } from '@haivivi/pal-sdk-ts';
-import dayjs from 'dayjs';
-import { isArray } from 'lodash';
+import { ListSubscriptionsRequest } from "@haivivi/pal-sdk-ts";
+import dayjs from "dayjs";
+import { isArray } from "lodash";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { listExpanSubscriptions, useSubscriptionList } from 'src/features/subscription';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { listExpanSubscriptions, useSubscriptionList } from "src/features/subscription";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
 
-import { subscriptionColumns } from './subscription.column';
-import { subscriptionSearchItems } from './subscription.search';
+import { subscriptionColumns } from "./subscription.column";
+import { subscriptionSearchItems } from "./subscription.search";
 
 type SearchValues = {
   nextRenewAt?: any;
@@ -47,15 +47,15 @@ const defaultQuery: ListSubscriptionsRequest = {
 const toQuery = (props: SearchValues): ListSubscriptionsRequest => {
   const { nextRenewAt, createAt, ...rest } = props;
   if (nextRenewAt && isArray(nextRenewAt) && nextRenewAt[0] && nextRenewAt[1]) {
-    rest.nextRenewAt_gt = dayjs(nextRenewAt[0].toISOString()).startOf('minute').toISOString();
-    rest.nextRenewAt_lte = dayjs(nextRenewAt[1].toISOString()).endOf('minute').toISOString();
+    rest.nextRenewAt_gt = dayjs(nextRenewAt[0].toISOString()).startOf("minute").toISOString();
+    rest.nextRenewAt_lte = dayjs(nextRenewAt[1].toISOString()).endOf("minute").toISOString();
   } else if (nextRenewAt === null) {
     rest.nextRenewAt_gt = undefined;
     rest.nextRenewAt_lte = undefined;
   }
   if (createAt && isArray(createAt) && createAt[0] && createAt[1]) {
-    rest.createAt_gt = dayjs(createAt[0].toISOString()).startOf('minute').toISOString();
-    rest.createAt_lte = dayjs(createAt[1].toISOString()).endOf('minute').toISOString();
+    rest.createAt_gt = dayjs(createAt[0].toISOString()).startOf("minute").toISOString();
+    rest.createAt_lte = dayjs(createAt[1].toISOString()).endOf("minute").toISOString();
   } else if (createAt === null) {
     rest.createAt_gt = undefined;
     rest.createAt_lte = undefined;
@@ -69,7 +69,7 @@ const SubscriptionListPage: React.FC = () => {
   const { _limit: limit = 10, _offset: offset = 0 } = listSubscriptionState.request || {};
   const [{ exportVisible }, dispatch] = useSlice(reducers, initState);
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -91,7 +91,7 @@ const SubscriptionListPage: React.FC = () => {
         title="订阅管理"
         columns={columns}
         loading={listSubscriptionState.loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={listSubscriptionState.result}
         onChange={handleSearch}
         onRefresh={handleRefresh}
@@ -107,7 +107,7 @@ const SubscriptionListPage: React.FC = () => {
           api={listExpanSubscriptions}
           args={listSubscriptionState.request}
           columns={columns}
-          filename={`BubblePal订阅列表-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePal订阅列表-${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal订单导出"
           total={listSubscriptionState.total}

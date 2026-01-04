@@ -1,10 +1,7 @@
 import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
-import {
-  Counter,
-  CounterSchema,
-} from "src/counter/entities/counter.entity";
+import { Counter, CounterSchema } from "src/counter/entities/counter.entity";
 import {
   StockSnapshot,
   StockSnapshotSchema,
@@ -30,10 +27,7 @@ import {
   MIITLicense,
   MIITLicenseSchema,
 } from "src/miit-license/entities/miit-license.entity";
-import {
-  Product,
-  ProductSchema,
-} from "src/product/entities/product.entity";
+import { Product, ProductSchema } from "src/product/entities/product.entity";
 import {
   Reseller,
   ResellerSchema,

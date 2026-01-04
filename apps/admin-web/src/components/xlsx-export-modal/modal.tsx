@@ -1,8 +1,8 @@
-import { Modal, Progress } from 'antd';
-import { AxiosResponse } from 'axios';
-import { styled } from 'styled-components';
+import { Modal, Progress } from "antd";
+import { AxiosResponse } from "axios";
+import { styled } from "styled-components";
 
-import { ExportStatus, useExport, XlsxImportColumn } from 'src/lib/react-xlsx';
+import { ExportStatus, useExport, XlsxImportColumn } from "src/lib/react-xlsx";
 
 export type Response<T> = Promise<AxiosResponse<T>>;
 
@@ -25,20 +25,20 @@ function getTip(status: ExportStatus, error?: Error) {
     case ExportStatus.INIT:
       return `准备导出`;
     case ExportStatus.FETCHING:
-      return '正在下载...';
+      return "正在下载...";
     case ExportStatus.WRITING:
-      return '正在写入文件...';
+      return "正在写入文件...";
     case ExportStatus.SUCCESS:
-      return '导出成功';
+      return "导出成功";
     case ExportStatus.FAILURE:
-      return error?.message || '导出失败';
+      return error?.message || "导出失败";
   }
 }
 
 function getColor(status: ExportStatus) {
   switch (status) {
     case ExportStatus.FAILURE:
-      return 'red';
+      return "red";
     default:
       return;
   }
@@ -57,11 +57,11 @@ function getLoading(status: ExportStatus) {
 function getOkText(status: ExportStatus) {
   switch (status) {
     case ExportStatus.SUCCESS:
-      return '完成';
+      return "完成";
     case ExportStatus.FAILURE:
-      return '关闭';
+      return "关闭";
     default:
-      return '导出';
+      return "导出";
   }
 }
 
@@ -96,7 +96,7 @@ export function ExportModal<K = any, T extends Object = any>(props: ModalExportP
         <p style={{ color: getColor(status) }}>{getTip(status, error)}</p>
         <Progress
           percent={progress}
-          status={status === ExportStatus.FAILURE ? 'exception' : 'active'}
+          status={status === ExportStatus.FAILURE ? "exception" : "active"}
           size={[450, 20]}
         />
       </Container>

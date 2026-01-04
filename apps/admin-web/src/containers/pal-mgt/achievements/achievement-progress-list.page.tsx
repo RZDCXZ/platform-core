@@ -1,16 +1,16 @@
-import { ListAchievementProgressRequest } from '@haivivi/pal-sdk-ts';
-import dayjs from 'dayjs';
+import { ListAchievementProgressRequest } from "@haivivi/pal-sdk-ts";
+import dayjs from "dayjs";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { useAchievementProgressList } from 'src/features/achievements';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
-import { listExpanAchievementProgress } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { useAchievementProgressList } from "src/features/achievements";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
+import { listExpanAchievementProgress } from "src/services";
 
-import { achievementProgressColumns, achievementProgressExportColumns } from './achievement-progress.column';
-import { AchievementProgressSearchItems } from './achievement.search';
+import { achievementProgressColumns, achievementProgressExportColumns } from "./achievement-progress.column";
+import { AchievementProgressSearchItems } from "./achievement.search";
 
 type SearchValues = {
   achieveName?: string;
@@ -61,7 +61,7 @@ const AchievementProgressListPage: React.FC = () => {
 
   const { _limit: limit = 10, _offset: offset = 0 } = listAchievementProgressesState.request || {};
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     const { achieveName, achieveType } = values;
     setSearch({
       ...search, // 上一次留存的查询条件
@@ -88,7 +88,7 @@ const AchievementProgressListPage: React.FC = () => {
         columns={columns}
         title="成就进度列表"
         loading={listAchievementProgressesState.loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={listAchievementProgressesState.result}
         onChange={handleSearch}
         onRefresh={handleRefresh}
@@ -104,7 +104,7 @@ const AchievementProgressListPage: React.FC = () => {
           api={listExpanAchievementProgress}
           args={listAchievementProgressesState.request}
           columns={achievementProgressExportColumns}
-          filename={`BubblePal成就进度列表-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePal成就进度列表-${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="成就进度列表导出"
           total={listAchievementProgressesState.total}

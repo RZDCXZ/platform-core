@@ -66,7 +66,7 @@ import {
 import { VirtualDeviceComplianceService } from "./virtual-device-compliance.service";
 import { VirtualDeviceService } from "./virtual-device.service";
 
-import type { Request , Response } from "express";
+import type { Request, Response } from "express";
 
 @ApiTags("virtual-devices")
 @ApiBearerAuth()
@@ -102,10 +102,7 @@ export class VirtualDeviceController {
     // 只有来自 palapp 的请求才需要合规检查
     const source = req.headers["x-source"] || req.headers["X-Source"];
     if (source === "palapp") {
-      await this.complianceService.triggerComplianceCheck(
-        data.id,
-        createDto,
-      );
+      await this.complianceService.triggerComplianceCheck(data.id, createDto);
     }
     const deviceLogContext: Omit<
       CreateDeviceLogVdCreatedDto,
@@ -860,7 +857,7 @@ export class VirtualDeviceController {
   @ApiOperation({
     operationId: "changeVirtualDeviceChatType",
     deprecated: true,
-    description: "This endpoint is deprecated. Use changeChatMode instead."
+    description: "This endpoint is deprecated. Use changeChatMode instead.",
   })
   @ApiOkResponse({
     description: "The virtualDevice chat type changed.",

@@ -1,4 +1,10 @@
-import { AudioLines, Bird, Disc3, MessageCircleMore, Podcast } from "lucide-react";
+import {
+  AudioLines,
+  Bird,
+  Disc3,
+  MessageCircleMore,
+  Podcast,
+} from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";

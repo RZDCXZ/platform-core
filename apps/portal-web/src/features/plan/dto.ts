@@ -56,16 +56,12 @@ export function toPlanChannelText(channel: PlanChannel): string {
 
 // 获取属性文本
 export function toPlanTypeText(type: PlanType): string {
-  return (
-    planTypeOptions.find((option) => option.value === type)?.label ||
-    type
-  );
+  return planTypeOptions.find((option) => option.value === type)?.label || type;
 }
 
 // 获取时长文本
 export function toPlanPeriodText(period: PlanPeriod): string {
   return (
-    planPeriodOptions.find((option) => option.value === period)?.label ||
-    period
+    planPeriodOptions.find((option) => option.value === period)?.label || period
   );
 }

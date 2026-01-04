@@ -1,7 +1,7 @@
-import { intersection, isEmpty } from 'lodash';
-import React, { useMemo } from 'react';
+import { intersection, isEmpty } from "lodash";
+import React, { useMemo } from "react";
 
-import { useSession } from 'src/features/session';
+import { useSession } from "src/features/session";
 
 type PermissionControlProps = {
   requiredRoles: string[];

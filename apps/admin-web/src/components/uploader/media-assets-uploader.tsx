@@ -1,7 +1,7 @@
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Form, FormInstance, message } from 'antd';
+import { Form, FormInstance, message } from "antd";
 
-import { MultiSourceUploader, MultiSourceUploadFile } from 'src/components/uploader';
+import { MultiSourceUploader, MultiSourceUploadFile } from "src/components/uploader";
 
 interface MediaAssetsUploaderProps {
   label: string;
@@ -13,20 +13,20 @@ interface MediaAssetsUploaderProps {
 // 文件类型配置
 const fileTypeConfig = {
   image: {
-    accept: ['.png', '.jpg', '.jpeg', '.PNG', '.JPG', '.JPEG'],
-    uploadButtonText: '图片',
+    accept: [".png", ".jpg", ".jpeg", ".PNG", ".JPG", ".JPEG"],
+    uploadButtonText: "图片",
   },
   gif: {
-    accept: ['.gif', '.GIF'],
-    uploadButtonText: 'GIF',
+    accept: [".gif", ".GIF"],
+    uploadButtonText: "GIF",
   },
   riv: {
-    accept: ['.riv', '.RIV'],
-    uploadButtonText: 'RIV',
+    accept: [".riv", ".RIV"],
+    uploadButtonText: "RIV",
   },
   mp4: {
-    accept: ['.mp4', '.avi', '.mov', '.MOV', '.webm', '.MP4', '.AVI', '.WEBM'],
-    uploadButtonText: '视频',
+    accept: [".mp4", ".avi", ".mov", ".MOV", ".webm", ".MP4", ".AVI", ".WEBM"],
+    uploadButtonText: "视频",
   },
 };
 
@@ -48,14 +48,14 @@ export const MediaAssetsUploader: React.FC<MediaAssetsUploaderProps> = ({ label,
 
   return (
     <Form.Item label={label}>
-      <div style={{ display: 'flex', gap: '16px' }}>
+      <div style={{ display: "flex", gap: "16px" }}>
         {Object.entries(fileTypeConfig).map(([type, config]) => (
           <Form.Item key={type} name={[...fieldName, type]}>
             <MultiSourceUploader
               onlyUrl={false}
               onError={(error) => message.warning(error)}
               onChange={(newValue) => {
-                if (typeof newValue !== 'string' && !Array.isArray(newValue)) {
+                if (typeof newValue !== "string" && !Array.isArray(newValue)) {
                   handleUploadChange([...fieldName, type], newValue);
                 }
               }}

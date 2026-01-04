@@ -13,4 +13,3 @@ import { PointsService } from "./points.service";
   exports: [PointsService],
 })
 export class PointsModule {}
-

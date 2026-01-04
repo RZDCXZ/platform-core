@@ -2,7 +2,12 @@
  * 上传组件配置类型定义
  */
 
-import type { UploadCallbacks, FileValidator, InitialFileInfo, UploadFileInfo } from "./base";
+import type {
+  UploadCallbacks,
+  FileValidator,
+  InitialFileInfo,
+  UploadFileInfo,
+} from "./base";
 import type { FileProcessorConfig } from "./processors";
 
 /**
@@ -91,7 +96,13 @@ export interface ButtonSelectorConfig extends BaseSelectorConfig {
   /** 自定义图标 */
   icon?: React.ReactNode;
   /** 按钮变体 */
-  variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
+  variant?:
+    | "default"
+    | "destructive"
+    | "outline"
+    | "secondary"
+    | "ghost"
+    | "link";
   /** 按钮大小 */
   size?: "default" | "sm" | "lg" | "icon";
 }

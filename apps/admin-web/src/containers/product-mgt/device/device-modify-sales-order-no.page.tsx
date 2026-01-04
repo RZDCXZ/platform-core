@@ -1,12 +1,12 @@
-import { UpdateSalesOrderNoDto } from '@haivivi/pms-sdk-ts';
-import { Button, Form, Input, message, Space, Spin } from 'antd';
-import { useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { UpdateSalesOrderNoDto } from "@haivivi/pms-sdk-ts";
+import { Button, Form, Input, message, Space, Spin } from "antd";
+import { useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { deviceApiErrorMap, useDevice } from 'src/features/pms-device';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, passPalApiErrors, pms } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { deviceApiErrorMap, useDevice } from "src/features/pms-device";
+import { useApi } from "src/lib/react-api";
+import { ApiError, passPalApiErrors, pms } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -33,7 +33,7 @@ const DeviceModifySalesOrderNo = () => {
   const [{ result: device, fetched, error }] = useDevice(params.id);
 
   const onSuccess = () => {
-    message.success('关联订单号成功');
+    message.success("关联订单号成功");
 
     navigate(`/product-mgt/devices/devices-list/${params.id}/info`, { replace: true });
   };
@@ -71,7 +71,7 @@ const DeviceModifySalesOrderNo = () => {
   const loading = updateState.loading;
   const initialValue = {
     ...device,
-    salesOrderNo: device.salesOrderNo?.join(','),
+    salesOrderNo: device.salesOrderNo?.join(","),
   };
   return (
     <>

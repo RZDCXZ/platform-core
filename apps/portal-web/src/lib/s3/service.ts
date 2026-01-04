@@ -268,7 +268,7 @@ export const migrateObject = async (
 
     return {
       success: true,
-      targetUrl
+      targetUrl,
     };
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
@@ -279,7 +279,7 @@ export const migrateObject = async (
     });
     return {
       success: false,
-      error: errorMessage
+      error: errorMessage,
     };
   }
 };
@@ -309,7 +309,7 @@ export const copyObject = async (
 
     return {
       success: true,
-      targetUrl
+      targetUrl,
     };
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
@@ -320,7 +320,7 @@ export const copyObject = async (
     });
     return {
       success: false,
-      error: errorMessage
+      error: errorMessage,
     };
   }
 };
@@ -338,7 +338,7 @@ export const migrateObjectWithFallback = async (
   options?: {
     domain?: string;
     bucket?: string;
-  }
+  },
 ): Promise<{
   success: boolean;
   finalUrl: string;

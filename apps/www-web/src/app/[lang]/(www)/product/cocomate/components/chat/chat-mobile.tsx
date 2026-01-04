@@ -8,8 +8,15 @@ import { cn } from "src/lib/utils";
 export function ChatMobile() {
   const lang = useLang();
   return (
-    <div className={`flex h-[min(146.28vw,629px)] w-full flex-col items-center justify-start ${lang === LANGUAGES.EN ? 'bg-[url("/assets/cocomate/chat-mobile-en.jpeg")]' : 'bg-[url("/assets/cocomate/chat-mobile-zh.jpg")]'} bg-cover bg-center bg-no-repeat  ${lang === LANGUAGES.EN ? "pt-[min(11.16vw,28px)]" : "pt-[min(11.16vw,48px)]"} sm:hidden`}>
-      <div className={cn("text-[min(18.14vw,78px)] font-normal leading-[1.28] text-white", { "text-[min(16.14vw,70px)]": lang === LANGUAGES.EN })}>
+    <div
+      className={`flex h-[min(146.28vw,629px)] w-full flex-col items-center justify-start ${lang === LANGUAGES.EN ? 'bg-[url("/assets/cocomate/chat-mobile-en.jpeg")]' : 'bg-[url("/assets/cocomate/chat-mobile-zh.jpg")]'} bg-cover bg-center bg-no-repeat ${lang === LANGUAGES.EN ? "pt-[min(11.16vw,28px)]" : "pt-[min(11.16vw,48px)]"} sm:hidden`}
+    >
+      <div
+        className={cn(
+          "text-[min(18.14vw,78px)] font-normal leading-[1.28] text-white",
+          { "text-[min(16.14vw,70px)]": lang === LANGUAGES.EN },
+        )}
+      >
         <MagicWords
           delay={0.05}
           fontSize={1}
@@ -17,7 +24,9 @@ export function ChatMobile() {
           endColor={lang === LANGUAGES.EN ? "#FFE55E" : "white"}
           middleColor={lang === LANGUAGES.EN ? "#D1FBC2" : "white"}
           displayType={lang === LANGUAGES.EN ? "triple" : "none"}
-          fontFamily={lang === LANGUAGES.EN ? "Caveat" : '"Muyao-Softbrush", "Muyao"'}
+          fontFamily={
+            lang === LANGUAGES.EN ? "Caveat" : '"Muyao-Softbrush", "Muyao"'
+          }
           lineHeight={1.28}
           unit="em"
           text={t`开口即聊`}
@@ -33,9 +42,15 @@ export function ChatMobile() {
           fontFamily="Noto Sans SC"
           lineHeight={3}
           unit="em"
-          text={lang === LANGUAGES.EN ? "and it listens and follows" : "紧随你的节奏"}
+          text={
+            lang === LANGUAGES.EN
+              ? "and it listens and follows"
+              : "紧随你的节奏"
+          }
           totalDelay={0.45}
-          className={cn("flex w-full items-center justify-start font-bold", { "!font-normal ml-4": lang === LANGUAGES.EN })}
+          className={cn("flex w-full items-center justify-start font-bold", {
+            "ml-4 !font-normal": lang === LANGUAGES.EN,
+          })}
         />
       </div>
     </div>

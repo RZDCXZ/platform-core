@@ -3,7 +3,8 @@ import { SetMetadata } from "@nestjs/common";
 /**
  * 虚拟设备权限检查配置的 metadata key
  */
-export const METADATA_KEY_VIRTUAL_DEVICE_PERMISSION_CHECK = "virtualDevicePermissionCheck";
+export const METADATA_KEY_VIRTUAL_DEVICE_PERMISSION_CHECK =
+  "virtualDevicePermissionCheck";
 
 /**
  * 虚拟设备权限检查配置选项
@@ -53,5 +54,6 @@ export interface VirtualDevicePermissionCheckOptions {
  * async getMultipleDevices() { ... }
  * ```
  */
-export const VirtualDevicePermissionCheck = (options: VirtualDevicePermissionCheckOptions = {}) =>
-  SetMetadata(METADATA_KEY_VIRTUAL_DEVICE_PERMISSION_CHECK, options);
+export const VirtualDevicePermissionCheck = (
+  options: VirtualDevicePermissionCheckOptions = {},
+) => SetMetadata(METADATA_KEY_VIRTUAL_DEVICE_PERMISSION_CHECK, options);

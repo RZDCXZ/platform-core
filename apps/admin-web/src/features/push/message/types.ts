@@ -1,9 +1,9 @@
-import { PushProject } from '../project';
-import { ChannelType } from '../provider';
-import { SMSTemplate } from '../sms-template';
+import { PushProject } from "../project";
+import { ChannelType } from "../provider";
+import { SMSTemplate } from "../sms-template";
 
-export type MessageStatus = 'DRAFT' | 'PENDING' | 'SENDING' | 'SENT' | 'FAILED' | 'REVOKED' | 'EXPIRED' | 'DELETED';
-export type MessagePushActionEnum = 'url' | 'internal';
+export type MessageStatus = "DRAFT" | "PENDING" | "SENDING" | "SENT" | "FAILED" | "REVOKED" | "EXPIRED" | "DELETED";
+export type MessagePushActionEnum = "url" | "internal";
 
 export type AppPushContentAction = {
   type: MessagePushActionEnum;
@@ -147,14 +147,14 @@ export interface ListMessageQuery {
   limit?: number;
   offset?: number;
   sort?:
-    | 'createAt'
-    | '-createAt'
-    | 'updateAt'
-    | '-updateAt'
-    | 'scheduledAt'
-    | '-scheduledAt'
-    | 'expiresAt'
-    | '-expiresAt';
+    | "createAt"
+    | "-createAt"
+    | "updateAt"
+    | "-updateAt"
+    | "scheduledAt"
+    | "-scheduledAt"
+    | "expiresAt"
+    | "-expiresAt";
   channelTypes?: ChannelType[];
   createAt_gt?: string;
   createAt_gte?: string;

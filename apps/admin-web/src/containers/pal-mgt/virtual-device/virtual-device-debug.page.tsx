@@ -1,9 +1,9 @@
-import JsonView from '@uiw/react-json-view';
-import { Card } from 'antd';
-import { useOutletContext } from 'react-router-dom';
-import styled from 'styled-components';
+import JsonView from "@uiw/react-json-view";
+import { Card } from "antd";
+import { useOutletContext } from "react-router-dom";
+import styled from "styled-components";
 
-import { ExpanVirtualDevice } from 'src/services';
+import { ExpanVirtualDevice } from "src/services";
 
 interface OutletContextData {
   virtualDevice: ExpanVirtualDevice;

@@ -55,14 +55,22 @@ function WeeklyDatePicker({
 
   const handleSelectPast5Weeks = () => {
     setValue("past5Weeks");
-    const start = dayjs().subtract(4, "week").startOf("week").startOf("day").toDate();
+    const start = dayjs()
+      .subtract(4, "week")
+      .startOf("week")
+      .startOf("day")
+      .toDate();
     const end = dayjs().endOf("day").toDate();
     updateDateRange({ from: start, to: end });
   };
 
   const handleSelectPast10Weeks = () => {
     setValue("past10Weeks");
-    const start = dayjs().subtract(9, "week").startOf("week").startOf("day").toDate();
+    const start = dayjs()
+      .subtract(9, "week")
+      .startOf("week")
+      .startOf("day")
+      .toDate();
     const end = dayjs().endOf("day").toDate();
     updateDateRange({ from: start, to: end });
   };
@@ -80,9 +88,13 @@ function WeeklyDatePicker({
 
     if (start.isSame(dayjs().startOf("week").startOf("day"))) {
       setValue("thisWeek");
-    } else if (start.isSame(dayjs().subtract(4, "week").startOf("week").startOf("day"))) {
+    } else if (
+      start.isSame(dayjs().subtract(4, "week").startOf("week").startOf("day"))
+    ) {
       setValue("past5Weeks");
-    } else if (start.isSame(dayjs().subtract(9, "week").startOf("week").startOf("day"))) {
+    } else if (
+      start.isSame(dayjs().subtract(9, "week").startOf("week").startOf("day"))
+    ) {
       setValue("past10Weeks");
     } else {
       setValue("");

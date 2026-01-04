@@ -4,7 +4,8 @@ import { routes } from "@/lib/route";
 import { CpbOverview } from "./cpb-overview";
 export default function CpbOverviewLayout() {
   return (
-    <ContentContainer pageTitle={{
+    <ContentContainer
+      pageTitle={{
         breadCrumbItems: [
           {
             label: "角色活跃度看板",
@@ -14,8 +15,9 @@ export default function CpbOverviewLayout() {
             label: "概览",
             active: true,
           },
-        ]
-    }}>
+        ],
+      }}
+    >
       <CpbOverview />
     </ContentContainer>
   );

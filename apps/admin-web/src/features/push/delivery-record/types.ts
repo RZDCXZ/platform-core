@@ -1,19 +1,19 @@
-import { Project } from '@haivivi/push-sdk-ts-fetch';
+import { Project } from "@haivivi/push-sdk-ts-fetch";
 
-import { Message } from '../message/types';
-import { ChannelType, Provider } from '../provider';
-import { Recipient } from '../recipient';
+import { Message } from "../message/types";
+import { ChannelType, Provider } from "../provider";
+import { Recipient } from "../recipient";
 
-export type MessageChannel = 'APP_PUSH' | 'SMS' | 'EMAIL' | 'INBOX' | 'MKTSMS' | 'MKTEMAIL';
+export type MessageChannel = "APP_PUSH" | "SMS" | "EMAIL" | "INBOX" | "MKTSMS" | "MKTEMAIL";
 export type DeliveryRecordStatus =
-  | 'PENDING'
-  | 'SENDING'
-  | 'SENT'
-  | 'DELIVERED'
-  | 'READ'
-  | 'FAILED'
-  | 'REVOKED'
-  | 'EXPIRED';
+  | "PENDING"
+  | "SENDING"
+  | "SENT"
+  | "DELIVERED"
+  | "READ"
+  | "FAILED"
+  | "REVOKED"
+  | "EXPIRED";
 
 export interface PushDeliveryRecord {
   status: DeliveryRecordStatus;
@@ -46,18 +46,18 @@ export interface ListDeliveryRecordQuery {
   limit?: number;
   offset?: number;
   sort?:
-    | 'createAt'
-    | '-createAt'
-    | 'updateAt'
-    | '-updateAt'
-    | 'sendAt'
-    | '-sendAt'
-    | 'deliveredAt'
-    | '-deliveredAt'
-    | 'readAt'
-    | '-readAt'
-    | 'retryAt'
-    | '-retryAt';
+    | "createAt"
+    | "-createAt"
+    | "updateAt"
+    | "-updateAt"
+    | "sendAt"
+    | "-sendAt"
+    | "deliveredAt"
+    | "-deliveredAt"
+    | "readAt"
+    | "-readAt"
+    | "retryAt"
+    | "-retryAt";
   createAt_gt?: string;
   createAt_gte?: string;
   createAt_lt?: string;

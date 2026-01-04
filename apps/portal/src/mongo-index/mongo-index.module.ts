@@ -9,10 +9,7 @@ import {
   LicenseImportRecord,
   LicenseImportRecordSchema,
 } from "src/license-import-record/entities/license-import-record.entity";
-import {
-  Partner,
-  PartnerSchema,
-} from "src/partner/entities/partner.entity";
+import { Partner, PartnerSchema } from "src/partner/entities/partner.entity";
 import {
   PortalSettings,
   PortalSettingsSchema,
@@ -52,4 +49,3 @@ import { IndexSyncService } from "./index-sync.service";
   exports: [IndexSyncService],
 })
 export class MongoIndexModule {}
-

@@ -1,10 +1,10 @@
-import { EyeOutlined } from '@ant-design/icons';
-import Rive from '@rive-app/react-canvas';
-import { Image, Modal } from 'antd';
-import React, { useState } from 'react';
+import { EyeOutlined } from "@ant-design/icons";
+import Rive from "@rive-app/react-canvas";
+import { Image, Modal } from "antd";
+import React, { useState } from "react";
 
-import { AudioPlayerModal } from 'src/components/audio-player-modal';
-import { getFileThumbUrl, getFileType } from 'src/lib/file/file-thumb';
+import { AudioPlayerModal } from "src/components/audio-player-modal";
+import { getFileThumbUrl, getFileType } from "src/lib/file/file-thumb";
 
 interface AssetDisplayProps {
   file: {
@@ -12,10 +12,10 @@ interface AssetDisplayProps {
     type?: string; // type 可选，可能为空
   };
   preview: boolean;
-  thumbnailFit?: 'contain' | 'cover'; // 适应方式
+  thumbnailFit?: "contain" | "cover"; // 适应方式
 }
 
-export const AssetDisplay: React.FC<AssetDisplayProps> = ({ file, preview, thumbnailFit = 'cover' }) => {
+export const AssetDisplay: React.FC<AssetDisplayProps> = ({ file, preview, thumbnailFit = "cover" }) => {
   const [previewImageVisible, setPreviewImageVisible] = useState(false);
   const [previewAudioVisible, setPreviewAudioVisible] = useState(false);
   const [previewVideoVisible, setPreviewVideoVisible] = useState(false);
@@ -25,16 +25,16 @@ export const AssetDisplay: React.FC<AssetDisplayProps> = ({ file, preview, thumb
 
   const handlePreview = () => {
     switch (fileType) {
-      case 'audio':
+      case "audio":
         setPreviewAudioVisible(true);
         break;
-      case 'image':
+      case "image":
         setPreviewImageVisible(true);
         break;
-      case 'video':
+      case "video":
         setPreviewVideoVisible(true);
         break;
-      case 'rive':
+      case "rive":
         setPreviewRiveVisible(true);
         break;
       default:
@@ -48,13 +48,13 @@ export const AssetDisplay: React.FC<AssetDisplayProps> = ({ file, preview, thumb
     } else if (previewImageVisible) {
       return (
         <Modal open={previewImageVisible} footer={null} onCancel={() => setPreviewImageVisible(false)}>
-          <img alt="example" style={{ width: '100%' }} src={file.url} />
+          <img alt="example" style={{ width: "100%" }} src={file.url} />
         </Modal>
       );
     } else if (previewVideoVisible) {
       return (
         <Modal open={previewVideoVisible} footer={null} onCancel={() => setPreviewVideoVisible(false)} destroyOnClose>
-          <video controls style={{ width: '100%' }} src={file.url} autoPlay />
+          <video controls style={{ width: "100%" }} src={file.url} autoPlay />
         </Modal>
       );
     } else if (previewRiveVisible) {
@@ -66,7 +66,7 @@ export const AssetDisplay: React.FC<AssetDisplayProps> = ({ file, preview, thumb
           width={800}
           destroyOnClose
         >
-          <div style={{ height: '500px' }}>
+          <div style={{ height: "500px" }}>
             <Rive src={file.url} />
           </div>
         </Modal>
@@ -77,43 +77,43 @@ export const AssetDisplay: React.FC<AssetDisplayProps> = ({ file, preview, thumb
 
   return (
     <>
-      {fileType === 'application/rive' || fileType === 'rive' ? (
+      {fileType === "application/rive" || fileType === "rive" ? (
         <div
           style={{
             width: preview ? 100 : 30,
             height: preview ? 100 : 30,
-            position: 'relative',
-            cursor: 'pointer',
-            overflow: 'hidden',
+            position: "relative",
+            cursor: "pointer",
+            overflow: "hidden",
           }}
         >
           <Rive src={file.url} />
           {/* 预览蒙版 */}
           <div
             style={{
-              position: 'absolute',
+              position: "absolute",
               top: 0,
               left: 0,
-              width: '100%',
-              height: '100%',
-              background: 'rgba(0, 0, 0, 0.5)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
+              width: "100%",
+              height: "100%",
+              background: "rgba(0, 0, 0, 0.5)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
               opacity: 0,
-              transition: 'opacity 0.3s',
+              transition: "opacity 0.3s",
             }}
             className="preview-mask"
             onClick={handlePreview}
             onMouseEnter={(e) => {
-              e.currentTarget.style.opacity = '1';
+              e.currentTarget.style.opacity = "1";
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.opacity = '0';
+              e.currentTarget.style.opacity = "0";
             }}
           >
-            <EyeOutlined style={{ fontSize: '14px', color: 'white' }} />
-            <span style={{ fontSize: '14px', color: 'white', marginLeft: '4px' }}>预览</span>
+            <EyeOutlined style={{ fontSize: "14px", color: "white" }} />
+            <span style={{ fontSize: "14px", color: "white", marginLeft: "4px" }}>预览</span>
           </div>
 
           {renderPreviewModal()}
@@ -122,7 +122,7 @@ export const AssetDisplay: React.FC<AssetDisplayProps> = ({ file, preview, thumb
         <Image
           width={preview ? 100 : 30}
           height={preview ? 100 : 30}
-          className={thumbnailFit === 'contain' ? 'fit-contain' : 'fit-cover'}
+          className={thumbnailFit === "contain" ? "fit-contain" : "fit-cover"}
           preview={
             preview
               ? {

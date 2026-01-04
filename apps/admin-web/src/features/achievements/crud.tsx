@@ -2,10 +2,10 @@ import {
   ListAchievementProgressRequest,
   ListAchievementsRequest,
   ListAchievementTypeRequest,
-} from '@haivivi/pal-sdk-ts';
+} from "@haivivi/pal-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { listAchievementTypeExtra, pal } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { listAchievementTypeExtra, pal } from "src/services";
 
 /**
  * 获取成就列表

@@ -1,4 +1,4 @@
 export interface StockOpenDrawerParams {
   id: string;
-  type: 'out' | 'in';
+  type: "out" | "in";
 }

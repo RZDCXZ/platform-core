@@ -20,7 +20,10 @@ import type { Trigger } from "@/features/trigger/types";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils.ts";
 
-import { editTriggerPromptsSchema, EditTriggerPromptsSchemaType } from "./schema";
+import {
+  editTriggerPromptsSchema,
+  EditTriggerPromptsSchemaType,
+} from "./schema";
 
 export function TriggerPromptsView({
   triggerPrompts,
@@ -112,7 +115,8 @@ export function TriggerPromptsEditCell({
       }}
       classNames={{
         viewContent: "min-w-[460px]! max-w-[460]! min-h-[240]! w-auto!",
-        editContent: "min-w-[460px]! max-w-[460]! min-h-[240]! w-auto! overflow-visible",
+        editContent:
+          "min-w-[460px]! max-w-[460]! min-h-[240]! w-auto! overflow-visible",
       }}
       renderEdit={() => (
         <div className="flex flex-col gap-3 p-5">
@@ -132,9 +136,7 @@ export function TriggerPromptsEditCell({
           </Form>
         </div>
       )}
-      renderView={() => (
-        <TriggerPromptsView triggerPrompts={triggerPrompts} />
-      )}
+      renderView={() => <TriggerPromptsView triggerPrompts={triggerPrompts} />}
       title={title}
     />
   );

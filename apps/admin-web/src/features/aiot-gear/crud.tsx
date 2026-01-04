@@ -1,7 +1,7 @@
-import { ListProjectGearsRequest } from '@haivivi/aiot-sdk-ts';
+import { ListProjectGearsRequest } from "@haivivi/aiot-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { aiot } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { aiot } from "src/services";
 
 export const useGearsList = (req: ListProjectGearsRequest) => {
   const [state, listGears] = useQuery(aiot.listProjectGears, req);
@@ -26,7 +26,7 @@ export const useGearState = ({ projectKey, gearId }) => {
 
 export const GearApiErrorMap: { [key: string]: { [key: string]: string } } = {
   DUPLICATE: {
-    eid: 'eid已存在',
-    sn: 'sn已存在',
+    eid: "eid已存在",
+    sn: "sn已存在",
   },
 };

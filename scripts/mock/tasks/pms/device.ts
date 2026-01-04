@@ -161,27 +161,29 @@ export const cookDevices = async (count: number = 100) => {
   const deviceDevicesResp = await listDevices({ query: { _limit: 1000 } });
   const tempDevices = deviceDevicesResp.data;
   await Promise.all(
-    tempDevices.map((item) => limit(async () => {
-      await createProjectGear({
-        path: { projectSearchCriteria: `key:${settings.pal.project.key}` },
-        body: {
-          eid: item.eid,
-          sn: item.sn,
-        },
-      });
-      if (faker.datatype.boolean()) {
-        outboundDevice({
-          path: { deviceIdOrSN: item.id },
+    tempDevices.map((item) =>
+      limit(async () => {
+        await createProjectGear({
+          path: { projectSearchCriteria: `key:${settings.pal.project.key}` },
           body: {
-            outboundType: faker.helpers.arrayElement(["RETAIL", "WHOLESALE"]),
+            eid: item.eid,
+            sn: item.sn,
           },
         });
-      } else {
-        inboundDevice({
-          path: { deviceIdOrSN: item.id },
-          body: {},
-        });
-      }
-    })),
+        if (faker.datatype.boolean()) {
+          outboundDevice({
+            path: { deviceIdOrSN: item.id },
+            body: {
+              outboundType: faker.helpers.arrayElement(["RETAIL", "WHOLESALE"]),
+            },
+          });
+        } else {
+          inboundDevice({
+            path: { deviceIdOrSN: item.id },
+            body: {},
+          });
+        }
+      }),
+    ),
   );
 };

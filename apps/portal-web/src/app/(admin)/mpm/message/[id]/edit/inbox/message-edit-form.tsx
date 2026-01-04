@@ -77,7 +77,8 @@ export function InboxMessageEditForm({
       return;
     }
 
-    const { recipient, scheduledAt, expiresAt, digitalContents, ...rest } = data;
+    const { recipient, scheduledAt, expiresAt, digitalContents, ...rest } =
+      data;
     const result = await updateMessageAction(message.id, {
       ...rest,
       scheduledAt: scheduledAt ?? null,
@@ -89,9 +90,7 @@ export function InboxMessageEditForm({
 
     if (result.success) {
       toaster.success("应用内消息更新成功");
-      router.push(
-        withKey(routes.apps.mpm.message.index.path, projectKey),
-      );
+      router.push(withKey(routes.apps.mpm.message.index.path, projectKey));
     } else {
       if (result.errors && Object.keys(result.errors).length > 0) {
         Object.entries(result.errors).forEach(([key, message]) => {

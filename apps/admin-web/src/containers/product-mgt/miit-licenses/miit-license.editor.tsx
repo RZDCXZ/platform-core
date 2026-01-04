@@ -1,12 +1,12 @@
-import { CreateMIITLicenseDto } from '@haivivi/pms-sdk-ts';
-import { Button, Form, Input, message, Space, Spin } from 'antd';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { CreateMIITLicenseDto } from "@haivivi/pms-sdk-ts";
+import { Button, Form, Input, message, Space, Spin } from "antd";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { miitLicenseApiErrorMap, useMIITLicense } from 'src/features/miit-license';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, passPmsApiErrors, pms } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { miitLicenseApiErrorMap, useMIITLicense } from "src/features/miit-license";
+import { useApi } from "src/lib/react-api";
+import { ApiError, passPmsApiErrors, pms } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -32,17 +32,17 @@ const MIITLicenseEditorPage = () => {
   const location = useLocation();
   const params = useParams();
 
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
 
-  const [{ result: miitLicense, fetched, error }] = useMIITLicense(params.id || '');
+  const [{ result: miitLicense, fetched, error }] = useMIITLicense(params.id || "");
 
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
 
     if (isEdit) {
       navigate(`/product-mgt/devices/miit-licenses/${params.id}`, { replace: true });
     } else {
-      navigate('/product-mgt/devices/miit-licenses', { replace: true });
+      navigate("/product-mgt/devices/miit-licenses", { replace: true });
     }
   };
 
@@ -88,7 +88,7 @@ const MIITLicenseEditorPage = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑工信部入网许可' : '新建工信部入网许可'}</div>
+        <div className="title">{isEdit ? "编辑工信部入网许可" : "新建工信部入网许可"}</div>
       </Header>
       <Body>
         <Form
@@ -101,16 +101,16 @@ const MIITLicenseEditorPage = () => {
           initialValues={initialValue}
         >
           {!isEdit && (
-            <Form.Item label="IMEI" name="imei" rules={[{ required: true, message: '请填写IMEI' }]}>
+            <Form.Item label="IMEI" name="imei" rules={[{ required: true, message: "请填写IMEI" }]}>
               <Input placeholder="请输入IMEI" />
             </Form.Item>
           )}
 
-          <Form.Item label="入网许可号" name="licenseNumber" rules={[{ required: true, message: '请填写入网许可号' }]}>
+          <Form.Item label="入网许可号" name="licenseNumber" rules={[{ required: true, message: "请填写入网许可号" }]}>
             <Input placeholder="请输入入网许可号" />
           </Form.Item>
 
-          <Form.Item label="型号" name="model" rules={[{ required: true, message: '请填写型号' }]}>
+          <Form.Item label="型号" name="model" rules={[{ required: true, message: "请填写型号" }]}>
             <Input placeholder="请输入型号" />
           </Form.Item>
 
@@ -128,7 +128,7 @@ const MIITLicenseEditorPage = () => {
                   if (isEdit) {
                     navigate(`/product-mgt/devices/miit-licenses/${params.id}`, { replace: true });
                   } else {
-                    navigate('/product-mgt/devices/miit-licenses', { replace: true });
+                    navigate("/product-mgt/devices/miit-licenses", { replace: true });
                   }
                 }}
               >

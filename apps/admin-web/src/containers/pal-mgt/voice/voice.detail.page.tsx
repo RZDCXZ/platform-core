@@ -1,19 +1,19 @@
-import { PlayCircleOutlined } from '@ant-design/icons';
-import { Card, Descriptions, Flex, Image, message, Spin } from 'antd';
-import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { PlayCircleOutlined } from "@ant-design/icons";
+import { Card, Descriptions, Flex, Image, message, Spin } from "antd";
+import { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import defaultPicture from 'src/assets/no-image.png';
-import IconImage from 'src/assets/voice-icon.svg';
-import { AudioPlayerModal } from 'src/components/audio-player-modal';
-import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { InfoDescriptions } from 'src/components/info-descriptions';
-import { useVoice } from 'src/features/voice';
-import { safeJSONParse } from 'src/lib/lang/string';
-import { ymdhms } from 'src/lib/lang/time';
-import { pal } from 'src/services';
+import defaultPicture from "src/assets/no-image.png";
+import IconImage from "src/assets/voice-icon.svg";
+import { AudioPlayerModal } from "src/components/audio-player-modal";
+import DetailLayout, { DeleteOperator, OperatorProps } from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { InfoDescriptions } from "src/components/info-descriptions";
+import { useVoice } from "src/features/voice";
+import { safeJSONParse } from "src/lib/lang/string";
+import { ymdhms } from "src/lib/lang/time";
+import { pal } from "src/services";
 
 const VoiceDetailPage: React.FC = () => {
   const params = useParams();
@@ -31,15 +31,15 @@ const VoiceDetailPage: React.FC = () => {
 
   const handleDelete = (id: string) => {
     pal.deleteVoice({ voiceId: id }).then(() => {
-      message.success('删除成功');
-      navigate('/pal/setting/characters/voices');
+      message.success("删除成功");
+      navigate("/pal/setting/characters/voices");
     });
   };
 
   const operators: OperatorProps[] = [
     {
       url: `/pal/setting/characters/voices/edit/${params.id}`,
-      label: '编辑',
+      label: "编辑",
     },
     {
       customOp: <DeleteOperator func={() => handleDelete(params.id)} />,
@@ -49,7 +49,7 @@ const VoiceDetailPage: React.FC = () => {
   return (
     <PageBox>
       <DetailLayout
-        style={{ padding: '0 24px 24px 0' }}
+        style={{ padding: "0 24px 24px 0" }}
         icon={<img src={IconImage} alt="voice" />}
         title={{
           content: voice?.name,
@@ -70,7 +70,7 @@ const VoiceDetailPage: React.FC = () => {
           </Descriptions.Item>
           <Descriptions.Item label="配置参数">
             {voice?.parameter && (
-              <pre style={{ whiteSpace: 'pre-wrap' }}>
+              <pre style={{ whiteSpace: "pre-wrap" }}>
                 {JSON.stringify(safeJSONParse(voice?.parameter) || voice?.parameter, null, 2)}
               </pre>
             )}
@@ -86,7 +86,7 @@ const VoiceDetailPage: React.FC = () => {
                 </AudioPlayerContainer>
               </Flex>
             ) : (
-              '--'
+              "--"
             )}
           </Descriptions.Item>
           <Descriptions.Item label="展示顺序">{voice?.displayOrder || 0}</Descriptions.Item>

@@ -1,7 +1,7 @@
-import { Button, Form, Input, Modal, Typography } from 'antd';
-import { Rule } from 'antd/es/form';
-import { TextAreaProps } from 'antd/es/input';
-import React, { useState } from 'react';
+import { Button, Form, Input, Modal, Typography } from "antd";
+import { Rule } from "antd/es/form";
+import { TextAreaProps } from "antd/es/input";
+import React, { useState } from "react";
 
 export type EditModalInput = {
   text?: string;
@@ -15,12 +15,12 @@ interface EditModalProps {
   onClose?: () => void;
   onOk?: (text: string) => void;
   okText?: string;
-  autoSize?: TextAreaProps['autoSize'];
-  innerStyle?: TextAreaProps['style'];
+  autoSize?: TextAreaProps["autoSize"];
+  innerStyle?: TextAreaProps["style"];
 }
 
 const EditModal: React.FC<EditModalProps> = (props: EditModalProps) => {
-  const { onClose, onOk, input, isLoading = false, rules = [], okText = '确定', autoSize, innerStyle } = props;
+  const { onClose, onOk, input, isLoading = false, rules = [], okText = "确定", autoSize, innerStyle } = props;
   const { text, title } = input;
 
   const [modalForm] = Form.useForm();
@@ -46,7 +46,7 @@ const EditModal: React.FC<EditModalProps> = (props: EditModalProps) => {
       destroyOnClose
       confirmLoading={isLoading}
     >
-      <Form initialValues={{ text }} onFinish={handleFinish} form={modalForm} style={{ width: '100%', marginTop: 20 }}>
+      <Form initialValues={{ text }} onFinish={handleFinish} form={modalForm} style={{ width: "100%", marginTop: 20 }}>
         <Form.Item name="text" rules={rules}>
           <Input.TextArea rows={8} autoSize={autoSize} style={innerStyle} />
         </Form.Item>
@@ -87,8 +87,8 @@ export interface ModalEditFieldProps<T> {
   maxTooltipRows?: number;
   rules?: Rule[];
   okText?: string;
-  autoSize?: TextAreaProps['autoSize'];
-  innerStyle?: TextAreaProps['style'];
+  autoSize?: TextAreaProps["autoSize"];
+  innerStyle?: TextAreaProps["style"];
 }
 
 export function ModalEditField<T = any>({
@@ -97,8 +97,8 @@ export function ModalEditField<T = any>({
   onSave,
   fieldName,
   rows = 3,
-  title = '',
-  okText = '确定',
+  title = "",
+  okText = "确定",
   autoSize,
   innerStyle,
 }: ModalEditFieldProps<T>) {
@@ -124,21 +124,21 @@ export function ModalEditField<T = any>({
     <>
       <Typography.Paragraph
         className="multi-line-text hover-link"
-        style={{ maxWidth: '400px', marginBottom: 0, cursor: 'pointer' }}
+        style={{ maxWidth: "400px", marginBottom: 0, cursor: "pointer" }}
         ellipsis={{
           rows,
           expandable: false,
           tooltip: {
             mouseEnterDelay: 0.5,
             overlayStyle: {
-              maxWidth: '600px',
+              maxWidth: "600px",
             },
-            title: <div style={{ maxHeight: '200px', overflowY: 'auto' }}>{value}</div>,
+            title: <div style={{ maxHeight: "200px", overflowY: "auto" }}>{value}</div>,
           },
         }}
         onClick={handleEdit}
       >
-        {value || '--'}
+        {value || "--"}
       </Typography.Paragraph>
       {isModalVisible && (
         <EditModal

@@ -51,10 +51,7 @@ export class PodMemberController {
     type: PodMember,
   })
   @Post()
-  async create(
-    @Body() createDto: CreatePodMemberDto,
-    @Req() req: Request,
-  ) {
+  async create(@Body() createDto: CreatePodMemberDto, @Req() req: Request) {
     const podMember = await this.podMemberService.create(createDto);
 
     // 只有来自 palapp 的请求才需要合规检查
@@ -156,7 +153,10 @@ export class PodMemberController {
         ],
       });
 
-    const podMemberUpdated = await this.podMemberService.update(memberId, updateDto);
+    const podMemberUpdated = await this.podMemberService.update(
+      memberId,
+      updateDto,
+    );
 
     // 只有来自 palapp 的请求才需要合规检查
     const source = req.headers["x-source"] || req.headers["X-Source"];

@@ -13,8 +13,8 @@ import { MongoBaseDocWithSoftDelete } from "../../common/mongo/mongo.entity";
 
 export class FigurineCardBaseDoc extends MongoBaseDocWithSoftDelete {
   /**
-  * code 唯一键
-  */
+   * code 唯一键
+   */
   @ApiProperty({
     type: String,
     description: "code",
@@ -26,8 +26,8 @@ export class FigurineCardBaseDoc extends MongoBaseDocWithSoftDelete {
   code!: string;
 
   /**
-  * 使用时间
-  */
+   * 使用时间
+   */
   @ApiProperty({
     type: Date,
     description: "使用时间",
@@ -40,8 +40,8 @@ export class FigurineCardBaseDoc extends MongoBaseDocWithSoftDelete {
   useAt?: Date;
 
   /**
- * 使用者ID
- */
+   * 使用者ID
+   */
   @ApiProperty({
     type: String,
     description: "使用者ID",
@@ -53,8 +53,8 @@ export class FigurineCardBaseDoc extends MongoBaseDocWithSoftDelete {
   useBy?: string;
 
   /**
- * 生成记录ID
- */
+   * 生成记录ID
+   */
   @ApiProperty({
     type: String,
     description: "生成记录ID",
@@ -66,8 +66,8 @@ export class FigurineCardBaseDoc extends MongoBaseDocWithSoftDelete {
   genRecordId?: string;
 
   /**
- * UFT ID
- */
+   * UFT ID
+   */
   @ApiProperty({
     type: String,
     description: "UFT ID",

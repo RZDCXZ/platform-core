@@ -12,6 +12,6 @@ export class UpdateMaterialDto extends PartialType(
     "remark",
     "texture",
     "color",
-    "supplierIds"
+    "supplierIds",
   ]),
 ) {}

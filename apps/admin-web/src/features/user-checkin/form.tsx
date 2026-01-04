@@ -1,7 +1,7 @@
-import type { SelectProps } from 'antd';
-import { Select } from 'antd';
+import type { SelectProps } from "antd";
+import { Select } from "antd";
 
-import { userCheckInRecordTypeList } from './crud';
+import { userCheckInRecordTypeList } from "./crud";
 
 /**
  * 打卡类型选择

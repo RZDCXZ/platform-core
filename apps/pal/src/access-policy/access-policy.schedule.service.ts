@@ -30,7 +30,7 @@ export class AccessPolicyScheduleService {
     private readonly audioTrackService: AudioTrackService,
     @Inject(forwardRef(() => AlbumService))
     private readonly albumService: AlbumService,
-    @Inject("REDIS_CLIENT") private readonly redisClient: RedisClientType
+    @Inject("REDIS_CLIENT") private readonly redisClient: RedisClientType,
   ) {}
 
   private async updateCacheForDeletedPolicies(
@@ -55,16 +55,19 @@ export class AccessPolicyScheduleService {
     );
 
     // 按 scopeLevel 和 scope 分组
-    const scopeGroups = supportedPolicies.reduce((acc, policy) => {
-      const key = `${policy.scopeLevel}:${policy.scope}`;
-      if (!acc[key]) {
-        acc[key] = {
-          scopeLevel: policy.scopeLevel,
-          scope: policy.scope,
-        };
-      }
-      return acc;
-    }, {} as Record<string, { scopeLevel: string; scope: string }>);
+    const scopeGroups = supportedPolicies.reduce(
+      (acc, policy) => {
+        const key = `${policy.scopeLevel}:${policy.scope}`;
+        if (!acc[key]) {
+          acc[key] = {
+            scopeLevel: policy.scopeLevel,
+            scope: policy.scope,
+          };
+        }
+        return acc;
+      },
+      {} as Record<string, { scopeLevel: string; scope: string }>,
+    );
 
     // 为每个 scopeLevel + scope 组合删除缓存
     for (const { scopeLevel, scope } of Object.values(scopeGroups)) {
@@ -75,7 +78,8 @@ export class AccessPolicyScheduleService {
           cacheKeyPrefix = settings.accessPolicyCache.cacheKeys.character;
           break;
         case ScopeLevel.DEVICE_SERIES_CODE:
-          cacheKeyPrefix = settings.accessPolicyCache.cacheKeys.deviceSeriesCode;
+          cacheKeyPrefix =
+            settings.accessPolicyCache.cacheKeys.deviceSeriesCode;
           break;
         case ScopeLevel.USER_SCOPE:
           cacheKeyPrefix = settings.accessPolicyCache.cacheKeys.userScope;
@@ -197,7 +201,11 @@ export class AccessPolicyScheduleService {
     );
 
     const ops: any[] = [];
-    const deletedPolicies: Array<{ scopeLevel: string, scope: string, resourceType: string }> = [];
+    const deletedPolicies: Array<{
+      scopeLevel: string;
+      scope: string;
+      resourceType: string;
+    }> = [];
 
     // 收集要删除的策略信息以便更新缓存
     for (const voiceId of notFoundVoiceIds) {
@@ -209,11 +217,13 @@ export class AccessPolicyScheduleService {
         .select("scopeLevel scope resourceType")
         .exec();
 
-      deletedPolicies.push(...policiesToDelete.map(p => ({
-        scopeLevel: p.scopeLevel,
-        scope: p.scope,
-        resourceType: p.resourceType
-      })));
+      deletedPolicies.push(
+        ...policiesToDelete.map((p) => ({
+          scopeLevel: p.scopeLevel,
+          scope: p.scope,
+          resourceType: p.resourceType,
+        })),
+      );
 
       ops.push({
         deleteOne: {
@@ -242,7 +252,11 @@ export class AccessPolicyScheduleService {
     );
 
     const ops: any[] = [];
-    const deletedPolicies: Array<{ scopeLevel: string, scope: string, resourceType: string }> = [];
+    const deletedPolicies: Array<{
+      scopeLevel: string;
+      scope: string;
+      resourceType: string;
+    }> = [];
 
     // 收集要删除的策略信息以便更新缓存
     for (const chatTopicId of notFoundChatTopicIds) {
@@ -254,11 +268,13 @@ export class AccessPolicyScheduleService {
         .select("scopeLevel scope resourceType")
         .exec();
 
-      deletedPolicies.push(...policiesToDelete.map(p => ({
-        scopeLevel: p.scopeLevel,
-        scope: p.scope,
-        resourceType: p.resourceType
-      })));
+      deletedPolicies.push(
+        ...policiesToDelete.map((p) => ({
+          scopeLevel: p.scopeLevel,
+          scope: p.scope,
+          resourceType: p.resourceType,
+        })),
+      );
 
       ops.push({
         deleteOne: {
@@ -319,7 +335,11 @@ export class AccessPolicyScheduleService {
     const notFoundItems = batch.filter(
       (item) => !foundCharacterIds.includes(item.characterId),
     );
-    const deletedPolicies: Array<{ scopeLevel: string, scope: string, resourceType: string }> = [];
+    const deletedPolicies: Array<{
+      scopeLevel: string;
+      scope: string;
+      resourceType: string;
+    }> = [];
 
     for (const item of notFoundItems) {
       const policiesToDelete = await this.accessPolicyModel
@@ -330,11 +350,13 @@ export class AccessPolicyScheduleService {
         .select("scopeLevel scope resourceType")
         .exec();
 
-      deletedPolicies.push(...policiesToDelete.map(p => ({
-        scopeLevel: p.scopeLevel,
-        scope: p.scope,
-        resourceType: p.resourceType
-      })));
+      deletedPolicies.push(
+        ...policiesToDelete.map((p) => ({
+          scopeLevel: p.scopeLevel,
+          scope: p.scope,
+          resourceType: p.resourceType,
+        })),
+      );
 
       ops.push({
         deleteOne: {
@@ -423,7 +445,11 @@ export class AccessPolicyScheduleService {
     );
 
     const ops: any[] = [];
-    const deletedPolicies: Array<{ scopeLevel: string, scope: string, resourceType: string }> = [];
+    const deletedPolicies: Array<{
+      scopeLevel: string;
+      scope: string;
+      resourceType: string;
+    }> = [];
 
     // 收集要删除的策略信息以便更新缓存
     for (const podcastId of notFoundPodcastIds) {
@@ -435,11 +461,13 @@ export class AccessPolicyScheduleService {
         .select("scopeLevel scope resourceType")
         .exec();
 
-      deletedPolicies.push(...policiesToDelete.map(p => ({
-        scopeLevel: p.scopeLevel,
-        scope: p.scope,
-        resourceType: p.resourceType
-      })));
+      deletedPolicies.push(
+        ...policiesToDelete.map((p) => ({
+          scopeLevel: p.scopeLevel,
+          scope: p.scope,
+          resourceType: p.resourceType,
+        })),
+      );
 
       ops.push({
         deleteOne: {
@@ -468,7 +496,11 @@ export class AccessPolicyScheduleService {
     );
 
     const ops: any[] = [];
-    const deletedPolicies: Array<{ scopeLevel: string, scope: string, resourceType: string }> = [];
+    const deletedPolicies: Array<{
+      scopeLevel: string;
+      scope: string;
+      resourceType: string;
+    }> = [];
 
     for (const audioTrackId of notFoundAudioTrackIds) {
       const policiesToDelete = await this.accessPolicyModel
@@ -479,11 +511,13 @@ export class AccessPolicyScheduleService {
         .select("scopeLevel scope resourceType")
         .exec();
 
-      deletedPolicies.push(...policiesToDelete.map(p => ({
-        scopeLevel: p.scopeLevel,
-        scope: p.scope,
-        resourceType: p.resourceType
-      })));
+      deletedPolicies.push(
+        ...policiesToDelete.map((p) => ({
+          scopeLevel: p.scopeLevel,
+          scope: p.scope,
+          resourceType: p.resourceType,
+        })),
+      );
 
       ops.push({
         deleteOne: {
@@ -512,7 +546,11 @@ export class AccessPolicyScheduleService {
     );
 
     const ops: any[] = [];
-    const deletedPolicies: Array<{ scopeLevel: string, scope: string, resourceType: string }> = [];
+    const deletedPolicies: Array<{
+      scopeLevel: string;
+      scope: string;
+      resourceType: string;
+    }> = [];
 
     for (const albumId of notFoundAlbumIds) {
       const policiesToDelete = await this.accessPolicyModel
@@ -523,11 +561,13 @@ export class AccessPolicyScheduleService {
         .select("scopeLevel scope resourceType")
         .exec();
 
-      deletedPolicies.push(...policiesToDelete.map(p => ({
-        scopeLevel: p.scopeLevel,
-        scope: p.scope,
-        resourceType: p.resourceType
-      })));
+      deletedPolicies.push(
+        ...policiesToDelete.map((p) => ({
+          scopeLevel: p.scopeLevel,
+          scope: p.scope,
+          resourceType: p.resourceType,
+        })),
+      );
 
       ops.push({
         deleteOne: {

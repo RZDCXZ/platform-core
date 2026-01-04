@@ -1,9 +1,9 @@
-import { Reseller } from '@haivivi/pms-sdk-ts';
-import { Empty, Select, SelectProps } from 'antd';
-import { useState } from 'react';
+import { Reseller } from "@haivivi/pms-sdk-ts";
+import { Empty, Select, SelectProps } from "antd";
+import { useState } from "react";
 
-import { useApi } from 'src/lib/react-api';
-import { pms } from 'src/services';
+import { useApi } from "src/lib/react-api";
+import { pms } from "src/services";
 
 export function ResellerSelect(props: SelectProps) {
   const [, listReseller] = useApi(pms.listReseller);

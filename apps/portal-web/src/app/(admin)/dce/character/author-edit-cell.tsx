@@ -43,10 +43,7 @@ export function AuthorInfoView({
         </DescriptionItem>
         <DescriptionItem key="2" label="创作者头像">
           {designer?.avatar ? (
-            <FileThumbnail
-              fileUrl={designer.avatar}
-              size="md"
-            />
+            <FileThumbnail fileUrl={designer.avatar} size="md" />
           ) : null}
         </DescriptionItem>
         <DescriptionItem key="3" label="动画作者">
@@ -54,10 +51,7 @@ export function AuthorInfoView({
         </DescriptionItem>
         <DescriptionItem key="4" label="动画作者头像">
           {animator?.avatar ? (
-            <FileThumbnail
-              fileUrl={animator.avatar}
-              size="md"
-            />
+            <FileThumbnail fileUrl={animator.avatar} size="md" />
           ) : null}
         </DescriptionItem>
       </DescriptionContent>
@@ -107,11 +101,12 @@ export function AuthorInfoEditCell({
     animator?: Character["animator"];
   }) => {
     const response = await callActionWithIntercept(
-      () => updateCharacterAction(id, {
-        designer,
-        animator,
-      }),
-      { toast: toaster }
+      () =>
+        updateCharacterAction(id, {
+          designer,
+          animator,
+        }),
+      { toast: toaster },
     );
 
     if (!response) return;

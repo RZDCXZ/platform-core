@@ -31,7 +31,6 @@ export const register = async (_data: {
   username: string;
   email: string;
   password: string;
-
 }): Promise<IResponse<string, IResponseValidationError>> => ({
   status: "success",
   code: 200,
@@ -40,7 +39,6 @@ export const register = async (_data: {
 
 export const forgotPassword = async (_data: {
   email: string;
-
 }): Promise<IResponse<string, IResponseValidationError>> => ({
   status: "success",
   code: 200,
@@ -50,7 +48,6 @@ export const forgotPassword = async (_data: {
 export const resetPassword = async (_data: {
   password: string;
   confirmPassword: string;
-
 }): Promise<IResponse<string, IResponseValidationError>> => ({
   status: "success",
   code: 200,

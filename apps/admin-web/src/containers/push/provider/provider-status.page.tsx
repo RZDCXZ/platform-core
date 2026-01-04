@@ -1,17 +1,17 @@
-import { Button, Form, message, Space, Spin } from 'antd';
-import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { Button, Form, message, Space, Spin } from "antd";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import { apiErrorMap } from 'src/features/push/project';
+import { apiErrorMap } from "src/features/push/project";
 import {
   getProvider,
   Provider,
   ProviderStatusSelect,
   updateProviderStatus,
   UpdateProviderStatusDto,
-} from 'src/features/push/provider';
-import { ApiError, passPushApiErrors } from 'src/services';
+} from "src/features/push/provider";
+import { ApiError, passPushApiErrors } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -49,7 +49,7 @@ const ProviderStatus = () => {
   }, []);
 
   const onSuccess = () => {
-    message.success('修改成功');
+    message.success("修改成功");
 
     navigate(`/push/providers/${params.id}/info`, { replace: true });
   };
@@ -57,7 +57,7 @@ const ProviderStatus = () => {
     const ne = passPushApiErrors(err, apiErrorMap);
     if (ne.keys) {
       ne.keys.forEach((key) =>
-        form.setFields([{ name: key.includes('.') ? key.split('.') : key, errors: [ne.message[key]] }])
+        form.setFields([{ name: key.includes(".") ? key.split(".") : key, errors: [ne.message[key]] }])
       );
     } else {
       message.error(ne.message as string);

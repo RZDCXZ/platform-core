@@ -1,21 +1,21 @@
-import { Device, ListDevicesRequest } from '@haivivi/pms-sdk-ts';
-import { Button, Space } from 'antd';
-import { AxiosError } from 'axios';
-import dayjs from 'dayjs';
-import { isArray, last } from 'lodash';
+import { Device, ListDevicesRequest } from "@haivivi/pms-sdk-ts";
+import { Button, Space } from "antd";
+import { AxiosError } from "axios";
+import dayjs from "dayjs";
+import { isArray, last } from "lodash";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { ImportModal } from 'src/components/xlsx-import-modal';
-import { deviceApiErrorMap, useDevicesList } from 'src/features/pms-device';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
-import { ApiError, passPmsApiErrors, pms } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { ImportModal } from "src/components/xlsx-import-modal";
+import { deviceApiErrorMap, useDevicesList } from "src/features/pms-device";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
+import { ApiError, passPmsApiErrors, pms } from "src/services";
 
-import { getDevicesColumns } from './device.column';
-import { deviceSearchItems } from './device.search';
-import { UpdateDeviceProvistionModal } from './provision-device.modal';
+import { getDevicesColumns } from "./device.column";
+import { deviceSearchItems } from "./device.search";
+import { UpdateDeviceProvistionModal } from "./provision-device.modal";
 
 type SearchValues = {
   activateAt?: any;
@@ -66,8 +66,8 @@ const reducers = {
 const toQuery = (props: SearchValues): ListDevicesRequest => {
   const { activateAt, activateCity, imei, ...rest } = props;
   if (activateAt && isArray(activateAt) && activateAt[0] && activateAt[1]) {
-    rest.activateAt_gt = dayjs(props.activateAt[0].toISOString()).startOf('minute').toISOString();
-    rest.activateAt_lt = dayjs(props.activateAt[1].toISOString()).endOf('minute').toISOString();
+    rest.activateAt_gt = dayjs(props.activateAt[0].toISOString()).startOf("minute").toISOString();
+    rest.activateAt_lt = dayjs(props.activateAt[1].toISOString()).endOf("minute").toISOString();
   } else if (props.activateAt === null) {
     rest.activateAt_gt = undefined;
     rest.activateAt_lt = undefined;
@@ -84,7 +84,7 @@ const toQuery = (props: SearchValues): ListDevicesRequest => {
   if (imei) {
     finalImei = isArray(imei) ? imei : [imei];
   }
-  console.log('imei', finalImei);
+  console.log("imei", finalImei);
 
   return { ...defaultQuery, ...rest, activateCity: finalCity, imei: finalImei };
 };
@@ -95,7 +95,7 @@ const DeviceListPage: React.FC = () => {
   const { _limit: limit = 10, _offset: offset = 0 } = listDevicesState.request || {};
   const [{ exportVisible, importVisible, updateDeviceProvistionVisible }, dispatch] = useSlice(reducers, initState);
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -137,7 +137,7 @@ const DeviceListPage: React.FC = () => {
             </Button>
           </Space>
         }
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={listDevicesState.result}
         onChange={handleSearch}
         onRefresh={handleRefresh}
@@ -153,7 +153,7 @@ const DeviceListPage: React.FC = () => {
           api={pms.listDevices}
           args={listDevicesState.request}
           columns={devicesColumns}
-          filename={`BubblePal设备列表-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePal设备列表-${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal设备列表导出"
           total={listDevicesState.total}

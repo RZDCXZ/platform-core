@@ -1,14 +1,14 @@
-import { EditOutlined } from '@ant-design/icons';
-import { MarkdownContent } from '@haivivi/pms-sdk-ts';
-import { Button, message, Spin, Typography } from 'antd';
-import { useCallback, useEffect, useRef } from 'react';
+import { EditOutlined } from "@ant-design/icons";
+import { MarkdownContent } from "@haivivi/pms-sdk-ts";
+import { Button, message, Spin, Typography } from "antd";
+import { useCallback, useEffect, useRef } from "react";
 
-import { MarkdownEditor, MarkdownEditorRef } from 'src/components/markdown-editor/editor';
-import { useApi } from 'src/lib/react-api';
-import { useSlice } from 'src/lib/react-slice';
-import { pms } from 'src/services';
+import { MarkdownEditor, MarkdownEditorRef } from "src/components/markdown-editor/editor";
+import { useApi } from "src/lib/react-api";
+import { useSlice } from "src/lib/react-slice";
+import { pms } from "src/services";
 
-import { EditorWrapper, Header } from './documents-manage.style';
+import { EditorWrapper, Header } from "./documents-manage.style";
 
 const { Text, Title } = Typography;
 
@@ -27,8 +27,8 @@ type State = {
 
 const initialState: State = {
   isEdited: false,
-  documentName: '',
-  documentContent: '',
+  documentName: "",
+  documentContent: "",
 };
 
 const reducers = {
@@ -66,7 +66,7 @@ export const DocumentEditor: React.FC<DocumentEditorProps> = ({
 
   const handleTitleChange = useCallback(
     (value: string) => {
-      if (value.trim() === '') {
+      if (value.trim() === "") {
         return false;
       }
       dispatch.setDocumentName(value);
@@ -77,7 +77,7 @@ export const DocumentEditor: React.FC<DocumentEditorProps> = ({
 
   const handleEditorChange = useCallback(() => {
     dispatch.setIsEdited(true);
-    dispatch.setDocumentContent(editorRef.current?.getEditorRef()?.getMarkdown() || '');
+    dispatch.setDocumentContent(editorRef.current?.getEditorRef()?.getMarkdown() || "");
   }, [dispatch]);
 
   const handleSave = useCallback(async () => {
@@ -89,19 +89,19 @@ export const DocumentEditor: React.FC<DocumentEditorProps> = ({
       dispatch.setDocumentName(updatedDocument.name);
       dispatch.setDocumentContent(updatedDocument.content);
       dispatch.setIsEdited(false);
-      message.success('文档更新成功');
+      message.success("文档更新成功");
       onDocumentUpdated(updatedDocument);
     } catch (error) {
-      message.error('更新文档失败');
+      message.error("更新文档失败");
     }
   }, [selectedDocument, documentName, documentContent, update, onDocumentUpdated, dispatch]);
 
   if (isListEmpty) {
-    return <div style={{ textAlign: 'center', marginTop: '40px' }}>请先选择或新建文档</div>;
+    return <div style={{ textAlign: "center", marginTop: "40px" }}>请先选择或新建文档</div>;
   }
 
   if (updateLoading || isLoading || !selectedDocument) {
-    return <Spin style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%' }} />;
+    return <Spin style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100%" }} />;
   }
 
   return (
@@ -112,14 +112,14 @@ export const DocumentEditor: React.FC<DocumentEditorProps> = ({
             level={5}
             editable={{
               onChange: handleTitleChange,
-              icon: <EditOutlined style={{ fontSize: '14px' }} />,
+              icon: <EditOutlined style={{ fontSize: "14px" }} />,
             }}
             style={{ marginTop: 0 }}
           >
             {documentName}
           </Title>
           <span className="id">
-            ID:{' '}
+            ID:{" "}
             <Text copyable type="secondary">
               {selectedDocument.id}
             </Text>

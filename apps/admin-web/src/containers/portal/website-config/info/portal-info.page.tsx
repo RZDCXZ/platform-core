@@ -1,12 +1,12 @@
-import { EditOutlined } from '@ant-design/icons';
-import { Button, Descriptions, Image, message, Spin } from 'antd';
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { EditOutlined } from "@ant-design/icons";
+import { Button, Descriptions, Image, message, Spin } from "antd";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-import defaultPortalLogo from 'src/assets/portal-logo.svg';
-import { PermissionControl } from 'src/components/permission-control';
-import { getPortalBaseInfo, PortalBaseInfo } from 'src/features/portal-website-config';
-import { routePermissions } from 'src/features/role';
+import defaultPortalLogo from "src/assets/portal-logo.svg";
+import { PermissionControl } from "src/components/permission-control";
+import { getPortalBaseInfo, PortalBaseInfo } from "src/features/portal-website-config";
+import { routePermissions } from "src/features/role";
 
 const PortalInfoPage = () => {
   const navigate = useNavigate();
@@ -24,8 +24,8 @@ const PortalInfoPage = () => {
         setBaseInfo(data);
       }
     } catch (error) {
-      console.error('获取Portal基本信息失败:', error);
-      message.error('获取Portal基本信息失败');
+      console.error("获取Portal基本信息失败:", error);
+      message.error("获取Portal基本信息失败");
     } finally {
       setLoading(false);
     }
@@ -39,19 +39,19 @@ const PortalInfoPage = () => {
     <div>
       <div
         style={{
-          display: 'flex',
-          alignItems: 'center',
+          display: "flex",
+          alignItems: "center",
           paddingBottom: 4,
           marginBottom: 16,
-          borderBottom: '1px solid #f0f0f0',
+          borderBottom: "1px solid #f0f0f0",
         }}
       >
         <div style={{ fontSize: 16, fontWeight: 600 }}>基本信息</div>
-        <PermissionControl requiredRoles={routePermissions['/portal/website-config/base-info/edit']}>
+        <PermissionControl requiredRoles={routePermissions["/portal/website-config/base-info/edit"]}>
           <Button
             type="link"
             icon={<EditOutlined />}
-            onClick={() => navigate('/portal/website-config/base-info/edit')}
+            onClick={() => navigate("/portal/website-config/base-info/edit")}
           />
         </PermissionControl>
       </div>
@@ -59,8 +59,8 @@ const PortalInfoPage = () => {
         <Descriptions.Item label="logo">
           <Image alt="logo" src={baseInfo?.logo || defaultPortalLogo} width={120} preview={false} />
         </Descriptions.Item>
-        <Descriptions.Item label="联系电话">{baseInfo?.contactNum || '-'}</Descriptions.Item>
-        <Descriptions.Item label="欢迎语">{baseInfo?.welcomeMessage || '-'}</Descriptions.Item>
+        <Descriptions.Item label="联系电话">{baseInfo?.contactNum || "-"}</Descriptions.Item>
+        <Descriptions.Item label="欢迎语">{baseInfo?.welcomeMessage || "-"}</Descriptions.Item>
       </Descriptions>
     </div>
   );

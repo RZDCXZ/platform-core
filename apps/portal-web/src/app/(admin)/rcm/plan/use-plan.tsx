@@ -16,13 +16,7 @@ interface HookProp {
   plans: Plan[];
 }
 
-const useHook = ({
-  pageSize,
-  pageIndex,
-  sorting,
-  total,
-  plans,
-}: HookProp) => {
+const useHook = ({ pageSize, pageIndex, sorting, total, plans }: HookProp) => {
   // 创建模态框状态
   const [showCreateDialog, setShowCreateDialog] = useState(false);
 
@@ -50,4 +44,3 @@ const useHook = ({
 
 const [usePlan, PlanProvider] = createHookedContext(useHook);
 export { PlanProvider, usePlan };
-

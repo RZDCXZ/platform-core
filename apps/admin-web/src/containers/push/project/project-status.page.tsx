@@ -1,7 +1,7 @@
-import { Button, Form, message, Space, Spin } from 'antd';
-import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { Button, Form, message, Space, Spin } from "antd";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
 import {
   apiErrorMap,
@@ -10,8 +10,8 @@ import {
   PushProjectStatusSelect,
   updateProject,
   UpdatePushProjectDto,
-} from 'src/features/push/project';
-import { ApiError, passPushApiErrors } from 'src/services';
+} from "src/features/push/project";
+import { ApiError, passPushApiErrors } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -49,7 +49,7 @@ const PushProjectStatus = () => {
   }, []);
 
   const onSuccess = () => {
-    message.success('修改成功');
+    message.success("修改成功");
 
     navigate(`/push/projects/${params.id}/info`, { replace: true });
   };
@@ -57,7 +57,7 @@ const PushProjectStatus = () => {
     const ne = passPushApiErrors(err, apiErrorMap);
     if (ne.keys) {
       ne.keys.forEach((key) =>
-        form.setFields([{ name: key.includes('.') ? key.split('.') : key, errors: [ne.message[key]] }])
+        form.setFields([{ name: key.includes(".") ? key.split(".") : key, errors: [ne.message[key]] }])
       );
     } else {
       message.error(ne.message as string);
@@ -91,7 +91,7 @@ const PushProjectStatus = () => {
           onFinish={handleFinished}
           form={form}
         >
-          <Form.Item label="状态" name="status" rules={[{ required: true, message: '请选择状态' }]}>
+          <Form.Item label="状态" name="status" rules={[{ required: true, message: "请选择状态" }]}>
             <PushProjectStatusSelect placeholder="请选择" allowClear />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>

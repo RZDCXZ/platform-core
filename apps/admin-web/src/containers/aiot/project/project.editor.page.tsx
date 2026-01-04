@@ -1,14 +1,14 @@
-import { CreateProjectDto } from '@haivivi/aiot-sdk-ts';
-import { Button, Form, Input, message, Space, Spin } from 'antd';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { CreateProjectDto } from "@haivivi/aiot-sdk-ts";
+import { Button, Form, Input, message, Space, Spin } from "antd";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { AsyncAdminUserMultiSelect } from 'src/features/admin-user';
-import { ProjectApiErrorMap, useProject } from 'src/features/aiot-project';
-import { useLoginUser } from 'src/features/session';
-import { useApi } from 'src/lib/react-api';
-import { aiot, ApiError, passAiotApiErrors } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { AsyncAdminUserMultiSelect } from "src/features/admin-user";
+import { ProjectApiErrorMap, useProject } from "src/features/aiot-project";
+import { useLoginUser } from "src/features/session";
+import { useApi } from "src/lib/react-api";
+import { aiot, ApiError, passAiotApiErrors } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -34,18 +34,18 @@ const ProjectEditorPage = () => {
   const location = useLocation();
   const params = useParams();
 
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
 
   const [{ result: project, loading: getLoading, fetched, error }] = useProject(params.key);
   const [{ result: loginUser }] = useLoginUser();
 
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
 
     if (isEdit) {
       navigate(`/aiot/projects/${params.key}`, { replace: true });
     } else {
-      navigate('/aiot/projects', { replace: true });
+      navigate("/aiot/projects", { replace: true });
     }
   };
   const onFailure = (err: ApiError) => {
@@ -90,7 +90,7 @@ const ProjectEditorPage = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑项目' : '创建项目'}</div>
+        <div className="title">{isEdit ? "编辑项目" : "创建项目"}</div>
       </Header>
       <Body>
         <Form
@@ -111,10 +111,10 @@ const ProjectEditorPage = () => {
               name="key"
               validateFirst
               rules={[
-                { required: true, message: '请输入' },
+                { required: true, message: "请输入" },
                 {
                   pattern: /^[a-zA-Z][a-zA-Z0-9]*$/,
-                  message: '格式有误，请输入字母开头的字母+数字组合',
+                  message: "格式有误，请输入字母开头的字母+数字组合",
                 },
               ]}
             >
@@ -149,7 +149,7 @@ const ProjectEditorPage = () => {
                   if (isEdit) {
                     navigate(`/aiot/projects/${params.key}`, { replace: true });
                   } else {
-                    navigate('/aiot/projects', { replace: true });
+                    navigate("/aiot/projects", { replace: true });
                   }
                 }}
               >

@@ -1,5 +1,8 @@
 import type { Gear, GearStateResult } from "./type";
-import type { Gear as BaseGear, GearStateResult as BaseGearStateResult } from "@haivivi/aiot-sdk-ts-fetch";
+import type {
+  Gear as BaseGear,
+  GearStateResult as BaseGearStateResult,
+} from "@haivivi/aiot-sdk-ts-fetch";
 
 export function toGearStateResult(
   stateResult: BaseGearStateResult,

@@ -1,11 +1,11 @@
-import { Card, Descriptions } from 'antd';
-import { NavLink, useOutletContext } from 'react-router-dom';
-import styled from 'styled-components';
+import { Card, Descriptions } from "antd";
+import { NavLink, useOutletContext } from "react-router-dom";
+import styled from "styled-components";
 
-import { InfoDescriptions } from 'src/components/info-descriptions';
-import { ymdhms } from 'src/lib/lang/time';
+import { InfoDescriptions } from "src/components/info-descriptions";
+import { ymdhms } from "src/lib/lang/time";
 
-import { OutletContextData } from './type';
+import { OutletContextData } from "./type";
 
 const CampaignInfoPage: React.FC = () => {
   const { campaign } = useOutletContext<OutletContextData>();
@@ -17,7 +17,7 @@ const CampaignInfoPage: React.FC = () => {
           {campaign && (
             <>
               <Descriptions.Item label="促销名">{campaign.name}</Descriptions.Item>
-              <Descriptions.Item label="gtm 标记">{campaign.gtmLabels?.join(';')}</Descriptions.Item>
+              <Descriptions.Item label="gtm 标记">{campaign.gtmLabels?.join(";")}</Descriptions.Item>
               <Descriptions.Item label="套餐">
                 <NavLink to={`/pal/setting/plans/${campaign.freePlan.id}`}>{campaign.freePlan.id.slice(0, 6)}</NavLink>
               </Descriptions.Item>

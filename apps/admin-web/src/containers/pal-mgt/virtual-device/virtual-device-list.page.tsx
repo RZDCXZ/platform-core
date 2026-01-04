@@ -1,17 +1,17 @@
-import { ListVirtualDevicesRequest } from '@haivivi/pal-sdk-ts';
-import dayjs from 'dayjs';
-import React from 'react';
+import { ListVirtualDevicesRequest } from "@haivivi/pal-sdk-ts";
+import dayjs from "dayjs";
+import React from "react";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { useVirtualDevicesList } from 'src/features/pal-virtual-device';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
-import { listExpanVirtualDevices } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { useVirtualDevicesList } from "src/features/pal-virtual-device";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
+import { listExpanVirtualDevices } from "src/services";
 
-import { virtualDeviceColumns } from './virtual-device.column';
-import { virtualDeviceSearchItems } from './virtual-device.search';
+import { virtualDeviceColumns } from "./virtual-device.column";
+import { virtualDeviceSearchItems } from "./virtual-device.search";
 
 interface State {
   exportVisible: boolean;
@@ -63,7 +63,7 @@ const VirtualDeviceListPage: React.FC = () => {
         title="虚拟设备"
         columns={virtualDeviceColumns}
         loading={listVirtualDevicesState.loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={listVirtualDevicesState.result}
         onChange={handleSearch}
         onRefresh={handleRefresh}
@@ -79,7 +79,7 @@ const VirtualDeviceListPage: React.FC = () => {
           api={listExpanVirtualDevices}
           args={listVirtualDevicesState.request}
           columns={virtualDeviceColumns}
-          filename={`BubblePal虚拟设备列表-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePal虚拟设备列表-${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal虚拟设备列表导出"
           total={listVirtualDevicesState.total}

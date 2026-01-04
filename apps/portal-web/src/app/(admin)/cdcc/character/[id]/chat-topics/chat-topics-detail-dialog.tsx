@@ -10,7 +10,11 @@ import {
 } from "@/components/description";
 import { BaseDialog } from "@/components/dialog";
 import { FileThumbnail } from "@/components/file-viewer";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { ChatTopicWithAccessPolicy } from "@/features/chat-topics";
 import { useToast } from "@/hooks/use-toast";
 
@@ -37,9 +41,7 @@ function ChatTopicDetailDialog({
       <Description>
         <DescriptionContent className="gap-7">
           <DescriptionItem label="标题">
-            <div className="break-all text-sm">
-              {chatTopic.title || "--"}
-            </div>
+            <div className="break-all text-sm">{chatTopic.title || "--"}</div>
           </DescriptionItem>
           <DescriptionItem label="副标题">
             <div className="break-all text-sm">
@@ -51,24 +53,27 @@ function ChatTopicDetailDialog({
               <div className="break-all text-sm">{chatTopic.id}</div>
               <Tooltip>
                 <TooltipTrigger asChild className="flex items-center">
-                  <Copy className="size-4 cursor-pointer text-primary" onClick={() => {
-                    copyToClipboard(chatTopic.id);
-                    toaster.success("ID已复制到剪贴板");
-                  }} />
+                  <Copy
+                    className="text-primary size-4 cursor-pointer"
+                    onClick={() => {
+                      copyToClipboard(chatTopic.id);
+                      toaster.success("ID已复制到剪贴板");
+                    }}
+                  />
                 </TooltipTrigger>
                 <TooltipContent>复制</TooltipContent>
               </Tooltip>
             </div>
           </DescriptionItem>
           <DescriptionItem label="聊天主题头像">
-            {chatTopic.avatarUrl && <FileThumbnail
-              fileUrl={chatTopic.avatarUrl}
-            />}
+            {chatTopic.avatarUrl && (
+              <FileThumbnail fileUrl={chatTopic.avatarUrl} />
+            )}
           </DescriptionItem>
           <DescriptionItem label="聊天主题封面图">
-            {chatTopic.coverImageUrl && <FileThumbnail
-              fileUrl={chatTopic.coverImageUrl}
-            />}
+            {chatTopic.coverImageUrl && (
+              <FileThumbnail fileUrl={chatTopic.coverImageUrl} />
+            )}
           </DescriptionItem>
         </DescriptionContent>
       </Description>

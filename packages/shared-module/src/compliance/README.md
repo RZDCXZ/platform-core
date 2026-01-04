@@ -35,21 +35,29 @@ packages/shared-module/src/compliance/
 ```typescript
 export abstract class BaseComplianceService<T> {
   // 抽象方法，子类必须实现
-  protected abstract enqueueTasks(tasks: ComplianceCheckTask[], windowId: string): Promise<void>;
+  protected abstract enqueueTasks(
+    tasks: ComplianceCheckTask[],
+    windowId: string,
+  ): Promise<void>;
   protected abstract getResourceById(resourceId: string): Promise<T | null>;
-  protected abstract updateResource(resourceId: string, updateData: any): Promise<void>;
+  protected abstract updateResource(
+    resourceId: string,
+    updateData: any,
+  ): Promise<void>;
 }
 ```
 
 #### 2. WindowAggregator（窗口聚合器）
 
 负责将合规检查任务按窗口聚合，支持两种触发方式：
+
 - **数量阈值**：当窗口内任务数达到上限时触发
 - **时间阈值**：当窗口存在时间超过设定值时触发
 
 #### 3. ContentChecker（内容检查器）
 
 集成火山云内容安全 API，支持：
+
 - 文本内容合规检查
 - 图片内容合规检查
 - 批量并发处理
@@ -58,6 +66,7 @@ export abstract class BaseComplianceService<T> {
 #### 4. ComplianceResultRecorder（结果记录器）
 
 负责结果记录和存储：
+
 - 结构化日志记录
 - 批处理结果统计
 - 支持自定义存储函数
@@ -94,24 +103,24 @@ private static readonly COMPLIANCE_FIELD_CONFIGS: Record<string, FieldConfig> = 
 
 ```typescript
 const config: BaseComplianceServiceConfig = {
-  enabled: true,                              // 启用合规检查
-  debug: false,                              // 调试模式
-  serviceName: "PodComplianceService",       // 服务名称
-  fieldConfigs: COMPLIANCE_FIELD_CONFIGS,    // 字段配置
+  enabled: true, // 启用合规检查
+  debug: false, // 调试模式
+  serviceName: "PodComplianceService", // 服务名称
+  fieldConfigs: COMPLIANCE_FIELD_CONFIGS, // 字段配置
   windowConfig: {
-    maxTasks: 100,                           // 窗口最大任务数
-    maxWindowTime: 60000,                    // 窗口最大存在时间（毫秒）
-    redisKeyPrefix: "compliance:pod",        // Redis 键前缀
-    windowKey: "pod"                         // 窗口键
+    maxTasks: 100, // 窗口最大任务数
+    maxWindowTime: 60000, // 窗口最大存在时间（毫秒）
+    redisKeyPrefix: "compliance:pod", // Redis 键前缀
+    windowKey: "pod", // 窗口键
   },
   contentCheckerConfig: {
     appId: "your-app-id",
     accountId: "your-account-id",
     accessKeyId: "your-access-key",
     accessSecretKey: "your-secret-key",
-    useMock: false,                          // 是否使用 Mock 模式
-    mockDelay: 500                           // Mock 延迟时间
-  }
+    useMock: false, // 是否使用 Mock 模式
+    mockDelay: 500, // Mock 延迟时间
+  },
 };
 ```
 
@@ -122,19 +131,22 @@ const config: BaseComplianceServiceConfig = {
 ```typescript
 @Injectable()
 export class PodComplianceService extends BaseComplianceService<Pod> {
-  
   constructor(
-    @InjectQueue(JOB_COMPLIANCE_CHECK_POD) private readonly complianceQueue: Queue,
+    @InjectQueue(JOB_COMPLIANCE_CHECK_POD)
+    private readonly complianceQueue: Queue,
     @InjectModel(Pod.name) private readonly podModel: Model<Pod>,
-    @Inject("REDIS_CLIENT") redisClient: RedisClientType
+    @Inject("REDIS_CLIENT") redisClient: RedisClientType,
   ) {
     super(config, redisClient);
   }
 
   // 实现：将任务加入队列
-  protected async enqueueTasks(tasks: ComplianceCheckTask[], windowId: string): Promise<void> {
+  protected async enqueueTasks(
+    tasks: ComplianceCheckTask[],
+    windowId: string,
+  ): Promise<void> {
     const data: BatchComplianceCheckData = { windowId, tasks };
-    
+
     await this.complianceQueue.add(ACTION_COMPLIANCE_CHECK_POD, data, {
       priority: 10,
       delay: 0,
@@ -147,7 +159,10 @@ export class PodComplianceService extends BaseComplianceService<Pod> {
   }
 
   // 实现：更新资源
-  protected async updateResource(resourceId: string, updateData: any): Promise<void> {
+  protected async updateResource(
+    resourceId: string,
+    updateData: any,
+  ): Promise<void> {
     await this.podModel.findByIdAndUpdate(resourceId, updateData).exec();
   }
 }
@@ -169,7 +184,7 @@ export class PodService {
     // 2. 触发合规检查
     await this.podComplianceService.triggerComplianceCheck(
       pod._id.toString(),
-      createPodDto  // 提交的字段数据
+      createPodDto, // 提交的字段数据
     );
 
     return pod;
@@ -177,7 +192,9 @@ export class PodService {
 
   async updatePod(id: string, updatePodDto: UpdatePodDto): Promise<Pod> {
     // 1. 更新资源
-    const pod = await this.podModel.findByIdAndUpdate(id, updatePodDto, { new: true });
+    const pod = await this.podModel.findByIdAndUpdate(id, updatePodDto, {
+      new: true,
+    });
 
     // 2. 触发合规检查（仅检查变更的字段）
     await this.podComplianceService.triggerComplianceCheck(id, updatePodDto);
@@ -199,7 +216,7 @@ export class PodComplianceProcessor {
   @Process(ACTION_COMPLIANCE_CHECK_POD)
   async processComplianceCheck(job: Job<BatchComplianceCheckData>) {
     const { tasks, windowId } = job.data;
-    
+
     try {
       await this.podComplianceService.processBatchTasks(tasks, windowId);
     } catch (error) {
@@ -215,37 +232,46 @@ export class PodComplianceProcessor {
 项目中已有多个实际应用示例：
 
 ### 1. 用户合规检查（Auth 服务）
+
 ```typescript
 // apps/auth/src/me/user-compliance.service.ts
 export class UserComplianceService extends BaseComplianceService<User> {
   // 检查用户昵称、头像等字段
   private static readonly COMPLIANCE_FIELD_CONFIGS = {
-    "nickname": { contentType: ContentType.TEXT, bizType: "USER_NICKNAME" },
-    "avatarUrl": { contentType: ContentType.IMAGE, bizType: "USER_AVATAR" }
+    nickname: { contentType: ContentType.TEXT, bizType: "USER_NICKNAME" },
+    avatarUrl: { contentType: ContentType.IMAGE, bizType: "USER_AVATAR" },
   };
 }
 ```
 
 ### 2. Pod 合规检查（PAL 服务）
+
 ```typescript
 // apps/pal/src/pod/pod-compliance.service.ts
 export class PodComplianceService extends BaseComplianceService<Pod> {
   // 检查 Pod 标题等字段
   private static readonly COMPLIANCE_FIELD_CONFIGS = {
-    "title": { contentType: ContentType.TEXT, bizType: "PODS_NAME" }
+    title: { contentType: ContentType.TEXT, bizType: "PODS_NAME" },
   };
 }
 ```
 
 ### 3. 虚拟设备合规检查（PAL 服务）
+
 ```typescript
 // apps/pal/src/virtual-device/virtual-device-compliance.service.ts
 export class VirtualDeviceComplianceService extends BaseComplianceService<VirtualDevice> {
   // 检查虚拟设备的故事、子角色名称和头像
   private static readonly COMPLIANCE_FIELD_CONFIGS = {
-    "story": { contentType: ContentType.TEXT, bizType: "VIRTUAL_DEVICES_STORY" },
-    "child.name": { contentType: ContentType.TEXT, bizType: "VIRTUAL_DEVICES_CHILD_NAME" },
-    "child.avatarUrl": { contentType: ContentType.IMAGE, bizType: "VIRTUAL_DEVICES_CHILD_AVATAR" }
+    story: { contentType: ContentType.TEXT, bizType: "VIRTUAL_DEVICES_STORY" },
+    "child.name": {
+      contentType: ContentType.TEXT,
+      bizType: "VIRTUAL_DEVICES_CHILD_NAME",
+    },
+    "child.avatarUrl": {
+      contentType: ContentType.IMAGE,
+      bizType: "VIRTUAL_DEVICES_CHILD_AVATAR",
+    },
   };
 }
 ```
@@ -268,7 +294,7 @@ sequenceDiagram
     Service->>Service: 保存资源到数据库
     Service->>Compliance: triggerComplianceCheck()
     Compliance->>Aggregator: addTask()
-    
+
     alt 达到阈值
         Aggregator->>Queue: 加入批量任务
         Queue->>Compliance: processBatchTasks()
@@ -322,8 +348,8 @@ REDIS_PORT=6379
 ```typescript
 export const settings = {
   compliance: {
-    enabled: process.env.COMPLIANCE_ENABLED === 'true',
-    debug: process.env.NODE_ENV === 'development',
+    enabled: process.env.COMPLIANCE_ENABLED === "true",
+    debug: process.env.NODE_ENV === "development",
     volc: {
       appId: process.env.VOLC_APP_ID,
       accountId: process.env.VOLC_ACCOUNT_ID,
@@ -333,14 +359,14 @@ export const settings = {
     window: {
       user: {
         maxResources: 100,
-        maxWindowTime: 60000
+        maxWindowTime: 60000,
       },
       pod: {
         maxResources: 100,
-        maxWindowTime: 60000
-      }
-    }
-  }
+        maxWindowTime: 60000,
+      },
+    },
+  },
 };
 ```
 
@@ -356,6 +382,7 @@ export const settings = {
 ### 2. 性能监控
 
 监控关键指标：
+
 - 合规检查成功率
 - 平均处理时间
 - 窗口触发频率
@@ -369,13 +396,13 @@ export const settings = {
 const config: BaseComplianceServiceConfig = {
   contentCheckerConfig: {
     useMock: true,
-    mockDelay: 500
-  }
+    mockDelay: 500,
+  },
 };
 
 // 启用调试日志
 const config: BaseComplianceServiceConfig = {
-  debug: true
+  debug: true,
 };
 ```
 
@@ -412,7 +439,10 @@ A: 可以使用 `HistoricalComplianceService`，它提供了专门的批量处�
 // apps/pal/src/compliance/historical-compliance.service.ts
 @Injectable()
 export class HistoricalComplianceService {
-  async processHistoricalData(collectionName: string, batchSize: number = 1000) {
+  async processHistoricalData(
+    collectionName: string,
+    batchSize: number = 1000,
+  ) {
     // 分批处理历史数据
   }
 }
@@ -438,8 +468,8 @@ A: 内容检查器内置了重试机制和并发控制：
 ```typescript
 // 调整并发数和重试配置
 await this.contentChecker.checkFields(fields, {
-  concurrency: 5,        // 降低并发数
-  stopOnError: false     // 不要因单个错误停止
+  concurrency: 5, // 降低并发数
+  stopOnError: false, // 不要因单个错误停止
 });
 ```
 
@@ -451,7 +481,7 @@ A: 扩展 `ContentType` 枚举并在 `ContentChecker` 中添加相应的检查�
 export enum ContentType {
   TEXT = "text",
   IMAGE = "image",
-  VIDEO = "video"  // 新增视频类型
+  VIDEO = "video", // 新增视频类型
 }
 ```
 

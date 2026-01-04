@@ -1,10 +1,7 @@
 import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
-import {
-  Project,
-  ProjectSchema,
-} from "src/project/entities/project.entity";
+import { Project, ProjectSchema } from "src/project/entities/project.entity";
 import {
   Provider,
   ProviderSchema,
@@ -32,4 +29,3 @@ import { IndexSyncService } from "./index-sync.service";
   exports: [IndexSyncService],
 })
 export class MongoIndexModule {}
-

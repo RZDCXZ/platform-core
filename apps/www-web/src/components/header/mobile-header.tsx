@@ -11,10 +11,7 @@ interface MobileHeaderProps {
   initTextWhite: boolean;
   opacity: number;
 }
-export function MobileHeader({
-  initTextWhite,
-  opacity,
-}: MobileHeaderProps) {
+export function MobileHeader({ initTextWhite, opacity }: MobileHeaderProps) {
   const [showMenu, setShowMenu] = useState(false);
   const backgroundColor = `rgba(255, 255, 255, ${opacity})`;
   const lang = useLang();
@@ -77,9 +74,9 @@ export function MobileHeader({
           <Disclosure>
             {({ open }) => (
               <div
-                className={`w-full shrink-0 rounded-[20px] pt-5 pb-6 ${open && "bg-white/20"} px-6`}
+                className={`w-full shrink-0 rounded-[20px] pb-6 pt-5 ${open && "bg-white/20"} px-6`}
               >
-                <Disclosure.Button className="!text-white flex w-full cursor-pointer items-center justify-between">
+                <Disclosure.Button className="flex w-full cursor-pointer items-center justify-between !text-white">
                   <span>{t`产品`}</span>
                   <ChevronDownIcon
                     className={`${open ? "rotate-180 transform" : ""} h-5 w-5`}
@@ -133,13 +130,13 @@ export function MobileHeader({
           </Disclosure>
 
           <a
-            className="!text-white flex h-20 w-full shrink-0 items-center justify-start rounded-[20px] px-6"
+            className="flex h-20 w-full shrink-0 items-center justify-start rounded-[20px] px-6 !text-white"
             href={`/${lang}/application`}
           >
             <div>{t`应用下载`}</div>
           </a>
           <a
-            className="!text-white flex h-20 w-full shrink-0 items-center justify-start rounded-[20px] px-6"
+            className="flex h-20 w-full shrink-0 items-center justify-start rounded-[20px] px-6 !text-white"
             href={`/${lang}/support`}
           >
             <div>{t`支持中心`}</div>

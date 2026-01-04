@@ -9,7 +9,7 @@ import { PreviewState } from "@/components/file-viewer/types/preview";
  * 以及对应的状态更新方法
  */
 export const usePreviewState = (
-  initialState: PreviewState = PreviewState.LOADING
+  initialState: PreviewState = PreviewState.LOADING,
 ) => {
   const [state, setState] = useState<PreviewState>(initialState);
   const [error, setError] = useState<string | null>(null);
@@ -43,6 +43,6 @@ export const usePreviewState = (
     setLoading,
     setSuccess,
     setError: setErrorState,
-    reset
+    reset,
   };
 };

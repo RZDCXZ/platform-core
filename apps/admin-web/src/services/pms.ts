@@ -1,14 +1,14 @@
-import { User } from '@haivivi/auth-sdk-ts';
-import { CoreAPIClient, ListStockTxnRequest, StockTxn } from '@haivivi/pms-sdk-ts';
-import axios, { AxiosRequestConfig } from 'axios';
-import { isEmpty } from 'lodash';
+import { User } from "@haivivi/auth-sdk-ts";
+import { CoreAPIClient, ListStockTxnRequest, StockTxn } from "@haivivi/pms-sdk-ts";
+import axios, { AxiosRequestConfig } from "axios";
+import { isEmpty } from "lodash";
 
-import { PMS_ENDPOINT } from 'src/config';
-import { paramsSerializer } from 'src/lib/url';
-import { ApiError, PassApiError } from 'src/services/error';
-import { errorHandler, injectToken } from 'src/services/helpers';
+import { PMS_ENDPOINT } from "src/config";
+import { paramsSerializer } from "src/lib/url";
+import { ApiError, PassApiError } from "src/services/error";
+import { errorHandler, injectToken } from "src/services/helpers";
 
-import { auth, getToken } from './auth';
+import { auth, getToken } from "./auth";
 
 const pmsInstance = axios.create({ baseURL: PMS_ENDPOINT, paramsSerializer });
 pmsInstance.interceptors.request.use(injectToken(getToken));
@@ -28,7 +28,7 @@ export const passPmsApiErrors = (err: ApiError, map: { [key: string]: { [key: st
   const cacheKeys = [];
   if (!details.length || isEmpty(details)) return err;
   details.forEach(({ field, message }) => {
-    field.split(',').forEach((key) => {
+    field.split(",").forEach((key) => {
       cacheKeys.push(key);
       if (map[code]?.[String(key)]) {
         messageObj[key] = map[code]?.[String(key)];

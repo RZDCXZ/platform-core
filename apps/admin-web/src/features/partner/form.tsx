@@ -1,11 +1,11 @@
-import { Select } from 'antd';
-import { SelectProps } from 'antd/lib';
-import { useEffect, useState } from 'react';
+import { Select } from "antd";
+import { SelectProps } from "antd/lib";
+import { useEffect, useState } from "react";
 
-import { listPartners } from './service';
-import { Partner } from './types';
+import { listPartners } from "./service";
+import { Partner } from "./types";
 
-import { useScopesList } from '../scope/crud';
+import { useScopesList } from "../scope/crud";
 
 export function ScopeSelect({ ...props }) {
   const [{ result: partners = [] }] = useScopesList();
@@ -21,9 +21,9 @@ export function ScopeSelect({ ...props }) {
 }
 
 interface PartnerSelectProps extends SelectProps {
-  valueField?: 'id' | 'loginNsKey';
+  valueField?: "id" | "loginNsKey";
 }
-export function PartnerSelect({ valueField = 'id', ...rest }: PartnerSelectProps) {
+export function PartnerSelect({ valueField = "id", ...rest }: PartnerSelectProps) {
   const [partners, setPartners] = useState<Partner[]>([]);
 
   useEffect(() => {
@@ -38,7 +38,7 @@ export function PartnerSelect({ valueField = 'id', ...rest }: PartnerSelectProps
   return (
     <Select placeholder="partner" showSearch optionFilterProp="children" {...rest}>
       {partners.map((item) => (
-        <Select.Option key={item.id} value={valueField === 'id' ? item.id : item.loginNsKey} item={item}>
+        <Select.Option key={item.id} value={valueField === "id" ? item.id : item.loginNsKey} item={item}>
           {item.name}
         </Select.Option>
       ))}

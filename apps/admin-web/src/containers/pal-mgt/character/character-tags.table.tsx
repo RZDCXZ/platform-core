@@ -1,11 +1,11 @@
-import { Tag } from '@haivivi/pal-sdk-ts';
-import { Tag as AntdTag, Button, ColorPicker, Form, Input, Popconfirm, Space, Typography } from 'antd';
-import React, { useEffect, useRef } from 'react';
+import { Tag } from "@haivivi/pal-sdk-ts";
+import { Tag as AntdTag, Button, ColorPicker, Form, Input, Popconfirm, Space, Typography } from "antd";
+import React, { useEffect, useRef } from "react";
 
-import { AdTable, AdTableOnChangeOpts } from 'src/components/antd/ad-table';
-import { useApi } from 'src/lib/react-api';
-import { useSlice } from 'src/lib/react-slice';
-import { pal } from 'src/services';
+import { AdTable, AdTableOnChangeOpts } from "src/components/antd/ad-table";
+import { useApi } from "src/lib/react-api";
+import { useSlice } from "src/lib/react-slice";
+import { pal } from "src/services";
 
 interface EditableCellProps extends React.HTMLAttributes<HTMLElement> {
   editing: boolean;
@@ -64,8 +64,8 @@ const EditableCell: React.FC<EditableCellProps> = ({ editing, dataIndex, title, 
   return (
     <td {...rest}>
       {editing ? (
-        <Form.Item name={dataIndex} style={{ margin: 0 }} rules={dataIndex === 'name' ? validator : []}>
-          {dataIndex === 'name' ? (
+        <Form.Item name={dataIndex} style={{ margin: 0 }} rules={dataIndex === "name" ? validator : []}>
+          {dataIndex === "name" ? (
             <Input />
           ) : (
             <ColorPicker
@@ -73,7 +73,7 @@ const EditableCell: React.FC<EditableCellProps> = ({ editing, dataIndex, title, 
               showText
               disabledAlpha
               onChangeComplete={(color) => {
-                form.setFieldValue('color', color.toHexString());
+                form.setFieldValue("color", color.toHexString());
               }}
             />
           )}
@@ -91,8 +91,8 @@ const TagsEditTable: React.FC<TagsEditTableProps> = (props: TagsEditTableProps) 
   const [form] = Form.useForm();
   const initState: State = {
     data: props.dataSource,
-    editingKey: '',
-    operateKey: '',
+    editingKey: "",
+    operateKey: "",
     total: props.total,
     isAdd: false,
   };
@@ -105,7 +105,7 @@ const TagsEditTable: React.FC<TagsEditTableProps> = (props: TagsEditTableProps) 
   const isEditing = (record: Tag) => record.id === state.editingKey;
   const isShowOperation = (record: Tag) => record.id === state.operateKey;
   const edit = (record) => {
-    form.setFieldsValue({ name: '', color: '', ...record });
+    form.setFieldsValue({ name: "", color: "", ...record });
     dispatch.setEditingKey(record.id);
   };
   const handleCancel = (ref) => {
@@ -116,8 +116,8 @@ const TagsEditTable: React.FC<TagsEditTableProps> = (props: TagsEditTableProps) 
       dispatch.setAddState(false);
       dispatch.setTotal(ref.total - 1);
     }
-    form.setFieldsValue({ name: '', color: '#000000' });
-    dispatch.setEditingKey('');
+    form.setFieldsValue({ name: "", color: "#000000" });
+    dispatch.setEditingKey("");
   };
 
   const handleClickOutside = (event) => {
@@ -144,8 +144,8 @@ const TagsEditTable: React.FC<TagsEditTableProps> = (props: TagsEditTableProps) 
         await updateTag(tag);
       }
       dispatch.setAddState(false);
-      form.setFieldsValue({ name: '', color: '#000000' });
-      dispatch.setEditingKey('');
+      form.setFieldsValue({ name: "", color: "#000000" });
+      dispatch.setEditingKey("");
       props.onRefresh();
     } catch (error) {
       console.log(error);
@@ -159,10 +159,10 @@ const TagsEditTable: React.FC<TagsEditTableProps> = (props: TagsEditTableProps) 
     dispatch.setTotal(total);
     const id = Date.now().toString();
     dispatch.setEditingKey(id);
-    form.setFieldsValue({ name: '', color: '#000000' });
+    form.setFieldsValue({ name: "", color: "#000000" });
     const newData: Tag = {
-      name: '',
-      color: '#000000',
+      name: "",
+      color: "#000000",
       id,
     };
     dispatch.setData([newData, ...state.data]);
@@ -183,9 +183,9 @@ const TagsEditTable: React.FC<TagsEditTableProps> = (props: TagsEditTableProps) 
   }, [props.dataSource]);
 
   useEffect(() => {
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
 
@@ -195,26 +195,26 @@ const TagsEditTable: React.FC<TagsEditTableProps> = (props: TagsEditTableProps) 
 
   const columns = [
     {
-      title: '标签名称',
-      dataIndex: 'name',
+      title: "标签名称",
+      dataIndex: "name",
       editable: true,
-      width: '30%',
+      width: "30%",
     },
     {
-      title: '颜色',
-      dataIndex: 'color',
+      title: "颜色",
+      dataIndex: "color",
       editable: true,
-      width: '25%',
+      width: "25%",
       render: (text) => (
         <Space align="center">
-          <div style={{ width: '20px', height: '20px', backgroundColor: text, border: '1px black solid' }}></div>
+          <div style={{ width: "20px", height: "20px", backgroundColor: text, border: "1px black solid" }}></div>
           {text.toUpperCase()}
         </Space>
       ),
     },
     {
-      title: '效果',
-      width: '30%',
+      title: "效果",
+      width: "30%",
       render: (_, record) => <AntdTag color={record.color}>{record.name}</AntdTag>,
     },
     {
@@ -241,7 +241,7 @@ const TagsEditTable: React.FC<TagsEditTableProps> = (props: TagsEditTableProps) 
           return (
             <span>
               <Typography.Link
-                disabled={state.editingKey !== ''}
+                disabled={state.editingKey !== ""}
                 onClick={() => edit(record)}
                 style={{ marginRight: 8 }}
               >
@@ -257,8 +257,8 @@ const TagsEditTable: React.FC<TagsEditTableProps> = (props: TagsEditTableProps) 
                 }}
               >
                 <Typography.Link
-                  style={state.editingKey !== '' ? { color: '#bbb' } : { color: 'red' }}
-                  disabled={state.editingKey !== ''}
+                  style={state.editingKey !== "" ? { color: "#bbb" } : { color: "red" }}
+                  disabled={state.editingKey !== ""}
                 >
                   删除
                 </Typography.Link>

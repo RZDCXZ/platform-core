@@ -21,7 +21,6 @@ function ShopNowButton() {
         <div
           className="customDesktop:hidden fixed bottom-10 left-1/2 z-30 flex h-14 w-[300px] -translate-x-1/2 items-center justify-center rounded-full bg-black"
           onClick={() => {
-
             setShowDialog(true);
           }}
         >

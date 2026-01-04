@@ -194,10 +194,7 @@ export function BaseDialog({
     const cancelDisabled = disabled?.cancel || confirmLoading;
 
     return (
-      <DialogFooter className={cn(
-        DIALOG_STYLES.footer,
-        classNames?.footer
-      )}>
+      <DialogFooter className={cn(DIALOG_STYLES.footer, classNames?.footer)}>
         {showConfirm && (
           <Button
             color="primary"
@@ -236,42 +233,26 @@ export function BaseDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className={cn(
-        DIALOG_STYLES.content,
-        classNames?.content
-      )}>
-        <DialogHeader className={cn(
-          DIALOG_STYLES.header,
-          classNames?.header
-        )}>
-          <DialogTitle className={cn(
-            DIALOG_STYLES.title,
-            classNames?.title
-          )}>
+      <DialogContent className={cn(DIALOG_STYLES.content, classNames?.content)}>
+        <DialogHeader className={cn(DIALOG_STYLES.header, classNames?.header)}>
+          <DialogTitle className={cn(DIALOG_STYLES.title, classNames?.title)}>
             {typeof title === "string" ? (
-              <TextTruncate
-                text={title}
-                lines={maxTitleLines}
-              />
+              <TextTruncate text={title} lines={maxTitleLines} />
             ) : (
               title
             )}
           </DialogTitle>
         </DialogHeader>
 
-        <DialogBody className={cn(
-          DIALOG_STYLES.body,
-          classNames?.body
-        )}>
+        <DialogBody className={cn(DIALOG_STYLES.body, classNames?.body)}>
           {children}
         </DialogBody>
 
         {/* 优先使用自定义 footer，否则使用默认按钮 */}
         {footer ? (
-          <DialogFooter className={cn(
-            DIALOG_STYLES.footer,
-            classNames?.footer
-          )}>
+          <DialogFooter
+            className={cn(DIALOG_STYLES.footer, classNames?.footer)}
+          >
             {footer}
           </DialogFooter>
         ) : (

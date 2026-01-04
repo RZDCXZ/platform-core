@@ -140,15 +140,14 @@ export default function MagicWords({
               color: "transparent",
             };
             break;
-          case "triple":
-            {
-              const tripleColor = getTripleGradientColor(index);
-              spanStyle = {
-                color: tripleColor,
-                fontFamily,
-              };
-              break;
-            }
+          case "triple": {
+            const tripleColor = getTripleGradientColor(index);
+            spanStyle = {
+              color: tripleColor,
+              fontFamily,
+            };
+            break;
+          }
           case "block":
             spanStyle = {
               color: fromSpanColor,

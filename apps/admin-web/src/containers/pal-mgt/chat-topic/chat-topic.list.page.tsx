@@ -1,16 +1,16 @@
-import { ListChatTopicsRequest } from '@haivivi/pal-sdk-ts';
-import { Button } from 'antd';
-import dayjs from 'dayjs';
-import { isArray } from 'lodash';
-import { useNavigate } from 'react-router-dom';
+import { ListChatTopicsRequest } from "@haivivi/pal-sdk-ts";
+import { Button } from "antd";
+import dayjs from "dayjs";
+import { isArray } from "lodash";
+import { useNavigate } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { useChatTopicList } from 'src/features/chat-topic';
-import { useSearch } from 'src/hook/search';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { useChatTopicList } from "src/features/chat-topic";
+import { useSearch } from "src/hook/search";
 
-import { getChatTopicColumns } from './chat-topic.column';
-import { chatTopicSearchItems } from './chat-topic.search';
+import { getChatTopicColumns } from "./chat-topic.column";
+import { chatTopicSearchItems } from "./chat-topic.search";
 
 type SearchValues = {
   createAt?: any;
@@ -26,14 +26,14 @@ const defaultQuery: SearchValues = { _limit: 10, _offset: 0, _sort: ListChatTopi
 const toQuery = (values: SearchValues): ListChatTopicsRequest => {
   const { createAt, id, ...rest } = values;
   if (createAt && isArray(createAt) && createAt[0] && createAt[1]) {
-    rest.createAt_gt = dayjs(createAt[0].toISOString()).startOf('minute').toISOString();
-    rest.createAt_lt = dayjs(createAt[1].toISOString()).endOf('minute').toISOString();
+    rest.createAt_gt = dayjs(createAt[0].toISOString()).startOf("minute").toISOString();
+    rest.createAt_lt = dayjs(createAt[1].toISOString()).endOf("minute").toISOString();
   } else if (createAt === null) {
     rest.createAt_gt = undefined;
     rest.createAt_lt = undefined;
   }
   if (id) {
-    rest['id'] = [id];
+    rest["id"] = [id];
   }
 
   return { ...defaultQuery, ...rest };
@@ -46,7 +46,7 @@ const ChatTopicListPage: React.FC = () => {
   const [listChatTopicState, listChatTopics] = useChatTopicList(toQuery(search));
   const { _limit: limit = 10, _offset: offset = 0 } = listChatTopicState.request || {};
 
-  const handleSearch: SearchFormProps['onSearch'] = (values: SearchValues) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values: SearchValues) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -75,7 +75,7 @@ const ChatTopicListPage: React.FC = () => {
             loading={listChatTopicState.loading}
             type="primary"
             onClick={() => {
-              navigate('/pal/setting/characters/chat-topics/new');
+              navigate("/pal/setting/characters/chat-topics/new");
             }}
           >
             新建

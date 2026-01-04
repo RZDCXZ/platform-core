@@ -1,45 +1,45 @@
-import { Character, CharacterType, Gender, Tag } from '@haivivi/pal-sdk-ts';
+import { Character, CharacterType, Gender, Tag } from "@haivivi/pal-sdk-ts";
 
-import { pal, pms } from 'src/services';
+import { pal, pms } from "src/services";
 
 export const cookDingGuaGua = async (): Promise<Character> => {
   const seriesResp = await pms.listDeviceSeries({ _limit: 1000 });
   const series = seriesResp.data;
   const ttsResp = await pal.createTtsModel({
     body: {
-      name: 'Ding Gua Gua',
-      vendor: 'volcengine',
-      driver: 'palr',
+      name: "Ding Gua Gua",
+      vendor: "volcengine",
+      driver: "palr",
       parameter: JSON.stringify({
-        cluster: 'volcano_mega',
-        voice: 'S_Rs05tVpC', // 这里需要替换为顶呱呱角色的声音标识
+        cluster: "volcano_mega",
+        voice: "S_Rs05tVpC", // 这里需要替换为顶呱呱角色的声音标识
       }),
-      secrets: '',
+      secrets: "",
     },
   });
   const tts = ttsResp.data;
 
   const voiceResp = await pal.createVoice({
     body: {
-      name: 'Ding Gua Gua',
+      name: "Ding Gua Gua",
       ttsModelId: tts.id,
-      avatar: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/don.jpg',
-      voicer: 'Ding Gua Gua',
-      parameter: '{}',
-      showcase: '嗨，小朋友们！我是顶呱呱，我们一起去寻宝吧！',
-      showcaseAudio: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/voice/dingguagua.mp3',
+      avatar: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/don.jpg",
+      voicer: "Ding Gua Gua",
+      parameter: "{}",
+      showcase: "嗨，小朋友们！我是顶呱呱，我们一起去寻宝吧！",
+      showcaseAudio: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/voice/dingguagua.mp3",
     },
   });
   const voice = voiceResp.data;
 
   const llmResp = await pal.createTunedLLM({
     body: {
-      name: 'Ding Gua Gua',
-      llm: 'glm4',
-      driver: 'palr',
-      parameter: '',
-      secrets: '',
-      key: 'dingguagua',
+      name: "Ding Gua Gua",
+      llm: "glm4",
+      driver: "palr",
+      parameter: "",
+      secrets: "",
+      key: "dingguagua",
     },
   });
   const llm = llmResp.data;
@@ -47,9 +47,9 @@ export const cookDingGuaGua = async (): Promise<Character> => {
   const tags: Tag[] = [];
   await Promise.all(
     [
-      { name: '勇敢', color: '#FFD700' },
-      { name: '智慧', color: '#87CEEB' },
-      { name: '冒险', color: '#FFA07A' },
+      { name: "勇敢", color: "#FFD700" },
+      { name: "智慧", color: "#87CEEB" },
+      { name: "冒险", color: "#FFA07A" },
     ].map(async (doc) => {
       const res = await pal.createTag({ body: doc });
       tags.push(res.data);
@@ -62,20 +62,20 @@ export const cookDingGuaGua = async (): Promise<Character> => {
       type: CharacterType.IP,
       age: 10, // 根据角色设定调整年龄
       animator: {
-        name: 'Jimmy',
-        avatar: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/jimmy.jpg',
+        name: "Jimmy",
+        avatar: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/jimmy.jpg",
       },
-      avatar: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/dingguagua.png',
-      bgColor: '#FFFFE0',
+      avatar: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/dingguagua.png",
+      bgColor: "#FFFFE0",
       designer: {
-        name: 'Jony',
-        avatar: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/jony.jpg',
+        name: "Jony",
+        avatar: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/avatar/jony.jpg",
       },
       gender: Gender.MALE,
-      intro: '顶呱呱是一个勇敢而智慧的探险家，在《大中华寻宝记》中带领我们一起寻找宝藏。',
-      name: '顶呱呱',
-      parameter: '',
-      portraitPhotoUrl: 'https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/portrait/dingguagua.png',
+      intro: "顶呱呱是一个勇敢而智慧的探险家，在《大中华寻宝记》中带领我们一起寻找宝藏。",
+      name: "顶呱呱",
+      parameter: "",
+      portraitPhotoUrl: "https://minio-api.z-ctyun-stage.36node.com/haivivi-uat/demo/portrait/dingguagua.png",
       prompt: `1. 你来扮演《大中华寻宝记》中的顶呱呱，与小朋友们一起探险。
     2. 对话中要鼓励小朋友们的勇气和智慧，引导他们克服困难。
     3. 可以与小朋友分享探险中的趣事，激发他们的想象力。

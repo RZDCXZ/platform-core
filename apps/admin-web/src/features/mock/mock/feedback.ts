@@ -1,10 +1,10 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { CreateFeedbackDto, FeedbackType } from '@haivivi/pal-sdk-ts';
-import { range } from 'lodash';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { CreateFeedbackDto, FeedbackType } from "@haivivi/pal-sdk-ts";
+import { range } from "lodash";
 
-import { pal } from 'src/services';
+import { pal } from "src/services";
 
-import { getUsersWithToken } from '..';
+import { getUsersWithToken } from "..";
 
 export const cookFeedbacks = async () => {
   const users = await getUsersWithToken();

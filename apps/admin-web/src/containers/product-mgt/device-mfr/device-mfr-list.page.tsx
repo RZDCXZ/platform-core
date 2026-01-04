@@ -1,18 +1,18 @@
-import { ListDeviceMfrsRequest } from '@haivivi/pms-sdk-ts';
-import { Button } from 'antd';
-import dayjs from 'dayjs';
-import { useNavigate } from 'react-router-dom';
+import { ListDeviceMfrsRequest } from "@haivivi/pms-sdk-ts";
+import { Button } from "antd";
+import dayjs from "dayjs";
+import { useNavigate } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { useDeviceMfrList } from 'src/features/device-mfr';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
-import { pms } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { useDeviceMfrList } from "src/features/device-mfr";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
+import { pms } from "src/services";
 
-import { getDeviceMfrColumns } from './device-mfr.column';
-import { deviceMfrSearchItems } from './device-mfr.search';
+import { getDeviceMfrColumns } from "./device-mfr.column";
+import { deviceMfrSearchItems } from "./device-mfr.search";
 
 type SearchValues = {} & ListDeviceMfrsRequest;
 type SearchFormProps = {
@@ -55,7 +55,7 @@ const DeviceMfrListPage: React.FC = () => {
 
   const DeviceMfrColumns = getDeviceMfrColumns;
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -85,7 +85,7 @@ const DeviceMfrListPage: React.FC = () => {
         }
         title="制造商配置"
         loading={listDeviceMfrState.loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={listDeviceMfrState.result}
         onChange={handleSearch}
         onExport={dispatch.openExport}
@@ -101,7 +101,7 @@ const DeviceMfrListPage: React.FC = () => {
           api={pms.listDeviceMfrs}
           args={listDeviceMfrState.request}
           columns={DeviceMfrColumns}
-          filename={`BubblePals设备制造商列表-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePals设备制造商列表-${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal设备制造商列表导出"
           total={listDeviceMfrState.total}

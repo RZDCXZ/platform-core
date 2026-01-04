@@ -23,7 +23,7 @@ const useHook = ({ data, wwwEndpoint }: HookProp) => {
 
   const currentData = data[language];
 
-  const { hasPermission: canEdit} = usePermission({
+  const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.owc.bubblepal.edit],
   });
 
@@ -95,7 +95,7 @@ const useHook = ({ data, wwwEndpoint }: HookProp) => {
     handleSaveAndSwitch,
     switchLanguage,
     wwwEndpoint,
-    canEdit
+    canEdit,
   };
 };
 

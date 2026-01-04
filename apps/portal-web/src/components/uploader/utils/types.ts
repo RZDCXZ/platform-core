@@ -82,9 +82,11 @@ export const FILE_TYPE_ALIAS_TO_ACCEPT_MAP: Record<FileTypeAlias, string> = {
   [FileTypeAlias.DOCUMENT]: ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.rtf",
   [FileTypeAlias.PDF]: "application/pdf,.pdf",
   [FileTypeAlias.OFFICE]: ".doc,.docx,.xls,.xlsx,.ppt,.pptx",
-  [FileTypeAlias.EXCEL]: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,.xls,.xlsx",
+  [FileTypeAlias.EXCEL]:
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,.xls,.xlsx",
   [FileTypeAlias.TEXT]: "text/*,.txt,.md,.rtf",
-  [FileTypeAlias.CODE]: ".js,.ts,.jsx,.tsx,.html,.css,.json,.xml,.py,.java,.cpp,.c,.h",
+  [FileTypeAlias.CODE]:
+    ".js,.ts,.jsx,.tsx,.html,.css,.json,.xml,.py,.java,.cpp,.c,.h",
   [FileTypeAlias.ARCHIVE]: ".zip,.rar,.7z,.tar,.gz,.bz2",
   [FileTypeAlias.RIVE]: ".rive,.riv",
 };
@@ -95,7 +97,10 @@ export const FILE_TYPE_ALIAS_TO_ACCEPT_MAP: Record<FileTypeAlias, string> = {
  * @param acceptType accept 类型字符串
  * @returns 是否匹配
  */
-export function checkFileTypeMatch(file: File | string | InitialFileInfo, acceptType: string): boolean {
+export function checkFileTypeMatch(
+  file: File | string | InitialFileInfo,
+  acceptType: string,
+): boolean {
   let fileType = "";
   let fileName = "";
   if (file instanceof File) {

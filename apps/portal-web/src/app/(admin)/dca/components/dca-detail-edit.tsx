@@ -65,9 +65,10 @@ export function DcaDetailEdit({
             control={editForm.control}
             name="audioTrackMetadata.coverUrl"
             upload={{
-              uploadDir: uploadPaths.digitalContentDraft.audioTrackMetadata.cover(
-                data.id
-              ),
+              uploadDir:
+                uploadPaths.digitalContentDraft.audioTrackMetadata.cover(
+                  data.id,
+                ),
             }}
           />
 

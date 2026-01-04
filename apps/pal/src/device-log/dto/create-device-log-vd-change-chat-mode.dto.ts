@@ -6,10 +6,7 @@ import { DeviceLogPayloadVdChangedChatType } from "../entities/payload-vd-change
 
 export class CreateDeviceLogVdChangedChatModeDto extends OmitType(
   CreateDeviceLogDto,
-  [
-    "type",
-    "payload",
-  ] as const
+  ["type", "payload"] as const,
 ) {
   /**
    * 日志详情

@@ -1,16 +1,16 @@
-import { CreateVoiceDto } from '@haivivi/pal-sdk-ts';
+import { CreateVoiceDto } from "@haivivi/pal-sdk-ts";
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Button, Form, Input, InputNumber, message, Space, Spin } from 'antd';
-import { useMemo } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { Button, Form, Input, InputNumber, message, Space, Spin } from "antd";
+import { useMemo } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { CommonUploader } from 'src/components/uploader';
-import { TTSModelSelect } from 'src/features/tts-model';
-import { useVoice } from 'src/features/voice';
-import { useApi } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { CommonUploader } from "src/components/uploader";
+import { TTSModelSelect } from "src/features/tts-model";
+import { useVoice } from "src/features/voice";
+import { useApi } from "src/lib/react-api";
+import { pal } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -38,19 +38,19 @@ const VoiceEditorPage: React.FC = () => {
   const localtion = useLocation();
   const params = useParams();
 
-  const isEdit = !localtion.pathname.endsWith('new');
+  const isEdit = !localtion.pathname.endsWith("new");
   const [form] = Form.useForm<EditorValues>();
 
   const backTo = useMemo(() => {
     if (isEdit && params.id) {
       return `/pal/setting/characters/voices/info/${params.id}`;
     } else {
-      return '/pal/setting/characters/voices';
+      return "/pal/setting/characters/voices";
     }
   }, [isEdit, params.id]);
 
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
     navigate(backTo, { replace: true });
   };
   const onFailure = (err) => {
@@ -97,7 +97,7 @@ const VoiceEditorPage: React.FC = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑声音资源' : '新建声音资源'}</div>
+        <div className="title">{isEdit ? "编辑声音资源" : "新建声音资源"}</div>
       </Header>
       <div style={{ marginTop: 12 }} />
       <Body>
@@ -110,27 +110,27 @@ const VoiceEditorPage: React.FC = () => {
           initialValues={initialValue}
           disabled={loading}
         >
-          <Form.Item name="name" label="声音名称" rules={[{ required: true, message: '请输入声音名称' }]}>
+          <Form.Item name="name" label="声音名称" rules={[{ required: true, message: "请输入声音名称" }]}>
             <Input placeholder="请输入声音名称" />
           </Form.Item>
 
-          <Form.Item name="voicer" label="声音作者" rules={[{ required: true, message: '请输入声音作者' }]}>
+          <Form.Item name="voicer" label="声音作者" rules={[{ required: true, message: "请输入声音作者" }]}>
             <Input placeholder="请输入声音作者" />
           </Form.Item>
 
-          <Form.Item label="作者头像" name="avatar" rules={[{ required: true, message: '请上传作者头像' }]}>
+          <Form.Item label="作者头像" name="avatar" rules={[{ required: true, message: "请上传作者头像" }]}>
             <CommonUploader dir={uploadPaths.voice.avatar(isEdit ? voice?.id : undefined)} maxFiles={1} />
           </Form.Item>
 
-          <Form.Item name="ttsModelId" label="声音模型" rules={[{ required: true, message: '请选择声音模型' }]}>
+          <Form.Item name="ttsModelId" label="声音模型" rules={[{ required: true, message: "请选择声音模型" }]}>
             <TTSModelSelect placeholder="请选择声音模型" />
           </Form.Item>
 
-          <Form.Item name="parameter" label="配置参数" rules={[{ required: true, message: '请输入配置参数' }]}>
+          <Form.Item name="parameter" label="配置参数" rules={[{ required: true, message: "请输入配置参数" }]}>
             <Input.TextArea placeholder="请输入配置参数" rows={6} />
           </Form.Item>
 
-          <Form.Item name="showcase" label="演示文本" rules={[{ required: true, message: '请输入演示文本' }]}>
+          <Form.Item name="showcase" label="演示文本" rules={[{ required: true, message: "请输入演示文本" }]}>
             <Input.TextArea placeholder="请输入演示文本" rows={6} />
           </Form.Item>
 

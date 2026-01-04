@@ -33,7 +33,10 @@ async function ProfilePage() {
           <div className="flex items-center justify-start gap-3">
             <span>基本信息</span>
             <Link href={routes.apps.personal.profile.edit.path}>
-              <PenLine className="text-primary text-2xl" data-cy="edit-button" />
+              <PenLine
+                className="text-primary text-2xl"
+                data-cy="edit-button"
+              />
             </Link>
           </div>
         ),

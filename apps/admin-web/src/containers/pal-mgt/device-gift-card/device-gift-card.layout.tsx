@@ -1,13 +1,13 @@
-import { ProductOutlined } from '@ant-design/icons';
-import { message, Spin } from 'antd';
-import { UIMatch, useMatches, useNavigate, useParams } from 'react-router-dom';
+import { ProductOutlined } from "@ant-design/icons";
+import { message, Spin } from "antd";
+import { UIMatch, useMatches, useNavigate, useParams } from "react-router-dom";
 
-import DetailLayout, { DeleteOperator, OperatorProps } from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { useDeviceGiftCard } from 'src/features/device-gift-card';
-import { ymdhms } from 'src/lib/lang/time';
-import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
-import { pal } from 'src/services';
+import DetailLayout, { DeleteOperator, OperatorProps } from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { useDeviceGiftCard } from "src/features/device-gift-card";
+import { ymdhms } from "src/lib/lang/time";
+import { Entry, getMenuItems, RouteHandle } from "src/lib/react-sitemap";
+import { pal } from "src/services";
 
 type DeviceGiftCardLayoutProps = {
   entities: Entry[];
@@ -18,7 +18,7 @@ const DeviceGiftCardDetailLayout: React.FC<DeviceGiftCardLayoutProps> = ({ entit
   const { id } = useParams();
 
   const findMatch = matches.find((match) => match.pathname.includes(id));
-  const menuItems = getMenuItems(entities, findMatch.pathname + '/');
+  const menuItems = getMenuItems(entities, findMatch.pathname + "/");
   const navigate = useNavigate();
 
   const [deviceGiftCardstate] = useDeviceGiftCard(id);
@@ -38,15 +38,15 @@ const DeviceGiftCardDetailLayout: React.FC<DeviceGiftCardLayoutProps> = ({ entit
 
   const handleDelete = (id: string) => {
     pal.deleteDeviceGiftCard({ searchCriteria: id }).then(() => {
-      message.success('删除成功');
-      navigate('/pal/gtm/device-gift-cards');
+      message.success("删除成功");
+      navigate("/pal/gtm/device-gift-cards");
     });
   };
 
   const operators: OperatorProps[] = [
     {
       url: `/pal/gtm/device-gift-cards/edit/${id}`,
-      label: '编辑',
+      label: "编辑",
       disabled: !!deviceGiftCard.useAt,
     },
     {

@@ -7,7 +7,10 @@ import { LANGUAGES, useLang } from "src/lib/i18n";
 
 export function SafetyMobile() {
   const lang = useLang();
-  const imageUrl = lang === LANGUAGES.EN ? "/assets/cocomate/safety-mobile-en.png" : "/assets/cocomate/safety-mobile-zh.png";
+  const imageUrl =
+    lang === LANGUAGES.EN
+      ? "/assets/cocomate/safety-mobile-en.png"
+      : "/assets/cocomate/safety-mobile-zh.png";
 
   return (
     <div className="flex w-full flex-col items-center justify-center py-[min(13.06vw,120px)] sm:hidden">

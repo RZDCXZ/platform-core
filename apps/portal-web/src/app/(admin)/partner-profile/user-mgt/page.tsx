@@ -91,7 +91,7 @@ async function PartnerProfilePage(props: {
         users={usersResp.data?.result || []}
       >
         <div
-          className="bg-card border-border flex h-full min-h-0 overflow-hidden rounded-lg border-[0.5px] shadow-card"
+          className="bg-card border-border shadow-card flex h-full min-h-0 overflow-hidden rounded-lg border-[0.5px]"
           data-cy="organization-table"
         >
           <NamespaceTree className="border-border w-[240px] shrink-0 overflow-y-auto border-r" />

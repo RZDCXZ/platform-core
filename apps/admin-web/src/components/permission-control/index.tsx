@@ -1,1 +1,1 @@
-export * from './permission-control';
+export * from "./permission-control";

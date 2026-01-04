@@ -160,10 +160,7 @@ export class MessageController {
   })
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(":messageId")
-  async delete(
-    @Param("messageId") messageId: string,
-    @Req() req: Request,
-  ) {
+  async delete(@Param("messageId") messageId: string, @Req() req: Request) {
     const dto = req.body as BaseDeleteDto;
     await this.messageService.delete(messageId, dto);
   }

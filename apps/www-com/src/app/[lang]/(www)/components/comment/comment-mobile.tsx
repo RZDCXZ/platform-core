@@ -158,16 +158,16 @@ export function HomeCommentMobile({ comments }: HomeCommentMobileProps) {
             >
               {comments
                 ? comments.map((item, index) =>
-                  CommentCardWithMobile({
-                    type: item.type,
-                    name: item.name,
-                    content: item.content,
-                    imageUrl: item.imageUrl,
-                    imageCircle: item.imageCircle,
-                    index,
-                    selected: index === selectedIndex,
-                  }),
-                )
+                    CommentCardWithMobile({
+                      type: item.type,
+                      name: item.name,
+                      content: item.content,
+                      imageUrl: item.imageUrl,
+                      imageCircle: item.imageCircle,
+                      index,
+                      selected: index === selectedIndex,
+                    }),
+                  )
                 : null}
             </div>
           </div>

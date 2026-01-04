@@ -323,8 +323,13 @@ export function BatchTable<
   };
 
   return (
-    <BaseDialog open={open} onOpenChange={handleClose} title={title} classNames={{ content: "!w-auto !max-w-none p-0", body: "p-0" }}>
-      <div className="border-border flex shrink-0 items-center justify-between border-b py-2 px-4">
+    <BaseDialog
+      open={open}
+      onOpenChange={handleClose}
+      title={title}
+      classNames={{ content: "!w-auto !max-w-none p-0", body: "p-0" }}
+    >
+      <div className="border-border flex shrink-0 items-center justify-between border-b px-4 py-2">
         <div className="text-foreground/80 text-sm font-semibold">
           <span className="font-medium">已完成</span> {finishCount}/
           {processedData.length} <span className="font-medium">失败</span>{" "}

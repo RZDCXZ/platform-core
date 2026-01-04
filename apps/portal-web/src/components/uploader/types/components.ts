@@ -6,7 +6,7 @@ import type { AcceptType } from "./base";
 import type {
   UploaderLayoutConfig,
   UploadConfig,
-  UploadContextOptions
+  UploadContextOptions,
 } from "./config";
 import type { UploadButtonProps } from "@rpldy/upload-button";
 

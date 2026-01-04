@@ -1,25 +1,25 @@
-import { ListDevicesRequest, StockTxn } from '@haivivi/pms-sdk-ts';
-import dayjs from 'dayjs';
-import { isArray } from 'lodash';
+import { ListDevicesRequest, StockTxn } from "@haivivi/pms-sdk-ts";
+import dayjs from "dayjs";
+import { isArray } from "lodash";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { useStockList } from 'src/features/stock';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
-import { pms } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { useStockList } from "src/features/stock";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
+import { pms } from "src/services";
 
-import { getStockColumns } from './stock.column';
-import StockDrawer from './stock.drawer';
-import StockEditDrawer from './stock.edit.drawer';
-import StockImporter from './stock.importer';
-import { stockSearchItems } from './stock.search';
-import { StockOpenDrawerParams } from './type';
+import { getStockColumns } from "./stock.column";
+import StockDrawer from "./stock.drawer";
+import StockEditDrawer from "./stock.edit.drawer";
+import StockImporter from "./stock.importer";
+import { stockSearchItems } from "./stock.search";
+import { StockOpenDrawerParams } from "./type";
 
 enum AdditionalSort {
-  STOCK_STATE = 'stockState',
-  STOCK_STATE_DESC = '-stockState',
+  STOCK_STATE = "stockState",
+  STOCK_STATE_DESC = "-stockState",
 }
 export type StockSearchValues = {
   lastStockUpdateAt?: any;
@@ -37,7 +37,7 @@ type State = {
   detail?: StockTxn;
   drawerVisible: boolean;
   updateDeviceId: string;
-  updateActionType: StockOpenDrawerParams['type'];
+  updateActionType: StockOpenDrawerParams["type"];
   importVisible: boolean;
 };
 
@@ -88,11 +88,11 @@ const defaultQuery: StockSearchValues = { _limit: 10, _offset: 0, _sort: ListDev
 const toQuery = (values: StockSearchValues): ListDevicesRequest => {
   const { lastStockUpdateAt, ...rest } = values;
   if (lastStockUpdateAt && isArray(lastStockUpdateAt) && lastStockUpdateAt[0] && lastStockUpdateAt[1]) {
-    rest['stockState.updateAt_gt'] = dayjs(lastStockUpdateAt[0].toISOString()).startOf('minute').toISOString();
-    rest['stockState.updateAt_lt'] = dayjs(lastStockUpdateAt[1].toISOString()).endOf('minute').toISOString();
+    rest["stockState.updateAt_gt"] = dayjs(lastStockUpdateAt[0].toISOString()).startOf("minute").toISOString();
+    rest["stockState.updateAt_lt"] = dayjs(lastStockUpdateAt[1].toISOString()).endOf("minute").toISOString();
   } else if (lastStockUpdateAt === null) {
-    rest['stockState.updateAt_gt'] = undefined;
-    rest['stockState.updateAt_lt'] = undefined;
+    rest["stockState.updateAt_gt"] = undefined;
+    rest["stockState.updateAt_lt"] = undefined;
   }
 
   return { ...defaultQuery, ...rest };
@@ -107,7 +107,7 @@ const StockListPage: React.FC = () => {
     dispatch,
   ] = useSlice(reducers, initState);
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -148,7 +148,7 @@ const StockListPage: React.FC = () => {
         title="库存管理"
         columns={stockColumns}
         dataSource={listStocksState.result}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         onChange={handleSearch}
         onRefresh={handleRefresh}
         onExport={dispatch.openExport}
@@ -165,7 +165,7 @@ const StockListPage: React.FC = () => {
           api={pms.listDevices}
           args={listStocksState.request}
           columns={stockColumns}
-          filename={`BubblePal库存-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePal库存-${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal库存导出"
           total={listStocksState.total}

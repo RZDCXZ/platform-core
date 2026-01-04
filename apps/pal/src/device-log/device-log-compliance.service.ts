@@ -29,22 +29,24 @@ import { DeviceLog, DeviceLogType } from "./entities/device-log.entity";
 @Injectable()
 export class DeviceLogComplianceService
   extends BaseComplianceService<DeviceLog>
-  implements OnModuleDestroy {
-
+  implements OnModuleDestroy
+{
   /**
    * DeviceLog需要合规检查的字段配置
    */
-  private static readonly COMPLIANCE_FIELD_CONFIGS:
-    Record<string, FieldConfig> = {
-    "aiotInputText": {
+  private static readonly COMPLIANCE_FIELD_CONFIGS: Record<
+    string,
+    FieldConfig
+  > = {
+    aiotInputText: {
       contentType: ContentType.TEXT,
       defaultContent: "聊天内容输入",
-      bizType: "AIOT_INPUT_MESSAGE"
+      bizType: "AIOT_INPUT_MESSAGE",
     },
-    "aiotOutputText": {
+    aiotOutputText: {
       contentType: ContentType.TEXT,
       defaultContent: "聊天内容输出",
-      bizType: "AIOT_OUTPUT_MESSAGE"
+      bizType: "AIOT_OUTPUT_MESSAGE",
     },
   };
 
@@ -53,9 +55,8 @@ export class DeviceLogComplianceService
     private readonly complianceQueue: Queue,
     @InjectModel(DeviceLog.name)
     private readonly deviceLogModel: Model<DeviceLog>,
-    @Inject("REDIS_CLIENT") redisClient: RedisClientType
+    @Inject("REDIS_CLIENT") redisClient: RedisClientType,
   ) {
-
     // 创建服务配置（无论是否启用都需要创建，以满足父类构造函数要求）
     const config: BaseComplianceServiceConfig = {
       enabled: settings.compliance?.enabled ?? false,
@@ -64,9 +65,10 @@ export class DeviceLogComplianceService
       fieldConfigs: DeviceLogComplianceService.COMPLIANCE_FIELD_CONFIGS,
       windowConfig: {
         maxTasks: settings.compliance?.window?.deviceLog?.maxResources ?? 100,
-        maxWindowTime: settings.compliance?.window?.deviceLog?.maxWindowTime ?? 60000,
+        maxWindowTime:
+          settings.compliance?.window?.deviceLog?.maxWindowTime ?? 60000,
         redisKeyPrefix: "compliance:device-log",
-        windowKey: "device-log"
+        windowKey: "device-log",
       },
       // 传递结果记录器配置，包含 MinIO 配置
       // resultRecorderConfig: {
@@ -89,7 +91,7 @@ export class DeviceLogComplianceService
         accessKeyId: settings.compliance?.volc?.accessKeyId || "",
         accessSecretKey: settings.compliance?.volc?.secretKey || "",
         useMock: settings.compliance.mock || false,
-      }
+      },
     };
 
     // 必须先调用 super() 构造函数
@@ -144,7 +146,7 @@ export class DeviceLogComplianceService
    */
   protected updateFieldsWithCurrentValues(
     taskFields: string[],
-    resource: DeviceLog
+    resource: DeviceLog,
   ): ContentFieldWithValue[] {
     const updatedFields: ContentFieldWithValue[] = [];
 
@@ -163,7 +165,7 @@ export class DeviceLogComplianceService
           }
         } else {
           this.logger.debug(
-            `Field ${fieldName} for resource ${resource.id} is now empty, skipping check`
+            `Field ${fieldName} for resource ${resource.id} is now empty, skipping check`,
           );
         }
       }
@@ -179,11 +181,11 @@ export class DeviceLogComplianceService
    */
   protected async enqueueTasks(
     tasks: ComplianceCheckTask[],
-    windowId: string
+    windowId: string,
   ): Promise<void> {
     const data: BatchComplianceCheckData = {
       windowId,
-      tasks
+      tasks,
     };
 
     const job = await this.complianceQueue.add(
@@ -192,11 +194,11 @@ export class DeviceLogComplianceService
       {
         priority: 10,
         delay: 0,
-      }
+      },
     );
 
     this.logger.log(
-      `Enqueued device log compliance job ${job.id} with ${tasks.length} tasks (window: ${windowId})`
+      `Enqueued device log compliance job ${job.id} with ${tasks.length} tasks (window: ${windowId})`,
     );
   }
 
@@ -204,7 +206,7 @@ export class DeviceLogComplianceService
    * 根据ID获取DeviceLog
    */
   protected async getResourceById(
-    resourceId: string
+    resourceId: string,
   ): Promise<DeviceLog | null> {
     return await this.deviceLogModel.findById(resourceId).exec();
   }
@@ -214,7 +216,7 @@ export class DeviceLogComplianceService
    */
   protected async updateResource(
     resourceId: string,
-    updateData: any
+    updateData: any,
   ): Promise<void> {
     // 对于 device-log，我们不更新 payload 字段，而是更新 moderation 字段
     const moderationUpdate: any = {};
@@ -222,7 +224,13 @@ export class DeviceLogComplianceService
     // 检查是否有合规检查失败的字段
     let hasViolation = false;
     for (const [fieldPath, value] of Object.entries(updateData)) {
-      if (fieldPath === "payload.text" && value !== this.extractTextFromPayload((await this.getResourceById(resourceId))?.payload)) {
+      if (
+        fieldPath === "payload.text" &&
+        value !==
+          this.extractTextFromPayload(
+            (await this.getResourceById(resourceId))?.payload,
+          )
+      ) {
         hasViolation = true;
         break;
       }
@@ -230,10 +238,10 @@ export class DeviceLogComplianceService
 
     // 设置 moderation.flagged 字段
     moderationUpdate.moderation = {
-      flagged: hasViolation
+      flagged: hasViolation,
     };
     this.logger.log(
-      `Updating DeviceLog ${resourceId} moderation flag to ${hasViolation}`
+      `Updating DeviceLog ${resourceId} moderation flag to ${hasViolation}`,
     );
     await this.deviceLogModel
       .findByIdAndUpdate(resourceId, { $set: moderationUpdate })
@@ -246,7 +254,8 @@ export class DeviceLogComplianceService
    * 提供自定义批处理存储函数（如果需要的话）
    */
   protected getCustomBatchStoreFunction():
-    ((batchResult: any) => Promise<void>) | undefined {
+    | ((batchResult: any) => Promise<void>)
+    | undefined {
     // 如果需要自定义批处理存储逻辑，可以在这里返回函数
     // return this.customBatchStoreFunction.bind(this);
     return undefined;
@@ -265,7 +274,7 @@ export class DeviceLogComplianceService
     // );
 
     this.logger.debug(
-      `Custom storing batch result ${batchResult.batchId} with ${batchResult.totalTasks} tasks at ${batchResult.completedAt}`
+      `Custom storing batch result ${batchResult.batchId} with ${batchResult.totalTasks} tasks at ${batchResult.completedAt}`,
     );
   }
 }

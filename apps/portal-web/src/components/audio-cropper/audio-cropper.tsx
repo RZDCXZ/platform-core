@@ -317,9 +317,7 @@ export function AudioCropper({
     <Spin spinning={isLoading} className={cn("w-full text-center", className)}>
       <div className="flex w-full items-center">
         <div className="relative min-w-0 flex-1">
-          {error ? (
-            <div className="text-sm text-red-500">{error}</div>
-          ) : null}
+          {error ? <div className="text-sm text-red-500">{error}</div> : null}
           <div
             ref={containerRef}
             id="waveform"

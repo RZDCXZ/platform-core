@@ -1,10 +1,10 @@
-import { Device, DeviceAbnormalState, GetDeviceBySnRequest } from '@haivivi/pms-sdk-ts';
-import { Flex, Tag } from 'antd';
-import { type JSX } from 'react';
+import { Device, DeviceAbnormalState, GetDeviceBySnRequest } from "@haivivi/pms-sdk-ts";
+import { Flex, Tag } from "antd";
+import { type JSX } from "react";
 
-import { ApiState } from 'src/lib/react-api';
+import { ApiState } from "src/lib/react-api";
 
-import { deviceAbnormalStatsUiList, useDeviceBySn } from './crud';
+import { deviceAbnormalStatsUiList, useDeviceBySn } from "./crud";
 
 export const DeviceSnProvider: React.FC<{
   sn: string;
@@ -19,9 +19,9 @@ export const AbnormalState: React.FC<{ state: DeviceAbnormalState }> = ({ state 
   if (!item) {
     return null;
   }
-  if (item.uiType === 'tag') {
+  if (item.uiType === "tag") {
     return (
-      <Tag color={item.color} style={{ color: '#000000' }}>
+      <Tag color={item.color} style={{ color: "#000000" }}>
         {item.text}
       </Tag>
     );

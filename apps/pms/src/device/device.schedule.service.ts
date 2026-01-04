@@ -12,9 +12,7 @@ import {
   Warehouse,
 } from "@haivivi/portal-sdk-ts-fetch";
 import { Injectable } from "@nestjs/common";
-import {
-  uploadPaths
-} from "@repo/shared-module/common/upload-paths.config";
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { excelStreamingReader } from "@repo/ts-utils/excel";
 import dayjs from "dayjs";
 

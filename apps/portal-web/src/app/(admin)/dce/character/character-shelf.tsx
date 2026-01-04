@@ -101,12 +101,13 @@ export function CharacterShelf({
     if (checkedOptions.includes(item.value) && !hasAccessPolicy) {
       // 创建访问策略
       const response = await callActionWithIntercept(
-        () => createCharacterAccessPolicyForScopeAction(
-          character.id,
-          item.value,
-          dayjs().unix() - index / 1000,
-        ),
-        { toast: toaster }
+        () =>
+          createCharacterAccessPolicyForScopeAction(
+            character.id,
+            item.value,
+            dayjs().unix() - index / 1000,
+          ),
+        { toast: toaster },
       );
       if (!response) {
         setHasInterceptedError(true);
@@ -119,7 +120,7 @@ export function CharacterShelf({
       if (policy && policy.id) {
         const response = await callActionWithIntercept(
           () => deleteCharacterAccessPolicyAction(policy.id!),
-          { toast: toaster }
+          { toast: toaster },
         );
         if (!response) {
           setHasInterceptedError(true);

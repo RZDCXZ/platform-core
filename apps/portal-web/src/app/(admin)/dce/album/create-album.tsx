@@ -5,10 +5,7 @@ import { useFormDialog } from "@/components/dialog/form-dialog/use-form-dialog";
 import { FormInput } from "@/components/forms/input";
 
 import { createAlbumAction } from "./action";
-import {
-  createAlbumSchema,
-  type CreateAlbumSchemaType,
-} from "./schema";
+import { createAlbumSchema, type CreateAlbumSchemaType } from "./schema";
 
 interface CreateAlbumModalProps {
   open: boolean;
@@ -62,4 +59,3 @@ export function CreateAlbumModal({
     </FormDialog>
   );
 }
-

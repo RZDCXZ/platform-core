@@ -1,6 +1,6 @@
-import { isArray } from 'lodash';
+import { isArray } from "lodash";
 
-import type { IfVoid, IsAny, IsUnknownOrNonInferrable } from '../lang/ts-helpers';
+import type { IfVoid, IsAny, IsUnknownOrNonInferrable } from "../lang/ts-helpers";
 
 /**
  * 很多类型的灵感来自 redux
@@ -194,8 +194,8 @@ type TypeMatcher = (action: Action) => boolean;
  * Is an action
  */
 export const isAction = (typePattern: string | RegExp | [string] | TypeMatcher) => (action: Action) => {
-  if (typeof action !== 'object') return false;
-  if (typeof typePattern === 'function') return typePattern(action);
+  if (typeof action !== "object") return false;
+  if (typeof typePattern === "function") return typePattern(action);
   if (typePattern instanceof RegExp) return typePattern.test(action.type);
   if (isArray(typePattern)) return typePattern.includes(action.type);
   return action.type === typePattern;

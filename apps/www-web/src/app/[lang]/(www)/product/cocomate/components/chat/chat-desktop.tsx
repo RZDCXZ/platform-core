@@ -11,12 +11,17 @@ export function ChatDesktop() {
   const lang = useLang();
   const { setIsShow, isShow } = useShopDialog();
   return (
-    <div className={cn("relative hidden w-full bg-[#9E8058] sm:block", { "!bg-[#9a7352]": lang === LANGUAGES.EN })}>
+    <div
+      className={cn("relative hidden w-full bg-[#9E8058] sm:block", {
+        "!bg-[#9a7352]": lang === LANGUAGES.EN,
+      })}
+    >
       <div
-        className={`mx-auto flex h-[min(45.31vw,870px)] w-full max-w-[1920px] flex-col items-start justify-start bg-cover bg-center bg-no-repeat pl-[min(23.80vw,457px)] pt-[min(6.09vw,117px)] ${lang === LANGUAGES.EN
-          ? "bg-[url('/assets/cocomate/chat-desktop-en.jpeg')] !pl-[min(19.20vw,376px)] !pt-[min(4.09vw,117px)]"
-          : "bg-[url('/assets/cocomate/chat-desktop-zh.jpg')]"
-          }`}
+        className={`mx-auto flex h-[min(45.31vw,870px)] w-full max-w-[1920px] flex-col items-start justify-start bg-cover bg-center bg-no-repeat pl-[min(23.80vw,457px)] pt-[min(6.09vw,117px)] ${
+          lang === LANGUAGES.EN
+            ? "bg-[url('/assets/cocomate/chat-desktop-en.jpeg')] !pl-[min(19.20vw,376px)] !pt-[min(4.09vw,117px)]"
+            : "bg-[url('/assets/cocomate/chat-desktop-zh.jpg')]"
+        }`}
       >
         <div className="absolute left-0 top-0 size-full">
           <MouseMoveImageContainer
@@ -38,8 +43,13 @@ export function ChatDesktop() {
           </MouseMoveImageContainer>
         </div>
 
-        <div className={cn("text-bold text-white grid gap-1")}>
-          <div className={cn("text-[min(7vw,120px)] leading-[1.28] relative z-10", { "-ml-3 text-[min(6.5vw,120px)]": lang === LANGUAGES.EN })}>
+        <div className={cn("text-bold grid gap-1 text-white")}>
+          <div
+            className={cn(
+              "relative z-10 text-[min(7vw,120px)] leading-[1.28]",
+              { "-ml-3 text-[min(6.5vw,120px)]": lang === LANGUAGES.EN },
+            )}
+          >
             <MagicWords
               delay={0.05}
               fontSize={1}
@@ -47,7 +57,9 @@ export function ChatDesktop() {
               endColor={lang === LANGUAGES.EN ? "#FFE55E" : "white"}
               middleColor={lang === LANGUAGES.EN ? "#D1FBC2" : "white"}
               displayType={lang === LANGUAGES.EN ? "triple" : "none"}
-              fontFamily={lang === LANGUAGES.ZH ? '"Muyao-Softbrush", "Muyao"' : "Caveat"}
+              fontFamily={
+                lang === LANGUAGES.ZH ? '"Muyao-Softbrush", "Muyao"' : "Caveat"
+              }
               lineHeight={1.28}
               unit="em"
               text={t`开口即聊`}
@@ -55,7 +67,7 @@ export function ChatDesktop() {
               className="flex w-full items-center justify-start font-normal"
             />
           </div>
-          <div className="-mt-[min(2.08vw,40px)] text-[min(2.81vw,54px)] leading-[1.22] relative z-0">
+          <div className="relative z-0 -mt-[min(2.08vw,40px)] text-[min(2.81vw,54px)] leading-[1.22]">
             <MagicWords
               delay={0.05}
               fontSize={1}

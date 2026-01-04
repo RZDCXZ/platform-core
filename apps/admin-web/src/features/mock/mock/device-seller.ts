@@ -1,20 +1,20 @@
-import { CreateDeviceSellerDto } from '@haivivi/pms-sdk-ts';
+import { CreateDeviceSellerDto } from "@haivivi/pms-sdk-ts";
 
-import { pms } from 'src/services';
+import { pms } from "src/services";
 
 export const cookDeviceSellers = async () => {
   const sellers: CreateDeviceSellerDto[] = [
     {
-      sellerName: 'China',
+      sellerName: "China",
     },
     {
-      sellerName: 'seller 1',
+      sellerName: "seller 1",
     },
     {
-      sellerName: 'seller 2',
+      sellerName: "seller 2",
     },
     {
-      sellerName: 'seller 3',
+      sellerName: "seller 3",
     },
   ];
 

@@ -3,10 +3,10 @@ import {
   GetDeviceLogFromBackupRequest,
   ListDeviceLogBackupsRequest,
   ListDeviceLogsFromBackupRequest,
-} from '@haivivi/pal-sdk-ts';
+} from "@haivivi/pal-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { pal } from "src/services";
 
 /**
  * 获取日志存档列表
@@ -51,8 +51,8 @@ export const useDeviceLogBackup = (id: string) => {
  * 状态
  */
 export const deviceLogStatusUiList = [
-  { value: DeviceLogBackupStatus.OPEN, text: '未存入' },
-  { value: DeviceLogBackupStatus.CLOSE, text: '已存入' },
+  { value: DeviceLogBackupStatus.OPEN, text: "未存入" },
+  { value: DeviceLogBackupStatus.CLOSE, text: "已存入" },
 ];
 export const toDeviceLogStatusText = (status: DeviceLogBackupStatus) =>
   deviceLogStatusUiList.find((item) => item.value === status)?.text;

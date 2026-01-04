@@ -9,4 +9,3 @@ export type { FilePreviewProps, FilePreviewModalProps } from "./types/preview";
 
 // 通用文件信息类型
 export type { FileInfo, ExtendedFileInfo } from "./types/file-info";
-

@@ -84,10 +84,7 @@ export default async function RootLayout(props: {
       </head>
       <body className="flex min-h-screen flex-col bg-white">
         <WindowSizeProvider>
-          <I18nProvider
-            initialLocale={locale}
-            initialMessages={messages}
-          >
+          <I18nProvider initialLocale={locale} initialMessages={messages}>
             <SubscribeStoreProvider>
               <ShopDialogProvider>
                 {children}

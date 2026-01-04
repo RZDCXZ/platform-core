@@ -1,6 +1,6 @@
-import type { SMSSignature as BaseSMSSignature } from '@haivivi/push-sdk-ts-fetch';
+import type { SMSSignature as BaseSMSSignature } from "@haivivi/push-sdk-ts-fetch";
 
-import type { SMSSignature } from './types';
+import type { SMSSignature } from "./types";
 
 export function toSMSSignature(smsSignature: BaseSMSSignature): SMSSignature {
   return {

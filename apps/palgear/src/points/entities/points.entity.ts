@@ -29,4 +29,3 @@ export class PointsResult {
   @Type(() => PointRecord)
   list: PointRecord[];
 }
-

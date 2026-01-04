@@ -98,20 +98,22 @@ export function ControlledCombobox({
   const [tagWidths, setTagWidths] = useState<number[]>([]);
   const tagRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const plusNRef = useRef<HTMLSpanElement>(null);
-  const [hoveredParent, setHoveredParent] =
-    useState<string | number | null>(null);
+  const [hoveredParent, setHoveredParent] = useState<string | number | null>(
+    null,
+  );
 
   // 扁平化树形结构为普通选项列表，并为子选项生成完整的标签
   const flattenTreeOptions = useMemo(() => {
-    const flatten = (items: ControlledComboboxOption[]):
-      ControlledComboboxOption[] => {
+    const flatten = (
+      items: ControlledComboboxOption[],
+    ): ControlledComboboxOption[] => {
       const result: ControlledComboboxOption[] = [];
       for (const item of items) {
         // 添加父级选项
         result.push(item);
         if (item.children) {
           // 为每个子选项生成完整的标签（父级/子级）
-          const childOptions = item.children.map(child => ({
+          const childOptions = item.children.map((child) => ({
             ...child,
             label: `${item.label}/${child.label}`,
           }));
@@ -176,11 +178,12 @@ export function ControlledCombobox({
   useEffect(() => {
     if (open && treeMode && !searchValue && value) {
       const currentValue = value;
-      const selectedOption = flattenTreeOptions.find(opt =>
-        opt.value === currentValue);
+      const selectedOption = flattenTreeOptions.find(
+        (opt) => opt.value === currentValue,
+      );
       if (selectedOption?.label.includes("/")) {
         const parentLabel = selectedOption.label.split("/")[0];
-        const parentOption = options.find(opt => opt.label === parentLabel);
+        const parentOption = options.find((opt) => opt.label === parentLabel);
         if (parentOption) {
           setHoveredParent(parentOption.value);
         }
@@ -345,9 +348,9 @@ export function ControlledCombobox({
         const testHiddenCount = selectedOptions.length - testCount;
 
         // 计算当前测试组合的总宽度（包括标签间距）
-        const testTotalWidth = paddedTagWidths
-          .slice(0, testCount)
-          .reduce((sum, w) => sum + w, 0) + (testCount - 1) * tagSpacing;
+        const testTotalWidth =
+          paddedTagWidths.slice(0, testCount).reduce((sum, w) => sum + w, 0) +
+          (testCount - 1) * tagSpacing;
 
         // 如果有隐藏项，需要加上 +n 的宽度
         let testPlusNWidth = 0;
@@ -398,10 +401,7 @@ export function ControlledCombobox({
             );
           })}
           {/* 用于测量 +n 宽度的隐藏元素 */}
-          <span
-            ref={plusNRef}
-            className="text-muted-foreground"
-          >
+          <span ref={plusNRef} className="text-muted-foreground">
             +0
           </span>
         </span>
@@ -432,7 +432,9 @@ export function ControlledCombobox({
           );
         })}
         {hiddenCount > 0 && (
-          <span className="text-muted-foreground flex-shrink-0">+{hiddenCount}</span>
+          <span className="text-muted-foreground flex-shrink-0">
+            +{hiddenCount}
+          </span>
         )}
       </div>
     );
@@ -468,8 +470,8 @@ export function ControlledCombobox({
             ref={containerRef}
           >
             {multiple &&
-              Array.isArray(selectedOptions) &&
-              selectedOptions.length > 0 ? (
+            Array.isArray(selectedOptions) &&
+            selectedOptions.length > 0 ? (
               renderTags()
             ) : (
               <span
@@ -484,8 +486,9 @@ export function ControlledCombobox({
                       (selectedOptions as ControlledComboboxOption).value,
                     )
                   ) : (
-                    getLabelByValueWithTree((selectedOptions as
-                      ControlledComboboxOption).value)
+                    getLabelByValueWithTree(
+                      (selectedOptions as ControlledComboboxOption).value,
+                    )
                   )
                 ) : (
                   <span className="text-placeholder">{finalPlaceholder}</span>
@@ -549,64 +552,70 @@ export function ControlledCombobox({
 
             {/* 树形模式选项 */}
             {treeMode && !searchValue ? (
-              <div className="flex max-h-[200px]" onMouseLeave={() => {
-                if (!value) {
-                  setHoveredParent(null);
-                }
-              }}>
+              <div
+                className="flex max-h-[200px]"
+                onMouseLeave={() => {
+                  if (!value) {
+                    setHoveredParent(null);
+                  }
+                }}
+              >
                 <div className="flex-1">
                   <CommandGroup>
-                    {options
-                      .map((option) => {
-                        const hasChildren = option.children &&
-                          option.children.length > 0;
-                        const isSelected = multiple
-                          ? Array.isArray(value) && value.includes(option.value)
-                          : value === option.value;
-                        const isHovered = hoveredParent === option.value;
+                    {options.map((option) => {
+                      const hasChildren =
+                        option.children && option.children.length > 0;
+                      const isSelected = multiple
+                        ? Array.isArray(value) && value.includes(option.value)
+                        : value === option.value;
+                      const isHovered = hoveredParent === option.value;
 
-                        return (
-                          <CommandItem
-                            key={option.value}
-                            value={`parent-${option.label}:${option.value}`}
-                            disabled={option.disabled}
-                            onSelect={() => {
-                              if (!hasChildren) {
-                                void handleSelect(option.value);
-                              }
-                            }}
-                            onMouseEnter={() => setHoveredParent(option.value)}
-                            className={cn(
-                              "cursor-pointer",
-                              option.disabled && "cursor-not-allowed opacity-50",
-                              !hasChildren && "hover:bg-accent",
-                              isHovered && "bg-accent"
-                            )}
-                          >
-                            <div className="flex flex-1 items-center justify-between">
-                              <span className="flex-1 truncate text-left">
-                                {option.label}
-                              </span>
-                              <div className="flex items-center gap-1">
-                                {hasChildren && <ChevronRight className="h-4 w-4 opacity-50" />}
-                                {!hasChildren && isSelected ? <Check className="h-4 w-4" /> : null}
-                              </div>
+                      return (
+                        <CommandItem
+                          key={option.value}
+                          value={`parent-${option.label}:${option.value}`}
+                          disabled={option.disabled}
+                          onSelect={() => {
+                            if (!hasChildren) {
+                              void handleSelect(option.value);
+                            }
+                          }}
+                          onMouseEnter={() => setHoveredParent(option.value)}
+                          className={cn(
+                            "cursor-pointer",
+                            option.disabled && "cursor-not-allowed opacity-50",
+                            !hasChildren && "hover:bg-accent",
+                            isHovered && "bg-accent",
+                          )}
+                        >
+                          <div className="flex flex-1 items-center justify-between">
+                            <span className="flex-1 truncate text-left">
+                              {option.label}
+                            </span>
+                            <div className="flex items-center gap-1">
+                              {hasChildren && (
+                                <ChevronRight className="h-4 w-4 opacity-50" />
+                              )}
+                              {!hasChildren && isSelected ? (
+                                <Check className="h-4 w-4" />
+                              ) : null}
                             </div>
-                          </CommandItem>
-                        );
-                      })}
+                          </div>
+                        </CommandItem>
+                      );
+                    })}
                   </CommandGroup>
                 </div>
                 {hoveredParent && (
-                  <div className="border-l border-border flex-1 flex flex-col">
+                  <div className="border-border flex flex-1 flex-col border-l">
                     <div className="flex-1 overflow-y-auto">
                       <CommandGroup>
                         {options
-                          .find(opt => opt.value === hoveredParent)
+                          .find((opt) => opt.value === hoveredParent)
                           ?.children?.map((child) => {
                             const isSelected = multiple
                               ? Array.isArray(value) &&
-                              value.includes(child.value)
+                                value.includes(child.value)
                               : value === child.value;
 
                             return (
@@ -618,15 +627,18 @@ export function ControlledCombobox({
                                   void handleSelect(child.value);
                                 }}
                                 className={cn(
-                                  "cursor-pointer hover:bg-accent",
-                                  child.disabled && "cursor-not-allowed opacity-50"
+                                  "hover:bg-accent cursor-pointer",
+                                  child.disabled &&
+                                    "cursor-not-allowed opacity-50",
                                 )}
                               >
                                 <div className="flex flex-1 items-center justify-between">
                                   <span className="flex-1 truncate text-left">
                                     {child.label}
                                   </span>
-                                  {isSelected ? <Check className="ml-2 h-4 w-4" /> : null}
+                                  {isSelected ? (
+                                    <Check className="ml-2 h-4 w-4" />
+                                  ) : null}
                                 </div>
                               </CommandItem>
                             );
@@ -663,9 +675,11 @@ export function ControlledCombobox({
                         )}
                       >
                         {renderOption ? (
-                          <div className="flex flex-1 min-w-0 items-center justify-between">
+                          <div className="flex min-w-0 flex-1 items-center justify-between">
                             {renderOption(option)}
-                            {isSelected ? <Check className="ml-2 h-4 w-4" /> : null}
+                            {isSelected ? (
+                              <Check className="ml-2 h-4 w-4" />
+                            ) : null}
                           </div>
                         ) : (
                           <>

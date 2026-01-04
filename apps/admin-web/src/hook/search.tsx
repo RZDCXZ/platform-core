@@ -1,12 +1,12 @@
-import dayjs from 'dayjs';
-import { useSearchParams } from 'react-router-dom';
+import dayjs from "dayjs";
+import { useSearchParams } from "react-router-dom";
 
 function isNumber(val) {
   return !isNaN(parseFloat(val)) && isFinite(val);
 }
 
 function isBoolean(val) {
-  return val === 'false' || val === 'true';
+  return val === "false" || val === "true";
 }
 
 function isDayjs(val) {
@@ -22,7 +22,7 @@ function parseNumber(val) {
 }
 
 function parseBoolean(val) {
-  return val === 'true';
+  return val === "true";
 }
 
 function parseTimestamp(val: string) {
@@ -78,13 +78,13 @@ const shit = function (from = {}) {
 
     to[k] = v;
 
-    if (v && typeof v === 'object') to[k] = shit(v);
+    if (v && typeof v === "object") to[k] = shit(v);
 
     if (
-      (to[k] && typeof to[k] === 'object' && !Object.keys(to[k]).length) ||
+      (to[k] && typeof to[k] === "object" && !Object.keys(to[k]).length) ||
       to[k] === null ||
       to[k] === undefined ||
-      to[k]['length'] === 0
+      to[k]["length"] === 0
     ) {
       if (Array.isArray(from)) to[k] = from.slice(k as any, (k as any) + 1);
       else delete to[k];

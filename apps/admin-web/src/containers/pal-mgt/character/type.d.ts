@@ -1,4 +1,4 @@
-import { Character } from '@haivivi/pal-sdk-ts';
+import { Character } from "@haivivi/pal-sdk-ts";
 
 export interface OutletContextData {
   character: Character;

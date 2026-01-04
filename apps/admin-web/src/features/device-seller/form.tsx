@@ -2,16 +2,14 @@
  * Api Error
  */
 
-import { Select, SelectProps } from 'antd';
+import { Select, SelectProps } from "antd";
 
-import { useDeviceSellerList } from './crud';
+import { useDeviceSellerList } from "./crud";
 
 /**
  * 许可证类型常量
  */
-export const LICENSE_TYPE_OPTIONS = [
-  { label: 'MIIT', value: 'MIIT' }
-];
+export const LICENSE_TYPE_OPTIONS = [{ label: "MIIT", value: "MIIT" }];
 
 /**
  * 将许可证类型转换为显示文本
@@ -19,15 +17,17 @@ export const LICENSE_TYPE_OPTIONS = [
  * @returns 格式化后的显示文本
  */
 export function toLicenseTypeText(licenseType: string | string[] | undefined): string {
-  if (!licenseType) return '--';
+  if (!licenseType) return "--";
 
   if (Array.isArray(licenseType)) {
     return licenseType.length
-      ? licenseType.map(type => LICENSE_TYPE_OPTIONS.find(option => option.value === type)?.label || type).join(', ')
-      : '--';
+      ? licenseType
+          .map((type) => LICENSE_TYPE_OPTIONS.find((option) => option.value === type)?.label || type)
+          .join(", ")
+      : "--";
   }
 
-  return LICENSE_TYPE_OPTIONS.find(option => option.value === licenseType)?.label || licenseType;
+  return LICENSE_TYPE_OPTIONS.find((option) => option.value === licenseType)?.label || licenseType;
 }
 
 /**
@@ -37,11 +37,7 @@ export function toLicenseTypeText(licenseType: string | string[] | undefined): s
  */
 export function LicenseTypeSelect(props: SelectProps) {
   return (
-    <Select
-      placeholder="请选择许可证类型"
-      allowClear
-      {...props}
-    >
+    <Select placeholder="请选择许可证类型" allowClear {...props}>
       {LICENSE_TYPE_OPTIONS.map((option) => (
         <Select.Option key={option.value} value={option.value}>
           {option.label}
@@ -53,7 +49,7 @@ export function LicenseTypeSelect(props: SelectProps) {
 
 export const deviceSellerApiErrorMap: { [key: string]: { [key: string]: string } } = {
   DUPLICATE: {
-    sellerNo: '销售渠道编号已存在',
+    sellerNo: "销售渠道编号已存在",
   },
 };
 

@@ -52,9 +52,7 @@ export const toStatsQuery = (
     filterMfrNos = isArray(mfrNo) ? mfrNo.map(Number) : [Number(mfrNo)];
   }
   const allMfrNos = allMfrs.map((item) => item.mfrNo);
-  const validMfrNos = allMfrNos.filter((no) =>
-    filterMfrNos.includes(no),
-  );
+  const validMfrNos = allMfrNos.filter((no) => filterMfrNos.includes(no));
 
   if (reseller) {
     filterResellerIds = isArray(reseller)

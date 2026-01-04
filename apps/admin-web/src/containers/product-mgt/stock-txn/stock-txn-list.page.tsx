@@ -1,18 +1,18 @@
-import { ListStockTxnRequest, StockTxn } from '@haivivi/pms-sdk-ts';
-import dayjs from 'dayjs';
-import { isArray } from 'lodash';
+import { ListStockTxnRequest, StockTxn } from "@haivivi/pms-sdk-ts";
+import dayjs from "dayjs";
+import { isArray } from "lodash";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { useStockTxnList } from 'src/features/stock-txn';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
-import { listExpanStockTxns } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { useStockTxnList } from "src/features/stock-txn";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
+import { listExpanStockTxns } from "src/services";
 
-import { getStockTxnColumns } from './stock-txn.column';
-import StockTxnExceptionsorDrawer from './stock-txn.exceptions.drawer';
-import { stockTxnSearchItems } from './stock-txn.search';
+import { getStockTxnColumns } from "./stock-txn.column";
+import StockTxnExceptionsorDrawer from "./stock-txn.exceptions.drawer";
+import { stockTxnSearchItems } from "./stock-txn.search";
 
 export type StockTxnSearchValues = {
   createAt?: any;
@@ -30,15 +30,15 @@ const defaultQuery: ListStockTxnRequest = {
 const toQuery = (values: StockTxnSearchValues): ListStockTxnRequest => {
   const { createAt, completeAt, ...rest } = values;
   if (createAt && isArray(createAt) && createAt[0] && createAt[1]) {
-    rest.createAt_gt = dayjs(createAt[0].toISOString()).startOf('minute').toISOString();
-    rest.createAt_lt = dayjs(createAt[1].toISOString()).endOf('minute').toISOString();
+    rest.createAt_gt = dayjs(createAt[0].toISOString()).startOf("minute").toISOString();
+    rest.createAt_lt = dayjs(createAt[1].toISOString()).endOf("minute").toISOString();
   } else if (createAt === null) {
     rest.createAt_gt = undefined;
     rest.createAt_lt = undefined;
   }
   if (completeAt && isArray(completeAt) && completeAt[0] && completeAt[1]) {
-    rest.completeAt_gt = dayjs(completeAt[0].toISOString()).startOf('minute').toISOString();
-    rest.completeAt_lt = dayjs(completeAt[1].toISOString()).endOf('minute').toISOString();
+    rest.completeAt_gt = dayjs(completeAt[0].toISOString()).startOf("minute").toISOString();
+    rest.completeAt_lt = dayjs(completeAt[1].toISOString()).endOf("minute").toISOString();
   } else if (completeAt === null) {
     rest.completeAt_gt = undefined;
     rest.completeAt_lt = undefined;
@@ -82,7 +82,7 @@ const StockTxnListPage: React.FC = () => {
 
   const stockTxnColumns = getStockTxnColumns({ onShowExceptions: (stockTxn) => dispatch.openDraw(stockTxn), search });
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -103,7 +103,7 @@ const StockTxnListPage: React.FC = () => {
         columns={stockTxnColumns}
         title="出入库记录"
         loading={listStockTxnState.loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={listStockTxnState.result}
         onChange={handleSearch}
         onExport={dispatch.openExport}
@@ -119,7 +119,7 @@ const StockTxnListPage: React.FC = () => {
           api={listExpanStockTxns}
           args={listStockTxnState.request}
           columns={stockTxnColumns}
-          filename={`BubblePal出入库记录-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePal出入库记录-${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal出入库记录列表导出"
           total={listStockTxnState.total}

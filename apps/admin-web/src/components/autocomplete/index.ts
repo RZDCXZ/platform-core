@@ -1,2 +1,2 @@
-export { default as Autocomplete } from './autocomplete';
-export type { AutocompleteProps } from './autocomplete';
+export { default as Autocomplete } from "./autocomplete";
+export type { AutocompleteProps } from "./autocomplete";

@@ -1,8 +1,8 @@
-import { Dispatch } from 'react';
+import { Dispatch } from "react";
 
-import { kindOf } from 'src/lib/lang/ts-helpers';
+import { kindOf } from "src/lib/lang/ts-helpers";
 
-import { PayloadAction, PayloadActionCreator } from './action';
+import { PayloadAction, PayloadActionCreator } from "./action";
 
 /**
  * Object whose values are action creator functions.
@@ -30,7 +30,7 @@ export default function bindActionCreators<M extends ActionCreatorsMapObject>(
   actionCreators: M,
   dispatch: Dispatch<PayloadAction>
 ): ActionCreatorsMapObject {
-  if (typeof actionCreators !== 'object' || actionCreators === null) {
+  if (typeof actionCreators !== "object" || actionCreators === null) {
     throw new Error(
       `bindActionCreators expected an object or a function, but instead received: '${kindOf(actionCreators)}'. ` +
         `Did you write "import ActionCreators from" instead of "import * as ActionCreators from"?`
@@ -40,7 +40,7 @@ export default function bindActionCreators<M extends ActionCreatorsMapObject>(
   const boundActionCreators: ActionCreatorsMapObject = {};
   for (const key in actionCreators) {
     const actionCreator = actionCreators[key];
-    if (typeof actionCreator === 'function') {
+    if (typeof actionCreator === "function") {
       boundActionCreators[key] = bindActionCreator(actionCreator, dispatch);
     }
   }

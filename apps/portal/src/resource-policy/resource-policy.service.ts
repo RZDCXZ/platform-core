@@ -61,7 +61,9 @@ const buildKeyValueQuery = (
   itemArray.forEach((v) => {
     const [key, value] = v.split(":");
     if (key && value) {
-      orConditions.push({ $and: [{ [keyField]: key }, { [valueField]: value }] });
+      orConditions.push({
+        $and: [{ [keyField]: key }, { [valueField]: value }],
+      });
     } else if (value && !key) {
       orConditions.push({ [valueField]: value });
     } else if (!value && key) {
@@ -87,7 +89,11 @@ const changeListQueryDto = (query: ListResourcePolicyQuery) => {
   } = buildMongooseQuery(restQuery);
   const filtersCondition = buildJsonQuery(filters, "filters");
   const scopesCondition = buildKeyValueQuery("scopeLevel", "scope", scopes);
-  const resourcesCondition = buildKeyValueQuery("resourceType", "resource", resources);
+  const resourcesCondition = buildKeyValueQuery(
+    "resourceType",
+    "resource",
+    resources,
+  );
   const mongoQueryCondition = buildJsonQuery(mongoQuery);
   const conditions: any[] = [];
 
@@ -342,7 +348,10 @@ export class ResourcePolicyService {
     // 并发获取所有资源数据
     const resourceDataPromises = Array.from(resourceIdsByType.entries()).map(
       ([resourceType, ids]) =>
-        this.batchGetResources(resourceType, ids).then(data => ({ resourceType, data }))
+        this.batchGetResources(resourceType, ids).then((data) => ({
+          resourceType,
+          data,
+        })),
     );
 
     const resourceDataResults = await Promise.all(resourceDataPromises);
@@ -357,7 +366,12 @@ export class ResourcePolicyService {
     return result.map<ResourcePolicyListResult>((policy) => {
       const res: ResourcePolicyListResult = policy.toObject();
       const resourceData = resourceDataMap.get(policy.resourceType) || [];
-      this.setResourceData(res, policy.resourceType, policy.resource, resourceData);
+      this.setResourceData(
+        res,
+        policy.resourceType,
+        policy.resource,
+        resourceData,
+      );
       return res;
     });
   }

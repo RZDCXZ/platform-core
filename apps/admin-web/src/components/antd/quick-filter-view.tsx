@@ -1,7 +1,7 @@
-import { CloseOutlined } from '@ant-design/icons';
-import { Button, Card, Flex, Popconfirm } from 'antd';
-import { concat } from 'lodash';
-import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from 'react';
+import { CloseOutlined } from "@ant-design/icons";
+import { Button, Card, Flex, Popconfirm } from "antd";
+import { concat } from "lodash";
+import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from "react";
 
 export interface FilterView {
   name: string;
@@ -91,12 +91,12 @@ export const QuickFilterView = forwardRef<QuickFilterViewRef, QuickFilterViewPro
               justify="space-between"
               align="center"
               style={{
-                height: '32px',
-                padding: '6px 16px',
-                backgroundColor: currentViewIndex === index ? '#E3F5FF' : '#EBEBEB',
-                borderRadius: '16px',
-                fontSize: '14px',
-                cursor: 'pointer',
+                height: "32px",
+                padding: "6px 16px",
+                backgroundColor: currentViewIndex === index ? "#E3F5FF" : "#EBEBEB",
+                borderRadius: "16px",
+                fontSize: "14px",
+                cursor: "pointer",
               }}
             >
               <div
@@ -123,4 +123,4 @@ export const QuickFilterView = forwardRef<QuickFilterViewRef, QuickFilterViewPro
     );
   }
 );
-QuickFilterView.displayName = 'QuickFilterView';
+QuickFilterView.displayName = "QuickFilterView";

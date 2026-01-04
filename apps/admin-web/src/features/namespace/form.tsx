@@ -1,12 +1,12 @@
-import { Cascader, Select, SelectProps } from 'antd';
-import { isArray } from 'lodash';
+import { Cascader, Select, SelectProps } from "antd";
+import { isArray } from "lodash";
 
-import { useApi } from 'src/lib/react-api';
-import { auth } from 'src/services';
+import { useApi } from "src/lib/react-api";
+import { auth } from "src/services";
 
-import { cascadeList, fromCascaderValue, NamespaceSelectProps, toCascaderValue, useNamespaceList } from './crud';
+import { cascadeList, fromCascaderValue, NamespaceSelectProps, toCascaderValue, useNamespaceList } from "./crud";
 
-import { useScopesList } from '../scope';
+import { useScopesList } from "../scope";
 
 export function NamespaceSelect(props: SelectProps) {
   const [state, listNamespaces] = useApi(auth.listNamespaces);
@@ -30,7 +30,7 @@ export function NamespaceCascaderSelect(props: NamespaceSelectProps) {
   const [{ result: scopes = [] }] = useScopesList({ _limit: 1000 });
   const ns = [
     ...namespaces,
-    ...scopes?.filter((scope) => scope.ns === (isArray(parentScope) ? parentScope[0] : parentScope)) || [],
+    ...(scopes?.filter((scope) => scope.ns === (isArray(parentScope) ? parentScope[0] : parentScope)) || []),
   ];
   const treeData = cascadeList(ns);
 
@@ -45,7 +45,7 @@ export function NamespaceCascaderSelect(props: NamespaceSelectProps) {
       onChange={(value) => props.onChange?.(fromCascaderValue(value, props.multiple))}
       value={toCascaderValue(props.value, props.multiple)}
       defaultValue={toCascaderValue(props.defaultValue, props.multiple)}
-      fieldNames={{ label: 'title', value: 'value', children: 'children' }}
+      fieldNames={{ label: "title", value: "value", children: "children" }}
     />
   );
 }

@@ -1,11 +1,11 @@
-import { EditOutlined } from '@ant-design/icons';
-import { Button, message, Table } from 'antd';
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { EditOutlined } from "@ant-design/icons";
+import { Button, message, Table } from "antd";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-import { PermissionControl } from 'src/components/permission-control';
-import { getPortalAppList, PortalApp } from 'src/features/portal-website-config';
-import { routePermissions } from 'src/features/role';
+import { PermissionControl } from "src/components/permission-control";
+import { getPortalAppList, PortalApp } from "src/features/portal-website-config";
+import { routePermissions } from "src/features/role";
 
 const PortalAppsPage = () => {
   const navigate = useNavigate();
@@ -23,8 +23,8 @@ const PortalAppsPage = () => {
         setApps(data);
       }
     } catch (error) {
-      console.error('获取Portal应用列表失败:', error);
-      message.error('获取Portal应用列表失败');
+      console.error("获取Portal应用列表失败:", error);
+      message.error("获取Portal应用列表失败");
     } finally {
       setLoading(false);
     }
@@ -32,43 +32,43 @@ const PortalAppsPage = () => {
 
   const columns = [
     {
-      title: 'APP 图标',
-      dataIndex: 'icon',
-      key: 'icon',
+      title: "APP 图标",
+      dataIndex: "icon",
+      key: "icon",
       render: (icon: string) => (
-        <img src={icon} alt="app icon" style={{ width: 80, height: 80, objectFit: 'contain' }} />
+        <img src={icon} alt="app icon" style={{ width: 80, height: 80, objectFit: "contain" }} />
       ),
     },
     {
-      title: 'APP 名称',
-      dataIndex: 'name',
-      key: 'name',
+      title: "APP 名称",
+      dataIndex: "name",
+      key: "name",
     },
     {
-      title: 'APP ID',
-      dataIndex: 'appId',
-      key: 'appId',
+      title: "APP ID",
+      dataIndex: "appId",
+      key: "appId",
     },
     {
-      title: '备注',
-      dataIndex: 'notes',
-      key: 'notes',
+      title: "备注",
+      dataIndex: "notes",
+      key: "notes",
     },
     {
-      title: 'APP Run Params',
-      dataIndex: 'runParams',
-      key: 'runParams',
+      title: "APP Run Params",
+      dataIndex: "runParams",
+      key: "runParams",
     },
     {
-      title: 'APP Permission ID',
-      dataIndex: 'appPermId',
-      key: 'appPermId',
+      title: "APP Permission ID",
+      dataIndex: "appPermId",
+      key: "appPermId",
     },
     {
-      title: '是否上线',
-      dataIndex: 'showInList',
-      key: 'showInList',
-      render: (status: boolean) => (status ? '是' : '否'),
+      title: "是否上线",
+      dataIndex: "showInList",
+      key: "showInList",
+      render: (status: boolean) => (status ? "是" : "否"),
     },
   ];
 
@@ -76,16 +76,16 @@ const PortalAppsPage = () => {
     <div>
       <div
         style={{
-          display: 'flex',
-          alignItems: 'center',
+          display: "flex",
+          alignItems: "center",
           marginBottom: 16,
-          borderBottom: '1px solid #f0f0f0',
+          borderBottom: "1px solid #f0f0f0",
           paddingBottom: 8,
         }}
       >
-        <div style={{ fontSize: 16, fontWeight: '600' }}>APP 列表</div>
-        <PermissionControl requiredRoles={routePermissions['/portal/website-config/apps/edit']}>
-          <Button type="link" icon={<EditOutlined />} onClick={() => navigate('/portal/website-config/apps/edit')} />
+        <div style={{ fontSize: 16, fontWeight: "600" }}>APP 列表</div>
+        <PermissionControl requiredRoles={routePermissions["/portal/website-config/apps/edit"]}>
+          <Button type="link" icon={<EditOutlined />} onClick={() => navigate("/portal/website-config/apps/edit")} />
         </PermissionControl>
       </div>
       <Table loading={loading} columns={columns} dataSource={apps} rowKey="appId" size="small" pagination={false} />

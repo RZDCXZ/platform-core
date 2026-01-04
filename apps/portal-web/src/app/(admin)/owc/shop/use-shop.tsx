@@ -21,7 +21,7 @@ const useHook = ({ data, wwwEndpoint }: HookProp) => {
     useState(false);
   const [pendingLanguage, setPendingLanguage] = useState<string | null>(null);
 
-  const { hasPermission: canEdit} = usePermission({
+  const { hasPermission: canEdit } = usePermission({
     requiredPermissions: [permissions.owc.shop.edit],
   });
 

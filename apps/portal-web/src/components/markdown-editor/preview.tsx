@@ -74,12 +74,7 @@ export function MarkdownPreviewer({
   }
 
   return (
-    <article
-      className={cn(
-        "prose max-w-none",
-        className,
-      )}
-    >
+    <article className={cn("prose max-w-none", className)}>
       <MDXRemote {...mdxSource} />
     </article>
   );

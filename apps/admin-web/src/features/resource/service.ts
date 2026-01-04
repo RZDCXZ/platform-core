@@ -1,10 +1,10 @@
-import { Resource as BaseResource } from '@haivivi/portal-sdk-ts-fetch';
+import { Resource as BaseResource } from "@haivivi/portal-sdk-ts-fetch";
 
-import { portalClient } from 'src/lib/sdk';
-import { IResponsePaginated } from 'src/types/actions';
+import { portalClient } from "src/lib/sdk";
+import { IResponsePaginated } from "src/types/actions";
 
-import { toResource } from './dto';
-import { CreateResourceDto, ListResourceQuery, Resource, UpdateResourceDto } from './types';
+import { toResource } from "./dto";
+import { CreateResourceDto, ListResourceQuery, Resource, UpdateResourceDto } from "./types";
 
 /**
  * 列出资源管理
@@ -14,7 +14,7 @@ import { CreateResourceDto, ListResourceQuery, Resource, UpdateResourceDto } fro
 export async function listResource(query: ListResourceQuery = {}): Promise<IResponsePaginated<Resource>> {
   const { limit = 10, offset = 0, sort, ...filter } = query;
   const res = await portalClient.get<BaseResource[]>({
-    url: '/resources',
+    url: "/resources",
     query: {
       _limit: limit,
       _offset: offset,
@@ -22,7 +22,7 @@ export async function listResource(query: ListResourceQuery = {}): Promise<IResp
       ...filter,
     },
   });
-  const _total = res.response.headers.get('x-total-count');
+  const _total = res.response.headers.get("x-total-count");
   const data = res.data as BaseResource[];
   return {
     result: data.map(toResource),
@@ -42,7 +42,7 @@ export async function createResource(dto: CreateResourceDto): Promise<Resource> 
     });
     return toResource(res.data);
   } catch (error) {
-    console.error('Failed to create resource:', error);
+    console.error("Failed to create resource:", error);
     throw error;
   }
 }
@@ -61,7 +61,7 @@ export async function deleteResource(id: string): Promise<void> {
     });
     console.log(`Resource with ID ${id} deleted successfully.`);
   } catch (error) {
-    console.error('Failed to delete resource:', error);
+    console.error("Failed to delete resource:", error);
     throw error;
   }
 }
@@ -82,7 +82,7 @@ export async function updateResource(id: string, dto: UpdateResourceDto): Promis
     });
     return toResource(res.data);
   } catch (error) {
-    console.error('Failed to update resource:', error);
+    console.error("Failed to update resource:", error);
     throw error;
   }
 }
@@ -103,9 +103,9 @@ export async function getResource(id: string): Promise<Resource | undefined> {
 }
 export const apiErrorMap: { [key: string]: { [key: string]: string } } = {
   RESOURCE_LABEL_NOT_FOUND: {
-    labelIds: '标签不存在',
+    labelIds: "标签不存在",
   },
   DUPLICATE: {
-    key: '资源KEY 已存在',
+    key: "资源KEY 已存在",
   },
 };

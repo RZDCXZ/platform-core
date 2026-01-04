@@ -1,23 +1,23 @@
-import { Card, Menu, message, Spin } from 'antd';
-import React from 'react';
+import { Card, Menu, message, Spin } from "antd";
+import React from "react";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { ContentLanguage, useProductDetailContentList, WebsiteContentApiErrorMap } from 'src/features/website-content';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, passPalApiErrors, pms } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { ContentLanguage, useProductDetailContentList, WebsiteContentApiErrorMap } from "src/features/website-content";
+import { useApi } from "src/lib/react-api";
+import { ApiError, passPalApiErrors, pms } from "src/services";
 
-import { ProductContext } from './context';
-import { ProductHeroItem } from './product/hero-item';
-import { ContentContainer, PageContainer } from './style';
+import { ProductContext } from "./context";
+import { ProductHeroItem } from "./product/hero-item";
+import { ContentContainer, PageContainer } from "./style";
 
 enum ProductPageKey {
-  HERO = 'hero',
+  HERO = "hero",
 }
 
 const items = [
   {
     key: ProductPageKey.HERO,
-    label: '弹窗播放视频',
+    label: "弹窗播放视频",
   },
 ];
 
@@ -26,7 +26,7 @@ export function ProductPage() {
   const [selectedlang, setSelectedlang] = React.useState<ContentLanguage>(ContentLanguage.ZH);
 
   const onSuccess = () => {
-    message.success('保存成功');
+    message.success("保存成功");
     list(request);
   };
   const onFailure = (err: ApiError) => {
@@ -46,7 +46,7 @@ export function ProductPage() {
   return (
     <PageContainer>
       <Menu
-        style={{ width: 160, marginRight: 24, padding: '24px 0' }}
+        style={{ width: 160, marginRight: 24, padding: "24px 0" }}
         defaultSelectedKeys={[ProductPageKey.HERO]}
         mode="inline"
         items={items}

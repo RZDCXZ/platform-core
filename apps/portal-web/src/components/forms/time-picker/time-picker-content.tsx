@@ -51,7 +51,11 @@ function TimeColumn({
           {values.map((value) => (
             <div
               key={value}
-              ref={selectedValue === value && hasValue ? selectedItemRef : undefined}
+              ref={
+                selectedValue === value && hasValue
+                  ? selectedItemRef
+                  : undefined
+              }
               className={cn(
                 "flex h-8 cursor-pointer items-center justify-center rounded-md text-sm transition-colors",
                 selectedValue === value && hasValue

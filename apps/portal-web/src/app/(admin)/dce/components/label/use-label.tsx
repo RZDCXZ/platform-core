@@ -24,7 +24,7 @@ const useHook = ({ labels }: UseLabelProps) => {
     try {
       const response = await callActionWithIntercept(
         () => updateLabelAction(id, { [columnId]: value }),
-        { toast: toaster }
+        { toast: toaster },
       );
 
       if (!response) return;

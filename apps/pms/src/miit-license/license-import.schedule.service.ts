@@ -9,9 +9,7 @@ import {
 } from "@haivivi/portal-sdk-ts-fetch";
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
-import {
-  uploadPaths
-} from "@repo/shared-module/common/upload-paths.config";
+import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
 import { Model } from "mongoose";
 import * as xlsx from "xlsx";
 

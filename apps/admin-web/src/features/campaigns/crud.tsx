@@ -1,7 +1,7 @@
-import { ListCampaignRequest } from '@haivivi/pal-sdk-ts';
+import { ListCampaignRequest } from "@haivivi/pal-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { listCampaignsExtra, pal } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { listCampaignsExtra, pal } from "src/services";
 
 /**
  * 获取促销列表

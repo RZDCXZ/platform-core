@@ -1,8 +1,8 @@
-import { Button, Form, Input, message, Space } from 'antd';
-import { useNavigate } from 'react-router-dom';
-import { styled } from 'styled-components';
+import { Button, Form, Input, message, Space } from "antd";
+import { useNavigate } from "react-router-dom";
+import { styled } from "styled-components";
 
-import { pal, passPalApiErrors } from 'src/services';
+import { pal, passPalApiErrors } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -35,7 +35,7 @@ export default function RebuildAccessPolicyPage() {
         },
       })
       .then((res) => {
-        message.success('同步小塑像访问策略' + res.data.count + '条');
+        message.success("同步小塑像访问策略" + res.data.count + "条");
         nav(`/pal/access-policy`);
       })
       .catch((err) => {
@@ -61,7 +61,7 @@ export default function RebuildAccessPolicyPage() {
           labelCol={{ span: 6 }}
           wrapperCol={{ span: 18 }}
         >
-          <Form.Item label="用户 ID" name="uid" rules={[{ required: true, message: '请输入用户 ID' }]}>
+          <Form.Item label="用户 ID" name="uid" rules={[{ required: true, message: "请输入用户 ID" }]}>
             <Input placeholder="请输入" />
           </Form.Item>
 

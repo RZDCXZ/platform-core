@@ -52,7 +52,12 @@ const useHook = () => {
       });
       setData(result);
       const endTime = Date.now();
-      console.warn("数据请求完成:", dayjs().format("YYYY-MM-DD HH:mm:ss"), `耗时: ${endTime - startTime}ms`, result);
+      console.warn(
+        "数据请求完成:",
+        dayjs().format("YYYY-MM-DD HH:mm:ss"),
+        `耗时: ${endTime - startTime}ms`,
+        result,
+      );
     } catch (error) {
       const endTime = Date.now();
       console.error("加载数据失败:", error, `耗时: ${endTime - startTime}ms`);

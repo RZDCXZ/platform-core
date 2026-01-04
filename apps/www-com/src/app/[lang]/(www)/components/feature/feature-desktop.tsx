@@ -66,7 +66,7 @@ function EinCard() {
       }}
     >
       <div className="absolute inset-0 z-0 rounded-[20px] bg-[#C9E5FF]" />
-      <div className="absolute right-[10%] -top-[3%] aspect-square w-[30%] -translate-y-1/2">
+      <div className="absolute -top-[3%] right-[10%] aspect-square w-[30%] -translate-y-1/2">
         <Image
           alt="quote"
           className="size-full"
@@ -83,7 +83,7 @@ function EinCard() {
           hover={isHover}
         />
       </div>
-      <div className="aspect-[5/4] absolute -left-[22%] bottom-0 z-10 h-[90%] overflow-hidden">
+      <div className="absolute -left-[22%] bottom-0 z-10 aspect-[5/4] h-[90%] overflow-hidden">
         <div className="absolute left-0 top-0 h-[147%] w-full">
           <Image
             alt="Example Image"
@@ -119,7 +119,7 @@ function PeppaCard() {
           hover={isHover}
         />
       </div>
-      <div className="aspect-[5/4] absolute -right-[20%] bottom-0 z-10 h-[90%] overflow-hidden">
+      <div className="absolute -right-[20%] bottom-0 z-10 aspect-[5/4] h-[90%] overflow-hidden">
         <div className="absolute left-0 top-0 h-[154%] w-full -scale-x-100">
           <Image
             alt="monkey"

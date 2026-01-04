@@ -1,15 +1,15 @@
-import { CreatePlanDto, PlanChannel, PlanChannelItem } from '@haivivi/pal-sdk-ts';
-import { Button, Checkbox, Col, Flex, Form, Input, InputNumber, message, Radio, Row, Space, Spin } from 'antd';
+import { CreatePlanDto, PlanChannel, PlanChannelItem } from "@haivivi/pal-sdk-ts";
+import { Button, Checkbox, Col, Flex, Form, Input, InputNumber, message, Radio, Row, Space, Spin } from "antd";
 // import { InputStatus } from 'antd/es/_util/statusUtils';
-import { map } from 'lodash';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { map } from "lodash";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { planChannelUiList, planPeriodUiList, planTypeUiList, usePlan } from 'src/features/plan';
-import { useApi } from 'src/lib/react-api';
-import { pal } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { planChannelUiList, planPeriodUiList, planTypeUiList, usePlan } from "src/features/plan";
+import { useApi } from "src/lib/react-api";
+import { pal } from "src/services";
 
 type EditorValues = CreatePlanDto & {};
 
@@ -36,7 +36,7 @@ const PlanEditorPage: React.FC = () => {
   const localtion = useLocation();
   const navigate = useNavigate();
   const params = useParams();
-  const isEdit = !localtion.pathname.endsWith('new');
+  const isEdit = !localtion.pathname.endsWith("new");
   const [form] = Form.useForm();
 
   const [getState] = usePlan(params.id);
@@ -45,7 +45,7 @@ const PlanEditorPage: React.FC = () => {
     if (isEdit && params.id) {
       return `/pal/setting/plans/${params.id}`;
     } else {
-      return '/pal/setting/plans';
+      return "/pal/setting/plans";
     }
   }, [isEdit, params.id]);
 
@@ -57,8 +57,8 @@ const PlanEditorPage: React.FC = () => {
   const onFailure = (err: any) => {
     message.error(err.message);
   };
-  const [createState, createPlan] = useApi(pal.createPlan, { onSuccess: onSuccess('创建成功'), onFailure });
-  const [updateState, updatePlan] = useApi(pal.updatePlan, { onSuccess: onSuccess('编辑成功'), onFailure });
+  const [createState, createPlan] = useApi(pal.createPlan, { onSuccess: onSuccess("创建成功"), onFailure });
+  const [updateState, updatePlan] = useApi(pal.updatePlan, { onSuccess: onSuccess("编辑成功"), onFailure });
 
   const [channels, setChannels] = useState<PlanChannelItem[]>([]);
 
@@ -95,9 +95,9 @@ const PlanEditorPage: React.FC = () => {
         const { originalPrice, discountPrice, firsttimePrice, ...rest } = values;
         const data = {
           ...rest,
-          originalPrice: originalPrice ? originalPrice.toString() : '',
-          discountPrice: discountPrice ? discountPrice.toString() : '',
-          firsttimePrice: firsttimePrice ? firsttimePrice.toString() : '',
+          originalPrice: originalPrice ? originalPrice.toString() : "",
+          discountPrice: discountPrice ? discountPrice.toString() : "",
+          firsttimePrice: firsttimePrice ? firsttimePrice.toString() : "",
           channelItems: channels,
         };
         if (isEdit) {
@@ -113,7 +113,7 @@ const PlanEditorPage: React.FC = () => {
 
   const isChannelChecked = useCallback(
     (channel: PlanChannel) => {
-      return map(channels, 'channel').includes(channel);
+      return map(channels, "channel").includes(channel);
     },
     [channels]
   );
@@ -121,7 +121,7 @@ const PlanEditorPage: React.FC = () => {
   const addChannel = useCallback(
     (channel: PlanChannel) => {
       if (!isChannelChecked(channel)) {
-        setChannels([...channels, { channel, config: '' }]);
+        setChannels([...channels, { channel, config: "" }]);
       }
     },
     [channels]
@@ -157,7 +157,7 @@ const PlanEditorPage: React.FC = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑套餐' : '创建套餐'}</div>
+        <div className="title">{isEdit ? "编辑套餐" : "创建套餐"}</div>
       </Header>
 
       <div style={{ marginTop: 12 }} />
@@ -174,11 +174,11 @@ const PlanEditorPage: React.FC = () => {
           form={form}
           disabled={loading}
         >
-          <Form.Item label="套餐名" name="name" rules={[{ required: true, message: '请填写套餐名' }]}>
+          <Form.Item label="套餐名" name="name" rules={[{ required: true, message: "请填写套餐名" }]}>
             <Input placeholder="请填写套餐名" />
           </Form.Item>
 
-          <Form.Item label="套餐类型" name="type" rules={[{ required: true, message: '请选择套餐类型' }]}>
+          <Form.Item label="套餐类型" name="type" rules={[{ required: true, message: "请选择套餐类型" }]}>
             <Radio.Group>
               {planTypeUiList.map((item) => (
                 <Radio key={item.value} value={item.value}>
@@ -188,7 +188,7 @@ const PlanEditorPage: React.FC = () => {
             </Radio.Group>
           </Form.Item>
 
-          <Form.Item label="时长" name="period" rules={[{ required: true, message: '请选择时长' }]}>
+          <Form.Item label="时长" name="period" rules={[{ required: true, message: "请选择时长" }]}>
             <Radio.Group>
               {planPeriodUiList.map((item) => (
                 <Radio key={item.value} value={item.value}>
@@ -208,12 +208,12 @@ const PlanEditorPage: React.FC = () => {
                   if (checkChannelsIsValid()) {
                     return Promise.resolve();
                   }
-                  return Promise.reject(new Error('请选择支付渠道并补充信息'));
+                  return Promise.reject(new Error("请选择支付渠道并补充信息"));
                 },
               }),
             ]}
           >
-            <Space direction="vertical" size="middle" style={{ width: '100%', paddingTop: '5px' }}>
+            <Space direction="vertical" size="middle" style={{ width: "100%", paddingTop: "5px" }}>
               {planChannelUiList.map((channel, index) => (
                 <Row key={channel.value} align="middle">
                   <Col span={12}>
@@ -242,11 +242,11 @@ const PlanEditorPage: React.FC = () => {
           </Form.Item>
 
           <Form.Item label="原价" name="originalPrice">
-            <InputNumber placeholder="只用于界面展示" min={0} addonAfter="元" style={{ width: '100%' }} />
+            <InputNumber placeholder="只用于界面展示" min={0} addonAfter="元" style={{ width: "100%" }} />
           </Form.Item>
 
-          <Form.Item label="优惠价" name="discountPrice" rules={[{ required: true, message: '请填写优惠价' }]}>
-            <InputNumber placeholder="实际购买价格" min={0} addonAfter="元" style={{ width: '100%' }} />
+          <Form.Item label="优惠价" name="discountPrice" rules={[{ required: true, message: "请填写优惠价" }]}>
+            <InputNumber placeholder="实际购买价格" min={0} addonAfter="元" style={{ width: "100%" }} />
           </Form.Item>
 
           <Form.Item label="首购优惠">
@@ -260,15 +260,15 @@ const PlanEditorPage: React.FC = () => {
                 rules={[
                   ({ getFieldValue }) => ({
                     validator(_, value) {
-                      if (getFieldValue('enableFirsttimePrice') && !value) {
-                        return Promise.reject(new Error('请填写首购价'));
+                      if (getFieldValue("enableFirsttimePrice") && !value) {
+                        return Promise.reject(new Error("请填写首购价"));
                       }
                       return Promise.resolve();
                     },
                   }),
                 ]}
               >
-                <InputNumber placeholder="请填写首购价" min={0} addonAfter="元" style={{ width: '100%' }} />
+                <InputNumber placeholder="请填写首购价" min={0} addonAfter="元" style={{ width: "100%" }} />
               </Form.Item>
             </Flex>
           </Form.Item>

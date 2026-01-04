@@ -18,5 +18,5 @@ export class UpdateVirtualDeviceDto extends IntersectionType(
       "privacySettings",
       "playbackSettings",
     ] as const),
-  )
+  ),
 ) {}

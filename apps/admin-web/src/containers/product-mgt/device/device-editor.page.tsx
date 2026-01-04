@@ -1,14 +1,14 @@
-import { UpdateDeviceDto } from '@haivivi/pms-sdk-ts';
-import { Button, Form, Input, InputNumber, message, Space, Spin } from 'antd';
-import { useNavigate, useParams } from 'react-router-dom';
-import styled from 'styled-components';
+import { UpdateDeviceDto } from "@haivivi/pms-sdk-ts";
+import { Button, Form, Input, InputNumber, message, Space, Spin } from "antd";
+import { useNavigate, useParams } from "react-router-dom";
+import styled from "styled-components";
 
-import ErrorBoundary from 'src/components/error-boundary';
-import { DeviceMfrSelect } from 'src/features/device-mfr';
-import { DeviceSellerSelect } from 'src/features/device-seller';
-import { deviceApiErrorMap, useDevice } from 'src/features/pms-device';
-import { useApi } from 'src/lib/react-api';
-import { ApiError, passPalApiErrors, pms } from 'src/services';
+import ErrorBoundary from "src/components/error-boundary";
+import { DeviceMfrSelect } from "src/features/device-mfr";
+import { DeviceSellerSelect } from "src/features/device-seller";
+import { deviceApiErrorMap, useDevice } from "src/features/pms-device";
+import { useApi } from "src/lib/react-api";
+import { ApiError, passPalApiErrors, pms } from "src/services";
 
 const Header = styled.div`
   width: calc(100% + 48px);
@@ -36,7 +36,7 @@ const DeviceEditorPage = () => {
   const [{ result: device, fetched, error }] = useDevice(params.id);
 
   const onSuccess = () => {
-    message.success('编辑成功');
+    message.success("编辑成功");
 
     navigate(`/product-mgt/devices/devices-list/${params.id}/info`, { replace: true });
   };
@@ -83,20 +83,20 @@ const DeviceEditorPage = () => {
           onFinish={handleFinished}
           form={form}
         >
-          <Form.Item label="设备SN" name="sn" rules={[{ required: true, message: '请填写设备SN' }]}>
+          <Form.Item label="设备SN" name="sn" rules={[{ required: true, message: "请填写设备SN" }]}>
             <Input disabled placeholder="请填写设备SN" />
           </Form.Item>
-          <Form.Item label="SKU" name="sku" rules={[{ required: true, message: '请填写SKU' }]}>
+          <Form.Item label="SKU" name="sku" rules={[{ required: true, message: "请填写SKU" }]}>
             <Input placeholder="请填写SKU" />
           </Form.Item>
-          <Form.Item label="制造商" name="mfrId" rules={[{ required: true, message: '请选择制造商' }]}>
+          <Form.Item label="制造商" name="mfrId" rules={[{ required: true, message: "请选择制造商" }]}>
             <DeviceMfrSelect placeholder="请选择制造商" />
           </Form.Item>
           <Form.Item label="销售渠道" name="sellerId">
             <DeviceSellerSelect placeholder="请选择销售渠道" allowClear />
           </Form.Item>
           <Form.Item label="保修天数" name="guaranteeDays">
-            <InputNumber type="number" placeholder="请填写天数, 如: 1000" style={{ width: '100%' }} />
+            <InputNumber type="number" placeholder="请填写天数, 如: 1000" style={{ width: "100%" }} />
           </Form.Item>
           <Form.Item wrapperCol={{ offset: 5 }}>
             <Space>

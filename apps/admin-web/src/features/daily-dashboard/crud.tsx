@@ -8,10 +8,10 @@ import {
   GetDailyTimelineRequest,
   GetHourlyTimelineRequest,
   GetWeeklyTimelineRequest,
-} from '@haivivi/pal-sdk-ts';
+} from "@haivivi/pal-sdk-ts";
 
-import { useQuery } from 'src/lib/react-api';
-import { ListCharDailyRank, ListCharStats, pal } from 'src/services';
+import { useQuery } from "src/lib/react-api";
+import { ListCharDailyRank, ListCharStats, pal } from "src/services";
 
 export const useDailyRank = (req: AggregateCharDailyRankRequest = {}) => {
   const [state, listDailyRank] = useQuery(ListCharDailyRank, req);

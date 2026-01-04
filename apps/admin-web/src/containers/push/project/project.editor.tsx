@@ -1,12 +1,12 @@
 import { uploadPaths } from "@repo/shared-module/common/upload-paths.config";
-import { Button, Form, Input, message, Space, Spin } from 'antd';
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { styled } from 'styled-components';
+import { Button, Form, Input, message, Space, Spin } from "antd";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { styled } from "styled-components";
 
-import { CommonUploader } from 'src/components/uploader';
-import { apiErrorMap, createPushProject, getPushProject, PushProject, updateProject } from 'src/features/push/project';
-import { ApiError, passPushApiErrors } from 'src/services';
+import { CommonUploader } from "src/components/uploader";
+import { apiErrorMap, createPushProject, getPushProject, PushProject, updateProject } from "src/features/push/project";
+import { ApiError, passPushApiErrors } from "src/services";
 
 const PushProjectEditor: React.FC = () => {
   const navigate = useNavigate();
@@ -15,7 +15,7 @@ const PushProjectEditor: React.FC = () => {
   const [data, setData] = useState<PushProject>();
 
   const [loading, setLoading] = useState<boolean>(false);
-  const isEdit = !location.pathname.endsWith('new');
+  const isEdit = !location.pathname.endsWith("new");
 
   const getProjectsDetail = async () => {
     setLoading(true);
@@ -27,19 +27,19 @@ const PushProjectEditor: React.FC = () => {
     isEdit && getProjectsDetail();
   }, []);
   const onSuccess = () => {
-    message.success(isEdit ? '编辑成功' : '创建成功');
+    message.success(isEdit ? "编辑成功" : "创建成功");
 
     if (isEdit) {
       navigate(`/push/projects/${params.id}/info`, { replace: true });
     } else {
-      navigate('/push/projects', { replace: true });
+      navigate("/push/projects", { replace: true });
     }
   };
   const onFailure = (err: ApiError) => {
     const ne = passPushApiErrors(err, apiErrorMap);
     if (ne.keys) {
       ne.keys.forEach((key) =>
-        form.setFields([{ name: key.includes('.') ? key.split('.') : key, errors: [ne.message[key]] }])
+        form.setFields([{ name: key.includes(".") ? key.split(".") : key, errors: [ne.message[key]] }])
       );
     } else {
       message.error(ne.message as string);
@@ -58,7 +58,7 @@ const PushProjectEditor: React.FC = () => {
       }
     } else {
       try {
-        await createPushProject({ ...values, status: 'ENABLED' });
+        await createPushProject({ ...values, status: "ENABLED" });
         onSuccess();
       } catch (error) {
         onFailure(error as ApiError);
@@ -79,7 +79,7 @@ const PushProjectEditor: React.FC = () => {
   return (
     <>
       <Header>
-        <div className="title">{isEdit ? '编辑项目' : '创建项目'}</div>
+        <div className="title">{isEdit ? "编辑项目" : "创建项目"}</div>
       </Header>
       <Body>
         <Form
@@ -91,10 +91,10 @@ const PushProjectEditor: React.FC = () => {
           onFinish={handleFinished}
           initialValues={initialValue}
         >
-          <Form.Item label="项目名" name="name" rules={[{ required: true, message: '请输入项目名' }]}>
+          <Form.Item label="项目名" name="name" rules={[{ required: true, message: "请输入项目名" }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
-          <Form.Item label="项目 KEY" name="key" rules={[{ required: true, message: '请输入项目 KEY' }]}>
+          <Form.Item label="项目 KEY" name="key" rules={[{ required: true, message: "请输入项目 KEY" }]}>
             <Input placeholder="请输入" allowClear />
           </Form.Item>
           <Form.Item label="项目描述" name="description">
@@ -120,7 +120,7 @@ const PushProjectEditor: React.FC = () => {
                   if (isEdit) {
                     navigate(`/push/projects/${params.id}/info`, { replace: true });
                   } else {
-                    navigate('/push/projects', { replace: true });
+                    navigate("/push/projects", { replace: true });
                   }
                 }}
               >

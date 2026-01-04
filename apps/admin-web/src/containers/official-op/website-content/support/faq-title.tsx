@@ -1,14 +1,14 @@
-import { HolderOutlined } from '@ant-design/icons';
-import { DndContext, DragEndEvent } from '@dnd-kit/core';
-import { SyntheticListenerMap } from '@dnd-kit/core/dist/hooks/utilities';
-import { restrictToVerticalAxis } from '@dnd-kit/modifiers';
-import { arrayMove, SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
-import { FaqItem, FaqSection } from '@haivivi/pms-sdk-ts';
-import { Button, ConfigProvider, Table, TableColumnsType } from 'antd';
-import React, { useContext, useEffect, useMemo } from 'react';
+import { HolderOutlined } from "@ant-design/icons";
+import { DndContext, DragEndEvent } from "@dnd-kit/core";
+import { SyntheticListenerMap } from "@dnd-kit/core/dist/hooks/utilities";
+import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
+import { arrayMove, SortableContext, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import { FaqItem, FaqSection } from "@haivivi/pms-sdk-ts";
+import { Button, ConfigProvider, Table, TableColumnsType } from "antd";
+import React, { useContext, useEffect, useMemo } from "react";
 
-import { useSuppportContext } from '../support-page';
+import { useSuppportContext } from "../support-page";
 
 export interface FaqData extends FaqSection {
   key: string;
@@ -33,7 +33,7 @@ const DragHandle: React.FC = () => {
       type="text"
       size="small"
       icon={<HolderOutlined />}
-      style={{ cursor: 'move' }}
+      style={{ cursor: "move" }}
       ref={setActivatorNodeRef}
       {...listeners}
     />
@@ -41,18 +41,18 @@ const DragHandle: React.FC = () => {
 };
 
 const columns = (onSelect: (record: FaqData) => void): TableColumnsType<FaqData> => [
-  { key: 'sort', align: 'center', width: 40, render: () => <DragHandle /> },
+  { key: "sort", align: "center", width: 40, render: () => <DragHandle /> },
   {
-    dataIndex: 'title',
-    align: 'left',
+    dataIndex: "title",
+    align: "left",
     width: 1000,
     render: (value, record) => (
       <div
         style={{
-          cursor: 'pointer',
+          cursor: "pointer",
           paddingTop: 9,
           paddingBottom: 9,
-          overflow: 'hidden',
+          overflow: "hidden",
         }}
         onClick={() => {
           onSelect(record);
@@ -65,12 +65,12 @@ const columns = (onSelect: (record: FaqData) => void): TableColumnsType<FaqData>
 ];
 
 interface RowProps extends React.HTMLAttributes<HTMLTableRowElement> {
-  'data-row-key': string;
+  "data-row-key": string;
 }
 
 const Row: React.FC<RowProps> = (props) => {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({
-    id: props['data-row-key'],
+    id: props["data-row-key"],
   });
 
   const style: React.CSSProperties = {
@@ -78,7 +78,7 @@ const Row: React.FC<RowProps> = (props) => {
     transform: CSS.Translate.toString(transform),
     transition,
 
-    ...(isDragging ? { position: 'relative', zIndex: 100 } : {}),
+    ...(isDragging ? { position: "relative", zIndex: 100 } : {}),
   };
 
   const contextValue = useMemo<RowContextProps>(
@@ -97,7 +97,7 @@ const FaqTitle = () => {
   const { fetchState, currentLang, faqData, selectedKey, supportPageActions } = useSuppportContext();
 
   useEffect(() => {
-    supportPageActions.setSelectedKey('');
+    supportPageActions.setSelectedKey("");
   }, [currentLang]);
 
   const handleDragEnd = ({ active, over }: DragEndEvent) => {
@@ -117,8 +117,8 @@ const FaqTitle = () => {
           theme={{
             components: {
               Table: {
-                borderColor: 'transparent',
-                rowHoverBg: 'rgba(230, 247, 255, 1)',
+                borderColor: "transparent",
+                rowHoverBg: "rgba(230, 247, 255, 1)",
                 cellPaddingBlock: 0,
                 cellPaddingInline: 0,
                 selectionColumnWidth: 0,
@@ -136,7 +136,7 @@ const FaqTitle = () => {
             pagination={false}
             loading={fetchState.loading}
             rowSelection={{
-              type: 'radio',
+              type: "radio",
               renderCell: () => <></>,
               columnWidth: 0,
               fixed: false,

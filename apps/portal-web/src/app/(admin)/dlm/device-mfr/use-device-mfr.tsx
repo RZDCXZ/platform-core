@@ -4,7 +4,10 @@ import type { DeviceMfr } from "@/features/device-mfr";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 
-import { searchDeviceMfrSchema, type SearchDeviceMfrSchemaType } from "./schema";
+import {
+  searchDeviceMfrSchema,
+  type SearchDeviceMfrSchemaType,
+} from "./schema";
 
 interface HookProp {
   manufacturers: DeviceMfr[];
@@ -40,7 +43,5 @@ const useHook = ({
   };
 };
 
-const [useDeviceMfr, DeviceMfrProvider] =
-  createHookedContext(useHook);
+const [useDeviceMfr, DeviceMfrProvider] = createHookedContext(useHook);
 export { useDeviceMfr, DeviceMfrProvider };
-

@@ -8,7 +8,11 @@ import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
 import { Album, AlbumSchema, AlbumService } from "src/album";
-import { AudioTrack, AudioTrackSchema, AudioTrackService } from "src/audio-track";
+import {
+  AudioTrack,
+  AudioTrackSchema,
+  AudioTrackService,
+} from "src/audio-track";
 import {
   Character,
   CharacterSchema,
@@ -152,7 +156,10 @@ describe("AccessPolicyScheduleService", () => {
       Playlist.name,
       PlaylistSchema,
     );
-    audioTrackModel = mongoConnection.model<AudioTrack>(AudioTrack.name, AudioTrackSchema);
+    audioTrackModel = mongoConnection.model<AudioTrack>(
+      AudioTrack.name,
+      AudioTrackSchema,
+    );
     albumModule = mongoConnection.model<Album>(Album.name, AlbumSchema);
 
     const module: TestingModule = await Test.createTestingModule({

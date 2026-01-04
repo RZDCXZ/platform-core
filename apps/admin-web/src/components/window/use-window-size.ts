@@ -1,5 +1,5 @@
 // An highlighted block
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 interface WindowSize {
   width: number;
@@ -23,11 +23,11 @@ function useWindowSize(): WindowSize {
     // Set size at the first client-side load
     handler();
 
-    window.addEventListener('resize', handler);
+    window.addEventListener("resize", handler);
 
     // Remove event listener on cleanup
     return () => {
-      window.removeEventListener('resize', handler);
+      window.removeEventListener("resize", handler);
     };
   }, []);
 

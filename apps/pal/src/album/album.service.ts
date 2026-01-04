@@ -2,7 +2,11 @@ import { Inject, Injectable, forwardRef } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 
-import { AccessPolicyService, ResourceType, ScopeLevel } from "src/access-policy";
+import {
+  AccessPolicyService,
+  ResourceType,
+  ScopeLevel,
+} from "src/access-policy";
 import { AudioTrack } from "src/audio-track";
 import { dayjs } from "src/lib/dayjs";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
@@ -75,7 +79,10 @@ export class AlbumService {
     return `${ScopeLevel.ALBUM}:${albumId}`;
   }
 
-  async countTracks(albumId: string, query?: ListAlbumTrackQuery): Promise<number> {
+  async countTracks(
+    albumId: string,
+    query?: ListAlbumTrackQuery,
+  ): Promise<number> {
     const count = await this.accessPolicyService.count({
       scopes: [this.buildAlbumTrackScope(albumId)],
       resourceType: ResourceType.AUDIO_TRACK,

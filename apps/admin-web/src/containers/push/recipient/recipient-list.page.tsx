@@ -1,15 +1,15 @@
-import dayjs from 'dayjs';
-import { isArray } from 'lodash';
-import React, { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import dayjs from "dayjs";
+import { isArray } from "lodash";
+import React, { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ListRecipientQuery, listRecipients, Recipient } from 'src/features/push/recipient';
-import { useSearch } from 'src/hook/search';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ListRecipientQuery, listRecipients, Recipient } from "src/features/push/recipient";
+import { useSearch } from "src/hook/search";
 
-import { getRecipientsColumns, ListRequest, SearchValues } from './recipient.column';
-import { pushRecipientSearchItems } from './recipient.search';
+import { getRecipientsColumns, ListRequest, SearchValues } from "./recipient.column";
+import { pushRecipientSearchItems } from "./recipient.search";
 
 type SearchFormProps = {
   onSearch: (values: SearchValues) => void;
@@ -19,15 +19,15 @@ type SearchFormProps = {
 const defaultQuery: ListRequest = {
   limit: 10,
   offset: 0,
-  sort: '-createAt',
+  sort: "-createAt",
 };
 
 const toQuery = (props: SearchValues): ListRecipientQuery => {
   const { createdAt, updatedAt, isDeleted, ...rest } = props;
 
   if (createdAt && isArray(createdAt) && createdAt[0] && createdAt[1]) {
-    rest.createAt_gt = dayjs(props.createdAt[0].toISOString()).startOf('minute').toISOString();
-    rest.createAt_lte = dayjs(props.createdAt[1].toISOString()).endOf('minute').toISOString();
+    rest.createAt_gt = dayjs(props.createdAt[0].toISOString()).startOf("minute").toISOString();
+    rest.createAt_lte = dayjs(props.createdAt[1].toISOString()).endOf("minute").toISOString();
   } else if (props.createdAt === null) {
     rest.createAt_gte = undefined;
     rest.createAt_lte = undefined;
@@ -44,7 +44,7 @@ const toQuery = (props: SearchValues): ListRecipientQuery => {
 const RecipientListPage: React.FC = () => {
   const nav = useNavigate();
   const [search, setSearch] = useSearch<ListRequest>({
-    sort: '-createAt',
+    sort: "-createAt",
   });
   const [data, setData] = React.useState<Recipient[]>([]);
   const [total, setTotal] = React.useState<number>(0);
@@ -65,7 +65,7 @@ const RecipientListPage: React.FC = () => {
     getRecipients();
   }, [shouldFetch]);
 
-  const handleSearch: SearchFormProps['onSearch'] = (props) => {
+  const handleSearch: SearchFormProps["onSearch"] = (props) => {
     setSearch({ ...search, offset: 0, ...props });
     setShouldFetch(true);
   };
@@ -87,7 +87,7 @@ const RecipientListPage: React.FC = () => {
         columns={columns}
         onAddNew={handleOpenEditor}
         loading={loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={data}
         onChange={(props) => {
           const { _limit, _offset, _sort, ...rest } = props;
@@ -95,7 +95,7 @@ const RecipientListPage: React.FC = () => {
             ...rest,
             limit: _limit,
             offset: _offset,
-            sort: _sort as '-createAt' | 'createAt' | 'updateAt' | '-updateAt',
+            sort: _sort as "-createAt" | "createAt" | "updateAt" | "-updateAt",
           });
         }}
         onRefresh={getRecipients}

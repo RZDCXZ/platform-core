@@ -4,13 +4,13 @@ import {
   Namespace,
   PhoneQuickAuthTransporter,
   SmsTransporter,
-} from '@haivivi/auth-sdk-ts';
-import { CascaderProps } from 'antd';
-import { last } from 'lodash';
+} from "@haivivi/auth-sdk-ts";
+import { CascaderProps } from "antd";
+import { last } from "lodash";
 
-import { CORP_NS } from 'src/config';
-import { useQuery } from 'src/lib/react-api';
-import { auth } from 'src/services';
+import { CORP_NS } from "src/config";
+import { useQuery } from "src/lib/react-api";
+import { auth } from "src/services";
 
 export type NamespaceTreeNode = Namespace & {
   children?: Namespace[];
@@ -43,7 +43,7 @@ export function listToTree(nodes: Namespace[], parent?: string): any[] {
     }));
 }
 
-export function cascadeList(nodes: Namespace[], parent = '', depth = 0): any[] {
+export function cascadeList(nodes: Namespace[], parent = "", depth = 0): any[] {
   return nodes
     .filter((node) => (depth === 0 ? node?.isScope : node?.parent === parent))
     .map((node) => ({
@@ -92,7 +92,7 @@ export const useSubNamespaceList = () => {
 export function toCascaderValue(val: string | string[], multiple = false) {
   if (!val) return [];
   if (multiple) return (val as string[]).map((val) => toCascaderValue(val as string));
-  return (val as string).split('/');
+  return (val as string).split("/");
 }
 
 export function fromCascaderValue(val: string[] | string[][], multiple = false) {
@@ -101,28 +101,28 @@ export function fromCascaderValue(val: string[] | string[][], multiple = false) 
 }
 
 export const smsTransporterUiList = [
-  { value: SmsTransporter.ALIYUN, text: '阿里云' },
-  { value: SmsTransporter.VOLC, text: '火山云' },
+  { value: SmsTransporter.ALIYUN, text: "阿里云" },
+  { value: SmsTransporter.VOLC, text: "火山云" },
 ];
 
 export const toSmsTransporterText = (transporter: SmsTransporter) => {
   const item = smsTransporterUiList.find((item) => item.value === transporter);
-  return item?.text || '';
+  return item?.text || "";
 };
 
 export const emailTransporterUiList = [
-  { value: EmailTransporter.NODEMAILER, text: 'Nodemailer' },
-  { value: EmailTransporter.POSTMARK, text: 'Postmark' },
+  { value: EmailTransporter.NODEMAILER, text: "Nodemailer" },
+  { value: EmailTransporter.POSTMARK, text: "Postmark" },
 ];
 
 export const toEmailTransporterText = (transporter: EmailTransporter) => {
   const item = emailTransporterUiList.find((item) => item.value === transporter);
-  return item?.text || '';
+  return item?.text || "";
 };
 
-export const phoneQuickAuthUiList = [{ value: PhoneQuickAuthTransporter.JIGUANG, text: '极光认证' }];
+export const phoneQuickAuthUiList = [{ value: PhoneQuickAuthTransporter.JIGUANG, text: "极光认证" }];
 
 export const toPhoneAuthTransporterText = (transporter: PhoneQuickAuthTransporter) => {
   const item = phoneQuickAuthUiList.find((item) => item.value === transporter);
-  return item?.text || '';
+  return item?.text || "";
 };

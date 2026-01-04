@@ -75,7 +75,8 @@ export function useResponsiveCollapse<T = unknown>({
   const [isCollapsed, setIsCollapsed] = useState(true);
 
   // 使用 react-use 的 useMeasure 监听容器尺寸变化
-  const [containerRef, { width: containerWidth = 0 }] = useMeasure<HTMLElement>();
+  const [containerRef, { width: containerWidth = 0 }] =
+    useMeasure<HTMLElement>();
 
   // 计算布局配置（只依赖容器尺寸和配置，不依赖折叠状态）
   const layoutConfig = useMemo(() => {
@@ -89,7 +90,7 @@ export function useResponsiveCollapse<T = unknown>({
           itemWidth,
           gap,
           totalItems: items.length,
-        }
+        },
       };
     }
 
@@ -103,15 +104,21 @@ export function useResponsiveCollapse<T = unknown>({
           itemWidth,
           gap,
           totalItems: items.length,
-        }
+        },
       };
     }
 
     // 计算可用宽度
-    const availableWidth = Math.max(itemWidth, containerWidth - fixedButtonWidth);
+    const availableWidth = Math.max(
+      itemWidth,
+      containerWidth - fixedButtonWidth,
+    );
 
     // 计算每行能容纳的最大列数
-    const maxColumnsPerRow = Math.max(1, Math.floor((availableWidth + gap) / (itemWidth + gap)));
+    const maxColumnsPerRow = Math.max(
+      1,
+      Math.floor((availableWidth + gap) / (itemWidth + gap)),
+    );
 
     // 判断是否需要折叠
     const shouldShowCollapse = items.length > maxColumnsPerRow;
@@ -125,9 +132,16 @@ export function useResponsiveCollapse<T = unknown>({
         itemWidth,
         gap,
         totalItems: items.length,
-      }
+      },
     };
-  }, [items.length, itemWidth, fixedButtonWidth, gap, containerWidth, disabled]);
+  }, [
+    items.length,
+    itemWidth,
+    fixedButtonWidth,
+    gap,
+    containerWidth,
+    disabled,
+  ]);
 
   // 根据折叠状态计算项目分割（这个计算很轻量，每次重新计算也没问题）
   const { firstRowItems, remainingItems } = useMemo(() => {
@@ -143,7 +157,12 @@ export function useResponsiveCollapse<T = unknown>({
       firstRowItems: items.slice(0, firstRowCount),
       remainingItems: items.slice(firstRowCount),
     };
-  }, [items, layoutConfig.maxColumnsPerRow, layoutConfig.shouldShowCollapse, disabled]);
+  }, [
+    items,
+    layoutConfig.maxColumnsPerRow,
+    layoutConfig.shouldShowCollapse,
+    disabled,
+  ]);
 
   // 当不需要折叠时，自动展开
   useEffect(() => {

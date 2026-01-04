@@ -1,11 +1,11 @@
-import { Spin } from 'antd';
-import { useEffect, useState } from 'react';
-import { Outlet, UIMatch, useMatches, useParams } from 'react-router-dom';
+import { Spin } from "antd";
+import { useEffect, useState } from "react";
+import { Outlet, UIMatch, useMatches, useParams } from "react-router-dom";
 
-import DetailLayout, { OperatorProps } from 'src/components/detail-layout';
-import { getDeliveryRecord, PushDeliveryRecord } from 'src/features/push/delivery-record';
-import { ymdhms } from 'src/lib/lang/time';
-import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
+import DetailLayout, { OperatorProps } from "src/components/detail-layout";
+import { getDeliveryRecord, PushDeliveryRecord } from "src/features/push/delivery-record";
+import { ymdhms } from "src/lib/lang/time";
+import { Entry, getMenuItems, RouteHandle } from "src/lib/react-sitemap";
 
 type PushDeliveryRecordDetailLayoutProps = {
   entities: Entry[];
@@ -27,7 +27,7 @@ const DeliveryRecordDetailLayout: React.FC<PushDeliveryRecordDetailLayoutProps> 
   }, []);
   // 找到match的pathname中包含id的第一个match
   const findMatch = matches.find((match) => match.pathname.includes(id));
-  const menuItems = getMenuItems(entities, findMatch.pathname + '/');
+  const menuItems = getMenuItems(entities, findMatch.pathname + "/");
 
   // const isStatusValidForRecall = ['SENDING', 'PENDING', 'DELIVERED'].includes(data?.status ?? '');
   //撤回消息
@@ -63,7 +63,7 @@ const DeliveryRecordDetailLayout: React.FC<PushDeliveryRecordDetailLayoutProps> 
       <DetailLayout
         menuItems={menuItems}
         title={{
-          content: '投递记录 ' + data.id.toString(),
+          content: "投递记录 " + data.id.toString(),
         }}
         time={{
           createAt: data.createAt && ymdhms(data.createAt),

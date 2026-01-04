@@ -35,7 +35,7 @@ export function FaqEditor() {
     updateFaqItem,
     deleteFaqItem,
     setIsContentChanged,
-    canEdit
+    canEdit,
   } = useSupport();
 
   const [editNameDialogOpen, setEditNameDialogOpen] = useState(false);
@@ -86,13 +86,13 @@ export function FaqEditor() {
     <>
       <div className="flex h-full flex-col">
         <div className="border-border mb-3 flex items-center justify-between border-b-[0.5px] p-3">
-          <div className="flex items-center gap-3 min-w-0 flex-1">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
             <h2 className="font-medium">
               {currentSection.title || "基本信息"}
             </h2>
           </div>
-          { canEdit && (
-            <div className="flex items-center gap-3 flex-shrink-0">
+          {canEdit && (
+            <div className="flex flex-shrink-0 items-center gap-3">
               <Tooltip>
                 <TooltipTrigger asChild>
                   <PenLine
@@ -153,7 +153,7 @@ export function FaqEditor() {
                 <TooltipContent>添加FAQ</TooltipContent>
               </Tooltip>
             </div>
-          ) }
+          )}
         </div>
 
         <div className="-m-4 flex-1 overflow-auto px-2">

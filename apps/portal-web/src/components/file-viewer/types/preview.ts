@@ -13,7 +13,7 @@ export enum PreviewState {
   /** 加载成功 */
   SUCCESS = "success",
   /** 加载失败 */
-  ERROR = "error"
+  ERROR = "error",
 }
 
 /** 预览组件配置项 */

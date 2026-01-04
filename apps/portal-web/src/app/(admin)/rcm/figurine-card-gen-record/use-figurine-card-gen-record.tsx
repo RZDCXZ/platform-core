@@ -28,7 +28,6 @@ const useHook = ({
   sorting,
   total,
 }: HookProp) => {
-
   const [exportVisible, setExportVisible] = useState(false);
   const [exportData, setExportData] = useState<{
     id: string;
@@ -73,9 +72,6 @@ const useHook = ({
   };
 };
 
-const [
-  useFigurineCardGenRecord,
-  FigurineCardGenRecordProvider,
-] = createHookedContext(useHook);
+const [useFigurineCardGenRecord, FigurineCardGenRecordProvider] =
+  createHookedContext(useHook);
 export { FigurineCardGenRecordProvider, useFigurineCardGenRecord };
-

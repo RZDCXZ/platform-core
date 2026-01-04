@@ -1,41 +1,41 @@
-import { PalUser, Report, ReportStatus } from '@haivivi/pal-sdk-ts';
-import { Button, Flex, Popconfirm, Spin } from 'antd';
-import { Link } from 'react-router-dom';
+import { PalUser, Report, ReportStatus } from "@haivivi/pal-sdk-ts";
+import { Button, Flex, Popconfirm, Spin } from "antd";
+import { Link } from "react-router-dom";
 
-import { AdColumnsType } from 'src/components/antd/ad-table';
-import { DeviceSnProvider } from 'src/features/pms-device';
-import { reportStatusTextList, toReportStatusText, toReportStatusValue } from 'src/features/report';
-import { ymd } from 'src/lib/lang/time';
-import { ExpanReport } from 'src/services';
+import { AdColumnsType } from "src/components/antd/ad-table";
+import { DeviceSnProvider } from "src/features/pms-device";
+import { reportStatusTextList, toReportStatusText, toReportStatusValue } from "src/features/report";
+import { ymd } from "src/lib/lang/time";
+import { ExpanReport } from "src/services";
 
 export const getReportsColumns = ({ onView, search, onRelease }): AdColumnsType<ExpanReport> => {
   return [
     {
-      title: '报告 ID',
-      dataIndex: 'id',
+      title: "报告 ID",
+      dataIndex: "id",
     },
     {
-      title: '报告标题',
-      dataIndex: 'title',
+      title: "报告标题",
+      dataIndex: "title",
     },
     {
-      title: '报告副标题',
-      dataIndex: 'subtitle',
+      title: "报告副标题",
+      dataIndex: "subtitle",
     },
     {
-      title: '时间段',
-      dataIndex: 'startAt',
+      title: "时间段",
+      dataIndex: "startAt",
       render: (_value, record: Report) => `${ymd(record.startAt)} 至 ${ymd(record.endAt)}`,
       sorter: true,
-      defaultSortOrder: search._sort?.includes('startAt')
-        ? (search._sort as String) === 'startAt'
-          ? 'ascend'
-          : 'descend'
-        : 'descend',
+      defaultSortOrder: search._sort?.includes("startAt")
+        ? (search._sort as String) === "startAt"
+          ? "ascend"
+          : "descend"
+        : "descend",
     },
     {
-      title: '设备',
-      dataIndex: 'virtualDevice',
+      title: "设备",
+      dataIndex: "virtualDevice",
       render: (value) =>
         value && value.deviceSn ? (
           <DeviceSnProvider sn={value.deviceSn}>
@@ -54,20 +54,20 @@ export const getReportsColumns = ({ onView, search, onRelease }): AdColumnsType<
         ),
     },
     {
-      title: '用户',
-      dataIndex: 'user',
+      title: "用户",
+      dataIndex: "user",
       render: (user: PalUser) =>
         user?.nickname ? <Link to={`/pal/users/${user.id}/info`}>{user?.nickname}</Link> : <>--</>,
     },
     {
-      title: '状态',
-      dataIndex: 'status',
+      title: "状态",
+      dataIndex: "status",
       compute: toReportStatusText,
-      rules: [{ required: true, type: 'enum', enum: reportStatusTextList, message: '请填写正确的设备状态' }],
+      rules: [{ required: true, type: "enum", enum: reportStatusTextList, message: "请填写正确的设备状态" }],
       import: toReportStatusValue,
     },
     {
-      title: '操作',
+      title: "操作",
       render: (_: any, record: ExpanReport) => {
         return (
           <Flex gap="small" align="center" wrap="nowrap">

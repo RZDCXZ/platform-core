@@ -1,13 +1,13 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
+import { fakerZH_CN as faker } from "@faker-js/faker";
 
-import { listProviders } from 'src/features/push/provider';
-import { createSMSTemplate, CreateSMSTemplateDto } from 'src/features/push/sms-template';
+import { listProviders } from "src/features/push/provider";
+import { createSMSTemplate, CreateSMSTemplateDto } from "src/features/push/sms-template";
 
 export const cookSMSTemplates = async () => {
-  const { result: providers } = await listProviders({ limit: 1000, channelType: ['SMS', 'MKTSMS'] });
+  const { result: providers } = await listProviders({ limit: 1000, channelType: ["SMS", "MKTSMS"] });
   const createTemplate = async (provider) => {
     const dto: CreateSMSTemplateDto = {
-      type: faker.helpers.arrayElement(['NOTIFICATION', 'MARKETING']),
+      type: faker.helpers.arrayElement(["NOTIFICATION", "MARKETING"]),
       projectId: provider.project.id,
       providerId: provider.id,
       name: faker.commerce.productName(),

@@ -32,7 +32,8 @@ async function SnLogPage(props: {
     });
 
   return (
-    <ContentContainer className="overflow-hidden"
+    <ContentContainer
+      className="overflow-hidden"
       pageTitle={{
         breadCrumbItems: [
           {

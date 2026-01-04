@@ -29,7 +29,9 @@ export function CreateSupplierModal() {
         void refresh();
       } else if (response.errors) {
         Object.entries(response.errors).forEach(([key, value]) => {
-          setError(key as keyof CreateSupplierSchemaType, { message: String(value) });
+          setError(key as keyof CreateSupplierSchemaType, {
+            message: String(value),
+          });
         });
       } else {
         toast.error(response.message || "供应商创建失败");

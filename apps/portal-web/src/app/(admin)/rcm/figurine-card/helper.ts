@@ -2,7 +2,9 @@ import { ListFigurinesCardQuery } from "@/features/figurine-card";
 import { parsePaginationParams, parseTimeRange } from "@/helpers/search";
 import { SearchParamsType } from "@/types/search";
 
-export const toQuery = (searchParams: SearchParamsType): ListFigurinesCardQuery => {
+export const toQuery = (
+  searchParams: SearchParamsType,
+): ListFigurinesCardQuery => {
   const { limit, offset } = parsePaginationParams({
     ...searchParams,
     pageSize: searchParams.pageSize || "10",

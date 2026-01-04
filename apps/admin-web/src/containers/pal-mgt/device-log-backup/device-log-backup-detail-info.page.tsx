@@ -1,17 +1,17 @@
-import { DeviceLog, PalUser } from '@haivivi/pal-sdk-ts';
-import { Card, Descriptions, Flex } from 'antd';
-import { Link, useOutletContext } from 'react-router-dom';
-import styled from 'styled-components';
+import { DeviceLog, PalUser } from "@haivivi/pal-sdk-ts";
+import { Card, Descriptions, Flex } from "antd";
+import { Link, useOutletContext } from "react-router-dom";
+import styled from "styled-components";
 
-import { AudioPlayerModal } from 'src/components/audio-player-modal';
-import { toDeviceLogSourceText, toDeviceLogTopic } from 'src/features/device-log';
-import { useUser } from 'src/features/pal-user';
-import { getPhoneNumber } from 'src/features/phone/crud';
-import { safeJSONParse } from 'src/lib/lang/string';
-import { ymdhms } from 'src/lib/lang/time';
-import { useSlice } from 'src/lib/react-slice';
+import { AudioPlayerModal } from "src/components/audio-player-modal";
+import { toDeviceLogSourceText, toDeviceLogTopic } from "src/features/device-log";
+import { useUser } from "src/features/pal-user";
+import { getPhoneNumber } from "src/features/phone/crud";
+import { safeJSONParse } from "src/lib/lang/string";
+import { ymdhms } from "src/lib/lang/time";
+import { useSlice } from "src/lib/react-slice";
 
-import { OutletContextData } from './type';
+import { OutletContextData } from "./type";
 
 type State = {
   audioPlayerVisible: boolean;
@@ -53,7 +53,7 @@ const LogDetail = ({
         {user && (
           <Link to={`/pal/users/${user.id}/info`}>
             {user?.nickname ||
-              getPhoneNumber({ dialingPrefix: user?.dialingPrefix, phone: user?.phone, defaultValue: '' }) ||
+              getPhoneNumber({ dialingPrefix: user?.dialingPrefix, phone: user?.phone, defaultValue: "" }) ||
               user?.email ||
               user?.id?.slice(-6)}
           </Link>
@@ -79,7 +79,7 @@ const DeviceLogBackupDetailInfoPage: React.FC = () => {
             <LogDetail log={backupDeviceLog} user={userState.result} onPlayAudio={dispatch.openAudioPlayer} />
           </Descriptions.Item>
           <Descriptions.Item label="JSON内容">
-            <pre style={{ whiteSpace: 'pre-wrap' }}>
+            <pre style={{ whiteSpace: "pre-wrap" }}>
               {JSON.stringify(safeJSONParse(backupDeviceLog.payload) || backupDeviceLog.payload, null, 2)}
             </pre>
           </Descriptions.Item>

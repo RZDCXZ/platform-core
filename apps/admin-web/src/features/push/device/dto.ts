@@ -1,6 +1,6 @@
-import type { Device as BaseDevice } from '@haivivi/push-sdk-ts-fetch';
+import type { Device as BaseDevice } from "@haivivi/push-sdk-ts-fetch";
 
-import { PushDevice } from './types';
+import { PushDevice } from "./types";
 
 export function toDevice(device: BaseDevice): PushDevice {
   return {

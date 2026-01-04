@@ -39,10 +39,10 @@ import {
         schema: UserFigurineTokenSchema,
       },
     ]),
-    AuthClientModule,            // 先导入认证模块
+    AuthClientModule, // 先导入认证模块
     VoiceModule,
     CharacterModule,
-    VirtualDeviceModule,         // 依赖认证的模块在后面
+    VirtualDeviceModule, // 依赖认证的模块在后面
     ChatTopicModule,
     PodcastModule,
     AudioTrackModule,

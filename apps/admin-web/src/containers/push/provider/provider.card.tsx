@@ -1,4 +1,4 @@
-import { Card, Col, Descriptions } from 'antd';
+import { Card, Col, Descriptions } from "antd";
 
 import {
   aliyunSmsConfigKeys,
@@ -6,7 +6,7 @@ import {
   jiguangAppPushConfigKeys,
   nodeMailerEmailConfigKeys,
   postMarkEmailConfigKeys,
-} from 'src/features/push/provider/constants';
+} from "src/features/push/provider/constants";
 
 const ChannelConfigCard = ({ title, provider, channelKey, providerType }) => {
   const config = provider?.channelConfig?.[channelKey];
@@ -21,90 +21,90 @@ const ChannelConfigCard = ({ title, provider, channelKey, providerType }) => {
     const fields = [];
 
     // SMS 类型：HUOSHANYUN / ALIYUN
-    if (providerType === 'HUOSHANYUN') {
+    if (providerType === "HUOSHANYUN") {
       fields.push(
         <Descriptions.Item label="smsAccount">
-          {channelExtras[hsyunSmsConfigKeys.SMS_ACCOUNT] ?? '--'}
+          {channelExtras[hsyunSmsConfigKeys.SMS_ACCOUNT] ?? "--"}
         </Descriptions.Item>,
         <Descriptions.Item label="accessKeyId">
-          {channelExtras[hsyunSmsConfigKeys.ACCESS_KEY_ID] ?? '--'}
+          {channelExtras[hsyunSmsConfigKeys.ACCESS_KEY_ID] ?? "--"}
         </Descriptions.Item>,
-        <Descriptions.Item label="secretKey">{channelExtras[hsyunSmsConfigKeys.SECRET_KEY] ?? '--'}</Descriptions.Item>,
+        <Descriptions.Item label="secretKey">{channelExtras[hsyunSmsConfigKeys.SECRET_KEY] ?? "--"}</Descriptions.Item>,
         <Descriptions.Item label="加密名称配置">
-          {channelExtras[hsyunSmsConfigKeys.ENCRYPTION_CONFIG_NAME] ?? '--'}
+          {channelExtras[hsyunSmsConfigKeys.ENCRYPTION_CONFIG_NAME] ?? "--"}
         </Descriptions.Item>,
         <Descriptions.Item label="加密方式">
-          {channelExtras[hsyunSmsConfigKeys.ENCRYPTION_METHOD] ?? '--'}
+          {channelExtras[hsyunSmsConfigKeys.ENCRYPTION_METHOD] ?? "--"}
         </Descriptions.Item>,
         <Descriptions.Item label="加密密钥">
-          {channelExtras[hsyunSmsConfigKeys.ENCRYPTION_KEY] ?? '--'}
+          {channelExtras[hsyunSmsConfigKeys.ENCRYPTION_KEY] ?? "--"}
         </Descriptions.Item>,
         <Descriptions.Item label='加密"盐"'>
-          {channelExtras[hsyunSmsConfigKeys.ENCRYPTION_SALT] ?? '--'}
+          {channelExtras[hsyunSmsConfigKeys.ENCRYPTION_SALT] ?? "--"}
         </Descriptions.Item>
       );
-    } else if (providerType === 'ALIYUN') {
+    } else if (providerType === "ALIYUN") {
       fields.push(
         <Descriptions.Item label="访问密钥 ID">
-          {channelExtras[aliyunSmsConfigKeys.ACCESS_KEY_ID] ?? '--'}
+          {channelExtras[aliyunSmsConfigKeys.ACCESS_KEY_ID] ?? "--"}
         </Descriptions.Item>,
         <Descriptions.Item label="访问密钥 Secret">
-          {channelExtras[aliyunSmsConfigKeys.SECRET_KEY] ?? '--'}
+          {channelExtras[aliyunSmsConfigKeys.SECRET_KEY] ?? "--"}
         </Descriptions.Item>
       );
     }
     // Email 类型：NODEMAILER / POSTMARK
-    if (providerType === 'NODEMAILER') {
+    if (providerType === "NODEMAILER") {
       fields.push(
         <Descriptions.Item label="服务器地址">
-          {channelExtras[nodeMailerEmailConfigKeys.SERVER_HOST] ?? '--'}
+          {channelExtras[nodeMailerEmailConfigKeys.SERVER_HOST] ?? "--"}
         </Descriptions.Item>,
         <Descriptions.Item label="端口号">
-          {channelExtras[nodeMailerEmailConfigKeys.SERVER_PORT] ?? '--'}
+          {channelExtras[nodeMailerEmailConfigKeys.SERVER_PORT] ?? "--"}
         </Descriptions.Item>,
         <Descriptions.Item label="是否开启保护">
-          {channelExtras[nodeMailerEmailConfigKeys.ENABLE_ENCRYPTION] ? '是' : '否'}
+          {channelExtras[nodeMailerEmailConfigKeys.ENABLE_ENCRYPTION] ? "是" : "否"}
         </Descriptions.Item>,
         <Descriptions.Item label="是否开启认证保护">
-          {channelExtras[nodeMailerEmailConfigKeys.ENABLE_AUTH] ? '是' : '否'}
+          {channelExtras[nodeMailerEmailConfigKeys.ENABLE_AUTH] ? "是" : "否"}
         </Descriptions.Item>,
         <Descriptions.Item label="用户名">
-          {channelExtras[nodeMailerEmailConfigKeys.USERNAME] ?? '--'}
+          {channelExtras[nodeMailerEmailConfigKeys.USERNAME] ?? "--"}
         </Descriptions.Item>,
-        <Descriptions.Item label="密码">{channelExtras[nodeMailerEmailConfigKeys.PASSWORD] ?? '--'}</Descriptions.Item>
+        <Descriptions.Item label="密码">{channelExtras[nodeMailerEmailConfigKeys.PASSWORD] ?? "--"}</Descriptions.Item>
       );
-    } else if (providerType === 'POSTMARK') {
+    } else if (providerType === "POSTMARK") {
       fields.push(
         <Descriptions.Item label="API Token">
-          {channelExtras[postMarkEmailConfigKeys.API_TOKEN] ?? '--'}
+          {channelExtras[postMarkEmailConfigKeys.API_TOKEN] ?? "--"}
         </Descriptions.Item>
       );
     }
 
     // 所有 EMAIL 渠道通用字段
-    if (['NODEMAILER', 'POSTMARK'].includes(providerType)) {
-      fields.push(<Descriptions.Item label="发件箱">{config.outbox ?? '--'}</Descriptions.Item>);
+    if (["NODEMAILER", "POSTMARK"].includes(providerType)) {
+      fields.push(<Descriptions.Item label="发件箱">{config.outbox ?? "--"}</Descriptions.Item>);
     }
 
     // 所有 appPush 渠道通用字段
-    if (['JIGUANG'].includes(providerType)) {
+    if (["JIGUANG"].includes(providerType)) {
       fields.push(
         <>
           <Descriptions.Item label="appKey">
-            {channelExtras[jiguangAppPushConfigKeys.APP_KEY] ?? '--'}
+            {channelExtras[jiguangAppPushConfigKeys.APP_KEY] ?? "--"}
           </Descriptions.Item>
           <Descriptions.Item label="masterSecret">
-            {channelExtras[jiguangAppPushConfigKeys.MASTER_SECRET] ?? '--'}
+            {channelExtras[jiguangAppPushConfigKeys.MASTER_SECRET] ?? "--"}
           </Descriptions.Item>
           <Descriptions.Item label="消息生存时间 (秒)">
-            {channelExtras[jiguangAppPushConfigKeys.TIMETOLIVE] ?? '--'}
+            {channelExtras[jiguangAppPushConfigKeys.TIMETOLIVE] ?? "--"}
           </Descriptions.Item>
-          <Descriptions.Item label="是否支持iOS">{config.ios?.enabled ? '是' : '否'}</Descriptions.Item>
-          <Descriptions.Item label="是否支持Android">{config.android?.enabled ? '是' : '否'}</Descriptions.Item>
+          <Descriptions.Item label="是否支持iOS">{config.ios?.enabled ? "是" : "否"}</Descriptions.Item>
+          <Descriptions.Item label="是否支持Android">{config.android?.enabled ? "是" : "否"}</Descriptions.Item>
           <Descriptions.Item label="vendors">
-            {config.android?.vendors?.filter(Boolean).join(',') || '--'}
+            {config.android?.vendors?.filter(Boolean).join(",") || "--"}
           </Descriptions.Item>
-          <Descriptions.Item label="是否支持鸿蒙">{config.harmony?.enabled ? '是' : '否'}</Descriptions.Item>
+          <Descriptions.Item label="是否支持鸿蒙">{config.harmony?.enabled ? "是" : "否"}</Descriptions.Item>
         </>
       );
     }

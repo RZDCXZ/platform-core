@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 
-import type { Character, CharacterWithAccessPolicy } from "@/features/character";
+import type {
+  Character,
+  CharacterWithAccessPolicy,
+} from "@/features/character";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 
@@ -25,8 +28,9 @@ const useHook = ({
   sorting,
   total,
 }: HookProp) => {
-  const [characterDetail, setCharacterDetail] =
-    useState<Character | null>(null);
+  const [characterDetail, setCharacterDetail] = useState<Character | null>(
+    null,
+  );
   const [showDetailDialog, setShowDetailDialog] = useState(false);
   const searchList = useSearchList<SearchCharacterSchemaType>({
     defaultValues: {

@@ -4,9 +4,7 @@ import {
   DeviceLogType,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
-import {
-  DeviceLogType as PalAppUFTLogType,
-} from "@repo/shared-module/device-log/entities/enums";
+import { DeviceLogType as PalAppUFTLogType } from "@repo/shared-module/device-log/entities/enums";
 import { VirtualDeviceLogBaseDoc } from "@repo/shared-module/device-log/entities/virtual-device-log-base.entity";
 import { removeUndefinedProperties } from "@repo/ts-utils/typescript";
 import { IsEnum, IsNotEmpty } from "class-validator";

@@ -1,8 +1,8 @@
-import React from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
+import React from "react";
+import { Navigate, useLocation } from "react-router-dom";
 
-import { hasPermission } from 'src/features/role';
-import { useSession } from 'src/features/session';
+import { hasPermission } from "src/features/role";
+import { useSession } from "src/features/session";
 
 const withPermissionControl = <P extends object>(WrappedComponent: React.FC<P>): React.FC<P> => {
   return (props: any) => {

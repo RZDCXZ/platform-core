@@ -17,7 +17,11 @@ export { MediaSelector } from "./components/selectors/media-selector";
 export { FileListText, FileListMedia } from "./components/file-list";
 
 // 展示组件 - 文件项
-export { FileItemText, FileItemMedia, FileItemGrid } from "./components/file-item";
+export {
+  FileItemText,
+  FileItemMedia,
+  FileItemGrid,
+} from "./components/file-item";
 
 // 自定义文件输入组件
 export { UrlInput } from "./components/inputs/url-input";
@@ -54,7 +58,4 @@ export type {
 } from "./types";
 
 // TUS 客户端相关类型
-export type {
-  TusUploadOptions,
-  TusUploadResult,
-} from "./tus-client";
+export type { TusUploadOptions, TusUploadResult } from "./tus-client";

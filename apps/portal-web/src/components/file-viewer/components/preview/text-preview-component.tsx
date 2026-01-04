@@ -29,7 +29,7 @@ export const TextPreviewComponent: React.FC<TextPreviewComponentProps> = ({
   name,
   onError,
   showLineNumbers = false,
-  maxContentLength = 100000 // 100KB 限制
+  maxContentLength = 100000, // 100KB 限制
 }) => {
   const [content, setContent] = useState<string>("");
   const [isTruncated, setIsTruncated] = useState(false);
@@ -110,26 +110,35 @@ export const TextPreviewComponent: React.FC<TextPreviewComponentProps> = ({
   }
 
   return (
-    <div className={cn("w-full max-h-[80vh] bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden", className)}>
+    <div
+      className={cn(
+        "max-h-[80vh] w-full overflow-hidden rounded-lg border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900",
+        className,
+      )}
+    >
       {(name || isTruncated) && (
-        <div className="flex items-center justify-between p-3 border-b bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700">
+        <div className="flex items-center justify-between border-b border-gray-200 bg-gray-50 p-3 dark:border-gray-700 dark:bg-gray-800">
           {name && (
-            <div className="text-sm font-medium text-gray-700 dark:text-gray-200">{name}</div>
+            <div className="text-sm font-medium text-gray-700 dark:text-gray-200">
+              {name}
+            </div>
           )}
           {isTruncated && (
-            <div className="text-xs text-orange-600 dark:text-orange-400 bg-orange-100 dark:bg-orange-900/20 px-2 py-1 rounded">
+            <div className="rounded bg-orange-100 px-2 py-1 text-xs text-orange-600 dark:bg-orange-900/20 dark:text-orange-400">
               内容已截断
             </div>
           )}
         </div>
       )}
 
-      <div className="overflow-auto max-h-[70vh]">
-        <pre className={cn(
-          "p-4 font-mono text-sm leading-relaxed whitespace-pre-wrap",
-          "text-gray-800 dark:text-gray-200",
-          showLineNumbers ? "text-left" : ""
-        )}>
+      <div className="max-h-[70vh] overflow-auto">
+        <pre
+          className={cn(
+            "whitespace-pre-wrap p-4 font-mono text-sm leading-relaxed",
+            "text-gray-800 dark:text-gray-200",
+            showLineNumbers ? "text-left" : "",
+          )}
+        >
           {formatContent()}
         </pre>
       </div>

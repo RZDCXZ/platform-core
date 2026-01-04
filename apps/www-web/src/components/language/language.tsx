@@ -32,8 +32,9 @@ export function Language({
           </span>
         </Menu.Button>
         <Menu.Items
-          className={`absolute right-0 z-50 h-24 w-[146px] rounded-[12px] bg-white p-2 text-sm leading-5 text-[#2D2B31] shadow-[0_10px_20px_0_rgba(0,0,0,0.2)] ${footer ? "-mt-[136px]" : "mt-2"
-            }`}
+          className={`absolute right-0 z-50 h-24 w-[146px] rounded-[12px] bg-white p-2 text-sm leading-5 text-[#2D2B31] shadow-[0_10px_20px_0_rgba(0,0,0,0.2)] ${
+            footer ? "-mt-[136px]" : "mt-2"
+          }`}
         >
           <a
             className="flex h-10 w-full items-center justify-center rounded-[12px] hover:bg-[#EFEFEF] hover:text-black"

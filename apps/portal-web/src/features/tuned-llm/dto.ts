@@ -1,8 +1,6 @@
 import { TunedLLM } from "./types";
 
-import type {
-  TunedLLM as BaseTunedLLM,
-} from "@haivivi/pal-sdk-ts-fetch";
+import type { TunedLLM as BaseTunedLLM } from "@haivivi/pal-sdk-ts-fetch";
 
 export function toTunedLLM(tunedLLM: BaseTunedLLM): TunedLLM {
   return {

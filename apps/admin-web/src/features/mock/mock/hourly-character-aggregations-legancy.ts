@@ -1,8 +1,8 @@
-import { fakerZH_CN as faker } from '@faker-js/faker';
-import { HourlyCharAggType } from '@haivivi/pal-sdk-ts';
-import { range } from 'lodash';
+import { fakerZH_CN as faker } from "@faker-js/faker";
+import { HourlyCharAggType } from "@haivivi/pal-sdk-ts";
+import { range } from "lodash";
 
-import { pal } from 'src/services';
+import { pal } from "src/services";
 
 export const cookHourlyCharAggLegacy = async (count: number = 30) => {
   const characters = await pal.listCharacters({});

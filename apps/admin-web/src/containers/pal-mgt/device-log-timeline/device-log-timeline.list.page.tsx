@@ -1,19 +1,19 @@
-import { ListDeviceLogsByTimelineRequest, Sort } from '@haivivi/pal-sdk-ts';
-import { DatePicker, FormInstance, message } from 'antd';
-import dayjs from 'dayjs';
-import { isString } from 'lodash';
-import { useEffect, useRef, useState } from 'react';
+import { ListDeviceLogsByTimelineRequest, Sort } from "@haivivi/pal-sdk-ts";
+import { DatePicker, FormInstance, message } from "antd";
+import dayjs from "dayjs";
+import { isString } from "lodash";
+import { useEffect, useRef, useState } from "react";
 
-import { AdTable, AdTableOnChangeOpts } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { AudioPlayerModal } from 'src/components/audio-player-modal';
-import { DeviceLogModeration, useDeviceLogTimeLineList } from 'src/features/device-log';
-import { useSearch } from 'src/hook/search';
-import { hasKeysWithValues } from 'src/lib/lang/object';
-import { useSlice } from 'src/lib/react-slice';
+import { AdTable, AdTableOnChangeOpts } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { AudioPlayerModal } from "src/components/audio-player-modal";
+import { DeviceLogModeration, useDeviceLogTimeLineList } from "src/features/device-log";
+import { useSearch } from "src/hook/search";
+import { hasKeysWithValues } from "src/lib/lang/object";
+import { useSlice } from "src/lib/react-slice";
 
-import { getDeviceLogColumns } from './device-log-timeline.column';
-import { deviceLogSearchItems } from './device-log-timeline.search';
+import { getDeviceLogColumns } from "./device-log-timeline.column";
+import { deviceLogSearchItems } from "./device-log-timeline.search";
 
 type SearchValues = {
   createAt?: any;
@@ -47,22 +47,22 @@ const toQuery = (values: SearchValues): ListDeviceLogsByTimelineRequest => {
   switch (moderation) {
     case DeviceLogModeration.NOT_EXIST:
       rest.moderation_exists = false;
-      rest['moderation.flagged'] = undefined;
+      rest["moderation.flagged"] = undefined;
       break;
 
     case DeviceLogModeration.YES:
-      rest['moderation.flagged'] = true;
+      rest["moderation.flagged"] = true;
       rest.moderation_exists = true;
       break;
 
     case DeviceLogModeration.NO:
-      rest['moderation.flagged'] = false;
+      rest["moderation.flagged"] = false;
       rest.moderation_exists = true;
       break;
 
     default:
       rest.moderation_exists = undefined;
-      rest['moderation.flagged'] = undefined;
+      rest["moderation.flagged"] = undefined;
       break;
   }
   // 这里 limit + 1 是为了确认还有没有下一页的数据
@@ -119,7 +119,7 @@ const DeviceLogTimelineListPage: React.FC = () => {
     }
   }, [listDeviceLogsState.result, listDeviceLogsState.loading, currentPage]);
 
-  const handleSearch: SearchFormProps['onSearch'] = (values: SearchValues) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values: SearchValues) => {
     setCurrentPage(1);
     const { createAt_gt, createAt_lt, ...restSearch } = search;
     setCachedCreateAt(() => ({
@@ -183,11 +183,11 @@ const DeviceLogTimelineListPage: React.FC = () => {
 
   const handleTableChange = (opt: AdTableOnChangeOpts) => {
     setCurrentPage(1);
-    console.log('handleTableChange opt', opt);
+    console.log("handleTableChange opt", opt);
     let newSort;
-    if (opt._sort === '-createAt') {
+    if (opt._sort === "-createAt") {
       newSort = Sort.CREATE_AT_DESC;
-    } else if (opt._sort === 'createAt') {
+    } else if (opt._sort === "createAt") {
       newSort = Sort.CREATE_AT;
     } else {
       return;
@@ -256,22 +256,22 @@ const DeviceLogTimelineListPage: React.FC = () => {
         loading={listDeviceLogsState.loading}
         formRef={searchFormRef}
         searchDefaultExpand={hasKeysWithValues(search, [
-          'source',
-          'userIds',
-          'virtualDeviceIds',
-          'gearIds',
-          'characterIds',
-          'achievementIds',
-          'achievementTypeIds',
-          'achievementProgressIds',
+          "source",
+          "userIds",
+          "virtualDeviceIds",
+          "gearIds",
+          "characterIds",
+          "achievementIds",
+          "achievementTypeIds",
+          "achievementProgressIds",
         ])}
       />
-      <div id="customPager" style={{ width: '100%', display: 'flex', justifyContent: 'end', marginBottom: 24 }}>
-        <div style={{ width: '350px', display: 'flex', justifyContent: 'center', gap: 24, alignItems: 'center' }}>
+      <div id="customPager" style={{ width: "100%", display: "flex", justifyContent: "end", marginBottom: 24 }}>
+        <div style={{ width: "350px", display: "flex", justifyContent: "center", gap: 24, alignItems: "center" }}>
           <span
             style={{
-              color: currentPage > 1 ? '#52dcff' : '#999',
-              cursor: currentPage > 1 ? 'pointer' : 'not-allowed',
+              color: currentPage > 1 ? "#52dcff" : "#999",
+              cursor: currentPage > 1 ? "pointer" : "not-allowed",
               fontWeight: 400,
             }}
             onClick={handlePrevPage}
@@ -289,8 +289,8 @@ const DeviceLogTimelineListPage: React.FC = () => {
           </span>
           <span
             style={{
-              color: canGoNext ? '#52dcff' : '#999',
-              cursor: canGoNext ? 'pointer' : 'not-allowed',
+              color: canGoNext ? "#52dcff" : "#999",
+              cursor: canGoNext ? "pointer" : "not-allowed",
               fontWeight: 400,
             }}
             onClick={handleNextPage}

@@ -78,16 +78,19 @@ src/virtual-device/
 ### 核心组件
 
 #### 1. 装饰器 (Decorator)
+
 - **文件位置**: `src/virtual-device/decorators/virtual-device-permission-check.decorator.ts`
 - **核心功能**: 标记需要权限检查的控制器方法，配置数据路径
 - **配置选项**: 支持单个或多个 `dataPath` 配置
 
 #### 2. 拦截器 (Interceptor)
+
 - **文件位置**: `src/virtual-device/interceptors/virtual-device-permission.interceptor.ts`
 - **核心功能**: 实际执行权限检查和字段过滤逻辑
 - **处理流程**: 装饰器检测 → 数据定位 → 权限查询 → 字段过滤
 
 #### 3. 模块注册 (Module Registration)
+
 - **文件位置**: `src/virtual-device/virtual-device.module.ts`
 - **核心功能**: 全局注册拦截器，自动应用到模块内所有控制器
 - **注册方式**: 使用 `APP_INTERCEPTOR` token 实现全局注册
@@ -99,15 +102,14 @@ src/virtual-device/
 只需要添加 `@VirtualDevicePermissionCheck` 装饰器即可：
 
 ```typescript
-import { VirtualDevicePermissionCheck } from './decorators/virtual-device-permission-check.decorator';
+import { VirtualDevicePermissionCheck } from "./decorators/virtual-device-permission-check.decorator";
 
-@Controller('virtual-devices')
+@Controller("virtual-devices")
 export class VirtualDeviceController {
-  
   // 检查整个返回的 PalAppVirtualDevice
-  @Get(':id')
+  @Get(":id")
   @VirtualDevicePermissionCheck()
-  async get(@Param('id') id: string): Promise<PalAppVirtualDevice> {
+  async get(@Param("id") id: string): Promise<PalAppVirtualDevice> {
     return this.virtualDeviceService.get(id);
   }
 
@@ -124,32 +126,31 @@ export class VirtualDeviceController {
 ### 2. 指定数据路径
 
 ```typescript
-@Controller('virtual-devices')
+@Controller("virtual-devices")
 export class VirtualDeviceController {
-  
   // 检查返回数据的 list 字段中的 PalAppVirtualDevice 数组
-  @Get('complex-data')
+  @Get("complex-data")
   @VirtualDevicePermissionCheck({ dataPath: "list" })
   async getComplexData() {
     const result = await this.virtualDeviceService.getComplexData();
     return {
       total: result.count,
       list: result.items, // 这个 list 中的 PalAppVirtualDevice 会被检查权限
-      metadata: result.meta
+      metadata: result.meta,
     };
   }
 
   // 检查深层嵌套数据中的 PalAppVirtualDevice
-  @Get('nested-data')
+  @Get("nested-data")
   @VirtualDevicePermissionCheck({ dataPath: "result.data.virtualDevices" })
   async getNestedData() {
     return {
       success: true,
       result: {
         data: {
-          virtualDevices: await this.virtualDeviceService.list() // 这些 PalAppVirtualDevice 会被检查权限
-        }
-      }
+          virtualDevices: await this.virtualDeviceService.list(), // 这些 PalAppVirtualDevice 会被检查权限
+        },
+      },
     };
   }
 }
@@ -160,9 +161,8 @@ export class VirtualDeviceController {
 在虚拟设备控制器中的使用示例：
 
 ```typescript
-@Controller('virtual-devices')
+@Controller("virtual-devices")
 export class VirtualDeviceController {
-  
   @Get()
   @VirtualDevicePermissionCheck()
   async list() {
@@ -170,21 +170,21 @@ export class VirtualDeviceController {
     return list;
   }
 
-  @Get(':id')
+  @Get(":id")
   @VirtualDevicePermissionCheck()
-  async get(@Param('id') id: string) {
+  async get(@Param("id") id: string) {
     return this.virtualDeviceService.get(id);
   }
 
-  @Patch(':id')
+  @Patch(":id")
   @VirtualDevicePermissionCheck()
-  async update(@Param('id') id: string, @Body() dto: UpdateDto) {
+  async update(@Param("id") id: string, @Body() dto: UpdateDto) {
     return this.virtualDeviceService.update(id, dto);
   }
 
-  @Get(':id/logs')
+  @Get(":id/logs")
   @VirtualDevicePermissionCheck()
-  async getLogs(@Param('id') id: string) {
+  async getLogs(@Param("id") id: string) {
     const { list } = await this.virtualDeviceService.getLogs(id);
     return list; // PalAppVirtualDeviceLog 也支持权限检查
   }
@@ -198,9 +198,8 @@ export class VirtualDeviceController {
 **使用方式**: 直接在方法上添加装饰器，不需要指定 dataPath
 
 ```typescript
-@Controller('virtual-devices')
+@Controller("virtual-devices")
 export class VirtualDeviceController {
-  
   // 创建虚拟设备
   @Post()
   @VirtualDevicePermissionCheck()
@@ -217,28 +216,28 @@ export class VirtualDeviceController {
   }
 
   // 获取单个虚拟设备
-  @Get(':virtualDeviceId')
+  @Get(":virtualDeviceId")
   @VirtualDevicePermissionCheck()
-  async get(@Param('virtualDeviceId') id: string) {
+  async get(@Param("virtualDeviceId") id: string) {
     return this.virtualDeviceService.get(id);
   }
 
   // 更新虚拟设备
-  @Patch(':virtualDeviceId')
+  @Patch(":virtualDeviceId")
   @VirtualDevicePermissionCheck()
   async update(
-    @Param('virtualDeviceId') id: string,
-    @Body() dto: UpdateVirtualDeviceDto
+    @Param("virtualDeviceId") id: string,
+    @Body() dto: UpdateVirtualDeviceDto,
   ) {
     return this.virtualDeviceService.update(id, dto);
   }
 
   // 切换聊天模式
-  @Post(':virtualDeviceId/@changeChatMode')
+  @Post(":virtualDeviceId/@changeChatMode")
   @VirtualDevicePermissionCheck()
   async changeChatMode(
-    @Param('virtualDeviceId') id: string,
-    @Body() dto: ChangeChatModeDto
+    @Param("virtualDeviceId") id: string,
+    @Body() dto: ChangeChatModeDto,
   ) {
     return this.virtualDeviceService.changeChatMode(id, dto);
   }
@@ -250,40 +249,39 @@ export class VirtualDeviceController {
 **使用方式**: 使用 `dataPath` 指定嵌套对象路径
 
 ```typescript
-@Controller('virtual-devices')
+@Controller("virtual-devices")
 export class VirtualDeviceController {
-  
   // 获取报告列表（检查报告中的 virtualDevice 字段）
-  @Get(':virtualDeviceId/reports')
+  @Get(":virtualDeviceId/reports")
   @VirtualDevicePermissionCheck({ dataPath: "virtualDevice" })
-  async listReports(@Param('virtualDeviceId') id: string) {
+  async listReports(@Param("virtualDeviceId") id: string) {
     // 返回结构: { virtualDevice: PalAppVirtualDevice, ... }
     return this.reportService.list(id);
   }
 
   // 获取单个报告
-  @Get(':virtualDeviceId/reports/:reportId')
+  @Get(":virtualDeviceId/reports/:reportId")
   @VirtualDevicePermissionCheck({ dataPath: "virtualDevice" })
   async getReport(
-    @Param('virtualDeviceId') vdId: string,
-    @Param('reportId') reportId: string
+    @Param("virtualDeviceId") vdId: string,
+    @Param("reportId") reportId: string,
   ) {
     return this.reportService.get(vdId, reportId);
   }
 
   // 获取成就进度列表（检查成就进度中的 virtualDevice 字段）
-  @Get(':virtualDeviceId/achievements')
+  @Get(":virtualDeviceId/achievements")
   @VirtualDevicePermissionCheck({ dataPath: "virtualDevice" })
-  async listAchievementProgress(@Param('virtualDeviceId') id: string) {
+  async listAchievementProgress(@Param("virtualDeviceId") id: string) {
     return this.achievementService.listProgress(id);
   }
 
   // 获取单个成就进度
-  @Get(':virtualDeviceId/achievements/:achievementProgressId')
+  @Get(":virtualDeviceId/achievements/:achievementProgressId")
   @VirtualDevicePermissionCheck({ dataPath: "virtualDevice" })
   async getAchievementProgress(
-    @Param('virtualDeviceId') vdId: string,
-    @Param('achievementProgressId') progressId: string
+    @Param("virtualDeviceId") vdId: string,
+    @Param("achievementProgressId") progressId: string,
   ) {
     return this.achievementService.getProgress(vdId, progressId);
   }
@@ -295,33 +293,38 @@ export class VirtualDeviceController {
 **使用方式**: 使用数组形式的 `dataPath` 检查多个嵌套路径
 
 ```typescript
-@Controller('virtual-devices/:virtualDeviceId')
+@Controller("virtual-devices/:virtualDeviceId")
 export class PodController {
-  
   // 泡泡屋基础操作 - 检查三个路径的虚拟设备
   // owner: 泡泡屋所有者的虚拟设备
   // me.virtualDevice: 当前用户的虚拟设备
   // me.inviter: 邀请者的虚拟设备
-  @Post('pods')
-  @VirtualDevicePermissionCheck({ dataPath: ["owner", "me.virtualDevice", "me.inviter"] })
+  @Post("pods")
+  @VirtualDevicePermissionCheck({
+    dataPath: ["owner", "me.virtualDevice", "me.inviter"],
+  })
   async create(
-    @Param('virtualDeviceId') vdId: string,
-    @Body() dto: CreatePodDto
+    @Param("virtualDeviceId") vdId: string,
+    @Body() dto: CreatePodDto,
   ) {
     return this.podService.create(vdId, dto);
   }
 
-  @Get('pods')
-  @VirtualDevicePermissionCheck({ dataPath: ["owner", "me.virtualDevice", "me.inviter"] })
-  async list(@Param('virtualDeviceId') vdId: string) {
+  @Get("pods")
+  @VirtualDevicePermissionCheck({
+    dataPath: ["owner", "me.virtualDevice", "me.inviter"],
+  })
+  async list(@Param("virtualDeviceId") vdId: string) {
     return this.podService.list(vdId);
   }
 
-  @Get('pods/:searchCriteria')
-  @VirtualDevicePermissionCheck({ dataPath: ["owner", "me.virtualDevice", "me.inviter"] })
+  @Get("pods/:searchCriteria")
+  @VirtualDevicePermissionCheck({
+    dataPath: ["owner", "me.virtualDevice", "me.inviter"],
+  })
   async getDetail(
-    @Param('virtualDeviceId') vdId: string,
-    @Param('searchCriteria') criteria: string
+    @Param("virtualDeviceId") vdId: string,
+    @Param("searchCriteria") criteria: string,
   ) {
     return this.podService.getDetail(vdId, criteria);
   }
@@ -329,42 +332,42 @@ export class PodController {
   // 成员管理 - 检查两个路径的虚拟设备
   // virtualDevice: 成员的虚拟设备
   // inviter: 邀请者的虚拟设备
-  @Get('pods/:searchCriteria/members')
+  @Get("pods/:searchCriteria/members")
   @VirtualDevicePermissionCheck({ dataPath: ["virtualDevice", "inviter"] })
   async listMembers(
-    @Param('virtualDeviceId') vdId: string,
-    @Param('searchCriteria') criteria: string
+    @Param("virtualDeviceId") vdId: string,
+    @Param("searchCriteria") criteria: string,
   ) {
     // 返回数组，每个成员包含 virtualDevice 和 inviter 字段
     return this.podService.listMembers(vdId, criteria);
   }
 
-  @Get('pods/:searchCriteria/members/:memberId')
+  @Get("pods/:searchCriteria/members/:memberId")
   @VirtualDevicePermissionCheck({ dataPath: ["virtualDevice", "inviter"] })
   async getMember(
-    @Param('virtualDeviceId') vdId: string,
-    @Param('searchCriteria') criteria: string,
-    @Param('memberId') memberId: string
+    @Param("virtualDeviceId") vdId: string,
+    @Param("searchCriteria") criteria: string,
+    @Param("memberId") memberId: string,
   ) {
     return this.podService.getMember(vdId, criteria, memberId);
   }
 
   // 邀请管理
-  @Post('pods/:searchCriteria/@inviteByDigitalId')
+  @Post("pods/:searchCriteria/@inviteByDigitalId")
   @VirtualDevicePermissionCheck({ dataPath: ["virtualDevice", "inviter"] })
   async invite(
-    @Param('virtualDeviceId') vdId: string,
-    @Param('searchCriteria') criteria: string,
-    @Body() dto: InviteDto
+    @Param("virtualDeviceId") vdId: string,
+    @Param("searchCriteria") criteria: string,
+    @Body() dto: InviteDto,
   ) {
     return this.podService.invite(vdId, criteria, dto);
   }
 
-  @Get('pods/:searchCriteria/@recentInviteList')
+  @Get("pods/:searchCriteria/@recentInviteList")
   @VirtualDevicePermissionCheck({ dataPath: ["virtualDevice", "inviter"] })
   async recentInviteList(
-    @Param('virtualDeviceId') vdId: string,
-    @Param('searchCriteria') criteria: string
+    @Param("virtualDeviceId") vdId: string,
+    @Param("searchCriteria") criteria: string,
   ) {
     return this.podService.recentInviteList(vdId, criteria);
   }
@@ -411,23 +414,23 @@ const virtualDevice = {
   voiceId: "voice_001",
   podcastId: "podcast_002",
   chatTopicId: "topic_003",
-  playlistId: "playlist_004"
+  playlistId: "playlist_004",
 };
 
 // 用户上下文（从 JWT token 中提取）
 const user = {
   ns: "bubblepal/user",
-  subject: "user_999"
+  subject: "user_999",
 };
 
 // 提取的 Scopes
 const scopes = [
   { type: "CHARACTER", value: "char_456" },
-  { type: "DEVICE_SERIES_CODE", value: "ABC" },           // 从 SN 解析
-  { type: "USER_SCOPE", value: "bubblepal" },            // 从 ns 提取
+  { type: "DEVICE_SERIES_CODE", value: "ABC" }, // 从 SN 解析
+  { type: "USER_SCOPE", value: "bubblepal" }, // 从 ns 提取
   { type: "USER", value: "user_999" },
   { type: "VIRTUAL_DEVICE", value: "vd_123" },
-  { type: "DEVICE", value: "gear_789" }
+  { type: "DEVICE", value: "gear_789" },
 ];
 
 // 需要检查的资源
@@ -435,43 +438,49 @@ const resources = [
   "VOICE:voice_001",
   "PODCAST:podcast_002",
   "CHAT_TOPIC:topic_003",
-  "ALBUM:album_from_playlist_004"  // 通过 playlistId 映射到 albumId
+  "ALBUM:album_from_playlist_004", // 通过 playlistId 映射到 albumId
 ];
 ```
 
 ### Scope 使用场景说明
 
 #### 1. CHARACTER Scope（角色级）
+
 - **来源**: `virtualDevice.characterId`
 - **用途**: 为角色配置专属的资源访问权限
 - **场景**: 某个角色只能使用特定的声音、播客、话题
 - **示例**: 角色"小明"只能使用"童声"和"儿童播客"
 
 #### 2. DEVICE_SERIES_CODE Scope（设备系列级）
+
 - **来源**: 从 `virtualDevice.deviceSn` 解析设备型号
 - **用途**: 为同一系列的所有设备统一配置权限
 - **场景**: 某个系列的设备预装特定资源包
 - **示例**: "教育系列"设备预装教育类内容
 
 #### 3. USER_SCOPE Scope（命名空间级）
+
 - **来源**: 从 JWT token 的 `ns` 字段提取（如 `bubblepal/user` → `bubblepal`）
 - **用途**: 为整个租户/品牌配置统一权限
 - **场景**: B2B 客户的品牌定制内容
 - **示例**: "bubblepal" 命名空间下的所有用户都能访问品牌专属内容
 
 #### 4. USER Scope（用户级）
+
 - **来源**: 从 JWT token 的 `subject` 字段提取
 - **用途**: 为单个用户配置个性化权限
 - **场景**: 用户购买的付费内容或会员专属内容
 - **示例**: 用户 A 购买了会员，可以访问会员专属播客
 
 #### 5. VIRTUAL_DEVICE Scope（虚拟设备级）
+
 - **来源**: `virtualDevice.id`
 - **用途**: 为单个虚拟设备配置独立权限
 - **场景**: 精细化控制每个虚拟设备的资源访问
 - **示例**: 虚拟设备 A 配置儿童模式，虚拟设备 B 配置成人模式
 
 #### 6. DEVICE Scope（物理设备级）
+
 - **来源**: `virtualDevice.gearId`（仅在绑定物理设备后可用）
 - **用途**: 为物理设备配置特定权限
 - **场景**: 激活码、设备序列号关联的权益
@@ -610,34 +619,34 @@ private async checkVirtualDevicePermissions(vd: VirtualDeviceForPermissionCheck)
 export const settings = createConfig({
   // ... other config
   virtualDeviceCheck: {
-    enabled: false,          // 是否启用虚拟设备权限检查
-    useCache: true,          // 是否使用 Redis 缓存
+    enabled: false, // 是否启用虚拟设备权限检查
+    useCache: true, // 是否使用 Redis 缓存
     cacheKeys: {
-      character: "ACP:CHARACTER:",                    // CHARACTER scope 权限缓存键前缀
-      deviceSeriesCode: "ACP:DEVICE_SERIES_CODE:",    // DEVICE_SERIES_CODE scope 权限缓存键前缀
-      userScope: "ACP:USER_SCOPE:",                   // USER_SCOPE scope 权限缓存键前缀
-      user: "ACP:USER:",                              // USER scope 权限缓存键前缀
-      virtualDevice: "ACP:VIRTUAL_DEVICE:",           // VIRTUAL_DEVICE scope 权限缓存键前缀
-      device: "ACP:DEVICE:",                          // DEVICE scope 权限缓存键前缀
-      playlistAlbum: "PLAYLIST_ALBUM:",               // 播放列表专辑缓存键前缀
-    }
-  }
+      character: "ACP:CHARACTER:", // CHARACTER scope 权限缓存键前缀
+      deviceSeriesCode: "ACP:DEVICE_SERIES_CODE:", // DEVICE_SERIES_CODE scope 权限缓存键前缀
+      userScope: "ACP:USER_SCOPE:", // USER_SCOPE scope 权限缓存键前缀
+      user: "ACP:USER:", // USER scope 权限缓存键前缀
+      virtualDevice: "ACP:VIRTUAL_DEVICE:", // VIRTUAL_DEVICE scope 权限缓存键前缀
+      device: "ACP:DEVICE:", // DEVICE scope 权限缓存键前缀
+      playlistAlbum: "PLAYLIST_ALBUM:", // 播放列表专辑缓存键前缀
+    },
+  },
 });
 ```
 
 ### 配置项说明
 
-| 配置项 | 类型 | 默认值 | 说明 |
-|--------|------|--------|------|
-| `enabled` | boolean | false | 是否启用权限检查功能，关闭时拦截器不会执行任何处理 |
-| `useCache` | boolean | true | 是否使用 Redis 缓存权限数据和播放列表数据 |
-| `cacheKeys.character` | string | "ACP:CHARACTER:" | CHARACTER scope 权限缓存键前缀 |
-| `cacheKeys.deviceSeriesCode` | string | "ACP:DEVICE_SERIES_CODE:" | DEVICE_SERIES_CODE scope 权限缓存键前缀 |
-| `cacheKeys.userScope` | string | "ACP:USER_SCOPE:" | USER_SCOPE scope 权限缓存键前缀 |
-| `cacheKeys.user` | string | "ACP:USER:" | USER scope 权限缓存键前缀 |
-| `cacheKeys.virtualDevice` | string | "ACP:VIRTUAL_DEVICE:" | VIRTUAL_DEVICE scope 权限缓存键前缀 |
-| `cacheKeys.device` | string | "ACP:DEVICE:" | DEVICE scope 权限缓存键前缀 |
-| `cacheKeys.playlistAlbum` | string | "PLAYLIST_ALBUM:" | 播放列表专辑映射缓存键前缀 |
+| 配置项                       | 类型    | 默认值                    | 说明                                               |
+| ---------------------------- | ------- | ------------------------- | -------------------------------------------------- |
+| `enabled`                    | boolean | false                     | 是否启用权限检查功能，关闭时拦截器不会执行任何处理 |
+| `useCache`                   | boolean | true                      | 是否使用 Redis 缓存权限数据和播放列表数据          |
+| `cacheKeys.character`        | string  | "ACP:CHARACTER:"          | CHARACTER scope 权限缓存键前缀                     |
+| `cacheKeys.deviceSeriesCode` | string  | "ACP:DEVICE_SERIES_CODE:" | DEVICE_SERIES_CODE scope 权限缓存键前缀            |
+| `cacheKeys.userScope`        | string  | "ACP:USER_SCOPE:"         | USER_SCOPE scope 权限缓存键前缀                    |
+| `cacheKeys.user`             | string  | "ACP:USER:"               | USER scope 权限缓存键前缀                          |
+| `cacheKeys.virtualDevice`    | string  | "ACP:VIRTUAL_DEVICE:"     | VIRTUAL_DEVICE scope 权限缓存键前缀                |
+| `cacheKeys.device`           | string  | "ACP:DEVICE:"             | DEVICE scope 权限缓存键前缀                        |
+| `cacheKeys.playlistAlbum`    | string  | "PLAYLIST_ALBUM:"         | 播放列表专辑映射缓存键前缀                         |
 
 ## 缓存设计
 
@@ -670,16 +679,18 @@ export const settings = createConfig({
 **缓存内容**: Scope 的所有权限资源列表（JSON 数组）
 
 **示例**:
+
 ```json
 [
   "VOICE:voice123",
-  "PODCAST:podcast456", 
+  "PODCAST:podcast456",
   "CHAT_TOPIC:topic789",
   "ALBUM:album101"
 ]
 ```
 
 **优势**:
+
 - 支持多维度权限控制，灵活性更高
 - 避免重复查询 `listAccessPolicy` API
 - 支持批量权限检查时的高效过滤
@@ -695,6 +706,7 @@ export const settings = createConfig({
 **示例**: `album101`
 
 **优势**:
+
 - 避免重复调用 `getPlaylist` 或 `listPlaylists` API
 - 支持播放列表权限检查的快速映射
 - 减少网络请求，提高响应速度
@@ -710,26 +722,26 @@ graph TD
     B --> F[USER Scope]
     B --> G[VIRTUAL_DEVICE Scope]
     B --> H[DEVICE Scope]
-    
+
     C --> I{缓存启用?}
     D --> I
     E --> I
     F --> I
     G --> I
     H --> I
-    
+
     I -->|是| J[尝试从缓存获取]
     I -->|否| M[直接调用 API]
-    
+
     J --> K{缓存命中?}
     K -->|是| N[使用缓存数据]
     K -->|否| M
-    
+
     M --> O[调用 listAccessPolicy API]
     O --> P[异步设置缓存]
     P --> Q[合并所有 Scope 的权限]
     N --> Q
-    
+
     Q --> R[应用 OR 逻辑]
     R --> S[返回最终权限结果]
 ```
@@ -742,6 +754,7 @@ graph TD
 - 所有 Scope 都不允许时，该资源被过滤
 
 **示例**：
+
 ```typescript
 // 虚拟设备配置
 {
@@ -774,6 +787,7 @@ DEVICE:gear1 允许: []
 缓存更新在 PAL 服务中完成，当访问策略、播放列表有变更时（创建、更新、删除），会自动删除 Redis 中的相关缓存，确保 PALAPP 获取最新的权限数据。
 
 **PAL 服务配置**：
+
 ```typescript
 accessPolicyCache: {
   enabled: false,
@@ -790,6 +804,7 @@ accessPolicyCache: {
 ```
 
 **缓存一致性保证**：
+
 - 访问策略创建时：异步设置缓存
 - 访问策略更新时：删除旧缓存，下次请求时重建
 - 访问策略删除时：立即删除相关缓存
@@ -806,7 +821,7 @@ describe("虚拟设备 E2E 测试", () => {
   describe("基本 CRUD 操作", () => {
     // 2个测试用例：基础功能和访问控制
   });
-  
+
   describe("字段权限控制", () => {
     // 11个测试用例：全面覆盖权限检查场景
   });
@@ -825,7 +840,6 @@ it("应该处理完整的虚拟设备生命周期", async () => {
   // • GET /virtual-devices/:id - 获取设备详情
   // • PATCH /virtual-devices/:id - 更新设备
   // • DELETE /virtual-devices/:id - 删除设备
-  
   // 验证权限检查在整个生命周期中的正确应用
 });
 ```

@@ -52,12 +52,12 @@ export function Slide({
     },
     autoplay
       ? [
-        Autoplay({
-          delay: autoplayDelay,
-          playOnInit: true,
-          stopOnInteraction: false, //禁用交互后停止自动播放
-        }),
-      ]
+          Autoplay({
+            delay: autoplayDelay,
+            playOnInit: true,
+            stopOnInteraction: false, //禁用交互后停止自动播放
+          }),
+        ]
       : [],
   );
 
@@ -122,12 +122,15 @@ export function Slide({
   const renderContent = () => {
     if (items && items.length > 0) {
       return items.map((item, index) => (
-        <div key={item.id ?? index} className="min-w-0 shrink-0 grow-0 basis-full">
+        <div
+          key={item.id ?? index}
+          className="min-w-0 shrink-0 grow-0 basis-full"
+        >
           {renderItem ? (
             renderItem(item, index)
           ) : (
             <div
-              className="relative h-[360px] w-full md:h-[480px] bg-cover bg-center bg-no-repeat"
+              className="relative h-[360px] w-full bg-cover bg-center bg-no-repeat md:h-[480px]"
               style={{ backgroundImage: `url(${item.background})` }}
             />
           )}
@@ -139,7 +142,12 @@ export function Slide({
       return images.map((src, idx) => (
         <div key={idx} className="min-w-0 shrink-0 grow-0 basis-full">
           <div className="relative h-[360px] w-full md:h-[480px]">
-            <Image alt={`slide-${idx + 1}`} src={src} fill className="object-cover" />
+            <Image
+              alt={`slide-${idx + 1}`}
+              src={src}
+              fill
+              className="object-cover"
+            />
           </div>
         </div>
       ));
@@ -160,7 +168,11 @@ export function Slide({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <div ref={emblaRef} className="overflow-hidden" aria-roledescription="carousel">
+      <div
+        ref={emblaRef}
+        className="overflow-hidden"
+        aria-roledescription="carousel"
+      >
         <div className="flex">{renderContent()}</div>
       </div>
 
@@ -170,12 +182,12 @@ export function Slide({
           onClick={scrollPrev}
           aria-label="上一张"
           className={
-            "absolute sm:left-[12%] left-6 sm:top-[40%] top-1/2 z-10 flex size-20 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white shadow transition-opacity " +
+            "absolute left-6 top-1/2 z-10 flex size-20 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white shadow transition-opacity sm:left-[12%] sm:top-[40%] " +
             (showControls ? "opacity-100" : "pointer-events-none opacity-0")
           }
           style={{
             transform: `scale(${scale})`,
-            transformOrigin: "left center"
+            transformOrigin: "left center",
           }}
         >
           <ChevronLeftIcon className="size-15" />
@@ -188,12 +200,12 @@ export function Slide({
           onClick={scrollNext}
           aria-label="下一张"
           className={
-            "absolute sm:right-[12%] right-6 sm:top-[40%] top-1/2 z-10 flex size-20 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white shadow transition-opacity " +
+            "absolute right-6 top-1/2 z-10 flex size-20 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white shadow transition-opacity sm:right-[12%] sm:top-[40%] " +
             (showControls ? "opacity-100" : "pointer-events-none opacity-0")
           }
           style={{
             transform: `scale(${scale})`,
-            transformOrigin: "right center"
+            transformOrigin: "right center",
           }}
         >
           <ChevronRightIcon className="size-15" />
@@ -202,10 +214,10 @@ export function Slide({
 
       {showDots && (
         <div
-          className="pointer-events-none absolute bottom-9 left-1/2 z-10 flex -translate-x-1/2 gap-2 transform-gpu transition-transform"
+          className="pointer-events-none absolute bottom-9 left-1/2 z-10 flex -translate-x-1/2 transform-gpu gap-2 transition-transform"
           style={{
             transform: `translateX(-50%) scale(${scale})`,
-            transformOrigin: "center bottom"
+            transformOrigin: "center bottom",
           }}
         >
           {Array.from({ length: count }).map((_, idx) => (
@@ -222,6 +234,6 @@ export function Slide({
           ))}
         </div>
       )}
-    </div >
+    </div>
   );
 }

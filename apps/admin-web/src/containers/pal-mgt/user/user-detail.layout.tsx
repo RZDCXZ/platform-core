@@ -1,17 +1,17 @@
-import { UserOutlined } from '@ant-design/icons';
-import { DeviceLogType, PointUpdateType } from '@haivivi/pal-sdk-ts';
-import { Avatar, Form, InputNumber, Modal } from 'antd';
-import { Spin } from 'antd/lib';
-import { useState } from 'react';
-import { Outlet, UIMatch, useMatches, useParams } from 'react-router-dom';
+import { UserOutlined } from "@ant-design/icons";
+import { DeviceLogType, PointUpdateType } from "@haivivi/pal-sdk-ts";
+import { Avatar, Form, InputNumber, Modal } from "antd";
+import { Spin } from "antd/lib";
+import { useState } from "react";
+import { Outlet, UIMatch, useMatches, useParams } from "react-router-dom";
 
-import DetailLayout, { LinkProps, OperatorProps } from 'src/components/detail-layout';
-import ErrorBoundary from 'src/components/error-boundary';
-import { useMembershipByUid } from 'src/features/membership';
-import { useUser } from 'src/features/pal-user';
-import { ymdhms } from 'src/lib/lang/time';
-import { Entry, getMenuItems, RouteHandle } from 'src/lib/react-sitemap';
-import { pal } from 'src/services';
+import DetailLayout, { LinkProps, OperatorProps } from "src/components/detail-layout";
+import ErrorBoundary from "src/components/error-boundary";
+import { useMembershipByUid } from "src/features/membership";
+import { useUser } from "src/features/pal-user";
+import { ymdhms } from "src/lib/lang/time";
+import { Entry, getMenuItems, RouteHandle } from "src/lib/react-sitemap";
+import { pal } from "src/services";
 
 type UserDetailLayoutProps = {
   entries?: Entry[];
@@ -26,7 +26,7 @@ const UserDetailLayout: React.FC<UserDetailLayoutProps> = ({ entries }) => {
 
   // 找到match的pathname中包含id的第一个match
   const findMatch = matches.find((match) => match.pathname.includes(id));
-  const menuItems: any = getMenuItems(entries, findMatch.pathname + '/');
+  const menuItems: any = getMenuItems(entries, findMatch.pathname + "/");
 
   const [{ result: user, fetched: userFetched, error: userError }] = useUser(id);
 
@@ -89,27 +89,27 @@ const UserDetailLayout: React.FC<UserDetailLayoutProps> = ({ entries }) => {
   const links: LinkProps[] = [
     {
       url: `/pal/virtual-devices?uid=${id}`,
-      label: '虚拟设备',
+      label: "虚拟设备",
       disabled: !Boolean(id),
     },
     {
       url: `/pal/logs/device-log-timeline?_offset=0&types=${DeviceLogType.AIOT_INPUT_MESSAGE}&types=${DeviceLogType.AITO_OUTPUT_MESSAGE}&userIds=${id}`,
-      label: '对话日志',
+      label: "对话日志",
       disabled: !Boolean(id),
     },
     {
       url: `/pal/logs/device-log-timeline?_offset=0&userIds=${id}`,
-      label: '全部日志',
+      label: "全部日志",
       disabled: !Boolean(id),
     },
     {
       url: `/pal/membership/user-checkin?_offset=0&userId=${id}`,
-      label: '用户打卡记录',
+      label: "用户打卡记录",
       disabled: !Boolean(id),
     },
     {
       url: `/pal/membership/gear-checkin?_offset=0&userId=${id}`,
-      label: '设备打卡记录',
+      label: "设备打卡记录",
       disabled: !Boolean(id),
     },
   ];
@@ -117,15 +117,15 @@ const UserDetailLayout: React.FC<UserDetailLayoutProps> = ({ entries }) => {
   const operators: OperatorProps[] = [
     {
       url: `/pal/virtual-devices/new?uid=${id}`,
-      label: '创建虚拟设备',
+      label: "创建虚拟设备",
     },
     {
       url: `/pal/users/${id}/edit-membership`,
-      label: '编辑会员信息',
+      label: "编辑会员信息",
     },
     {
       url: `/pal/users/${id}/redeem-gift-card`,
-      label: '兑换礼品卡',
+      label: "兑换礼品卡",
     },
     {
       customOp: (
@@ -148,13 +148,13 @@ const UserDetailLayout: React.FC<UserDetailLayoutProps> = ({ entries }) => {
       <DetailLayout
         menuItems={menuItems}
         title={{
-          label: '用户名',
+          label: "用户名",
           content: user?.nickname,
         }}
         icon={
           <Avatar
             style={{
-              backgroundColor: '#01bafb',
+              backgroundColor: "#01bafb",
               marginRight: 4,
             }}
             size={30}
@@ -172,22 +172,22 @@ const UserDetailLayout: React.FC<UserDetailLayoutProps> = ({ entries }) => {
       <Outlet context={{ user, membership }} />
       {isModalVisible && (
         <Modal
-          title={isAddPoint ? '增加积分' : '减少积分'}
+          title={isAddPoint ? "增加积分" : "减少积分"}
           open={isModalVisible}
           onOk={handleOk}
           onCancel={handleCancel}
-          styles={{ body: { padding: '20px 0' } }}
+          styles={{ body: { padding: "20px 0" } }}
         >
           <Form form={form}>
             <Form.Item
               name="amount"
-              label={isAddPoint ? '增加数值' : '减少数值'}
+              label={isAddPoint ? "增加数值" : "减少数值"}
               rules={[
                 { required: true },
                 {
                   validator: (_, value) => {
                     if (value && !/^[1-9]\d*$/.test(value)) {
-                      return Promise.reject(new Error('请输入正整数'));
+                      return Promise.reject(new Error("请输入正整数"));
                     }
                     return Promise.resolve();
                   },

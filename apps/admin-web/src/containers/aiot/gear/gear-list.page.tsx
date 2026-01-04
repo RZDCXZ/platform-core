@@ -1,18 +1,18 @@
-import { ListProjectGearsRequest } from '@haivivi/aiot-sdk-ts';
-import dayjs from 'dayjs';
-import React from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { ListProjectGearsRequest } from "@haivivi/aiot-sdk-ts";
+import dayjs from "dayjs";
+import React from "react";
+import { useNavigate, useParams } from "react-router-dom";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { ExportModal } from 'src/components/xlsx-export-modal';
-import { useGearsList } from 'src/features/aiot-gear';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
-import { aiot } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { ExportModal } from "src/components/xlsx-export-modal";
+import { useGearsList } from "src/features/aiot-gear";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
+import { aiot } from "src/services";
 
-import { getGearColumns, ListRequest, SearchValues } from './gear.column';
-import { gearSearchItems } from './gear.search';
+import { getGearColumns, ListRequest, SearchValues } from "./gear.column";
+import { gearSearchItems } from "./gear.search";
 
 type SearchFormProps = {
   onSearch: (values: SearchValues) => void;
@@ -40,7 +40,7 @@ const defaultQuery: ListRequest = {
   _limit: 10,
   _offset: 0,
   _sort: ListProjectGearsRequest.Sort.CREATE_AT_DESC,
-  projectSearchCriteria: '',
+  projectSearchCriteria: "",
 };
 
 const toQuery = (projectKey: string, props: SearchValues): ListProjectGearsRequest => {
@@ -63,7 +63,7 @@ const GearListPage: React.FC = () => {
   const { _limit: limit = 10, _offset: offset = 0 } = listGearsState.request || {};
   const [{ exportVisible }, dispatch] = useSlice(reducers, initState);
 
-  const handleSearch: SearchFormProps['onSearch'] = (props) => {
+  const handleSearch: SearchFormProps["onSearch"] = (props) => {
     setSearch({ ...search, _offset: 0, ...props });
   };
   const handleRefresh = () => listGears(listGearsState.request);
@@ -87,7 +87,7 @@ const GearListPage: React.FC = () => {
         columns={columns}
         onAddNew={handleOpenEditor}
         loading={listGearsState.loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={listGearsState.result}
         onChange={handleSearch}
         onRefresh={handleRefresh}
@@ -103,7 +103,7 @@ const GearListPage: React.FC = () => {
           api={aiot.listProjectGears}
           args={listGearsState.request}
           columns={columns}
-          filename={`BubblePal设备管理-${dayjs().format('YYYY-MM-DD')}.xlsx`}
+          filename={`BubblePal设备管理-${dayjs().format("YYYY-MM-DD")}.xlsx`}
           onClose={dispatch.closeExport}
           title="BubblePal设备管理导出"
           total={listGearsState.total}

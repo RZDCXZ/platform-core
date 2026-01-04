@@ -75,7 +75,7 @@ export interface ListPartnerQuery {
   name_like?: string;
   limit?: number;
   offset?: number;
-  sort?: 'createAt' | '-createAt' | 'updateAt' | '-updateAt';
+  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
 }
 
 export interface CreatePartnerDto {

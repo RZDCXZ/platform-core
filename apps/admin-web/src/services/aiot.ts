@@ -1,13 +1,13 @@
-import { CoreAPIClient, ListProjectsRequest, Project } from '@haivivi/aiot-sdk-ts';
-import axios, { AxiosRequestConfig } from 'axios';
-import { isEmpty } from 'lodash';
+import { CoreAPIClient, ListProjectsRequest, Project } from "@haivivi/aiot-sdk-ts";
+import axios, { AxiosRequestConfig } from "axios";
+import { isEmpty } from "lodash";
 
-import { AIOT_ENDPOINT } from 'src/config';
-import { paramsSerializer } from 'src/lib/url';
-import { ApiError, PassApiError } from 'src/services/error';
-import { errorHandler, injectToken } from 'src/services/helpers';
+import { AIOT_ENDPOINT } from "src/config";
+import { paramsSerializer } from "src/lib/url";
+import { ApiError, PassApiError } from "src/services/error";
+import { errorHandler, injectToken } from "src/services/helpers";
 
-import { auth, getToken } from './auth';
+import { auth, getToken } from "./auth";
 
 const aiotInstance = axios.create({ baseURL: AIOT_ENDPOINT, paramsSerializer });
 aiotInstance.interceptors.request.use(injectToken(getToken));
@@ -21,7 +21,7 @@ export const passAiotApiErrors = (err: ApiError, map: { [key: string]: { [key: s
   const cacheKeys = [];
   if (!details.length || isEmpty(details)) return err;
   details.forEach(({ field, message }) => {
-    field.split(',').forEach((key) => {
+    field.split(",").forEach((key) => {
       cacheKeys.push(key);
       if (map[code]?.[String(key)]) {
         messageObj[key] = map[code]?.[String(key)];

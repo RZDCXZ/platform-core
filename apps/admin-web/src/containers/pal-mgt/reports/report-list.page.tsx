@@ -1,18 +1,18 @@
-import { ListReportsRequest } from '@haivivi/pal-sdk-ts';
-import { message } from 'antd';
-import dayjs from 'dayjs';
-import { isArray } from 'lodash';
+import { ListReportsRequest } from "@haivivi/pal-sdk-ts";
+import { message } from "antd";
+import dayjs from "dayjs";
+import { isArray } from "lodash";
 
-import { AdTable } from 'src/components/antd/ad-table';
-import { SearchForm } from 'src/components/antd/search-form';
-import { useReportsList } from 'src/features/report';
-import { useSearch } from 'src/hook/search';
-import { useSlice } from 'src/lib/react-slice';
-import { ExpanReport, pal } from 'src/services';
+import { AdTable } from "src/components/antd/ad-table";
+import { SearchForm } from "src/components/antd/search-form";
+import { useReportsList } from "src/features/report";
+import { useSearch } from "src/hook/search";
+import { useSlice } from "src/lib/react-slice";
+import { ExpanReport, pal } from "src/services";
 
-import { getReportsColumns } from './report.column';
-import { reportSearchItems } from './report.search';
-import { ReportView } from './report.view';
+import { getReportsColumns } from "./report.column";
+import { reportSearchItems } from "./report.search";
+import { ReportView } from "./report.view";
 
 type SearchValues = {
   timeAt?: any;
@@ -46,8 +46,8 @@ const reducers = {
 const toQuery = (props: SearchValues): ListReportsRequest => {
   const { timeAt, ...rest } = props;
   if (timeAt && isArray(timeAt) && timeAt[0] && timeAt[1]) {
-    rest.startAt_gte = dayjs(props.timeAt[0].toISOString()).startOf('minute').toISOString();
-    rest.endAt_lte = dayjs(props.timeAt[1].toISOString()).endOf('minute').toISOString();
+    rest.startAt_gte = dayjs(props.timeAt[0].toISOString()).startOf("minute").toISOString();
+    rest.endAt_lte = dayjs(props.timeAt[1].toISOString()).endOf("minute").toISOString();
   } else if (props.timeAt === null) {
     rest.startAt_gte = undefined;
     rest.endAt_lte = undefined;
@@ -61,7 +61,7 @@ const ReportListPage: React.FC = () => {
   const { _limit: limit = 10, _offset: offset = 0 } = listReportsState.request || {};
   const [{ drawerVisible, report: editedReport }, dispatch] = useSlice(reducers, initState);
 
-  const handleSearch: SearchFormProps['onSearch'] = (values) => {
+  const handleSearch: SearchFormProps["onSearch"] = (values) => {
     setSearch({
       ...search, // 上一次留存的查询条件
       _offset: 0, // 重置页码
@@ -72,7 +72,7 @@ const ReportListPage: React.FC = () => {
 
   const handleReleae = (report: ExpanReport) => {
     pal.releaseReport({ reportId: report.id }).then(() => {
-      message.success('发布成功');
+      message.success("发布成功");
       handleRefresh();
     });
   };
@@ -95,7 +95,7 @@ const ReportListPage: React.FC = () => {
         columns={reportsColumns}
         title="报告管理"
         loading={listReportsState.loading}
-        scroll={{ x: 'max-content' }}
+        scroll={{ x: "max-content" }}
         dataSource={listReportsState.result}
         onChange={handleSearch}
         onRefresh={handleRefresh}

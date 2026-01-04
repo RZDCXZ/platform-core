@@ -1,9 +1,9 @@
-import { PlanChannel, PlanType } from '@haivivi/pal-sdk-ts';
-import type { SelectProps } from 'antd';
-import { Select } from 'antd';
-import { isEmpty } from 'lodash';
+import { PlanChannel, PlanType } from "@haivivi/pal-sdk-ts";
+import type { SelectProps } from "antd";
+import { Select } from "antd";
+import { isEmpty } from "lodash";
 
-import { planChannelUiList, planPeriodUiList, planTypeUiList, usePlanList } from './crud';
+import { planChannelUiList, planPeriodUiList, planTypeUiList, usePlanList } from "./crud";
 
 /**
  * 套餐支付渠道选择
