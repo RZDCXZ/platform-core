@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.63.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.62.1...platform-core-v1.63.0) (2026-01-04)
+
+
+### Features
+
+* palgear 实现固件版本查询接口 ([#1623](https://github.com/haivivi/platform-core/issues/1623)) ([8a79d5c](https://github.com/haivivi/platform-core/commit/8a79d5c90d8b171139d8de3071d1b761a160745d))
+* 在 palgear 实现当前用户信息接口 ([#1616](https://github.com/haivivi/platform-core/issues/1616)) ([fd6b34d](https://github.com/haivivi/platform-core/commit/fd6b34df131816c8ea6b9e5ee5d9e9145f142f4d))
+* 实现上报积分消耗接口 ([#1622](https://github.com/haivivi/platform-core/issues/1622)) ([48a7d0a](https://github.com/haivivi/platform-core/commit/48a7d0a03b90312be068c817f7e640f3c1eede37))
+* 实现固件接口 ([#1614](https://github.com/haivivi/platform-core/issues/1614)) ([9fffcc7](https://github.com/haivivi/platform-core/commit/9fffcc7698dd40528393452c2e69f58a6562b67d))
+* 实现播放歌曲接口 ([#1621](https://github.com/haivivi/platform-core/issues/1621)) ([d4273ae](https://github.com/haivivi/platform-core/commit/d4273ae239ecb086a547dc34267fda7f005868b7))
+* 实现系列的资源接口 ([#1618](https://github.com/haivivi/platform-core/issues/1618)) ([9c6cc32](https://github.com/haivivi/platform-core/commit/9c6cc32912aef950fa4a4c6dde39419844b7457a))
+* 实现聊天模式的相关接口 ([#1601](https://github.com/haivivi/platform-core/issues/1601)) ([dde256b](https://github.com/haivivi/platform-core/commit/dde256b75fe5791f3d6b13cf70bbee89dcc94fbd))
+* 实现获取积分记录接口 ([#1624](https://github.com/haivivi/platform-core/issues/1624)) ([42f8be2](https://github.com/haivivi/platform-core/commit/42f8be2dd3ae6834b611c09b9ce68553de98fdf5))
+
 ## [1.62.1](https://github.com/haivivi/platform-core/compare/platform-core-v1.62.0...platform-core-v1.62.1) (2025-12-30)
 
 
