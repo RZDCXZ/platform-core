@@ -133,11 +133,11 @@ export function EditableCellInput({
           input: cn("", classNames?.input),
         }}
         onBlur={() => {
-          validateAndUpdate(value);
+          validateAndUpdate(Number(value));
         }}
         onKeyDown={(e) => {
           if (e.key === "Enter") {
-            validateAndUpdate(value);
+            validateAndUpdate(Number(value));
           }
         }}
         onChange={(val) => {
