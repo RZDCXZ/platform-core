@@ -5,9 +5,12 @@ import {
   getPodcast,
   getVirtualDeviceByGearId,
   changeVirtualDeviceChatMode as palChangeVirtualDeviceChatMode,
+  VirtualDevice,
 } from "@haivivi/pal-sdk-ts-fetch";
-import { Injectable } from "@nestjs/common";
+import { ForbiddenException, Injectable } from "@nestjs/common";
 import { VirtualDeviceChatMode } from "@repo/shared-module/virtual-device/dto/change-chat-mode";
+
+import { errCodes } from "src/common";
 
 import { ChangeChatModeDto } from "./dto/change-chat-mode.dto";
 import { ChatMode } from "./entities/chat-mode.entity";
@@ -15,10 +18,22 @@ import { ChatMode } from "./entities/chat-mode.entity";
 @Injectable()
 export class ChatModeService {
   async get(gearId: string) {
-    const vdRes = await getVirtualDeviceByGearId({ path: { gearId } });
-    const virtualDevice = vdRes.data;
-
-    return ChatMode.transToInstance(virtualDevice);
+    try {
+      const vdRes = await getVirtualDeviceByGearId({ path: { gearId } });
+      const virtualDevice = vdRes.data;
+      return ChatMode.transToInstance(virtualDevice);
+    } catch {
+      throw new ForbiddenException({
+        code: errCodes.VIRTUAL_DEVICE_NOT_BIND,
+        message: `Gear ${gearId} is not bound to any user.`,
+        details: [
+          {
+            field: "gearId",
+            message: `Gear ${gearId} is not bound to any user.`,
+          },
+        ],
+      });
+    }
   }
 
   /**
@@ -27,8 +42,22 @@ export class ChatModeService {
    * @param dto change virtual device chat type dto
    */
   async changeChatMode(gearId: string, dto: ChangeChatModeDto) {
-    const vdRes = await getVirtualDeviceByGearId({ path: { gearId } });
-    const virtualDevice = vdRes.data;
+    let virtualDevice: VirtualDevice;
+    try {
+      const vdRes = await getVirtualDeviceByGearId({ path: { gearId } });
+      virtualDevice = vdRes.data;
+    } catch {
+      throw new ForbiddenException({
+        code: errCodes.VIRTUAL_DEVICE_NOT_BIND,
+        message: `Gear ${gearId} is not bound to any user.`,
+        details: [
+          {
+            field: "gearId",
+            message: `Gear ${gearId} is not bound to any user.`,
+          },
+        ],
+      });
+    }
 
     const { chatMode, resourceId } = dto;
     if (chatMode === VirtualDeviceChatMode.CHAT_TOPIC && resourceId) {

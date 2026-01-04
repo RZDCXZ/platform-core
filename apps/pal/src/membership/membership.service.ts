@@ -1,4 +1,5 @@
 import {
+  ForbiddenException,
   forwardRef,
   Inject,
   Injectable,
@@ -439,6 +440,36 @@ export class MembershipService {
     dto: Pick<UpdatePointDto, "amount">,
   ) {
     const { amount } = dto;
+
+    // 先获取会员信息
+    const membership = await this.membershipModel.findById(membershipId).exec();
+    if (!membership) {
+      throw new NotFoundException({
+        code: errCodes.MEMBERSHIP_NOT_FOUND,
+        message: `Membership ${membershipId} not found.`,
+        details: [
+          {
+            field: "membershipId",
+            message: `Membership ${membershipId} not found.`,
+          },
+        ],
+      });
+    }
+
+    // 检查积分余额是否足够
+    if (membership.pointBalance < amount) {
+      throw new ForbiddenException({
+        code: errCodes.INSUFFICIENT_POINTS,
+        message: `Insufficient points. Current balance: ${membership.pointBalance}, required: ${amount}`,
+        details: [
+          {
+            field: "amount",
+            message: `Insufficient points. Current balance: ${membership.pointBalance}, required: ${amount}`,
+          },
+        ],
+      });
+    }
+
     return this.membershipModel
       .findByIdAndUpdate(
         membershipId,
