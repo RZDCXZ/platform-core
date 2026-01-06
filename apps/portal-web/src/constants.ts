@@ -204,6 +204,10 @@ export const createGicGenRecordErrCodes: Record<string, string> = {
   PLAN_NOT_FOUND_GENERAL_CAMPAIGN_ID: "促销的套餐已被删除，请重新选择",
 };
 
+export const presetPromptErrCodes: Record<string, string> = {
+  PRESET_PROMPT_NOT_FOUND: "预设提示词不存在",
+};
+
 export const tagErrCodes: Record<string, string> = {
   DUPLICATE_NAME: "标签名不可重复",
 };

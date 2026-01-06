@@ -94,7 +94,7 @@ export class PresetPromptController {
     const presetPrompt = await this.presetPromptService.get(presetPromptId);
     if (!presetPrompt)
       throw new NotFoundException({
-        code: errCodes.CHARACTER_NOT_FOUND,
+        code: errCodes.PRESET_PROMPT_NOT_FOUND,
         message: `Preset prompt ${presetPromptId} not found.`,
         details: [
           {
@@ -125,7 +125,7 @@ export class PresetPromptController {
     );
     if (!presetPrompt)
       throw new NotFoundException({
-        code: errCodes.CHARACTER_NOT_FOUND,
+        code: errCodes.PRESET_PROMPT_NOT_FOUND,
         message: `Preset ${presetPromptId} not found.`,
         details: [
           {

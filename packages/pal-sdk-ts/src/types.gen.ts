@@ -2066,7 +2066,7 @@ export type CreatePresetPromptDto = {
     /**
      * 提示词内容
      */
-    prompt: string;
+    prompt?: string;
     /**
      * 提示词图标
      */
@@ -4578,7 +4578,7 @@ export type PresetPrompt = {
     /**
      * 提示词内容
      */
-    prompt: string;
+    prompt?: string;
     /**
      * 提示词图标
      */

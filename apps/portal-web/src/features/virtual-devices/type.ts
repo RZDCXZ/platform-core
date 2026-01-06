@@ -2,6 +2,7 @@ import type { Character } from "@/features/character";
 import type { Playlist } from "@/features/playlist";
 
 import { Gender } from "../common/gender";
+import { PresetPrompt } from "../preset-prompt";
 
 export interface Child {
   gender?: Gender;
@@ -65,18 +66,6 @@ export interface Epithet {
   title?: string;
   description?: string;
   calculationState?: string;
-}
-
-export interface PresetPrompt {
-  title: string;
-  prompt: string;
-  icon?: string;
-  displayOrder?: number;
-  id: string;
-  createAt?: Date;
-  updateAt?: Date;
-  createBy?: string;
-  updateBy?: string;
 }
 
 export interface ChatSettings {

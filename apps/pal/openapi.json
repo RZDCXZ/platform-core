@@ -1,5 +1,5 @@
 {
-  "hash": "a09ddb54210fdf33834708568769e7c12e7ddc269d8e07cbd059f27712d5f6a7",
+  "hash": "dbb3e1ff41d9e6dd7af23ceac646fcebcf27efd6cc43dfc01abc9346898e7767",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -25001,7 +25001,6 @@
         },
         "required": [
           "title",
-          "prompt",
           "id"
         ]
       },
@@ -27410,8 +27409,7 @@
           }
         },
         "required": [
-          "title",
-          "prompt"
+          "title"
         ]
       },
       "UpdatePresetPromptDto": {

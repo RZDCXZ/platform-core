@@ -4,6 +4,7 @@ import {
   Disc3,
   MessageCircleMore,
   Podcast,
+  Sparkles,
   Tag,
 } from "lucide-react";
 
@@ -56,6 +57,13 @@ const menuItems: IMenuItem[] = [
     permissions: routes.apps.dce.album.index.permissions,
     url: routes.apps.dce.album.index.path,
     icon: <Disc3 size={16} />,
+  },
+  {
+    key: "dce-preset-prompt",
+    label: "预设提示词",
+    permissions: routes.apps.dce.presetPrompt.index.permissions,
+    url: routes.apps.dce.presetPrompt.index.path,
+    icon: <Sparkles size={16} />,
   },
   {
     key: "dce-tag",

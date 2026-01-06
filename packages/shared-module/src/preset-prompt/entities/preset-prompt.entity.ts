@@ -23,15 +23,15 @@ export class PresetPromptBaseDoc {
   /**
    * 提示词内容
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
   @ApiProperty({
     type: String,
     description: "提示词内容",
-    required: true,
+    required: false,
   })
-  prompt!: string;
+  prompt?: string;
 
   /**
    * 提示词图标

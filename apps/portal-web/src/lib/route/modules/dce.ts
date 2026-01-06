@@ -91,6 +91,12 @@ export const dceRoutes = {
       permissions: [dcePermissions.view],
     },
   },
+  presetPrompt: {
+    index: {
+      path: "/dce/preset-prompt",
+      permissions: [dcePermissions.view],
+    },
+  },
   tag: {
     index: {
       path: "/dce/tag",
