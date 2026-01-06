@@ -36,5 +36,11 @@ export class PointsConsumeResult {
     example: 100,
   })
   total: number;
+
+  @ApiProperty({
+    description: "积分是否不足",
+    example: false,
+  })
+  insufficient?: boolean;
 }
 

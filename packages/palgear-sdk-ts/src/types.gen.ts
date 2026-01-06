@@ -127,6 +127,10 @@ export type PointsConsumeResult = {
      * 当前总积分
      */
     total: number;
+    /**
+     * 积分是否不足
+     */
+    insufficient?: boolean;
 };
 
 export type PointsResult = {

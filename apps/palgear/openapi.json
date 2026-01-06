@@ -1,5 +1,5 @@
 {
-  "hash": "773aad14f02823f9f06103ea059a2dba82e7c842dd5e6990e96a176926a04308",
+  "hash": "790b4b2c2f378771c63570ebf06331cc7959f20454719f3fa593d7ce72c4e643",
   "openapi": "3.0.0",
   "paths": {
     "/palgear/v1/hello": {
@@ -801,6 +801,11 @@
             "type": "number",
             "description": "当前总积分",
             "example": 100
+          },
+          "insufficient": {
+            "type": "boolean",
+            "description": "积分是否不足",
+            "example": false
           }
         },
         "required": [

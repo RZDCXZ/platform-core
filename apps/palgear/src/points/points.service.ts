@@ -6,11 +6,7 @@ import {
   listDeviceLogsByTimeline,
   membershipSubtractPoint,
 } from "@haivivi/pal-sdk-ts-fetch";
-import {
-  ForbiddenException,
-  Injectable,
-  NotFoundException,
-} from "@nestjs/common";
+import { ForbiddenException, HttpStatus, Injectable, NotFoundException } from "@nestjs/common";
 import { DeviceLogType as PalgearDeviceLogType } from "@repo/shared-module/device-log/entities/enums";
 
 import { errCodes } from "src/common";
@@ -128,16 +124,27 @@ export class PointsService {
     const membership = membershipRes.data;
 
     // 3. 调用 subtractPoint 扣减积分
-    const result = await membershipSubtractPoint({
-      path: { membershipId: membership.id },
-      body: {
-        type: dto.type,
-        amount: dto.amount,
-        description: dto.description || "游戏消费",
-      },
-    });
+    try {
+      const result = await membershipSubtractPoint({
+        path: { membershipId: membership.id },
+        body: {
+          type: dto.type,
+          amount: dto.amount,
+          description: dto.description || "游戏消费",
+        },
+      });
 
-    return { total: result.data.pointBalance || 0 };
+      return { total: result.data.pointBalance || 0 };
+    } catch (error: any) {
+      if (error?.status === HttpStatus.TOO_MANY_REQUESTS) {
+        return {
+          total: membership.pointBalance || 0,
+          insufficient: true,
+        };
+      }
+      throw error;
+    }
+
   }
 
   /**
