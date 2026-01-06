@@ -1,4 +1,4 @@
-import { faker } from "@faker-js/faker";
+import { de, faker } from "@faker-js/faker";
 import { createProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
 import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
@@ -169,6 +169,7 @@ describe("gear check in (e2e)", () => {
         virtualDeviceId: virtualDevice.id,
         gearCheckInRecordId: createResult.id,
         amount: settings.checkInPoint,
+        description: "设备打卡",
       }),
     );
 
@@ -224,6 +225,7 @@ describe("gear check in (e2e)", () => {
         gearId: gear.id,
         virtualDeviceId: virtualDevice.id,
         amount: 100,
+        description: "设备打卡",
       }),
     );
 
@@ -253,6 +255,7 @@ describe("gear check in (e2e)", () => {
         virtualDeviceId: virtualDevice.id,
         gearCheckInRecordId: createResult.id,
         amount: settings.checkInPoint,
+        description: "设备打卡",
       }),
     );
   });

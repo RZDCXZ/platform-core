@@ -6,18 +6,14 @@ import {
   listDeviceLogsByTimeline,
   membershipSubtractPoint,
 } from "@haivivi/pal-sdk-ts-fetch";
-import {
-  ForbiddenException,
-  Injectable,
-  NotFoundException,
-} from "@nestjs/common";
+import { ForbiddenException, HttpStatus, Injectable, NotFoundException } from "@nestjs/common";
 import { DeviceLogType as PalgearDeviceLogType } from "@repo/shared-module/device-log/entities/enums";
 
 import { errCodes } from "src/common";
 import { settings } from "src/config";
 
 import { ConsumePointDto, ListPointsQueryDto } from "./dto";
-import { PointRecord, PointsResult } from "./entities/points.entity";
+import { PointRecord, PointsConsumeResult, PointsResult } from "./entities/points.entity";
 
 @Injectable()
 export class PointsService {
@@ -74,8 +70,27 @@ export class PointsService {
           }
         }
 
-        // 获取 title：优先使用 description，没有就先置空
-        const title = payload?.description ?? "";
+      // 获取 title
+      let title = payload?.description ?? "";
+      if (!title) {
+        switch (payload.type) {
+          case "USER_CHECK_IN":
+            title = "用户打卡";
+            break;
+          case "GEAR_CHECK_IN":
+            title = "设备打卡";
+            break;
+          case "ADJUST":
+            title = "管理员调整";
+            break;
+          case "GEAR_GAME_CONSUME":
+            title = "游戏消费";
+            break;
+          default:
+            title = "其他";
+            break;
+        }
+      }
 
         // 获取 amount：SUBTRACTED 的要取负值
         let amount = Number(payload?.amount ?? 0);
@@ -97,7 +112,7 @@ export class PointsService {
    * @param dto - 消耗积分参数
    * @returns 更新后的 membership
    */
-  async consumePoints(gearId: string, dto: ConsumePointDto) {
+  async consumePoints(gearId: string, dto: ConsumePointDto): Promise<PointsConsumeResult> {
     // 1. 通过 gearId 获取 gear，并使用 gear.bindTo 作为 uid
     const gear = await this.getGearByGearId(gearId);
     const uid = this.validateGearBinding(gear, gearId);
@@ -109,16 +124,27 @@ export class PointsService {
     const membership = membershipRes.data;
 
     // 3. 调用 subtractPoint 扣减积分
-    const result = await membershipSubtractPoint({
-      path: { membershipId: membership.id },
-      body: {
-        type: dto.type,
-        amount: dto.amount,
-        description: dto.description || "游戏消费",
-      },
-    });
+    try {
+      const result = await membershipSubtractPoint({
+        path: { membershipId: membership.id },
+        body: {
+          type: dto.type,
+          amount: dto.amount,
+          description: dto.description || "游戏消费",
+        },
+      });
 
-    return result.data;
+      return { total: result.data.pointBalance || 0 };
+    } catch (error: any) {
+      if (error?.status === HttpStatus.TOO_MANY_REQUESTS) {
+        return {
+          total: membership.pointBalance || 0,
+          insufficient: true,
+        };
+      }
+      throw error;
+    }
+
   }
 
   /**

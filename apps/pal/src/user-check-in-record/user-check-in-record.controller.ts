@@ -75,6 +75,7 @@ export class UserCheckInRecordController {
         type: UserPointUpdateType.USER_CHECK_IN,
         userCheckInRecordId: record.id,
         amount: settings.checkInPoint,
+        description: "用户打卡",
       },
     };
     setDeviceLogContext(res, deviceLogContext);
@@ -159,6 +160,7 @@ export class UserCheckInRecordController {
         type: UserPointUpdateType.USER_CHECK_IN,
         userCheckInRecordId: userCheckInRecord.id,
         amount: settings.checkInPoint,
+        description: "用户打卡",
       },
     };
     setDeviceLogContext(res, deviceLogContext);

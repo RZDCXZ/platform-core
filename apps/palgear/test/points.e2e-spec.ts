@@ -184,8 +184,7 @@ describe("points (e2e)", () => {
       .set("Accept", "application/json")
       .expect(200);
 
-    expect(consumeRes.body.uid).toBe(userMoked.user.id);
-    expect(typeof consumeRes.body.pointBalance).toBe("number");
+    expect(consumeRes.body.total).toBe(95);
 
     const listRes = await request(app.getHttpServer())
       .get("/points")
@@ -205,6 +204,20 @@ describe("points (e2e)", () => {
       (r: any) => r?.title === description && r?.amount === -amount,
     );
     expect(found).toBe(true);
+
+    const consumeRes1 = await request(app.getHttpServer())
+      .post("/points/@consume")
+      .send({
+        type: "GEAR_GAME_CONSUME",
+        amount: 10000,
+        description,
+      })
+      .set("Authorization", "Bearer " + gearToken)
+      .set("Content-Type", "application/json")
+      .set("Accept", "application/json")
+      .expect(200);
+    expect(consumeRes1.body.insufficient).toBe(true);
+    expect(consumeRes1.body.total).toBe(95);
   });
 
   it("points pagination via _limit", async () => {

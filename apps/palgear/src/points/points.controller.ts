@@ -16,7 +16,7 @@ import {
 import { RequestWithPassport } from "@repo/shared-module/auth/dto/passport-request.dto";
 
 import { ConsumePointDto, ListPointsQueryDto } from "./dto";
-import { PointsResult } from "./entities/points.entity";
+import { PointsConsumeResult, PointsResult } from "./entities/points.entity";
 import { PointsService } from "./points.service";
 
 @ApiTags("points")
@@ -61,6 +61,7 @@ export class PointsController {
   })
   @ApiOkResponse({
     description: "Points have been consumed",
+    type: PointsConsumeResult,
   })
   @HttpCode(200)
   @Post("@consume")

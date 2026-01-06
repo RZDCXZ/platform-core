@@ -1,6 +1,7 @@
 import {
-  ForbiddenException,
   forwardRef,
+  HttpException,
+  HttpStatus,
   Inject,
   Injectable,
   NotFoundException,
@@ -458,7 +459,7 @@ export class MembershipService {
 
     // 检查积分余额是否足够
     if (membership.pointBalance < amount) {
-      throw new ForbiddenException({
+      throw new HttpException({
         code: errCodes.INSUFFICIENT_POINTS,
         message: `Insufficient points. Current balance: ${membership.pointBalance}, required: ${amount}`,
         details: [
@@ -467,7 +468,7 @@ export class MembershipService {
             message: `Insufficient points. Current balance: ${membership.pointBalance}, required: ${amount}`,
           },
         ],
-      });
+      }, HttpStatus.TOO_MANY_REQUESTS);
     }
 
     return this.membershipModel

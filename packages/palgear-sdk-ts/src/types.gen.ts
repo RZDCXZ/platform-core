@@ -122,6 +122,17 @@ export type PointRecord = {
     amount: number;
 };
 
+export type PointsConsumeResult = {
+    /**
+     * 当前总积分
+     */
+    total: number;
+    /**
+     * 积分是否不足
+     */
+    insufficient?: boolean;
+};
+
 export type PointsResult = {
     /**
      * 当前总积分
@@ -279,7 +290,7 @@ export type ConsumePointData = {
     body: ConsumePointDto;
 };
 
-export type ConsumePointResponse = (unknown);
+export type ConsumePointResponse = (PointsConsumeResult);
 
 export type ConsumePointError = unknown;
 

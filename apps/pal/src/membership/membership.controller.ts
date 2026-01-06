@@ -627,6 +627,15 @@ export class MembershipController {
     const virtualDevice = virtualDeviceId
       ? await this.virtualDeviceService.get(virtualDeviceId)
       : null;
+    let description = dto.description || "";
+    if (!description) {
+      description =
+        dto.type === UserPointUpdateType.USER_CHECK_IN
+          ? "用户打卡"
+          : dto.type === UserPointUpdateType.GEAR_CHECK_IN
+          ? "设备打卡"
+          : "管理员调整";
+    }
     const deviceLogContext: Omit<
       CreateDeviceLogUserPointUpdatedDto,
       "userId" | "source"
@@ -648,6 +657,7 @@ export class MembershipController {
         ...(gearId && { gearId }),
         ...(virtualDeviceId && { virtualDeviceId }),
         amount: dto.amount,
+        description: description,
       },
     };
     setDeviceLogContext(res, deviceLogContext);
@@ -680,6 +690,15 @@ export class MembershipController {
     const virtualDevice = virtualDeviceId
       ? await this.virtualDeviceService.get(virtualDeviceId)
       : null;
+    let description = dto.description || "";
+    if (!description) {
+      description =
+        dto.type === UserPointUpdateType.USER_CHECK_IN
+          ? "用户打卡"
+          : dto.type === UserPointUpdateType.GEAR_CHECK_IN
+          ? "设备打卡"
+          : "管理员调整";
+    }
     const deviceLogContext: Omit<
       CreateDeviceLogUserPointUpdatedDto,
       "userId" | "source"
@@ -701,7 +720,7 @@ export class MembershipController {
         ...(gearId && { gearId }),
         ...(virtualDeviceId && { virtualDeviceId }),
         amount: dto.amount,
-        ...(dto.description && { description: dto.description }),
+        description: description,
       },
     };
     setDeviceLogContext(res, deviceLogContext);

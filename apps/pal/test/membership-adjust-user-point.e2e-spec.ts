@@ -125,6 +125,7 @@ describe("membership adjust user point (e2e)", () => {
         userId: user.id,
         type: "ADJUST",
         amount: 100,
+        description: "管理员调整",
       }),
     );
 
@@ -154,6 +155,7 @@ describe("membership adjust user point (e2e)", () => {
         userId: user.id,
         type: "ADJUST",
         amount: 50,
+        description: "管理员调整",
       }),
     );
   });
