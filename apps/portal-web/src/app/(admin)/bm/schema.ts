@@ -60,6 +60,7 @@ export const createMaterialSchema = z.object({
     required_error: "请选择周次",
     invalid_type_error: "请选择有效的日期",
   }),
+  parentMaterialId: z.string().optional(), // 父物料 ID（可选）
 });
 export type CreateMaterialSchemaType = z.infer<typeof createMaterialSchema>;
 

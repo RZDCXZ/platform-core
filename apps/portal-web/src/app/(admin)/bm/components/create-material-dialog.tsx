@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import {
   createMaterialAction,
   suggestCodeAction,
+  addMaterialBomItemAction,
 } from "@/app/(admin)/bm/action";
 import { useMaterial } from "@/app/(admin)/bm/context";
 import {
@@ -19,7 +20,7 @@ import dayjs from "@/dayjs-config";
 import { materialTypeTreeOptions } from "@/features/material/dto";
 
 export function CreateMaterialDialog() {
-  const { createDialogOpen, setCreateDialogOpen } = useMaterial();
+  const { createDialogOpen, setCreateDialogOpen, bomOptions } = useMaterial();
 
   const { form, handleSubmit, isLoading, resetForm } = useFormDialog({
     schema: createMaterialSchema,
@@ -28,6 +29,7 @@ export function CreateMaterialDialog() {
       type: undefined,
       week: undefined,
       code: "",
+      parentMaterialId: undefined,
     },
     async onSubmit(data, { toast, close, setError }) {
       // 拼接完整物料号（分类前缀 + 用户输入编码）
@@ -40,6 +42,21 @@ export function CreateMaterialDialog() {
         code: fullCode,
       });
       if (response.success) {
+        // 如果选择了父物料，将新物料添加到父物料的 BOM 中
+        if (data.parentMaterialId && response.data?.id) {
+          const bomResponse = await addMaterialBomItemAction(
+            data.parentMaterialId,
+            {
+              materialId: response.data.id,
+              quantity: 1,
+            },
+          );
+          if (!bomResponse.success) {
+            toast.error(
+              `物料创建成功，但添加到父物料失败: ${bomResponse.message || "未知错误"}`,
+            );
+          }
+        }
         toast.success("物料创建成功");
         resetForm();
         close();
@@ -145,6 +162,15 @@ export function CreateMaterialDialog() {
         baseDate={dayjs("2024-01-01").toDate()}
         minDate={dayjs("2024-01-01").toDate()}
         tooltipContent="自动计算所选日期至2024年1月1日的周次"
+      />
+      <FormCombobox
+        label="父物料（非必填）"
+        name="parentMaterialId"
+        placeholder="请选择"
+        control={form.control}
+        options={bomOptions}
+        searchAble
+        allowClear
       />
     </FormDialog>
   );
