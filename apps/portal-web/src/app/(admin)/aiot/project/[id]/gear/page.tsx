@@ -44,9 +44,8 @@ export default async function GearsPage(props: {
   const projectId = params.id;
 
   // 获取设备数据
-  const gears = await listProjectGears(projectId, {
+  const { gears, total } = await listProjectGears(projectId, {
     ...toQuery(searchParams),
-    count: false,
   });
 
   const project = await getProject(projectId);
@@ -93,7 +92,7 @@ export default async function GearsPage(props: {
       ) : (
         <GearProvider
           gears={gears ?? []}
-          total={gears.length || 0}
+          total={total || 0}
           projectId={projectId}
           pageIndex={
             searchParams.pageIndex ? Number(searchParams.pageIndex) : 0

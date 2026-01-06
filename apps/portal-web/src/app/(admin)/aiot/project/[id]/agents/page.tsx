@@ -43,9 +43,8 @@ export default async function AgentsPage(props: {
   const searchParams = await props.searchParams;
   const projectId = params.id;
 
-  const { agents } = await listProjectAgents(projectId, {
+  const { agents, total } = await listProjectAgents(projectId, {
     ...toQuery(searchParams),
-    count: false,
   });
 
   const project = await getProject(projectId);
@@ -91,7 +90,7 @@ export default async function AgentsPage(props: {
       ) : (
         <AgentProvider
           agents={agents ?? []}
-          total={agents.length || 0}
+          total={total || 0}
           projectId={projectId}
           pageIndex={
             searchParams.pageIndex ? Number(searchParams.pageIndex) : 0

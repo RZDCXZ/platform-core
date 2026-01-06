@@ -51,7 +51,11 @@ export async function listProjectGears(
       ...rest,
     },
   });
-  return res.data.map(toGear);
+  const _total = res.response.headers.get("x-total-count");
+  return {
+    gears: res.data.map(toGear),
+    total: _total !== null ? Number(_total) : undefined,
+  };
 }
 
 export async function createProjectGear(
