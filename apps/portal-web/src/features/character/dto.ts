@@ -1,10 +1,10 @@
 import { Gender } from "../common/gender";
 import { toLabel } from "../label";
+import { toTag } from "../tag";
 
-import type { Character, Tag } from "./types";
+import type { Character } from "./types";
 import type {
   Character as BaseCharacter,
-  Tag as BaseTag,
   CharacterType,
 } from "@haivivi/pal-sdk-ts-fetch";
 
@@ -22,18 +22,6 @@ const typeName: Record<CharacterType, string> = {
 export const toGenderName = (gender: Gender) => genderName[gender];
 
 export const toTypeName = (type: CharacterType) => typeName[type];
-
-export function toTag(tag: BaseTag): Tag {
-  return {
-    id: tag.id,
-    name: tag.name,
-    color: tag.color,
-    createAt: tag.createAt,
-    updateAt: tag.updateAt,
-    createBy: tag.createBy,
-    updateBy: tag.updateBy,
-  };
-}
 
 export function toCharacter(character: BaseCharacter): Character {
   return {

@@ -203,3 +203,7 @@ export const createGicGenRecordErrCodes: Record<string, string> = {
   GENERAL_CAMPAIGN_NOT_FOUND_GENERAL_CAMPAIGN_ID: "促销活动不存在",
   PLAN_NOT_FOUND_GENERAL_CAMPAIGN_ID: "促销的套餐已被删除，请重新选择",
 };
+
+export const tagErrCodes: Record<string, string> = {
+  DUPLICATE_NAME: "标签名不可重复",
+};

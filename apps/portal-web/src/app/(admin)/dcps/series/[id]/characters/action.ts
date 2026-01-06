@@ -14,12 +14,11 @@ import {
   CharacterWithAccessPolicy,
   ListCharacterByPolicyQuery,
   listCharacterInSeriesWithAccessPolicy,
-  listTags,
-  ListTagsQuery,
 } from "@/features/character";
 import { ShelfStatus } from "@/features/common/shelf";
 import { getDeviceSeries } from "@/features/device-series";
 import { listResourcePolicy } from "@/features/resource-policy";
+import { ListTagsQuery, listTags } from "@/features/tag";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 

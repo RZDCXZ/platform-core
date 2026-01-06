@@ -4,6 +4,7 @@ import {
   Disc3,
   MessageCircleMore,
   Podcast,
+  Tag,
 } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
@@ -55,6 +56,13 @@ const menuItems: IMenuItem[] = [
     permissions: routes.apps.dce.album.index.permissions,
     url: routes.apps.dce.album.index.path,
     icon: <Disc3 size={16} />,
+  },
+  {
+    key: "dce-tag",
+    label: "角色标签",
+    permissions: routes.apps.dce.tag.index.permissions,
+    url: routes.apps.dce.tag.index.path,
+    icon: <Tag size={16} />,
   },
 ];
 

@@ -6,17 +6,14 @@ import dayjs from "@/dayjs-config";
 import type {
   CharacterWithResourcePolicy,
   ListCharacterWithResourcePolicyQuery,
-  ListTagsQuery,
 } from "@/features/character";
-import {
-  listCharactersWithResourcePolicy,
-  listTags,
-} from "@/features/character";
+import { listCharactersWithResourcePolicy } from "@/features/character";
 import { ShelfStatus } from "@/features/common/shelf";
 import {
   createResourcePolicy,
   deleteResourcePolicy,
 } from "@/features/resource-policy";
+import { ListTagsQuery, listTags } from "@/features/tag";
 import { listTunedLlm, ListTunedLlmQuery } from "@/features/tuned-llm";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";

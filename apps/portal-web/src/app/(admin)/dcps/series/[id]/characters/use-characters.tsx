@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 
 import { setDisplayOrder } from "@/app/(admin)/dcps/series/[id]/characters/action";
 import type { AccessPolicyListResult } from "@/features/access-policy";
-import type { CharacterWithAccessPolicy, Tag } from "@/features/character";
+import type { CharacterWithAccessPolicy } from "@/features/character";
+import { Tag } from "@/features/tag";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list.tsx";
 

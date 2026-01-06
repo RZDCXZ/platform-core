@@ -5,11 +5,12 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { type CreateAccessPolicyDto } from "@/features/access-policy";
-import { type Character, type Tag } from "@/features/character";
+import { type Character } from "@/features/character";
 import { ChatTopic } from "@/features/chat-topics";
 import { DeviceSeries } from "@/features/device-series";
 import type { Label } from "@/features/label";
 import { Namespace } from "@/features/namespace";
+import { Tag } from "@/features/tag";
 import { TunedLLM } from "@/features/tuned-llm";
 import type { Voice } from "@/features/voice";
 import { createHookedContext } from "@/hooks/create-hooked-context";
@@ -166,7 +167,7 @@ const useHook = ({
         columnId === "_batch"
           ? (value as Record<string, unknown>)
           : (columnId === "tunedLLMBackupId" || columnId === "voiceBackupId") &&
-              value === ""
+            value === ""
             ? { [columnId]: null }
             : { [columnId]: value };
       const response = await callActionWithIntercept(

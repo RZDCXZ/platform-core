@@ -12,7 +12,6 @@ import {
 } from "@/features/access-policy";
 import type {
   CreateCharacterDto,
-  ListTagsQuery,
   UpdateCharacterDto,
 } from "@/features/character";
 import {
@@ -22,7 +21,6 @@ import {
   deleteCharacter,
   getCharacterRaw,
   listCharacters,
-  listTags,
   updateCharacter,
 } from "@/features/character";
 import { listChatTopics } from "@/features/chat-topics";
@@ -37,6 +35,7 @@ import {
   type CreateFigurineDto,
 } from "@/features/figurine";
 import { listScopes } from "@/features/namespace";
+import { listTags, ListTagsQuery } from "@/features/tag";
 import {
   createTrigger,
   deleteTrigger,

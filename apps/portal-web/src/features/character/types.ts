@@ -3,6 +3,7 @@ import { Label } from "@/features/label";
 
 import { Gender } from "../common/gender";
 import { MediaAssets } from "../common/media-asset";
+import { Tag } from "../tag";
 import { TunedLLM } from "../tuned-llm";
 
 import type {
@@ -14,16 +15,6 @@ import type {
 import type { AccessPolicy } from "src/features/access-policy";
 import type { ResourcePolicy } from "src/features/resource-policy";
 import type { Voice } from "src/features/voice";
-
-interface Tag {
-  name: string;
-  color: string;
-  id: string;
-  createAt?: Date;
-  updateAt?: Date;
-  createBy?: string;
-  updateBy?: string;
-}
 
 export interface CharacterMediaAssets {
   avatar?: MediaAssets;
@@ -145,15 +136,6 @@ interface UpdateCharacterDto extends Omit<CreateCharacterDto, "type" | "name"> {
   name?: string;
 }
 
-interface ListTagsQuery {
-  name?: string[];
-  name_like?: string;
-  color?: string;
-  limit?: number;
-  offset?: number;
-  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
-}
-
 interface CharacterWithAccessPolicy extends Character {
   accessPolicy?: AccessPolicy;
 }
@@ -200,10 +182,8 @@ export type {
   ListCharactersQuery,
   ListCharacterWithAccessPolicyQuery,
   ListCharacterWithResourcePolicyQuery,
-  ListTagsQuery,
   Person,
   ResourceType,
   ScopeLevel,
-  Tag,
   UpdateCharacterDto,
 };

@@ -19,10 +19,8 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-
-import { listTags } from "../service";
-
-import type { ListTagsQuery, Tag } from "../types";
+import type { Tag } from "@/features/tag";
+import { ListTagsQuery, listTags } from "@/features/tag";
 
 interface TagSelectProps extends Omit<ControlledComboboxProps, "options"> {
   query?: ListTagsQuery; // 查询条件

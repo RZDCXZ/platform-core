@@ -91,4 +91,10 @@ export const dceRoutes = {
       permissions: [dcePermissions.view],
     },
   },
+  tag: {
+    index: {
+      path: "/dce/tag",
+      permissions: [dcePermissions.view],
+    },
+  },
 };
