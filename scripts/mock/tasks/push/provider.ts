@@ -7,6 +7,7 @@ import {
 } from "@haivivi/push-sdk-ts-fetch";
 import { settings } from "../../settings";
 import pLimit from "p-limit";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 const generateChannelConfigAndExtras = (type: string) => {
@@ -166,7 +167,7 @@ export const cookPushProviders = async (count: number = 100) => {
           notes: faker.lorem.sentence(),
         },
       };
-      await createProvider({ body: dto });
+      await safeCreate(() => createProvider({ body: dto }));
     }),
   );
 
@@ -196,7 +197,7 @@ export const cookPushProviders = async (count: number = 100) => {
           notes: faker.lorem.sentence(),
         },
       };
-      await createProvider({ body: dto });
+      await safeCreate(() => createProvider({ body: dto }));
     }),
   );
 

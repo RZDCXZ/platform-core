@@ -8,6 +8,7 @@ import dayjs from "dayjs";
 import { range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookGeneralCampaigns = async (count: number = 100) => {
@@ -36,9 +37,11 @@ export const cookGeneralCampaigns = async (count: number = 100) => {
   await Promise.all(
     randomDtos.map((item) =>
       limit(async () =>
-        createGeneralCampaign({
-          body: item,
-        }),
+        safeCreate(() =>
+          createGeneralCampaign({
+            body: item,
+          }),
+        ),
       ),
     ),
   );

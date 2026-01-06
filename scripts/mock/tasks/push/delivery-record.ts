@@ -11,6 +11,7 @@ import {
 } from "@haivivi/push-sdk-ts-fetch";
 import { settings } from "../../settings";
 import pLimit from "p-limit";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 // 状态权重配置，确保各种状态都有足够的数据
@@ -205,7 +206,7 @@ export const cookDeliveryRecords = async (count: number = 100) => {
                   channelType: type,
                 };
 
-                await createDeliveryRecord({ body: dto });
+                await safeCreate(() => createDeliveryRecord({ body: dto }));
               } catch (error: any) {
                 // ignore errors
               }

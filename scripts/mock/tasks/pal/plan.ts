@@ -8,6 +8,7 @@ import {
 import { random, range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 const cookChannels = (): PlanChannelItem[] => {
@@ -45,26 +46,30 @@ export const cookPlans = async (count: number = 100) => {
   });
 
   await Promise.all(
-    randomModels.map((item) => limit(() => createPlan({ body: item }))),
+    randomModels.map((item) =>
+      limit(() => safeCreate(() => createPlan({ body: item }))),
+    ),
   );
 
-  await createPlan({
-    body: {
-      name: `套餐 首绑`,
-      channelItems: [
-        {
-          channel: "DEVICE_FIRST_BIND",
-          config: faker.finance.accountNumber(),
-        },
-      ],
-      type: faker.helpers.arrayElement(["ONE_TIME", "SUBSCRIPTION"]),
-      period: faker.helpers.arrayElement(
-        Object.values(["MONTH", "QUARTER", "YEAR"]),
-      ),
-      originalPrice: faker.finance.amount({ min: 10, max: 50 }),
-      discountPrice: faker.finance.amount({ min: 10, max: 50 }),
-      firsttimePrice: faker.finance.amount({ min: 10, max: 50 }),
-      enableFirsttimePrice: faker.helpers.arrayElement([true, false]),
-    },
-  });
+  await safeCreate(() =>
+    createPlan({
+      body: {
+        name: `套餐 首绑`,
+        channelItems: [
+          {
+            channel: "DEVICE_FIRST_BIND",
+            config: faker.finance.accountNumber(),
+          },
+        ],
+        type: faker.helpers.arrayElement(["ONE_TIME", "SUBSCRIPTION"]),
+        period: faker.helpers.arrayElement(
+          Object.values(["MONTH", "QUARTER", "YEAR"]),
+        ),
+        originalPrice: faker.finance.amount({ min: 10, max: 50 }),
+        discountPrice: faker.finance.amount({ min: 10, max: 50 }),
+        firsttimePrice: faker.finance.amount({ min: 10, max: 50 }),
+        enableFirsttimePrice: faker.helpers.arrayElement([true, false]),
+      },
+    }),
+  );
 };

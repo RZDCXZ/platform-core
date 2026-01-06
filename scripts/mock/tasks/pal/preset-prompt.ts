@@ -4,6 +4,7 @@ import {
 } from "@haivivi/pal-sdk-ts-fetch";
 import { settings } from "../../settings";
 import pLimit from "p-limit";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookPresetPrompts = async () => {
@@ -61,7 +62,7 @@ export const cookPresetPrompts = async () => {
   ];
   await Promise.all(
     presetPrompts.map((item) =>
-      limit(() => createPresetPrompt({ body: item })),
+      limit(() => safeCreate(() => createPresetPrompt({ body: item }))),
     ),
   );
 };

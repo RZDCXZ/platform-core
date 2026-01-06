@@ -9,6 +9,7 @@ import {
 import { includes, range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 import { getUsersWithToken } from "../index";
 const limit = pLimit(settings.concurrency);
 
@@ -59,9 +60,11 @@ export const cookAchievementProgress = async (count: number = 100) => {
         const { dto } = progress;
         setTimeout(
           () => {
-            createAchievementProgress({
-              body: dto,
-            });
+            safeCreate(() =>
+              createAchievementProgress({
+                body: dto,
+              }),
+            );
           },
           faker.number.int({ min: 1000, max: 5000 }),
         );

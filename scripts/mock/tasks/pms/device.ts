@@ -19,6 +19,7 @@ import {
 } from "@haivivi/portal-sdk-ts-fetch";
 import { settings } from "../../settings";
 import pLimit from "p-limit";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 async function createMultipleDeviceGenRecords(count: number = 20) {
@@ -58,17 +59,19 @@ async function createMultipleDeviceGenRecords(count: number = 20) {
       ).data.length === 0
     ) {
       //创建资源策略
-      await createResourcePolicy({
-        body: {
-          scopeLevel: "PARTNER",
-          resourceType: "DEVICE_SERIES",
-          displayName: `合作伙伴${partner.id}的经销商${series.id}的访问策略`,
-          title: faker.string.alphanumeric(10),
-          scope: partner.id,
-          resource: series.id,
-          displayOrder: faker.number.int({ min: 1, max: 100 }),
-        } as CreateResourcePolicyDto,
-      });
+      await safeCreate(() =>
+        createResourcePolicy({
+          body: {
+            scopeLevel: "PARTNER",
+            resourceType: "DEVICE_SERIES",
+            displayName: `合作伙伴${partner.id}的经销商${series.id}的访问策略`,
+            title: faker.string.alphanumeric(10),
+            scope: partner.id,
+            resource: series.id,
+            displayOrder: faker.number.int({ min: 1, max: 100 }),
+          } as CreateResourcePolicyDto,
+        }),
+      );
     }
     if (
       (
@@ -82,17 +85,19 @@ async function createMultipleDeviceGenRecords(count: number = 20) {
         })
       ).data.length === 0
     ) {
-      await createResourcePolicy({
-        body: {
-          scopeLevel: "PARTNER",
-          resourceType: "DEVICE_MFR",
-          displayName: `合作伙伴${partner.id}的制造商${mfr.id}的访问策略`,
-          title: faker.string.alphanumeric(10),
-          scope: partner.id,
-          resource: mfr.id,
-          displayOrder: faker.number.int({ min: 1, max: 100 }),
-        } as CreateResourcePolicyDto,
-      });
+      await safeCreate(() =>
+        createResourcePolicy({
+          body: {
+            scopeLevel: "PARTNER",
+            resourceType: "DEVICE_MFR",
+            displayName: `合作伙伴${partner.id}的制造商${mfr.id}的访问策略`,
+            title: faker.string.alphanumeric(10),
+            scope: partner.id,
+            resource: mfr.id,
+            displayOrder: faker.number.int({ min: 1, max: 100 }),
+          } as CreateResourcePolicyDto,
+        }),
+      );
     }
     if (
       (
@@ -106,29 +111,35 @@ async function createMultipleDeviceGenRecords(count: number = 20) {
         })
       ).data.length === 0
     ) {
-      await createResourcePolicy({
-        body: {
-          scopeLevel: "PARTNER",
-          resourceType: "DEVICE_SELLER",
-          displayName: `合作伙伴${partner.id}的销售渠道${seller.id}的访问策略`,
-          title: faker.string.alphanumeric(10),
-          scope: partner.id,
-          resource: seller.id,
-          displayOrder: faker.number.int({ min: 1, max: 100 }),
-        } as CreateResourcePolicyDto,
-      });
+      await safeCreate(() =>
+        createResourcePolicy({
+          body: {
+            scopeLevel: "PARTNER",
+            resourceType: "DEVICE_SELLER",
+            displayName: `合作伙伴${partner.id}的销售渠道${seller.id}的访问策略`,
+            title: faker.string.alphanumeric(10),
+            scope: partner.id,
+            resource: seller.id,
+            displayOrder: faker.number.int({ min: 1, max: 100 }),
+          } as CreateResourcePolicyDto,
+        }),
+      );
     }
 
-    const createRecordResponse = await pmsCreateDeviceGenRecord({
-      body: {
-        seriesId: series.id,
-        sellerId: seller.id,
-        mfrId: mfr.id,
-        mfrWeek: `${faker.number.int({ min: 2024, max: 2028 })}${faker.number.int({ min: 1, max: 52 })}`,
-        sku: faker.string.alphanumeric(10),
-        quantity: faker.number.int({ min: 1, max: count }),
-      },
-    });
+    const createRecordResponse = await safeCreate(() =>
+      pmsCreateDeviceGenRecord({
+        body: {
+          type: "PRODUCTION",
+          seriesId: series.id,
+          sellerId: seller.id,
+          mfrId: mfr.id,
+          mfrWeek: `${faker.number.int({ min: 2024, max: 2028 })}${faker.number.int({ min: 1, max: 52 })}`,
+          sku: faker.string.alphanumeric(10),
+          quantity: faker.number.int({ min: 1, max: count }),
+        },
+      }),
+    );
+    if (!createRecordResponse) return;
     const recordId = createRecordResponse.data.id;
 
     // Check the status of the created record
@@ -163,13 +174,15 @@ export const cookDevices = async (count: number = 100) => {
   await Promise.all(
     tempDevices.map((item) =>
       limit(async () => {
-        await createProjectGear({
-          path: { projectSearchCriteria: `key:${settings.pal.project.key}` },
-          body: {
-            eid: item.eid,
-            sn: item.sn,
-          },
-        });
+        await safeCreate(() =>
+          createProjectGear({
+            path: { projectSearchCriteria: `key:${settings.pal.project.key}` },
+            body: {
+              eid: item.eid,
+              sn: item.sn,
+            },
+          }),
+        );
         if (faker.datatype.boolean()) {
           outboundDevice({
             path: { deviceIdOrSN: item.id },

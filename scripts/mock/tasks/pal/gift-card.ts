@@ -9,6 +9,7 @@ import dayjs from "dayjs";
 import { range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookGiftCards = async (count: number = 100) => {
@@ -44,13 +45,11 @@ export const cookGiftCards = async (count: number = 100) => {
   await Promise.all(
     randomDtos.map((item) =>
       limit(async () => {
-        try {
+        await safeCreate(() =>
           createGiftCard({
             body: item,
-          });
-        } catch (error) {
-          console.log(error);
-        }
+          }),
+        );
       }),
     ),
   );

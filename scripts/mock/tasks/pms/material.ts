@@ -10,6 +10,7 @@ import {
 import { random, range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 enum MaterialType {
@@ -105,22 +106,26 @@ export const cookMaterials = async (count = 50) => {
     range(count).map(() =>
       limit(async () => {
         const archived = Boolean(Math.random() > 0.7);
-        const materialResp = await createMaterial({
-          body: {
-            name: faker.commerce.productMaterial(),
-            picture: faker.image.url(),
-            type: faker.helpers.arrayElement(Object.values(MaterialType)),
-            texture: faker.helpers.arrayElement(Object.values(MaterialTexture)),
-            color: faker.helpers.arrayElement(Object.values(MaterialColor)),
-            week: faker.date.recent({ days: 365 }),
-            description:
-              "规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述",
-            remark: faker.lorem.sentence(),
-            archived,
-            archiveAt: archived ? faker.date.recent() : undefined,
-          },
-        });
-        materials.push(materialResp.data);
+        const materialResp = await safeCreate(() =>
+          createMaterial({
+            body: {
+              name: faker.commerce.productMaterial(),
+              picture: faker.image.url(),
+              type: faker.helpers.arrayElement(Object.values(MaterialType)),
+              texture: faker.helpers.arrayElement(Object.values(MaterialTexture)),
+              color: faker.helpers.arrayElement(Object.values(MaterialColor)),
+              week: faker.date.recent({ days: 365 }),
+              description:
+                "规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述规格描述",
+              remark: faker.lorem.sentence(),
+              archived,
+              archiveAt: archived ? faker.date.recent() : undefined,
+            },
+          }),
+        );
+        if (materialResp) {
+          materials.push(materialResp.data);
+        }
       }),
     ),
   );

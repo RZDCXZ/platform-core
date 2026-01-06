@@ -5,6 +5,7 @@ import { range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
 import { getUsersWithToken } from "../index";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 enum FeedbackType {
@@ -47,16 +48,9 @@ export const cookFeedbacks = async (count: number = 100) => {
 
   await Promise.all(
     feedbacks.map(({ dto, userId }) =>
-      limit(async () =>
-        setTimeout(
-          () => {
-            createFeedback({
-              body: dto,
-            });
-          },
-          faker.number.int({ min: 1000, max: 5000 }),
-        ),
-      ),
+      limit(async () => {
+        await safeCreate(() => createFeedback({ body: dto }));
+      }),
     ),
   );
 };

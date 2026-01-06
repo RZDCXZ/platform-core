@@ -4,6 +4,7 @@ import {
   CreateNamespaceDto,
 } from "@haivivi/auth-sdk-ts-fetch";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 
 export const cookNamespaces = async () => {
   const namespaces: CreateNamespaceDto[] = [
@@ -93,8 +94,10 @@ export const cookNamespaces = async () => {
   ];
 
   for (let index = 0; index < namespaces.length; index++) {
-    await createNamespace({
-      body: namespaces[index]!,
-    });
+    await safeCreate(() =>
+      createNamespace({
+        body: namespaces[index]!,
+      }),
+    );
   }
 };

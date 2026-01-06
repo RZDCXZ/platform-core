@@ -7,6 +7,7 @@ import {
 import { times } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookFigurines = async (count: number = 100) => {
@@ -86,7 +87,7 @@ export const cookFigurines = async (count: number = 100) => {
             },
           },
         };
-        await createFigurine({ body: dto });
+        await safeCreate(() => createFigurine({ body: dto }));
       }),
     ),
   );

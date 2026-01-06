@@ -2,6 +2,7 @@ import {
   createAchievementType,
   CreateAchievementTypeDto,
 } from "@haivivi/pal-sdk-ts-fetch";
+import { safeCreate } from "../../utils/safe-create";
 
 export const cookAchievementTypes = async () => {
   const achievementTypes: CreateAchievementTypeDto[] = [
@@ -17,9 +18,11 @@ export const cookAchievementTypes = async () => {
   ];
   await Promise.all(
     achievementTypes.map(async (item) =>
-      createAchievementType({
-        body: item,
-      }),
+      safeCreate(() =>
+        createAchievementType({
+          body: item,
+        }),
+      ),
     ),
   );
 };

@@ -2,6 +2,7 @@ import { fakerZH_CN as faker } from "@faker-js/faker";
 import { createProject, CreateProjectDto } from "@haivivi/push-sdk-ts-fetch";
 import { settings } from "../../settings";
 import pLimit from "p-limit";
+import { safeCreate } from "../../utils/safe-create";
 
 const limit = pLimit(settings.concurrency);
 
@@ -22,7 +23,7 @@ export const cookPushProjects = async (count: number = 100) => {
       icon: faker.image.personPortrait(),
       bundleId: faker.string.uuid(),
     };
-    await createProject({ body: demoDto });
+    await safeCreate(() => createProject({ body: demoDto }));
   } catch {
     // 如果已存在同名项目，忽略错误
   }
@@ -39,7 +40,7 @@ export const cookPushProjects = async (count: number = 100) => {
           icon: faker.image.personPortrait(),
           bundleId: faker.string.uuid(),
         };
-        await createProject({ body: dto });
+        await safeCreate(() => createProject({ body: dto }));
       }),
     ),
   );

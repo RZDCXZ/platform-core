@@ -8,6 +8,7 @@ import {
 import { times } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookUserFigurineTokens = async (count: number = 100) => {
@@ -24,7 +25,7 @@ export const cookUserFigurineTokens = async (count: number = 100) => {
           owner: faker.helpers.arrayElement(users),
           nickname: faker.person.firstName(),
         };
-        await createUserFigurineToken({ body: dto });
+        await safeCreate(() => createUserFigurineToken({ body: dto }));
       }),
     ),
   );

@@ -7,6 +7,7 @@ import {
 import { range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookDeviceGiftCards = async (count: number = 100) => {
@@ -27,13 +28,11 @@ export const cookDeviceGiftCards = async (count: number = 100) => {
   await Promise.all(
     randomDtos.map((item) =>
       limit(async () => {
-        try {
+        await safeCreate(() =>
           createDeviceGiftCard({
             body: item,
-          });
-        } catch (error) {
-          console.log(error);
-        }
+          }),
+        );
       }),
     ),
   );

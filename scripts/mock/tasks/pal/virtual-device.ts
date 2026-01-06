@@ -15,6 +15,7 @@ import { range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
 import { getUsersWithToken } from "../index";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 const getMiTheoryScore = () =>
@@ -48,25 +49,32 @@ export const cookVirtualDevices = async (count: number = 100) => {
     range(count).map(() =>
       limit(async () => {
         const user = faker.helpers.arrayElement(users);
-        const res = await createVirtualDevice({
-          body: {
-            avatar: faker.image.personPortrait(),
-            name: faker.commerce.productName(),
-            uid: user.id,
-            child: {
-              name: faker.person.fullName(),
-              birthday: faker.date.past(),
-              gender: faker.helpers.arrayElement(["MALE", "FEMALE", "UNKNOWN"]),
-              calcGender: faker.helpers.arrayElement([
-                "MALE",
-                "FEMALE",
-                "UNKNOWN",
-              ]),
-              calcAge: faker.number.int(10),
-              relationship: faker.helpers.arrayElement(relationships),
+        const res = await safeCreate(() =>
+          createVirtualDevice({
+            body: {
+              avatar: faker.image.personPortrait(),
+              name: faker.commerce.productName(),
+              uid: user.id,
+              child: {
+                name: faker.person.fullName(),
+                birthday: faker.date.past(),
+                gender: faker.helpers.arrayElement([
+                  "MALE",
+                  "FEMALE",
+                  "UNKNOWN",
+                ]),
+                calcGender: faker.helpers.arrayElement([
+                  "MALE",
+                  "FEMALE",
+                  "UNKNOWN",
+                ]),
+                calcAge: faker.number.int(10),
+                relationship: faker.helpers.arrayElement(relationships),
+              },
             },
-          },
-        });
+          }),
+        );
+        if (!res) return;
         const vd = res.data;
 
         // change character
@@ -108,9 +116,12 @@ export const cookVirtualDevices = async (count: number = 100) => {
         });
 
         // invite family member
-        const invition = await createInvitation({
-          body: { virtualDeviceId: vd.id },
-        });
+        const invition = await safeCreate(() =>
+          createInvitation({
+            body: { virtualDeviceId: vd.id },
+          }),
+        );
+        if (!invition) return;
         // confirm to join family members
         const familyMemberResp = await acceptInvitation({
           path: { invitationId: invition.data.id },

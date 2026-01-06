@@ -16,6 +16,7 @@ import {
   ResourcePolicyResourceType,
   ResourcePolicyScopeLevel,
 } from "@haivivi/portal-sdk-ts-fetch";
+import { safeCreate } from "../../utils/safe-create";
 
 const resourcePolicyScopeLevelUiList = [{ value: "PARTNER", text: "合作伙伴" }];
 
@@ -127,18 +128,13 @@ export const cookResourcePolicy = async (count: number = 100) => {
 
   await Promise.all(
     resourcePolicyDtos.map(async (item) => {
-      try {
-        return await createResourcePolicy({
+      await safeCreate(() =>
+        createResourcePolicy({
           body: {
             ...item,
           },
-        });
-      } catch (error) {
-        // Ignore duplicate errors, log others
-        if (error instanceof Error && !error.message.includes("duplicate")) {
-          console.error(`Failed to create resource policy: ${error.message}`);
-        }
-      }
+        }),
+      );
     }),
   );
 };

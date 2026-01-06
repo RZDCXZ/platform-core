@@ -12,6 +12,7 @@ import {
 import { range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 import { district } from "./district.data";
 const limit = pLimit(settings.concurrency);
 const districts = [
@@ -29,7 +30,10 @@ export const cookUsers = async (count: number = 100) => {
           username: faker.internet.username().replace(/\./g, "_"),
           password: "Hai12345",
         };
-        const userResp = await register({ body: registerDto });
+        const userResp = await safeCreate(() =>
+          register({ body: registerDto }),
+        );
+        if (!userResp) return;
         const user = userResp.data?.user;
 
         const updateDto: UpdateUserDto = {
@@ -76,16 +80,21 @@ export const cookAdminUsers = async () => {
   await Promise.all(
     adminUsers.map((admin) =>
       limit(async () => {
-        const createResp = await createUser({
-          body: admin,
-        });
+        const createResp = await safeCreate(() =>
+          createUser({
+            body: admin,
+          }),
+        );
+        if (!createResp) return;
         const createdAdmin = createResp.data;
-        await createSession({
-          body: {
-            uid: createdAdmin.id,
-            expireAt: new Date(Date.now() + 1000 * 60 * 60 * 24 * 365 * 10),
-          },
-        });
+        await safeCreate(() =>
+          createSession({
+            body: {
+              uid: createdAdmin.id,
+              expireAt: new Date(Date.now() + 1000 * 60 * 60 * 24 * 365 * 10),
+            },
+          }),
+        );
       }),
     ),
   );
@@ -116,7 +125,7 @@ export const cookEmployee = async (count = 30) => {
           ],
           dialingPrefix: "+86",
         };
-        await createUser({ body: dto });
+        await safeCreate(() => createUser({ body: dto }));
       }),
     ),
   );
@@ -227,9 +236,11 @@ export const cookPartnerUsers = async () => {
   await Promise.all(
     partnerUsers.map((user) =>
       limit(async () => {
-        await createUser({
-          body: user,
-        });
+        await safeCreate(() =>
+          createUser({
+            body: user,
+          }),
+        );
       }),
     ),
   );

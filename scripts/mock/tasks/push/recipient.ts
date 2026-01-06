@@ -5,6 +5,7 @@ import { uniq } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
 import { getUsersWithToken } from "../index";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookRecipients = async (count: number = 100) => {
@@ -23,14 +24,16 @@ export const cookRecipients = async (count: number = 100) => {
           max: count,
         });
         for (const user of pickedUsers) {
-          await createRecipient({
-            body: {
-              userId: user.id,
-              projectId,
-              email: user.email,
-              phone: `${user.dialingPrefix} ${user.phone}`,
-            },
-          });
+          await safeCreate(() =>
+            createRecipient({
+              body: {
+                userId: user.id,
+                projectId,
+                email: user.email,
+                phone: `${user.dialingPrefix} ${user.phone}`,
+              },
+            }),
+          );
         }
       }),
     ),

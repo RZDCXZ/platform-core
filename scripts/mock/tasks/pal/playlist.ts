@@ -7,6 +7,7 @@ import {
   listVirtualDevices,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { getUsersWithToken } from "../index";
+import { safeCreate } from "../../utils/safe-create";
 
 const MAX_RETRY = 10;
 export const cookPlaylists = async (count: number = 50) => {
@@ -41,6 +42,6 @@ export const cookPlaylists = async (count: number = 50) => {
       virtualDeviceId: vdId!,
       audioTrackId,
     };
-    await createPlaylist({ body: createDto });
+    await safeCreate(() => createPlaylist({ body: createDto }));
   }
 };

@@ -6,6 +6,7 @@ import {
 import { range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 const generateIMEI = (): string => {
@@ -38,9 +39,11 @@ export const cookMIITLicenses = async (count: number = 100) => {
   await Promise.all(
     licenses.map((item) =>
       limit(async () =>
-        createMiitLicense({
-          body: item,
-        }),
+        safeCreate(() =>
+          createMiitLicense({
+            body: item,
+          }),
+        ),
       ),
     ),
   );
