@@ -1,7 +1,8 @@
 import { getProjectGear } from "@haivivi/aiot-sdk-ts-fetch";
 import { getSeries, listFirmwares } from "@haivivi/pal-sdk-ts-fetch";
-import { Injectable } from "@nestjs/common";
+import { Injectable, NotFoundException } from "@nestjs/common";
 
+import { errCodes } from "src/common";
 import { settings } from "src/config";
 import { SerialNumber } from "src/utils/serial-number/sn";
 
@@ -39,6 +40,18 @@ export class FirmwareService {
     const firmwareRes = await listFirmwares({
       query: { depot, _limit: 1, _sort: "-version", _count: false },
     });
+    if (firmwareRes.data.length === 0) {
+      throw new NotFoundException({
+          code: errCodes.FIRMWARE_NOT_FOUND,
+          message: `Firmware not found for depot ${depot}.`,
+          details: [
+            {
+              message: `Firmware not found for depot ${depot}.`,
+              field: "depot",
+            },
+          ],
+        });
+    }
     const firmware = firmwareRes.data[0];
     return Firmware.transToInstance(firmware);
   }
