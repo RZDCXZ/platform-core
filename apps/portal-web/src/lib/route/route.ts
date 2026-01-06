@@ -2,6 +2,7 @@
 import pathToRegexp from "path-to-regexp";
 
 // 引入各个模块的路由配置
+import { achRoutes } from "./modules/ach";
 import { aiotRoutes } from "./modules/aiot";
 import { apcRoutes } from "./modules/apc";
 import { homeRoutes, pagesRoutes, personalRoutes } from "./modules/base";
@@ -24,7 +25,7 @@ import { partnerProfileRoutes } from "./modules/partner-profile";
 import { portalWebsiteConfigRoutes } from "./modules/portal-website-config";
 import { rcmRoutes } from "./modules/rcm";
 import { resellerRoutes } from "./modules/reseller";
-import { resourceRoutes, resourceLabelsRoutes } from "./modules/resource";
+import { resourceLabelsRoutes, resourceRoutes } from "./modules/resource";
 import { rpcRoutes } from "./modules/rpc";
 import { snLookupRoutes } from "./modules/sn-lookup";
 import { stockRoutes } from "./modules/stock";
@@ -64,6 +65,7 @@ export const routes = {
     cf: cfRoutes,
     rcm: rcmRoutes,
     aiot: aiotRoutes,
+    ach: achRoutes,
   },
 };
 

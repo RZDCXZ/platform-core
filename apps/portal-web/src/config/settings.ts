@@ -81,5 +81,6 @@ export const settings = env({
     "pt:hvv.bm:admin,pt:hvv.bm:editor,pt:hvv.bm:viewer," +
     "pt:hvv.cf:admin,pt:hvv.cf:editor,pt:hvv.cf:viewer," +
     "pt:hvv.rcm:admin,pt:hvv.rcm:editor,pt:hvv.rcm:viewer," +
-    "pt:hvv.am:admin,pt:hvv.am:editor,pt:hvv.am:viewer",
+    "pt:hvv.am:admin,pt:hvv.am:editor,pt:hvv.am:viewer," +
+    "pt:hvv.ach:admin,pt:hvv.ach:editor,pt:hvv.ach:viewer",
 });

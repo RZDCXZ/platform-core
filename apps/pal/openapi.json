@@ -1,5 +1,5 @@
 {
-  "hash": "dbb3e1ff41d9e6dd7af23ceac646fcebcf27efd6cc43dfc01abc9346898e7767",
+  "hash": "58b1017b2aeaa72482467b9c4c36d6cd1f8ca4babd39e543af0d08b59b4d8d16",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -24498,12 +24498,7 @@
         },
         "required": [
           "name",
-          "summary",
-          "detail",
-          "badge",
-          "badgeInactive",
-          "achievementTypeId",
-          "matchingPrompt"
+          "achievementTypeId"
         ]
       },
       "Achievement": {
@@ -24570,13 +24565,8 @@
         },
         "required": [
           "name",
-          "summary",
-          "detail",
-          "badge",
-          "badgeInactive",
           "id",
-          "achievementType",
-          "matchingPrompt"
+          "achievementType"
         ]
       },
       "UpdateAchievementDto": {

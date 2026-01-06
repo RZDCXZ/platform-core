@@ -1,5 +1,5 @@
 {
-  "hash": "4e07ad83aac508aa32d2f16ac4537b293b990a103407481f36df6745450d53d3",
+  "hash": "918598c4b886049576f6ab642d98f8211d6a18e737ecb2ff550e49d150ad56e0",
   "openapi": "3.0.0",
   "paths": {
     "/palapp/v1/hello": {
@@ -8054,10 +8054,6 @@
         },
         "required": [
           "name",
-          "summary",
-          "detail",
-          "badge",
-          "badgeInactive",
           "id",
           "achievementType"
         ]
@@ -9018,7 +9014,6 @@
         },
         "required": [
           "title",
-          "prompt",
           "id"
         ]
       },

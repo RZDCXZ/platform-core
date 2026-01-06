@@ -29,6 +29,7 @@ export const cookPartner = async (count: number = 100) => {
     "pt:hvv.cf:admin",
     "pt:hvv.rcm:admin",
     "pt:hvv.am:admin",
+    "pt:hvv.ach:admin",
   ];
   const randomPartner: CreatePartnerDto[] = [
     {

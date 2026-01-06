@@ -125,19 +125,19 @@ export type Achievement = {
     /**
      * 简要介绍
      */
-    summary: string;
+    summary?: string;
     /**
      * 详细介绍
      */
-    detail: string;
+    detail?: string;
     /**
      * 成就激活时的徽章图片
      */
-    badge: string;
+    badge?: string;
     /**
      * 成就未激活时的徽章图片
      */
-    badgeInactive: string;
+    badgeInactive?: string;
     /**
      * 展示顺序
      */
@@ -169,7 +169,7 @@ export type Achievement = {
     /**
      * 匹配提示词
      */
-    matchingPrompt: string;
+    matchingPrompt?: string;
 };
 
 export type AchievementAggregateResult = {
@@ -945,19 +945,19 @@ export type CreateAchievementDto = {
     /**
      * 简要介绍
      */
-    summary: string;
+    summary?: string;
     /**
      * 详细介绍
      */
-    detail: string;
+    detail?: string;
     /**
      * 成就激活时的徽章图片
      */
-    badge: string;
+    badge?: string;
     /**
      * 成就未激活时的徽章图片
      */
-    badgeInactive: string;
+    badgeInactive?: string;
     /**
      * 展示顺序
      */
@@ -969,7 +969,7 @@ export type CreateAchievementDto = {
     /**
      * 匹配提示词
      */
-    matchingPrompt: string;
+    matchingPrompt?: string;
 };
 
 export type CreateAchievementProgressDto = {

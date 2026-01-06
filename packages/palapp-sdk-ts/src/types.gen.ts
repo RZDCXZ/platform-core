@@ -419,19 +419,19 @@ export type PalAppAchievement = {
     /**
      * 简要介绍
      */
-    summary: string;
+    summary?: string;
     /**
      * 详细介绍
      */
-    detail: string;
+    detail?: string;
     /**
      * 成就激活时的徽章图片
      */
-    badge: string;
+    badge?: string;
     /**
      * 成就未激活时的徽章图片
      */
-    badgeInactive: string;
+    badgeInactive?: string;
     /**
      * 展示顺序
      */
@@ -1906,7 +1906,7 @@ export type PalAppPresetPrompt = {
     /**
      * 提示词内容
      */
-    prompt: string;
+    prompt?: string;
     /**
      * 提示词图标
      */

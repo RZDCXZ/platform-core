@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { IntersectionType } from "@nestjs/swagger";
 import { AchievementBaseDoc } from "@repo/shared-module/achievement/entities/achievement.entity";
-import { IsMongoId, IsNotEmpty, IsString } from "class-validator";
+import { IsMongoId, IsNotEmpty, IsOptional, IsString } from "class-validator";
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
@@ -26,10 +26,10 @@ export class AchievementDoc extends AchievementBaseDoc {
   /**
    * 匹配提示词
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  matchingPrompt: string;
+  matchingPrompt?: string;
 }
 
 export const AchievementSchema = helper(

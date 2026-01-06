@@ -1,44 +1,45 @@
 // 定义权限标识
+import { achPermissionRoles, achPermissions } from "./modules/ach";
 import { aiotPermissionRoles, aiotPermissions } from "./modules/aiot";
-import { apcPermissions, apcPermissionRoles } from "./modules/apc";
-import { bmPermissions, bmPermissionRoles } from "./modules/bm";
-import { cdccPermissions, cdccPermissionRoles } from "./modules/cdcc";
-import { cfPermissions, cfPermissionRoles } from "./modules/cf";
-import { cpbPermissions, cpbPermissionRoles } from "./modules/cpb";
-import { dcaPermissions, dcaPermissionRoles } from "./modules/dca";
-import { dcePermissions, dcePermissionRoles } from "./modules/dce";
-import { dcpamPermissions, dcpamPermissionRoles } from "./modules/dcpam";
-import { dcpsPermissions, dcpsPermissionRoles } from "./modules/dcps";
-import { dlmPermissions, dlmPermissionRoles } from "./modules/dlm";
-import { dsppmPermissions, dsppmPermissionRoles } from "./modules/dsppm";
-import { erpSyncPermissions, erpSyncPermissionRoles } from "./modules/erp-sync";
-import { mmPermissions, mmPermissionRoles } from "./modules/mm";
-import { mpmPermissions, mpmPermissionRoles } from "./modules/mpm";
-import { owcPermissions, owcPermissionRoles } from "./modules/owc";
-import { partnerPermissions, partnerPermissionRoles } from "./modules/partner";
+import { apcPermissionRoles, apcPermissions } from "./modules/apc";
+import { bmPermissionRoles, bmPermissions } from "./modules/bm";
+import { cdccPermissionRoles, cdccPermissions } from "./modules/cdcc";
+import { cfPermissionRoles, cfPermissions } from "./modules/cf";
+import { cpbPermissionRoles, cpbPermissions } from "./modules/cpb";
+import { dcaPermissionRoles, dcaPermissions } from "./modules/dca";
+import { dcePermissionRoles, dcePermissions } from "./modules/dce";
+import { dcpamPermissionRoles, dcpamPermissions } from "./modules/dcpam";
+import { dcpsPermissionRoles, dcpsPermissions } from "./modules/dcps";
+import { dlmPermissionRoles, dlmPermissions } from "./modules/dlm";
+import { dsppmPermissionRoles, dsppmPermissions } from "./modules/dsppm";
+import { erpSyncPermissionRoles, erpSyncPermissions } from "./modules/erp-sync";
+import { mmPermissionRoles, mmPermissions } from "./modules/mm";
+import { mpmPermissionRoles, mpmPermissions } from "./modules/mpm";
+import { owcPermissionRoles, owcPermissions } from "./modules/owc";
+import { partnerPermissionRoles, partnerPermissions } from "./modules/partner";
 import {
-  partnerProfilePermissions,
   partnerProfilePermissionRoles,
+  partnerProfilePermissions,
 } from "./modules/partner-profile";
 import {
-  portalWebsiteConfigPermissions,
   portalWebsiteConfigPermissionRoles,
+  portalWebsiteConfigPermissions,
 } from "./modules/portal-website-config";
-import { rcmPermissions, rcmPermissionRoles } from "./modules/rcm";
+import { rcmPermissionRoles, rcmPermissions } from "./modules/rcm";
 import {
-  resellerPermissions,
   resellerPermissionRoles,
+  resellerPermissions,
 } from "./modules/reseller";
 import {
-  resourcePermissions,
-  resourcePermissionRoles,
-  resourceLabelsPermissions,
   resourceLabelsPermissionRoles,
+  resourceLabelsPermissions,
+  resourcePermissionRoles,
+  resourcePermissions,
 } from "./modules/resource";
-import { rpcPermissions, rpcPermissionRoles } from "./modules/rpc";
-import { snPermissions, snPermissionRoles } from "./modules/sn-lookup";
-import { stockPermissions, stockPermissionRoles } from "./modules/stock";
-import { wdtPermissions, wdtPermissionRoles } from "./modules/wdt";
+import { rpcPermissionRoles, rpcPermissions } from "./modules/rpc";
+import { snPermissionRoles, snPermissions } from "./modules/sn-lookup";
+import { stockPermissionRoles, stockPermissions } from "./modules/stock";
+import { wdtPermissionRoles, wdtPermissions } from "./modules/wdt";
 
 export const permissions = {
   // Portal 配置
@@ -85,6 +86,8 @@ export const permissions = {
   rcm: rcmPermissions,
   // AIoT
   aiot: aiotPermissions,
+  // 成就管理
+  ach: achPermissions,
 };
 
 // 定义权限所需的角色
@@ -116,6 +119,7 @@ const permissionRoles: Record<string, string[]> = {
   ...cfPermissionRoles,
   ...rcmPermissionRoles,
   ...aiotPermissionRoles,
+  ...achPermissionRoles,
 };
 
 //角色

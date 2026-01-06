@@ -19,46 +19,46 @@ export class AchievementBaseDoc {
   /**
    * 简要介绍
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  @ApiProperty({ type: String, required: true, description: "简要介绍" })
-  summary!: string;
+  @ApiProperty({ type: String, required: false, description: "简要介绍" })
+  summary?: string;
 
   /**
    * 详细介绍
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
-  @ApiProperty({ type: String, required: true, description: "详细介绍" })
-  detail!: string;
+  @ApiProperty({ type: String, required: false, description: "详细介绍" })
+  detail?: string;
 
   /**
    * 成就激活时的徽章图片
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
   @ApiProperty({
     type: String,
-    required: true,
+    required: false,
     description: "成就激活时的徽章图片",
   })
-  badge!: string;
+  badge?: string;
 
   /**
    * 成就未激活时的徽章图片
    */
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   @Prop()
   @ApiProperty({
     type: String,
-    required: true,
+    required: false,
     description: "成就未激活时的徽章图片",
   })
-  badgeInactive!: string;
+  badgeInactive?: string;
 
   /**
    * 展示顺序
