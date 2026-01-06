@@ -10,6 +10,7 @@ import { range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
 import { getUsersWithToken } from "../index";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookProjects = async (count: number = 100) => {
@@ -24,20 +25,23 @@ export const cookProjects = async (count: number = 100) => {
     range(count).map((_) =>
       limit(async () => {
         const user = faker.helpers.arrayElement(users);
-        const res = await createProject({
-          body: {
-            name: faker.commerce.productName(),
-            key: faker.string.uuid(),
-            desc: faker.lorem.sentence(),
-            collaborators: faker.helpers
-              .arrayElements(
-                users.filter((u) => u.id !== user.id),
-                { min: 0, max: 3 },
-              )
-              .map((user) => user.id),
-          },
-        });
+        const res = await safeCreate(() =>
+          createProject({
+            body: {
+              name: faker.commerce.productName(),
+              key: faker.string.uuid(),
+              desc: faker.lorem.sentence(),
+              collaborators: faker.helpers
+                .arrayElements(
+                  users.filter((u) => u.id !== user.id),
+                  { min: 0, max: 3 },
+                )
+                .map((user) => user.id),
+            },
+          }),
+        );
 
+        if (!res) return; // 跳过已存在的记录
         const project = res.data;
 
         // 过滤掉已用过的 device
@@ -52,21 +56,26 @@ export const cookProjects = async (count: number = 100) => {
         for (let i = 0; i < ds.length; i++) {
           const device = ds[i];
           usedDeviceEids.add(device?.eid ?? ""); // 标记为已用
-          const gearResp = await createProjectGear({
-            path: { projectSearchCriteria: `key:${project.key}` },
-            body: {
-              eid: device?.eid + `-${project.key}`,
-              sn: device?.sn ?? "",
-            },
-          });
+          const gearResp = await safeCreate(() =>
+            createProjectGear({
+              path: { projectSearchCriteria: `key:${project.key}` },
+              body: {
+                eid: device?.eid + `-${project.key}`,
+                sn: device?.sn ?? "",
+              },
+            }),
+          );
 
+          if (!gearResp) continue; // 跳过已存在的记录
           const gear = gearResp.data;
-          await registerProjectAgent({
-            path: { projectSearchCriteria: `key:${project.key}` },
-            body: {
-              gearId: gear.id,
-            },
-          });
+          await safeCreate(() =>
+            registerProjectAgent({
+              path: { projectSearchCriteria: `key:${project.key}` },
+              body: {
+                gearId: gear.id,
+              },
+            }),
+          );
         }
       }),
     ),

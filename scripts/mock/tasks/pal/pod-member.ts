@@ -9,6 +9,7 @@ import {
 
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookPodMembers = async (count: number = 200) => {
@@ -97,14 +98,7 @@ export const cookPodMembers = async (count: number = 200) => {
   await Promise.all(
     memberDtos.map((item) =>
       limit(async () => {
-        try {
-          await createPodMember({ body: item });
-        } catch (error) {
-          // 忽略重复错误，记录其他错误
-          if (error instanceof Error && !error.message.includes("duplicate")) {
-            console.error(`Failed to create pod member: ${error.message}`);
-          }
-        }
+        await safeCreate(() => createPodMember({ body: item }));
       }),
     ),
   );

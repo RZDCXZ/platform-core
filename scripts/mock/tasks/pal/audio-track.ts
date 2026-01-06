@@ -5,6 +5,7 @@ import {
 } from "@haivivi/pal-sdk-ts-fetch";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 function generateMockLyrics(paragraphCount = 4, linesPerParagraph = 4): string {
@@ -92,7 +93,7 @@ export const cookAudioTracks = async (count: number = 100) => {
           ),
         };
 
-        await createAudioTrack({ body: dto });
+        await safeCreate(() => createAudioTrack({ body: dto }));
       }),
     ),
   );

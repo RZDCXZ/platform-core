@@ -9,6 +9,7 @@ import {
 import { listCharacters, listChatTopics } from "@haivivi/pal-sdk-ts-fetch";
 import { settings } from "../../settings";
 import pLimit from "p-limit";
+import { safeCreate } from "../../utils/safe-create";
 
 const limit = pLimit(settings.concurrency);
 
@@ -202,7 +203,8 @@ export const cookPushMessages = async (count: number = 100) => {
       };
 
       try {
-        const result = await createMessage({ body: dto });
+        const result = await safeCreate(() => createMessage({ body: dto }));
+        if (!result) continue;
 
         // 如果目标状态是DELETED，记录消息ID用于后续删除
         if (status === "DELETED") {

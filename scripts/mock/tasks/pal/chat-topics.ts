@@ -7,6 +7,7 @@ import {
 import { times } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookChatTopics = async (count: number = 100) => {
@@ -24,7 +25,7 @@ export const cookChatTopics = async (count: number = 100) => {
           prompt: faker.word.noun(),
           tunedLLMId: faker.helpers.arrayElement(tunedLLMs),
         };
-        await createChatTopic({ body: dto });
+        await safeCreate(() => createChatTopic({ body: dto }));
       }),
     ),
   );

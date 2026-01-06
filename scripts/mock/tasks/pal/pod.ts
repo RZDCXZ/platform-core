@@ -9,6 +9,7 @@ import {
 import { times } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookPods = async (count: number = 50) => {
@@ -58,7 +59,7 @@ export const cookPods = async (count: number = 50) => {
           ownerId: owner.id,
         };
 
-        await createPod({ body: dto });
+        await safeCreate(() => createPod({ body: dto }));
       }),
     ),
   );

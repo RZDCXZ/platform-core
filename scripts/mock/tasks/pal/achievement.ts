@@ -5,6 +5,7 @@ import {
 } from "@haivivi/pal-sdk-ts-fetch";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookAchievements = async () => {
@@ -135,9 +136,11 @@ export const cookAchievements = async () => {
   await Promise.all(
     achievements.map((item) =>
       limit(async () =>
-        createAchievement({
-          body: item,
-        }),
+        safeCreate(() =>
+          createAchievement({
+            body: item,
+          }),
+        ),
       ),
     ),
   );

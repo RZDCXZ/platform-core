@@ -8,6 +8,7 @@ import {
 import { times } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookPushDevices = async (count: number = 100) => {
@@ -39,7 +40,7 @@ export const cookPushDevices = async (count: number = 100) => {
           appBundleId: faker.internet.domainWord(),
           lastActiveTime: faker.date.soon(),
         };
-        await createDevice({ body: dto });
+        await safeCreate(() => createDevice({ body: dto }));
       }),
     );
   });

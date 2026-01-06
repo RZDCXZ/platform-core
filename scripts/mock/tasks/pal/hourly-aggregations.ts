@@ -10,6 +10,7 @@ import pLimit from "p-limit";
 import dayjs from "dayjs";
 import { settings } from "../../settings";
 import { listProjectGears } from "@haivivi/aiot-sdk-ts-fetch";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookHourlyAgg = async (
@@ -97,6 +98,8 @@ export const cookHourlyAgg = async (
     [
       ...randomHourlyCharAggByTypeHourlyEvent,
       ...randomHourlyCharAggByTypeGearActive,
-    ].map((item) => limit(() => createHourlyAggregation({ body: item }))),
+    ].map((item) =>
+      limit(() => safeCreate(() => createHourlyAggregation({ body: item }))),
+    ),
   );
 };

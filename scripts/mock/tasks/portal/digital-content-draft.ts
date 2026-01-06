@@ -9,6 +9,7 @@ import {
   CreateAudioTrackDto,
 } from "@haivivi/pal-sdk-ts-fetch";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 import pLimit from "p-limit";
 const limit = pLimit(settings.concurrency);
 
@@ -72,9 +73,12 @@ export const cookDigitalContentDraftStored = async (count: number = 20) => {
             lyrics,
           };
 
-          const audioTrackResponse = await createAudioTrack({
-            body: audioTrackDto,
-          });
+          const audioTrackResponse = await safeCreate(() =>
+            createAudioTrack({
+              body: audioTrackDto,
+            }),
+          );
+          if (!audioTrackResponse) return; // 跳过已存在的记录
           const audioTrackId = audioTrackResponse.data.id;
 
           // 2. 再创建数字内容草稿，关联曲库ID
@@ -97,9 +101,12 @@ export const cookDigitalContentDraftStored = async (count: number = 20) => {
             },
           };
 
-          const draftResponse = await createDigitalContentDraft({
-            body: draftDto,
-          });
+          const draftResponse = await safeCreate(() =>
+            createDigitalContentDraft({
+              body: draftDto,
+            }),
+          );
+          if (!draftResponse) return; // 跳过已存在的记录
 
           // 3. 更新草稿状态为已入库
           await updateDigitalContentDraftStatus({
@@ -161,7 +168,7 @@ export const cookDigitalContentDraftPending = async (count: number = 80) => {
             durationMillisec,
           },
         };
-        await createDigitalContentDraft({ body: dto });
+        await safeCreate(() => createDigitalContentDraft({ body: dto }));
       }),
     ),
   );

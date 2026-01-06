@@ -7,6 +7,7 @@ import {
 } from "@haivivi/push-sdk-ts-fetch";
 import { settings } from "../../settings";
 import pLimit from "p-limit";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookSMSTemplates = async () => {
@@ -22,7 +23,7 @@ export const cookSMSTemplates = async () => {
       providerTemplateId: faker.string.uuid(),
       description: faker.lorem.sentence(),
     };
-    await createSmsTemplate({ body: dto });
+    await safeCreate(() => createSmsTemplate({ body: dto }));
   };
 
   await Promise.all(

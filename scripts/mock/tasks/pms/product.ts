@@ -3,6 +3,7 @@ import { createProduct, CreateProductDto } from "@haivivi/pms-sdk-ts-fetch";
 import { range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 const generateRandomString = (length: number): string => {
@@ -42,9 +43,11 @@ export const cookProducts = async (count: number = 100) => {
   await Promise.all(
     randomProducts.map((item) =>
       limit(async () =>
-        createProduct({
-          body: item,
-        }),
+        safeCreate(() =>
+          createProduct({
+            body: item,
+          }),
+        ),
       ),
     ),
   );

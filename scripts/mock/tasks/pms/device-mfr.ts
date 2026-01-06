@@ -1,6 +1,7 @@
 import { createDeviceMfr, CreateDeviceMfrDto } from "@haivivi/pms-sdk-ts-fetch";
 import { settings } from "../../settings";
 import pLimit from "p-limit";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookDeviceMfrs = async () => {
@@ -22,9 +23,11 @@ export const cookDeviceMfrs = async () => {
   await Promise.all(
     mfrs.map(async (item) =>
       limit(() =>
-        createDeviceMfr({
-          body: item,
-        }),
+        safeCreate(() =>
+          createDeviceMfr({
+            body: item,
+          }),
+        ),
       ),
     ),
   );

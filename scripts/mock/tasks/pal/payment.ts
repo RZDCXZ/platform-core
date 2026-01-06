@@ -10,6 +10,7 @@ import { range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
 import { getUsersWithToken } from "../index";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookPayments = async (count: number = 100) => {
@@ -42,6 +43,8 @@ export const cookPayments = async (count: number = 100) => {
   });
 
   await Promise.all(
-    randomPayments.map((item) => limit(() => createPayment({ body: item }))),
+    randomPayments.map((item) =>
+      limit(() => safeCreate(() => createPayment({ body: item }))),
+    ),
   );
 };

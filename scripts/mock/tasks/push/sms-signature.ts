@@ -7,6 +7,7 @@ import {
 } from "@haivivi/push-sdk-ts-fetch";
 import { settings } from "../../settings";
 import pLimit from "p-limit";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookSMSSignatures = async () => {
@@ -21,7 +22,7 @@ export const cookSMSSignatures = async () => {
       name: faker.commerce.productName(),
       description: faker.lorem.sentence(),
     };
-    await createSmsSignature({ body: dto });
+    await safeCreate(() => createSmsSignature({ body: dto }));
   };
 
   await Promise.all(

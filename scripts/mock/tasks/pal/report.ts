@@ -10,6 +10,7 @@ import { random, range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
 import { getUsersWithToken } from "../index";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookReports = async (count: number = 100) => {
@@ -86,11 +87,7 @@ export const cookReports = async (count: number = 100) => {
 
   await Promise.all(
     randomReports.map(({ dto, userId }) =>
-      limit(() =>
-        createReport({
-          body: dto,
-        }),
-      ),
+      limit(() => safeCreate(() => createReport({ body: dto }))),
     ),
   );
 };

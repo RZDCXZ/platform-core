@@ -7,6 +7,7 @@ import {
 import { times } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 import { getUsersWithToken } from "../index";
 const limit = pLimit(settings.concurrency);
 
@@ -74,7 +75,7 @@ export const cookAlbums = async (count: number = 50) => {
             },
           },
         };
-        await createAlbum({ body: dto });
+        await safeCreate(() => createAlbum({ body: dto }));
       }),
     ),
   );

@@ -1,4 +1,5 @@
 import { createPartner, CreatePartnerDto } from "@haivivi/portal-sdk-ts-fetch";
+import { safeCreate } from "../../utils/safe-create";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
 const limit = pLimit(settings.concurrency);
@@ -116,7 +117,7 @@ export const cookPartner = async (count: number = 100) => {
   await Promise.all(
     randomPartner.map((item) =>
       limit(async () => {
-        await createPartner({ body: item });
+        await safeCreate(() => createPartner({ body: item }));
       }),
     ),
   );

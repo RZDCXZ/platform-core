@@ -8,6 +8,7 @@ import {
 import { range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookResellers = async (count: number = 100) => {
@@ -24,9 +25,12 @@ export const cookResellers = async (count: number = 100) => {
   await Promise.all(
     randomModels.map((item) =>
       limit(async () => {
-        const reseller = await createReseller({
-          body: item,
-        });
+        const reseller = await safeCreate(() =>
+          createReseller({
+            body: item,
+          }),
+        );
+        if (!reseller) return;
         const device = faker.helpers.arrayElement(devicesResp.data);
         await outboundDevice({
           path: { deviceIdOrSN: device.id },

@@ -9,6 +9,7 @@ import {
 import { range } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 import { getUsersWithToken } from "../index";
 const limit = pLimit(settings.concurrency);
 
@@ -29,97 +30,105 @@ export const cookDeviceLogs = async (count: number = 500) => {
         const vd = faker.helpers.arrayElement(virtualDevices);
         let deviceLog: DeviceLog | null = null;
         if (random <= 0.25) {
-          const res = await createDeviceLog({
-            body: {
-              source: "AIOT",
-              type: "AIOT_INPUT_MESSAGE",
-              userId: user.id,
-              userIds: [vd.uid],
-              virtualDeviceIds: [vd.id],
-              ...(vd.gearId && { gearIds: [vd.gearId] }),
-              payload: JSON.stringify({
-                messageId: faker.string.uuid(),
-                text: faker.lorem.sentence(10),
-                audioUrl:
-                  "https://point-mall-1258660368.cos.ap-shanghai.myqcloud.com/test.mp3",
-                emotion: "HAPPY",
-                deviceVersion: "ztron/1/374",
-                agentVersion: "com.haivivi.pal.agent/347",
-                gearId: vd.gearId,
-                virtualDeviceId: vd.id,
-              }),
-            },
-          });
+          const res = await safeCreate(() =>
+            createDeviceLog({
+              body: {
+                source: "AIOT",
+                type: "AIOT_INPUT_MESSAGE",
+                userId: user.id,
+                userIds: [vd.uid],
+                virtualDeviceIds: [vd.id],
+                ...(vd.gearId && { gearIds: [vd.gearId] }),
+                payload: JSON.stringify({
+                  messageId: faker.string.uuid(),
+                  text: faker.lorem.sentence(10),
+                  audioUrl:
+                    "https://point-mall-1258660368.cos.ap-shanghai.myqcloud.com/test.mp3",
+                  emotion: "HAPPY",
+                  deviceVersion: "ztron/1/374",
+                  agentVersion: "com.haivivi.pal.agent/347",
+                  gearId: vd.gearId,
+                  virtualDeviceId: vd.id,
+                }),
+              },
+            }),
+          );
 
-          deviceLog = res.data;
+          deviceLog = res?.data ?? null;
         }
         if (random > 0.25 && random < 0.5) {
-          const res = await createDeviceLog({
-            body: {
-              source: "AIOT",
-              type: "AITO_OUTPUT_MESSAGE",
-              userId: user.id,
-              userIds: [vd.uid],
-              virtualDeviceIds: [vd.id],
-              ...(vd.gearId && { gearIds: [vd.gearId] }),
-              payload: JSON.stringify({
-                messageId: faker.string.uuid(),
-                text: faker.lorem.sentence(10),
-                audioUrl:
-                  "https://point-mall-1258660368.cos.ap-shanghai.myqcloud.com/test.mp3",
-                emotion: "HAPPY",
-                responseToMessageId: faker.string.uuid(),
-                agentVersion: "com.haivivi.pal.agent/347",
-                gearId: vd.gearId,
-                virtualDeviceId: vd.id,
-                virtualDeviceSnapshot: vd,
-              }),
-            },
-          });
+          const res = await safeCreate(() =>
+            createDeviceLog({
+              body: {
+                source: "AIOT",
+                type: "AITO_OUTPUT_MESSAGE",
+                userId: user.id,
+                userIds: [vd.uid],
+                virtualDeviceIds: [vd.id],
+                ...(vd.gearId && { gearIds: [vd.gearId] }),
+                payload: JSON.stringify({
+                  messageId: faker.string.uuid(),
+                  text: faker.lorem.sentence(10),
+                  audioUrl:
+                    "https://point-mall-1258660368.cos.ap-shanghai.myqcloud.com/test.mp3",
+                  emotion: "HAPPY",
+                  responseToMessageId: faker.string.uuid(),
+                  agentVersion: "com.haivivi.pal.agent/347",
+                  gearId: vd.gearId,
+                  virtualDeviceId: vd.id,
+                  virtualDeviceSnapshot: vd,
+                }),
+              },
+            }),
+          );
 
-          deviceLog = res.data;
+          deviceLog = res?.data ?? null;
         }
 
         if (random >= 0.5 && random < 0.75) {
-          const res = await createDeviceLog({
-            body: {
-              source: "AIOT",
-              type: "AITO_INPUT_COMMAND",
-              userId: user.id,
-              userIds: [vd.uid],
-              virtualDeviceIds: [vd.id],
-              ...(vd.gearId && { gearIds: [vd.gearId] }),
-              payload: JSON.stringify({
-                gearId: vd.gearId,
-                virtualDeviceId: vd.id,
-                text: faker.lorem.sentence(10),
-                deviceVersion: "ztron/1/374",
-                agentVersion: "com.haivivi.pal.agent/347",
-              }),
-            },
-          });
-          deviceLog = res.data;
+          const res = await safeCreate(() =>
+            createDeviceLog({
+              body: {
+                source: "AIOT",
+                type: "AITO_INPUT_COMMAND",
+                userId: user.id,
+                userIds: [vd.uid],
+                virtualDeviceIds: [vd.id],
+                ...(vd.gearId && { gearIds: [vd.gearId] }),
+                payload: JSON.stringify({
+                  gearId: vd.gearId,
+                  virtualDeviceId: vd.id,
+                  text: faker.lorem.sentence(10),
+                  deviceVersion: "ztron/1/374",
+                  agentVersion: "com.haivivi.pal.agent/347",
+                }),
+              },
+            }),
+          );
+          deviceLog = res?.data ?? null;
         }
 
         if (random >= 0.75) {
-          const res = await createDeviceLog({
-            body: {
-              source: "AIOT",
-              type: "AITO_OUTPUT_COMMAND",
-              userId: user.id,
-              userIds: [vd.uid],
-              virtualDeviceIds: [vd.id],
-              ...(vd.gearId && { gearIds: [vd.gearId] }),
-              payload: JSON.stringify({
-                gearId: vd.gearId,
-                virtualDeviceId: vd.id,
-                text: faker.lorem.sentence(10),
-                responseToMessageId: faker.string.uuid(),
-                agentVersion: "com.haivivi.pal.agent/347",
-              }),
-            },
-          });
-          deviceLog = res.data;
+          const res = await safeCreate(() =>
+            createDeviceLog({
+              body: {
+                source: "AIOT",
+                type: "AITO_OUTPUT_COMMAND",
+                userId: user.id,
+                userIds: [vd.uid],
+                virtualDeviceIds: [vd.id],
+                ...(vd.gearId && { gearIds: [vd.gearId] }),
+                payload: JSON.stringify({
+                  gearId: vd.gearId,
+                  virtualDeviceId: vd.id,
+                  text: faker.lorem.sentence(10),
+                  responseToMessageId: faker.string.uuid(),
+                  agentVersion: "com.haivivi.pal.agent/347",
+                }),
+              },
+            }),
+          );
+          deviceLog = res?.data ?? null;
         }
 
         if (deviceLog && moderationRandom < 0.6) {

@@ -10,6 +10,7 @@ import { times, uniq } from "lodash";
 import pLimit from "p-limit";
 import { SerialNumber } from "../../../../apps/pal/src/device-log/utilities/sn";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 
 const limit = pLimit(settings.concurrency);
 
@@ -29,22 +30,26 @@ export const cookSeries = async (count: number = 50) => {
     new Map<string, Firmware[]>(),
   );
 
-  times(count).map((_, idx) =>
-    limit(async () => {
-      const depot = faker.helpers.arrayElement(Array.from(firmweareMap.keys()));
-      const firmwareMin = faker.helpers.arrayElement(
-        firmweareMap.get(depot)!,
-      ).id;
-      const firmwareEdge = faker.helpers.arrayElement(
-        firmweareMap.get(depot)!,
-      ).id;
-      const dto: CreateSeriesDto = {
-        seriesCode: SerialNumber.decodeSn(snList[idx]!).model,
-        depot,
-        firmwareMin,
-        firmwareEdge,
-      };
-      await createSeries({ body: dto });
-    }),
+  await Promise.all(
+    times(count).map((_, idx) =>
+      limit(async () => {
+        const depot = faker.helpers.arrayElement(
+          Array.from(firmweareMap.keys()),
+        );
+        const firmwareMin = faker.helpers.arrayElement(
+          firmweareMap.get(depot)!,
+        ).id;
+        const firmwareEdge = faker.helpers.arrayElement(
+          firmweareMap.get(depot)!,
+        ).id;
+        const dto: CreateSeriesDto = {
+          seriesCode: SerialNumber.decodeSn(snList[idx]!).model,
+          depot,
+          firmwareMin,
+          firmwareEdge,
+        };
+        await safeCreate(() => createSeries({ body: dto }));
+      }),
+    ),
   );
 };

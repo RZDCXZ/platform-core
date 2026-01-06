@@ -4,6 +4,7 @@ import { times } from "lodash";
 import pLimit from "p-limit";
 import { CreateFirmwareDto } from "../../../../apps/pal/dist/firmware";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 
 const limit = pLimit(settings.concurrency);
 
@@ -40,7 +41,7 @@ export const cookFirmware = async (count: number = 50) => {
           ext10Url: faker.internet.url(),
           ext10Md5: faker.string.hexadecimal({ length: 32 }),
         };
-        await createFirmware({ body: dto });
+        await safeCreate(() => createFirmware({ body: dto }));
       }),
     ),
   );

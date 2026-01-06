@@ -4,6 +4,7 @@ import {
 } from "@haivivi/pms-sdk-ts-fetch";
 import { settings } from "../../settings";
 import pLimit from "p-limit";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookDeviceSellers = async () => {
@@ -25,9 +26,11 @@ export const cookDeviceSellers = async () => {
   await Promise.all(
     sellers.map(async (item) =>
       limit(() =>
-        createDeviceSeller({
-          body: item,
-        }),
+        safeCreate(() =>
+          createDeviceSeller({
+            body: item,
+          }),
+        ),
       ),
     ),
   );

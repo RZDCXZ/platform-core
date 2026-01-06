@@ -16,6 +16,7 @@ import { listNamespaces } from "@haivivi/auth-sdk-ts-fetch";
 import { listDeviceSeries } from "@haivivi/pms-sdk-ts-fetch";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 import { getUsersWithToken } from "../index";
 const limit = pLimit(settings.concurrency);
 enum ResourceType {
@@ -169,16 +170,11 @@ export const cookAccessPolicy = async (count: number = 100) => {
   await Promise.all(
     accessPolicyDtos.map((item) =>
       limit(async () => {
-        try {
-          await createAccessPolicy({
+        await safeCreate(() =>
+          createAccessPolicy({
             body: item,
-          });
-        } catch (error) {
-          // Ignore duplicate errors, log others
-          if (error instanceof Error && !error.message.includes("duplicate")) {
-            console.error(`Failed to create access policy: ${error.message}`);
-          }
-        }
+          })
+        );
       }),
     ),
   );

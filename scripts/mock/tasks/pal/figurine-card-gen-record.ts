@@ -7,6 +7,7 @@ import {
 import { times } from "lodash";
 import pLimit from "p-limit";
 import { settings } from "../../settings";
+import { safeCreate } from "../../utils/safe-create";
 const limit = pLimit(settings.concurrency);
 
 export const cookFigurineCardGenRecords = async (count: number = 100) => {
@@ -21,7 +22,7 @@ export const cookFigurineCardGenRecords = async (count: number = 100) => {
           quantity: faker.number.int({ min: 1, max: 10 }),
           description: faker.lorem.sentence(),
         };
-        await createFigurineCardGenRecord({ body: dto });
+        await safeCreate(() => createFigurineCardGenRecord({ body: dto }));
       }),
     ),
   );
