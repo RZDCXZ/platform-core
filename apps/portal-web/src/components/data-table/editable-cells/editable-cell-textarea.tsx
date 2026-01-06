@@ -26,6 +26,8 @@ interface EditableCellTextareaProps extends EditableCellProps {
   editTrigger?: "text" | "button";
   title: string;
   showLinks?: boolean;
+  showViewButton?: boolean;
+  hintText?: string;
 }
 
 export function EditableCellTextarea({
@@ -40,6 +42,8 @@ export function EditableCellTextarea({
   editTrigger = "button",
   title,
   showLinks = true,
+  showViewButton = true,
+  hintText,
   table,
 }: EditableCellTextareaProps) {
   const [value, setValue] = useState<string>(initialValue as string);
@@ -94,14 +98,16 @@ export function EditableCellTextarea({
       <div className="size-full">
         {editTrigger === "button" ? (
           <div className="flex items-center justify-start gap-1">
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button variant="ghost" onClick={() => setViewOpen(true)}>
-                  <Eye size={16} />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>查看</TooltipContent>
-            </Tooltip>
+            {showViewButton && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="ghost" onClick={() => setViewOpen(true)}>
+                    <Eye size={16} />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>查看</TooltipContent>
+              </Tooltip>
+            )}
             {!disableEdit && (
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -175,7 +181,7 @@ export function EditableCellTextarea({
           },
         }}
       >
-        <div className="relative">
+        <div className="flex flex-col gap-2">
           <Textarea
             {...rest}
             className={cn(
@@ -195,6 +201,11 @@ export function EditableCellTextarea({
             rows={10}
             value={value as TextareaProps["value"]}
           />
+          {hintText && (
+            <div className="text-foreground/60 text-sm">
+              {hintText}
+            </div>
+          )}
           {error ? (
             <div className="text-error absolute bottom-[-20px] whitespace-nowrap text-sm">
               {error}

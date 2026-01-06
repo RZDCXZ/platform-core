@@ -11,8 +11,10 @@ import {
 } from "@/features/access-policy";
 import {
   listTTSModels,
-  listVoicesWithAccessPolicy,
   type ListTTSModelsQuery,
+} from "@/features/tts-model";
+import {
+  listVoicesWithAccessPolicy,
   type ListVoiceWithAccessPolicyQuery,
   type VoiceWithAccessPolicy,
 } from "@/features/voice";

@@ -6,6 +6,7 @@ import {
   Podcast,
   Sparkles,
   Tag,
+  WandSparkles,
 } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
@@ -71,6 +72,13 @@ const menuItems: IMenuItem[] = [
     permissions: routes.apps.dce.tag.index.permissions,
     url: routes.apps.dce.tag.index.path,
     icon: <Tag size={16} />,
+  },
+  {
+    key: "dce-tts-model",
+    label: "声音模型",
+    permissions: routes.apps.dce.ttsModel.index.permissions,
+    url: routes.apps.dce.ttsModel.index.path,
+    icon: <WandSparkles size={16} />,
   },
 ];
 

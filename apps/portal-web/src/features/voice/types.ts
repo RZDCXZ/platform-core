@@ -1,18 +1,8 @@
 import type { AccessPolicy } from "@/features/access-policy";
 import { ShelfStatus } from "@/features/common/shelf";
 import { Label } from "@/features/label";
-export interface TtsModel {
-  secrets: string;
-  name: string;
-  vendor: string;
-  driver: string;
-  parameter: string;
-  id: string;
-  createAt?: Date;
-  updateAt?: Date;
-  createBy?: string;
-  updateBy?: string;
-}
+import type { TtsModel } from "@/features/tts-model";
+
 export interface VoicePrompts {
   hello?: string;
 }
@@ -78,15 +68,6 @@ export interface CreateVoiceDto {
 }
 
 export type UpdateVoiceDto = Partial<CreateVoiceDto>;
-
-export interface ListTTSModelsQuery {
-  limit?: number;
-  offset?: number;
-  sort?: "createAt" | "-createAt" | "updateAt" | "-updateAt";
-  id?: string[];
-  name_like?: string;
-  vendor?: string;
-}
 
 export interface ListVoiceWithAccessPolicyQuery extends ListVoiceQuery {
   scope?: string[];

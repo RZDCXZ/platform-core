@@ -4,7 +4,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import type { Label } from "@/features/label";
-import type { TtsModel, Voice } from "@/features/voice";
+import { TtsModel } from "@/features/tts-model";
+import type { Voice } from "@/features/voice";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 import { useSearchList } from "@/hooks/use-search-list";
 import { useToast } from "@/hooks/use-toast";

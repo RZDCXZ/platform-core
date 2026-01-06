@@ -19,10 +19,8 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-
-import { listTTSModels } from "../service";
-
-import type { ListTTSModelsQuery, TtsModel } from "../types";
+import type { ListTTSModelsQuery, TtsModel } from "@/features/tts-model";
+import { listTTSModels } from "@/features/tts-model";
 
 interface TtsModelSelectProps extends Omit<ControlledComboboxProps, "options"> {
   query?: ListTTSModelsQuery; // 查询条件

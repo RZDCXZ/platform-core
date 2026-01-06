@@ -17,7 +17,6 @@ import { listVoices } from "@/features/voice";
 import {
   createVoice,
   deleteVoice,
-  listTTSModels,
   updateVoice,
   voiceSwitchTtsModel,
 } from "@/features/voice/service";
@@ -81,14 +80,6 @@ export const deleteVoicesAction = makeAction(
       requiredPermissions: [permissions.dce.delete],
     },
   },
-);
-
-export const listAllTTSModels = makeAction(
-  async () => {
-    const res = await listTTSModels({ limit: 1000 });
-    return res.result;
-  },
-  { permission: { requiredPermissions: [permissions.dce.view] } },
 );
 
 /**

@@ -2,12 +2,13 @@ import { isArray } from "lodash";
 
 import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
 import { listLabelsAction } from "@/app/(admin)/dce/components/label/action.ts";
+import { listTTSModels } from "@/features/tts-model";
 import type { ListVoiceQuery } from "@/features/voice";
 import { parsePaginationParams } from "@/helpers/search";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
-import { listAllTTSModels, listAllVoices } from "./action";
+import { listAllVoices } from "./action";
 import { VoiceProvider } from "./use-voice";
 import { VoiceSearchBar } from "./voice-search";
 import { VoiceTable } from "./voice-table";
@@ -33,7 +34,8 @@ export default async function VoicePage(props: {
 }) {
   const searchParams = await props.searchParams;
   const voiceRes = await listAllVoices(toQuery(searchParams));
-  const ttsModels = (await listAllTTSModels()).data ?? [];
+  const ttsModelsResp = await listTTSModels({ limit: 1000 });
+  const ttsModels = ttsModelsResp.result ?? [];
   const labels = (await listLabelsAction({ sort: "-createAt" })).data ?? [];
 
   return (

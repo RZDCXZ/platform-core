@@ -5,11 +5,10 @@ import { listResourcesWithPolicy } from "@/features/common/policy";
 import { pal } from "@/lib/sdk";
 import type { IResponsePaginated } from "@/types/actions";
 
-import { toTTSModel, toVoice } from "./dto";
+import { toVoice } from "./dto";
 
 import type {
   CreateVoiceDto,
-  ListTTSModelsQuery,
   ListVoiceQuery,
   UpdateVoiceDto,
   Voice,
@@ -62,23 +61,6 @@ export async function updateVoice(
     body: dto,
   });
   return toVoice(res.data);
-}
-
-export async function listTTSModels(query: ListTTSModelsQuery = {}) {
-  const { limit, offset, sort, ...filter } = query;
-  const res = await pal.listTtsModels({
-    query: {
-      _limit: limit,
-      _offset: offset,
-      _sort: sort,
-      ...filter,
-    },
-  });
-  const _total = res.response.headers.get("x-total-count");
-  return {
-    result: res.data.map(toTTSModel),
-    total: _total !== null ? Number(_total) : 0,
-  };
 }
 
 export async function listVoicesWithAccessPolicy(

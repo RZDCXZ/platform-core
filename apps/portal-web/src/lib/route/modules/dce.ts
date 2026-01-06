@@ -103,4 +103,10 @@ export const dceRoutes = {
       permissions: [dcePermissions.view],
     },
   },
+  ttsModel: {
+    index: {
+      path: "/dce/tts-model",
+      permissions: [dcePermissions.view],
+    },
+  },
 };
