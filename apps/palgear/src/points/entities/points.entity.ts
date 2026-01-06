@@ -29,3 +29,12 @@ export class PointsResult {
   @Type(() => PointRecord)
   list: PointRecord[];
 }
+
+export class PointsConsumeResult {
+  @ApiProperty({
+    description: "当前总积分",
+    example: 100,
+  })
+  total: number;
+}
+

@@ -82,6 +82,7 @@ export class GearCheckInRecordController {
         virtualDeviceId: created.virtualDeviceId,
         gearCheckInRecordId: created.id,
         amount: settings.checkInPoint,
+        description: "设备打卡"
       },
     };
     setDeviceLogContext(res, deviceLogContext);
@@ -173,6 +174,7 @@ export class GearCheckInRecordController {
         virtualDeviceId: gearCheckInRecord.virtualDeviceId,
         gearCheckInRecordId: gearCheckInRecord.id,
         amount: settings.checkInPoint,
+        description: "设备打卡",
       },
     };
     setDeviceLogContext(res, deviceLogContext);

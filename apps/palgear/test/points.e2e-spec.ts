@@ -184,8 +184,7 @@ describe("points (e2e)", () => {
       .set("Accept", "application/json")
       .expect(200);
 
-    expect(consumeRes.body.uid).toBe(userMoked.user.id);
-    expect(typeof consumeRes.body.pointBalance).toBe("number");
+    expect(typeof consumeRes.body.total).toBe("number");
 
     const listRes = await request(app.getHttpServer())
       .get("/points")

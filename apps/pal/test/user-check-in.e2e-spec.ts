@@ -136,6 +136,7 @@ describe("user check in (e2e)", () => {
         type: "USER_CHECK_IN",
         userCheckInRecordId: createResult.id,
         amount: settings.checkInPoint,
+        description: "用户打卡",
       }),
     );
 
@@ -191,6 +192,7 @@ describe("user check in (e2e)", () => {
         type: "USER_CHECK_IN",
         userCheckInRecordId: createResult.id,
         amount: 100,
+        description: "用户打卡",
       }),
     );
 
@@ -218,6 +220,7 @@ describe("user check in (e2e)", () => {
         type: "USER_CHECK_IN",
         userCheckInRecordId: createResult.id,
         amount: settings.checkInPoint,
+        description: "用户打卡",
       }),
     );
   });

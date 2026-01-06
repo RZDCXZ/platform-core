@@ -1,5 +1,5 @@
 {
-  "hash": "58c6aa45a60eb05d7b2bfd2c3a808ad76a10ab51cd6d7984069cf4b53865778e",
+  "hash": "773aad14f02823f9f06103ea059a2dba82e7c842dd5e6990e96a176926a04308",
   "openapi": "3.0.0",
   "paths": {
     "/palgear/v1/hello": {
@@ -428,7 +428,14 @@
         },
         "responses": {
           "200": {
-            "description": "Points have been consumed"
+            "description": "Points have been consumed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PointsConsumeResult"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -785,6 +792,19 @@
         "required": [
           "type",
           "amount"
+        ]
+      },
+      "PointsConsumeResult": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "description": "当前总积分",
+            "example": 100
+          }
+        },
+        "required": [
+          "total"
         ]
       },
       "Firmware": {
