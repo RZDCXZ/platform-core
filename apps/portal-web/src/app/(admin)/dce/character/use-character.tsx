@@ -135,6 +135,17 @@ const useHook = ({
     [tunedLlms],
   );
 
+  const tunedLlmOptionsForEdit = useMemo(
+    () =>
+      tunedLlms
+        .filter((item) => item.canApply)
+        .map((item) => ({
+          label: item.name,
+          value: item.id,
+        })),
+    [tunedLlms],
+  );
+
   // 使用 useSearchList 管理查询逻辑
   const searchList = useSearchList<SearchDceCharacterSchemaType>({
     defaultValues: {
@@ -167,7 +178,7 @@ const useHook = ({
         columnId === "_batch"
           ? (value as Record<string, unknown>)
           : (columnId === "tunedLLMBackupId" || columnId === "voiceBackupId") &&
-            value === ""
+              value === ""
             ? { [columnId]: null }
             : { [columnId]: value };
       const response = await callActionWithIntercept(
@@ -384,6 +395,7 @@ const useHook = ({
     tagOptions,
     labelOptions,
     tunedLlmOptions,
+    tunedLlmOptionsForEdit,
     characters,
     character,
     setCharacter,

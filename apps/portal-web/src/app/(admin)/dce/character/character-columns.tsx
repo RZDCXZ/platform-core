@@ -49,7 +49,7 @@ export const useCharacterColumns = () => {
     // handleShowShelfDrawer,
     tagOptions,
     labelOptions,
-    tunedLlmOptions,
+    tunedLlmOptionsForEdit,
     voiceOptions,
     chatTopicOptions,
     deviceSeriesOptions,
@@ -679,7 +679,7 @@ export const useCharacterColumns = () => {
             columnId="tunedLLMId"
             dataFieldName="tunedLLM"
             editorProps={{
-              options: tunedLlmOptions,
+              options: tunedLlmOptionsForEdit,
               classNames: "w-full w-[400px]! text-sm",
               placeholder: "请选择预训练大模型",
               searchAble: true,
@@ -708,7 +708,7 @@ export const useCharacterColumns = () => {
             columnId="tunedLLMBackupId"
             dataFieldName="tunedLLMBackup"
             editorProps={{
-              options: tunedLlmOptions,
+              options: tunedLlmOptionsForEdit,
               allowClear: true,
               classNames: "w-full text-sm",
               searchAble: true,
@@ -1013,7 +1013,7 @@ export const useCharacterColumns = () => {
       }),
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps -- intended
-    [tagOptions, labelOptions, tunedLlmOptions, voiceOptions, canEdit],
+    [tagOptions, labelOptions, tunedLlmOptionsForEdit, voiceOptions, canEdit],
   );
 
   const columnVisibility = useMemo(() => {

@@ -4,6 +4,10 @@ export interface TtsModel {
   vendor: string;
   driver: string;
   parameter: string;
+  /**
+   * 是否可被声音资源引用
+   */
+  canApply?: boolean;
   id: string;
   createAt?: Date;
   updateAt?: Date;

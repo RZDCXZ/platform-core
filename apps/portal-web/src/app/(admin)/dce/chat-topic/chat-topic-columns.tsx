@@ -39,6 +39,7 @@ export const useChatTopicColumns = () => {
     handleUpdateChatTopic,
     handleUpdateChatTopicWithAccessPolicy,
     tunedLlmOptions,
+    tunedLlmOptionsForEdit,
     labelOptions,
     scopesOptions,
     deviceSeriesOptions,
@@ -354,7 +355,7 @@ export const useChatTopicColumns = () => {
             columnId="tunedLLMId"
             dataFieldName="tunedLLM"
             editorProps={{
-              options: tunedLlmOptions,
+              options: tunedLlmOptionsForEdit,
               classNames: "w-full text-sm",
               placeholder: "请选择预训练大模型",
               searchAble: true,
@@ -384,7 +385,7 @@ export const useChatTopicColumns = () => {
             dataFieldName="tunedLLMBackup"
             editorProps={{
               allowClear: true,
-              options: tunedLlmOptions,
+              options: tunedLlmOptionsForEdit,
               classNames: "w-full text-sm",
               placeholder: "请选择备用模型",
               searchAble: true,
@@ -607,6 +608,7 @@ export const useChatTopicColumns = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 函数不依赖外部状态，虽然每次重新创建但逻辑相同
     [
       tunedLlmOptions,
+      tunedLlmOptionsForEdit,
       scopesOptions,
       deviceSeriesOptions,
       characterOptions,

@@ -53,6 +53,17 @@ const useHook = ({
     [ttsModels],
   );
 
+  const ttsModelOptionsForEdit = useMemo(
+    () =>
+      ttsModels
+        .filter((item) => item.canApply)
+        .map((item) => ({
+          label: item.name,
+          value: item.id,
+        })),
+    [ttsModels],
+  );
+
   const labelOptions = useMemo(
     () =>
       labels.map((item) => ({
@@ -108,6 +119,7 @@ const useHook = ({
     total,
     voices,
     ttsModelOptions,
+    ttsModelOptionsForEdit,
     labelOptions,
     voice,
     setVoice,

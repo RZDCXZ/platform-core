@@ -37,6 +37,7 @@ export const usePodcastColumns = () => {
     handleUpdate,
     handleUpdatePodcastWithAccessPolicy,
     tunedLlmOptions,
+    tunedLlmOptionsForEdit,
     labelOptions,
     scopesOptions,
     deviceSeriesOptions,
@@ -413,7 +414,7 @@ export const usePodcastColumns = () => {
             columnId="tunedLLMId"
             dataFieldName="tunedLLM"
             editorProps={{
-              options: tunedLlmOptions,
+              options: tunedLlmOptionsForEdit,
               classNames: "w-full text-sm",
               placeholder: "请选择预训练大模型",
               searchAble: true,
@@ -442,7 +443,7 @@ export const usePodcastColumns = () => {
             dataFieldName="tunedLLMBackup"
             editorProps={{
               allowClear: true,
-              options: tunedLlmOptions,
+              options: tunedLlmOptionsForEdit,
               classNames: "w-full text-sm",
               placeholder: "请选择备用模型",
               searchAble: true,
@@ -482,6 +483,7 @@ export const usePodcastColumns = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- intended
     [
       tunedLlmOptions,
+      tunedLlmOptionsForEdit,
       labelOptions,
       scopesOptions,
       deviceSeriesOptions,

@@ -34,7 +34,7 @@ export const useVoiceColumns = () => {
     currentTab,
     handleUpdateVoice,
     handleShowShelfDrawer,
-    ttsModelOptions,
+    ttsModelOptionsForEdit,
     labelOptions,
   } = useVoice();
 
@@ -263,7 +263,7 @@ export const useVoiceColumns = () => {
             columnId="ttsModelId"
             dataFieldName="ttsModel"
             editorProps={{
-              options: ttsModelOptions,
+              options: ttsModelOptionsForEdit,
               classNames: "w-full text-sm",
               searchAble: true,
             }}
@@ -291,7 +291,7 @@ export const useVoiceColumns = () => {
             columnId="ttsModelBackupId"
             dataFieldName="ttsModelBackup"
             editorProps={{
-              options: ttsModelOptions,
+              options: ttsModelOptionsForEdit,
               allowClear: true,
               classNames: "w-full text-sm",
               searchAble: true,
@@ -399,7 +399,7 @@ export const useVoiceColumns = () => {
       }),
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps -- intended
-    [ttsModelOptions, labelOptions, canEdit],
+    [ttsModelOptionsForEdit, labelOptions, canEdit],
   );
 
   const columnVisibility = useMemo(() => {

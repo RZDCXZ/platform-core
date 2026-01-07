@@ -86,6 +86,17 @@ const useHook = ({
     [tunedLlms],
   );
 
+  const tunedLlmOptionsForEdit = useMemo(
+    () =>
+      tunedLlms
+        ?.filter((item) => item.canApply)
+        .map((item) => ({
+          label: item.name,
+          value: item.id,
+        })) ?? [],
+    [tunedLlms],
+  );
+
   const labelOptions = useMemo(
     () =>
       labels.map((item) => ({
@@ -303,6 +314,7 @@ const useHook = ({
     total,
     podcasts,
     tunedLlmOptions,
+    tunedLlmOptionsForEdit,
     labelOptions,
     scopesOptions,
     deviceSeriesOptions,

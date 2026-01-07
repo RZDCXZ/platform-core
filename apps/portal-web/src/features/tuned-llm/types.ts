@@ -14,6 +14,10 @@ export interface TunedLLM {
   llm: string;
   driver: string;
   parameter: string;
+  /**
+   * 是否可被角色/聊天主题等资源引用
+   */
+  canApply?: boolean;
   id: string;
   createAt?: Date;
   updateAt?: Date;
