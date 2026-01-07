@@ -106,11 +106,11 @@ const scopeConfig: ScopeConfigType = {
           query.sn = search;
         }
       }
-      const result = await listProjectGears(
+      const { gears, total } = await listProjectGears(
         `key:${settings.aiot.project.key}`,
         query,
       );
-      return { result, total: result.length };
+      return { result: gears, total };
     },
     transform: (g: Gear) => ({ value: g.id, label: `${g.sn} (${g.id})` }),
   },
