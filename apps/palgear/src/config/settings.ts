@@ -13,22 +13,6 @@ export const settings = env({
     keepalive: 20,
     reconnectPeriod: 1000,
     resubscribe: true,
-    virtualDeviceModified: {
-      topic: "svc-push/palgear/virtual-device",
-      enabled: false,
-    },
-    voiceModified: {
-      topic: "svc-push/palgear/voice",
-      enabled: false,
-    },
-    characterModified: {
-      topic: "svc-push/palgear/character",
-      enabled: false,
-    },
-    chatTopicModified: {
-      topic: "svc-push/palgear/chat-topic",
-      enabled: false,
-    },
   },
   mongo: {
     url: "mongodb://localhost:27017/haivivi-local",
@@ -40,25 +24,9 @@ export const settings = env({
   redis: {
     host: "localhost",
   },
-  redisLru: {
-    host: "localhost",
-  },
   swagger: {
     username: "admin",
     password: "Hai12345",
-  },
-  oss: {
-    domain: "https://s3.z-aliyun-stage.36node.com",
-    endpoint: "https://s3.z-aliyun-stage.36node.com",
-    accessKeyId: "g9YxzCl4Rrohj8Obhrst",
-    accessKeySecret: "JWxBtBRpjapHc5BEn94ozswqvsTpDssrcZHt1AhX",
-    bucket: "haivivi-dev",
-    archiveBucket: "haivivi-archive",
-    region: "cn",
-    forcePathStyle: true,
-    requestTimeout: 3000,
-    maxSockets: 3000,
-    prefix: "",
   },
   init: {
     namespace: {
@@ -68,9 +36,6 @@ export const settings = env({
     device: {
       bu: "bubblepal",
     },
-  },
-  subscription: {
-    triggerBufferTime: 3 * 24, // 订阅触发缓冲时间 单位：小时
   },
   auth: {
     endpoint: "http://localhost:9527",
@@ -99,5 +64,4 @@ export const settings = env({
   json: {
     limit: "200kb",
   },
-  checkInPoint: 5,
 });

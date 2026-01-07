@@ -94,8 +94,13 @@ export const buildObjectUrl = (
   options: {
     domain: string;
     bucket: string;
-  },
+    virtualHostedStyle: boolean;
+  }
 ): string => {
-  const { domain, bucket } = options;
-  return `${domain}/${bucket}/${key}`;
+  const { domain, bucket, virtualHostedStyle } = options;
+  if (virtualHostedStyle) {
+    return `${domain}/${key}`;
+  } else {
+    return `${domain}/${bucket}/${key}`;
+  }
 };
