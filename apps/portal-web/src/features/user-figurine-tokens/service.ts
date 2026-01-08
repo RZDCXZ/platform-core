@@ -1,0 +1,113 @@
+"use server";
+
+import { pal } from "src/lib/sdk";
+
+import { getMembershipByUser } from "@/features/memberships";
+import { getUser } from "@/features/user";
+
+import { toUserFigurineToken } from "./dto";
+
+import type {
+  CreateUserFigurineTokenDto,
+  ListUserFigurineTokensQuery,
+  UpdateUserFigurineTokenDto,
+  UserFigurineToken,
+} from "./type";
+
+// 查询
+export async function listUserFigurineTokens(
+  query: ListUserFigurineTokensQuery = {},
+) {
+  const { limit = 20, offset = 0, sort, ...filter } = query;
+  const res = await pal.listUserFigurineTokens({
+    query: {
+      _limit: limit,
+      _offset: offset,
+      _sort: sort,
+      ...filter,
+    },
+  });
+  const _total = res.response.headers.get("x-total-count");
+  return {
+    result: res.data.map(toUserFigurineToken),
+    total: _total !== null ? Number(_total) : 0,
+  };
+}
+
+// 编辑
+export async function updateUserFigurineToken(
+  id: string,
+  data: UpdateUserFigurineTokenDto,
+) {
+  const res = await pal.updateUserFigurineToken({
+    path: { userFigurineTokenId: id },
+    body: data,
+  });
+  return toUserFigurineToken(res.data);
+}
+
+// 新增
+export async function createUserFigurineToken(
+  data: CreateUserFigurineTokenDto,
+) {
+  const res = await pal.createUserFigurineToken({
+    body: data,
+  });
+  return toUserFigurineToken(res.data);
+}
+
+// 删除
+export async function deleteUserFigurineToken(id: string) {
+  await pal.deleteUserFigurineToken({
+    path: { userFigurineTokenId: id },
+  });
+}
+
+// 获取详情（支持额外数据加载）
+export async function getUserFigurineToken(
+  id: string,
+  includeUserExtra = false,
+): Promise<UserFigurineToken> {
+  const res = await pal.getUserFigurineToken({
+    path: { userFigurineTokenId: id },
+  });
+
+  const uft = toUserFigurineToken(res.data);
+
+  if (!includeUserExtra) {
+    return uft;
+  }
+
+  const promises: Promise<void>[] = [];
+
+  if (uft.owner) {
+    promises.push(
+      getUser(uft.owner)
+        .then((user) => {
+          uft.ownerPhone = user?.phone;
+        })
+        .catch(() => {}),
+    );
+  }
+
+  if (uft.transferringTo) {
+    promises.push(
+      getUser(uft.transferringTo)
+        .then((user) => {
+          uft.transferringToPhone = user?.phone;
+        })
+        .catch(() => {}),
+    );
+    promises.push(
+      getMembershipByUser(uft.transferringTo)
+        .then((m) => {
+          uft.transferringToPalId = m?.palId;
+        })
+        .catch(() => {}),
+    );
+  }
+
+  await Promise.all(promises);
+
+  return uft;
+}

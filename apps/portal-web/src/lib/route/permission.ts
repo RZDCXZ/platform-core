@@ -39,6 +39,7 @@ import {
 import { rpcPermissionRoles, rpcPermissions } from "./modules/rpc";
 import { snPermissionRoles, snPermissions } from "./modules/sn-lookup";
 import { stockPermissionRoles, stockPermissions } from "./modules/stock";
+import { umPermissions, umPermissionRoles } from "./modules/um";
 import { wdtPermissionRoles, wdtPermissions } from "./modules/wdt";
 
 export const permissions = {
@@ -86,6 +87,8 @@ export const permissions = {
   rcm: rcmPermissions,
   // AIoT
   aiot: aiotPermissions,
+  // 虚拟潮玩管理
+  um: umPermissions,
   // 成就管理
   ach: achPermissions,
 };
@@ -119,6 +122,7 @@ const permissionRoles: Record<string, string[]> = {
   ...cfPermissionRoles,
   ...rcmPermissionRoles,
   ...aiotPermissionRoles,
+  ...umPermissionRoles,
   ...achPermissionRoles,
 };
 

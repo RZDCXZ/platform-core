@@ -9,6 +9,7 @@ export function toMembership(membership: BaseMembership): Membership {
     userScope: membership.userScope,
     gtmLabels: membership.gtmLabels,
     id: membership.id,
+    palId: membership.palId,
     createAt: membership.createAt,
     updateAt: membership.updateAt,
     createBy: membership.createBy,

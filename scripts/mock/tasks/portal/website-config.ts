@@ -219,6 +219,15 @@ export const cookPortalWebsiteConfig = async () => {
     },
     {
       icon: faker.image.personPortrait(),
+      name: "虚拟潮玩管理",
+      notes: "UFT management",
+      appId: "com.haivivi.UFT_management",
+      appPermId: "hvv.um",
+      runParams: "/um/user-figurine-tokens",
+      showInList: true,
+    },
+    {
+      icon: faker.image.personPortrait(),
       name: "成就管理",
       notes: "Achivement Management",
       appId: "com.haivivi.achievement_management",

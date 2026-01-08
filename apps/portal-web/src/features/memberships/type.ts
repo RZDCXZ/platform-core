@@ -5,6 +5,7 @@ export interface Membership {
   userScope?: string;
   gtmLabels?: string[];
   id: string;
+  palId?: string;
   createAt?: Date;
   updateAt?: Date;
   createBy?: string;

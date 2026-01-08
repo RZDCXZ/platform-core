@@ -99,6 +99,10 @@ export const ptAppTextList = [
     text: "AIoT 管理",
   },
   {
+    value: "hvv.um",
+    text: "虚拟潮玩管理",
+  },
+  {
     value: "hvv.ach",
     text: "成就管理",
   },

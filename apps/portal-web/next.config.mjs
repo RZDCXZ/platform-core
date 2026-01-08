@@ -118,6 +118,11 @@ const redirectsConfig = [
     permanent: true, // 如果这是一个永久重定向，请设置为 true
   },
   {
+    source: "/um",
+    destination: "/um/user-figurine-tokens",
+    permanent: true, // 如果这是一个永久重定向，请设置为 true
+  },
+  {
     source: "/ach",
     destination: "/ach/achievement-config",
     permanent: true, // 如果这是一个永久重定向，请设置为 true

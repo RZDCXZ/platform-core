@@ -29,6 +29,7 @@ import { resourceLabelsRoutes, resourceRoutes } from "./modules/resource";
 import { rpcRoutes } from "./modules/rpc";
 import { snLookupRoutes } from "./modules/sn-lookup";
 import { stockRoutes } from "./modules/stock";
+import { umRoutes } from "./modules/um";
 import { wdtRoutes } from "./modules/wdt";
 
 export const routes = {
@@ -65,6 +66,7 @@ export const routes = {
     cf: cfRoutes,
     rcm: rcmRoutes,
     aiot: aiotRoutes,
+    um: umRoutes,
     ach: achRoutes,
   },
 };

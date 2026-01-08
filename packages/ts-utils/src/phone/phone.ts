@@ -23,19 +23,26 @@ export function maskPhoneNumber(phone?: string) {
  * @param dialingPrefix - 区号
  * @param phone - 手机号
  * @param defaultValue - 默认值
+ * @param isMask - 是否脱敏，默认 true
  * @returns 手机号
  */
 export function getFormattedPhoneNumber({
   dialingPrefix,
   phone,
   defaultValue = "--",
+  isMask = true,
 }: {
   dialingPrefix?: string;
   phone?: string;
   defaultValue?: string | undefined;
+  isMask?: boolean;
 }): string | undefined {
   if (!dialingPrefix || !phone) {
     return defaultValue;
+  }
+
+  if (!isMask) {
+    return `${dialingPrefix} ${phone}`;
   }
 
   // 获取手机号前三位和后四位，中间用星号代替
