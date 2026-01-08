@@ -112,7 +112,7 @@ export const TextPreviewComponent: React.FC<TextPreviewComponentProps> = ({
   return (
     <div
       className={cn(
-        "max-h-[80vh] w-full overflow-hidden rounded-lg border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900",
+        "max-h-[80vh] w-full self-start overflow-hidden rounded-lg border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900",
         className,
       )}
     >

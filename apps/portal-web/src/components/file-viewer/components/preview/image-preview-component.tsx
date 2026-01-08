@@ -63,7 +63,7 @@ export const ImagePreviewComponent: React.FC<ImagePreviewComponentProps> = ({
       alt={alt}
       className={cn(
         `object-${objectFit}`,
-        "h-auto max-h-[80vh] w-auto max-w-full",
+        "h-auto max-h-[calc(90vh-8rem)] w-auto max-w-full",
         className,
       )}
       onError={handleImageError}

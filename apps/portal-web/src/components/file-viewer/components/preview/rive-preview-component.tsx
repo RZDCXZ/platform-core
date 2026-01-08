@@ -6,9 +6,11 @@
 "use client";
 
 import { useRive, Layout, Fit, Alignment } from "@rive-app/react-canvas";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 
 import type { BasePreviewComponentProps } from "@/components/file-viewer/types/preview";
+
+const BASE_SIZE = 400;
 
 /**
  * Rive预览组件属性
@@ -41,6 +43,8 @@ export const RivePreviewComponent: React.FC<RivePreviewComponentProps> = ({
   fit = "contain",
 }) => {
   const [riveUrl, setRiveUrl] = useState<string>("");
+  const [scale, setScale] = useState(1);
+  const wrapperRef = useRef<HTMLDivElement>(null);
 
   // 创建和管理 Rive URL
   useEffect(() => {
@@ -67,6 +71,25 @@ export const RivePreviewComponent: React.FC<RivePreviewComponentProps> = ({
     };
   }, [src, onError]);
 
+  useEffect(() => {
+    if (!riveUrl) return;
+
+    const wrapper = wrapperRef.current;
+    if (!wrapper) return;
+
+    const updateScale = () => {
+      const availableHeight = wrapper.clientHeight;
+      const newScale = Math.min(1, availableHeight / BASE_SIZE);
+      setScale(newScale);
+    };
+
+    updateScale();
+
+    const resizeObserver = new ResizeObserver(updateScale);
+    resizeObserver.observe(wrapper);
+    return () => resizeObserver.disconnect();
+  }, [riveUrl]);
+
   // 使用 Rive hook，添加 Layout 配置
   const { RiveComponent } = useRive({
     src: riveUrl,
@@ -87,9 +110,19 @@ export const RivePreviewComponent: React.FC<RivePreviewComponentProps> = ({
 
   return (
     <div
-      className={`relative max-h-[80vh] min-h-[400px] w-full ${className || ""}`}
+      ref={wrapperRef}
+      className={`relative flex h-[min(400px,calc(90vh-8rem))] w-full items-center justify-center overflow-hidden ${className || ""}`}
     >
-      <RiveComponent className="absolute inset-0" />
+      <div
+        style={{
+          width: BASE_SIZE,
+          height: BASE_SIZE,
+          transform: `scale(${scale})`,
+          transformOrigin: "center center",
+        }}
+      >
+        <RiveComponent className="h-full w-full" />
+      </div>
     </div>
   );
 };
