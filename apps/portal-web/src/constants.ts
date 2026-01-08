@@ -211,3 +211,7 @@ export const presetPromptErrCodes: Record<string, string> = {
 export const tagErrCodes: Record<string, string> = {
   DUPLICATE_NAME: "标签名不可重复",
 };
+
+export const achievementTypeErrCodes: Record<string, string> = {
+  ACHIEVEMENT_TYPE_IN_USE: "该成就分类下已有成就，无法删除",
+};

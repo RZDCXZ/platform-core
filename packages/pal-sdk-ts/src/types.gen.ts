@@ -7228,6 +7228,10 @@ export type ListAchievementTypeData = {
          */
         name?: string;
         /**
+         * 名称 模糊查询
+         */
+        name_like?: string;
+        /**
          * 更新时间大于该时间
          */
         updateAt_gt?: Date;
@@ -7280,6 +7284,16 @@ export type DeleteAchievementTypeData = {
 export type DeleteAchievementTypeResponse = (void);
 
 export type DeleteAchievementTypeError = unknown;
+
+export type SafeDeleteAchievementTypeData = {
+    path: {
+        achievementTypeId: string;
+    };
+};
+
+export type SafeDeleteAchievementTypeResponse = (void);
+
+export type SafeDeleteAchievementTypeError = unknown;
 
 export type CreateAchievementData = {
     body: CreateAchievementDto;

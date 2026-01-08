@@ -105,7 +105,8 @@ export const ROLES = env(
     "pt:hvv.cf:admin,pt:hvv.cf:editor,pt:hvv.cf:viewer," +
     "pt:hvv.rcm:admin,pt:hvv.rcm:editor,pt:hvv.rcm:viewer," +
     "pt:hvv.am:admin,pt:hvv.am:editor,pt:hvv.am:viewer," +
-    "pt:hvv.um:admin,pt:hvv.um:editor,pt:hvv.um:viewer"
+    "pt:hvv.um:admin,pt:hvv.um:editor,pt:hvv.um:viewer," +
+    "pt:hvv.ach:admin,pt:hvv.ach:editor,pt:hvv.ach:viewer"
 )
   .replace(/\s/g, "")
   .split(",");

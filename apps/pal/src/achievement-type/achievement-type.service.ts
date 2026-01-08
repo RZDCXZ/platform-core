@@ -1,8 +1,13 @@
-import { Injectable } from "@nestjs/common";
+import { ConflictException, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { ListAchievementTypeQuery } from "@repo/shared-module/achievement-type/dto/list-achievement-type.dto";
 import { Model } from "mongoose";
 
+import {
+  Achievement,
+  AchievementDocument,
+} from "src/achievement/entities/achievement.entity";
+import { errCodes } from "src/common";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import { CreateAchievementTypeDto } from "./dto/create-achievement-type.dto";
@@ -17,6 +22,9 @@ export class AchievementTypeService {
   constructor(
     @InjectModel(AchievementType.name)
     private readonly achievementTypeModel: Model<AchievementTypeDocument>,
+
+    @InjectModel(Achievement.name)
+    private readonly achievementModel: Model<AchievementDocument>,
   ) {}
 
   async create(createDto: CreateAchievementTypeDto) {
@@ -55,5 +63,22 @@ export class AchievementTypeService {
 
   delete(id: string) {
     return this.achievementTypeModel.findByIdAndDelete(id).exec();
+  }
+
+  async safeDelete(id: string) {
+    const achievement = await this.achievementModel
+      .findOne({
+        achievementType: id,
+      })
+      .exec();
+
+    if (achievement) {
+      throw new ConflictException({
+        code: errCodes.ACHIEVEMENT_TYPE_IN_USE,
+        message: "Cannot delete: AchievementType is in use by achievements.",
+      });
+    }
+
+    return this.delete(id);
   }
 }

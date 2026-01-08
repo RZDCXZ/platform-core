@@ -1,5 +1,5 @@
 {
-  "hash": "58b1017b2aeaa72482467b9c4c36d6cd1f8ca4babd39e543af0d08b59b4d8d16",
+  "hash": "74697d0e202f2ef558a01ec6e66adf16c4c53dfdd1f808baf01295ca873e86aa",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -197,6 +197,15 @@
             }
           },
           {
+            "name": "name_like",
+            "required": false,
+            "in": "query",
+            "description": "名称 模糊查询",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "displayOrder_gt",
             "required": false,
             "in": "query",
@@ -333,6 +342,36 @@
         "operationId": "deleteAchievementType",
         "summary": "",
         "description": "Delete achievementType",
+        "parameters": [
+          {
+            "name": "achievementTypeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "achievement-types"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/achievement-types/{achievementTypeId}/@safe-delete": {
+      "delete": {
+        "operationId": "safeDeleteAchievementType",
+        "summary": "",
+        "description": "Safe delete achievementType (check if has achievements)",
         "parameters": [
           {
             "name": "achievementTypeId",

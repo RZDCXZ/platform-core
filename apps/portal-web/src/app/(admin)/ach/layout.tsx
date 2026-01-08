@@ -1,4 +1,4 @@
-import { Trophy } from "lucide-react";
+import { SquareMenu, Trophy } from "lucide-react";
 
 import AdminLayout from "@/app/(admin)/(layout)";
 import { MenuList } from "@/app/(admin)/(layout)/components/menu-list";
@@ -19,6 +19,13 @@ const menuItems: IMenuItem[] = [
     url: routes.apps.ach.config.path,
     permissions: routes.apps.ach.config.permissions,
     icon: <Trophy size={16} />,
+  },
+  {
+    key: "ach-type",
+    label: "成就分类",
+    url: routes.apps.ach.type.path,
+    permissions: routes.apps.ach.type.permissions,
+    icon: <SquareMenu size={16} />,
   },
 ];
 

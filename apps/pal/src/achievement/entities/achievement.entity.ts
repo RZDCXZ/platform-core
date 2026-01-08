@@ -5,7 +5,7 @@ import { IsMongoId, IsNotEmpty, IsOptional, IsString } from "class-validator";
 import { Document, SchemaTypes } from "mongoose";
 import autopopulate from "mongoose-autopopulate";
 
-import { AchievementType } from "src/achievement-type";
+import { AchievementType } from "src/achievement-type/entities/achievement-type.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
 

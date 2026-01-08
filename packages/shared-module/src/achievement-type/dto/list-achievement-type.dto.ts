@@ -18,6 +18,14 @@ export class ListAchievementTypeQuery extends IntersectionType(
   OmitType(QueryDto, ["_sort"]),
 ) {
   /**
+   * 名称 模糊查询
+   */
+  @IsOptional()
+  @IsString()
+  @ApiProperty({ type: String, required: false, description: "名称 模糊查询" })
+  name_like?: string;
+
+  /**
    * 排序值
    */
   @IsOptional()

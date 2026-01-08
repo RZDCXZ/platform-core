@@ -1,6 +1,11 @@
 import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 
+import {
+  Achievement,
+  AchievementSchema,
+} from "src/achievement/entities/achievement.entity";
+
 import { AchievementTypeController } from "./achievement-type.controller";
 import { AchievementTypeService } from "./achievement-type.service";
 import {
@@ -14,6 +19,10 @@ import {
       {
         name: AchievementType.name,
         schema: AchievementTypeSchema,
+      },
+      {
+        name: Achievement.name,
+        schema: AchievementSchema,
       },
     ]),
   ],

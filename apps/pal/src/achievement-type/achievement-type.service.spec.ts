@@ -2,6 +2,11 @@ import { getModelToken } from "@nestjs/mongoose";
 import { Test, TestingModule } from "@nestjs/testing";
 import { connect, Connection, Model } from "mongoose";
 
+import {
+  Achievement,
+  AchievementDoc,
+  AchievementSchema,
+} from "src/achievement/entities/achievement.entity";
 import { settings } from "src/config";
 
 import { AchievementTypeService } from "./achievement-type.service";
@@ -28,6 +33,10 @@ describe("AchievementTypeService", () => {
       AchievementType.name,
       AchievementTypeSchema,
     );
+    const achievementModel = mongoConnection.model<AchievementDoc>(
+      AchievementDoc.name,
+      AchievementSchema,
+    );
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -35,6 +44,10 @@ describe("AchievementTypeService", () => {
         {
           provide: getModelToken(AchievementType.name),
           useValue: achievementTypeModel,
+        },
+        {
+          provide: getModelToken(Achievement.name),
+          useValue: achievementModel,
         },
       ],
     }).compile();

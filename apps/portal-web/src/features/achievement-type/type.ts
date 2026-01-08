@@ -8,6 +8,16 @@ export type AchievementType = {
   updateBy?: string;
 };
 
+export interface CreateAchievementTypeDto {
+  name: string;
+  displayOrder?: number;
+}
+
+export type UpdateAchievementTypeDto = {
+  name?: string;
+  displayOrder?: number;
+};
+
 export interface ListAchievementTypeQuery {
   count?: boolean;
   limit?: number;
@@ -26,6 +36,7 @@ export interface ListAchievementTypeQuery {
   displayOrder_gt?: number;
   id?: Array<string>;
   name?: string;
+  name_like?: string;
   updateAt_gt?: Date;
   updateAt_gte?: Date;
   updateAt_lt?: Date;

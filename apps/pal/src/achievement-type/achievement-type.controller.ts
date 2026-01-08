@@ -140,4 +140,15 @@ export class AchievementTypeController {
   async delete(@Param("achievementTypeId") achievementTypeId: string) {
     await this.achievementTypeService.delete(achievementTypeId);
   }
+
+  /**
+   * Safe delete achievementType (check if has achievements)
+   */
+  @ApiOperation({ operationId: "safeDeleteAchievementType" })
+  @ApiNoContentResponse({ description: "No content." })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Delete(":achievementTypeId/@safe-delete")
+  async safeDelete(@Param("achievementTypeId") achievementTypeId: string) {
+    await this.achievementTypeService.safeDelete(achievementTypeId);
+  }
 }
