@@ -96,7 +96,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
               name={name}
               type={type}
               fileUrl={fileUrl}
-              className="h-full w-full"
+              className="min-h-0 flex-1 overflow-auto"
               background={background}
             />
 

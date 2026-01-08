@@ -100,6 +100,7 @@ export const VideoPreviewComponent: React.FC<VideoPreviewComponentProps> = ({
           width: "100%",
           maxWidth: "100%",
           maxHeight: "80vh",
+          alignSelf: "flex-start",
         } as CSSProperties
       }
     >
