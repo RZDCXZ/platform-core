@@ -28,7 +28,7 @@ import { buildObjectUrl, setContentType } from "./helper";
  */
 
 const client = new S3Client({
-  forcePathStyle: settings.oss.forcePathStyle,
+  ...(!settings.oss.virtualHostedStyle ? { forcePathStyle: settings.oss.forcePathStyle } : {}),
   endpoint: settings.oss.endpoint,
   credentials: {
     accessKeyId: settings.oss.accessKeyId,
@@ -242,6 +242,7 @@ export const setObjectMetadata = async (
 export const migrateObject = async (
   sourceKey: string,
   targetKey: string,
+  virtualHostedStyle?: boolean,
 ): Promise<{ success: boolean; error?: string; targetUrl?: string }> => {
   const bucket = settings.oss.bucket;
 
@@ -264,8 +265,7 @@ export const migrateObject = async (
     );
 
     // 3. 构建目标 URL
-    const targetUrl = `${settings.oss.domain}/${bucket}/${targetKey}`;
-
+    const targetUrl = virtualHostedStyle ? `${settings.oss.domain}/${targetKey}` :`${settings.oss.domain}/${bucket}/${targetKey}`;
     return {
       success: true,
       targetUrl,
@@ -338,7 +338,8 @@ export const migrateObjectWithFallback = async (
   options?: {
     domain?: string;
     bucket?: string;
-  },
+    virtualHostedStyle?: boolean;
+  }
 ): Promise<{
   success: boolean;
   finalUrl: string;
@@ -346,15 +347,16 @@ export const migrateObjectWithFallback = async (
   migrated: boolean;
   error?: string;
 }> => {
-  const { domain, bucket } = {
+  const { domain, bucket, virtualHostedStyle } = {
     domain: settings.oss.domain,
     bucket: settings.oss.bucket,
+    virtualHostedStyle: settings.oss.virtualHostedStyle,
     ...options,
   };
 
   try {
     // 尝试迁移对象
-    const migrationResult = await migrateObject(sourceKey, targetKey);
+    const migrationResult = await migrateObject(sourceKey, targetKey, virtualHostedStyle);
 
     if (migrationResult.success && migrationResult.targetUrl) {
       return {
@@ -365,7 +367,7 @@ export const migrateObjectWithFallback = async (
       };
     } else {
       // 迁移失败，使用原始位置
-      const fallbackUrl = buildObjectUrl(sourceKey, { domain, bucket });
+      const fallbackUrl = buildObjectUrl(sourceKey, { domain, bucket, virtualHostedStyle });
       return {
         success: true,
         finalUrl: fallbackUrl,
@@ -376,7 +378,7 @@ export const migrateObjectWithFallback = async (
     }
   } catch (error) {
     // 迁移过程出错，使用原始位置
-    const fallbackUrl = buildObjectUrl(sourceKey, { domain, bucket });
+    const fallbackUrl = buildObjectUrl(sourceKey, { domain, bucket, virtualHostedStyle });
     const errorMessage = error instanceof Error ? error.message : String(error);
 
     return {

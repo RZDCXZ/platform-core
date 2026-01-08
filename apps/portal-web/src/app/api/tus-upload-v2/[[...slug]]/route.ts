@@ -44,22 +44,30 @@ function createTusServer(options: TusServerConfigOptions = {}): Server {
     maxSockets = settings.oss.maxSockets,
   } = options;
 
-  return new Server({
-    path,
-    datastore: createS3Store({
+  try {
+    const s3Store = createS3Store({
       partSize,
       expirationPeriodInMilliseconds,
       useTags,
       requestTimeout,
       maxSockets,
-    }),
-    respectForwardedHeaders,
-    onUploadFinish: handleUploadFinish,
-    generateUrl: (req, upload) => {
-      // 构建完整的上传 URL
-      return `${settings.tus.proto || upload.proto}://${upload.host}${upload.path}/${upload.id}`;
-    },
-  });
+    });
+
+    const server = new Server({
+      path,
+      datastore: s3Store,
+      respectForwardedHeaders,
+      onUploadFinish: handleUploadFinish,
+      generateUrl: (req, upload) => {
+        // 构建完整的上传 URL
+        return `${settings.tus.proto || upload.proto}://${upload.host}${upload.path}/${upload.id}`;
+      },
+    });
+    return server;
+  } catch (error) {
+    console.error("Failed to create TUS server:", error);
+    throw error;
+  }
 }
 
 /**
@@ -88,7 +96,7 @@ function createS3Store(options: {
       bucket: settings.oss.bucket,
       region: settings.oss.region,
       endpoint: settings.oss.endpoint,
-      forcePathStyle: settings.oss.forcePathStyle,
+      ...(!settings.oss.virtualHostedStyle ? { forcePathStyle: settings.oss.forcePathStyle } : {}),
       credentials: {
         accessKeyId: settings.oss.accessKeyId,
         secretAccessKey: settings.oss.accessKeySecret,
@@ -125,6 +133,7 @@ async function handleTusUploadMigration(
   const originalUrl = buildObjectUrl(uploadId, {
     domain: settings.oss.domain,
     bucket: settings.oss.bucket,
+    virtualHostedStyle: settings.oss.virtualHostedStyle,
   });
   // 只要有 dir 或 originalName 其中之一，就执行迁移
   if (dir || originalName) {
@@ -132,16 +141,16 @@ async function handleTusUploadMigration(
     const targetFileName = generateUniqueFileName(originalName);
     const targetKey = buildObjectPath(settings.oss.prefix, dir, targetFileName);
     // 删除临时文件 *.info
-    try {
-      await deleteObject(originalUrl + ".info");
-    } catch (error) {
-      console.error("Failed to delete temporary file:", {
-        uploadId,
-        error: error instanceof Error ? error.message : String(error),
-      });
-    }
+    const originalUrlForDelete = buildObjectUrl(uploadId + ".info", {
+      domain: settings.oss.endpoint,
+      bucket: settings.oss.bucket,
+      virtualHostedStyle: false,
+    });
+    await deleteObject(originalUrlForDelete);
     // 执行文件迁移
-    return await migrateObjectWithFallback(uploadId, targetKey);
+    return await migrateObjectWithFallback(uploadId, targetKey, {
+      virtualHostedStyle: settings.oss.virtualHostedStyle,
+    });
   } else {
     // 没有指定目录或文件名，使用原始位置
     return {
@@ -200,7 +209,8 @@ async function handleUploadFinish(
       error: error instanceof Error ? error.message : String(error),
     });
 
-    throw {
+    // 返回符合TUS协议的错误响应，而不是throw
+    return {
       status_code: 500,
       headers: {
         "Content-Type": "application/json",
@@ -221,29 +231,76 @@ async function handleUploadFinish(
  */
 
 // 创建 TUS 服务器实例，使用优化的配置
-const tusServer = createTusServer({
-  path: "/api/tus-upload-v2",
-  partSize: 1024 * 1024 * 8, // 8MB (比 v1 更大的分片，提高性能)
-  expirationPeriodInMilliseconds: 1 * 24 * 60 * 60 * 1000, // 1 day
-  useTags: true,
-  respectForwardedHeaders: true,
-  requestTimeout: settings.oss.requestTimeout,
-  maxSockets: settings.oss.maxSockets,
-});
+let tusServer: Server | null = null;
+let serverError: Error | null = null;
+
+try {
+  tusServer = createTusServer({
+    path: "/api/tus-upload-v2",
+    partSize: 1024 * 1024 * 8, // 8MB (比 v1 更大的分片，提高性能)
+    expirationPeriodInMilliseconds: 1 * 24 * 60 * 60 * 1000, // 1 day
+    useTags: true,
+    respectForwardedHeaders: true,
+    requestTimeout: settings.oss.requestTimeout,
+    maxSockets: settings.oss.maxSockets,
+  });
+} catch (error) {
+  serverError = error instanceof Error ? error : new Error(String(error));
+  console.error("Failed to initialize TUS server:", serverError);
+}
+
+/**
+ * 获取TUS服务器实例或返回错误响应
+ */
+function getTusServerOrError(): Server | Response {
+  if (!tusServer) {
+    const errorMessage = serverError ? serverError.message : "TUS server not initialized";
+    return new Response(
+      JSON.stringify({
+        error: {
+          code: "SERVER_INIT_FAILED",
+          message: `TUS server initialization failed: ${errorMessage}`,
+        },
+      }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
+  }
+  return tusServer;
+}
 
 /**
  * 处理 HEAD 请求
  * 直接委托给 TUS 服务器处理
  */
 export const HEAD = (req: Request) => {
+  const serverOrError = getTusServerOrError();
+  if (serverOrError instanceof Response) {
+    return serverOrError;
+  }
+
   try {
-    return tusServer.handleWeb(req);
+    return serverOrError.handleWeb(req);
   } catch (error) {
     console.error("HEAD request failed:", {
       url: req.url,
       error: error instanceof Error ? error.message : String(error),
+      stack: error instanceof Error ? error.stack : undefined,
     });
-    return new Response(null, { status: 500 });
+    return new Response(
+      JSON.stringify({
+        error: {
+          code: "SERVER_ERROR",
+          message: error instanceof Error ? error.message : String(error),
+        },
+      }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
   }
 };
 
@@ -252,61 +309,146 @@ export const HEAD = (req: Request) => {
  * 直接委托给 TUS 服务器处理
  */
 export const GET = (req: Request) => {
+  const serverOrError = getTusServerOrError();
+  if (serverOrError instanceof Response) {
+    return serverOrError;
+  }
+
   try {
-    return tusServer.handleWeb(req);
+    return serverOrError.handleWeb(req);
   } catch (error) {
     console.error("GET request failed:", {
       url: req.url,
       error: error instanceof Error ? error.message : String(error),
+      stack: error instanceof Error ? error.stack : undefined,
     });
-    return new Response(null, { status: 500 });
+    return new Response(
+      JSON.stringify({
+        error: {
+          code: "SERVER_ERROR",
+          message: error instanceof Error ? error.message : String(error),
+        },
+      }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
   }
 };
 
 export const POST = (req: Request) => {
+  const serverOrError = getTusServerOrError();
+  if (serverOrError instanceof Response) {
+    return serverOrError;
+  }
+
   try {
-    return tusServer.handleWeb(req);
+    return serverOrError.handleWeb(req);
   } catch (error) {
     console.error("POST request failed:", {
       url: req.url,
       error: error instanceof Error ? error.message : String(error),
+      stack: error instanceof Error ? error.stack : undefined,
     });
-    return new Response(null, { status: 500 });
+    return new Response(
+      JSON.stringify({
+        error: {
+          code: "SERVER_ERROR",
+          message: error instanceof Error ? error.message : String(error),
+        },
+      }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
   }
 };
 
 export const PATCH = (req: Request) => {
+  const serverOrError = getTusServerOrError();
+  if (serverOrError instanceof Response) {
+    return serverOrError;
+  }
+
   try {
-    return tusServer.handleWeb(req);
+    return serverOrError.handleWeb(req);
   } catch (error) {
     console.error("PATCH request failed:", {
       url: req.url,
       error: error instanceof Error ? error.message : String(error),
+      stack: error instanceof Error ? error.stack : undefined,
     });
-    return new Response(null, { status: 500 });
+    return new Response(
+      JSON.stringify({
+        error: {
+          code: "SERVER_ERROR",
+          message: error instanceof Error ? error.message : String(error),
+        },
+      }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
   }
 };
 
 export const DELETE = (req: Request) => {
+  const serverOrError = getTusServerOrError();
+  if (serverOrError instanceof Response) {
+    return serverOrError;
+  }
+
   try {
-    return tusServer.handleWeb(req);
+    return serverOrError.handleWeb(req);
   } catch (error) {
     console.error("DELETE request failed:", {
       url: req.url,
       error: error instanceof Error ? error.message : String(error),
+      stack: error instanceof Error ? error.stack : undefined,
     });
-    return new Response(null, { status: 500 });
+    return new Response(
+      JSON.stringify({
+        error: {
+          code: "SERVER_ERROR",
+          message: error instanceof Error ? error.message : String(error),
+        },
+      }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
   }
 };
 
 export const OPTIONS = (req: Request) => {
+  const serverOrError = getTusServerOrError();
+  if (serverOrError instanceof Response) {
+    return serverOrError;
+  }
+
   try {
-    return tusServer.handleWeb(req);
+    return serverOrError.handleWeb(req);
   } catch (error) {
     console.error("OPTIONS request failed:", {
       url: req.url,
       error: error instanceof Error ? error.message : String(error),
+      stack: error instanceof Error ? error.stack : undefined,
     });
-    return new Response(null, { status: 500 });
+    return new Response(
+      JSON.stringify({
+        error: {
+          code: "SERVER_ERROR",
+          message: error instanceof Error ? error.message : String(error),
+        },
+      }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
   }
 };

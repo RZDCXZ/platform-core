@@ -127,6 +127,7 @@ describe("AppCheckIn (e2e)", () => {
         type: "USER_CHECK_IN",
         userCheckInRecordId: userCheckInRecords[0].id,
         amount: settings.checkInPoint,
+        description: "用户打卡",
       }),
     });
   });

@@ -61,9 +61,10 @@ export async function listDeviceLogsByTimeline(
   if (withTranslation) {
     const gearIds = extractGearIdsFromLogs(logs);
     if (gearIds.length > 0) {
-      const gears = await listProjectGears(`key:${settings.aiot.project.key}`, {
+      const { gears } = await listProjectGears(`key:${settings.aiot.project.key}`, {
         id: gearIds,
         limit: gearIds.length,
+        count: false,
       });
       gearSnMap = new Map(gears.map((gear) => [gear.id, gear.sn]));
     }

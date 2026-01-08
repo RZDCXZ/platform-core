@@ -33,7 +33,8 @@ export class TusService {
         bucket: settings.oss.bucket,
         region: settings.oss.region,
         endpoint: settings.oss.endpoint,
-        forcePathStyle: settings.oss.forcePathStyle,
+        ...(!settings.oss.virtualHostedStyle
+          ? { forcePathStyle: settings.oss.forcePathStyle } : {}),
         credentials: {
           accessKeyId: settings.oss.accessKeyId,
           secretAccessKey: settings.oss.accessKeySecret,
@@ -99,7 +100,9 @@ export class TusService {
       },
 
       onUploadFinish: async (_req, res, upload) => {
-        const url = `${settings.oss.domain}/${settings.oss.bucket}/${upload.id}`;
+        const url = settings.oss.virtualHostedStyle
+          ? `${settings.oss.domain}/${upload.id}`
+          : `${settings.oss.domain}/${settings.oss.bucket}/${upload.id}`;
         return {
           res,
           status_code: 200,

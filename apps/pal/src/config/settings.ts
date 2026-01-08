@@ -67,6 +67,7 @@ export const settings = env({
     requestTimeout: 3000,
     maxSockets: 3000,
     prefix: "",
+    virtualHostedStyle: false,
   },
   init: {
     namespace: {

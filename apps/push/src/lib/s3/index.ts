@@ -22,7 +22,7 @@ import { settings } from "src/config";
  */
 
 const client = new S3Client({
-  forcePathStyle: settings.oss.forcePathStyle,
+  ...(!settings.oss.virtualHostedStyle ? { forcePathStyle: settings.oss.forcePathStyle } : {}), // 当为 false 时，使用虚拟主机风格访问
   endpoint: settings.oss.endpoint,
   requestHandler: {
     requestTimeout: settings.oss.requestTimeout,

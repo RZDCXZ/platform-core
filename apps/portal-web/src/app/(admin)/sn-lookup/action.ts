@@ -486,9 +486,10 @@ export const getAccountCardsInfo = makeAction(
     // 获取当前用户信息
     const user = (await getUser(account)) as User;
 
-    const gears = await listProjectGears(`key:${settings.aiot.project.key}`, {
+    const { gears } = await listProjectGears(`key:${settings.aiot.project.key}`, {
       bindTo: user.id,
       limit: 1000,
+      count: false,
     });
     const virtualDeviceCount = await countVirtualDevices({
       query: { uid: user.id },

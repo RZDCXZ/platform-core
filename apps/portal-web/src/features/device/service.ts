@@ -119,9 +119,10 @@ export async function searchDeviceWithGearInfo(
   // 4. 批量查询AIoT Gear信息
   if (deviceSns.length > 0) {
     try {
-      const gears = await listProjectGears(`key:${settings.aiot.project.key}`, {
+      const { gears } = await listProjectGears(`key:${settings.aiot.project.key}`, {
         sn: deviceSns,
         limit: deviceSns.length,
+        count: false,
       });
 
       // 5. 建立 SN -> Gear 的映射

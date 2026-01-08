@@ -150,3 +150,8 @@ pnpm build --filter=@haivivi/portal-web
 cd apps/portal-web
 pnpm start
 ```
+
+## 文件上传 oss 配置
+本系统支持自建的 MinIO 以及 火山云的 Tos, 由于 Tos 只能通过虚拟地址（也就是携带 bucket 名称的地址）来访问，而自建的 MinIO 是不需要的，这就造成代码中需要兼容两种配置方案，主要的区别点在于：
+1. MinIo 的配置中 virtualHostedStyle 需要设置为 false
+2. Tos 的配置中 virtualHostedStyle 需要设置为 true，同时需要设置 prefix 为 MinIo 里的 bucket
