@@ -1,5 +1,6 @@
 "use client";
 
+import dayjs from "dayjs";
 import { FileSpreadsheet } from "lucide-react";
 
 import { PermissionGuard } from "@/components/permission-guard";
@@ -28,7 +29,7 @@ export function ProductionActions({ record }: ProductionActionsProps) {
   const handleClick = () => {
     handleDownload(
       record.id,
-      record.createAt?.toISOString() || "",
+      dayjs(record.createAt).toISOString() || "",
       record.quantity,
     );
   };
