@@ -50,6 +50,38 @@ const setContentType = (type: string) => {
   }
   return "application/octet-stream";
 };
+
+/**
+ * 从文件URL中提取对象Key
+ * 处理两种URL格式：
+ * 1. 路径风格: https://domain/bucket/key
+ * 2. 虚拟主机风格: https://bucket.domain/key
+ */
+const extractKeyFromUrl = (fileUrl: string): string | null => {
+  try {
+    const url = new URL(fileUrl);
+    const bucket = settings.oss.bucket;
+
+    if (settings.oss.virtualHostedStyle) {
+      // 虚拟主机风格: https://bucket.domain/key
+      // 直接使用pathname（去掉前导斜杠）
+      return url.pathname.substring(1);
+    } else {
+      // 路径风格: https://domain/bucket/key
+      const pathParts = url.pathname.split("/");
+      const bucketIndex = pathParts.indexOf(bucket);
+
+      if (bucketIndex === -1) {
+        return null;
+      }
+
+      return pathParts.slice(bucketIndex + 1).join("/");
+    }
+  } catch (error) {
+    console.error("Failed to parse URL:", fileUrl, error);
+    return null;
+  }
+};
 /**
  *  上传文件，大小不能超过10M
  * @param {string} ObjName OSS的储存路径和文件名字
@@ -151,7 +183,13 @@ export const getFileSuffix = (fileName: string) => {
  */
 export const deleteObject = async (fileUrl: string) => {
   const bucket = settings.oss.bucket;
-  const [, key] = fileUrl.split(bucket);
+  const key = extractKeyFromUrl(fileUrl);
+
+  if (!key) {
+    console.error("Cannot extract key from URL:", fileUrl);
+    return;
+  }
+
   try {
     await client.send(
       new DeleteObjectCommand({
@@ -170,9 +208,15 @@ export const deleteObject = async (fileUrl: string) => {
  */
 export const getObjectMetadata = async (
   fileUrl: string,
-): Promise<HeadObjectCommandOutput> => {
+): Promise<HeadObjectCommandOutput | undefined> => {
   const bucket = settings.oss.bucket;
-  const [, key] = fileUrl.split(bucket);
+  const key = extractKeyFromUrl(fileUrl);
+
+  if (!key) {
+    console.error("Cannot extract key from URL:", fileUrl);
+    return undefined;
+  }
+
   try {
     return await client.send(
       new HeadObjectCommand({
@@ -181,7 +225,8 @@ export const getObjectMetadata = async (
       }),
     );
   } catch (err) {
-    console.error("Error deleting object:", err);
+    console.error("Error getting object metadata:", err);
+    return undefined;
   }
 };
 
@@ -189,13 +234,19 @@ export const getObjectMetadata = async (
  * 获取文件
  * @param fileUrl 文件url
  */
-export const getObject = async (fileUrl: string): Promise<Buffer> => {
+export const getObject = async (fileUrl: string): Promise<Buffer | undefined> => {
   const bucket = settings.oss.bucket;
-  const [, key] = fileUrl.split(bucket);
+  const key = extractKeyFromUrl(fileUrl);
+
+  if (!key) {
+    console.error("Cannot extract key from URL:", fileUrl);
+    return undefined;
+  }
+
   try {
     const command = new GetObjectCommand({
       Bucket: bucket,
-      Key: trim(key, "/"),
+      Key: key,
     });
 
     const response = await client.send(command);
@@ -212,5 +263,6 @@ export const getObject = async (fileUrl: string): Promise<Buffer> => {
     return Buffer.concat(chucks);
   } catch (err) {
     console.error("Error get file:", err);
+    return undefined;
   }
 };

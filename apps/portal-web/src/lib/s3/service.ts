@@ -104,7 +104,9 @@ export const mutiload = async ({
     const res = await parallelUploads3.done();
     return {
       ...res,
-      url: `${settings.oss.domain}/${settings.oss.bucket}/${fullObjName}`,
+      url: settings.oss.virtualHostedStyle
+        ? `${settings.oss.domain}/${fullObjName}`
+        : `${settings.oss.domain}/${settings.oss.bucket}/${fullObjName}`,
       name: originalname,
       errCode: 0,
     };
@@ -118,23 +120,33 @@ export const mutiload = async ({
 
 /**
  * 从文件 URL 提取 S3 对象 key
+ * 处理两种URL格式：
+ * 1. 路径风格: https://domain/bucket/key
+ * 2. 虚拟主机风格: https://bucket.domain/key
  * @param fileUrl 文件url
  * @returns S3 对象 key
  */
 const extractKeyFromUrl = (fileUrl: string): string => {
   const bucket = settings.oss.bucket;
   try {
-    // 从 URL 中提取 key，格式通常是 https://domain/bucket/key
     const url = new URL(fileUrl);
-    const pathParts = url.pathname.split("/").filter(Boolean);
-    // 找到 bucket 在路径中的位置
-    const bucketIndex = pathParts.indexOf(bucket);
-    if (bucketIndex !== -1 && bucketIndex < pathParts.length - 1) {
-      // 返回 bucket 后面的所有路径部分
-      return pathParts.slice(bucketIndex + 1).join("/");
+
+    if (settings.oss.virtualHostedStyle) {
+      // 虚拟主机风格: https://bucket.domain/key
+      // 直接使用pathname（去掉前导斜杠）
+      return url.pathname.substring(1);
+    } else {
+      // 路径风格: https://domain/bucket/key
+      const pathParts = url.pathname.split("/").filter(Boolean);
+      // 找到 bucket 在路径中的位置
+      const bucketIndex = pathParts.indexOf(bucket);
+      if (bucketIndex !== -1 && bucketIndex < pathParts.length - 1) {
+        // 返回 bucket 后面的所有路径部分
+        return pathParts.slice(bucketIndex + 1).join("/");
+      }
+      // 如果找不到 bucket，尝试直接从路径提取（去掉开头的 /）
+      return url.pathname.startsWith("/") ? url.pathname.slice(1) : url.pathname;
     }
-    // 如果找不到 bucket，尝试直接从路径提取（去掉开头的 /）
-    return url.pathname.startsWith("/") ? url.pathname.slice(1) : url.pathname;
   } catch (error) {
     console.error("Error parsing URL:", {
       fileUrl,
@@ -265,7 +277,9 @@ export const migrateObject = async (
     );
 
     // 3. 构建目标 URL
-    const targetUrl = virtualHostedStyle ? `${settings.oss.domain}/${targetKey}` :`${settings.oss.domain}/${bucket}/${targetKey}`;
+    const targetUrl = virtualHostedStyle
+      ? `${settings.oss.domain}/${targetKey}`
+      : `${settings.oss.domain}/${bucket}/${targetKey}`;
     return {
       success: true,
       targetUrl,
@@ -305,7 +319,9 @@ export const copyObject = async (
       }),
     );
 
-    const targetUrl = `${settings.oss.domain}/${bucket}/${targetKey}`;
+    const targetUrl = settings.oss.virtualHostedStyle
+      ? `${settings.oss.domain}/${targetKey}`
+      : `${settings.oss.domain}/${bucket}/${targetKey}`;
 
     return {
       success: true,
