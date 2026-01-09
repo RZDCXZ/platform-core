@@ -74,6 +74,13 @@ const menuItems: IMenuItem[] = [
     icon: <Tag size={16} />,
   },
   {
+    key: "dce-tuned-llm-model",
+    label: "预训练大模型",
+    permissions: routes.apps.dce.tunedLlmModel.index.permissions,
+    url: routes.apps.dce.tunedLlmModel.index.path,
+    icon: <WandSparkles size={16} />,
+  },
+  {
     key: "dce-tts-model",
     label: "声音模型",
     permissions: routes.apps.dce.ttsModel.index.permissions,

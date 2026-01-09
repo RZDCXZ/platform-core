@@ -11900,6 +11900,16 @@ export type DeleteTtsModelResponse = (void);
 
 export type DeleteTtsModelError = unknown;
 
+export type SafeDeleteTtsModelData = {
+    path: {
+        ttsModelId: string;
+    };
+};
+
+export type SafeDeleteTtsModelResponse = (void);
+
+export type SafeDeleteTtsModelError = unknown;
+
 export type GetTtsModelSecretsData = {
     path: {
         ttsModelId: string;
@@ -11956,6 +11966,10 @@ export type ListTunedLlmData = {
          * 按id筛选
          */
         id?: Array<(string)>;
+        /**
+         * Key 精确查询
+         */
+        key?: string;
         /**
          * 大模型
          */
@@ -12017,6 +12031,16 @@ export type DeleteTunedLlmData = {
 export type DeleteTunedLlmResponse = (void);
 
 export type DeleteTunedLlmError = unknown;
+
+export type SafeDeleteTunedLlmData = {
+    path: {
+        tunedLLMId: string;
+    };
+};
+
+export type SafeDeleteTunedLlmResponse = (void);
+
+export type SafeDeleteTunedLlmError = unknown;
 
 export type GetTunedLlmSecretsData = {
     path: {

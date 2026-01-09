@@ -3,6 +3,14 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
+import {
+  Character,
+  CharacterSchema,
+} from "src/character/entities/character.entity";
+import {
+  ChatTopic,
+  ChatTopicSchema,
+} from "src/chat-topic/entities/chat-topic.entity";
 import { settings } from "src/config";
 import { TunedLLM, TunedLLMSchema, TunedLLMService } from "src/tuned-llm";
 
@@ -29,6 +37,8 @@ describe("podcastService", () => {
   let podcastModel: Model<Podcast>;
   let tunedLLMModel: Model<TunedLLM>;
   let labelModel: Model<Label>;
+  let characterModel: Model<Character>;
+  let chatTopicModel: Model<ChatTopic>;
 
   beforeAll(async () => {
     mongoConnection = (await connect(mongoUrl)).connection;
@@ -38,6 +48,14 @@ describe("podcastService", () => {
       TunedLLMSchema,
     );
     labelModel = mongoConnection.model<Label>(Label.name, LabelSchema);
+    characterModel = mongoConnection.model<Character>(
+      Character.name,
+      CharacterSchema,
+    );
+    chatTopicModel = mongoConnection.model<ChatTopic>(
+      ChatTopic.name,
+      ChatTopicSchema,
+    );
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -54,6 +72,14 @@ describe("podcastService", () => {
         {
           provide: getModelToken(Label.name),
           useValue: labelModel,
+        },
+        {
+          provide: getModelToken(Character.name),
+          useValue: characterModel,
+        },
+        {
+          provide: getModelToken(ChatTopic.name),
+          useValue: chatTopicModel,
         },
       ],
     }).compile();

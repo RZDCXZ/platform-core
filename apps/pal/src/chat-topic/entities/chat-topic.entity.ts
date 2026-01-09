@@ -8,7 +8,7 @@ import autopopulate from "mongoose-autopopulate";
 import { Label } from "src/label/entities/label.entity";
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
-import { TunedLLM } from "src/tuned-llm";
+import { TunedLLM } from "src/tuned-llm/entities/tuned-llm.entity";
 
 @Schema()
 export class ChatTopicDoc extends ChatTopicBaseDoc {

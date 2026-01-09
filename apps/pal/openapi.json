@@ -1,5 +1,5 @@
 {
-  "hash": "74697d0e202f2ef558a01ec6e66adf16c4c53dfdd1f808baf01295ca873e86aa",
+  "hash": "999f960f1e3be496534fe8cf1a8e1d7e4572d9eac59c33a3715b20b2c6911b99",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -14249,6 +14249,36 @@
         ]
       }
     },
+    "/pal/v1/tts-models/{ttsModelId}/@safe-delete": {
+      "delete": {
+        "operationId": "safeDeleteTtsModel",
+        "summary": "",
+        "description": "Safe delete ttsModel (check references first)",
+        "parameters": [
+          {
+            "name": "ttsModelId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "tts-models"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/pal/v1/tts-models/{ttsModelId}/secrets": {
       "get": {
         "operationId": "getTtsModelSecrets",
@@ -14480,6 +14510,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "key",
+            "required": false,
+            "in": "query",
+            "description": "Key 精确查询",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -14594,6 +14633,36 @@
         "operationId": "deleteTunedLLM",
         "summary": "",
         "description": "Delete tunedLLM",
+        "parameters": [
+          {
+            "name": "tunedLLMId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content."
+          }
+        },
+        "tags": [
+          "tuned-llms"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pal/v1/tuned-llms/{tunedLLMId}/@safe-delete": {
+      "delete": {
+        "operationId": "safeDeleteTunedLLM",
+        "summary": "",
+        "description": "Safe delete tunedLLM (check references first)",
         "parameters": [
           {
             "name": "tunedLLMId",

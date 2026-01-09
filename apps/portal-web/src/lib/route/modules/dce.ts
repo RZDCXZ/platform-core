@@ -103,6 +103,12 @@ export const dceRoutes = {
       permissions: [dcePermissions.view],
     },
   },
+  tunedLlmModel: {
+    index: {
+      path: "/dce/tuned-llm-model",
+      permissions: [dcePermissions.view],
+    },
+  },
   ttsModel: {
     index: {
       path: "/dce/tts-model",

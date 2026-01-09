@@ -2,16 +2,16 @@
 
 import { revalidatePath } from "next/cache";
 
+import { ttsModelErrCodes } from "@/constants";
 import {
   createTtsModel,
-  deleteTtsModel,
+  safeDeleteTtsModel,
   updateTtsModel,
 } from "@/features/tts-model";
 import type {
   CreateTtsModelDto,
   UpdateTtsModelDto,
 } from "@/features/tts-model";
-import { listVoices } from "@/features/voice/service";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
 
@@ -43,33 +43,13 @@ export const updateTtsModelAction = makeAction(
 
 export const deleteTtsModelAction = makeAction(
   async (ttsModelId: string) => {
-    const voicesUsingModel = await listVoices({
-      ttsModelId,
-      limit: 1,
-      count: false,
-    });
-    const voicesUsingBackup = await listVoices({
-      ttsModelBackupId: ttsModelId,
-      limit: 1,
-      count: false,
-    });
-
-    if (
-      voicesUsingModel.result.length > 0 ||
-      voicesUsingBackup.result.length > 0
-    ) {
-      const error = new Error(
-        "无法删除：有声音正在使用该声音模型（作为模型或备用模型）",
-      );
-      throw error;
-    }
-
-    await deleteTtsModel(ttsModelId);
+    await safeDeleteTtsModel(ttsModelId);
     revalidatePath(routes.apps.dce.ttsModel.index.path, "layout");
   },
   {
     permission: {
       requiredPermissions: [permissions.dce.delete],
     },
+    customErrorCodes: ttsModelErrCodes,
   },
 );

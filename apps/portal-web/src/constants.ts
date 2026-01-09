@@ -212,6 +212,15 @@ export const tagErrCodes: Record<string, string> = {
   DUPLICATE_NAME: "标签名不可重复",
 };
 
+export const tunedLlmErrCodes: Record<string, string> = {
+  TUNED_LLM_IN_USE:
+    "无法删除：有角色或聊天主题正在使用该预训练大模型（作为模型或备用模型）",
+};
+
+export const ttsModelErrCodes: Record<string, string> = {
+  TTS_MODEL_IN_USE: "无法删除：有声音正在使用该声音模型（作为模型或备用模型）",
+};
+
 export const achievementTypeErrCodes: Record<string, string> = {
   ACHIEVEMENT_TYPE_IN_USE: "该成就分类下已有成就，无法删除",
 };

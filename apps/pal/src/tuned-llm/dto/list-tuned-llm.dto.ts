@@ -32,6 +32,13 @@ export class ListTunedLLMQuery extends IntersectionType(
   name_like?: string;
 
   /**
+   * Key 精确查询
+   */
+  @IsOptional()
+  @IsString()
+  key?: string;
+
+  /**
    * 排序参数
    */
   @IsOptional()

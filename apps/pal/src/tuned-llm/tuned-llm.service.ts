@@ -1,7 +1,16 @@
-import { Injectable } from "@nestjs/common";
+import { ConflictException, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { isObjectIdOrHexString, Model } from "mongoose";
 
+import {
+  Character,
+  CharacterDocument,
+} from "src/character/entities/character.entity";
+import {
+  ChatTopic,
+  ChatTopicDocument,
+} from "src/chat-topic/entities/chat-topic.entity";
+import { errCodes } from "src/common";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
 
 import { CreateTunedLLMDto } from "./dto/create-tuned-llm.dto";
@@ -14,6 +23,10 @@ export class TunedLLMService {
   constructor(
     @InjectModel(TunedLLM.name)
     private readonly tunedLLMModel: Model<TunedLLMDocument>,
+    @InjectModel(Character.name)
+    private readonly characterModel: Model<CharacterDocument>,
+    @InjectModel(ChatTopic.name)
+    private readonly chatTopicModel: Model<ChatTopicDocument>,
   ) {}
 
   create(createDto: CreateTunedLLMDto) {
@@ -65,5 +78,30 @@ export class TunedLLMService {
 
   delete(id: string) {
     return this.tunedLLMModel.findByIdAndDelete(id).exec();
+  }
+
+  async safeDelete(id: string) {
+    const [character, chatTopic] = await Promise.all([
+      this.characterModel
+        .findOne({
+          $or: [{ tunedLLM: id }, { tunedLLMBackup: id }],
+        })
+        .exec(),
+      this.chatTopicModel
+        .findOne({
+          $or: [{ tunedLLM: id }, { tunedLLMBackup: id }],
+        })
+        .exec(),
+    ]);
+
+    if (character || chatTopic) {
+      throw new ConflictException({
+        code: errCodes.TUNED_LLM_IN_USE,
+        message:
+          "Cannot delete: TunedLLM is in use by characters or chat topics.",
+      });
+    }
+
+    return this.delete(id);
   }
 }

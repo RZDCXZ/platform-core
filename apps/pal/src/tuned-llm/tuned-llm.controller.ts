@@ -136,6 +136,17 @@ export class TunedLLMController {
   }
 
   /**
+   * Safe delete tunedLLM (check references first)
+   */
+  @ApiOperation({ operationId: "safeDeleteTunedLLM" })
+  @ApiNoContentResponse({ description: "No content." })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Delete(":tunedLLMId/@safe-delete")
+  async safeDelete(@Param("tunedLLMId") tunedLLMId: string) {
+    await this.tunedLLMService.safeDelete(tunedLLMId);
+  }
+
+  /**
    * Get a tunedLLM's secrets
    */
   @ApiOperation({ operationId: "getTunedLLMSecrets" })

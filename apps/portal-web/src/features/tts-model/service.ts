@@ -57,6 +57,14 @@ export async function deleteTtsModel(id: string): Promise<void> {
   });
 }
 
+export async function safeDeleteTtsModel(id: string): Promise<void> {
+  await pal.safeDeleteTtsModel({
+    path: {
+      ttsModelId: id,
+    },
+  });
+}
+
 export async function getTtsModel(id: string): Promise<TtsModel> {
   const res = await pal.getTtsModel({
     path: {

@@ -1,8 +1,10 @@
-import { Injectable } from "@nestjs/common";
+import { ConflictException, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { Model } from "mongoose";
 
+import { errCodes } from "src/common";
 import { buildMongooseQuery } from "src/lib/mongoose-helper";
+import { Voice, VoiceDocument } from "src/voice/entities/voice.entity";
 
 import { CreateTtsModelDto } from "./dto/create-tts-model.dto";
 import { ListTtsModelQuery } from "./dto/list-tts-model.dto";
@@ -14,6 +16,8 @@ export class TtsModelService {
   constructor(
     @InjectModel(TtsModel.name)
     private readonly ttsModelModel: Model<TtsModelDocument>,
+    @InjectModel(Voice.name)
+    private readonly voiceModel: Model<VoiceDocument>,
   ) {}
 
   create(createDto: CreateTtsModelDto) {
@@ -58,5 +62,22 @@ export class TtsModelService {
 
   delete(id: string) {
     return this.ttsModelModel.findByIdAndDelete(id).exec();
+  }
+
+  async safeDelete(id: string) {
+    const voice = await this.voiceModel
+      .findOne({
+        $or: [{ ttsModel: id }, { ttsModelBackup: id }],
+      })
+      .exec();
+
+    if (voice) {
+      throw new ConflictException({
+        code: errCodes.TTS_MODEL_IN_USE,
+        message: "Cannot delete: TtsModel is in use by voices.",
+      });
+    }
+
+    return this.delete(id);
   }
 }

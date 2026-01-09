@@ -4,6 +4,10 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { ObjectId } from "mongodb";
 import { connect, Connection, Model } from "mongoose";
 
+import {
+  Character,
+  CharacterSchema,
+} from "src/character/entities/character.entity";
 import { settings } from "src/config";
 import {
   EVENT_CHAT_TOPIC_CREATED,
@@ -86,6 +90,7 @@ describe("ChatTopicService", () => {
   let chatTopicModel: Model<ChatTopic>;
   let tunedLLMModel: Model<TunedLLM>;
   let labelModel: Model<Label>;
+  let characterModel: Model<Character>;
   let triggerModel: Model<Trigger>;
   let eventEmitter: EventEmitter2;
   let chatTopicListener: ChatTopicListener;
@@ -101,6 +106,10 @@ describe("ChatTopicService", () => {
       TunedLLMSchema,
     );
     labelModel = mongoConnection.model<Label>(Label.name, LabelSchema);
+    characterModel = mongoConnection.model<Character>(
+      Character.name,
+      CharacterSchema,
+    );
 
     triggerModel = mongoConnection.model<Trigger>(Trigger.name, TriggerSchema);
     const module: TestingModule = await Test.createTestingModule({
@@ -124,6 +133,10 @@ describe("ChatTopicService", () => {
         {
           provide: getModelToken(Trigger.name),
           useValue: triggerModel,
+        },
+        {
+          provide: getModelToken(Character.name),
+          useValue: characterModel,
         },
         {
           provide: "MQTT_CLIENT",

@@ -10,7 +10,7 @@ import { helper } from "src/lib/mongoose-helper";
 import { SortFields } from "src/lib/sort";
 import { MongoEntity } from "src/mongo";
 import { Tag } from "src/tag";
-import { TunedLLM } from "src/tuned-llm";
+import { TunedLLM } from "src/tuned-llm/entities/tuned-llm.entity";
 import { Voice } from "src/voice";
 
 export { CharacterType } from "@repo/shared-module/character/entities/enums";

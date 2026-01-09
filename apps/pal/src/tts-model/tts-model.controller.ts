@@ -136,6 +136,17 @@ export class TtsModelController {
   }
 
   /**
+   * Safe delete ttsModel (check references first)
+   */
+  @ApiOperation({ operationId: "safeDeleteTtsModel" })
+  @ApiNoContentResponse({ description: "No content." })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Delete(":ttsModelId/@safe-delete")
+  async safeDelete(@Param("ttsModelId") ttsModelId: string) {
+    await this.ttsModelService.safeDelete(ttsModelId);
+  }
+
+  /**
    * Get a ttsModel's secrets
    */
   @ApiOperation({ operationId: "getTtsModelSecrets" })

@@ -1,6 +1,7 @@
 export interface ListTunedLlmQuery {
   id?: string[];
   name_like?: string;
+  key?: string;
   llm?: string;
   limit?: number;
   offset?: number;
@@ -23,4 +24,22 @@ export interface TunedLLM {
   updateAt?: Date;
   createBy?: string;
   updateBy?: string;
+}
+
+export interface UpdateTunedLLMDto {
+  name?: string;
+  key?: string;
+  llm?: string;
+  driver?: string;
+  parameter?: string;
+  secrets?: string;
+}
+
+export interface CreateTunedLLMDto {
+  name: string;
+  key: string;
+  llm: string;
+  driver: string;
+  parameter: string;
+  secrets: string;
 }

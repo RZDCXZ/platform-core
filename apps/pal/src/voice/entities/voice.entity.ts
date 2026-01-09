@@ -7,7 +7,7 @@ import autopopulate from "mongoose-autopopulate";
 
 import { helper } from "src/lib/mongoose-helper";
 import { MongoEntity } from "src/mongo";
-import { TtsModel } from "src/tts-model";
+import { TtsModel } from "src/tts-model/entities/tts-model.entity";
 
 import { Label } from "../../label/entities/label.entity";
 

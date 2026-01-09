@@ -93,6 +93,7 @@ interface ListCharactersQuery {
   voiceIdId_ne?: string;
   tagIds?: string[];
   tunedLLMId?: string;
+  tunedLLMBackupId?: string | null;
   voiceId?: string;
   series?: number[];
   name?: string;
