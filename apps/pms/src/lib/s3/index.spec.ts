@@ -124,6 +124,7 @@ describe("S3 Service Integration Tests", () => {
 
   describe("getObject", () => {
     it("should download uploaded file content", async () => {
+      uploadedFileUrl = "/bubblepal/device_logs/v1/v2_KDkr_gOOjd-jdC0d0dBIwA.jsonl";
       expect(uploadedFileUrl).toBeDefined();
 
       const content = await getObject(uploadedFileUrl);

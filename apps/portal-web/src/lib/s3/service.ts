@@ -119,46 +119,46 @@ export const mutiload = async ({
 };
 
 /**
- * 从文件 URL 提取 S3 对象 key
- * 处理两种URL格式：
- * 1. 路径风格: https://domain/bucket/key
- * 2. 虚拟主机风格: https://bucket.domain/key
- * @param fileUrl 文件url
- * @returns S3 对象 key
+ * 从文件URL或路径中提取对象Key
+ * 处理多种格式：
+ * 1. 完整URL - 路径风格: https://domain/bucket/key
+ * 2. 完整URL - 虚拟主机风格: https://bucket.domain/key
+ * 3. 路径格式: /bucket/key 或 /key 或 key
  */
-const extractKeyFromUrl = (fileUrl: string): string => {
-  const bucket = settings.oss.bucket;
+const extractKeyFromUrl = (fileUrl: string): string | null => {
   try {
-    const url = new URL(fileUrl);
+    const bucket = settings.oss.bucket;
+
+    // 检查是否是完整的URL
+    let pathname: string;
+    if (fileUrl.startsWith("http://") || fileUrl.startsWith("https://")) {
+      const url = new URL(fileUrl);
+      pathname = url.pathname;
+    } else {
+      // 如果不是完整URL，直接作为路径处理
+      pathname = fileUrl.startsWith("/") ? fileUrl : `/${fileUrl}`;
+    }
 
     if (settings.oss.virtualHostedStyle) {
-      // 虚拟主机风格: https://bucket.domain/key
+      // 虚拟主机风格: https://bucket.domain/key 或 /key
       // 直接使用pathname（去掉前导斜杠）
-      return url.pathname.substring(1);
+      return pathname.substring(1);
     } else {
-      // 路径风格: https://domain/bucket/key
-      const pathParts = url.pathname.split("/").filter(Boolean);
-      // 找到 bucket 在路径中的位置
+      // 路径风格: https://domain/bucket/key 或 /bucket/key
+      const pathParts = pathname.split("/").filter(Boolean); // 过滤空字符串
       const bucketIndex = pathParts.indexOf(bucket);
-      if (bucketIndex !== -1 && bucketIndex < pathParts.length - 1) {
-        // 返回 bucket 后面的所有路径部分
+
+      if (bucketIndex !== -1) {
+        // 找到bucket，返回bucket后面的部分作为key
         return pathParts.slice(bucketIndex + 1).join("/");
+      } else {
+        // 没有找到bucket，可能传入的路径就是key本身
+        return pathParts.join("/");
       }
-      // 如果找不到 bucket，尝试直接从路径提取（去掉开头的 /）
-      return url.pathname.startsWith("/") ? url.pathname.slice(1) : url.pathname;
     }
   } catch (error) {
-    console.error("Error parsing URL:", {
-      fileUrl,
-      error: error instanceof Error ? error.message : String(error),
-    });
-    // 降级处理：直接使用简单的字符串分割
-    const parts = fileUrl.split("/");
-    const bucketIndex = parts.indexOf(bucket);
-    if (bucketIndex !== -1 && bucketIndex < parts.length - 1) {
-      return parts.slice(bucketIndex + 1).join("/");
-    }
-    return fileUrl;
+    console.error("Failed to parse URL:", fileUrl, error);
+    return null;
   }
 };
 
@@ -169,6 +169,10 @@ const extractKeyFromUrl = (fileUrl: string): string => {
 export const deleteObject = async (fileUrl: string) => {
   const bucket = settings.oss.bucket;
   const key = extractKeyFromUrl(fileUrl);
+  if (!key) {
+    console.error("Cannot extract key from URL:", fileUrl);
+    return;
+  }
   try {
     await client.send(
       new DeleteObjectCommand({
@@ -194,6 +198,10 @@ export const getObjectMetadata = async (
 ): Promise<HeadObjectCommandOutput | undefined> => {
   const bucket = settings.oss.bucket;
   const key = extractKeyFromUrl(fileUrl);
+  if (!key) {
+    console.error("Cannot extract key from URL:", fileUrl);
+    return;
+  }
   try {
     const result = await client.send(
       new HeadObjectCommand({
@@ -223,7 +231,10 @@ export const setObjectMetadata = async (
 ): Promise<CopyObjectCommandOutput | undefined> => {
   const bucket = settings.oss.bucket;
   const key = extractKeyFromUrl(fileUrl);
-
+  if (!key) {
+    console.error("Cannot extract key from URL:", fileUrl);
+    return;
+  }
   const input: CopyObjectCommandInput = {
     Bucket: bucket,
     Key: key,
@@ -414,7 +425,10 @@ export const migrateObjectWithFallback = async (
 export const getObject = async (fileUrl: string): Promise<Blob | undefined> => {
   const bucket = settings.oss.bucket;
   const key = extractKeyFromUrl(fileUrl);
-
+  if (!key) {
+    console.error("Cannot extract key from URL:", fileUrl);
+    return;
+  }
   try {
     const command = new GetObjectCommand({
       Bucket: bucket,

@@ -326,7 +326,7 @@ export class DeviceLogService {
       jsonl = cache;
     } else {
       const fileUrl = path.join(
-        settings.oss.bucket,
+        settings.oss.virtualHostedStyle ? "" : settings.oss.bucket,
         settings.oss.prefix,
         "device_logs/v1",
         `${key}.jsonl`,

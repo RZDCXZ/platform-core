@@ -52,30 +52,42 @@ const setContentType = (type: string) => {
 };
 
 /**
- * 从文件URL中提取对象Key
- * 处理两种URL格式：
- * 1. 路径风格: https://domain/bucket/key
- * 2. 虚拟主机风格: https://bucket.domain/key
+ * 从文件URL或路径中提取对象Key
+ * 处理多种格式：
+ * 1. 完整URL - 路径风格: https://domain/bucket/key
+ * 2. 完整URL - 虚拟主机风格: https://bucket.domain/key
+ * 3. 路径格式: /bucket/key 或 /key 或 key
  */
 const extractKeyFromUrl = (fileUrl: string): string | null => {
   try {
-    const url = new URL(fileUrl);
     const bucket = settings.oss.bucket;
 
-    if (settings.oss.virtualHostedStyle) {
-      // 虚拟主机风格: https://bucket.domain/key
-      // 直接使用pathname（去掉前导斜杠）
-      return url.pathname.substring(1);
+    // 检查是否是完整的URL
+    let pathname: string;
+    if (fileUrl.startsWith("http://") || fileUrl.startsWith("https://")) {
+      const url = new URL(fileUrl);
+      pathname = url.pathname;
     } else {
-      // 路径风格: https://domain/bucket/key
-      const pathParts = url.pathname.split("/");
+      // 如果不是完整URL，直接作为路径处理
+      pathname = fileUrl.startsWith("/") ? fileUrl : `/${fileUrl}`;
+    }
+
+    if (settings.oss.virtualHostedStyle) {
+      // 虚拟主机风格: https://bucket.domain/key 或 /key
+      // 直接使用pathname（去掉前导斜杠）
+      return pathname.substring(1);
+    } else {
+      // 路径风格: https://domain/bucket/key 或 /bucket/key
+      const pathParts = pathname.split("/").filter(Boolean); // 过滤空字符串
       const bucketIndex = pathParts.indexOf(bucket);
 
-      if (bucketIndex === -1) {
-        return null;
+      if (bucketIndex !== -1) {
+        // 找到bucket，返回bucket后面的部分作为key
+        return pathParts.slice(bucketIndex + 1).join("/");
+      } else {
+        // 没有找到bucket，可能传入的路径就是key本身
+        return pathParts.join("/");
       }
-
-      return pathParts.slice(bucketIndex + 1).join("/");
     }
   } catch (error) {
     console.error("Failed to parse URL:", fileUrl, error);
