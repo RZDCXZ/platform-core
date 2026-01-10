@@ -63,6 +63,14 @@ export async function deleteUserFigurineToken(id: string) {
   });
 }
 
+// 开盒
+export async function openUserFigurineToken(id: string) {
+  const res = await pal.openUserFigurineToken({
+    path: { userFigurineTokenId: id },
+  });
+  return toUserFigurineToken(res.data as UserFigurineToken);
+}
+
 // 获取详情（支持额外数据加载）
 export async function getUserFigurineToken(
   id: string,

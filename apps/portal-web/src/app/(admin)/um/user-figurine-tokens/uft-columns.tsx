@@ -15,6 +15,12 @@ import {
 } from "@/components/data-table";
 import { useConfirmDialog } from "@/components/dialog";
 import { FileThumbnail } from "@/components/file-viewer/file-thumbnail";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import {
   stateOptions,
   type UserFigurineToken,
@@ -23,7 +29,7 @@ import { useToast } from "@/hooks/use-toast";
 import { callActionWithIntercept } from "@/lib/action";
 import { permissions } from "@/lib/route";
 
-import { deleteUftAction, updateUftAction } from "./action";
+import { deleteUftAction, openUftAction, updateUftAction } from "./action";
 import { editUftSchema } from "./schema";
 import { UftDetailDialog } from "./uft-detail-dialog";
 import { useUft } from "./use-uft";
@@ -57,6 +63,30 @@ function UftActionsCell({ uft }: { uft: UserFigurineToken }) {
     });
   };
 
+  const handleOpen = () => {
+    confirm({
+      title: "确认开盒",
+      description: `确定要开盒 UFT "${uft.nickname || uft.id}" 吗？`,
+      variant: "default",
+      onConfirm: async () => {
+        const response = await callActionWithIntercept(
+          () => openUftAction(uft.id),
+          { toast: toaster },
+        );
+
+        if (!response) return;
+
+        if (response.success) {
+          toaster.success("开盒成功");
+        } else {
+          toaster.error(response.message || "开盒失败");
+        }
+      },
+    });
+  };
+
+  const isPending = uft.state === "0.0.10";
+
   const actions: TableAction<UserFigurineToken>[] = [
     {
       type: "button",
@@ -74,7 +104,28 @@ function UftActionsCell({ uft }: { uft: UserFigurineToken }) {
       type: "button",
       label: "开盒",
       icon: PackageOpen,
-      handler: () => {},
+      handler: handleOpen,
+      permissions: [permissions.um.uft.open],
+      renderAction: !isPending
+        ? () => (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <span className="inline-flex">
+                <Button
+                  aria-label="开盒"
+                  variant="ghost"
+                  size="sm"
+                  disabled
+                  className="!h-4 cursor-not-allowed !p-0 opacity-50"
+                >
+                  <PackageOpen size={16} />
+                </Button>
+              </span>
+            </TooltipTrigger>
+            <TooltipContent>仅pending状态可开盒</TooltipContent>
+          </Tooltip>
+        )
+        : undefined,
     },
     {
       type: "button",

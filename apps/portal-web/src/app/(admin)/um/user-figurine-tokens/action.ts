@@ -10,6 +10,7 @@ import {
   createUserFigurineToken,
   deleteUserFigurineToken,
   getUserFigurineToken,
+  openUserFigurineToken,
   updateUserFigurineToken,
 } from "@/features/user-figurine-tokens";
 import { makeAction } from "@/lib/action";
@@ -60,6 +61,19 @@ export const getUftAction = makeAction(
   {
     permission: {
       requiredPermissions: [permissions.um.uft.view],
+    },
+  },
+);
+
+export const openUftAction = makeAction(
+  async (id: string) => {
+    const opened = await openUserFigurineToken(id);
+    revalidatePath(routes.apps.um.uft.path, "layout");
+    return opened;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.um.uft.open],
     },
   },
 );
