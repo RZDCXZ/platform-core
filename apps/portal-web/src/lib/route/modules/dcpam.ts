@@ -10,6 +10,12 @@ export const dcpamPermissions = {
     edit: "dcpam:deviceSeries:edit",
     delete: "dcpam:deviceSeries:delete",
   },
+  series: {
+    view: "dcpam:series:view",
+    create: "dcpam:series:create",
+    edit: "dcpam:series:edit",
+    delete: "dcpam:series:delete",
+  },
 };
 
 export const dcpamPermissionRoles = {
@@ -31,6 +37,17 @@ export const dcpamPermissionRoles = {
     "pt:hvv.dcpam:editor",
   ],
   [dcpamPermissions.deviceSeries.delete]: ["pt:hvv.dcpam:admin"],
+  [dcpamPermissions.series.view]: [
+    "pt:hvv.dcpam:admin",
+    "pt:hvv.dcpam:editor",
+    "pt:hvv.dcpam:viewer",
+  ],
+  [dcpamPermissions.series.create]: ["pt:hvv.dcpam:admin"],
+  [dcpamPermissions.series.edit]: [
+    "pt:hvv.dcpam:admin",
+    "pt:hvv.dcpam:editor",
+  ],
+  [dcpamPermissions.series.delete]: ["pt:hvv.dcpam:admin"],
 };
 
 export const dcpamRoutes = {
@@ -63,5 +80,9 @@ export const dcpamRoutes = {
       path: "/dcpam/device-series",
       permissions: [dcpamPermissions.deviceSeries.view],
     },
+  },
+  series: {
+    path: "/dcpam/series",
+    permissions: [dcpamPermissions.series.view],
   },
 };

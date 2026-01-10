@@ -45,6 +45,13 @@ const menuItems: IMenuItem[] = [
     permissions: routes.apps.dcpam.deviceSeries.index.permissions,
     icon: <Server size={16} />,
   },
+  {
+    key: "dcpam-series",
+    label: "设备系列编号管理",
+    url: routes.apps.dcpam.series.path,
+    permissions: routes.apps.dcpam.series.permissions,
+    icon: <Server size={16} />,
+  },
 ];
 
 export default function AppLayout({ children }: AppLayoutLayoutProps) {

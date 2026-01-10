@@ -224,3 +224,7 @@ export const ttsModelErrCodes: Record<string, string> = {
 export const achievementTypeErrCodes: Record<string, string> = {
   ACHIEVEMENT_TYPE_IN_USE: "该成就分类下已有成就，无法删除",
 };
+
+export const seriesErrCodes: Record<string, string> = {
+  DUPLICATE_SERIES_CODE: "设备系列编号不可重复",
+};
