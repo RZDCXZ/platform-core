@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.63.1](https://github.com/haivivi/platform-core/compare/platform-core-v1.63.0...platform-core-v1.63.1) (2026-01-07)
+
+
+### Bug Fixes
+
+* description of point update ([728ffe7](https://github.com/haivivi/platform-core/commit/728ffe7ab6529b9c66a11fe3612f07e36ee2d313))
+* exception handle ([a7d981c](https://github.com/haivivi/platform-core/commit/a7d981c5d3ff67584b40292e68d8730ebd704285))
+* **palgear:** error handle for firmware ([380295b](https://github.com/haivivi/platform-core/commit/380295bdcf893f1d48162eb6e569bc576764fac4))
+* **palgear:** handle point insufficient ([16ed542](https://github.com/haivivi/platform-core/commit/16ed5424bb03c31ead9dbfb5aab91c62e0865d9d))
+
 ## [1.63.0](https://github.com/haivivi/platform-core/compare/platform-core-v1.62.1...platform-core-v1.63.0) (2026-01-04)
 
 ### Features
