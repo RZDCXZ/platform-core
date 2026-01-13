@@ -1,7 +1,11 @@
 "use client";
 
 import { PackageOpen } from "lucide-react";
+import Link from "next/link";
 
+import { useSnLookup } from "@/app/(admin)/sn-lookup/use-sn-lookup";
+import type { ColumnDef } from "@/components/data-table";
+import { DataTable } from "@/components/data-table";
 import {
   Description,
   DescriptionContent,
@@ -9,6 +13,7 @@ import {
   DescriptionTitle,
 } from "@/components/description";
 import type { VirtualDeviceWithChar } from "@/features/virtual-devices";
+import { routes } from "@/lib/route";
 
 import { ContentCard } from "./content.card";
 
@@ -190,4 +195,78 @@ function VirtualDeviceCard({
   );
 }
 
-export { VirtualDeviceCard };
+function VirtualDevicesCard({
+  virtualDevices,
+}: {
+  virtualDevices: VirtualDeviceWithChar[] | undefined;
+}) {
+  const { addSnHistory } = useSnLookup();
+
+  const columns: ColumnDef<VirtualDeviceWithChar>[] = [
+    {
+      header: "虚拟设备名",
+      accessorKey: "name",
+      cell: ({ row }) => row.original.name || "BubblePal",
+    },
+    {
+      header: "虚拟设备 ID",
+      accessorKey: "id",
+    },
+    {
+      header: "绑定设备SN",
+      accessorKey: "deviceSn",
+      cell: ({ row }) => {
+        const deviceSn = row.original.deviceSn;
+        if (deviceSn) {
+          return (
+            <Link
+              className="text-primary"
+              href={routes.apps.snLookup.sn.baseInfo.path(deviceSn)}
+              onClick={() => addSnHistory(deviceSn)}
+            >
+              {deviceSn}
+            </Link>
+          );
+        }
+        return "--";
+      },
+    },
+    {
+      header: "绑定角色",
+      accessorKey: "character.name",
+      cell: ({ row }) => row.original.character?.name || "--",
+    },
+    {
+      header: "儿童名",
+      accessorKey: "child.name",
+      cell: ({ row }) => row.original.child?.name || "--",
+    },
+  ];
+
+  return (
+    <ContentCard large>
+      <Description>
+        <DescriptionTitle
+          className="bg-card text-foreground/60 border-border mb-0 border-b px-5 py-4"
+          title="虚拟设备信息"
+        />
+        {virtualDevices?.length ? (
+          <DescriptionContent className="flex flex-col gap-6">
+            <DataTable
+              columns={columns}
+              data={virtualDevices}
+              showPagination={true}
+            />
+          </DescriptionContent>
+        ) : (
+          <div className="text-foreground/60 gap-4.5 min-h-50 flex flex-col items-center justify-center">
+            <PackageOpen size={24} />
+            暂无数据
+          </div>
+        )}
+      </Description>
+    </ContentCard>
+  );
+}
+
+export { VirtualDeviceCard, VirtualDevicesCard };

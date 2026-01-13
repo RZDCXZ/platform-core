@@ -5,6 +5,7 @@ import { PAGE_SIZE } from "@/app/(admin)/sn-lookup/constants";
 import { convertToLocalDateTime } from "@/app/(admin)/sn-lookup/helper";
 import { listDeviceSeriesByPolicy } from "@/app/(admin)/stock/action";
 import { settings } from "@/config/settings";
+import { listAchievementProgress } from "@/features/achievement-progress";
 import {
   countProjectGears,
   getGearState,
@@ -12,6 +13,7 @@ import {
   listProjectGears,
 } from "@/features/aiot/gear";
 import type { Gear } from "@/features/aiot/gear";
+import { getCharacter } from "@/features/character/service";
 import { type Device, getDeviceBySn } from "@/features/device";
 import {
   getDeviceGiftCard,
@@ -29,6 +31,7 @@ import {
   getFigurineCard,
   listFigurinesCard,
 } from "@/features/figurine-card";
+import { listGearCheckInRecords } from "@/features/gear-checkin";
 import { getMembershipByUser, type Membership } from "@/features/memberships";
 import { listPayments, type Payment } from "@/features/payments";
 import { getPlan } from "@/features/plan";
@@ -37,9 +40,11 @@ import { listProducts, type Product } from "@/features/product";
 import type { SnInfo } from "@/features/sn";
 import { SerialNumber } from "@/features/sn";
 import { getUser, type User } from "@/features/user";
+import { listUserCheckInRecords } from "@/features/user-checkin";
 import {
   countVirtualDevices,
   getVirtualDeviceBySn,
+  listVirtualDevices,
   type VirtualDeviceWithChar,
 } from "@/features/virtual-devices";
 import { makeAction } from "@/lib/action";
@@ -479,6 +484,7 @@ export interface AccountCardsInfo {
   userInfo: AccountSearchUserInfoType;
   deviceGiftCardInfo: DeviceGiftCardExtra[] | undefined;
   figurineCardsInfo: FigurineCard[] | undefined;
+  virtualDevicesInfo: VirtualDeviceWithChar[] | undefined;
 }
 
 export const getAccountCardsInfo = makeAction(
@@ -530,6 +536,31 @@ export const getAccountCardsInfo = makeAction(
       )
     ).result;
 
+    // 获取虚拟设备信息
+    const virtualDevicesInfo = await listVirtualDevices({
+      uid: user.id,
+      limit: 1000,
+      sort: "-createAt",
+    }).catch(() => [] as VirtualDeviceWithChar[]);
+
+    // 为每个虚拟设备获取角色详情
+    const virtualDevicesWithCharacters = await Promise.all(
+      virtualDevicesInfo.map(async (device) => {
+        if (device.characterId) {
+          try {
+            const character = await getCharacter(device.characterId);
+            return {
+              ...device,
+              character,
+            };
+          } catch {
+            return device;
+          }
+        }
+        return device;
+      }),
+    );
+
     return {
       userInfo: {
         user,
@@ -540,6 +571,7 @@ export const getAccountCardsInfo = makeAction(
       deviceGiftCardInfo,
       paymentsInfo,
       figurineCardsInfo,
+      virtualDevicesInfo: virtualDevicesWithCharacters,
     };
   },
   {
@@ -574,6 +606,81 @@ export const getFigurineCardByCode = makeAction(
       : [];
     return {
       figurineCardInfo,
+    };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.sn.view],
+    },
+  },
+);
+export const listUserCheckInRecordsAction = makeAction(
+  async (userId: string, options?: { limit?: number; offset?: number }) => {
+    const { limit = 20, offset = 0 } = options || {};
+    return await listUserCheckInRecords({
+      userId,
+      limit,
+      offset,
+      sort: "-checkInAt",
+    });
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.sn.viewAccount],
+    },
+  },
+);
+
+export const listAchievementProgressesAction = makeAction(
+  async (userId: string, options?: { limit?: number; offset?: number }) => {
+    const { limit = 20, offset = 0 } = options || {};
+    return await listAchievementProgress({
+      uid: userId,
+      limit,
+      offset,
+      sort: "-updateAt",
+    });
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.sn.viewAccount],
+    },
+  },
+);
+
+export const listGearCheckInRecordsAction = makeAction(
+  async (gearId: string, options?: { limit?: number; offset?: number }) => {
+    const { limit = 20, offset = 0 } = options || {};
+    const result = await listGearCheckInRecords({
+      gearId,
+      limit,
+      offset,
+      sort: "-checkInAt",
+    });
+
+    // 批量获取用户信息
+    const userIds = Array.from(
+      new Set(result.result.map((record) => record.userId)),
+    );
+    const users = await Promise.all(
+      userIds.map((userId) => getUser(userId).catch(() => undefined)),
+    );
+    const userMap = new Map<string, User>();
+    for (const user of users) {
+      if (user?.id) {
+        userMap.set(user.id, user);
+      }
+    }
+
+    // 合并用户信息到打卡记录
+    const recordsWithUser = result.result.map((record) => ({
+      ...record,
+      user: userMap.get(record.userId),
+    }));
+
+    return {
+      result: recordsWithUser,
+      total: result.total,
     };
   },
   {

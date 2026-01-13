@@ -22,7 +22,10 @@ import {
   useState,
 } from "react";
 
-import { ControlledPagination } from "@/components/controlled-pagination";
+import {
+  ControlledPagination,
+  type PaginationMode,
+} from "@/components/controlled-pagination";
 import { Spin } from "@/components/loading";
 import { TextTruncate } from "@/components/text-truncate";
 import { Button } from "@/components/ui/button";
@@ -105,6 +108,7 @@ export interface ControlledDataTableProps<TData, TValue> {
   columnVisibility?: VisibilityState;
   skipScrollReset?: boolean; // 控制是否在数据变化时跳过滚动重置
   showTotal?: boolean;
+  paginationMode?: PaginationMode;
 }
 
 export interface TableInstaceProps<TData> {
@@ -132,6 +136,7 @@ function ControlledDataTable({
   columnVisibility,
   skipScrollReset = true, // 控制是否在数据变化时跳过滚动重置
   showTotal = true,
+  paginationMode,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- The table component is generic and can accept any data type
 }: ControlledDataTableProps<any, any> & {
   ref?: React.RefObject<unknown>;
@@ -518,6 +523,7 @@ function ControlledDataTable({
       showSizeChanger
       showTotal={showTotal}
       total={total}
+      mode={paginationMode}
     />
   );
 

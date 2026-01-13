@@ -89,6 +89,9 @@ function UserInfoCard({ info }: { info?: AccountSearchUserInfoType }) {
             <DescriptionItem label="会员注册 IP">
               {info?.user?.registerIp}
             </DescriptionItem>
+            <DescriptionItem label="Pal ID">
+              {info?.membership?.palId}
+            </DescriptionItem>
             <DescriptionItem label="实名制">
               {info?.user?.identity?.verified ? "是" : "否"}
             </DescriptionItem>

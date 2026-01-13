@@ -6,6 +6,7 @@ import { DeviceGiftCardForAccount } from "@/app/(admin)/sn-lookup/components/dev
 import { FigurineCard } from "@/app/(admin)/sn-lookup/components/figurine-card";
 import { PaymentCard } from "@/app/(admin)/sn-lookup/components/payment.card";
 import { UserInfoCard } from "@/app/(admin)/sn-lookup/components/user-info.card";
+import { VirtualDevicesCard } from "@/app/(admin)/sn-lookup/components/virtual-device-card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { routes } from "@/lib/route";
 
@@ -20,7 +21,7 @@ async function AccountBaseInfoPage(props: {
 }) {
   const params = await props.params;
   const { account } = params;
-  const { userInfo, paymentsInfo, deviceGiftCardInfo, figurineCardsInfo } =
+  const { userInfo, paymentsInfo, deviceGiftCardInfo, figurineCardsInfo, virtualDevicesInfo } =
     (await getAccountCardsInfo(account)).data || {};
   return (
     <ContentContainer
@@ -54,6 +55,24 @@ async function AccountBaseInfoPage(props: {
               基本信息
             </TabsTrigger>
             <TabsTrigger
+              value="checkin"
+              asChild
+              className="!bg-card data-[state=active]:border-b-primary data-[state=active]:text-primary text-foreground/60 border-b-3 h-10 cursor-pointer px-4 text-sm !shadow-none"
+            >
+              <Link href={routes.apps.snLookup.account.checkin.path(account)}>
+                用户打卡记录
+              </Link>
+            </TabsTrigger>
+            <TabsTrigger
+              value="achievements"
+              asChild
+              className="!bg-card data-[state=active]:border-b-primary data-[state=active]:text-primary text-foreground/60 border-b-3 h-10 cursor-pointer px-4 text-sm !shadow-none"
+            >
+              <Link href={routes.apps.snLookup.account.achievements.path(account)}>
+                用户成就记录
+              </Link>
+            </TabsTrigger>
+            <TabsTrigger
               value="logs"
               asChild
               className="!bg-card data-[state=active]:border-b-primary data-[state=active]:text-primary text-foreground/60 border-b-3 h-10 cursor-pointer px-4 text-sm !shadow-none"
@@ -66,6 +85,7 @@ async function AccountBaseInfoPage(props: {
         </Tabs>
         <div className="flex w-full flex-wrap items-start gap-6">
           <UserInfoCard info={userInfo} />
+          <VirtualDevicesCard virtualDevices={virtualDevicesInfo} />
           <PaymentCard payments={paymentsInfo} />
           <DeviceGiftCardForAccount deviceGiftCardInfo={deviceGiftCardInfo} />
           <FigurineCard figurineCardInfo={figurineCardsInfo} />

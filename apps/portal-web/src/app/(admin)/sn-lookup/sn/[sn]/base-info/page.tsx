@@ -70,6 +70,15 @@ async function SnBaseInfoPage(props: { params: Promise<{ sn: string }> }) {
               基本信息
             </TabsTrigger>
             <TabsTrigger
+              value="checkin"
+              asChild
+              className="!bg-card data-[state=active]:border-b-primary data-[state=active]:text-primary text-foreground/60 border-b-3 h-10 cursor-pointer px-4 text-sm !shadow-none"
+            >
+              <Link href={routes.apps.snLookup.sn.checkin.path(params.sn)}>
+                设备打卡记录
+              </Link>
+            </TabsTrigger>
+            <TabsTrigger
               value="logs"
               asChild
               className="!bg-card data-[state=active]:border-b-primary data-[state=active]:text-primary text-foreground/60 border-b-3 h-10 cursor-pointer px-4 text-sm !shadow-none"

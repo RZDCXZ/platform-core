@@ -29,6 +29,10 @@ export const snLookupRoutes = {
       path: (sn: string) => `/sn-lookup/sn/${sn}/base-info`,
       permissions: [snPermissions.view],
     },
+    checkin: {
+      path: (sn: string) => `/sn-lookup/sn/${sn}/checkin`,
+      permissions: [snPermissions.view],
+    },
     log: {
       path: (sn: string) => `/sn-lookup/sn/${sn}/log`,
       permissions: [snPermissions.view],
@@ -73,6 +77,14 @@ export const snLookupRoutes = {
     },
     baseInfo: {
       path: (account: string) => `/sn-lookup/account/${account}/base-info`,
+      permissions: [snPermissions.viewAccount],
+    },
+    checkin: {
+      path: (account: string) => `/sn-lookup/account/${account}/checkin`,
+      permissions: [snPermissions.viewAccount],
+    },
+    achievements: {
+      path: (account: string) => `/sn-lookup/account/${account}/achievements`,
       permissions: [snPermissions.viewAccount],
     },
     log: {
