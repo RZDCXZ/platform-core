@@ -5,6 +5,7 @@ import { auth } from "src/lib/sdk";
 import type { IResponsePaginated } from "@/types/actions";
 
 import { toUser } from "./dto";
+import { listMemberships } from "../memberships/service";
 
 import type {
   CreateUserDto,
@@ -21,7 +22,7 @@ import type {
 export async function listUsers(
   query: ListUsersQuery = {},
 ): Promise<IResponsePaginated<User>> {
-  const { limit = 20, offset = 0, sort, ...filter } = query;
+  const { limit = 20, offset = 0, sort, includePalId, ...filter } = query;
   const res = await auth.listUsers({
     query: {
       _limit: limit,
@@ -31,8 +32,37 @@ export async function listUsers(
     },
   });
   const _total = res.response.headers.get("x-total-count");
+  let users = res.data.map(toUser);
+
+  // 如果需要 palId，一次性获取所有 memberships
+  if (includePalId && users.length > 0) {
+    try {
+      // 一次性获取所有 memberships
+      const membershipsRes = await listMemberships({
+        limit: 10000,
+      });
+
+      // 在内存中建立 uid -> palId 映射
+      const uidToPalIdMap = new Map<string, string>();
+      membershipsRes.result.forEach((m) => {
+        if (m.palId && m.uid) {
+          uidToPalIdMap.set(m.uid, m.palId);
+        }
+      });
+
+      // 聚合到 users
+      users = users.map((user) => ({
+        ...user,
+        palId: uidToPalIdMap.get(user.id),
+      }));
+    } catch (error) {
+      console.error("Failed to fetch memberships:", error);
+      // 静默失败，返回不含 palId 的 users
+    }
+  }
+
   return {
-    result: res.data.map(toUser),
+    result: users,
     total: _total !== null ? Number(_total) : 0,
   };
 }

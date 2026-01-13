@@ -10,6 +10,7 @@ import { toUserFigurineToken } from "./dto";
 import type {
   CreateUserFigurineTokenDto,
   ListUserFigurineTokensQuery,
+  TransferUserFigurineTokenDto,
   UpdateUserFigurineTokenDto,
   UserFigurineToken,
 } from "./type";
@@ -118,4 +119,54 @@ export async function getUserFigurineToken(
   await Promise.all(promises);
 
   return uft;
+}
+
+// 转移
+export async function transferUserFigurineToken(
+  id: string,
+  data: TransferUserFigurineTokenDto,
+) {
+  const res = await pal.transferUserFigurineToken({
+    path: { userFigurineTokenId: id },
+    body: data,
+  });
+  return toUserFigurineToken(res.data as UserFigurineToken);
+}
+
+// 接受转移
+export async function acceptUserFigurineToken(id: string) {
+  const res = await pal.acceptUserFigurineToken({
+    path: { userFigurineTokenId: id },
+  });
+  return toUserFigurineToken(res.data as UserFigurineToken);
+}
+
+// 拒绝转移
+export async function rejectUserFigurineToken(id: string) {
+  const res = await pal.rejectUserFigurineToken({
+    path: { userFigurineTokenId: id },
+  });
+  return toUserFigurineToken(res.data as UserFigurineToken);
+}
+
+// 撤回转移
+export async function withdrawUserFigurineToken(id: string) {
+  const res = await pal.withdrawUserFigurineToken({
+    path: { userFigurineTokenId: id },
+  });
+  return toUserFigurineToken(res.data as UserFigurineToken);
+}
+
+// 管理员转移 UFT：转移+确认收下（两步合并）
+export async function transferAndAcceptUserFigurineToken(
+  id: string,
+  palId: string,
+): Promise<UserFigurineToken> {
+  // 步骤 1：发起转移
+  await transferUserFigurineToken(id, { palId });
+
+  // 步骤 2：立即接受转移
+  const result = await acceptUserFigurineToken(id);
+
+  return result;
 }

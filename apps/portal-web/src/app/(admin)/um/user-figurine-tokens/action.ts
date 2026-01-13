@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
+import { uftErrCodes } from "@/constants";
 import type {
   CreateUserFigurineTokenDto,
   UpdateUserFigurineTokenDto,
@@ -11,10 +12,13 @@ import {
   deleteUserFigurineToken,
   getUserFigurineToken,
   openUserFigurineToken,
+  transferAndAcceptUserFigurineToken,
   updateUserFigurineToken,
 } from "@/features/user-figurine-tokens";
 import { makeAction } from "@/lib/action";
 import { permissions, routes } from "@/lib/route";
+
+import type { TransferUftSchemaType } from "./schema";
 
 export const createUftAction = makeAction(
   async (dto: CreateUserFigurineTokenDto) => {
@@ -75,5 +79,19 @@ export const openUftAction = makeAction(
     permission: {
       requiredPermissions: [permissions.um.uft.open],
     },
+  },
+);
+
+export const transferAndAcceptUftAction = makeAction(
+  async (id: string, data: TransferUftSchemaType) => {
+    const result = await transferAndAcceptUserFigurineToken(id, data.palId);
+    revalidatePath(routes.apps.um.uft.path, "layout");
+    return result;
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.um.uft.transfer],
+    },
+    customErrorCodes: uftErrCodes,
   },
 );

@@ -40,6 +40,7 @@ import { cookGiftCards } from "./pal/gift-card";
 import { cookGiftCardGenRecords } from "./pal/gift-card-gen-record";
 import { cookHourlyAgg } from "./pal/hourly-aggregations";
 import { cookLabels } from "./pal/label";
+import { generateMembershipPalId } from "./pal/membership-palid";
 import { cookOrders } from "./pal/order";
 import { cookPayments } from "./pal/payment";
 import { cookPlans } from "./pal/plan";
@@ -318,6 +319,11 @@ export const taskList: TaskType[] = [
     id: "init-subscriptions",
     name: "初始化订阅记录",
     handle: cookSubscriptions,
+  },
+  {
+    id: "generate-membership-palid",
+    name: "生成会员 palId",
+    handle: generateMembershipPalId,
   },
   {
     id: "init-orders",

@@ -31,6 +31,7 @@ import { permissions } from "@/lib/route";
 
 import { deleteUftAction, openUftAction, updateUftAction } from "./action";
 import { editUftSchema } from "./schema";
+import { TransferUftDialog } from "./transfer-uft-dialog";
 import { UftDetailDialog } from "./uft-detail-dialog";
 import { useUft } from "./use-uft";
 
@@ -38,6 +39,7 @@ const columnHelper = createColumnHelper<UserFigurineToken>();
 
 function UftActionsCell({ uft }: { uft: UserFigurineToken }) {
   const [showDetail, setShowDetail] = useState(false);
+  const [showTransferDialog, setShowTransferDialog] = useState(false);
   const toaster = useToast();
   const { confirm } = useConfirmDialog();
 
@@ -87,6 +89,22 @@ function UftActionsCell({ uft }: { uft: UserFigurineToken }) {
 
   const isPending = uft.state === "0.0.10";
 
+  // 转移条件：当前时间 > transferUnlockAt 且没有目标转移用户
+  const canTransfer =
+    (!uft.transferUnlockAt || new Date() > new Date(uft.transferUnlockAt)) &&
+    !uft.transferringTo;
+
+  // 获取不可转移的原因
+  const getTransferDisabledReason = () => {
+    if (uft.transferUnlockAt && new Date() <= new Date(uft.transferUnlockAt)) {
+      return "当前时间<可转移时间，不可进行转移";
+    }
+    if (uft.transferringTo) {
+      return "当前已有目标转移用户，不可进行转移";
+    }
+    return "";
+  };
+
   const actions: TableAction<UserFigurineToken>[] = [
     {
       type: "button",
@@ -98,7 +116,28 @@ function UftActionsCell({ uft }: { uft: UserFigurineToken }) {
       type: "button",
       label: "转移",
       icon: Redo,
-      handler: () => {},
+      handler: () => setShowTransferDialog(true),
+      permissions: [permissions.um.uft.transfer],
+      renderAction: !canTransfer
+        ? () => (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <span className="inline-flex">
+                <Button
+                  aria-label="转移"
+                  variant="ghost"
+                  size="sm"
+                  disabled
+                  className="!h-4 cursor-not-allowed !p-0 opacity-50"
+                >
+                  <Redo size={16} />
+                </Button>
+              </span>
+            </TooltipTrigger>
+            <TooltipContent>{getTransferDisabledReason()}</TooltipContent>
+          </Tooltip>
+        )
+        : undefined,
     },
     {
       type: "button",
@@ -144,6 +183,11 @@ function UftActionsCell({ uft }: { uft: UserFigurineToken }) {
         uft={uft}
         open={showDetail}
         onOpenChange={setShowDetail}
+      />
+      <TransferUftDialog
+        uft={uft}
+        open={showTransferDialog}
+        onOpenChange={setShowTransferDialog}
       />
     </>
   );

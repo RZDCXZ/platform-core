@@ -228,3 +228,13 @@ export const achievementTypeErrCodes: Record<string, string> = {
 export const seriesErrCodes: Record<string, string> = {
   DUPLICATE_SERIES_CODE: "设备系列编号不可重复",
 };
+
+export const uftErrCodes: Record<string, string> = {
+  USER_FIGURINE_TOKEN_LOCKED: "当前时间<可转移时间，不可进行转移",
+  USER_FIGURINE_TOKEN_TRANSFERRING: "当前已有目标转移用户，不可进行转移",
+  USER_FIGURINE_TOKEN_NOT_FOUND: "UFT 不存在",
+  USER_FIGURINE_TOKEN_TRANSFER_FORBIDDEN: "不可转移给自己",
+  USER_FIGURINE_TOKEN_NOT_TRANSFERRING: "UFT 非转移状态",
+  USER_FIGURINE_TOKEN_WITHDRAW_UNABLE: "无法撤回转移",
+  USER_NOT_FOUND: "目标用户不存在",
+};

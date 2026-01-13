@@ -32,6 +32,7 @@ export interface User {
   updateAt?: Date;
   createBy?: string;
   updateBy?: string;
+  palId?: string;
 }
 
 export interface ListUsersQuery {
@@ -51,6 +52,7 @@ export interface ListUsersQuery {
   scope?: string[];
   username?: string;
   username_like?: string;
+  includePalId?: boolean;
 }
 
 export interface CreateUserDto {

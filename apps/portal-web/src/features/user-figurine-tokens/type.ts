@@ -82,3 +82,7 @@ export interface CreateUserFigurineTokenDto {
   owner: string;
   figurineId: string;
 }
+
+export interface TransferUserFigurineTokenDto {
+  palId: string;
+}

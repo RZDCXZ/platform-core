@@ -7,6 +7,7 @@ export const umPermissions = {
     edit: "um:uft:edit",
     delete: "um:uft:delete",
     open: "um:uft:open",
+    transfer: "um:uft:transfer",
   },
 };
 
@@ -20,6 +21,7 @@ export const umPermissionRoles = {
   [umPermissions.uft.edit]: ["pt:hvv.um:admin", "pt:hvv.um:editor"],
   [umPermissions.uft.delete]: ["pt:hvv.um:admin"],
   [umPermissions.uft.open]: ["pt:hvv.um:admin"],
+  [umPermissions.uft.transfer]: ["pt:hvv.um:admin"],
 };
 
 export const umRoutes = {

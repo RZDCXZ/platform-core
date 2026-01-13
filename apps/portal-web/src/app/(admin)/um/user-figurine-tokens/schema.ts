@@ -18,3 +18,10 @@ export const editUftSchema = z.object({
 });
 
 export type EditUftSchemaType = z.infer<typeof editUftSchema>;
+
+// 转移 UFT Schema
+export const transferUftSchema = z.object({
+  palId: z.string().min(1, "请选择目标用户"),
+});
+
+export type TransferUftSchemaType = z.infer<typeof transferUftSchema>;
