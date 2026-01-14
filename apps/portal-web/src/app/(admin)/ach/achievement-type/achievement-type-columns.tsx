@@ -118,7 +118,7 @@ export const useAchievementTypeColumns = () => {
       columnHelper.accessor("displayOrder", {
         id: "displayOrder",
         header: "展示顺序",
-        size: 120,
+        size: 136,
         meta: { inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellInput

@@ -17,7 +17,11 @@ export type SearchAchievementTypeSchemaType = z.infer<
 
 export const editAchievementTypeSchema = z.object({
   name: z.string().min(1, "成就分类名不能为空"),
-  displayOrder: z.number().min(0, "展示顺序必须为自然数"),
+  displayOrder: z.coerce
+    .number({
+      invalid_type_error: "展示顺序不能为空",
+    })
+    .min(0, "展示顺序必须为自然数"),
 });
 
 export type EditAchievementTypeSchemaType = z.infer<
