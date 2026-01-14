@@ -120,7 +120,7 @@ export const useTtsModelColumns = () => {
       columnHelper.accessor("name", {
         id: "name",
         header: "声音模型名",
-        meta: { inlineEditing: true },
+        meta: { inlineEditing: true, fixed: "left" },
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="name"

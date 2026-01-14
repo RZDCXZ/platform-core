@@ -69,7 +69,7 @@ export function useSearchList<T extends FieldValues>({
     defaultValues,
   });
 
-  const { handleSubmit, reset, setValue, getValues } = filterForm;
+  const { handleSubmit, reset, setValue, getValues, clearErrors } = filterForm;
 
   useEffect(() => {
     if (searchParams) {
@@ -81,6 +81,50 @@ export function useSearchList<T extends FieldValues>({
       );
     }
   }, [searchParams, setValue, getValues]);
+
+  // 获取有效的表单值，过滤掉验证失败的字段
+  const getValidFormValues = async (): Promise<Partial<T>> => {
+    const values = getValues();
+    if (!schema) {
+      return values;
+    }
+
+    // 整体验证，如果通过就直接返回所有值
+    const fullResult = schema.safeParse(values);
+    if (fullResult.success) {
+      return fullResult.data;
+    }
+
+    // 如果整体验证失败，逐个字段验证，只保留有效的字段
+    // 通过检查验证错误来确定哪些字段是无效的
+    const validValues: Partial<T> = {};
+    const valueKeys = Object.keys(values) as Array<keyof T>;
+
+    // 检查验证错误，找出哪些字段验证失败
+    const errorKeys = new Set<string>();
+    if (fullResult.error) {
+      for (const error of fullResult.error.errors) {
+        if (error.path && error.path.length > 0) {
+          errorKeys.add(String(error.path[0]));
+        }
+      }
+    }
+
+    // 只保留没有错误的字段
+    for (const key of valueKeys) {
+      const keyStr = String(key);
+      if (!errorKeys.has(keyStr)) {
+        // 字段验证通过，保留
+        validValues[key] = values[key];
+      } else {
+        // 清除无效字段的值和错误提示
+        setValue(key as Path<T>, "" as T[typeof key]);
+        clearErrors(key as Path<T>);
+      }
+    }
+
+    return validValues;
+  };
 
   const handleSearch = handleSubmit((data) => {
     if (!syncToUrl) {
@@ -112,13 +156,15 @@ export function useSearchList<T extends FieldValues>({
     router.push(`?${queryString}`);
   };
 
-  const handleSortChange = (sortingState: SortingState) => {
+  const handleSortChange = async (sortingState: SortingState) => {
     if (!syncToUrl) {
       void onSortChange?.(getValues(), sortingState);
       return;
     }
+    // 排序时先校验搜索条件，只保留有效的搜索条件
+    const validValues = await getValidFormValues();
     const queryString = generateQueryString({
-      ...getValues(),
+      ...validValues,
       pageIndex: 0,
       pageSize,
       sort: sortingStateToString(sortingState),
