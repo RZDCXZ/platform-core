@@ -5,9 +5,11 @@ export const editPresetPromptSchema = z.object({
   title: z.string().trim().min(1, { message: "提示词标题不能为空" }),
   data: z.string().optional(),
   icon: z.string().optional(),
-  displayOrder: z
-    .number({ required_error: "请输入展示顺序" })
-    .min(0, "展示顺序只可以输入自然数"),
+  displayOrder: z.coerce
+    .number({
+      invalid_type_error: "展示顺序不能为空",
+    })
+    .min(0, "展示顺序必须为自然数"),
 });
 
 export type EditPresetPromptSchemaType = z.infer<typeof editPresetPromptSchema>;
@@ -16,7 +18,9 @@ export const createPresetPromptSchema = z.object({
   title: z.string().trim().min(1, { message: "提示词标题不能为空" }),
 });
 
-export type CreatePresetPromptSchemaType = z.infer<typeof createPresetPromptSchema>;
+export type CreatePresetPromptSchemaType = z.infer<
+  typeof createPresetPromptSchema
+>;
 
 export const searchPresetPromptSchema = z.object({
   title_like: z.string().optional(),
@@ -28,4 +32,6 @@ export const searchPresetPromptSchema = z.object({
     }),
 });
 
-export type SearchPresetPromptSchemaType = z.infer<typeof searchPresetPromptSchema>;
+export type SearchPresetPromptSchemaType = z.infer<
+  typeof searchPresetPromptSchema
+>;
