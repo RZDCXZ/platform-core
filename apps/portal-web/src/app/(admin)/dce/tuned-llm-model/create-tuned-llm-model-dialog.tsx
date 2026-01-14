@@ -79,7 +79,7 @@ export function CreateTunedLlmModelDialog({
         allowClear
       />
       <FormInput
-        label="预训练大模型KEY"
+        label="预训练大模型 KEY"
         placeholder="请输入"
         name="key"
         control={form.control}

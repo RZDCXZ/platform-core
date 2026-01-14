@@ -141,13 +141,15 @@ export function useSearchList<T extends FieldValues>({
     router.push(`?${queryString}`);
   });
 
-  const handlePageChange = (index: number, size: number) => {
+  const handlePageChange = async (index: number, size: number) => {
     if (!syncToUrl) {
       void onPageChange?.(getValues(), index, size);
       return;
     }
+    // 翻页时先校验搜索条件，只保留有效的搜索条件
+    const validValues = await getValidFormValues();
     const queryString = generateQueryString({
-      ...getValues(),
+      ...validValues,
       pageIndex: index,
       pageSize: size,
       sort: sorting,

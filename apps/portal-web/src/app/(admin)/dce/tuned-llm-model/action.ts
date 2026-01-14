@@ -25,6 +25,7 @@ export const createTunedLlmModelAction = makeAction(
     permission: {
       requiredPermissions: [permissions.dce.create],
     },
+    customErrorCodes: tunedLlmErrCodes,
   },
 );
 
@@ -38,6 +39,7 @@ export const updateTunedLlmModelAction = makeAction(
     permission: {
       requiredPermissions: [permissions.dce.edit],
     },
+    customErrorCodes: tunedLlmErrCodes,
   },
 );
 

@@ -122,7 +122,7 @@ export const useTunedLlmModelColumns = () => {
       columnHelper.accessor("name", {
         id: "name",
         header: "预训练大模型名",
-        meta: { inlineEditing: true },
+        meta: { inlineEditing: true, fixed: "left" },
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="name"

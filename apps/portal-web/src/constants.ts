@@ -215,6 +215,7 @@ export const tagErrCodes: Record<string, string> = {
 export const tunedLlmErrCodes: Record<string, string> = {
   TUNED_LLM_IN_USE:
     "无法删除：有角色或聊天主题正在使用该预训练大模型（作为模型或备用模型）",
+  DUPLICATE_KEY: "预训练大模型KEY已存在，请重新输入",
 };
 
 export const ttsModelErrCodes: Record<string, string> = {
