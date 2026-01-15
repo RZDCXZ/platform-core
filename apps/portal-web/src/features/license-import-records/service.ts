@@ -10,6 +10,7 @@ import type {
   CreateLicenseImportRecordData,
   ListLicenseImportRecordQuery,
   LicenseImportRecord,
+  UpdateLicenseImportRecordDto,
 } from "./type";
 
 export async function listLicenseImportRecords(
@@ -48,4 +49,17 @@ export async function deleteLicenseImportRecord(id: string) {
     },
   });
   return res.data;
+}
+
+export async function updateLicenseImportRecord(
+  id: string,
+  data: UpdateLicenseImportRecordDto,
+) {
+  const res = await portal.updateLicenseImportRecord({
+    path: {
+      recordId: id,
+    },
+    body: data,
+  });
+  return toLicenseImportRecord(res.data);
 }

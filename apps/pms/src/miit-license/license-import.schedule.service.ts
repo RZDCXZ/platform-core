@@ -349,17 +349,25 @@ export class LicenseImportScheduleService {
 
     // 生成结果数据
     const resultRows: any[] = [];
-    const resultHeaders = ["IMEI", "入网许可证号", "设备型号（model）", "状态"];
+    const resultHeaders = [
+      "IMEI",
+      "入网许可证号",
+      "设备型号（model）",
+      "状态",
+      "TAC 码",
+    ];
     resultRows.push(resultHeaders);
 
     // 添加成功匹配的结果
     if (insertSuccess) {
       for (const result of successResults) {
+        const tac = result.imei.substring(0, 8);
         resultRows.push([
           result.imei,
           result.licenseNumber,
           result.model,
           "成功",
+          tac,
         ]);
       }
       failCount = imeiFailures.length + licenseFailures.length;
@@ -371,6 +379,7 @@ export class LicenseImportScheduleService {
           result.licenseNumber,
           result.model,
           "失败，系统错误",
+          "",
         ]);
       }
       successCount = 0;
@@ -380,7 +389,7 @@ export class LicenseImportScheduleService {
 
     // 添加IMEI校验失败的结果
     for (const failure of imeiFailures) {
-      resultRows.push([failure.imei, "", "", failure.reason]);
+      resultRows.push([failure.imei, "", "", failure.reason, ""]);
     }
 
     // 添加license校验失败的结果
@@ -390,6 +399,7 @@ export class LicenseImportScheduleService {
         failure.licenseNumber,
         failure.model,
         failure.reason,
+        "",
       ]);
     }
 

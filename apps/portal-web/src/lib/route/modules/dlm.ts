@@ -6,6 +6,7 @@ export const dlmPermissions = {
     create: "dlm:license:create",
     delete: "dlm:license:delete",
     download: "dlm:license:download",
+    update: "dlm:license:update",
   },
   production: {
     view: "dlm:production:view",
@@ -28,6 +29,7 @@ export const dlmPermissionRoles = {
   [dlmPermissions.license.create]: ["pt:hvv.dlm:admin"],
   [dlmPermissions.license.delete]: ["pt:hvv.dlm:admin"],
   [dlmPermissions.license.download]: ["pt:hvv.dlm:admin", "pt:hvv.dlm:editor"],
+  [dlmPermissions.license.update]: ["pt:hvv.dlm:admin", "pt:hvv.dlm:editor"],
   [dlmPermissions.production.view]: [
     "pt:hvv.dlm:admin",
     "pt:hvv.dlm:editor",

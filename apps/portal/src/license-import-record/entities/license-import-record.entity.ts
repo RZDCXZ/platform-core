@@ -2,6 +2,7 @@ import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { ApiProperty, IntersectionType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import {
+  IsBoolean,
   IsEnum,
   IsNotEmpty,
   IsNumber,
@@ -115,6 +116,14 @@ export class LicenseImportRecordDoc {
   @IsString()
   @Prop()
   log?: string;
+
+  /**
+   * 已提交状态
+   */
+  @IsOptional()
+  @IsBoolean()
+  @Prop({ default: false })
+  submitted?: boolean;
 
   /**
    * 合作伙伴

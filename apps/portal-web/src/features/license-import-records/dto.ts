@@ -12,6 +12,7 @@ export function toLicenseImportRecord(
     log: licenseImportRecord.log,
     partner: licenseImportRecord.partner,
     id: licenseImportRecord.id,
+    submitted: licenseImportRecord.submitted,
     createAt: licenseImportRecord.createAt,
     updateAt: licenseImportRecord.updateAt,
     createBy: licenseImportRecord.createBy,

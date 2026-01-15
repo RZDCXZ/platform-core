@@ -1,5 +1,5 @@
 {
-  "hash": "884a64b32d2f40db659e5c8b20a014bbba25e1a6ce526307a8a5a9fa2d9d9868",
+  "hash": "8a9d908230187e23f3eb0d1df6cbeaf39fce2b4370147f800dfe6a26accc6900",
   "openapi": "3.0.0",
   "paths": {
     "/portal/v1/hello": {
@@ -4586,6 +4586,10 @@
           "filename": {
             "type": "string",
             "description": "文件名"
+          },
+          "submitted": {
+            "type": "boolean",
+            "description": "已提交状态"
           }
         },
         "required": [
@@ -4674,6 +4678,10 @@
             "type": "string",
             "description": "导入日志"
           },
+          "submitted": {
+            "type": "boolean",
+            "description": "已提交状态"
+          },
           "partner": {
             "description": "合作伙伴",
             "allOf": [
@@ -4719,6 +4727,10 @@
           "log": {
             "type": "string",
             "description": "导入日志"
+          },
+          "submitted": {
+            "type": "boolean",
+            "description": "已提交状态"
           }
         }
       }

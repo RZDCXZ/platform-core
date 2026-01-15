@@ -21,6 +21,7 @@ export type LicenseImportRecord = {
   partner: Partner;
   id: string;
   createAt?: Date;
+  submitted?: boolean;
   updateAt?: Date;
   createBy?: string;
   updateBy?: string;
@@ -47,3 +48,13 @@ export type CreateLicenseImportRecordData = {
   input: string;
   filename: string;
 };
+
+export interface UpdateLicenseImportRecordDto {
+  status?: LicenseImportStatus;
+  partnerId?: string;
+  input?: string;
+  filename?: string;
+  result?: LicenseImportResultDoc;
+  log?: string;
+  submitted?: boolean;
+}

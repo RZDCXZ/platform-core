@@ -21,6 +21,7 @@ import { getDownloadUrl } from "@/lib/file";
 import { permissions } from "@/lib/route";
 
 import { deleteLicenseImportRecordById } from "./action";
+import { SubmittedCell } from "./submitted-cell";
 
 const columnHelper = createColumnHelper<LicenseImportRecord>();
 
@@ -118,6 +119,22 @@ export const useLicenseRecordColumns = () => {
         enableSorting: true,
       },
     ),
+    columnHelper.display({
+      id: "submitted",
+      header: "已提交",
+      maxSize: 100,
+      cell: ({ row, table }) => (
+        <SubmittedCell
+          recordId={row.original.id}
+          submitted={row.original.submitted ?? false}
+          rowIndex={row.index}
+          table={table}
+          updateField={({ columnId, value }) => {
+            table.options.meta?.updateData(row.index, columnId, value);
+          }}
+        />
+      ),
+    }),
     ...(canDelete || canDownload
       ? [
           columnHelper.display({

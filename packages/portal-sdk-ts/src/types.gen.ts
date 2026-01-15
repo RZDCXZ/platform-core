@@ -112,6 +112,10 @@ export type CreateLicenseImportRecordDto = {
      * 文件名
      */
     filename: string;
+    /**
+     * 已提交状态
+     */
+    submitted?: boolean;
 };
 
 export type CreatePartnerDto = {
@@ -381,6 +385,10 @@ export type LicenseImportRecord = {
      * 导入日志
      */
     log?: string;
+    /**
+     * 已提交状态
+     */
+    submitted?: boolean;
     /**
      * 合作伙伴
      */
@@ -925,6 +933,10 @@ export type UpdateLicenseImportRecordDto = {
      * 导入日志
      */
     log?: string;
+    /**
+     * 已提交状态
+     */
+    submitted?: boolean;
 };
 
 export type UpdatePartnerDto = {

@@ -6,6 +6,7 @@ import {
   createLicenseImportRecord,
   deleteLicenseImportRecord,
   listLicenseImportRecords,
+  updateLicenseImportRecord,
 } from "@/features/license-import-records";
 import type {
   CreateLicenseImportRecordData,
@@ -34,3 +35,11 @@ export const deleteLicenseImportRecordById = makeAction(async (id: string) => {
   revalidatePath(routes.apps.dlm.license.index.path);
   return true;
 });
+
+export const updateLicenseImportRecordSubmitted = makeAction(
+  async (id: string, submitted: boolean) => {
+    const updated = await updateLicenseImportRecord(id, { submitted });
+    revalidatePath(routes.apps.dlm.license.index.path);
+    return updated;
+  },
+);
