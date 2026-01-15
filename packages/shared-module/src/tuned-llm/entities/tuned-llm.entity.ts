@@ -17,7 +17,7 @@ export class TunedLLMBaseDoc {
   @IsNotEmpty()
   @IsString()
   @ApiProperty({ type: String, description: "预训练模型唯一 key" })
-  @Prop({ unique: true })
+  @Prop()
   key!: string;
 
   /**

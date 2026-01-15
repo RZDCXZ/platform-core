@@ -21,3 +21,18 @@ export class TunedLLMDoc extends TunedLLMBaseDoc {}
 export const TunedLLMSchema = helper(SchemaFactory.createForClass(TunedLLMDoc));
 export class TunedLLM extends IntersectionType(TunedLLMDoc, MongoEntity) {}
 export type TunedLLMDocument = TunedLLM & Document;
+
+TunedLLMSchema.index(
+  {
+    key: 1,
+  },
+  {
+    unique: true,
+    partialFilterExpression: {
+      key: {
+        $exists: true,
+        $type: "string",
+      },
+    },
+  },
+);
