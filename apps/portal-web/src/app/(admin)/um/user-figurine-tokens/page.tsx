@@ -1,9 +1,12 @@
 import { ContentContainer } from "@/app/(admin)/(layout)/slots/content-container";
+import { listCharacters } from "@/features/character";
+import { listFigurines } from "@/features/figurine";
 import { listUserFigurineTokens } from "@/features/user-figurine-tokens";
 import { routes } from "@/lib/route";
 import type { SearchParamsType } from "@/types/search";
 
 import { toQuery } from "./helper";
+import { UftSearchBar } from "./uft-search";
 import { UftTable } from "./uft-table";
 import { UftProvider } from "./use-uft";
 
@@ -18,6 +21,13 @@ async function UftPage(props: { searchParams: Promise<SearchParamsType> }) {
 
   // 获取数据
   const uftsResp = await listUserFigurineTokens(toQuery(searchParams));
+  const [charactersResp, figurinesResp] = await Promise.all([
+    listCharacters({ limit: 1000 }),
+    listFigurines({ limit: 1000 }),
+  ]);
+
+  const characters = charactersResp.result ?? [];
+  const figurines = figurinesResp.result ?? [];
 
   return (
     <ContentContainer
@@ -39,7 +49,10 @@ async function UftPage(props: { searchParams: Promise<SearchParamsType> }) {
             ? searchParams.sort[0]
             : searchParams.sort
         }
+        characters={characters}
+        figurines={figurines}
       >
+        <UftSearchBar />
         <UftTable />
       </UftProvider>
     </ContentContainer>

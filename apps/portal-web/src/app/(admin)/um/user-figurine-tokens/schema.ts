@@ -1,3 +1,4 @@
+import { isMongoId } from "class-validator";
 import { z } from "zod";
 
 // 创建 Schema
@@ -25,3 +26,40 @@ export const transferUftSchema = z.object({
 });
 
 export type TransferUftSchemaType = z.infer<typeof transferUftSchema>;
+
+// 搜索 Schema
+export const searchUftSchema = z.object({
+  nickname: z.string().optional(),
+  state: z.string().optional(),
+  figurineId: z.string().optional(),
+  characterId: z.string().optional(),
+  owner: z
+    .string()
+    .optional()
+    .refine((val) => !val || isMongoId(val), {
+      message: "请输入有效的 ID",
+    }),
+  transferringTo: z
+    .string()
+    .optional()
+    .refine((val) => !val || isMongoId(val), {
+      message: "请输入有效的 ID",
+    }),
+  isTradable: z.string().optional(), // 是否可以交易
+  transferringTo_exists: z.string().optional(), // 是否在交易
+  isInProtectionPeriod: z.string().optional(), // 在交易保护期中
+  startTransferAt: z
+    .object({
+      start: z.date().optional().nullable(),
+      end: z.date().optional().nullable(),
+    })
+    .optional(),
+  createAt: z
+    .object({
+      start: z.date().optional().nullable(),
+      end: z.date().optional().nullable(),
+    })
+    .optional(),
+});
+
+export type SearchUftSchemaType = z.infer<typeof searchUftSchema>;

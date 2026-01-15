@@ -13575,6 +13575,10 @@ export type ListUserFigurineTokensData = {
          */
         nickname?: string;
         /**
+         * 昵称 模糊查询
+         */
+        nickname_like?: string;
+        /**
          * 拥有者userId
          */
         owner?: string;
@@ -13598,6 +13602,10 @@ export type ListUserFigurineTokensData = {
          * 开始转移时间小于等于该时间
          */
         startTransferAt_lte?: Date;
+        /**
+         * 状态
+         */
+        state?: string;
         /**
          * 转移目标用户 userId
          */

@@ -1,5 +1,5 @@
 {
-  "hash": "999f960f1e3be496534fe8cf1a8e1d7e4572d9eac59c33a3715b20b2c6911b99",
+  "hash": "e2f706b30b73529a0a47c2b53255dd7cc67fee893c4da8f513f198428ceaf475",
   "openapi": "3.0.0",
   "paths": {
     "/pal/v1/hello": {
@@ -19832,6 +19832,24 @@
             "description": "更新时间小于等于该时间",
             "schema": {
               "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "required": false,
+            "in": "query",
+            "description": "状态",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "nickname_like",
+            "required": false,
+            "in": "query",
+            "description": "昵称 模糊查询",
+            "schema": {
               "type": "string"
             }
           },

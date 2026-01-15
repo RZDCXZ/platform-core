@@ -31,6 +31,18 @@ export class ListUserFigurineTokenQuery extends IntersectionType(
   relatedTo?: string;
 
   /**
+   * 状态
+   */
+  @IsOptional()
+  @IsString()
+  @ApiProperty({
+    type: String,
+    required: false,
+    description: "状态",
+  })
+  state?: string;
+
+  /**
    * 开始转移时间大于等于该时间
    */
   @IsOptional()
@@ -61,6 +73,18 @@ export class ListUserFigurineTokenQuery extends IntersectionType(
   @IsDate()
   @Type(() => Date)
   "startTransferAt_lte"?: Date;
+
+  /**
+   * 昵称 模糊查询
+   */
+  @IsOptional()
+  @IsString()
+  @ApiProperty({
+    type: String,
+    required: false,
+    description: "昵称 模糊查询",
+  })
+  nickname_like?: string;
 
   /**
    * 排序参数

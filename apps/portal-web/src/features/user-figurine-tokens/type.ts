@@ -26,8 +26,10 @@ export interface ListUserFigurineTokensQuery {
   figurineId?: string;
   id?: Array<string>;
   nickname?: string;
+  nickname_like?: string;
   owner?: string;
   relatedTo?: string;
+  state?: string;
   startTransferAt_gt?: Date;
   startTransferAt_gte?: Date;
   startTransferAt_lt?: Date;
