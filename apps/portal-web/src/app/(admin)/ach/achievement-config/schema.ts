@@ -24,7 +24,11 @@ export const editAchievementSchema = z.object({
   detail: z.string().optional(),
   badge: z.string().optional(),
   badgeInactive: z.string().optional(),
-  displayOrder: z.number().min(0, "展示顺序必须为自然数"),
+  displayOrder: z.coerce
+    .number({
+      invalid_type_error: "展示顺序不能为空",
+    })
+    .min(0, "展示顺序必须为自然数"),
 });
 
 export type EditAchievementSchemaType = z.infer<typeof editAchievementSchema>;

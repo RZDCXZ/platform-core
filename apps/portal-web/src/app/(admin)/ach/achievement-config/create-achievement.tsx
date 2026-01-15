@@ -3,7 +3,7 @@
 import { FormDialog, useFormDialog } from "@/components/dialog/form-dialog";
 import { FormCombobox } from "@/components/forms/combobox/form-combobox";
 import { FormInput } from "@/components/forms/input";
-import { CreateAchievementDto } from "@/features/achievement";
+import { callActionWithIntercept } from "@/lib/action";
 
 import { createAchievementAction } from "./action";
 import { createAchievementSchema, CreateAchievementSchemaType } from "./schema";
@@ -25,27 +25,30 @@ export function CreateAchievementModal({
       name: "",
       achievementTypeId: "",
     },
-    async onSubmit(data: CreateAchievementDto, { toast, close, setError }) {
-      try {
-        const response = await createAchievementAction(data);
-        if (response.success) {
-          toast.success("成就创建成功");
-          close();
-          onOpenChange(false);
-        } else if (response.errors) {
-          // 处理字段级错误
-          Object.entries(response.errors).forEach(([key, value]) => {
-            setError(key as keyof CreateAchievementSchemaType, {
-              message: value,
-            });
-          });
-        } else {
-          // 处理全局错误
-          toast.error(response.message || "操作失败");
-        }
-      } catch (error) {
-        toast.error("网络错误，请重试");
+    async onSubmit(data, { toast, close, setError }) {
+      const result = await callActionWithIntercept(
+        () => createAchievementAction(data),
+        { toast },
+      );
+
+      if (!result) return;
+
+      if (result.success) {
+        toast.success("成就创建成功");
+        close();
+        onOpenChange(false);
+        return;
       }
+      if (result.errors) {
+        // 处理字段级错误
+        Object.entries(result.errors).forEach(([key, value]) => {
+          setError(key as keyof CreateAchievementSchemaType, {
+            message: value as string,
+          });
+        });
+        return;
+      }
+      toast.error(result.message || "创建失败");
     },
   });
 

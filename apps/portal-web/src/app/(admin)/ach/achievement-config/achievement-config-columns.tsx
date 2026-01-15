@@ -100,7 +100,7 @@ export const useAchConfigColumns = () => {
       columnHelper.accessor("name", {
         id: "name",
         header: "成就名",
-        meta: { inlineEditing: true },
+        meta: { inlineEditing: true, fixed: "left" },
         cell: ({ cell, row, table }) => (
           <EditableCellInput
             columnId="name"
@@ -134,7 +134,6 @@ export const useAchConfigColumns = () => {
               multiple: false,
               placeholder: "请选择成就分类",
               searchAble: true,
-              renderValue: () => row.original.achievementType.name,
             }}
             dataFieldName="achievementType.id"
             rowIndex={row.index}
@@ -254,7 +253,7 @@ export const useAchConfigColumns = () => {
       columnHelper.accessor("displayOrder", {
         id: "displayOrder",
         header: "展示顺序",
-        size: 120,
+        size: 136,
         meta: { inlineEditing: true },
         cell: ({ row, table }) => (
           <EditableCellInput
