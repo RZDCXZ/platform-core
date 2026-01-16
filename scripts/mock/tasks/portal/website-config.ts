@@ -235,6 +235,15 @@ export const cookPortalWebsiteConfig = async () => {
       runParams: "/ach/achievement-config",
       showInList: true,
     },
+    {
+      icon: faker.image.personPortrait(),
+      name: "固件管理",
+      notes: "Firmware Management",
+      appId: "com.haivivi.firmware_management",
+      appPermId: "hvv.fm",
+      runParams: "/fm/firmwares",
+      showInList: true,
+    },
   ];
 
   await upsertPortalAppList({

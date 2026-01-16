@@ -56,3 +56,10 @@ export interface ListFirmwareQuery {
   updateAt_lt?: Date;
   updateAt_lte?: Date;
 }
+
+export type CreateFirmwareDto = Omit<
+  Firmware,
+  "id" | "createAt" | "createBy" | "updateAt" | "updateBy"
+>;
+
+export type UpdateFirmwareDto = Partial<CreateFirmwareDto>;

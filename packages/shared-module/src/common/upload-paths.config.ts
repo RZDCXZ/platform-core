@@ -333,4 +333,12 @@ export const uploadPaths = {
     url: (id?: string): string =>
       createPathFromTemplate("/mm/${id}/url", { id }),
   },
+  /**
+   * 固件相关文件上传路径
+   */
+  firmware: {
+    image: "/firmwares/image",
+    data: "/firmwares/data",
+    ext: "/firmwares/ext",
+  },
 } as const;

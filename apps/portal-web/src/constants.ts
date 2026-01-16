@@ -239,3 +239,7 @@ export const uftErrCodes: Record<string, string> = {
   USER_FIGURINE_TOKEN_WITHDRAW_UNABLE: "无法撤回转移",
   USER_NOT_FOUND: "目标用户不存在",
 };
+
+export const firmwareErrCodes: Record<string, string> = {
+  DUPLICATE_DEPOT_VERSION: "仓库+版本不可重复，请重新输入。",
+};

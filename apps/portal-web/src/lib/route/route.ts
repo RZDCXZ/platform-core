@@ -17,6 +17,7 @@ import { dcpsRoutes } from "./modules/dcps";
 import { dlmRoutes } from "./modules/dlm";
 import { dsppmRoutes } from "./modules/dsppm";
 import { erpSyncRoutes } from "./modules/erp-sync";
+import { fmRoutes } from "./modules/fm";
 import { mmRoutes } from "./modules/mm";
 import { mpmRoutes } from "./modules/mpm";
 import { owcRoutes } from "./modules/owc";
@@ -68,6 +69,7 @@ export const routes = {
     aiot: aiotRoutes,
     um: umRoutes,
     ach: achRoutes,
+    fm: fmRoutes,
   },
 };
 

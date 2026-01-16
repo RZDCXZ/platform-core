@@ -160,6 +160,7 @@ export const cookPartnerUsers = async () => {
     "pt:hvv.am:admin",
     "pt:hvv.um:admin",
     "pt:hvv.ach:admin",
+    "pt:hvv.fm:admin",
   ];
   const partnerUsers: CreateUserDto[] = [
     {

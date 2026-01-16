@@ -5,11 +5,11 @@
  * 媒体卡片形式的文件展示组件
  */
 
-import { Edit3, Upload, Trash2, Loader2 } from "lucide-react";
+import { Edit3, Loader2, Trash2, Upload } from "lucide-react";
 import React from "react";
 
-import { FileThumbnail } from "@/components/file-viewer";
 import type { CustomButtonConfig } from "@/components/file-viewer";
+import { FileThumbnail } from "@/components/file-viewer";
 import { TextTruncate } from "@/components/text-truncate";
 import {
   DropdownMenu,
@@ -20,11 +20,11 @@ import {
 import { Progress } from "@/components/ui/progress";
 import { useLayout } from "@/components/uploader/hooks/use-layout";
 import { useUpload } from "@/components/uploader/hooks/use-upload";
-import { FileUploadStatus } from "@/components/uploader/types";
 import type {
   FileInputCallback,
   FileItemMediaConfig,
 } from "@/components/uploader/types";
+import { FileUploadStatus } from "@/components/uploader/types";
 import { cn } from "@/lib/utils";
 
 /**
@@ -163,7 +163,7 @@ const EditDropdownMenu: React.FC<{
   onRemoveFile: () => void;
   children: React.ReactNode;
 }> = ({ fileId, onSelectFile, onRemoveFile, children }) => {
-  const { itemCustomInputs } = useLayout();
+  const { itemCustomInputs, enableDelete } = useLayout();
   const { addFileAdvanced, getFileInfo } = useUpload();
 
   // 当前活跃的自定义输入组件
@@ -230,13 +230,15 @@ const EditDropdownMenu: React.FC<{
               {inputConfig.label}
             </DropdownMenuItem>
           ))}
-          <DropdownMenuItem
-            onClick={onRemoveFile}
-            className="cursor-pointer gap-2 text-red-600 focus:text-red-600"
-          >
-            <Trash2 className="h-4 w-4" />
-            删除
-          </DropdownMenuItem>
+          {enableDelete && (
+            <DropdownMenuItem
+              onClick={onRemoveFile}
+              className="cursor-pointer gap-2 text-red-600 focus:text-red-600"
+            >
+              <Trash2 className="h-4 w-4" />
+              删除
+            </DropdownMenuItem>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
 

@@ -3,17 +3,17 @@ import { useMemo } from "react";
 import { DEFAULT_CONFIGS } from "@/components/uploader/constants";
 import { DEFAULT_URL_INPUT_CONFIG } from "@/components/uploader/constants/default-configs";
 import type {
-  UploaderLayoutConfig,
-  LayoutState,
   CustomInputConfig,
+  LayoutState,
+  UploaderLayoutConfig,
 } from "@/components/uploader/types";
 import {
   mergeButtonConfig,
   mergeDragDropConfig,
-  mergeMediaSelectorConfig,
-  mergeFileListTextConfig,
-  mergeFileListMediaConfig,
   mergeFileItemMediaConfig,
+  mergeFileListMediaConfig,
+  mergeFileListTextConfig,
+  mergeMediaSelectorConfig,
 } from "@/components/uploader/utils";
 import { createHookedContext } from "@/hooks/create-hooked-context";
 
@@ -40,6 +40,8 @@ const useHook = (config: ExtendedLayoutConfig = {}): LayoutState => {
     multiple = false,
     avatarStyle = false,
     readonly = false,
+    enableDelete = true,
+    enableUrlSelector = true,
   } = config;
 
   const { files } = useUpload();
@@ -97,13 +99,13 @@ const useHook = (config: ExtendedLayoutConfig = {}): LayoutState => {
     );
 
     // 如果用户没有配置 URL 输入组件，则在开头添加默认的
-    if (!hasUrlInput) {
+    if (!hasUrlInput && enableUrlSelector) {
       return [DEFAULT_URL_INPUT_CONFIG, ...customInputs];
     }
 
     // 如果用户已配置 URL 输入组件，则直接返回用户配置
     return customInputs;
-  }, [customInputs]);
+  }, [customInputs, enableUrlSelector]);
 
   // 为选择器过滤的 customInputs（location 为 "selector" 或 "both"）
   const selectorCustomInputs: CustomInputConfig[] = useMemo(() => {
@@ -146,6 +148,7 @@ const useHook = (config: ExtendedLayoutConfig = {}): LayoutState => {
     multiple,
     avatarStyle,
     readonly,
+    enableDelete,
   };
 };
 

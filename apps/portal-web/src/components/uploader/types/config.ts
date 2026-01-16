@@ -3,9 +3,9 @@
  */
 
 import type {
-  UploadCallbacks,
   FileValidator,
   InitialFileInfo,
+  UploadCallbacks,
   UploadFileInfo,
 } from "./base";
 import type { FileProcessorConfig } from "./processors";
@@ -238,4 +238,8 @@ export interface UploaderLayoutConfig {
   avatarStyle?: boolean;
   /** 是否为只读模式 */
   readonly?: boolean;
+  /** 是否启用 URL 选择器 */
+  enableUrlSelector?: boolean;
+  /** 是否允许删除 */
+  enableDelete?: boolean;
 }

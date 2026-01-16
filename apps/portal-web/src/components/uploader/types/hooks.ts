@@ -3,19 +3,19 @@
  */
 
 import type {
-  UploadFileInfo,
-  SelectorType,
-  ListType,
   InitialFileInfo,
+  ListType,
+  SelectorType,
+  UploadFileInfo,
 } from "./base";
 import type {
   ButtonSelectorConfig,
-  DragDropSelectorConfig,
-  MediaSelectorConfig,
-  FileListTextConfig,
-  FileListMediaConfig,
-  FileItemMediaConfig,
   CustomInputConfig,
+  DragDropSelectorConfig,
+  FileItemMediaConfig,
+  FileListMediaConfig,
+  FileListTextConfig,
+  MediaSelectorConfig,
 } from "./config";
 
 /**
@@ -94,6 +94,8 @@ export interface LayoutState {
   avatarStyle?: boolean;
   /** 是否为只读模式 */
   readonly?: boolean;
+  /** 是否允许删除 */
+  enableDelete?: boolean;
 }
 /**
  * 上传 Provider 属性类型

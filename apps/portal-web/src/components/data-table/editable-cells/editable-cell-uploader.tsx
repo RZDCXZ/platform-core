@@ -8,7 +8,7 @@ import {
   ResourceUploader,
   type ResourceUploaderProps,
 } from "@/components/reource-uploader/resource-uploader";
-import type { UploadFileInfo, InitialFileInfo } from "@/components/uploader";
+import type { InitialFileInfo, UploadFileInfo } from "@/components/uploader";
 
 import { useFieldValidator } from "./use-field-validator";
 
@@ -98,7 +98,7 @@ export function EditableCellUploader({
             onSuccess: (fileInfo: UploadFileInfo) => {
               // 直接更新值
               if (fileInfo.status === "success" && fileInfo.url) {
-                validateAndUpdate(fileInfo.url);
+                validateAndUpdate(fileInfo.url, fileInfo);
               }
             },
             onRemove: () => {

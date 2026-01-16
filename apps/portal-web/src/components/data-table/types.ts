@@ -6,6 +6,7 @@ export interface UpdateFieldDto {
   rowIndex: number;
   columnId: string;
   value: unknown;
+  data?: unknown;
 }
 
 export type ValueTransform = (value: unknown) => unknown;

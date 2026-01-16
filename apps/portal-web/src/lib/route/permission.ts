@@ -13,6 +13,7 @@ import { dcpsPermissionRoles, dcpsPermissions } from "./modules/dcps";
 import { dlmPermissionRoles, dlmPermissions } from "./modules/dlm";
 import { dsppmPermissionRoles, dsppmPermissions } from "./modules/dsppm";
 import { erpSyncPermissionRoles, erpSyncPermissions } from "./modules/erp-sync";
+import { fmPermissionRoles, fmPermissions } from "./modules/fm";
 import { mmPermissionRoles, mmPermissions } from "./modules/mm";
 import { mpmPermissionRoles, mpmPermissions } from "./modules/mpm";
 import { owcPermissionRoles, owcPermissions } from "./modules/owc";
@@ -39,7 +40,7 @@ import {
 import { rpcPermissionRoles, rpcPermissions } from "./modules/rpc";
 import { snPermissionRoles, snPermissions } from "./modules/sn-lookup";
 import { stockPermissionRoles, stockPermissions } from "./modules/stock";
-import { umPermissions, umPermissionRoles } from "./modules/um";
+import { umPermissionRoles, umPermissions } from "./modules/um";
 import { wdtPermissionRoles, wdtPermissions } from "./modules/wdt";
 
 export const permissions = {
@@ -91,6 +92,8 @@ export const permissions = {
   um: umPermissions,
   // 成就管理
   ach: achPermissions,
+  // 固件管理
+  fm: fmPermissions,
 };
 
 // 定义权限所需的角色
@@ -124,6 +127,7 @@ const permissionRoles: Record<string, string[]> = {
   ...aiotPermissionRoles,
   ...umPermissionRoles,
   ...achPermissionRoles,
+  ...fmPermissionRoles,
 };
 
 //角色

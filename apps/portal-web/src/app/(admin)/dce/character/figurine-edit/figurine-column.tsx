@@ -38,7 +38,14 @@ export const getFigurineEditColumns = ({
         rowIndex={row.index}
         schema={editFigurineInfoSchema.shape.name}
         table={table}
-        updateField={handleUpdate}
+        updateField={({ rowIndex, columnId, value, data }) =>
+          handleUpdate({
+            rowIndex,
+            columnId,
+            value,
+            data: data as Record<string, unknown>,
+          })
+        }
         value={cell.getValue()}
         editorProps={{
           classNames: {

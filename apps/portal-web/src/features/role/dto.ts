@@ -106,6 +106,10 @@ export const ptAppTextList = [
     value: "hvv.ach",
     text: "成就管理",
   },
+  {
+    value: "hvv.fm",
+    text: "固件管理",
+  },
 ];
 
 /**

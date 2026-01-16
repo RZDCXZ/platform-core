@@ -127,6 +127,11 @@ const redirectsConfig = [
     destination: "/ach/achievement-config",
     permanent: true, // 如果这是一个永久重定向，请设置为 true
   },
+  {
+    source: "/fm",
+    destination: "/fm/firmwares",
+    permanent: true, // 如果这是一个永久重定向，请设置为 true
+  },
 ];
 
 const nextConfig = {
