@@ -69,9 +69,16 @@ function DescriptionItem({
     return <>{displayContent}</>;
   };
 
+  const isTruncatingString =
+    truncateConfig && typeof displayContent === "string";
+
   return (
     <div
-      className={cn(layout === "horizontal" && "flex", className)}
+      className={cn(
+        layout === "horizontal" && "flex",
+        isTruncatingString && "min-w-0",
+        className,
+      )}
       {...props}
     >
       <div

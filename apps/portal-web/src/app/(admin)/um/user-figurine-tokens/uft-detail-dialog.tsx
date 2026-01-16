@@ -89,13 +89,13 @@ export function UftDetailDialog({
             </div>
           </DescriptionItem>
 
-          <DescriptionItem label="名称" className="break-all">
+          <DescriptionItem label="名称" truncate>
             {uft.nickname || "--"}
           </DescriptionItem>
 
           <DescriptionItem label="状态">{stateLabel}</DescriptionItem>
 
-          <DescriptionItem label="小塑像名称">
+          <DescriptionItem label="小塑像名称" truncate>
             {uft.figurine?.name || (
               <span className="text-muted-foreground">
                 查找不到对应小塑像
@@ -138,7 +138,7 @@ export function UftDetailDialog({
             })()}
           </DescriptionItem>
 
-          <DescriptionItem label="角色名称">
+          <DescriptionItem label="角色名称" truncate>
             {uft.figurine?.character?.name || (
               <span className="text-muted-foreground">查找不到对应角色</span>
             )}

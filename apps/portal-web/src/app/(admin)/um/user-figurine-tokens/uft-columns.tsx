@@ -15,6 +15,7 @@ import {
 } from "@/components/data-table";
 import { useConfirmDialog } from "@/components/dialog";
 import { FileThumbnail } from "@/components/file-viewer/file-thumbnail";
+import { TextTruncate } from "@/components/text-truncate";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -298,6 +299,8 @@ export const useUftColumns = () => {
       columnHelper.accessor((row) => row.figurine?.name || "", {
         id: "figurine",
         header: "小塑像",
+        minSize: 200,
+        maxSize: 480,
         cell: ({ row }) => {
           const figurine = row.original.figurine;
           // 如果小塑像被删除，显示提示
@@ -318,11 +321,11 @@ export const useUftColumns = () => {
                 <FileThumbnail
                   name={figurine.name || ""}
                   fileUrl={imageUrl}
-                  className="size-11"
+                  className="size-11 flex-shrink-0"
                   rounded="default"
                 />
               )}
-              <span>{figurine.name}</span>
+              <TextTruncate text={figurine.name} lines={1} />
             </div>
           );
         },
@@ -332,6 +335,8 @@ export const useUftColumns = () => {
       columnHelper.accessor((row) => row.figurine?.character?.name || "", {
         id: "character",
         header: "角色",
+        minSize: 200,
+        maxSize: 480,
         cell: ({ row }) => {
           const character = row.original.figurine?.character;
           // 如果角色被删除，显示提示
@@ -344,11 +349,11 @@ export const useUftColumns = () => {
                 <FileThumbnail
                   name={character.name}
                   fileUrl={character.avatar}
-                  className="size-11"
+                  className="size-11 flex-shrink-0"
                   rounded="default"
                 />
               )}
-              <span>{character.name}</span>
+              <TextTruncate text={character.name} lines={1} />
             </div>
           );
         },
