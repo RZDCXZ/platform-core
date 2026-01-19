@@ -1,6 +1,6 @@
 "use client";
 
-import { formatTime, toFriendlyTimeFormat } from "@repo/ts-utils/time";
+import { formatTime, msToHMS, toFriendlyTimeFormat } from "@repo/ts-utils/time";
 import { PackageOpen } from "lucide-react";
 
 import {
@@ -14,7 +14,11 @@ import type { Gear } from "@/features/aiot/gear";
 import { ContentCard } from "./content.card";
 import { useIpModal } from "./ip-modal";
 
-function AIoTCard({ gearInfo }: { gearInfo: Gear | undefined }) {
+interface AIoTCardProps {
+  gearInfo: Gear | undefined;
+}
+
+function AIoTCard({ gearInfo }: AIoTCardProps) {
   const { handleIpClick, IpModalComponent } = useIpModal();
 
   return (
@@ -25,7 +29,7 @@ function AIoTCard({ gearInfo }: { gearInfo: Gear | undefined }) {
           title="AIoT 基本信息"
         />
         {gearInfo ? (
-          <DescriptionContent className="flex h-[300px] flex-col gap-6 p-5">
+          <DescriptionContent className="flex min-h-[300px] flex-col gap-6 p-5">
             <DescriptionItem label="激活时间">
               {gearInfo.firstSeenAt
                 ? formatTime(gearInfo.firstSeenAt, "YYYY-MM-DD HH:mm:ss")
@@ -54,18 +58,25 @@ function AIoTCard({ gearInfo }: { gearInfo: Gear | undefined }) {
                 : null}
             </DescriptionItem>
             <DescriptionItem label="最后活跃IP">
-              {gearInfo.lastSeenIp ? (
+              {gearInfo.lastSeenIpCity ? (
                 <span
-                  className="text-primary cursor-pointer underline"
+                  className="text-primary cursor-pointer"
                   onClick={() => {
-                    if (gearInfo.lastSeenIp) {
+                    if (gearInfo?.lastSeenIp) {
                       handleIpClick(gearInfo.lastSeenIp);
                     }
                   }}
                 >
-                  {gearInfo.lastSeenIp}
+                  {gearInfo.lastSeenIpCity}
                 </span>
-              ) : null}
+              ) : (
+                "--"
+              )}
+            </DescriptionItem>
+            <DescriptionItem label="用户对话总时长">
+              {typeof gearInfo.chatMilliSec === "number"
+                ? msToHMS(gearInfo.chatMilliSec)
+                : "--"}
             </DescriptionItem>
           </DescriptionContent>
         ) : (

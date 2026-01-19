@@ -109,6 +109,16 @@ export interface Gear {
   firstSeenAt?: Date;
   lastSeenIp?: string;
   lastSeenAt?: Date;
+  /**
+   * 用户与设备对话的累计时长（毫秒）。
+   * 仅用于 SN 检索页展示：由聚合接口从虚拟设备统计数据中取 `chatMilliSec`，不属于 Gear 实体本身。
+   */
+  chatMilliSec?: number;
+  /**
+   * 设备最后活跃 IP 对应的城市（用于展示）。
+   * 仅用于 SN 检索页：由聚合接口计算/解析得到，不属于 Gear 实体本身。
+   */
+  lastSeenIpCity?: string;
   userScope?: string;
   id: string;
   createAt?: Date;

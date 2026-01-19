@@ -212,3 +212,23 @@ export function getDatesBetween(start: Date, end: Date): Date[] {
   }
   return dates;
 }
+
+/**
+ * 将毫秒数转为"X小时Y分Z秒"格式字符串
+ * @param ms 毫秒数
+ * @returns 例如 "3小时26分12秒"，0毫秒返回 "0秒"
+ */
+export function msToHMS(ms?: number): string {
+  if (typeof ms !== "number" || isNaN(ms) || ms <= 0) return "0秒";
+
+  const hours = Math.floor(ms / 3600000);
+  const minutes = Math.floor((ms % 3600000) / 60000);
+  const seconds = Math.floor((ms % 60000) / 1000);
+
+  let result = "";
+  if (hours > 0) result += `${hours}小时`;
+  if (minutes > 0) result += `${minutes}分`;
+  if (seconds > 0 || result === "") result += `${seconds}秒`;
+
+  return result;
+}

@@ -138,6 +138,10 @@ const nextConfig = {
   output: "standalone",
   reactStrictMode: true,
   transpilePackages: ["next-mdx-remote"],
+  // Ensure local GeoIP mmdb files under src/lib/geoip/data are available in standalone output.
+  outputFileTracingIncludes: {
+    "*": ["src/lib/geoip/data/*.mmdb"],
+  },
   images: {
     remotePatterns: [
       {

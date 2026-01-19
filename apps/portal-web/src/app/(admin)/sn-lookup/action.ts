@@ -48,6 +48,11 @@ import {
   type VirtualDeviceWithChar,
 } from "@/features/virtual-devices";
 import { makeAction } from "@/lib/action";
+import {
+  getIpLocation,
+  getIpCityString,
+  type IpLocationInfo,
+} from "@/lib/geoip";
 import { permissions } from "@/lib/route";
 import type { IResponsePaginated } from "@/types/actions";
 
@@ -134,6 +139,11 @@ export const getAllCardInfo = makeAction(
         gearSearchCriteria: `sn:${sn}`,
       },
     }).catch(() => ({}) as Gear);
+
+    const lastSeenIpCity = gear?.lastSeenIp
+      ? await getIpCityString(gear.lastSeenIp)
+      : undefined;
+
     // 获取AIoT实时状态
     const gearStateResult = await getGearState(gear.id).catch(() => ({}));
 
@@ -148,6 +158,12 @@ export const getAllCardInfo = makeAction(
     const virtualDevice = await getVirtualDeviceBySn(sn).catch(
       () => ({}) as VirtualDeviceWithChar,
     );
+
+    const enrichedGear: Gear = {
+      ...gear,
+      chatMilliSec: virtualDevice?.chatMilliSec,
+      lastSeenIpCity,
+    };
 
     // 获取会员信息
     const payments = virtualDevice.uid
@@ -206,7 +222,7 @@ export const getAllCardInfo = makeAction(
 
     return {
       deviceInfo: device,
-      gearInfo: gear,
+      gearInfo: enrichedGear,
       productInfo: {
         product: products.result[0],
         device,
@@ -233,6 +249,17 @@ export const getAllCardInfo = makeAction(
       virtualDevice: virtualDevice,
       deviceGiftCardInfo: deviceGiftCardInfo,
     };
+  },
+  {
+    permission: {
+      requiredPermissions: [permissions.sn.view],
+    },
+  },
+);
+
+export const getIpLocationAction = makeAction(
+  async (ip: string): Promise<IpLocationInfo> => {
+    return await getIpLocation(ip);
   },
   {
     permission: {
@@ -492,11 +519,14 @@ export const getAccountCardsInfo = makeAction(
     // 获取当前用户信息
     const user = (await getUser(account)) as User;
 
-    const { gears } = await listProjectGears(`key:${settings.aiot.project.key}`, {
-      bindTo: user.id,
-      limit: 1000,
-      count: false,
-    });
+    const { gears } = await listProjectGears(
+      `key:${settings.aiot.project.key}`,
+      {
+        bindTo: user.id,
+        limit: 1000,
+        count: false,
+      },
+    );
     const virtualDeviceCount = await countVirtualDevices({
       query: { uid: user.id },
     });
