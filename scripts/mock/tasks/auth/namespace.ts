@@ -9,6 +9,11 @@ import { safeCreate } from "../../utils/safe-create";
 export const cookNamespaces = async () => {
   const namespaces: CreateNamespaceDto[] = [
     {
+      name: "Haivivi 根域名",
+      key: settings.root.ns,
+      registerDefaultRoles: ["biz:user"],
+    },
+    {
       name: "国内 bubblepal c 端用户",
       key: settings.bubblepal.ns,
       desc: faker.lorem.paragraph(3),
